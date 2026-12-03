@@ -1,4 +1,30 @@
-/* On-demand, offline-rendered project previews. No video or WebGL runtime. */
+/* On-demand, offline-rendered project previews. No video or WebGL runtime.
+ *
+ * Homepage cards (hover-20261203): a card's preview plays by itself while the visitor rests on it, and the
+ * page always scrolls. Nothing here listens to the wheel; no card ever holds a scroll.
+ * - Mouse or pen: a pointer that has rested on a card for DWELL_MS (within REST_RADIUS px of where it
+ *   stopped) plays it. A still cursor that a scroll brought onto a card plays it once the page has had no
+ *   scroll event for SCROLL_REST_MS. A scroll restarts any pending rest, and no rest completes until the page
+ *   has been still for SCROLL_REST_MS (a small move between wheel notches included), so cards passing under
+ *   the cursor while the page moves start nothing and request no frames. Leaving the card, or a scroll that
+ *   takes the card from under the cursor, cuts straight back to the frame-0 cover. A card playing for keyboard
+ *   focus keeps it when the focus's own scroll brings another card under a parked cursor. The cursor's
+ *   position is forgotten when the page is hidden or left (it is not known again until the mouse moves).
+ * - Touch: a press on the card's picture held for PRESS_MS within PRESS_SLOP px plays it (its frames are
+ *   requested from PRESS_WARM_MS). A finger that moves first, or that the browser takes for a scroll
+ *   (pointercancel), cancels it. Releasing returns to the cover and swallows the click that release makes; a
+ *   tap (released sooner) opens the project as before. While a finger is down on the picture the card
+ *   suppresses the link callout, selection, drag and context menu (is-explode-pressing, home-20261120.css).
+ * - Keyboard: visible focus on a card's link plays it after DWELL_MS; Enter still opens it. The slider stays
+ *   the manual control (drag, arrow keys) and never autoplays while it has focus.
+ * - A pass runs PLAY_FPS frames a second from the current pose to the last, where it holds. It starts once
+ *   PLAY_LEAD frames ahead are decoded (or the whole sequence is); the cover stays until a pose other than
+ *   frame 0 has decoded. A card whose line drawing (card-drawing-20261027.js) is still on its cover inks
+ *   first: the pass waits until those overlays are gone.
+ * - Reduced motion and Save-Data: nothing plays or loads by itself; a rest shows the slider, which still seeks
+ *   (and loads) on use.
+ * Detail pages (data-scroll-driven hosts) are unchanged: they seek through case-motion-request only.
+ */
 (() => {
   "use strict";
 
@@ -18,44 +44,50 @@
   const STREAM_BLOB_MEMORY_LIMIT = 16 * 1024 * 1024;
   let streamingDecodedBytes = 0;
   let cacheClock = 0;
-  const WHEEL_DISTANCE = 380;
-  // Wheel scrubbing follows its target with a critically damped spring. The
-  // speed cap keeps a full 0-100% flick at about 0.8 s, so every mechanism stage
-  // still passes on screen, and the spring settles about 0.3-0.5 s after the
-  // last notch instead of playing on linearly.
-  const FOLLOW_OMEGA = 15;
-  const FOLLOW_MAX_SPEED = 1 / 0.6;
-  // Wheel scrubbing waits for deliberate intent: a real pointer move inside a card,
-  // or, when the browser reports no movement, a rest on it that no scroll interrupts.
-  const INTENT_DWELL = 350;
-  // Quiet time that ends one wheel gesture, trackpad momentum included.
-  const WHEEL_STREAM_GAP = 240;
+  // A rest, not a pass: the pointer stays within REST_RADIUS px for DWELL_MS. Crossing a card at more than
+  // about 120 px/s keeps restarting it.
+  const DWELL_MS = 200;
+  const REST_RADIUS = 24;
+  // A cursor the page scrolled under has shown no intent of its own: it waits for a pause in the scroll,
+  // longer than the quiet gaps between wheel notches at a steady scroll.
+  const SCROLL_REST_MS = 600;
+  // Press-and-hold on touch. Ordinary taps end well before PRESS_MS; a finger that moves PRESS_SLOP px first
+  // is a scroll. Frames are requested from PRESS_WARM_MS so the pass can start sooner.
+  const PRESS_MS = 400;
+  const PRESS_WARM_MS = 200;
+  const PRESS_SLOP = 10;
+  // The click a released hold produces is swallowed within this time (or until the next press).
+  const CLICK_GUARD_MS = 1000;
+  // A pass at one frame rate for every project: 121 frames in 3.0 s, 145 in 3.6 s.
+  const PLAY_FPS = 40;
+  // Frames decoded ahead of the shown pose before a pass moves on while the sequence is still loading (1 s).
+  const PLAY_LEAD = 40;
   const MODES = {
-    assembly: { label: "Assembly view", hint: "Scroll to separate", progress: "separated" },
-    reconstruction: { label: "Assembly view", hint: "Scroll to separate", progress: "separated" },
-    visualization: { label: "Display layers", hint: "Scroll to separate", progress: "separated" },
-    heat: { label: "Brake heating", hint: "Scroll to heat", progress: "heating",
-      description: "Scroll forward to heat the metal to red; reverse to cool it." },
-    unfold: { label: "Seat unfold", hint: "Scroll to unfold", progress: "unfolded",
-      description: "Scroll forward to unfold the seat panels; reverse to fold them." },
-    layup: { label: "Carbon layup", hint: "Scroll to lay up", progress: "laid up",
+    assembly: { label: "Assembly view", progress: "separated" },
+    reconstruction: { label: "Assembly view", progress: "separated" },
+    visualization: { label: "Display layers", progress: "separated" },
+    heat: { label: "Brake heating", progress: "heating",
+      description: "Forward heats the metal to red; reverse cools it." },
+    unfold: { label: "Seat unfold", progress: "unfolded",
+      description: "Forward unfolds the seat panels; reverse folds them." },
+    layup: { label: "Carbon layup", progress: "laid up",
       description: "An illustration of cloth placement. Reverse to rewind the layup." },
-    steering: { label: "Steering linkage", hint: "Scroll to steer", progress: "through steering cycle",
+    steering: { label: "Steering linkage", progress: "through steering cycle",
       description: "Turn the steering wheel and follow the universal joints and rack." },
-    extension: { label: "Vine extension", hint: "Scroll to extend", progress: "extended" },
-    propellers: { label: "Propeller rotation", hint: "Scroll to spin", progress: "through rotation" },
-    flight: { label: "Javelin flight", hint: "Scroll to fly", progress: "through flight",
+    extension: { label: "Vine extension", progress: "extended" },
+    propellers: { label: "Propeller rotation", progress: "through rotation" },
+    flight: { label: "Javelin flight", progress: "through flight",
       description: "Follow the aircraft in flight with all four propellers turning. Reverse to rewind." },
-    turntable: { label: "360° view", hint: "Scroll to rotate", progress: "through rotation",
+    turntable: { label: "360° view", progress: "through rotation",
       description: "Rotate the guitar through a full 360 degrees. Reverse to turn it back." },
-    gantry: { label: "Gantry motion", hint: "Scroll to move", progress: "through travel" },
-    tensile: { label: "Tensile test", hint: "Scroll to pull", progress: "through tensile test",
+    gantry: { label: "Gantry motion", progress: "through travel" },
+    tensile: { label: "Tensile test", progress: "through tensile test",
       description: "The grips stretch the specimen until it breaks. Reverse to restore it." },
-    flow: { label: "Pressure & flow", hint: "Scroll through flow", progress: "through flow" },
-    assembling: { label: "Guitar assembly", hint: "Scroll to assemble", progress: "assembled" },
-    retract_release: { label: "Retract & release", hint: "Scroll to launch", progress: "through launch cycle",
+    flow: { label: "Pressure & flow", progress: "through flow" },
+    assembling: { label: "Guitar assembly", progress: "assembled" },
+    retract_release: { label: "Retract & release", progress: "through launch cycle",
       description: "Retract the cue and rack, hold, then release forward. Reverse to rewind." },
-    drive_sway: { label: "Wheel drive & steering", hint: "Scroll to drive", progress: "through drive cycle",
+    drive_sway: { label: "Wheel drive & steering", progress: "through drive cycle",
       description: "The wheels roll as the robot steers left and right." },
   };
   const clamp = (value) => Math.max(0, Math.min(1, value));
@@ -64,8 +96,12 @@
   let lastTime = 0;
   let previewProjects = null;
   let pointerScreen = null;
+  let pointerClient = null;   // the mouse's last position in the window (null: outside it, or not known yet)
   let lastScrollTime = -Infinity;
-  const wheelStream = { last: -Infinity, owner: null };
+  let restTimer = 0;
+  let press = null;           // the touch press on a card's picture: { id, state, x, y, fired, warm, timer }
+  let clickGuard = null;      // { card, until } after a released hold
+  const autoplay = () => !reducedMotion.matches && !window.navigator?.connection?.saveData;
 
   const allowed = (state) => state.visible && !state.card.classList.contains("is-hidden")
     && !document.hidden && !document.body.classList.contains("modal-open")
@@ -77,9 +113,11 @@
     lastTime = 0;
   }
 
+  // The slider shows the pose a pass has reached, and a seek's own target.
   function reflectProgress(state) {
-    const percent = Math.round(state.target * 100);
-    state.range.value = String(Math.round(state.target * 1000) / 10);
+    const value = state.playing ? state.progress : state.target;
+    const percent = Math.round(value * 100);
+    state.range.value = String(Math.round(value * 1000) / 10);
     const action = MODES[state.config.mode];
     state.range.setAttribute("aria-valuetext", `${percent}% ${action.progress}`);
     state.card.style.setProperty("--explode-progress", `${percent}%`);
@@ -106,7 +144,7 @@
     state.card.classList.add("is-explode-ready");
     state.card.classList.remove("is-explode-loading");
     state.range.removeAttribute("aria-busy");
-    // Tiny wheel/range changes can still round to frame zero. Keep the sharper
+    // Tiny pass/range changes can still round to frame zero. Keep the sharper
     // matching cover until a decoded frame actually shows a different pose.
     state.card.classList.toggle("is-explode-playing", index > 0);
     if (state.config.mode === "layup") {
@@ -115,6 +153,8 @@
     if (entry.streaming) entry.wake();
   }
 
+  // A pass (state.playing): PLAY_FPS frames a second toward the last pose. It never shows a pose that has
+  // not decoded and never skips one: it waits on the frame it needs, and the loader wakes it (decodeFrame).
   function animate(now) {
     animationFrame = 0;
     if (!active || !allowed(active)) {
@@ -122,66 +162,54 @@
       return;
     }
     const state = active;
+    if (!state.playing) { lastTime = 0; return; }
+    // The card inks first: its line drawing still on the cover finishes before the model moves.
+    if (inking(state)) { lastTime = 0; waitForInk(state); return; }
     const elapsed = lastTime ? Math.min(64, now - lastTime) : 16;
     lastTime = now;
     const last = state.config.frames.length - 1;
-    const seconds = elapsed / 1000;
-    const offset = state.progress - state.target;
-    // A reversed wheel turns at once rather than coasting on past its pose.
-    if (state.velocity * offset > 0) state.velocity = 0;
-    const impulse = (state.velocity + FOLLOW_OMEGA * offset) * seconds;
-    const decay = Math.exp(-FOLLOW_OMEGA * seconds);
-    let velocity = (state.velocity - FOLLOW_OMEGA * impulse) * decay;
-    let step = state.target + (offset + impulse) * decay - state.progress;
-    const maximumStep = FOLLOW_MAX_SPEED * seconds;
-    if (Math.abs(step) > maximumStep) {
-      step = Math.sign(step) * maximumStep;
-      velocity = Math.sign(velocity) * Math.min(Math.abs(velocity), FOLLOW_MAX_SPEED);
-    }
-    let next = state.progress + step;
-    // Never pass the requested pose (a reversal must not flash poses beyond it),
-    // and finish once the remaining distance is under half a frame.
-    if ((next - state.target) * offset <= 0 || Math.abs(state.target - next) < 0.5 / last) next = state.target;
-    if (next === state.target) velocity = 0;
-    const index = Math.round(next * (state.config.frames.length - 1));
-    const currentIndex = Math.round(state.progress * (state.config.frames.length - 1));
-    const direction = Math.sign(index - currentIndex);
-    let needed = direction ? currentIndex + direction : index;
-    const frames = cache.get(state.key)?.frames;
-    while (needed !== index && frames?.[needed]?.ready) needed += direction;
-    if (!frames?.[needed]?.ready) {
-      // Resume from this pose when it is decoded instead of skipping over it or
-      // spending animation frames polling the network.
-      state.waitingIndex = needed;
-      state.velocity = 0;
+    const entry = cache.get(state.key);
+    const frames = entry?.frames;
+    const current = Math.round(state.progress * last);
+    const wait = (index) => {
+      state.waitingIndex = index;
       lastTime = 0;
       if (state.config.streaming) requestFrames(state);
-      return;
+    };
+    if (!frames) { wait(current); return; }
+    // While the sequence is still loading, move on only with PLAY_LEAD frames decoded ahead.
+    if (entry.status !== "ready") {
+      for (let i = current, lead = Math.min(last, current + PLAY_LEAD); i <= lead; i++) {
+        if (!frames[i]?.ready) { wait(i); return; }
+      }
+    }
+    const next = Math.min(1, state.progress + (elapsed / 1000) * PLAY_FPS / last);
+    const index = Math.round(next * last);
+    for (let i = current + 1; i <= index; i++) {
+      if (!frames[i]?.ready) { wait(i); return; }
     }
     state.waitingIndex = null;
     state.progress = next;
-    state.velocity = velocity;
     draw(state);
-    if (state.progress !== state.target) animationFrame = requestAnimationFrame(animate);
+    reflectProgress(state);
+    // At the last pose it holds until the visitor leaves.
+    if (state.progress < 1) animationFrame = requestAnimationFrame(animate);
     else lastTime = 0;
   }
 
-  function setProgress(state, progress, direct = false) {
+  // A seek (the slider, a detail page's scroll): straight to the pose, never a pass.
+  function setProgress(state, progress) {
+    state.playing = false;
     state.target = clamp(progress);
     state.waitingIndex = null;
     reflectProgress(state);
-    if (direct || reducedMotion.matches) {
-      stopAnimation();
-      state.progress = state.target;
-      state.velocity = 0;
-      if (!cache.get(state.key)?.frames[Math.round(state.progress * (state.config.frames.length - 1))]?.ready) {
-        state.card.classList.add("is-explode-loading");
-        state.range.setAttribute("aria-busy", "true");
-      }
-      draw(state);
-    } else if (!animationFrame) {
-      animationFrame = requestAnimationFrame(animate);
+    stopAnimation();
+    state.progress = state.target;
+    if (!cache.get(state.key)?.frames[Math.round(state.progress * (state.config.frames.length - 1))]?.ready) {
+      state.card.classList.add("is-explode-loading");
+      state.range.setAttribute("aria-busy", "true");
     }
+    draw(state);
     if (state.config.streaming) requestFrames(state);
   }
 
@@ -198,11 +226,12 @@
     if (immediate || posed) state.stage.style.transition = "none";
     state.target = 0;
     state.progress = 0;
-    state.velocity = 0;
+    state.playing = false;
     state.waitingIndex = null;
     state.owner = null;
     state.dragging = false;
     if (state.armed || state.dwellTimer) disarm(state);
+    if (state.inkObserver) { state.inkObserver.disconnect(); state.inkObserver = null; }
     state.card.classList.remove("is-explode-playing", "is-explode-active");
     // Resolve the cut now, before a re-entry in this same frame restores the fade.
     if (posed) void state.stage.offsetWidth;
@@ -697,6 +726,13 @@
       if (active) resetState(active);
       active = state;
     }
+    // The slider takes over from a pass at the pose it has reached.
+    if (owner === "control" && state.playing) {
+      state.playing = false;
+      state.target = state.progress;
+      stopAnimation();
+      reflectProgress(state);
+    }
     state.owner = owner;
     state.poster.style.removeProperty("transition");
     state.stage.style.removeProperty("transition");
@@ -704,42 +740,121 @@
     requestFrames(state);
   }
 
-  function arm(state) {
-    if (!finePointer.matches || state.external) return;
-    if (active !== state) activate(state, "wheel");
-    if (active !== state || !allowed(state)) return;
-    if (state.dwellTimer) clearTimeout(state.dwellTimer);
-    state.dwellTimer = 0;
-    // The scroll listener disarms a card as soon as it moves, so an armed card's
-    // recorded position is still current.
-    if (state.armed) return;
+  // ---- homepage: rest, press-and-hold, focus (hover-20261203) ----
+  // A completed rest (or hold, or keyboard focus): the slider shows (is-explode-armed, exploded.css) and,
+  // unless motion is reduced, data is saved or the keyboard is seeking with the slider, a pass starts. (A slider
+  // that merely kept focus after a click or a drag does not hold a rest back; a hold always plays.)
+  function engage(state, owner) {
+    if (!allowed(state)) return;
     state.armed = true;
-    state.armedTop = state.card.getBoundingClientRect().top;
     state.card.classList.add("is-explode-armed");
+    if (!autoplay()) return;
+    if (owner !== "press" && state.rangeKeys && document.activeElement === state.range) return;
+    if (active === state && state.playing) return;
+    activate(state, owner);
+    if (active !== state) return;
+    state.playing = true;
+    state.target = 1;
+    state.waitingIndex = null;
+    state.plays = (state.plays || 0) + 1;
+    if (!animationFrame) animationFrame = requestAnimationFrame(animate);
   }
 
   function disarm(state) {
     if (state.dwellTimer) clearTimeout(state.dwellTimer);
     state.dwellTimer = 0;
+    state.dwellHow = "";
+    state.dwellAnchor = null;
     state.armed = false;
     state.card.classList.remove("is-explode-armed");
-    if (wheelStream.owner === state) wheelStream.owner = null;
   }
 
-  // An armed card that has moved since has scrolled under a still cursor.
-  function stillArmed(state) {
-    if (state.armed && Math.abs(state.card.getBoundingClientRect().top - state.armedTop) > 1) disarm(state);
-    return state.armed;
-  }
-
-  function dwell(state, since) {
-    if (state.armed || state.dwellTimer || since - lastScrollTime < INTENT_DWELL) return;
+  // how: "hover" (a mouse at rest near anchor {x, y}) or "focus" (keyboard focus on the card's link).
+  function startDwell(state, how, anchor = null) {
+    if (state.dwellTimer) clearTimeout(state.dwellTimer);
     const top = state.card.getBoundingClientRect().top;
-    state.dwellTimer = setTimeout(() => {
+    state.dwellHow = how;
+    state.dwellAnchor = anchor;
+    const fire = () => {
+      // A mouse rest also waits out the scroll rest: a small move between wheel notches is not a rest.
+      if (how === "hover") {
+        const quiet = performance.now() - lastScrollTime;
+        if (quiet < SCROLL_REST_MS) { state.dwellTimer = setTimeout(fire, SCROLL_REST_MS - quiet); return; }
+      }
       state.dwellTimer = 0;
-      if (state.pointerInside && lastScrollTime < since
-        && Math.abs(state.card.getBoundingClientRect().top - top) <= 1) arm(state);
-    }, INTENT_DWELL);
+      state.dwellHow = "";
+      if (how === "hover") {
+        // A card that moved since (a layout change, a filter) did not have the pointer at rest on it.
+        if (!state.pointerInside || Math.abs(state.card.getBoundingClientRect().top - top) > 1) return;
+      } else if (document.activeElement !== state.link) return;
+      engage(state, how);
+    };
+    state.dwellTimer = setTimeout(fire, DWELL_MS);
+  }
+
+  function cancelDwell(state) {
+    if (state.dwellTimer) clearTimeout(state.dwellTimer);
+    state.dwellTimer = 0;
+    state.dwellHow = "";
+    state.dwellAnchor = null;
+  }
+
+  const within = (element, point) => {
+    const r = element.getBoundingClientRect();
+    return point.x >= r.left && point.x <= r.right && point.y >= r.top && point.y <= r.bottom;
+  };
+
+  // The card's line drawing (card-drawing-20261027.js) is still on its cover.
+  const inking = (state) => Boolean(state.media.querySelector(".card-draw-veil, img.card-draw-lines"));
+  function waitForInk(state) {
+    if (typeof MutationObserver !== "function") { animationFrame = requestAnimationFrame(animate); return; }
+    if (state.inkObserver) return;
+    state.inkObserver = new MutationObserver(() => {
+      if (inking(state)) return;
+      state.inkObserver.disconnect();
+      state.inkObserver = null;
+      if (active === state && state.playing && !animationFrame) animationFrame = requestAnimationFrame(animate);
+    });
+    state.inkObserver.observe(state.media, { childList: true });
+  }
+
+  // A still cursor the page has scrolled under: once the page has rested SCROLL_REST_MS, the card under it
+  // plays. (Leaving still cuts back to the cover.)
+  function restAfterScroll() {
+    restTimer = 0;
+    if (!pointerClient) return;
+    // Keyboard focus keeps the play: a Tab's own scroll-into-view does not hand it to the card under a parked cursor.
+    if (active && (active.owner === "focus" || (active.owner === "control" && active.rangeKeys))) return;
+    for (const other of states.values()) if (other.dwellHow === "focus") return;
+    const state = hostState(document.elementFromPoint(pointerClient.x, pointerClient.y));
+    if (!state || state.external || state.armed || state.dwellTimer || press) return;
+    state.pointerInside = true;
+    engage(state, "hover");
+  }
+
+  // ---- touch press-and-hold on a card's picture ----
+  function warmPress() {
+    if (press && !press.fired) activate(press.state, "press");
+  }
+  function firePress() {
+    if (!press) return;
+    press.fired = true;
+    if (allowed(press.state)) engage(press.state, "press");
+  }
+  function endPress(event, how) {
+    const p = press;
+    if (!p) return;
+    press = null;
+    clearTimeout(p.warm);
+    clearTimeout(p.timer);
+    const { state } = p;
+    const card = state.card;
+    if (p.fired && how === "up") clickGuard = { card, until: (event ? event.timeStamp : 0) + CLICK_GUARD_MS };
+    // After a hold the class stays a moment, through the release's own click.
+    if (p.fired) setTimeout(() => { if (press?.state !== state) card.classList.remove("is-explode-pressing"); }, 300);
+    else card.classList.remove("is-explode-pressing");
+    if (active === state && state.owner === "press") resetState(state);
+    else if (state.armed && !state.pointerInside) disarm(state);
   }
 
   const hostState = (target) => {
@@ -753,27 +868,6 @@
     return Boolean(target.closest("[data-explode-control], a:not(.card-open), input, select, textarea, button:not(.card-open)"));
   }
 
-  function onWheel(state, event) {
-    if (!finePointer.matches || !allowed(state) || event.ctrlKey || event.metaKey
-      || !event.cancelable || isIndependentControl(event.target)
-      || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-    // Never hold the page for a gesture that began elsewhere, or for a card that
-    // has scrolled under a still cursor since it was armed.
-    if (wheelStream.owner !== state || !stillArmed(state)) return;
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? state.media.clientHeight : 1;
-    const next = clamp(state.target + event.deltaY * unit / WHEEL_DISTANCE);
-    // At either end, or before a pose is decoded, hand the rest of this gesture
-    // (momentum included) back to the page at once.
-    if (next === state.target
-      || !cache.get(state.key)?.frames[Math.round(state.progress * (state.config.frames.length - 1))]?.ready) {
-      wheelStream.owner = null;
-      return;
-    }
-    event.preventDefault();
-    state.owner = "wheel";
-    setProgress(state, next);
-  }
-
   const visibilityObserver = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
       const state = statesByHost.get(target);
@@ -783,7 +877,7 @@
       else if (state.external) state.card.dispatchEvent(new CustomEvent('case-motion-ready'));
       else if (document.activeElement === state.range) {
         activate(state, "control");
-        setProgress(state, Number(state.range.value) / 100, true);
+        setProgress(state, Number(state.range.value) / 100);
       }
     });
   }, { threshold: 0 });
@@ -836,7 +930,7 @@
     // separate controls and image nodes within the same bounded lazy loader.
     const key = `${card.dataset.project}:${states.size}`;
     const title = card.dataset.previewTitle || card.querySelector("h3")?.textContent.trim() || card.dataset.project;
-    const { label, hint, description } = MODES[config.mode];
+    const { label, description } = MODES[config.mode];
     const stage = document.createElement("div");
     stage.className = "card-explode-stage";
     stage.setAttribute("aria-hidden", "true");
@@ -849,7 +943,6 @@
     const controls = document.createElement("div");
     controls.className = "card-explode-controls";
     controls.dataset.explodeControl = "";
-    controls.dataset.hint = hint;
     const range = document.createElement("input");
     range.type = "range";
     range.min = "0";
@@ -866,16 +959,18 @@
     card.classList.add("has-explode");
     card.dataset.explodeMode = config.mode;
     const rect = card.getBoundingClientRect();
-    const state = { key, config, card, media, poster, stage, ui, range, badge, target: 0, progress: 0, velocity: 0, index: -1, external: card.dataset.scrollDriven === 'true',
+    const state = { key, config, card, media, poster, stage, ui, range, badge, link: card.querySelector(".card-open"),
+      target: 0, progress: 0, index: -1, external: card.dataset.scrollDriven === 'true',
       visible: rect.bottom > 0 && rect.top < innerHeight, owner: null, pointerInside: false, dragging: false,
-      armed: false, armedTop: 0, dwellTimer: 0, failed: false, loadJob: null, waitingIndex: null };
+      playing: false, plays: 0, armed: false, dwellTimer: 0, dwellHow: "", dwellAnchor: null, inkObserver: null, rangeKeys: false,
+      failed: false, loadJob: null, waitingIndex: null };
     states.set(key, state);
     statesByHost.set(card, state);
     reflectProgress(state);
     visibilityObserver.observe(card);
 
     // Detail pages use native document scrolling and the shared annotated guide.
-    // The homepage keeps its original hover/wheel interaction.
+    // The homepage cards play on a rest or a press-and-hold (below).
     if (state.external) {
       ui.hidden = true;
       card.dataset.motionEngine = 'frames';
@@ -885,16 +980,15 @@
         const value = Number(event.detail?.progress);
         if (!Number.isFinite(value)) return;
         activate(state, 'scroll');
-        if (active === state) setProgress(state, value, true);
+        if (active === state) setProgress(state, value);
       });
       card.dispatchEvent(new CustomEvent('case-motion-ready'));
       return;
     }
 
+    // The homepage: a rest, a press-and-hold or keyboard focus plays; frames load only then (not on enter).
     card.addEventListener("pointerenter", (event) => {
-      if (!finePointer.matches || event.pointerType === "touch") return;
-      state.pointerInside = true;
-      activate(state, "wheel");
+      if (event.pointerType !== "touch") state.pointerInside = true;
     });
     card.addEventListener("pointerleave", (event) => {
       // Touch release ends implicit pointer capture and emits pointerleave. That
@@ -908,69 +1002,160 @@
       state.pointerInside = false;
       resetState(state);
     });
-    card.addEventListener("wheel", (event) => onWheel(state, event), { passive: false });
+    state.link?.addEventListener("focus", () => {
+      let keyboard = true;
+      try { keyboard = state.link.matches(":focus-visible"); } catch { /* no :focus-visible: treat focus as keyboard focus */ }
+      if (keyboard) startDwell(state, "focus");
+    });
+    state.link?.addEventListener("blur", () => {
+      if (state.dwellHow === "focus") cancelDwell(state);
+      if (state.owner === "focus" && !state.pointerInside) resetState(state);
+    });
     controls.addEventListener("click", (event) => event.stopPropagation());
     controls.addEventListener("keydown", (event) => event.stopPropagation());
-    range.addEventListener("focus", () => activate(state, "control"));
-    range.addEventListener("input", () => {
+    // rangeKeys: the slider has focus from the keyboard (or is being used with it); a rest then does not play.
+    range.addEventListener("focus", () => {
+      let keyboard = true;
+      try { keyboard = range.matches(":focus-visible"); } catch { /* no :focus-visible: treat focus as keyboard focus */ }
+      state.rangeKeys = keyboard;
       activate(state, "control");
-      setProgress(state, Number(range.value) / 100, true);
+    });
+    range.addEventListener("keydown", () => { state.rangeKeys = true; });
+    // Using the slider is taking manual control: no rest plays the card until the pointer has left it.
+    const manual = () => {
+      cancelDwell(state);
+      state.armed = true;
+      state.card.classList.add("is-explode-armed");
+    };
+    range.addEventListener("input", () => {
+      manual();
+      activate(state, "control");
+      setProgress(state, Number(range.value) / 100);
     });
     range.addEventListener("pointerdown", () => {
+      state.rangeKeys = false;
+      manual();
       activate(state, "control");
       state.dragging = true;
     });
     range.addEventListener("blur", () => {
+      state.rangeKeys = false;
       if (!state.pointerInside) resetState(state);
     });
   }
 
+  // A touch on a card's picture (not its slider) starts a press. The card's link covers the card
+  // (.card-open::before), so the press targets the link; the picture is found by its box.
+  addEventListener("pointerdown", (event) => {
+    clickGuard = null;   // a new gesture: a tap right after a hold opens the project
+    if (event.pointerType !== "touch") return;
+    if (press) { endPress(event, "multi"); return; }   // a second finger: a pinch, not a hold
+    const state = hostState(event.target);
+    if (!state || state.external || !event.isPrimary || !autoplay() || !allowed(state)
+      || isIndependentControl(event.target) || !within(state.media, { x: event.clientX, y: event.clientY })) return;
+    press = { id: event.pointerId, state, x: event.clientX, y: event.clientY, fired: false,
+      warm: setTimeout(warmPress, PRESS_WARM_MS), timer: setTimeout(firePress, PRESS_MS) };
+    state.card.classList.add("is-explode-pressing");
+  }, { capture: true, passive: true });
   addEventListener("pointerup", (event) => {
+    if (press && event.pointerId === press.id) endPress(event, "up");
     if (!active?.dragging) return;
     const state = active;
     state.dragging = false;
-    if (event.pointerType !== "touch" && finePointer.matches && !state.pointerInside) resetState(state);
-  });
-  // A card that scrolls under a still cursor only receives boundary events, or a
-  // synthetic move at an unchanged screen position, so it is never armed by them.
+    if (event.pointerType !== "touch" && !state.pointerInside) resetState(state);
+  }, { capture: true, passive: true });
+  addEventListener("pointercancel", (event) => {
+    if (press && event.pointerId === press.id) endPress(event, "cancel");
+  }, { capture: true, passive: true });
+  // While a finger is down on a card's picture: no context menu, drag or selection (the callout is CSS).
+  for (const type of ["contextmenu", "dragstart", "selectstart"]) {
+    addEventListener(type, (event) => {
+      if (press && event.target instanceof Node && press.state.card.contains(event.target)) event.preventDefault();
+    }, { capture: true });
+  }
+  // The click a released hold produces: swallowed, so the hold does not open the project.
+  addEventListener("click", (event) => {
+    const guard = clickGuard;
+    if (!guard) return;
+    clickGuard = null;
+    if (event.timeStamp <= guard.until && event.target instanceof Node && guard.card.contains(event.target)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, { capture: true });
+  // Mouse and pen: a real move onto a card starts (or, past REST_RADIUS, restarts) its rest. A card that
+  // scrolls under a still cursor only receives boundary events, or a synthetic move at an unchanged screen
+  // position; it is left to the post-scroll rest.
   addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
+    if (event.pointerType === "touch") {
+      if (press && event.pointerId === press.id && !press.fired
+        && Math.hypot(event.clientX - press.x, event.clientY - press.y) > PRESS_SLOP) endPress(event, "move");
+      return;
+    }
     const known = pointerScreen !== null;
     const moved = Boolean(event.movementX || event.movementY)
       || (known && (event.screenX !== pointerScreen.x || event.screenY !== pointerScreen.y));
     pointerScreen = { x: event.screenX, y: event.screenY };
+    pointerClient = { x: event.clientX, y: event.clientY };
     const state = hostState(event.target);
-    if (!state || state.external || !state.pointerInside) return;
-    if (moved) arm(state);
-    // The first move after load can report no movement; a short rest decides it.
-    else if (!known) dwell(state, event.timeStamp);
+    if (!state || state.external || state.armed) return;
+    state.pointerInside = true;
+    // The first move after load can report no movement; it counts unless a scroll has just happened.
+    if (!moved && (known || event.timeStamp - lastScrollTime < SCROLL_REST_MS)) return;
+    const anchor = state.dwellHow === "hover" ? state.dwellAnchor : null;
+    if (anchor && Math.hypot(event.clientX - anchor.x, event.clientY - anchor.y) <= REST_RADIUS) return;
+    startDwell(state, "hover", { x: event.clientX, y: event.clientY });
   }, { capture: true, passive: true });
+  addEventListener("pointerout", (event) => {
+    if (event.pointerType !== "touch" && !event.relatedTarget) pointerClient = null;   // left the window
+  }, { passive: true });
   addEventListener("scroll", (event) => {
     lastScrollTime = event.timeStamp;
-    if (active?.armed) stillArmed(active);
+    // The page is moving: a rest in progress starts over (a keyboard focus's own scroll-into-view does not).
+    states.forEach((state) => { if (state.dwellHow === "hover") cancelDwell(state); });
+    // The cursor stays put while the page moves: a card that has left from under it goes back to its cover.
+    if (active && active.owner === "hover" && pointerClient && !within(active.card, pointerClient)) resetState(active);
+    clearTimeout(restTimer);
+    restTimer = pointerClient ? setTimeout(restAfterScroll, SCROLL_REST_MS) : 0;
   }, { passive: true });
-  // One wheel gesture (notches in quick succession, or a trackpad swipe and its
-  // momentum) may scrub only a card that was already armed when it began.
-  addEventListener("wheel", (event) => {
-    if (event.timeStamp - wheelStream.last > WHEEL_STREAM_GAP) {
-      const state = hostState(event.target);
-      wheelStream.owner = state && !state.external && stillArmed(state) ? state : null;
-    }
-    wheelStream.last = event.timeStamp;
-  }, { capture: true, passive: true });
   addEventListener("blur", () => {
+    endPress(null, "blur");
     // An ordinary focus change must not rewind a scroll-guided case study.
     states.forEach(state => { if (!state.external) resetState(state); });
   });
+  // Leaving for another page: the outgoing view-transition snapshot is taken after pageswap, and a homepage card
+  // can be where the card-to-stage morph starts (page-transitions-20261027.js). A click or Enter in the middle
+  // of a pass must not morph a pose into the next page's cover, so every homepage card is back on its cover.
+  addEventListener("pageswap", () => {
+    endPress(null, "pageswap");
+    states.forEach((state) => { if (!state.external) resetState(state, true); });
+  });
+  // A page that is left or hidden no longer knows where the mouse is (after a back/forward-cache return, a
+  // keyboard scroll must not play the card under where the cursor was before).
+  const forgetPointer = () => {
+    pointerClient = null;
+    if (restTimer) clearTimeout(restTimer);
+    restTimer = 0;
+  };
   addEventListener("pagehide", () => {
+    endPress(null, "pagehide");
+    forgetPointer();
     resetAll();
     for (const entry of [...cache.values()]) release(entry);
   });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) resetAll(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { endPress(null, "hidden"); forgetPointer(); resetAll(); } });
   finePointer.addEventListener("change", resetAll);
   reducedMotion.addEventListener("change", resetAll);
 
   window.cardExplosions = {
+    // QA: one card's preview state.
+    inspect(card) {
+      const state = statesByHost.get(card);
+      if (!state) return null;
+      return { active: active === state, owner: state.owner, playing: state.playing, plays: state.plays,
+        progress: state.progress, index: state.index, armed: state.armed, pressing: press?.state === state,
+        frames: state.config.frames.length, loaded: cache.get(state.key)?.status || "" };
+    },
     reset(card, immediate = false) { resetState(statesByHost.get(card), immediate); },
     resetAll(immediate = false) {
       states.forEach((state) => resetState(state, immediate));

@@ -244,9 +244,17 @@
   color: var(--kw-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--kw-control);
 }
 .white-home .project-download-text:hover { color: var(--kw-accent); text-decoration-color: var(--kw-accent); }
-/* Card overlay text (hover label and hint) reaches the 13px floor. */
+/* Card overlay text (hover label) reaches the 13px floor. */
 .white-home .card-explode-label { font: 500 13px/18px var(--kw-f-text); letter-spacing: 0; border-radius: 0; }
-.white-home .card-explode-controls::before { font: 500 13px/18px var(--kw-f-text); letter-spacing: 0; }
+/* hover-20261203 (exploded.js): a card plays on a rest or a press-and-hold, so its slider row carries no
+   "Scroll to ..." hint (nor a loading line: the cover simply stays until the frames decode). */
+.white-home .card-explode-controls::before { display: none; }
+/* While a finger is down on a card's picture: no link callout, selection, drag or tap highlight, so a hold can
+   play it (without the last, Chrome's phone emulation flashed a blue box over the card when a hold was released). */
+.white-home .project-card.is-explode-pressing,
+.white-home .project-card.is-explode-pressing * {
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent;
+}
 
 /* ============ leadership ============ */
 .white-home .leadership-section { padding-block: 64px 112px; }

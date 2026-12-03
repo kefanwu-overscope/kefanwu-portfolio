@@ -340,9 +340,9 @@ test("a fast scroll no longer loses a card's drawing", { skip: !chromium && "Pla
       await page.mouse.move(12, 300);
       await page.mouse.up();
       assert.equal(after.cards.scanner.why, "pointerdown", line(after));
-      assert.equal(after.cards.scanner.overlays, 0, "the cover, and hover frame-scrubbing, are back");
+      assert.equal(after.cards.scanner.overlays, 0, "the cover is back (a rest on it now plays its model, exploded.js hover-20261203)");
       assert.equal(after.cards.javelin.phase, "primed", "its neighbour still waits");
-      // Hover: a real pointer move over a waiting card settles it too (then frame-scrubbing works on the cover).
+      // Hover: a real pointer move over a waiting card settles it too (then a rest plays the model on the cover).
       const jav = await page.evaluate(() => { const r = document.querySelector('.project-card[data-project="javelin"] .card-media').getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(innerHeight - r.height * 0.07) }; });
       await page.mouse.move(jav.x - 30, jav.y);
       await page.mouse.move(jav.x, jav.y, { steps: 3 });

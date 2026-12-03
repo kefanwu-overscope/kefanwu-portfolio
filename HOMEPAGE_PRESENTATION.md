@@ -1,10 +1,63 @@
 # Homepage presentation
 
+## Cards play on a mouse rest or a press-and-hold · 2026-12-03
+
+The owner asked on 2026-12-03 for the homepage animation to play on a mouse rest or a finger
+long-press, so that scrolling down feels better. Commit: this entry's own commit, parent
+1b377129. That sentence is the owner's whole input; every rule and number here is an agent
+decision they can change (details, measurements and the open questions: `AGENT_HANDOFF.md`,
+2026-12-03). These rules supersede every description of hover frame-scrubbing and wheel
+scrubbing in the sections below (the 2026-11-09 "hover frame-scrubbing" line, the 2026-10-26
+damped-spring line, and the 2026-10-22 rules on arming, 380 px of wheel per scrub and the
+"Scroll to ..." hint).
+
+- No card takes the wheel. The wheel and a vertical swipe always scroll the page, also over a
+  card that is playing; nothing listens to the wheel in `exploded.js`.
+- Mouse or pen: a rest of 200 ms within 24 px anywhere on a card plays it. A scroll restarts a
+  pending rest, and no rest completes until the page has had 600 ms with no scroll event (a small
+  move between wheel notches does not start a card). A still cursor that a scroll has brought onto
+  a card plays it after 600 ms with no scroll event. Leaving the card, or the page scrolling it out
+  from under the cursor, cuts straight to the frame-0 cover. The cursor's position is forgotten
+  when the page is left or hidden, so after Back a keyboard scroll plays nothing until the mouse
+  moves.
+- Touch: a press held 400 ms within 10 px on a card's picture plays it (frames requested from
+  200 ms). Moving first, a second finger or a scroll cancels it; releasing returns to the cover and
+  does not open the project; a tap still opens it. The title, meta text and slider band keep
+  their native behaviour. While a finger is down on the picture the card is
+  `is-explode-pressing`: no link callout, selection, drag or tap highlight.
+- Keyboard: visible focus on a card's title link plays it after 200 ms; Enter opens it. The slider
+  keeps its arrow keys and never autoplays. A Tab that scrolls the page keeps the play with the
+  focused card, not the card that lands under a parked mouse.
+- A pass is 40 frames a second for every project (121 frames in about 3.0 s, 145 in about 3.6 s)
+  and holds on the last pose; it starts once 40 frames ahead have decoded and never shows an
+  undecoded pose, so motion can start later than the trigger. The cover stays until a pose other
+  than frame 0 has decoded.
+- A card's line drawing finishes first; the model plays after it. A real mouse move still rushes
+  the drawing; a still cursor and a touch hold let it ink in full.
+- Frames load only on a rest, a hold, keyboard focus on a card's slider or link, or slider use;
+  never on pointer enter, and not while the page keeps scrolling under a still cursor (a 600 ms
+  pause counts as a rest).
+- The slider stays: 2 px track, 8 px dot, 44 px hit area, always visible on touch; its dot follows
+  a pass. Using it is manual control: no rest plays that card until the pointer has left.
+- Reduced motion and Save-Data never autoplay and a rest or hold loads nothing: a rest only shows
+  the slider, which seeks and loads on use, and a touch hold is left to the browser.
+- The "Scroll to ..." hints and the "Loading preview" line are gone from the cards (no new
+  affordance text; the label and slider are the only cue on phones).
+- On `pageswap` every homepage card goes back to its cover, so the card-to-stage morph starts from
+  the cover, never from a pose.
+- Cache labels `?v=hover-20261203` on `exploded.js` (`index.html`, `case-study.html`) and
+  `home-20261120.css`. The hero block is byte-identical to 1b377129. Detail pages are unchanged.
+  Known stale comments left in place: `exploded.css:41-42` and `white-home-20261011.css:238-244`
+  (both still mention the wheel).
+- Not verified on real phones (headless CDP touch has no long-press, so the callout and context
+  menu suppression is unproven), Windows touch screens, Safari, Firefox, real wheels with smooth
+  scrolling, trackpads or screen readers (headless Chrome on one Windows machine).
+
 ## No diagonal arrow marks · 2026-11-25
 
 The owner sent a picture of a small diagonal north-east arrow icon on 2026-11-25 and asked for
 that kind of arrow mark to be removed from the site; they do not much like it. Commit: this
-entry's own commit, parent f7822731. The scope and every choice here are agent decisions they
+entry's own commit (1b377129), parent f7822731. The scope and every choice here are agent decisions they
 can change (details: `AGENT_HANDOFF.md`, 2026-11-25). These rules supersede every "↗" in the
 sections below.
 
