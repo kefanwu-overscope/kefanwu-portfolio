@@ -1,5 +1,28 @@
 # Homepage presentation
 
+## A playing hold survives a drifting finger · 2026-12-03 (second entry of the day)
+
+The owner reported on 2026-12-03, from a real phone: "有个问题，在手机端手指轻微移动动画就会中断" (on a
+phone, a slight finger movement interrupts the animation). Commit: this entry's own commit, parent
+c500e6c7. Every rule and number here is an agent decision they can change (diagnosis and
+measurements: `AGENT_HANDOFF.md`, 2026-12-03, second entry). This replaces the touch rule in the
+section below; the rest of that section stands.
+
+- Touch: a press held 400 ms within 10 px on a card's picture plays it (frames requested from
+  200 ms). Before it plays, moving 10 px, a second finger or the browser taking the touch for a
+  scroll cancels it, so a swipe that starts on a card still scrolls the page and plays nothing.
+- Once it plays, finger movement no longer ends it and the page does not scroll under the finger
+  (the card cancels that touch's moves while its hold plays). It runs until the finger lifts, a
+  second finger lands or the browser really cancels the touch; releasing returns to the cover and
+  opens nothing; a tap still opens the project.
+- So the one scroll a card ever holds is a touch whose hold is already playing; a finger that
+  rests 400 ms and then drags slowly is a hold, not a scroll. The wheel, a swipe and the keyboard
+  always scroll the page.
+- Cache label `?v=hold-20261203` on `exploded.js` (`index.html`, `case-study.html`);
+  `home-20261120.css` keeps `?v=hover-20261203`. No CSS change.
+- Not verified with real fingers, on Safari (iOS) or Firefox (headless Chrome phone emulation
+  with CDP touch on one Windows machine).
+
 ## Cards play on a mouse rest or a press-and-hold · 2026-12-03
 
 The owner asked on 2026-12-03 for the homepage animation to play on a mouse rest or a finger

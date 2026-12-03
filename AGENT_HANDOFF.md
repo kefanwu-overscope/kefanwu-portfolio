@@ -2,6 +2,41 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## A playing card hold survives a drifting finger · 2026-12-03 (second entry of the day)
+
+Commit: this entry's own commit, parent c500e6c7. The entry was written before the commit, so it cannot name its own hash. The owner's words (2026-12-03, after trying c500e6c7 on a real phone): "有个问题，在手机端手指轻微移动动画就会中断" (on a phone, a slight finger movement interrupts the animation). That sentence is the whole report. The diagnosis, the fix, its limits and the tests below are agent decisions, not the owner's; the owner can change any of them. Written before the push, so there is no live result here.
+
+Release: 9 paths, all modified (list: `../releases/hold-fix-20261203/release-files.txt`): `exploded.js`, `index.html`, `case-study.html`, `tools/hero-tests/card-preview.test.cjs`, `tools/room-tests/card-preview.test.mjs`, `tools/room-tests/home-catalogue.test.mjs`, plus these 3 docs. Packaged in a clean tree (`../releases/hold-fix-20261203/tree`: the c500e6c7 archive plus only these paths); `apply-list.json` holds each file's SHA256 and git blob. Evidence: `../releases/hold-fix-20261203/fix-record.json` (with `_out/` and `_tools/`).
+
+### Diagnosis (headless Chrome phone emulation, 390x844, CDP touch; not a real finger)
+
+- The cause is the browser's pan, not the 10 px move tolerance. `PRESS_SLOP` is only checked while `!press.fired`, so it never ended a playing hold. Chrome sends no touchmove within 15 px of where the finger landed; the first move past that is cancelable, nothing cancelled it, so Chrome started a pan, sent `pointercancel` (which ends the hold and resets the card) and scrolled the page with the finger.
+- c500e6c7, finger held on steering, drift starting about 800 ms in (pass already playing): 5, 10 and 15 px kept playing (frame 93 reached); 16 px diagonally and 25 or 30 px vertically ended it at frames 45, 35 and 32, and the page moved 0, 10 and 15 px. A slow creep of 1 px per 50 ms or 25 ms ended it at 16 px (1084 and 653 ms after the touch). Probes (record only): `touch-action: none` toggled with the pressing class and pointer capture taken at pointerdown both still ended at 30 px, because touch-action is read when the touch starts.
+- A real phone pans at its own touch slop, which can be smaller than emulation's 15 px, so on a phone a slighter movement may end it. Not measured on a device.
+
+### What changed
+
+- `exploded.js`: each homepage card registers one `touchmove` listener with `passive: false` when it is set up (after the detail-page return). It calls `preventDefault()` only when that card's hold has fired (`press.fired`, i.e. playing since 400 ms), the event is cancelable and one finger is down. The browser then neither pans nor cancels the pointer, so the pass runs until the finger lifts, a second finger lands, or a real `pointercancel`, blur, `pagehide`, `pageswap` or hidden tab arrives. Before 400 ms nothing is cancelled: a swipe that starts on a card scrolls the page as before, and `PRESS_SLOP` stays 10 px (a ±6 px jitter, at most 7.8 px from the landing point, already started the hold on c500e6c7, so there was no case for a larger tolerance). Release, the swallowed release click, tap, reduced motion, Save-Data, mouse, keyboard and wheel are unchanged. The header comment says so; no CSS change.
+- Cache label: `exploded.js?v=hold-20261203` in `index.html` and `case-study.html` (the only pages that load it); `home-20261120.css` keeps `?v=hover-20261203`.
+- Trade-offs (agent decisions): a finger that has not passed the browser's slop by 400 ms and then drags slowly is now a hold, and the page stays still under it until the finger lifts (emulation: slow drags of 1 px per 25 or 50 ms for 60 px played and scrolled 0 px; c500e6c7 scrolled 45 px). A touch that starts on a card now passes through a blocking touch listener, so the browser waits for the main thread before it scrolls such a touch (cost not measured; headless only). The listener is per card rather than on window: window and document touch listeners are passive by default, and a page-wide blocking listener would tax every scroll; on iOS Safari a `preventDefault` from a non-passive listener that is already there when the touch begins is expected to be the dependable route (expected, not run).
+
+### Tests
+
+- `tools/hero-tests/card-preview.test.cjs`: three phone sub-tests. (1) Once a hold plays, a drift of 30 px up, about 16 px diagonally, or a creep of 1 px per 40 ms for 30 px keeps it playing and advancing, with no `pointercancel` and 0 px of page scroll; release returns to the cover and opens nothing. Fails on c500e6c7 ("30 px up over 320 ms: no pointercancel", 1 !== 0), passes on the fix. (2) A swipe that starts on a card after 0, 150 or 300 ms scrolls the page more than 150 px, plays nothing and cancels no touchmove. (3) A ±6 px jitter in the first 400 ms still starts the hold. (2) and (3) also pass on c500e6c7: they guard against a regression, they do not show the bug.
+- `tools/room-tests/card-preview.test.mjs`: pins one touchmove listener, one `passive: false`, three `preventDefault()` sites, the exact guard and the pre-start `PRESS_SLOP` check; every multi-line regex now accepts `\r?\n` (with a CRLF `exploded.js` the c500e6c7 file failed 2 of 6, the new one passes 6 of 6). `tools/room-tests/home-catalogue.test.mjs`: the cache-label pin.
+- Counts: see `fix-record.json` (`tests`): readability 22, room-tests 259, hero-tests 74 (71 + 3, 0 skipped, `PLAYWRIGHT_MODULE` set), engine 46, `node --check` on the 4 changed JS files.
+
+### Measured on the fix (390x844 CDP touch, `?draw=off`, one Windows machine)
+
+- Hold, then drift after the pass started: 5, 15 and 30 px (up or down) kept playing to frame 93-95 and the page moved 0 px; a 40 px creep at 1 px per 50 ms from the touch reached frame 101, 0 px.
+- ±6 px jitter in the first 400 ms: started and played (frame 45-46 by 1.5 s).
+- Vertical swipes starting on a card: about 2500, 1250, 600 and 250 px/s scrolled 903, 288, 210 and 148 px, played nothing, cancelled no touchmove (c500e6c7: 760, 272, 211, 147 px). A swipe after a 300 ms rest scrolled 307 px and played nothing; it requested 7 frames (the 200 ms warm-up, as before).
+- Tap: opens the project, 0 frames. Hold with a 30 px drift, release, then a tap: the release opened nothing, the tap opened the project. Two fingers: the second finger ended the hold; nothing cancelled after that, nothing opened. Reduced motion and Save-Data: a hold with a 30 px drift played nothing, loaded nothing, and the page scrolled 15 px with the finger. 1440: a mouse rest played steering; 10 wheel notches scrolled 1000 px, 0 cancelled, 0 frames.
+
+### Not tested
+
+Real fingers on any phone (Android Chrome and iOS Safari slop, long-press menus, whether the release still makes a click). In particular, Chrome's emulation delivered no touchmove within its 15 px slop, so no run had small moves that went through uncancelled before 400 ms followed by cancelled ones after; if a real phone browser delivers those early moves, that sequence is the owner's case and it is unproven. Safari at all (iOS `touch-action` support is partial, so the fix relies on the touchmove cancel, expected to work there, not run); Firefox; Windows touch screens and pens; scroll-start latency for touches that start on a card while the main thread is busy; screen readers; slow networks and CPU throttling.
+
 ## Homepage cards play on a mouse rest or a press-and-hold · 2026-12-03
 
 Commit: this entry's own commit, parent 1b377129. The entry was written before the commit, so it cannot name its own hash. The owner's words (2026-12-03), in English: make the homepage animation play on a mouse rest or a finger long-press, so that scrolling down feels better. That one sentence is the whole request. Every specific below (the timings, what plays when, what was kept or removed, the tests) is an agent decision (the implementer, the independent verifier and the main loop), not the owner's; the owner can change any of them. This entry was written before the push, so it holds no live result.

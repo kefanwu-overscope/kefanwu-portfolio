@@ -1,6 +1,7 @@
 // hover-20261203, homepage project previews (exploded.js) in Chrome: a card's model animation plays while a
 // mouse rests on it or a finger presses and holds its picture; the wheel and a vertical touch always scroll
-// the page, and no card ever takes them.
+// the page, and no card ever takes them. (hold-20261203: the one exception is a touch whose hold is already
+// playing: the finger may then drift and the page does not move under it.)
 //
 //   node --test tools/hero-tests/card-preview.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
@@ -665,6 +666,100 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
       const l2 = await log(page);
       assert.equal(Object.values(l2.cards).reduce((n, x) => n + x.playing, 0), 0, "no card played");
       assert.equal(frames.length, 0);
+      await cdp.detach();
+      assert.deepEqual(errors, []);
+      await ctx.close();
+    });
+
+    // hold-20261203: the owner, on a real phone, "有个问题，在手机端手指轻微移动动画就会中断". Once a hold plays, Chrome's
+    // phone emulation took a drift past its own 15 px touch slop for a pan: pointercancel, the pass ended and the
+    // page scrolled under the finger. The card now cancels that touch's touchmove while its hold plays.
+    const cancels = (page) => page.evaluate(() => { window.__hc = { cancels: 0, prevented: 0, moves: 0 };
+      addEventListener("pointercancel", (e) => { if (e.pointerType === "touch") window.__hc.cancels += 1; }, { capture: true });
+      addEventListener("touchmove", (e) => { window.__hc.moves += 1; if (e.defaultPrevented) window.__hc.prevented += 1; }, { passive: true }); });
+    const hc = (page) => page.evaluate(() => window.__hc);
+
+    await sub(t, "phone (hold-20261203): once a hold plays, a drifting finger (30 px, 16 px, a slow creep) keeps it playing and the page does not scroll", async () => {
+      const { ctx, page, errors } = await open(browser, base, PHONE);
+      const cdp = await ctx.newCDPSession(page);
+      for (const [label, key, moves] of [
+        ["30 px up over 320 ms", "steering", Array.from({ length: 20 }, (_, i) => [0, -1.5 * (i + 1), 16])],
+        ["16 px diagonally over 320 ms", "brakeSim", Array.from({ length: 20 }, (_, i) => [0.56 * (i + 1), 0.56 * (i + 1), 16])],
+        ["a slow creep down, 1 px every 40 ms for 30 px", "aura", Array.from({ length: 30 }, (_, i) => [0, i + 1, 40])],
+      ]) {
+        await centre(page, key);
+        await cancels(page);
+        const c = await card(page, key);
+        const url = page.url();
+        await touch(cdp, "touchStart", c.x, c.y);
+        await playingNow(page, key, 8000);
+        await sleep(250);
+        const y0 = await page.evaluate(() => scrollY);
+        for (const [dx, dy, wait] of moves) { await sleep(wait); await touch(cdp, "touchMove", c.x + dx, c.y + dy); }
+        const drifted = await card(page, key);
+        await sleep(500);
+        const held = await card(page, key);
+        const y1 = await page.evaluate(() => scrollY);
+        const h = await hc(page);
+        assert.equal(h.cancels, 0, `${label}: no pointercancel`);
+        assert.equal(y1 - y0, 0, `${label}: the page did not scroll under the held finger`);
+        assert.deepEqual([held.shown, held.playing, held.owner, held.pressing], [true, true, "press", true], `${label}: still playing for the hold`);
+        assert.ok(held.index > drifted.index || held.progress === 1, `${label}: the pass kept advancing after the drift (${drifted.index} -> ${held.index})`);
+        await touch(cdp, "touchEnd");
+        await sleep(700);
+        const after = await card(page, key);
+        assert.equal(page.url(), url, `${label}: releasing opened nothing`);
+        assert.deepEqual([after.shown, after.playing, after.progress], [false, false, 0], `${label}: back to the cover on release`);
+      }
+      await cdp.detach();
+      assert.deepEqual(errors, []);
+      await ctx.close();
+    });
+
+    await sub(t, "phone (hold-20261203): a swipe that starts on a card before the hold plays still scrolls the page and plays nothing; no touchmove is cancelled", async () => {
+      const { ctx, page, errors } = await open(browser, base, PHONE);
+      const cdp = await ctx.newCDPSession(page);
+      // A finger that rests 0, 150 and 300 ms on the picture (the last inside the frame warm-up), then swipes up.
+      for (const [rest, key] of [[0, "scanner"], [150, "javelin"], [300, "materialTest"]]) {
+        await centre(page, key);
+        await cancels(page);
+        await resetLog(page);
+        const c = await card(page, key);
+        const y0 = await page.evaluate(() => scrollY);
+        await touch(cdp, "touchStart", c.x, c.y + 60);
+        if (rest) await sleep(rest);
+        for (let i = 1; i <= 12; i += 1) { await sleep(16); await touch(cdp, "touchMove", c.x, c.y + 60 - i * 20); }
+        await touch(cdp, "touchEnd");
+        await settleScroll(page);
+        const y1 = await page.evaluate(() => scrollY);
+        const l = await log(page), h = await hc(page);
+        assert.ok(y1 - y0 > 150, `rest ${rest} ms: the swipe scrolled the page (${y1 - y0} px)`);
+        assert.equal(Object.values(l.cards).reduce((n, x) => n + x.playing, 0), 0, `rest ${rest} ms: no card played`);
+        assert.equal(h.prevented, 0, `rest ${rest} ms: no touchmove was cancelled`);
+        assert.ok(page.url().includes("index.html"), `rest ${rest} ms: not a tap`);
+      }
+      await cdp.detach();
+      assert.deepEqual(errors, []);
+      await ctx.close();
+    });
+
+    await sub(t, "phone (hold-20261203): a finger that jitters a few px (up to 6 px each way) before the hold plays still starts it", async () => {
+      const { ctx, page, errors } = await open(browser, base, PHONE);
+      await centre(page, "seat");
+      const cdp = await ctx.newCDPSession(page);
+      const c = await card(page, "seat");
+      const jitter = [[3, -2], [-4, 5], [6, 1], [-2, -6], [5, 4], [-6, -3], [1, 6], [4, -5], [-5, 2], [2, -1], [0, 3], [-3, 0], [1, 1]];
+      await touch(cdp, "touchStart", c.x, c.y);
+      for (const [dx, dy] of jitter) { await sleep(30); await touch(cdp, "touchMove", c.x + dx, c.y + dy); }
+      await playingNow(page, "seat", 8000);
+      await sleep(400);
+      const s = await card(page, "seat");
+      assert.deepEqual([s.playing, s.owner], [true, "press"], "the jittery hold plays");
+      await touch(cdp, "touchEnd");
+      await sleep(700);
+      const after = await card(page, "seat");
+      assert.deepEqual([after.shown, after.playing, after.progress], [false, false, 0], "back to the cover on release");
+      assert.ok(page.url().includes("index.html"), "releasing opened nothing");
       await cdp.detach();
       assert.deepEqual(errors, []);
       await ctx.close();

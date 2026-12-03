@@ -1,6 +1,7 @@
 // hover-20261203: the homepage cards' model animations play on a mouse rest or a finger press-and-hold
-// (exploded.js), and no card ever takes the wheel or a touch scroll. Source-level pins; the behaviour itself is
-// exercised in Chrome by tools/hero-tests/card-preview.test.cjs.
+// (exploded.js), and no card ever takes the wheel or a touch scroll, except a touch whose hold is already
+// playing (hold-20261203). Source-level pins; the behaviour itself is exercised in Chrome by
+// tools/hero-tests/card-preview.test.cjs. (Line ends: the regexes accept LF or CRLF, so a CRLF checkout passes.)
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -13,15 +14,21 @@ const constant = (name) => {
   return m[1].split(' * ').reduce((a, b) => a * Number(b), 1);
 };
 
-test('No card takes the wheel: exploded.js has no wheel listener and nothing non-passive on touch', () => {
+test('No card takes the wheel; the only non-passive listener is the touchmove a playing hold cancels', () => {
   assert.doesNotMatch(source, /addEventListener\(\s*["']wheel["']/, 'no wheel listener anywhere');
   assert.doesNotMatch(source, /onWheel|WHEEL_DISTANCE|wheelStream|deltaY/, 'the wheel scrubbing is gone');
-  assert.doesNotMatch(source, /passive:\s*false/, 'no listener that could hold a scroll');
-  assert.doesNotMatch(source, /addEventListener\(\s*["']touch(start|move)["']/, 'pointer events only; no touchstart or touchmove listener');
-  // The only preventDefault calls: the context menu, drag and selection during a press, and the click a released hold makes.
+  assert.doesNotMatch(source, /addEventListener\(\s*["']touchstart["']/, 'no touchstart listener');
+  // hold-20261203: one touchmove listener per homepage card, non-passive, cancelling only a playing hold's single-finger move.
+  assert.equal([...source.matchAll(/addEventListener\(\s*["']touchmove["']/g)].length, 1, 'one touchmove listener');
+  assert.equal([...source.matchAll(/passive:\s*false/g)].length, 1, 'one non-passive listener');
+  assert.match(source, /card\.addEventListener\("touchmove", \(event\) => \{\r?\n\s+if \(press && press\.fired && press\.state === state && event\.cancelable && event\.touches\.length === 1\) event\.preventDefault\(\);\r?\n\s+\}, \{ passive: false \}\);/);
+  // The only preventDefault calls: the context menu, drag and selection during a press, the click a released hold
+  // makes, and a playing hold's touchmove.
   const prevented = [...source.matchAll(/preventDefault\(\)/g)].length;
-  assert.equal(prevented, 2, `two preventDefault sites (found ${prevented})`);
+  assert.equal(prevented, 3, `three preventDefault sites (found ${prevented})`);
   assert.match(source, /for \(const type of \["contextmenu", "dragstart", "selectstart"\]\)/);
+  // Before the hold plays, a move past PRESS_SLOP still ends the press (a swipe scrolls).
+  assert.match(source, /if \(press && event\.pointerId === press\.id && !press\.fired\r?\n\s+&& Math\.hypot\(event\.clientX - press\.x, event\.clientY - press\.y\) > PRESS_SLOP\) endPress\(event, "move"\);/);
 });
 
 test('Rest and press timings stay in their chosen ranges', () => {
@@ -40,12 +47,12 @@ test('Rest and press timings stay in their chosen ranges', () => {
 
 test('A mouse rest waits out the scroll rest; keyboard focus keeps the play; the cursor is forgotten on pagehide and hidden', () => {
   const dwell = source.slice(source.indexOf('  function startDwell('), source.indexOf('  function cancelDwell('));
-  assert.match(dwell, /const quiet = performance\.now\(\) - lastScrollTime;\n\s+if \(quiet < SCROLL_REST_MS\) \{ state\.dwellTimer = setTimeout\(fire, SCROLL_REST_MS - quiet\); return; \}/);
+  assert.match(dwell, /const quiet = performance\.now\(\) - lastScrollTime;\r?\n\s+if \(quiet < SCROLL_REST_MS\) \{ state\.dwellTimer = setTimeout\(fire, SCROLL_REST_MS - quiet\); return; \}/);
   const rest = source.slice(source.indexOf('  function restAfterScroll('), source.indexOf('  // ---- touch press-and-hold'));
   assert.match(rest, /active\.owner === "focus"/);
   assert.match(rest, /other\.dwellHow === "focus"/);
-  assert.match(source, /const forgetPointer = \(\) => \{\n\s+pointerClient = null;\n\s+if \(restTimer\) clearTimeout\(restTimer\);\n\s+restTimer = 0;/);
-  assert.match(source, /addEventListener\("pagehide", \(\) => \{\n\s+endPress\(null, "pagehide"\);\n\s+forgetPointer\(\);/);
+  assert.match(source, /const forgetPointer = \(\) => \{\r?\n\s+pointerClient = null;\r?\n\s+if \(restTimer\) clearTimeout\(restTimer\);\r?\n\s+restTimer = 0;/);
+  assert.match(source, /addEventListener\("pagehide", \(\) => \{\r?\n\s+endPress\(null, "pagehide"\);\r?\n\s+forgetPointer\(\);/);
   assert.match(source, /if \(document\.hidden\) \{ endPress\(null, "hidden"\); forgetPointer\(\);/);
 });
 
@@ -74,10 +81,10 @@ test('Detail pages keep their scroll-driven seek: the external branch returns be
   const external = setup.indexOf('if (state.external) {');
   const ret = setup.indexOf('return;', external);
   assert.ok(external > 0 && ret > external);
-  for (const homepageOnly of ['"pointerenter"', '"pointerleave"', 'startDwell', 'state.link?.addEventListener']) {
+  for (const homepageOnly of ['"pointerenter"', '"pointerleave"', '"touchmove"', 'startDwell', 'state.link?.addEventListener']) {
     assert.ok(setup.indexOf(homepageOnly) > ret, `${homepageOnly} comes after the external return`);
   }
-  assert.match(setup, /activate\(state, 'scroll'\);\n\s+if \(active === state\) setProgress\(state, value\);/);
+  assert.match(setup, /activate\(state, 'scroll'\);\r?\n\s+if \(active === state\) setProgress\(state, value\);/);
   // Leaving the homepage puts its cards (never a detail host) back on the cover before the view-transition snapshot.
-  assert.match(source, /addEventListener\("pageswap", \(\) => \{\n\s+endPress\(null, "pageswap"\);\n\s+states\.forEach\(\(state\) => \{ if \(!state\.external\) resetState\(state, true\); \}\);/);
+  assert.match(source, /addEventListener\("pageswap", \(\) => \{\r?\n\s+endPress\(null, "pageswap"\);\r?\n\s+states\.forEach\(\(state\) => \{ if \(!state\.external\) resetState\(state, true\); \}\);/);
 });

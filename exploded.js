@@ -1,7 +1,8 @@
 /* On-demand, offline-rendered project previews. No video or WebGL runtime.
  *
  * Homepage cards (hover-20261203): a card's preview plays by itself while the visitor rests on it, and the
- * page always scrolls. Nothing here listens to the wheel; no card ever holds a scroll.
+ * page always scrolls. Nothing here listens to the wheel. The one scroll a card holds is a touch whose hold
+ * has already started playing (hold-20261203, below); every other touch, wheel and key scroll is the page's.
  * - Mouse or pen: a pointer that has rested on a card for DWELL_MS (within REST_RADIUS px of where it
  *   stopped) plays it. A still cursor that a scroll brought onto a card plays it once the page has had no
  *   scroll event for SCROLL_REST_MS. A scroll restarts any pending rest, and no rest completes until the page
@@ -11,10 +12,14 @@
  *   focus keeps it when the focus's own scroll brings another card under a parked cursor. The cursor's
  *   position is forgotten when the page is hidden or left (it is not known again until the mouse moves).
  * - Touch: a press on the card's picture held for PRESS_MS within PRESS_SLOP px plays it (its frames are
- *   requested from PRESS_WARM_MS). A finger that moves first, or that the browser takes for a scroll
- *   (pointercancel), cancels it. Releasing returns to the cover and swallows the click that release makes; a
- *   tap (released sooner) opens the project as before. While a finger is down on the picture the card
- *   suppresses the link callout, selection, drag and context menu (is-explode-pressing, home-20261120.css).
+ *   requested from PRESS_WARM_MS). Before PRESS_MS, a finger that moves PRESS_SLOP px, or that the browser
+ *   takes for a scroll (pointercancel), cancels it, so a swipe over a card scrolls the page. Once the hold
+ *   plays, the finger may drift: the card cancels that touch's touchmove (its own non-passive listener), so
+ *   the browser does not pan or cancel the pointer (seen in Chrome's phone emulation; Safari not run), and the
+ *   pass runs until the finger lifts, a second finger lands or a real pointercancel arrives (hold-20261203).
+ *   Releasing returns to the cover and swallows the click that release makes; a tap (released sooner) opens
+ *   the project as before. While a finger is down on the picture the card suppresses the link callout,
+ *   selection, drag and context menu (is-explode-pressing, home-20261120.css).
  * - Keyboard: visible focus on a card's link plays it after DWELL_MS; Enter still opens it. The slider stays
  *   the manual control (drag, arrow keys) and never autoplays while it has focus.
  * - A pass runs PLAY_FPS frames a second from the current pose to the last, where it holds. It starts once
@@ -52,7 +57,8 @@
   // longer than the quiet gaps between wheel notches at a steady scroll.
   const SCROLL_REST_MS = 600;
   // Press-and-hold on touch. Ordinary taps end well before PRESS_MS; a finger that moves PRESS_SLOP px first
-  // is a scroll. Frames are requested from PRESS_WARM_MS so the pass can start sooner.
+  // is a scroll. Frames are requested from PRESS_WARM_MS so the pass can start sooner. After PRESS_MS no
+  // movement ends the hold (hold-20261203).
   const PRESS_MS = 400;
   const PRESS_WARM_MS = 200;
   const PRESS_SLOP = 10;
@@ -1002,6 +1008,15 @@
       state.pointerInside = false;
       resetState(state);
     });
+    // hold-20261203: a finger that drifts once its hold plays must not become a pan. Chrome cancels the pointer
+    // (pointercancel) when it starts a pan past its touch slop, which ended the pass. Only a cancelled touchmove
+    // stops that pan mid-gesture (touch-action is read at touchstart). The listener is non-passive and already
+    // there when the touch begins (one per card, registered here), the route expected to work on iOS Safari too
+    // (expected, not run: only Chrome's phone emulation was tested).
+    // It cancels nothing before the hold plays, so a swipe that starts on a card still scrolls the page.
+    card.addEventListener("touchmove", (event) => {
+      if (press && press.fired && press.state === state && event.cancelable && event.touches.length === 1) event.preventDefault();
+    }, { passive: false });
     state.link?.addEventListener("focus", () => {
       let keyboard = true;
       try { keyboard = state.link.matches(":focus-visible"); } catch { /* no :focus-visible: treat focus as keyboard focus */ }

@@ -88,13 +88,14 @@ test('First screen: imprint under the name, projects first, no bottom row', () =
 });
 
 test('Cache labels: the homepage requests each changed file with its release label', () => {
-  // refresh-20261120 (B1/B2/B4); hover-20261203: the cards play on a rest or a press-and-hold (exploded.js, home-20261120.css).
+  // refresh-20261120 (B1/B2/B4); hover-20261203: the cards play on a rest or a press-and-hold (exploded.js, home-20261120.css);
+  // hold-20261203: a hold that plays survives a drifting finger (exploded.js).
   for (const ref of ['site-tokens-20261120.css?v=refresh-20261120', 'home-20261120.css?v=hover-20261203', 'script.js?v=refresh-20261120',
-    'card-drawing-20261027.js?v=refresh-20261120', 'exploded.js?v=hover-20261203']) {
+    'card-drawing-20261027.js?v=refresh-20261120', 'exploded.js?v=hold-20261203']) {
     assert.ok(html.includes(ref), ref);
   }
   // exploded.js is shared with the case page, which must request the same build.
-  assert.ok(readFileSync(new URL('../../case-study.html', import.meta.url), 'utf8').includes('exploded.js?v=hover-20261203'), 'case-study.html exploded.js');
+  assert.ok(readFileSync(new URL('../../case-study.html', import.meta.url), 'utf8').includes('exploded.js?v=hold-20261203'), 'case-study.html exploded.js');
   const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1].split('?')[0]);
   assert.deepEqual(links.slice(-3), ['white-home-20261011.css', 'site-tokens-20261120.css', 'home-20261120.css'], 'the overlays load after the white homepage sheet');
   const cardDrawing = readFileSync(new URL('../../card-drawing-20261027.js', import.meta.url), 'utf8');
