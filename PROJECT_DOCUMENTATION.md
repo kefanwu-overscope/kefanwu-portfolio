@@ -1,5 +1,21 @@
 # Portfolio Website Project Documentation
 
+## Steering detail pages: a self-running model tour · 2026-12-03
+
+Steering's two detail pages (`case-study.html` and `project-3d.html`) no longer
+open on the scroll-pinned motion story. After the arrival drawing the live model
+runs a nine-beat tour (45.0 s) in the first screen: camera moves, then holds;
+the wheel turns the column only while the camera is still; captions use the
+page's own words. The Analysis beat shows the lower shaft's displacement field
+from the 2026-12-03 SolidWorks Simulation rerun at 100 N·m, with the numbers the
+owner chose (factor of safety 2.1, 0.0842 mm); the caption places the 2.1 on the
+shaft section. The tour ends
+on frame 0 and does not loop. It poses the model with an ideal rig (±45°); the
+Studio exhibit and the homepage frames keep the ±90° illustrative rig.
+`?story=classic` keeps the old story; the other 15 projects are unchanged.
+Provenance: tools/model-tour/README.md; current notes: AGENT_HANDOFF.md
+(2026-12-03); evidence: ../releases/model-tour-20261203/.
+
 ## Continuous original-photo hardware detail · 2026-10-13
 
 The rear-detail fix replaces active per-part tracing with two overlapping,

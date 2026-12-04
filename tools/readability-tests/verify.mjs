@@ -286,6 +286,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
   assert.deepEqual(JSON.parse(await read('assets/editorial/animation-covers.json')), JSON.parse(git('cat-file', 'blob', `${baseline}:assets/editorial/animation-covers.json`)));
   const changed = git('diff', '--no-ext-diff', '--name-only', '-z', baseline, '--', 'models', 'assets').split('\0').filter(Boolean);
   const presentationAssets = name => name.startsWith('assets/exploded/white-20261011/') ||
+    // 2026-12-03 steering model tour: the lower shaft's FEA displacement field (new dated folder).
+    name.startsWith('assets/model-tour/steering-fea-20261203/') ||
     name.startsWith('assets/editorial/white-20261011/') ||
     ['assets/hero-fsae-20261013/subject-mask.svg', 'assets/hero-fsae-20261013/provenance.json'].includes(name) ||
     ['assets/hero-fsae-context-20261013/context-mask.svg', 'assets/hero-fsae-context-20261013/provenance.json'].includes(name) ||

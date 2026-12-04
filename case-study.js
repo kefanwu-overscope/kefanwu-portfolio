@@ -76,6 +76,24 @@
 
   const project = projects[key];
   const liveModel = studioMode || key === 'steering';
+  // The steering model tour replaces the pinned scroll story; ?story=classic keeps it (QA).
+  const tourKey = key === 'steering' && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
+  // The tour runs the live model only where it can: WebGL 2, streamed gzip, no data saver,
+  // at least 2 GB where the browser reports memory. The probe context is released at once.
+  const tourLive = (() => {
+    if (!tourKey) return false;
+    try {
+      const nav = typeof navigator === 'undefined' ? undefined : navigator;
+      if (nav?.connection?.saveData === true) return false;
+      if (typeof nav?.deviceMemory === 'number' && nav.deviceMemory < 2) return false;
+      if (typeof DecompressionStream !== 'function') return false;
+      const probe = document.createElement('canvas');
+      const gl = typeof probe.getContext === 'function' ? probe.getContext('webgl2') : null;
+      if (!gl) return false;
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return true;
+    } catch { return false; }
+  })();
   // "Drawn, then built": a stage's first arrival is drawn from line layers
   // registered on its cover (project-motion-arrival.js); a live model waits behind
   // the drawing. The stage is marked in the markup, so the cover is an 18% grey
@@ -339,8 +357,83 @@
     </section>`;
   }
 
+  // Steering's first screen is its model tour (project-model-tour-20261203.js): the title,
+  // the stage and the three facts share it, and the tour plays once the arrival drawing has
+  // built the model. ?story=classic keeps the pinned scroll story (a QA switch). Without
+  // WebGL 2, with data saver on or on a device reporting under 2 GB, the same stage shows
+  // the cover and the tour's steps as text, and the model is never requested.
+  function tourFirstScreen() {
+    const live = tourLive;
+    return `<div class="case-tour-first">
+    <section class="case-hero case-tour-hero" aria-labelledby="case-title">
+      <p class="hero-kicker eyebrow"><span class="case-number">Case ${escape(editorial.number)} / ${number(availableKeys.length)}</span><span>${escape(editorial.label)}</span></p>
+      <div class="hero-heading">
+        <h1 id="case-title">${escape(editorial.title)}</h1>
+        <div class="hero-deck"><h2>${escape(editorial.deck)}</h2><p>${escape(editorial.description)}</p></div>
+      </div>
+      <dl class="case-summary" aria-label="Case study in 30 seconds">${editorial.summary.map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>
+      <nav class="case-reading-actions" aria-label="Choose how to explore this project">
+        <a class="reading-primary" href="${engineering ? '#brief' : `#${escape(chapters[0].id)}`}">${jumpLabel('Read case study', 'Case study')} <span aria-hidden="true">↓</span></a>
+        ${engineering?.checks?.length ? `<a href="#verification">${jumpLabel('View results', 'Results')} <span aria-hidden="true">↓</span></a>` : ''}
+        <a href="#motion">${jumpLabel('Explore model', 'Model')} <span aria-hidden="true">↓</span></a>
+      </nav>
+    </section>
+    <section class="case-tour" id="motion" aria-labelledby="tour-title" data-motion-project="${escape(key)}" data-tour="steering-20261203">
+      <h2 id="tour-title" class="sr-only">${escape(project.title)}, in motion</h2>
+      <div class="tour-frame">
+        <div class="tour-stage">
+          <div class="case-animation-host" data-motion-live="true" data-tour="steering-20261203" data-tour-mode="${live ? 'live' : 'static'}" data-project="${escape(key)}" data-preview-title="${escape(project.title)}" role="group" aria-labelledby="tour-title" aria-describedby="tour-instructions">
+            <div class="card-media"${drawArrival ? ' data-arrival="pending"' : ''}><img src="${escape(cover.src)}"${cover.srcset ? ` srcset="${escape(cover.srcset)}" sizes="(max-width: 700px) 100vw, min(100vw, 1440px)"` : ''} alt="${escape(cover.alt || project.title)}" width="${cover.width || 1800}" height="${cover.height || 1200}" loading="eager" decoding="async" fetchpriority="high"></div>
+          </div>
+        </div>
+        <div class="tour-caption" aria-hidden="true"></div>
+        <svg class="tour-overlay" aria-hidden="true" focusable="false"></svg>
+      </div>
+      <div class="tour-controls" role="group" aria-label="Model tour"></div>
+      <p id="tour-instructions" class="sr-only">${live ? 'A self-running tour of the steering model in nine steps.' : 'The nine steps of the steering model are listed below.'}</p>
+      <ol class="tour-beats" aria-label="The tour, step by step"></ol>
+    </section>
+    </div>`;
+  }
+
+  // Sizes the tour's stage so the title, the stage, its controls and the three facts fill
+  // the first screen, then frames the cover (and its arrival drawing) in it: the model's
+  // footprint in the 3:2 cover is scaled to fill the stage calmly. The live camera's frame 0
+  // reproduces this transform (data-tour-fit), so drawing, cover and model register. Runs
+  // before the first paint (render is held for this page's deferred scripts) and on resize.
+  // Same formula as homeFit() in project-model-tour-20261203.js (checked by its test).
+  const TOUR_FOOTPRINT = { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 };
+  function tourHomeFit(width, height, footprint = TOUR_FOOTPRINT, fill = 0.86, maxScale = 1.6, aspect = 1.5) {
+    if (!(width > 0) || !(height > 0)) return { s: 1, tx: 0, ty: 0 };
+    const frameHeight = Math.min(width / aspect, height), frameWidth = frameHeight * aspect;
+    const left = (width - frameWidth) / 2, top = (height - frameHeight) / 2;
+    const boxW = (footprint.x1 - footprint.x0) * frameWidth, boxH = (footprint.y1 - footprint.y0) * frameHeight;
+    const s = Math.max(1, Math.min(maxScale, fill * height / boxH, 0.9 * width / boxW));
+    const cx = left + (footprint.x0 + footprint.x1) / 2 * frameWidth, cy = top + (footprint.y0 + footprint.y1) / 2 * frameHeight;
+    const round = (value) => Math.round(value * 100) / 100;
+    return { s: Math.round(s * 1e4) / 1e4, tx: round(width / 2 - s * cx), ty: round(height / 2 - s * cy) };
+  }
+  function layoutTour() {
+    const first = root.querySelector('.case-tour-first'), stage = first?.querySelector('.tour-stage');
+    if (!stage || typeof stage.getBoundingClientRect !== 'function') return;
+    try {
+      const facts = first.querySelector('.case-summary');
+      const narrow = innerWidth < 900 || innerWidth / innerHeight <= .8;
+      const [low, high] = narrow ? [250, 520] : [340, 780];
+      const before = stage.getBoundingClientRect().height;
+      const bottom = facts.getBoundingClientRect().bottom + (window.scrollY || 0);
+      const height = Math.round(Math.max(low, Math.min(high, before + (innerHeight - (narrow ? 10 : 14)) - bottom)));
+      first.style.setProperty('--tour-stage-h', `${height}px`);
+      const box = stage.getBoundingClientRect();
+      const fit = tourHomeFit(box.width, box.height);
+      stage.style.setProperty('--tour-fit', `translate(${fit.tx}px, ${fit.ty}px) scale(${fit.s})`);
+      stage.dataset.tourFit = `${fit.s} ${fit.tx} ${fit.ty}`;
+      window.dispatchEvent(new CustomEvent('case-tour-layout'));
+    } catch (error) { console.warn('[case-tour] Layout unavailable.', error); }
+  }
+
   root.innerHTML = `<article>
-    <section class="case-hero wrap" aria-labelledby="case-title">
+    ${tourKey ? tourFirstScreen() : `<section class="case-hero wrap" aria-labelledby="case-title">
       <p class="hero-kicker eyebrow"><span class="case-number">Case ${escape(editorial.number)} / ${number(availableKeys.length)}</span><span>${escape(editorial.label)}</span></p>
       <div class="hero-heading">
         <h1 id="case-title">${escape(editorial.title)}</h1>
@@ -367,7 +460,7 @@
       </div>
       <p class="motion-scroll-cue" aria-hidden="true">Scroll to explore <span>↓</span></p>
       <div class="motion-story-footer"><p id="preview-instructions" class="sr-only">${previewInstructions}</p><div class="motion-step-buttons" role="group" aria-label="Animation stages"></div><div class="motion-story-timeline"><label class="sr-only" for="motion-story-progress">Animation progress</label><input type="range" id="motion-story-progress" min="0" max="1000" step="1" value="0" aria-describedby="preview-instructions"><output for="motion-story-progress">0%</output></div><div class="preview-links">${liveModel ? '<button type="button" class="text-link motion-explore" aria-pressed="false">Explore freely</button>' : `<a class="text-link" href="${studioURL}">Explore in 3D</a>`}</div></div>
-      </div></section>
+      </div></section>`}
     <nav class="chapter-nav" aria-label="Case study sections"><div class="chapter-nav-inner wrap">
       <a href="#motion">Motion</a>${engineering ? '<a href="#brief">Brief</a>' : ''}${editorial.chapters.map((chapter, index) => `<a href="#${escape(chapter.id)}"><span class="mono">${number(index + 1)}</span>${escape(chapter.label)}</a>`).join('')}
       ${engineering?.checks?.length ? '<a href="#verification">Evidence review</a>' : ''}
@@ -400,6 +493,19 @@
     </div></section>
   </article>`;
   resolveCover().then(refineCover);
+  if (tourKey) {
+    layoutTour();
+    let frame = 0, width = innerWidth, height = innerHeight;
+    // A phone's address bar changes the height as it scrolls: only a width change or a
+    // large height change (rotation, a resized window) re-lays the first screen.
+    window.addEventListener('resize', () => {
+      if (innerWidth === width && Math.abs(innerHeight - height) < 140) return;
+      width = innerWidth; height = innerHeight;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(layoutTour);
+    });
+    import('./project-model-tour-20261203.js').catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
+  }
   if (drawArrival) {
     const host = root.querySelector('.case-animation-host');
     try { holdForDrawing(host); } catch (error) { dropArrival(host, error); }

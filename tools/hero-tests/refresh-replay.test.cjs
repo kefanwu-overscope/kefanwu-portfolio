@@ -434,7 +434,9 @@ test("every refresh plays", { skip: !chromium && "Playwright not found (set PLAY
         await page.evaluate(() => document.querySelector('.case-reading-actions a.reading-primary').click());
         await sleep(1200);
         assert.equal(new URL(page.url()).hash, "#brief");
-        assert.ok(await page.evaluate(() => scrollY) > 900, `${file}: the button reaches its chapter`);
+        // model-tour 2026-12-03: steering's stage is now in the first screen (no 3.5k px pinned story above
+        // the brief), so the check is that the brief stands at the top of the window, not a scroll depth.
+        assert.ok(await page.evaluate(() => scrollY > 300 && Math.abs(document.getElementById("brief").getBoundingClientRect().top - 140) < 60), `${file}: the button reaches its chapter`);
         await page.reload({ waitUntil: "load" });
         await arrivalSettled(page);
         const chapter = await arrival(page);

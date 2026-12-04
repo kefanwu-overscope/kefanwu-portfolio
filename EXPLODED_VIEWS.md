@@ -1,5 +1,15 @@
 # Project animations, starting covers and progressive loading · 2026-09-13
 
+## Steering detail pages use a model tour, not the scroll preview · 2026-12-03
+
+On steering's two detail pages the live model now plays a self-running tour in
+the first screen instead of the scroll-driven story; `?story=classic` keeps the
+old one. The homepage card frames and the 3D Studio exhibit are unchanged and
+still follow neutral → −90° → neutral (the illustrative ±90° rig); the tour uses
+its own ideal rig within ±45°, checked by tools/model-tour/clearance.cjs (0 new
+contacts over 1,801 poses). Details: AGENT_HANDOFF.md (2026-12-03) and
+tools/model-tour/README.md.
+
 ## Shared neutral backgrounds and conforming carbon layup · 2026-09-15
 
 The current presentation revision is `neutral-20260915`, based on published

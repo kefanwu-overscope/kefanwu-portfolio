@@ -283,6 +283,10 @@ export function createStudioInspector({
   // Optional pass drawn over each finished frame (the line-layer renderers).
   // Returning true asks for one more frame. Absent, nothing changes.
   afterRender = null,
+  // Optional director (a scripted model tour, project-model-tour-render-20261203.js):
+  // called before each frame is drawn, it may pose the nodes and the camera. Returning
+  // true draws this frame and asks for the next. Absent, nothing changes.
+  beforeRender = null,
   manifestUrl,
   quality = 'auto',
   transparentBackground = false,
@@ -561,7 +565,11 @@ export function createStudioInspector({
     }
     const moving = controls.update();
     let again = false;
-    if (dirty || moving || playing) {
+    // An opt-in director (the detail-page model tour) returns true to draw this frame, or
+    // 'tick' to keep the loop running without a WebGL frame (its page layers still move).
+    const directive = beforeRender && resource && !holdDraw?.() ? beforeRender({ renderer, scene, camera, controls, nodes: resource.nodes, manifest: resource.manifest, sourceView, time }) : false;
+    const directed = directive === true, ticking = directive === 'tick';
+    if (dirty || moving || playing || directed) {
       if (!holdDraw?.()) {
         const started = performance.now();
         if (resource && renderer.shadowMap?.needsUpdate) shadowUpdates++;
@@ -582,7 +590,7 @@ export function createStudioInspector({
       }
     }
     insideFrame = false;
-    if ((playing || moving || interaction || again) && !raf) raf = requestAnimationFrame(frame);
+    if ((playing || moving || interaction || again || directed || ticking) && !raf) raf = requestAnimationFrame(frame);
     else if (!raf) lastTime = 0;
   }
 

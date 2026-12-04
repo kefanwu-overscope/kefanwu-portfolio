@@ -21,22 +21,27 @@ function mount() {
   const host = document.querySelector('.case-animation-host[data-project]');
   const viewport = host?.querySelector('.card-media');
   if (!project || !viewport || host.dataset.project !== key || host.dataset.motionLive !== 'true') return;
+  // A tour shown as text (Save-Data, no WebGL 2, a low-memory device) never loads the model.
+  if (host.dataset.tourMode === 'static') return;
   mounted = true;
   window.removeEventListener('project-previews-ready', mount);
 
   const events = new AbortController();
   const scrollDriven = host.dataset.scrollDriven === 'true';
-  let freeExploration = !scrollDriven, guidedProgress = 0;
+  // A self-running model tour (steering, project-model-tour-20261203.js) owns the pose,
+  // the camera, the notes and the leaders; this file keeps loading, status and reveal.
+  const tourMode = Boolean(host.dataset.tour);
+  let freeExploration = !scrollDriven && !tourMode, guidedProgress = 0, director = null;
   const listen = (node, type, listener, options = {}) => node.addEventListener(type, listener, { ...options, signal: events.signal });
   const poster = viewport.querySelector('img');
   const canvas = document.createElement('canvas');
   canvas.id = 'case-3d-canvas';
   canvas.tabIndex = 0;
-  const canvasLabel = () => freeExploration
+  const canvasLabel = () => tourMode ? `${project.name}, in a guided tour of nine steps.` : freeExploration
     ? `${project.name}. Drag to rotate; scroll or pinch to zoom. Use the controls below to explore ${project.motionLabel.toLowerCase()}.`
     : `${project.name}. Scroll the page or choose an annotated stage to explore the motion.`;
   canvas.setAttribute('aria-label', canvasLabel());
-  canvas.setAttribute('aria-describedby', 'preview-instructions');
+  canvas.setAttribute('aria-describedby', tourMode ? 'tour-instructions' : 'preview-instructions');
   const annotation = document.createElement('div');
   annotation.id = 'case-3d-annotation';
   annotation.className = 'case-3d-annotation';
@@ -227,6 +232,7 @@ function mount() {
         canvas.tabIndex = freeExploration ? 0 : -1;
         statusBox.hidden = true;
         setText(statusText, 'Ready to explore');
+        director?.revealed();
         if (scrollDriven) {
           host.dataset.motionProgress = String(clamp(state.progress));
           host.dispatchEvent(new CustomEvent('case-motion-progress', { detail: { progress: clamp(state.progress) } }));
@@ -267,6 +273,8 @@ function mount() {
       const message = status.state === 'context-lost' ? 'The 3D view was interrupted. Restoring the model…' :
         status.state === 'error' ? 'The interactive model could not load. Retry, or explore the project below.' : 'Loading interactive model…';
       showCover(status.state, message);
+      // The tour shows the cover and its steps as text instead of a broken stage.
+      if (tourMode && status.state === 'error') host.dispatchEvent(new CustomEvent('case-tour-fail'));
     }
     updateControls();
   }
@@ -286,6 +294,8 @@ function mount() {
   async function loadModel() {
     const ticket = ++generation;
     request?.abort();
+    director?.dispose();
+    director = null;
     inspector?.dispose();
     inspector = null;
     cancelReveal();
@@ -302,9 +312,16 @@ function mount() {
     receiveStatus({ state: 'loading' });
     const current = () => ticket === generation && !disposed && !suspended;
     try {
-      const { createStudioInspector } = await import('./studio-inspector.js?v=dtb-20261027');
+      const { createStudioInspector } = await import('./studio-inspector.js?v=tour-20261203');
       if (!current() || signal.aborted) return;
+      if (tourMode) {
+        const { createTourDirector } = await import('./project-model-tour-render-20261203.js');
+        if (!current() || signal.aborted) return;
+        director = createTourDirector({ host, viewport, canvas });
+      }
       inspector = createStudioInspector({
+        beforeRender: director?.beforeRender || null,
+        afterRender: director?.afterRender || null,
         canvas,
         transparentBackground: false,
         backgroundColor: 0xffffff,
@@ -314,7 +331,7 @@ function mount() {
         warmPrograms: !/[?&]warm=off(&|$)/.test(window.location?.search || ''),
         holdDraw: () => Boolean(viewport.dataset.arrival),
         onFrame: ({ progress: applied }) => {
-          if (!current() || !inspector || freeExploration) return;
+          if (!current() || !inspector || freeExploration || tourMode) return;
           const steps = projectMotionNotes[key]?.steps || [];
           let index = 0;
           for (let i = 1; i < steps.length; i++) if (applied + .00001 >= steps[i].at) index = i;
@@ -331,7 +348,7 @@ function mount() {
         },
         onPlaybackChange: (state) => { if (current()) setPlaying(state.playing, state.direction); },
         onPartSelect: ({ key: selectedKey, group }) => {
-          if (!current() || selectedKey !== key || key !== 'steering' || !steeringParts[group]) return;
+          if (!current() || tourMode || selectedKey !== key || key !== 'steering' || !steeringParts[group]) return;
           const [title, description] = steeringParts[group];
           const heading = document.createElement('strong');
           heading.textContent = title;
@@ -341,6 +358,7 @@ function mount() {
           annotation.hidden = false;
         },
       });
+      director?.attach(inspector);
       syncActivity();
       await inspector.selectProject(key, { signal });
       if (current() && !signal.aborted) revealWhenDrawn();
@@ -449,6 +467,8 @@ function mount() {
       // A retry does not share request.signal. Disposing an unfinished retry
       // avoids a hidden completion whose ready event the cached page misses.
       generation += 1;
+      director?.dispose();
+      director = null;
       inspector?.dispose();
       inspector = null;
       modelLoaded = false;
@@ -461,6 +481,8 @@ function mount() {
       observer.disconnect();
       nearObserver.disconnect();
       events.abort();
+      director?.dispose();
+      director = null;
       inspector?.dispose();
       inspector = null;
     }

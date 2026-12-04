@@ -1,0 +1,109 @@
+{
+ "schema": "model-tour-fea-provenance-v2",
+ "date": "2026-12-03",
+ "asset": {
+  "file": "lower-shaft-field.bin.gz",
+  "bytes": 51238,
+  "sha256": "926cd2e3d5a174464d9f613202ca897ebd5d8658a6fc83ecea8cc6a2bf9fab2f",
+  "vertices": 2906,
+  "triangles": 5022,
+  "format": "gzip of FEA1 | uint32 header length | JSON header | uint16 positions | int8 normals (padded to 4) | uint16 displacement fraction | uint16 indices",
+  "builder": "tools/model-tour/fea-field.py"
+ },
+ "part": {
+  "tourNode": "mat_steel_part_11",
+  "cad": "Mk.8 lower steering shaft (8-CP01-P11), final revision",
+  "surface": "the FE mesh boundary (corner nodes), wound outward; it is drawn over the part only while the FEA beat shows the field"
+ },
+ "field": {
+  "displacement": "the rerun's resultant displacement at each surface node, in mm, divided by the legend's maximum (0.0842 mm) and clipped to 0..1; drawn in the Analysis beat",
+  "legendMaxMm": 0.0842,
+  "surfaceMaxMm": 0.08421692,
+  "note": "Only the displacement is in this file."
+ },
+ "shownOnPage": {
+  "quantity": "resultant displacement",
+  "units": "mm",
+  "legend": [
+   0,
+   0.0842
+  ],
+  "torqueNm": 100,
+  "factorOfSafety": 2.1,
+  "factorOfSafetyWhere": "on the shaft section, away from the fixed cross holes",
+  "maxDisplacementMm": 0.0842,
+  "caption": "At 100 N·m: factor of safety 2.1 on the shaft section, maximum displacement 0.0842 mm.",
+  "source": "the 2026-12-03 SolidWorks Simulation rerun of the owner's saved static study of this part, on the final lower-shaft geometry; the owner chose these numbers for the page on 2026-12-03",
+  "colorScale": "SolidWorks default rainbow, hue 240 (0) to 0 (maximum)",
+  "deformation": "not shown"
+ },
+ "analysis": {
+  "kind": "linear static finite-element analysis; an analysis, not a test (nothing was loaded on the car to make it)",
+  "solver": "SolidWorks Simulation 2025, linear static (FFEPlus)",
+  "study": "the owner's saved static study of this part, rebuilt on the final CAD because its saved faces no longer resolve: torque of 100 N·m about the shaft axis on the spline bore, fixed at the two cross holes of the pinion joint, the saved mesh settings (blended curvature-based, high quality, 2.335 to 0.778 mm, 8 per circle, growth 1.4: 21,027 elements, 33,143 nodes)"
+ },
+ "registration": {
+  "method": "shaft axis (PCA), roll search, then point-to-point ICP between the FE surface and the tour model's triangles (assembly frame, mm), then the pilot's STL-to-source map (0.006125 units per mm)",
+  "stlToFeSurfaceMm": {
+   "median": 0.018926127047410084,
+   "p99": 0.09099530584693445,
+   "max": 0.30060575400072015
+  }
+ },
+ "anchors": {
+  "loadedEndCentre": [
+   0.020606403794199535,
+   -0.6781342615482568,
+   1.0667172370151838
+  ],
+  "loadedEndInner": [
+   0.020608340872053654,
+   -0.7712036365914772,
+   0.8474504430702854
+  ],
+  "axisDirection": [
+   -8.13210618119059e-06,
+   0.3907174082554256,
+   0.9205106771895869
+  ],
+  "outerRadius": 0.05834062500000001,
+  "holeA": {
+   "centre": [
+    0.020611981562312254,
+    -0.9461252415325694,
+    0.43534388826299075
+   ],
+   "axis": [
+    -0.9966510512936148,
+    -0.07527528910854049,
+    0.03194233562152633
+   ],
+   "radius": 0.015465625,
+   "surfaceRadius": 0.067375
+  },
+  "holeB": {
+   "centre": [
+    0.020612281662442555,
+    -0.9605439348890985,
+    0.40137416767882983
+   ],
+   "axis": [
+    0.08177213394052603,
+    -0.9174276743894951,
+    0.38940952784324023
+   ],
+   "radius": 0.015465625,
+   "surfaceRadius": 0.067375
+  },
+  "maxDisplacementNode": [
+   0.04971051160820217,
+   -0.6315907246839729,
+   1.0469617535997344
+  ],
+  "rackEndCentre": [
+   0.020612887486156417,
+   -0.989651507573932,
+   0.3327981818708483
+  ]
+ }
+}
