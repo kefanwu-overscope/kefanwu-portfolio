@@ -765,6 +765,62 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
       await ctx.close();
     });
 
+    // card-motion-20261203: the homepage sets with "fps": 60 step one pose per display frame; a set without fps
+    // (steering) keeps its 40 fps pass, whose poses stay up 1 or 2 frames of a 60 Hz display. The display here is a
+    // virtual 60 Hz one clocked by Chrome's own rAF (a slot is missed only when a native frame is late), and the
+    // pose is read on every virtual vsync of a second pass (frames decoded). The exact stepping is pinned without
+    // a browser in tools/room-tests/card-motion.test.mjs.
+    await sub(t, "a 60 fps set shows one pose per vsync on a 60 Hz display; a 40 fps set keeps its 1-2 rhythm (card-motion-20261203)", async () => {
+      const VSYNC60 = `(() => {
+        const period = 1000 / 60, native = window.requestAnimationFrame.bind(window);
+        let queue = [], lastSlot = -1, ids = 0, armed = false;
+        const tick = (now) => { armed = false; const slot = Math.floor(now / period);
+          if (slot > lastSlot && queue.length) { lastSlot = slot; const run = queue; queue = [];
+            for (const [, cb] of run) { try { cb(slot * period); } catch (e) { setTimeout(() => { throw e; }); } } }
+          else if (slot > lastSlot) lastSlot = slot;
+          if (queue.length) { armed = true; native(tick); } };
+        window.requestAnimationFrame = (cb) => { const id = ++ids; queue.push([id, cb]); if (!armed) { armed = true; native(tick); } return id; };
+        window.cancelAnimationFrame = (id) => { queue = queue.filter(([i]) => i !== id); };
+        const rec = window.__vs = { key: null, log: [] };
+        const sample = () => { if (rec.key) { const c = document.querySelector('.project-card[data-project="' + rec.key + '"]');
+          const s = window.cardExplosions && window.cardExplosions.inspect(c); if (s) rec.log.push(Math.round(s.progress * (s.frames - 1))); }
+          requestAnimationFrame(sample); };
+        requestAnimationFrame(sample);
+      })();`;
+      const { ctx, page, errors } = await open(browser, base, DESKTOP, "?draw=off", VSYNC60);
+      const done = (k) => page.waitForFunction((key) => window.cardExplosions.inspect(document.querySelector(`.project-card[data-project="${key}"]`)).progress === 1, k, { timeout: 15000 });
+      const result = {};
+      for (const key of ["aura", "steering"]) {
+        await centre(page, key);
+        const c = await card(page, key);
+        await page.mouse.move(c.x - 40, c.y);
+        await page.mouse.move(c.x, c.y, { steps: 4 });
+        await done(key);
+        await page.mouse.move(6, c.y);
+        await sleep(300);
+        await page.evaluate((k) => { window.__vs.key = k; window.__vs.log = []; }, key);
+        await page.mouse.move(c.x - 40, c.y);
+        await page.mouse.move(c.x, c.y, { steps: 4 });
+        await done(key);
+        await sleep(100);
+        const log = await page.evaluate(() => { const l = window.__vs.log; window.__vs.key = null; return l; });
+        const last = Math.max(...log), start = log.findIndex((i) => i > 0) - 1, end = log.indexOf(last);
+        const seq = log.slice(start, end + 1), steps = seq.slice(1).map((x, i) => x - seq[i]);
+        result[key] = { last, vsyncs: steps.length, ones: steps.filter((d) => d === 1).length, zeros: steps.filter((d) => d === 0).length, max: Math.max(...steps) };
+        await page.mouse.move(6, c.y);
+        await sleep(300);
+      }
+      const a = result.aura, st = result.steering;
+      assert.equal(a.last, 149, "the 60 fps set has 150 frames");
+      assert.ok(a.ones >= 0.9 * a.vsyncs && a.max <= 3, `aura: one pose per vsync (${JSON.stringify(a)})`);
+      assert.ok(a.vsyncs >= 145 && a.vsyncs <= 165, `aura: about 149 vsyncs, 2.5 s (${a.vsyncs})`);
+      assert.equal(st.last, 120, "steering keeps its 121 frames");
+      assert.ok(st.vsyncs >= 165 && st.vsyncs <= 200, `steering: about 180 vsyncs, 3.0 s (${st.vsyncs})`);
+      assert.ok(st.zeros >= 0.2 * st.vsyncs && st.zeros <= 0.45 * st.vsyncs, `steering: poses held 1 or 2 vsyncs, unevenly as before (${JSON.stringify(st)})`);
+      assert.deepEqual(errors, []);
+      await ctx.close();
+    });
+
     await sub(t, "phone with reduced motion: a held touch plays nothing", async () => {
       const { ctx, page, errors, frames } = await open(browser, base, { ...PHONE, reducedMotion: "reduce" });
       await centre(page, "telecaster");

@@ -1,5 +1,28 @@
 # Project animations, starting covers and progressive loading · 2026-09-13
 
+## Steering model tour v2 and homepage card passes at 60 frames a second · 2026-12-04
+
+Commit: this entry's own commit, parent 39fae861 (one release with both parts).
+
+The steering tour (detail pages only) is now eleven beats and shades every beat the
+same way; it still uses its own ideal rig within ±45° (steering's homepage frames and the
+3D Studio exhibit are unchanged). Details: AGENT_HANDOFF.md (2026-12-04).
+
+Homepage card passes at 60 frames a second: agent design, not owner-approved (details in
+`AGENT_HANDOFF.md`, 2026-12-04, part 2). The homepage now reads
+`assets/exploded/manifest-white-20261203.json`. Fourteen entries point at new card-only SD sets in
+`assets/exploded/card-motion-20261203/sd/<key>/` (150 frames at 640x427, rendered for 60 frames a
+second with the current Three.js inspector and the cover's fixed camera, `"fps": 60` in the entry;
+chunks in `sd/chunks/<key>/`; provenance per card and the plans, packages and tools in
+`tools/card-motion-20261203/`). Steering and telecaster keep their published 121-frame entries. The
+detail catalog, its HD frames, anchors and masks, `assets/studio-motion/index.json` and the room
+exhibits are unchanged, so the detail pages keep the published motion and timing. `exploded.js`
+plays an entry with `fps` one pose per display frame (see its `evenSteps`); an entry without it
+keeps the 40-frames-a-second pass. Homepage set: 2,342 frames, 179 chunks, 24,127,790 bytes (was
+2,032 frames, 153 chunks, 20,445,842 bytes); only a card that plays is downloaded. The interaction
+described below was replaced by the 2026-12-03 mouse-rest and press-and-hold rules
+(`HOMEPAGE_PRESENTATION.md`).
+
 ## Steering detail pages use a model tour, not the scroll preview · 2026-12-03
 
 On steering's two detail pages the live model now plays a self-running tour in

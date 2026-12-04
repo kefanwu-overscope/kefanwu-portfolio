@@ -1,5 +1,6 @@
-// The steering model tour (project-model-tour-20261203.js), 2026-12-03: its timeline, rig and
-// on-stage text, run in Node without a browser. The Chrome side is tools/hero-tests/model-tour.test.cjs.
+// The steering model tour (project-model-tour-20261204.js; v2 of 2026-12-03's, 2026-12-04): its
+// timeline, rig, on-stage text, FEA fields and the ported U-joint ripple model, run in Node without a
+// browser. The Chrome side is tools/hero-tests/model-tour.test.cjs.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
@@ -8,7 +9,8 @@ import {
   STEERING_TOUR, buildTimeline, cameraAt, wheelAt, lineWeight, captionAt, overlayDraw, beatIndexAt, stageStrings, homeFit,
   rigAngles, rackUnits, rigPose, carryPoint, RACK_UNITS_PER_RADIAN, UNITS_PER_INCH, DISPLAY_RANGE_DEG, HOUSINGS, keepTogether,
   fieldAt, rainbow, FEA_RESULT, FEA_ANCHORS, FEA_FIELD_URL,
-} from '../../project-model-tour-20261203.js';
+  RIPPLE, RIPPLE_THETA_DEG, speedRatio, ripplePeakToPeak, speedRatioAt, rippleTraceAt, PARULA, parula, TOUR_RELEASE,
+} from '../../project-model-tour-20261204.js';
 import { gunzipSync } from 'node:zlib';
 import { createSteeringMotion, steeringShaftAngles } from '../../studio-steering-motion.js';
 
@@ -23,6 +25,7 @@ const bends = [bend0, raw[1][0] * raw[2][0] + raw[1][1] * raw[2][1] + raw[1][2] 
 const groupOf = new Map(Object.entries(report.groups).flatMap(([group, names]) => names.map((name) => [name, group])));
 const timeline = buildTimeline();
 const near = (a, b, tolerance = 1e-12, label = '') => assert(Math.abs(a - b) <= tolerance, `${label} ${a} differs from ${b}`);
+const beatOf = (id) => timeline.beats.find((beat) => beat.id === id);
 
 // The page's own data, as the browser reads it.
 const data = vm.createContext({ window: {} });
@@ -38,20 +41,38 @@ function snapshot(t) {
   const parts = manifest.nodes.map((node) => lineWeight(timeline, t, node.name, groupOf.get(node.name)));
   const beat = timeline.beats[beatIndexAt(timeline, t)];
   return { camera: cameraAt(timeline, t), wheel: wheelAt(timeline, t), parts, caption: captionAt(timeline, t),
-    overlays: (beat.overlays || []).map((overlay) => overlayDraw(overlay, t, beat)), field: fieldAt(timeline, t) };
+    overlays: (beat.overlays || []).map((overlay) => overlayDraw(overlay, t, beat)), field: fieldAt(timeline, t), trace: rippleTraceAt(timeline, t) };
 }
 
-test('Nine beats in about 40 to 45 seconds, every caption readable for at least 3 s', () => {
-  assert.equal(timeline.beats.length, 9);
-  assert(timeline.duration >= 40 && timeline.duration <= 45 + 1e-9, `duration ${timeline.duration}`);
-  assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Goal', 'Requirements', 'Decisions', 'Decisions', 'Analysis', 'Build', 'Final hardware', 'Validation']);
+// The 2026-12-03 tour's beats: caption seconds on screen and camera travel (project-model-tour-20261203.js).
+const BEFORE = {
+  result: { caption: 3.05, travel: [0.6, 2.5] }, goal: { caption: 3.3, travel: [0, 1.5] }, requirements: { caption: 3.3, travel: [0, 1.5] },
+  bends: { caption: 3.6, travel: [0, 1.5] }, phasing: { caption: 4.3, travel: [0, 1.0] }, fea: { caption: 3.8, travel: [0, 1.5] },
+  build: { caption: 3.3, travel: [0, 1.5] }, hardware: { caption: 4.6, travel: [0, 1.8] }, validation: { caption: 3.45, travel: [0, 1.8] },
+};
+
+test('Eleven beats in 67.3 s; every caption readable for at least 3.8 s', () => {
+  assert.equal(TOUR_RELEASE, 'tour2-20261204');
+  assert.equal(timeline.beats.length, 11);
+  near(timeline.duration, 67.3, 1e-9, 'duration');
+  assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'goal', 'requirements', 'bends', 'phasing', 'ripple', 'fea', 'stress', 'build', 'hardware', 'validation']);
+  assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Goal', 'Requirements', 'Decisions', 'Decisions', 'Analysis', 'Analysis', 'Analysis', 'Build', 'Final hardware', 'Validation']);
   for (const beat of timeline.beats) {
     const [a, b] = beat.caption;
-    assert(b - a >= 3, `${beat.id}: caption ${b - a} s`);
+    assert(b - a >= 3.8 - 1e-9, `${beat.id}: caption ${b - a} s`);
     assert(beat.holdTime > a + 0.6 && beat.holdTime < b - 0.3, `${beat.id}: its hold shows the caption whole`);
-    assert(beat.leaderIn >= (beat.travel ? beat.travel[1] : a), `${beat.id}: the leader waits for the camera`);
+    if (beat.leader) assert(beat.leaderIn >= (beat.travel ? beat.travel[1] : a), `${beat.id}: the leader waits for the camera`);
     // Words land late in the move, never at its start.
     if (beat.travel) assert(a >= beat.travel[0] + 0.5 * (beat.travel[1] - beat.travel[0]), `${beat.id}: caption late in the travel`);
+  }
+});
+
+test('Dwell: each 2026-12-03 caption stays at least 1.24 times as long; camera moves are unchanged', () => {
+  for (const [id, before] of Object.entries(BEFORE)) {
+    const beat = STEERING_TOUR.beats.find((item) => item.id === id);
+    const seconds = beat.caption[1] - beat.caption[0];
+    assert(seconds >= 1.24 * before.caption && seconds <= 1.27 * before.caption, `${id}: ${seconds} s against ${before.caption} s`);
+    assert.deepEqual(beat.travel, before.travel, `${id}: the camera move is the same`);
   }
 });
 
@@ -70,41 +91,41 @@ test('Camera and mechanism never move at the same time; the wheel stays within t
   near(max, DISPLAY_RANGE_DEG, 1e-9, 'display range');
 });
 
-test('The end is frame 0: the cover pose, all solid, no caption, no drawing', () => {
+test('The end is frame 0: the cover pose, all at full shade, no caption, no drawing', () => {
   for (const t of [0, timeline.duration]) {
     const s = snapshot(t);
     assert.deepEqual(s.camera, { from: 0, to: 0, u: 0 }, `camera at ${t}`);
     assert.equal(s.wheel, 0);
-    assert(s.parts.every((weight) => weight === 0), `all solid at ${t}`);
+    assert(s.parts.every((weight) => weight === 0), `nothing dimmed at ${t}`);
     assert.equal(s.caption.index, -1);
     assert(s.overlays.every((drawn) => drawn === 0));
-    assert.deepEqual(s.field, { index: -1, sweep: 0, mix: 0 }, `no FEA field at ${t}`);
+    assert.deepEqual(s.field, { index: -1, sweep: 0, stress: 0, mix: 0 }, `no FEA field at ${t}`);
+    assert.equal(s.trace, null);
   }
   assert.deepEqual(snapshot(0), snapshot(timeline.duration));
   assert.equal(timeline.keyOf.at(-1), 0, 'the last beat returns to the home key');
 });
 
 test('A seek is exact and reversible: forward, reverse and random orders give the same picture', () => {
-  const times = Array.from({ length: 400 }, (_, i) => (i / 399) * timeline.duration);
+  const times = Array.from({ length: 500 }, (_, i) => (i / 499) * timeline.duration);
   const forward = times.map(snapshot);
   const reverse = [...times].reverse().map(snapshot).reverse();
   assert.deepEqual(reverse, forward);
   let seed = 7;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let k = 0; k < 400; k++) { const i = Math.floor(random() * times.length); assert.deepEqual(snapshot(times[i]), forward[i]); }
-  // Each marker lands on its beat's hold, the same pose however it is reached.
+  for (let k = 0; k < 500; k++) { const i = Math.floor(random() * times.length); assert.deepEqual(snapshot(times[i]), forward[i]); }
   for (const beat of timeline.beats) assert.deepEqual(snapshot(beat.holdTime), snapshot(beat.holdTime));
 });
 
-test('Continuous: no jump in the wheel or a part weight between neighbouring instants', () => {
+test('Continuous: no jump in the wheel, a part\'s veil, the fields or the trace between neighbouring instants', () => {
   let previous = snapshot(0);
   for (let t = 0.004; t <= timeline.duration; t += 0.004) {
     const now = snapshot(t);
-    // Under 1 degree in 4 ms (the fastest swing, +45 to -45 in 1.3 s, peaks near 0.52).
     assert(Math.abs(now.wheel - previous.wheel) < 1, `wheel jumps at ${t}`);
     now.parts.forEach((weight, i) => assert(Math.abs(weight - previous.parts[i]) < 0.05, `part ${i} jumps at ${t}`));
-    // The FEA field sweeps and fades: what it covers (sweep x strength) never jumps either.
     assert(Math.abs(now.field.sweep * now.field.mix - previous.field.sweep * previous.field.mix) < 0.05, `field jumps at ${t}`);
+    assert(Math.abs(now.field.stress * now.field.mix - previous.field.stress * previous.field.mix) < 0.05, `stress jumps at ${t}`);
+    if (now.trace && previous.trace) assert(Math.abs(now.trace.theta - previous.trace.theta) < 1, `trace jumps at ${t}`);
     previous = now;
   }
 });
@@ -117,7 +138,6 @@ test('The rig: the pinion turns with the wheel, the rack moves 4.0 in per pinion
     const wheel = degrees * Math.PI / 180, angles = rigAngles(wheel, bend0);
     assert.equal(angles.lower, wheel);
     assert.equal(angles.upper, wheel);
-    // The middle shaft keeps the live rig's first-joint relation exactly.
     near(angles.middle, steeringShaftAngles(wheel, bends)[1], 1e-15, `middle at ${degrees}`);
   }
   assert.deepEqual(rigAngles(0, bend0), { upper: 0, middle: 0, lower: 0 });
@@ -134,7 +154,6 @@ test('The rig reproduces the live rig for the wheel and the middle shaft, and th
       const group = groupOf.get(node.name);
       if (!['wheel_and_upper_shaft', 'middle_shaft_and_yokes'].includes(group)) return;
       const probe = [0.1, -0.2, 0.3];
-      // The live node's transform carries the probe like the tour's rig does.
       const q = nodes[index].quaternion.v, p = nodes[index].position.v;
       const [x, y, z] = probe, [qx, qy, qz, qw] = q;
       const tx = 2 * (qy * z - qz * y), ty = 2 * (qz * x - qx * z), tz = 2 * (qx * y - qy * x);
@@ -148,34 +167,46 @@ test('The rig reproduces the live rig for the wheel and the middle shaft, and th
   near(carryPoint(axes, turned, 'rack_and_tie_rod_ends', [1, 2, 3])[0] - 1, -0.5 * UNITS_PER_INCH, 1e-12, 'rack at -45');
 });
 
-test('Every string on stage is the page\'s own words (the FEA beat\'s are FEA_RESULT\'s), from the field it names', () => {
+test('Every string on stage is the page\'s own words, FEA_RESULT\'s numbers, or the ripple plots\' own axes, from the source it names', () => {
   const strings = stageStrings();
-  assert(strings.length >= 20);
+  assert(strings.length >= 30);
   const fold = (value) => String(value).replace(/\s+/g, ' ').trim().replace(/[.]$/, '').toLowerCase();
+  const STRESS = FEA_RESULT.stress.legendMaxMPa;
   for (const item of strings) {
     if (item.derived) {
-      // The one derived figure: phrased as following from the confirmed rate, which must be on the page.
       assert.match(item.text, /\(4\.0 in\/rev\)$/);
       assert(fold(field(item.source)).includes('4.0 in of rack travel per pinion revolution'));
       continue;
     }
     if (item.source.startsWith('fea:')) {
-      // The shaft FEA (the 2026-12-03 rerun the owner chose for the page): each number on stage is FEA_RESULT's.
       const expected = { title: 'Steering shaft in torsion', kind: 'FEA', fixture: 'Fixed', legend: 'Displacement (mm)', legendMin: '0',
-        legendMax: String(FEA_RESULT.maxDisplacementMm), torque: `${FEA_RESULT.torqueNm} N·m`,
-        result: null }[item.source.slice(4)];
+        legendMax: String(FEA_RESULT.maxDisplacementMm), torque: `${FEA_RESULT.torqueNm} N·m`, stressTitle: `Von Mises stress at ${FEA_RESULT.torqueNm} N·m`,
+        stressLegend: 'Von Mises stress (MPa)', stressLegendMax: String(STRESS), displacement: null, stress: null }[item.source.slice(4)];
+      assert(expected !== undefined, `${item.source} is a known FEA string`);
       if (expected !== null) { assert.equal(item.text, expected, `${item.beat}/${item.field}`); continue; }
       const numbers = item.text.match(/\d+(?:\.\d+)?/g).map(Number);
       for (const value of numbers) assert([FEA_RESULT.torqueNm, FEA_RESULT.factorOfSafety, FEA_RESULT.maxDisplacementMm].includes(value), `${item.text}: ${value} is FEA_RESULT's`);
+      if (item.source === 'fea:displacement') assert.equal(item.text, `At ${FEA_RESULT.torqueNm} N·m: maximum displacement ${FEA_RESULT.maxDisplacementMm} mm.`);
       // The safety factor is the shaft section's: every caption that gives it says where it holds.
-      assert(item.text.includes(`At ${FEA_RESULT.torqueNm} N·m: factor of safety ${FEA_RESULT.factorOfSafety} ${FEA_RESULT.factorOfSafetyWhere}`), `${item.text}: torque, factor of safety and where it holds`);
-      if (item.text.includes(String(FEA_RESULT.maxDisplacementMm))) assert(item.text.includes(`maximum displacement ${FEA_RESULT.maxDisplacementMm} mm`));
-      assert(!/material|steel|yield|MPa|stress/i.test(item.text), `${item.text}: no undocumented inputs on the page`);
+      if (item.text.includes(String(FEA_RESULT.factorOfSafety))) assert(item.text.startsWith(`Factor of safety ${FEA_RESULT.factorOfSafety} ${FEA_RESULT.factorOfSafetyWhere}`), item.text);
+      continue;
+    }
+    if (item.source.startsWith('ripple:')) {
+      // "_x" marks a subscript (drawn lowered at 11 px).
+      const expected = { surfaceTitle: `Ripple (peak-to-peak), γ = ${RIPPLE.gammaDeg}°`, beta1: 'β_1 (deg)', beta2: 'β_2 (deg)',
+        traceTitle: `β_1 ${RIPPLE.sensitivity.beta1}°, β_2 ${RIPPLE.sensitivity.beta2}°, γ ${RIPPLE.sensitivity.gamma}°`,
+        traceY: 'ω_out / ω_in', traceX: 'θ_in (deg)', ideal: 'Ideal pair' }[item.source.slice(7)];
+      assert.equal(item.text, expected, `${item.beat}/${item.field}`);
       continue;
     }
     const source = field(item.source);
     assert.equal(typeof source, 'string', `${item.beat}/${item.field}: ${item.source} resolves`);
     assert(fold(source).includes(fold(item.text)), `${item.beat}/${item.field}: "${item.text}" is in ${item.source}`);
+  }
+  // No material, and stress words only where the stress is plotted.
+  for (const item of strings) {
+    assert(!/material|steel|yield|A36|aluminium|aluminum/i.test(item.text), `${item.text}: no material on the page`);
+    if (/MPa|stress/i.test(item.text)) assert.equal(item.beat, 'stress', `${item.text}: stress words only in the stress beat`);
   }
   const all = strings.map((item) => item.text).join(' ') + ' ' + STEERING_TOUR.beats.map((beat) => beat.eyebrow).join(' ');
   assert(!/\bM4\b/.test(all), 'M4 is never on a leader or caption');
@@ -185,84 +216,168 @@ test('Every string on stage is the page\'s own words (the FEA beat\'s are FEA_RE
   assert.equal(keepTogether('4.0 in of rack travel per pinion revolution (4.0 in/rev).'), '4.0 in of rack travel per pinion revolution (4.0 in/rev).');
 });
 
-test('Leaders and drawings name parts that exist; the housings stay solid in every beat', () => {
+test('Leaders and veils name parts that exist; only the ripple beat has no leader; the housings are never dimmed', () => {
   const names = new Set(manifest.nodes.map((node) => node.name));
   for (const beat of timeline.beats) {
-    assert(names.has(beat.leader.name), `${beat.id}: leader part ${beat.leader.name}`);
-    assert(beat.leader.point.every(Number.isFinite));
+    if (beat.id === 'ripple') assert.equal(beat.leader, null, 'the ripple words are about the plots');
+    else {
+      assert(names.has(beat.leader.name), `${beat.id}: leader part ${beat.leader.name}`);
+      assert(beat.leader.point.every(Number.isFinite));
+    }
     for (const spec of beat.lines) for (const name of [...(spec.names || []), ...(spec.except || [])]) assert(names.has(name), `${beat.id}: ${name}`);
-    for (const housing of HOUSINGS) for (let t = beat.start; t <= beat.end; t += 0.05) assert.equal(lineWeight(timeline, t, housing, 'fixed_frame'), 0, `${beat.id}: ${housing} solid`);
+    for (const housing of HOUSINGS) for (let t = beat.start; t <= beat.end; t += 0.05) assert.equal(lineWeight(timeline, t, housing, 'fixed_frame'), 0, `${beat.id}: ${housing} at full shade`);
     const fit = beat.camera.fit;
     if (Array.isArray(fit)) for (const name of fit) assert(names.has(name) || report.groups[name], `${beat.id}: fit ${name}`);
   }
+  for (let t = 0; t <= timeline.duration; t += 0.05) assert.equal(captionAt(timeline, t).index === beatOf('ripple').index ? captionAt(timeline, t).leader : 0, 0);
 });
 
-test('The FEA beat: the analysed shaft solid, the rest drawn (housings solid), the field sweeping on and off within its beat', () => {
-  const beat = timeline.beats.find((item) => item.id === 'fea');
-  assert(beat, 'an FEA beat');
-  assert.equal(beat.field.part, FEA_RESULT.part);
-  assert.equal(groupOf.get(FEA_RESULT.part), 'lower_shaft_and_yoke', 'the analysed part is the lower shaft');
-  assert.equal(beat.leader.name, FEA_RESULT.part);
-  assert.deepEqual(beat.pose, [], 'nothing turns while the field is on');
-  // At its hold: the shaft solid, every other part drawn but the housings.
-  for (const node of manifest.nodes) {
-    const weight = lineWeight(timeline, beat.holdTime, node.name, groupOf.get(node.name));
-    assert.equal(weight, node.name === FEA_RESULT.part || HOUSINGS.includes(node.name) ? 0 : 1, `${node.name} at the FEA hold`);
+test('The FEA beats: displacement, then stress in the same view; the shaft at full shade; the fields within their two beats', () => {
+  const fea = beatOf('fea'), stress = beatOf('stress');
+  assert.equal(stress.index, fea.index + 1);
+  assert(stress.camera.same && !stress.travel, 'the stress keeps the displacement\'s view');
+  assert.equal(timeline.keyOf[stress.index], timeline.keyOf[fea.index]);
+  for (const beat of [fea, stress]) {
+    assert.equal(beat.field.part, FEA_RESULT.part);
+    assert.equal(beat.leader.name, FEA_RESULT.part);
+    assert.deepEqual(beat.pose, [], 'nothing turns while a field is on');
+    for (const node of manifest.nodes) {
+      const weight = lineWeight(timeline, beat.holdTime, node.name, groupOf.get(node.name));
+      assert.equal(weight, node.name === FEA_RESULT.part || HOUSINGS.includes(node.name) ? 0 : 1, `${node.name} at the ${beat.id} hold`);
+    }
   }
-  // The shaft never goes to the drawing on either side of the beat (it is solid before and after).
-  for (let t = timeline.beats[beat.index - 1].start; t <= timeline.beats[beat.index + 1].end; t += 0.01) assert.equal(lineWeight(timeline, t, FEA_RESULT.part, 'lower_shaft_and_yoke'), 0);
-  // The field: off before the sweep, whole at the hold, gone before the beat ends; nowhere else.
-  assert.deepEqual(fieldAt(timeline, beat.field.sweep[0] - 0.01), { index: -1, sweep: 0, mix: 0 });
-  assert.deepEqual(fieldAt(timeline, beat.holdTime), { index: beat.index, sweep: 1, mix: 1 });
-  assert.equal(fieldAt(timeline, beat.end - 0.01).index, -1, 'faded out before the next beat');
-  let previous = 0;
-  for (let t = beat.field.sweep[0]; t <= beat.field.sweep[1]; t += 0.01) { const f = fieldAt(timeline, t).sweep; assert(f >= previous - 1e-12); previous = f; }
-  for (let t = 0; t <= timeline.duration; t += 0.01) if (t < beat.start || t > beat.end) assert.equal(fieldAt(timeline, t).index, -1);
-  // Reduced motion: a still hold shows the whole field.
-  assert.deepEqual(fieldAt(timeline, beat.holdTime, { still: true }), { index: beat.index, sweep: 1, mix: 1 });
-  // The camera stands still while the field sweeps.
-  for (let t = beat.field.sweep[0]; t <= beat.field.out[1]; t += 0.01) { const c = cameraAt(timeline, t); assert(c.from === c.to || c.u === 0 || c.u === 1, `camera still at ${t}`); }
-  // The plot's colour scale: blue at 0, cyan, green, yellow, red at the maximum.
+  assert.equal(groupOf.get(FEA_RESULT.part), 'lower_shaft_and_yoke', 'the analysed part is the lower shaft');
+  for (let t = timeline.beats[fea.index - 1].start; t <= timeline.beats[stress.index + 1].end; t += 0.01) assert.equal(lineWeight(timeline, t, FEA_RESULT.part, 'lower_shaft_and_yoke'), 0);
+  assert.deepEqual(fieldAt(timeline, fea.field.sweep[0] - 0.01), { index: -1, sweep: 0, stress: 0, mix: 0 });
+  assert.deepEqual(fieldAt(timeline, fea.holdTime), { index: fea.index, sweep: 1, stress: 0, mix: 1 });
+  // The displacement carries into the stress beat whole, then the stress wipes over it.
+  assert.deepEqual(fieldAt(timeline, fea.end - 1e-6), { index: fea.index, sweep: 1, stress: 0, mix: 1 });
+  assert.deepEqual(fieldAt(timeline, stress.start), { index: stress.index, sweep: 1, stress: 0, mix: 1 });
+  assert.deepEqual(fieldAt(timeline, stress.holdTime), { index: stress.index, sweep: 1, stress: 1, mix: 1 });
+  assert.equal(fieldAt(timeline, stress.end - 0.01).index, -1, 'faded out before the next beat');
+  for (let t = 0; t <= timeline.duration; t += 0.01) if (t < fea.start || t > stress.end) assert.equal(fieldAt(timeline, t).index, -1);
+  assert.deepEqual(fieldAt(timeline, fea.holdTime, { still: true }), { index: fea.index, sweep: 1, stress: 0, mix: 1 });
+  assert.deepEqual(fieldAt(timeline, stress.holdTime, { still: true }), { index: stress.index, sweep: 1, stress: 1, mix: 1 });
+  for (let t = fea.field.sweep[0]; t <= stress.field.out[1]; t += 0.01) { const c = cameraAt(timeline, t); assert(c.from === c.to || c.u === 0 || c.u === 1, `camera still at ${t}`); }
+  // The torque and the fixture are drawn in the displacement beat and carried through the stress beat.
+  for (const kind of ['torque', 'fixture']) {
+    const a = fea.overlays.find((item) => item.kind === kind), b = stress.overlays.find((item) => item.kind === kind);
+    near(overlayDraw(a, fea.end - 1e-6, fea), 1, 1e-12, `${kind} drawn at the end of the displacement beat`);
+    near(overlayDraw(b, stress.start, stress), 1, 1e-12, `${kind} still drawn as the stress begins`);
+    assert.equal(b.draw, null);
+  }
   assert.deepEqual([0, .25, .5, .75, 1].map(rainbow), [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 0, 0]]);
 });
 
-test('The FEA field asset: its header matches the drafting anchors, it carries the shaft, and it is immutable', async () => {
-  const buffer = gunzipSync(await readFile(new URL(`../../${FEA_FIELD_URL}`, import.meta.url)));
-  assert.equal(buffer.subarray(0, 4).toString(), 'FEA1');
-  const header = JSON.parse(buffer.subarray(8, 8 + buffer.readUInt32LE(4)).toString());
+test('The FEA asset: displacement byte-identical to 2026-12-03\'s, the von Mises field to its own surface maximum, header and anchors, immutable', async () => {
+  const parse = async (url) => {
+    const buffer = gunzipSync(await readFile(new URL(`../../${url}`, import.meta.url)));
+    assert.equal(buffer.subarray(0, 4).toString(), 'FEA1');
+    const length = buffer.readUInt32LE(4), header = JSON.parse(buffer.subarray(8, 8 + length).toString());
+    const n = header.vertexCount, m = header.triangleCount;
+    let offset = 8 + length;
+    const take = (bytes) => { const part = buffer.subarray(offset, offset + bytes); offset += bytes; return part; };
+    const positions = take(6 * n), normals = take(3 * n); take((4 - (3 * n) % 4) % 4);
+    const fields = Object.fromEntries(header.fields.map((item) => [item.name, take(2 * n)]));
+    const indices = take((header.indexType === 'uint32' ? 4 : 2) * 3 * m);
+    return { header, positions, normals, fields, indices, rest: buffer.length - offset };
+  };
+  const now = await parse(FEA_FIELD_URL), before = await parse('assets/model-tour/steering-fea-20261203/lower-shaft-field.bin.gz');
+  assert.equal(FEA_FIELD_URL, 'assets/model-tour/steering-fea-20261204/lower-shaft-field.bin.gz');
+  assert.equal(now.rest, 0, 'positions, normals, two fields, indices: nothing else');
+  assert(now.positions.equals(before.positions) && now.normals.equals(before.normals) && now.indices.equals(before.indices), 'the same surface');
+  assert(now.fields.displacement.equals(before.fields.displacement), 'the same displacement');
+  assert.deepEqual(now.header.position, before.header.position);
+  const { header } = now;
   assert.equal(header.part, FEA_RESULT.part);
+  assert.deepEqual(header.fields.map((f) => f.name), ['displacement', 'vonMises']);
+  const [displacement, stress] = header.fields;
+  assert.equal(displacement.legendMaxMm, FEA_RESULT.maxDisplacementMm);
+  assert.equal(stress.units, 'MPa');
+  assert.equal(stress.legendMaxMPa, FEA_RESULT.stress.legendMaxMPa);
+  assert.equal(Math.round(stress.surfaceMaxMPa), FEA_RESULT.stress.legendMaxMPa, 'the stress legend is the field\'s own surface maximum, to the MPa');
+  assert.equal(stress.torqueNm, FEA_RESULT.torqueNm);
+  let top = 0;
+  for (let i = 0; i < header.vertexCount; i++) top = Math.max(top, now.fields.vonMises.readUInt16LE(2 * i));
+  assert.equal(top, 65535, 'the stress field reaches its legend maximum');
   const a = header.anchors;
   const pairs = [['loadedEndCentre', a.loadedEndCentre], ['loadedEndInner', a.loadedEndInner], ['axisDirection', a.axisDirection], ['holeA', a.holeA.centre], ['holeB', a.holeB.centre], ['rackEndCentre', a.rackEndCentre]];
   for (const [name, value] of pairs) value.forEach((v, c) => near(v, FEA_ANCHORS[name][c], 1e-6, name));
   near(a.outerRadius, FEA_ANCHORS.outerRadius, 1e-6, 'outerRadius');
-  // The axis is the lower shaft's own (the motion report's third shaft axis).
+  // The stress maximum sits at the upper fixed cross hole's edge (hole A): on the shaft's surface, within the hole's radius of its rim.
+  const rim = a.holeA.surfaceRadius + a.holeA.radius;
+  assert(Math.hypot(...a.maxStressNode.map((v, c) => v - a.holeA.centre[c])) < rim, 'the stress peaks at a fixed cross hole');
+  // The stress leader's point is on the camera's side of that hole, on the shaft's surface.
+  const leader = beatOf('stress').leader.point;
+  assert(Math.hypot(...leader.map((v, c) => v - a.holeA.centre[c])) < rim);
   const [, , lower] = axes;
   near(Math.abs(FEA_ANCHORS.axisDirection.reduce((sum, v, c) => sum + v * lower.direction[c], 0)), 1, 2e-5, 'axis');
-  // Its surface sits on the lower shaft's box (source frame).
-  const node = manifest.nodes.find((item) => item.name === FEA_RESULT.part);
-  assert(header.vertexCount > 1000 && header.triangleCount > 2000 && header.vertexCount < 65536);
-  // One field, the displacement, scaled to the legend's maximum (the caption's number); no stress in the asset.
-  assert.deepEqual(header.fields.map((f) => f.name), ['displacement']);
-  const [displacement] = header.fields;
-  assert.equal(displacement.legendMaxMm, FEA_RESULT.maxDisplacementMm);
-  assert.equal(displacement.torqueNm, FEA_RESULT.torqueNm);
-  assert.equal(Math.round(displacement.surfaceMaxMm * 1e4) / 1e4, FEA_RESULT.maxDisplacementMm, 'the legend maximum is the field\'s own maximum, to 4 places');
-  const n = header.vertexCount, start = 8 + buffer.readUInt32LE(4) + 6 * n + 3 * n + ((4 - (3 * n) % 4) % 4);
-  let top = 0;
-  for (let i = 0; i < n; i++) top = Math.max(top, buffer.readUInt16LE(start + 2 * i));
-  assert.equal(top, 65535, 'the field reaches the legend maximum');
-  assert.equal(buffer.length, start + 2 * n + (header.indexType === 'uint32' ? 4 : 2) * 3 * header.triangleCount, 'positions, normals, one field, indices: nothing else');
-  const lo = header.position.offset, span = header.position.scale.map((k) => k * 65535);
-  for (let c = 0; c < 3; c++) assert(lo[c] > -2 && lo[c] + span[c] < 3, 'source-frame coordinates');
-  void node;
   const vercel = JSON.parse(await read('vercel.json'));
-  const rule = vercel.headers.find((entry) => entry.source.includes('steering-fea-20261203'));
-  assert(rule, 'an immutable rule for the FEA asset');
-  assert(rule.headers.some((h) => /immutable/.test(h.value)));
+  for (const folder of ['steering-fea-20261203', 'steering-fea-20261204']) {
+    const rule = vercel.headers.find((entry) => entry.source.includes(folder));
+    assert(rule && rule.headers.some((h) => /immutable/.test(h.value)), `an immutable rule for ${folder}`);
+  }
+  const provenance = JSON.parse(await read('assets/model-tour/steering-fea-20261204/provenance.json'));
+  assert.equal(provenance.field.vonMises.legendMaxMPa, FEA_RESULT.stress.legendMaxMPa);
+  // (Node names such as mat_steel_part_11 are the model pipeline's material classes, not a claim.)
+  assert(!/A36|\bsteel\b|yield/i.test(JSON.stringify(provenance)), 'no material in the served provenance');
+});
+
+test('The ripple model is the scripts\' math: the port matches MATLAB R2025b, and the surface on stage is the port', async () => {
+  const reference = JSON.parse(await read('tools/model-tour/ripple-reference.json'));
+  assert.equal(RIPPLE_THETA_DEG.length, 3001);
+  near(RIPPLE_THETA_DEG[0], -170); near(RIPPLE_THETA_DEG[3000], 170); near(RIPPLE_THETA_DEG[1500], 0, 1e-12);
+  // Every node of the 21 x 21 surface, recomputed here, against MATLAB.
+  RIPPLE.bvals.forEach((beta2, r) => RIPPLE.bvals.forEach((beta1, c) => {
+    const pp = ripplePeakToPeak(beta1, beta2, RIPPLE.gammaDeg);
+    near(pp, reference.grid.values[r][c], 1e-11, `MATLAB at beta1 ${beta1}, beta2 ${beta2}`);
+    near(RIPPLE.grid[r][c], pp, 5.0000001e-7, `the stage's surface at beta1 ${beta1}, beta2 ${beta2}`);
+  }));
+  const { beta1, beta2, gamma } = RIPPLE.sensitivity;
+  const curve = speedRatio(beta1, beta2, gamma);
+  reference.sensitivity.speedRatio.forEach((value, k) => near(curve[k * reference.sensitivity.every], value, 1e-11, `speed ratio sample ${k}`));
+  near(Math.max(...curve), reference.sensitivity.max, 1e-11, 'max'); near(Math.min(...curve), reference.sensitivity.min, 1e-11, 'min');
+  for (const point of reference.points) near(ripplePeakToPeak(point.beta1, point.beta2, point.gamma), point.peakToPeak, 1e-11, `${point.beta1}/${point.beta2}/${point.gamma}`);
+  // The page's 1.032 is the script's maximum (1.03277) to three decimals, cut, not rounded: recorded, not reconciled.
+  assert.equal(Math.floor(Math.max(...curve) * 1000) / 1000, 1.032);
+  assert(field('caseStudyData.steering.engineering.checks[1][2]').includes('1.032 maximum speed ratio'));
+  // Matched, in-phase bends (the tour's own rig) have no ripple; matched bends at 3 degrees of phasing do.
+  assert(ripplePeakToPeak(27.5, 27.5, 0) < 1e-11);
+  near(ripplePeakToPeak(27.5, 27.5, 3), 0.0251605, 1e-7, 'matched at gamma 3');
+  // Between samples the trace is the script's samples, joined linearly.
+  near(speedRatioAt(curve, RIPPLE_THETA_DEG[1234]), curve[1234], 1e-15);
+  assert.equal(PARULA.length, 64);
+  assert.deepEqual(parula(0), [0.2422, 0.1504, 0.6603]);
+  assert.deepEqual(parula(1), [0.9769, 0.9839, 0.0805]);
+});
+
+test('The ripple beat: its trace follows the wheel point for point, over the span the wheel has swept, seek-exact', () => {
+  const beat = beatOf('ripple');
+  assert.equal(beat.index, beatOf('phasing').index + 1);
+  assert.deepEqual(beat.overlays.map((item) => item.kind), ['ripple']);
+  assert.equal(rippleTraceAt(timeline, beat.start - 0.01), null);
+  assert.equal(rippleTraceAt(timeline, beat.end + 0.01), null);
+  let span = 0;
+  for (let t = beat.start; t <= beat.end; t += 0.01) {
+    const trace = rippleTraceAt(timeline, t);
+    assert.equal(trace.theta, RIPPLE.thetaFromWheel(wheelAt(timeline, t)));
+    assert(trace.from <= trace.theta + 1e-9 && trace.to >= trace.theta - 1e-9, `the dot is inside the swept span at ${t}`);
+    assert(trace.to - trace.from >= span - 1e-9, 'the swept span only grows');
+    span = trace.to - trace.from;
+  }
+  near(span, 2 * DISPLAY_RANGE_DEG, 1e-9, 'the wheel sweeps the whole display range');
+  const hold = rippleTraceAt(timeline, beat.holdTime);
+  assert.deepEqual([hold.from, hold.to], [-45, 45], 'at its hold the whole swept span is drawn');
+  // The page's maximum is on the span: the curve's peak inside -45..45 degrees is the curve's peak.
+  const curve = speedRatio(RIPPLE.sensitivity.beta1, RIPPLE.sensitivity.beta2, RIPPLE.sensitivity.gamma);
+  let inside = 0;
+  RIPPLE_THETA_DEG.forEach((theta, i) => { if (theta >= -45 && theta <= 45) inside = Math.max(inside, curve[i]); });
+  near(inside, Math.max(...curve), 1e-12, 'peak inside the swept span');
+  assert.equal(beat.camera.panel, 'ripple');
+  assert(beat.pose.every(([, deg]) => Math.abs(deg) <= DISPLAY_RANGE_DEG));
 });
 
 test('The magnet and its mount stay put while the lower shaft turns, in every beat', () => {
-  // Owner, 2026-12-03: on the car the magnet does not turn with the shaft.
   for (const name of ['mat_printed_part_2', 'mat_steel_part_18']) assert.equal(groupOf.get(name), 'fixed_frame', `${name} is fixed`);
   const probe = [0.0206, -0.78, 0.82];
   let turned = 0;
@@ -286,20 +401,51 @@ test('The home framing is the same formula in case-study.js (cover and arrival) 
   }
 });
 
-test('Only steering renders the tour, and ?story=classic keeps the pinned story', async () => {
+test('The tour\'s canvas resolution: the screen\'s density up to 3, twice it under 1.5, about 6 MP at most; other stages keep the caps', async () => {
+  const source = await read('project-model-tour-render-20261204.js');
+  // Up to the function's closing brace, LF or CRLF (a Windows checkout has CRLF line endings).
+  const from = source.indexOf('export function tourPixelRatio'), close = source.slice(from).search(/\r?\n\}\r?\n/);
+  assert(from >= 0 && close > 0, 'tourPixelRatio found');
+  const body = `${source.slice(from, from + close).replace('export ', '')}\n}\n`;
+  const context = vm.createContext({});
+  vm.runInContext(`${body}\nglobalThis.ratio = tourPixelRatio;`, context);
+  const ratio = (devicePixelRatio, width = 1425, height = 511) => context.ratio({ devicePixelRatio, width, height });
+  assert.equal(ratio(3, 390, 280), 3, 'a phone draws at its own density (was 1.25)');
+  assert.equal(ratio(2.625, 412, 300), 2.625);
+  assert.equal(ratio(1), 2, 'a standard desktop screen is supersampled 2x');
+  assert.equal(ratio(1.25), 2.5);
+  assert.equal(ratio(1.5), 1.5);
+  assert.equal(ratio(2), 2);
+  assert.equal(ratio(4, 390, 280), 3, 'never above 3');
+  assert(ratio(1, 2540, 800) * ratio(1, 2540, 800) * 2540 * 800 <= 6e6 + 1, 'within the budget');
+  assert(ratio(1, 2540, 800) >= 1, 'never below the old desktop cap');
+  const inspector = await read('studio-inspector.js');
+  assert.match(inspector, /renderer\.setPixelRatio\(ratio > 0 \? ratio : Math\.min\(window\.devicePixelRatio \|\| 1, tier === 'low' \? 1\.25 : 2\)\);/);
+  const controller = await read('project-case-3d.js');
+  assert.match(controller, /let pixelRatio = null;/);
+  assert.match(controller, /pixelRatio = tourPixelRatio;/);
+});
+
+test('Only steering renders the tour, ?story=classic keeps the pinned story, and every runtime file of v2 is new or re-labelled', async () => {
   const source = await read('case-study.js');
   assert.match(source, /const tourKey = key === 'steering' && new URLSearchParams\(location\.search\)\.get\('story'\) !== 'classic' \? key : null;/);
   assert.match(source, /\$\{tourKey \? tourFirstScreen\(\) : `<section class="case-hero wrap"/);
+  assert.match(source, /import\('\.\/project-model-tour-20261204\.js'\)/);
+  assert.match(source, /in eleven steps/);
   const controller = await read('project-case-3d.js');
   assert.match(controller, /const tourMode = Boolean\(host\.dataset\.tour\);/);
   // \r?\n: a Windows checkout (core.autocrlf=true) has CRLF line endings.
-  assert.match(controller, /if \(tourMode\) \{\r?\n\s+const \{ createTourDirector \} = await import\('\.\/project-model-tour-render-20261203\.js'\);/);
+  assert.match(controller, /if \(tourMode\) \{\r?\n\s+const \{ createTourDirector, tourPixelRatio \} = await import\('\.\/project-model-tour-render-20261204\.js'\);/);
+  assert.match(controller, /guided tour of eleven steps/);
+  const render = await read('project-model-tour-render-20261204.js');
+  assert.match(render, /from '\.\/project-model-tour-20261204\.js';/, 'the render module imports the same specifier as case-study.js (one module instance)');
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = await read(page);
-    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261203\.css">/, page);
-    assert.match(html, /case-study\.js\?v=tour-20261203/, page);
-    assert.match(html, /project-case-3d\.js\?v=tour-20261203/, page);
+    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261204\.css">/, page);
+    assert.doesNotMatch(html, /project-model-tour-20261203/, page);
+    assert.match(html, /case-study\.js\?v=tour2-20261204/, page);
+    assert.match(html, /project-case-3d\.js\?v=tour2-20261204/, page);
   }
-  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tour-20261203">/);
-  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tour-20261203'\)/);
+  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tour2-20261204">/);
+  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tour2-20261204'\)/);
 });

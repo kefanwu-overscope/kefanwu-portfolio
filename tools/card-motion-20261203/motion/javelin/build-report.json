@@ -1,0 +1,182 @@
+{
+ "key": "javelin",
+ "frames": 150,
+ "fps": 60,
+ "turns": 3,
+ "rotorSense": [
+  {
+   "node": "mat_propeller_part_0",
+   "rotor": "rotor_2",
+   "handedness": -1,
+   "publishedAnglesFirst5Deg": [
+    -16.125,
+    -32.25,
+    -48.375,
+    -64.5,
+    -80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_1",
+   "rotor": "rotor_2",
+   "handedness": -1,
+   "publishedAnglesFirst5Deg": [
+    -16.125,
+    -32.25,
+    -48.375,
+    -64.5,
+    -80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_2",
+   "rotor": "rotor_2",
+   "handedness": -1,
+   "publishedAnglesFirst5Deg": [
+    -16.125,
+    -32.25,
+    -48.375,
+    -64.5,
+    -80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_3",
+   "rotor": "rotor_3",
+   "handedness": 1,
+   "publishedAnglesFirst5Deg": [
+    16.125,
+    32.25,
+    48.375,
+    64.5,
+    80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_4",
+   "rotor": "rotor_3",
+   "handedness": 1,
+   "publishedAnglesFirst5Deg": [
+    16.125,
+    32.25,
+    48.375,
+    64.5,
+    80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_5",
+   "rotor": "rotor_3",
+   "handedness": 1,
+   "publishedAnglesFirst5Deg": [
+    16.125,
+    32.25,
+    48.375,
+    64.5,
+    80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_6",
+   "rotor": "rotor_4",
+   "handedness": -1,
+   "publishedAnglesFirst5Deg": [
+    -16.125,
+    -32.25,
+    -48.375,
+    -64.5,
+    -80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_7",
+   "rotor": "rotor_4",
+   "handedness": -1,
+   "publishedAnglesFirst5Deg": [
+    -16.125,
+    -32.25,
+    -48.375,
+    -64.5,
+    -80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_8",
+   "rotor": "rotor_4",
+   "handedness": -1,
+   "publishedAnglesFirst5Deg": [
+    -16.125,
+    -32.25,
+    -48.375,
+    -64.5,
+    -80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_9",
+   "rotor": "rotor_1",
+   "handedness": 1,
+   "publishedAnglesFirst5Deg": [
+    16.125,
+    32.25,
+    48.375,
+    64.5,
+    80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_10",
+   "rotor": "rotor_1",
+   "handedness": 1,
+   "publishedAnglesFirst5Deg": [
+    16.125,
+    32.25,
+    48.375,
+    64.5,
+    80.625
+   ],
+   "senseMatches": true
+  },
+  {
+   "node": "mat_propeller_part_11",
+   "rotor": "rotor_1",
+   "handedness": 1,
+   "publishedAnglesFirst5Deg": [
+    16.125,
+    32.25,
+    48.375,
+    64.5,
+    80.625
+   ],
+   "senseMatches": true
+  }
+ ],
+ "peakDegreesPerFrame": 13.59019592449636,
+ "design": {
+  "revision": "card-motion-20261203",
+  "fps": 60,
+  "samples": 150,
+  "by": "agent design (card-motion-20261203), not owner-approved",
+  "kind": "re-authored package (rotors only)",
+  "mode": "propellers",
+  "policy": "Airframe fixed at its published source pose for the whole pass (no bank, pitch, yaw or bob: the card camera and the aircraft stay still). The four rotors turn about their published hub axes and centres with the published spin sense, rest to rest on one minimum-jerk curve, 3 whole turns, so the last pose equals pose 0. The rotor angles relative to the airframe are a subset of those the published motion visits (5.375 turns)."
+ },
+ "motionFile": "motion.09a9a4f1ebc2926c.bin.gz",
+ "motionSha256": "09a9a4f1ebc2926c2cd61a6b8f44cf38567a2a300610bb3a8cbb3d5bcace942a",
+ "manifestSha256": "f6ce9c71ef210fb336ebb262f4b7974adb569aa5d6283ea2403ada9b4b687f66",
+ "sourceManifest": "assets/studio-motion/javelin/manifest.abd6d43cbbda460e.json",
+ "peakPxPerFrame640": {
+  "airframe": 0.0,
+  "propeller": 13.46945306486169
+ }
+}

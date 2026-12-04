@@ -1,0 +1,49 @@
+{
+  "project": "lineFollower",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/lineFollower.json",
+  "planSha256": "23c0522fe4c13d18e8913f6b3933a64edc8e7b2de62827b03a7e41a8ea809727",
+  "sourceManifest": "tools/card-motion-20261203/motion/lineFollower/manifest.json",
+  "sourceManifestSha256": "57971856b9061a48dcc17eaa73434e5597065527e91a7252fb28c5eb3df62805",
+  "design": {
+    "revision": "card-motion-20261203",
+    "fps": 60,
+    "samples": 150,
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-authored package (wheels only)",
+    "mode": "wheel_drive",
+    "policy": "Chassis fixed at its published cover pose for the whole pass (the published whole-robot sway, 17 px and 8.4 degrees, read as a camera move and is removed). Both wheels and hubs turn on their published axle through their published angles relative to the chassis (two turns plus the published left/right differential), re-timed so the common rotation follows one minimum-jerk curve; the last pose equals the cover. The wheel angles relative to the chassis are the ones the published motion visits."
+  },
+  "camera": {
+    "position": [
+      5.612339973449708,
+      5.191827297210692,
+      9.456274032592775
+    ],
+    "target": [
+      0.03754854202270508,
+      0.3975071907043457,
+      -0.020873069763183538
+    ],
+    "up": [
+      -0.20265238652933804,
+      0.9166490062782604,
+      -0.3445092299533372
+    ],
+    "zoom": 1,
+    "frameWidth": 4.173936325023126,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 2219918,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

@@ -1,6 +1,6 @@
-"""Steering FEA display field for the model tour (2026-12-03).
+"""Steering FEA display fields for the model tour (2026-12-03; von Mises added 2026-12-04).
 
-Builds assets/model-tour/steering-fea-20261203/lower-shaft-field.bin.gz from
+Builds assets/model-tour/steering-fea-20261204/lower-shaft-field.bin.gz from
   * a SolidWorks Simulation field dump of the lower steering shaft (8-CP01-P11), written by
     steering/fea/rerun/fresh_run.cs (nodes in m, nodal displacement in mm, element stress in N/mm^2,
     10-node tetrahedra), and
@@ -12,13 +12,22 @@ corner nodes of the boundary faces, wound outward) with exact nodal values, move
 frame (0.006125 units per mm, the pilot's STL match). It is drawn over mat_steel_part_11 while the field is
 on; the build reports how far the tour's STL surface lies from it.
 
-The field written is the dump's resultant displacement in mm divided by the legend's maximum
-(--legend-max-mm, 0.0842 mm: the 2026-12-03 rerun of the owner's saved study on the final lower-shaft
-geometry at 100 N-m, the numbers the owner chose for the page), clipped to 0..1, so the colours on the
-shaft and the legend's ticks are one scale. Only the displacement is written.
+Two fields are written, each divided by its legend's maximum and clipped to 0..1, so the colours on the
+shaft and the legend's ticks are one scale:
+  * displacement: the dump's resultant displacement in mm / --legend-max-mm (0.0842 mm: the 2026-12-03
+    rerun of the owner's saved study on the final lower-shaft geometry at 100 N-m, the numbers the owner
+    chose for the page). Positions, normals, indices and this field are byte-identical to the
+    2026-12-03 asset (assets/model-tour/steering-fea-20261203/).
+  * vonMises: SolidWorks' element von Mises values (one per tetrahedron, N/mm^2 = MPa) averaged at each
+    corner node, / --stress-legend-max-mpa (272 MPa: the surface maximum of that averaged field, to the
+    nearest MPa). The builder refuses a legend maximum that is not the field's own surface maximum. The
+    maximum sits at a fixed cross-hole edge, where the study holds the shaft (a fixture effect, not a
+    property of the section). SolidWorks' own nodal plot of the same run peaks higher there (396.3 MPa; its
+    element maximum is 303.3 MPa): this field is a different averaging of the same element results, and
+    the legend states this field's own range.
 
 Usage (Blender's Python has numpy and scipy):
-  python -I fea-field.py --fields <dump.json> --stl <LOWER_SHAFT.STL> --out <dir> [--legend-max-mm 0.0842]
+  python -I fea-field.py --fields <dump.json> --stl <LOWER_SHAFT.STL> --out <dir> [--legend-max-mm 0.0842] [--stress-legend-max-mpa 272]
 """
 import argparse, gzip, hashlib, json, math, struct, sys
 import numpy as np
@@ -96,12 +105,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--fields', required=True); ap.add_argument('--stl', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--legend-max-mm', type=float, default=0.0842)
+    ap.add_argument('--stress-legend-max-mpa', type=float, default=272)
     args = ap.parse_args()
     dump = json.load(open(args.fields))
     nodes = np.array(dump['nodes']).reshape(-1, 4)
     disp = np.array(dump['disp_mm']).reshape(-1, 5)
     elements = np.array(dump['elements']).reshape(-1, 16)
+    stress = np.array(dump['vonMises_Nmm2']).reshape(-1, 12)
     node_index = {int(k): i for i, k in enumerate(nodes[:, 0])}
+    # nodal von Mises: the average of the element values (column 10, VON) at each corner node
+    vm_sum = np.zeros(len(nodes)); vm_cnt = np.zeros(len(nodes))
+    elem_vm = dict(zip(stress[:, 0].astype(int), stress[:, 10]))
+    for row in elements:
+        v = elem_vm[int(row[0])]
+        for k in row[1:5].astype(int):
+            i = node_index[k]; vm_sum[i] += v; vm_cnt[i] += 1
+    vm = np.where(vm_cnt > 0, vm_sum / np.maximum(vm_cnt, 1), 0)
     X = nodes[:, 1:4] * 1000.0  # part frame, mm
     ures = np.zeros(len(nodes)); ures[[node_index[int(k)] for k in disp[:, 0]]] = disp[:, 4]
     surf, opp = tet_surface(elements)
@@ -166,7 +185,7 @@ def main():
     # ---- display mesh: the FE surface itself (corner nodes of the boundary faces), exact nodal values ----
     used = np.unique(surf_idx); local = -np.ones(len(X), int); local[used] = np.arange(len(used))
     V = Xa[used]; F = local[surf_idx]
-    U = ures[used]
+    U = ures[used]; S = vm[used]
     # how far the tour's STL surface sits from the FE surface (display offset): dense area samples of
     # the STL against the (small) FE surface triangles
     fe_c = (A + B + C) / 3
@@ -178,7 +197,7 @@ def main():
     corners_of = [[] for _ in range(len(V))]
     for fi, f in enumerate(F):
         for k in f: corners_of[k].append(fi)
-    newV, newU, newN, remap = [], [], [], {}
+    newV, newU, newS, newN, remap = [], [], [], [], {}
     cos_crease = math.cos(math.radians(30))
     outF = np.zeros_like(F)
     for vi in range(len(V)):
@@ -189,10 +208,10 @@ def main():
             else: groups.append([fi])
         for g in groups:
             n = (fn[g] * fa[g]).sum(0); n /= max(np.linalg.norm(n), 1e-30)
-            idx = len(newV); newV.append(V[vi]); newU.append(U[vi]); newN.append(n)
+            idx = len(newV); newV.append(V[vi]); newU.append(U[vi]); newS.append(S[vi]); newN.append(n)
             for fi in g: remap[(fi, vi)] = idx
     for fi, f in enumerate(F): outF[fi] = [remap[(fi, k)] for k in f]
-    newV = np.array(newV); newN = np.array(newN); newU = np.array(newU)
+    newV = np.array(newV); newN = np.array(newN); newU = np.array(newU); newS = np.array(newS)
     # to the tour's source frame (normals rotate with the axis permutation; the scale is uniform)
     src = stl_to_source(newV)
     Nsrc = np.stack([newN[:, 0], -newN[:, 2], newN[:, 1]], 1)
@@ -200,6 +219,10 @@ def main():
     if abs(round(u_max, 4) - legend_max) > 1e-9:
         sys.exit(f'legend maximum {legend_max} mm is not this dump: its surface maximum is {u_max} mm')
     Un = np.clip(newU / legend_max, 0, 1)
+    s_max = float(vm[surf_nodes].max()); s_legend = float(args.stress_legend_max_mpa)
+    if abs(round(s_max) - s_legend) > 1e-9:
+        sys.exit(f'stress legend maximum {s_legend} MPa is not this field: its surface maximum is {s_max} MPa')
+    Sn = np.clip(newS / s_legend, 0, 1)
 
     # ---- anchors for the drafting (source frame) ----
     def part_to_source(p): return stl_to_source(np.asarray(p) @ R.T + t)
@@ -213,6 +236,7 @@ def main():
         'holeA': {'centre': part_to_source([0, 19.4579, 0]).tolist(), 'axis': (part_to_source([0, 0, 1]) - part_to_source([0, 0, 0])).tolist(), 'radius': 2.525 * MM_TO_UNITS, 'surfaceRadius': 11.0 * MM_TO_UNITS},
         'holeB': {'centre': part_to_source([0, 13.4329, 0]).tolist(), 'axis': (part_to_source([1, 0, 0]) - part_to_source([0, 0, 0])).tolist(), 'radius': 2.525 * MM_TO_UNITS, 'surfaceRadius': 11.0 * MM_TO_UNITS},
         'maxDisplacementNode': part_to_source(X[i_max]).tolist(),
+        'maxStressNode': part_to_source(X[int(surf_nodes[np.argmax(vm[surf_nodes])])]).tolist(),
         'rackEndCentre': part_to_source([0, y_rack, 0]).tolist(),
     }
     for key in ('axisDirection',):
@@ -224,7 +248,7 @@ def main():
     lo = src.min(0); hi = src.max(0); span = np.maximum(hi - lo, 1e-9)
     q = np.round((src - lo) / span * 65535).astype('<u2')
     nq = np.round(np.clip(Nsrc, -1, 1) * 127).astype('<i1')
-    uq = np.round(Un * 65535).astype('<u2')
+    uq = np.round(Un * 65535).astype('<u2'); sq = np.round(Sn * 65535).astype('<u2')
     index_type = '<u2' if len(newV) < 65536 else '<u4'
     idx = outF.astype(index_type)
     header = {'schema': 'model-tour-fea-field-v1', 'part': 'mat_steel_part_11', 'frame': 'tour source (Z up, scene units)',
@@ -232,18 +256,22 @@ def main():
               'position': {'componentType': 'uint16', 'offset': lo.tolist(), 'scale': (span / 65535).tolist()},
               'normal': {'componentType': 'int8', 'scale': 1 / 127},
               'fields': [{'name': 'displacement', 'componentType': 'uint16', 'units': 'mm', 'legendMaxMm': legend_max, 'surfaceMaxMm': u_max,
-                          'torqueNm': dump.get('torque_Nm'), 'meaning': 'resultant displacement in mm / legendMaxMm, clipped to 0..1'}],
+                          'torqueNm': dump.get('torque_Nm'), 'meaning': 'resultant displacement in mm / legendMaxMm, clipped to 0..1'},
+                         {'name': 'vonMises', 'componentType': 'uint16', 'units': 'MPa', 'legendMaxMPa': s_legend, 'surfaceMaxMPa': s_max,
+                          'torqueNm': dump.get('torque_Nm'), 'averaging': 'element von Mises averaged at each corner node',
+                          'meaning': 'nodal-averaged von Mises in MPa / legendMaxMPa, clipped to 0..1'}],
               'anchors': anchors}
     hb = json.dumps(header, separators=(',', ':')).encode()
     hb += b' ' * ((4 - len(hb) % 4) % 4)
-    body = q.tobytes() + nq.tobytes() + b'\0' * ((4 - (nq.nbytes % 4)) % 4) + uq.tobytes() + idx.tobytes()
+    body = q.tobytes() + nq.tobytes() + b'\0' * ((4 - (nq.nbytes % 4)) % 4) + uq.tobytes() + sq.tobytes() + idx.tobytes()
     blob = b'FEA1' + struct.pack('<I', len(hb)) + hb + body
     out_bin = gzip.compress(blob, compresslevel=9, mtime=0)
     import os
     os.makedirs(args.out, exist_ok=True)
     open(os.path.join(args.out, 'lower-shaft-field.bin.gz'), 'wb').write(out_bin)
     summary = {'vertices': int(len(newV)), 'triangles': int(len(outF)), 'raw_bytes': len(blob), 'gz_bytes': len(out_bin), 'sha256': hashlib.sha256(out_bin).hexdigest(),
-               'registration': registration, 'rerun_surface_max': {'displacement_mm': u_max, 'torque_Nm': dump.get('torque_Nm')}, 'legend_max_mm': legend_max,
+               'registration': registration, 'rerun_surface_max': {'displacement_mm': u_max, 'vonMises_MPa': s_max, 'vonMises_p99_9_MPa': float(np.percentile(vm[surf_nodes], 99.9)), 'torque_Nm': dump.get('torque_Nm')},
+               'legend_max_mm': legend_max, 'stress_legend_max_mpa': s_legend,
                'stl_to_fe_surface_mm': {'median': float(np.median(dist)), 'p99': float(np.percentile(dist, 99)), 'max': float(dist.max())},
                'fe_surface_triangles': int(len(surf_idx)), 'fe_nodes': int(len(nodes)), 'fe_elements': int(len(elements)), 'header': header}
     json.dump(summary, open(os.path.join(args.out, 'build-summary.json'), 'w'), indent=1)

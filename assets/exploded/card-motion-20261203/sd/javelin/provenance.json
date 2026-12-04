@@ -1,0 +1,49 @@
+{
+  "project": "javelin",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/javelin.json",
+  "planSha256": "65e1df3a8cf4aeb538b72877c588f42df86e96a8baf911f841860fc19e777192",
+  "sourceManifest": "tools/card-motion-20261203/motion/javelin/manifest.json",
+  "sourceManifestSha256": "f6ce9c71ef210fb336ebb262f4b7974adb569aa5d6283ea2403ada9b4b687f66",
+  "design": {
+    "revision": "card-motion-20261203",
+    "fps": 60,
+    "samples": 150,
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-authored package (rotors only)",
+    "mode": "propellers",
+    "policy": "Airframe fixed at its published source pose for the whole pass (no bank, pitch, yaw or bob: the card camera and the aircraft stay still). The four rotors turn about their published hub axes and centres with the published spin sense, rest to rest on one minimum-jerk curve, 3 whole turns, so the last pose equals pose 0. The rotor angles relative to the airframe are a subset of those the published motion visits (5.375 turns)."
+  },
+  "camera": {
+    "position": [
+      -11.288986206054682,
+      3.6383359432220437,
+      2.892053842544556
+    ],
+    "target": [
+      0.021946907043457028,
+      0.8106017112731932,
+      0.06432056427001964
+    ],
+    "up": [
+      0.2286649165404933,
+      0.971825284349536,
+      -0.05716618443164306
+    ],
+    "zoom": 1,
+    "frameWidth": 3.8319310336914083,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1032672,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

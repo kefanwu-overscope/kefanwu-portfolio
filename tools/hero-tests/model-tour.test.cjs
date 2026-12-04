@@ -1,14 +1,16 @@
-// The steering model tour (project-model-tour-20261203.js, 2026-12-03) in Chrome: it plays by
-// itself after the arrival, runs to its end and settles on frame 0 (pixel for pixel the frame it
-// started from); a mouse press on the stage pauses it, a touch drag scrolls the page and does not;
-// a marker seeks exactly to its beat's hold; reduced motion never plays and shows still beats; without
-// WebGL the stage is the cover and the steps as text; ?story=classic and every other project keep
-// today's pinned story and never load the tour.
+// The steering model tour (project-model-tour-20261204.js, v2 of 2026-12-03's, 2026-12-04) in Chrome:
+// it plays by itself after the arrival, runs to its end and settles on frame 0 (pixel for pixel the
+// frame it started from); a mouse press on the stage pauses it, a touch drag scrolls the page and does
+// not; a marker seeks exactly to its beat's hold; reduced motion never plays and shows still beats;
+// without WebGL the stage is the cover and the steps as text; the canvas draws at the screen's density
+// (3 on a DPR 3 phone, 2 on a DPR 1 desktop); the FEA beats show the displacement, then the von Mises
+// stress; the ripple beat draws the script's two plots and its trace follows the wheel; ?story=classic
+// and every other project keep today's pinned story and never load the tour.
 //
 //   node --test tools/hero-tests/model-tour.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
 //   MODEL_TOUR_PORT chooses the local server's port (default: any free port). Without Playwright it is
-//   skipped. About 1.5 minutes: one full 41 s tour.)
+//   skipped. About 2.5 minutes: one full 67 s tour.)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -66,9 +68,11 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       assert.ok(screen.facts <= 900 && screen.title < 300 && screen.stage >= 340, JSON.stringify(screen));
       await until(page, () => window.__caseTour.getState().t > 3);
       assert.equal((await tourState(page)).playing, true, "autoplay");
-      await until(page, () => window.__caseTour.getState().ended, 70000);
+      await until(page, () => window.__caseTour.getState().ended, 100000);
       await sleep(500);
-      assert.ok((await page.screenshot({ clip })).equals(first), "the last frame is the first, pixel for pixel");
+      const last = await page.screenshot({ clip });
+      if (!last.equals(first) && process.env.MODEL_TOUR_DUMP) { fs.writeFileSync(path.join(process.env.MODEL_TOUR_DUMP, "first.png"), first); fs.writeFileSync(path.join(process.env.MODEL_TOUR_DUMP, "last.png"), last); }
+      assert.ok(last.equals(first), "the last frame is the first, pixel for pixel");
       const end = await tourState(page);
       assert.equal(end.caption, -1);
       assert.equal(await page.evaluate(() => document.querySelector(".tour-toggle").getAttribute("aria-label")), "Replay the tour");
@@ -90,14 +94,16 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       await page.click(".tour-toggle"); await sleep(500);
       const resumed = await tourState(page);
       assert.ok(resumed.playing && resumed.t > paused.t && resumed.t < paused.t + 1, "resumes where it was");
-      // Every step mark, out of order: the hold is exact and its leader ends on the named part.
-      for (const index of [6, 2, 8, 4, 0, 7, 1, 5, 3]) {
+      // Every step mark, out of order: the hold is exact and its leader ends on the named part (the
+      // ripple beat has none: its words are about the plots).
+      for (const index of [6, 2, 8, 10, 4, 0, 7, 9, 1, 5, 3]) {
         await page.click(`.tour-marker[data-beat="${index}"]`); await sleep(250);
-        const s = await tourState(page), hold = await page.evaluate((i) => window.__caseTour.timeline.beats[i].holdTime, index);
-        assert.equal(s.t, hold); assert.equal(s.playing, false); assert.equal(s.caption, index);
+        const s = await tourState(page), beat = await page.evaluate((i) => { const b = window.__caseTour.timeline.beats[i]; return { hold: b.holdTime, id: b.id, leader: Boolean(b.leader) }; }, index);
+        assert.equal(s.t, beat.hold); assert.equal(s.playing, false); assert.equal(s.caption, index);
         assert.equal(await page.evaluate(() => document.querySelector(".tour-marker[aria-current=step]").dataset.beat), String(index));
         const hit = await page.evaluate(() => window.__caseTourRender.leaderHit());
-        assert.equal(hit.hit, hit.target, `the leader ends on ${hit.target}`);
+        if (beat.leader) assert.equal(hit.hit, hit.target, `the leader ends on ${hit.target}`);
+        else assert.equal(hit, null, `${beat.id}: no leader`);
       }
       // Scrolling the stage more than half away holds the clock; back in view it resumes.
       await page.click(".tour-toggle"); await sleep(300);
@@ -127,7 +133,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       await page.touchscreen.tap(p.x, p.y); await sleep(250);
       assert.ok((await tourState(page)).holds.includes("user"), "a tap pauses");
       // Every beat's caption fits its fixed box under the stage (the facts never move).
-      for (let index = 0; index < 9; index++) {
+      for (let index = 0; index < 11; index++) {
         await page.evaluate((i) => window.__caseTour.seekBeat(i), index); await sleep(200);
         const fit = await page.evaluate(() => { const c = document.querySelector(".tour-caption"); return { over: c.scrollHeight - c.clientHeight, ink: Math.max(...[...c.querySelectorAll("p")].map((n) => n.getBoundingClientRect().bottom)), controls: document.querySelector(".tour-controls").getBoundingClientRect().top }; });
         assert.ok(fit.over <= 0 && fit.ink <= fit.controls, `beat ${index + 1}: caption fits (${JSON.stringify(fit)})`);
@@ -152,41 +158,83 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       await ctx.close();
     });
 
-    await t.test("without WebGL: the cover and the nine steps as text; the model is never requested", async () => {
+    await t.test("without WebGL: the cover and the eleven steps as text; the model is never requested", async () => {
       const bare = await chromium.launch({ channel: "chrome", headless: true, args: ["--disable-webgl", "--disable-webgl2"] });
       const { ctx, page, errors, requests } = await open(DESKTOP, "case-study.html?project=steering", { launch: bare });
       await sleep(2500);
       const s = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode,
         shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length }));
-      assert.deepEqual(s, { mode: "static", shown: 9 });
+      assert.deepEqual(s, { mode: "static", shown: 11 });
       assert.deepEqual(requests.filter((u) => /studio-motion|studio-inspector|three\.module|project-model-tour-render|steering-fea/.test(u)), []);
       assert.deepEqual(errors, []);
       await ctx.close(); await bare.close();
     });
 
-    await t.test("the FEA beat: the shaft carries the field over its own surface, with its legend inside the stage; elsewhere it is plain", async () => {
+    await t.test("the FEA beats: the shaft carries the displacement, then the von Mises stress, over its own surface, with their legends inside the stage; elsewhere it is plain", async () => {
+      const labelsOnStage = (page) => page.evaluate(() => { const stage = document.querySelector(".tour-stage").getBoundingClientRect();
+        return [...document.querySelectorAll(".tour-overlay text")].filter((n) => Number(getComputedStyle(n).opacity) > .5 && n.textContent).map((n) => { const b = n.getBoundingClientRect();
+          return { text: n.textContent, size: parseFloat(getComputedStyle(n).fontSize), inside: b.left >= stage.left && b.right <= stage.right && b.top >= stage.top && b.bottom <= stage.bottom }; }); });
       for (const [options, size] of [[DESKTOP, 1440], [PHONE, 390]]) {
         const { ctx, page, errors } = await open(options, "case-study.html?project=steering");
         await until(page, () => window.__caseTour.getState().ready);
         const index = await page.evaluate(() => window.__caseTour.timeline.beats.findIndex((beat) => beat.id === "fea"));
-        await page.evaluate((i) => window.__caseTour.seekBeat(i), index);
-        await until(page, () => window.__caseTourRender.fieldState().visible, 15000); await sleep(300);
-        const f = await page.evaluate(() => window.__caseTourRender.fieldState());
-        assert.ok(f.loaded && f.attached && f.sweep === 1 && f.mix === 1, `${size}: ${JSON.stringify(f)}`);
-        assert.ok(f.boxDelta < 0.003, `${size}: the field surface sits on the shaft (box differs by ${f.boxDelta} units)`);
-        assert.ok(f.matrixDelta !== null && f.matrixDelta < 1e-9, `${size}: the field is placed where the shaft is (world matrices differ by ${f.matrixDelta})`);
-        const hit = await page.evaluate(() => window.__caseTourRender.leaderHit());
-        assert.equal(hit.hit, "mat_steel_part_11", `${size}: the leader ends on the analysed shaft`);
-        const labels = await page.evaluate(() => { const stage = document.querySelector(".tour-stage").getBoundingClientRect();
-          return [...document.querySelectorAll(".tour-overlay text")].filter((n) => Number(getComputedStyle(n).opacity) > .5 && n.textContent).map((n) => { const b = n.getBoundingClientRect();
-            return { text: n.textContent, size: parseFloat(getComputedStyle(n).fontSize), inside: b.left >= stage.left && b.right <= stage.right && b.top >= stage.top && b.bottom <= stage.bottom }; }); });
-        for (const text of ["100 N·m", "Fixed", "Displacement (mm)", "0", "0.0842"]) {
-          const label = labels.find((item) => item.text === text);
-          assert.ok(label && label.inside && label.size >= 11, `${size}: "${text}" on stage, inside it, at 11 px or more (${JSON.stringify(label)})`);
+        for (const [beat, stress, texts] of [[index, 0, ["100 N·m", "Fixed", "Displacement (mm)", "0", "0.0842"]], [index + 1, 1, ["100 N·m", "Fixed", "Von Mises stress (MPa)", "0", "272"]]]) {
+          await page.evaluate((i) => window.__caseTour.seekBeat(i), beat);
+          await until(page, () => window.__caseTourRender.fieldState().visible, 15000); await sleep(300);
+          const f = await page.evaluate(() => window.__caseTourRender.fieldState());
+          assert.ok(f.loaded && f.attached && f.sweep === 1 && f.mix === 1 && f.stress === stress, `${size}: ${JSON.stringify(f)}`);
+          assert.ok(f.boxDelta < 0.003, `${size}: the field surface sits on the shaft (box differs by ${f.boxDelta} units)`);
+          assert.ok(f.matrixDelta !== null && f.matrixDelta < 1e-9, `${size}: the field is placed where the shaft is (world matrices differ by ${f.matrixDelta})`);
+          const hit = await page.evaluate(() => window.__caseTourRender.leaderHit());
+          assert.equal(hit.hit, "mat_steel_part_11", `${size}: the leader ends on the analysed shaft`);
+          const labels = await labelsOnStage(page);
+          for (const text of texts) {
+            const label = labels.find((item) => item.text === text);
+            assert.ok(label && label.inside && label.size >= 11, `${size}: "${text}" on stage, inside it, at 11 px or more (${JSON.stringify(label)})`);
+          }
         }
         // Other beats: no field.
-        await page.evaluate((i) => window.__caseTour.seekBeat(i), index + 1); await sleep(300);
-        assert.equal(await page.evaluate(() => window.__caseTourRender.fieldState().visible), false, `${size}: no field outside its beat`);
+        await page.evaluate((i) => window.__caseTour.seekBeat(i), index + 2); await sleep(300);
+        assert.equal(await page.evaluate(() => window.__caseTourRender.fieldState().visible), false, `${size}: no field outside its beats`);
+        assert.deepEqual(errors, []);
+        await ctx.close();
+      }
+    });
+
+    await t.test("the ripple beat: the script's surface and trace inside the stage, crisp, the trace following the wheel", async () => {
+      for (const [options, size, density] of [[DESKTOP, 1440, 2], [PHONE, 390, 3]]) {
+        const { ctx, page, errors } = await open(options, "case-study.html?project=steering");
+        await until(page, () => window.__caseTour.getState().ready);
+        // The tour's canvas draws at the screen's density (2x2 supersampled on a DPR 1 desktop).
+        const canvas = await page.evaluate(() => { const c = document.getElementById("case-3d-canvas"); return { ratio: c.width / c.getBoundingClientRect().width }; });
+        assert.ok(Math.abs(canvas.ratio - density) < 0.01, `${size}: the model canvas at ${canvas.ratio} device pixels per CSS pixel`);
+        const index = await page.evaluate(() => window.__caseTour.timeline.beats.findIndex((beat) => beat.id === "ripple"));
+        await page.evaluate((i) => window.__caseTour.seekBeat(i), index); await sleep(400);
+        const r = await page.evaluate(() => window.__caseTourRender.rippleState());
+        assert.ok(r.shown && r.f === 1 && r.from === -45 && r.to === 45 && r.theta === 45, `${size}: ${JSON.stringify(r)}`);
+        assert.ok(Math.abs(r.canvas.width / r.canvas.cssWidth - density) < 0.02, `${size}: the surface canvas at the screen's density`);
+        const geometry = await page.evaluate(() => { const stage = document.querySelector(".tour-stage").getBoundingClientRect();
+          const texts = [...document.querySelectorAll(".tour-overlay text")].filter((n) => Number(getComputedStyle(n).opacity) > .5 && n.textContent.trim()).map((n) => { const b = n.getBoundingClientRect();
+            return { text: n.textContent, size: Math.min(...[n, ...n.querySelectorAll("tspan")].map((t) => parseFloat(getComputedStyle(t).fontSize))), box: [b.left, b.top, b.right, b.bottom], inside: b.left >= stage.left && b.right <= stage.right && b.top >= stage.top && b.bottom <= stage.bottom }; });
+          return { texts, caption: document.querySelector(".tour-caption").dataset.beat };
+        });
+        assert.equal(geometry.caption, "ripple");
+        for (const text of ["Ripple (peak-to-peak), γ = 3°", "β1 (deg)", "β2 (deg)", "β1 27.5°, β2 30.5°, γ 3°", "ωout / ωin", "θin (deg)", "Ideal pair"]) {
+          const label = geometry.texts.find((item) => item.text.replace(/\u200b/g, "") === text);
+          assert.ok(label && label.inside, `${size}: "${text}" inside the stage (${JSON.stringify(label)})`);
+        }
+        for (const label of geometry.texts) assert.ok(label.size >= 11, `${size}: "${label.text}" at ${label.size} px (subscripts included)`);
+        // No two labels of the plots overlap.
+        const plotted = geometry.texts.filter((item) => item.inside);
+        for (let i = 0; i < plotted.length; i++) for (let j = i + 1; j < plotted.length; j++) {
+          const [a, b] = [plotted[i].box, plotted[j].box];
+          const overlap = Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 1 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 1;
+          assert.ok(!overlap, `${size}: "${plotted[i].text}" and "${plotted[j].text}" overlap`);
+        }
+        // Playing on from the hold, the wheel swings back: the trace's dot is at the wheel's angle every frame.
+        await page.evaluate(() => window.__caseTour.play()); await sleep(900); await page.evaluate(() => window.__caseTour.pause()); await sleep(200);
+        const after = await page.evaluate(() => ({ ripple: window.__caseTourRender.rippleState(), wheel: window.__caseTourRender.getState().wheel * 180 / Math.PI }));
+        assert.ok(after.ripple.theta !== null && Math.abs(after.ripple.theta - after.wheel) < 1e-9 && after.ripple.theta < 45, `${size}: ${JSON.stringify(after)}`);
         assert.deepEqual(errors, []);
         await ctx.close();
       }
@@ -219,7 +267,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         await sleep(1800);
         const s = await page.evaluate(() => ({ tour: !!document.querySelector(".case-tour, .case-tour-first"), story: !!document.querySelector(".case-motion-story.is-enhanced") }));
         assert.deepEqual(s, { tour: false, story: true }, url);
-        assert.deepEqual(requests.filter((u) => /project-model-tour-(20261203|render)/.test(u) && !/\.css/.test(u)), [], `${url}: no tour module`);
+        assert.deepEqual(requests.filter((u) => /project-model-tour-(2026120[34]|render)/.test(u) && !/\.css/.test(u)), [], `${url}: no tour module`);
         assert.deepEqual(errors, [], url);
         await ctx.close();
       }

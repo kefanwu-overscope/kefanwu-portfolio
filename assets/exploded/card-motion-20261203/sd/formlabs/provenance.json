@@ -1,0 +1,46 @@
+{
+  "project": "formlabs",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/formlabs.json",
+  "planSha256": "47220e9e880fac9b40f7ea65c99d324ffd60f142397b7d680ceb5fb1b52fe03c",
+  "sourceManifest": "tools/card-motion-20261203/motion/formlabs/manifest.json",
+  "sourceManifestSha256": "f94db9698d77a4d1dbbee1e577fc0162f7573ef4957bd770d4c7187deb929ab4",
+  "design": {
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-timing of the published package, resampled exactly (one package sample per card frame)",
+    "policy": "Cadence only: the published motion resampled at 60 frames a second (frame i at progress i/149), the same poses in the same order; the pass is 2.48 s instead of 3.0 s. It already eases in and out (a sine out-and-back) and ends on the cover pose.",
+    "interpolation": "One sample per card frame. Between two published samples a part is placed along the rigid screw motion between them (a turn about a fixed axle or pivot stays on its arc); the live runtime interpolates position and rotation separately, which cuts the arc as a chord (here at most 0.0501 source units)."
+  },
+  "camera": {
+    "position": [
+      5.618419170379639,
+      5.600563526153564,
+      9.513915061950684
+    ],
+    "target": [
+      0.043627262115478516,
+      0.8062429428100585,
+      0.03676700592041027
+    ],
+    "up": [
+      -0.20265238652933804,
+      0.9166490062782604,
+      -0.3445092299533372
+    ],
+    "zoom": 1,
+    "frameWidth": 5.134132284807658,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1218792,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

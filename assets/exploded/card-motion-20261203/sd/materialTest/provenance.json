@@ -1,0 +1,46 @@
+{
+  "project": "materialTest",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/materialTest.json",
+  "planSha256": "e18ab51f1c01847f70807c430ca188eb8541e6d89d7a5ac0af4516631b0ed29c",
+  "sourceManifest": "assets/studio-motion/materialTest/manifest.c781882d09d49302.json",
+  "sourceManifestSha256": "c781882d09d49302e19668bcb581b757ae46e8153d8bb3801cf67e5901f6607b",
+  "design": {
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-timing of the published package",
+    "fractureProgress": 0.7391666666666667,
+    "policy": "Two minimum-jerk curves measured on screen: the stretch and necking up to the fracture (84 frames), then the separation of the two halves (65 frames). Same poses and order as published."
+  },
+  "camera": {
+    "position": [
+      5.58113718032837,
+      6.190881252288817,
+      9.487800598144533
+    ],
+    "target": [
+      0.0063457489013671875,
+      1.3965611457824707,
+      0.01065349578857444
+    ],
+    "up": [
+      -0.20265238652933804,
+      0.9166490062782604,
+      -0.3445092299533372
+    ],
+    "zoom": 1,
+    "frameWidth": 5.550699710845947,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 994596,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

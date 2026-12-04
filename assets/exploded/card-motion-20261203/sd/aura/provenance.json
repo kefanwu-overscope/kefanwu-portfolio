@@ -1,0 +1,48 @@
+{
+  "project": "aura",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/aura.json",
+  "planSha256": "28d287a2c6e3a0e5bcd6e740aa0424000d4c8cff56dcb564dba8c866e0f10493",
+  "sourceManifest": "tools/card-motion-20261203/motion/aura/manifest.json",
+  "sourceManifestSha256": "fe6896d5bc95604e939db7a9985a24e32c902c9fb65faa1208ec91d27fb0eb65",
+  "design": {
+    "revision": "card-motion-20261203",
+    "fps": 60,
+    "samples": 150,
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-authored package (re-timed published straight extractions)",
+    "policy": "Published straight extraction vectors, order and end pose; the two motors leave together in opposite directions, then the bearing stack rises as one cascade on its common axis: the four fasteners first (16 frames ahead of the cover), the cover rising past them as published, the rings and the plate 8 frames apart. Minimum-jerk per part; every pair of parts stays on relative displacements the published checker verified. The stack starts when the second motor stops (about 0.1 s of near-stillness between them: overlapping those non-parallel moves would need a new triangle-level clearance check, which was not run)."
+  },
+  "camera": {
+    "position": [
+      5.53917971300454,
+      6.060945272850445,
+      9.293004240008825
+    ],
+    "target": [
+      -0.03561124158530296,
+      1.2666256431812573,
+      -0.18414190867281607
+    ],
+    "up": [
+      -0.20265238652933804,
+      0.9166490062782604,
+      -0.3445092299533372
+    ],
+    "zoom": 1,
+    "frameWidth": 6.930733171223483,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1005130,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

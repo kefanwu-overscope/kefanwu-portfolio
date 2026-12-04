@@ -1,0 +1,224 @@
+{
+ "key": "education",
+ "liftRemoved": [
+  0.0,
+  0.0,
+  0.035
+ ],
+ "liftProgressPerSample": [
+  0.0,
+  0.0961261402283396,
+  0.3281759098172187,
+  0.611656265599387,
+  0.8620740579707281,
+  0.9949363768100737,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746,
+  1.0000000042574746
+ ],
+ "design": {
+  "revision": "card-motion-20261203",
+  "fps": 60,
+  "by": "agent design (card-motion-20261203), not owner-approved",
+  "kind": "re-authored package (kit lift removed) plus a re-timing",
+  "policy": "The published assembly path with the common kit lift removed: the published first stage raised every part 0.035 source units (about 2.5 px) together; here no part takes that lift, so the body stays exactly at its cover pose and every part keeps its published path relative to every other part (inter-part clearance as published). The path is then re-timed: each part move (consecutive published stages of the same part or parts) runs on minimum-jerk curves measured on screen, its frames in proportion to its on-screen length; the corners between the stages of one move are taken at reduced speed instead of a stop (the path is unchanged); different parts move one after another, as published. The neck now turns upright over about 0.57 s (34 frames) instead of about 0.13 s."
+ },
+ "motionFile": "motion.ee18175b13979e4a.bin.gz",
+ "motionSha256": "ee18175b13979e4a5d942529d5c99d5f8e506491840fe90e68ee84e2c2f2513b",
+ "manifestSha256": "3c0e2d50c5a201d2a10fb9ed72ae6b2fb85083c9bfd4e7aab1a833b354f69c8c",
+ "sourceManifest": "assets/studio-motion/education/manifest.436ba57cca2d7131.json",
+ "floor": {
+  "coverMinZ": 0.02499999664723873,
+  "pathMinZ": -0.004305987058124017,
+  "publishedFloorZ": 0.0,
+  "groundRendered": false,
+  "note": "studio-inspector.js renders no ground plane or shadow catcher; floor clearance is not applicable to the card frames."
+ },
+ "moves": [
+  {
+   "groups": [
+    "neck"
+   ],
+   "stages": 4,
+   "frames": 49
+  },
+  {
+   "groups": [
+    "neck_pickup"
+   ],
+   "stages": 3,
+   "frames": 14
+  },
+  {
+   "groups": [
+    "bridge"
+   ],
+   "stages": 2,
+   "frames": 12
+  },
+  {
+   "groups": [
+    "pickup_front_plate",
+    "pickup_coil"
+   ],
+   "stages": 1,
+   "frames": 8
+  },
+  {
+   "groups": [
+    "pickup_front_plate"
+   ],
+   "stages": 1,
+   "frames": 8
+  },
+  {
+   "groups": [
+    "pickup_coil"
+   ],
+   "stages": 2,
+   "frames": 10
+  },
+  {
+   "groups": [
+    "pickup_front_plate"
+   ],
+   "stages": 2,
+   "frames": 11
+  },
+  {
+   "groups": [
+    "bridge",
+    "pickup_coil",
+    "pickup_front_plate"
+   ],
+   "stages": 1,
+   "frames": 8
+  },
+  {
+   "groups": [
+    "pickguard"
+   ],
+   "stages": 3,
+   "frames": 13
+  },
+  {
+   "groups": [
+    "controls"
+   ],
+   "stages": 3,
+   "frames": 16
+  }
+ ]
+}

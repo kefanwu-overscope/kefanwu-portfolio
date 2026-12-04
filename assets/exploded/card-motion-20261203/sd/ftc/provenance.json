@@ -1,0 +1,45 @@
+{
+  "project": "ftc",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/ftc.json",
+  "planSha256": "359b264cc95db129c894e8f7053c79dd2275ef17fc47a7462bb17c9b8e5c4ded",
+  "sourceManifest": "assets/studio-motion/ftc/manifest.b301848c585dff0c.json",
+  "sourceManifestSha256": "b301848c585dff0c0b0235aa7bc5ba1f8a4b550be9ff93cd2ffcc19dad4cacfd",
+  "design": {
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-timing of the published package",
+    "policy": "Cadence only: the published motion resampled at 60 frames a second (frame i at progress i/149), the same poses in the same order; the pass is 2.48 s instead of 3.0 s. The five published extractions keep their order and their own smooth starts and stops."
+  },
+  "camera": {
+    "position": [
+      5.796556472778321,
+      6.174357891082762,
+      9.369441986083986
+    ],
+    "target": [
+      0.2217650413513183,
+      1.380037784576416,
+      -0.10770511627197243
+    ],
+    "up": [
+      -0.20265238652933804,
+      0.9166490062782604,
+      -0.3445092299533372
+    ],
+    "zoom": 1,
+    "frameWidth": 7.020569393438901,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1825256,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

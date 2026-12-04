@@ -1,0 +1,49 @@
+{
+  "project": "carbonSeat",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/carbonSeat.json",
+  "planSha256": "7bd23d57ac6d9809d39b99dfdeed560fd103dd892435b41053c40c8dd3ac2606",
+  "sourceManifest": "tools/card-motion-20261203/motion/carbonSeat/manifest.json",
+  "sourceManifestSha256": "c37655cb796843b162b376d464b17624f181eacc1810d74b8370d1608bf95bb2",
+  "design": {
+    "revision": "card-motion-20261203",
+    "fps": 60,
+    "samples": 150,
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-authored package (re-timed published cloth placements with fades)",
+    "mode": "layup",
+    "policy": "The same lay-up illustration as published: ten illustrative cloth placements, one cloth visible at a time, each conforming onto the unchanged finished shell along the published approach path with the published contact front, and only the finished shell at every stage boundary and at the end. Changes: each cloth fades in over 6 frames on the published opacity attribute instead of appearing at 77.7 %, its last unseated band fades out over 6 frames instead of vanishing, and its approach eases in and out (one minimum-jerk curve of on-screen length over 13 frames) from the published approach pose at window sample 5 (the sheet still covers the seat; the published contact front begins there) instead of starting at full speed from the lifted sheet. The cloth poses between published samples are the linear interpolation the live runtime applies between them. Ten stages illustrate placement, not the physical ply count (20 main plies plus 5 to 10 local reinforcements)."
+  },
+  "camera": {
+    "position": [
+      5.537104606628418,
+      6.2204499244689915,
+      9.496232032775882
+    ],
+    "target": [
+      -0.03768730163574219,
+      1.4261293411254883,
+      0.01908397674560569
+    ],
+    "up": [
+      -0.20265238652933804,
+      0.9166490062782604,
+      -0.3445092299533372
+    ],
+    "zoom": 1,
+    "frameWidth": 8.733560940196403,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 782396,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

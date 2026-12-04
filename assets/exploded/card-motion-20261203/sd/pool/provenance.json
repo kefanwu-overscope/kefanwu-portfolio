@@ -1,0 +1,46 @@
+{
+  "project": "pool",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/pool.json",
+  "planSha256": "a31335e3159b91c9a5a18994ae71b1282a6b9a6c01a36c403395ef0f464167fb",
+  "sourceManifest": "tools/card-motion-20261203/motion/pool/manifest.json",
+  "sourceManifestSha256": "5a1d47240eed1dff4d3158e0b66446b566c1ab1ab06258d4423842347ff9c853",
+  "design": {
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-timing of the published package, resampled exactly (one package sample per card frame)",
+    "policy": "The published retract-hold-release cycle: the slow retraction on one minimum-jerk curve (112 frames, 1.87 s), the charged hold for 9 frames (150 ms), then the forward release on one minimum-jerk curve (28 frames, 0.47 s) that ends at rest on the published final pose (the source pose) in the last frame. The published 0.58 s of near-identical frames after the release are gone.",
+    "interpolation": "One sample per card frame. Between two published samples a part is placed along the rigid screw motion between them (a turn about a fixed axle or pivot stays on its arc); the live runtime interpolates position and rotation separately, which cuts the arc as a chord (here at most 0.0057 source units)."
+  },
+  "camera": {
+    "position": [
+      5.836684703826904,
+      5.153820037841796,
+      9.32570743560791
+    ],
+    "target": [
+      0.2618927955627441,
+      0.35949945449829096,
+      -0.1514406204223632
+    ],
+    "up": [
+      -0.20265238652933804,
+      0.9166490062782604,
+      -0.3445092299533372
+    ],
+    "zoom": 1,
+    "frameWidth": 3.0593515604068053,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1563866,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

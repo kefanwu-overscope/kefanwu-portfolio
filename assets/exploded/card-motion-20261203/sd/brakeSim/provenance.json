@@ -1,0 +1,45 @@
+{
+  "project": "brakeSim",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/brakeSim.json",
+  "planSha256": "66b27bb38d19990f3edfffd4be80de4fc5f6d1c54e634c61d7dd0d129db63119",
+  "sourceManifest": "assets/studio-motion/brake-dr-20261005/manifest.e56b939e20fccf16.json",
+  "sourceManifestSha256": "e56b939e20fccf168bd7bd75f8d9613ac695ec08f3add2444d227c6084d8d5ea",
+  "design": {
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-timing of the published package",
+    "policy": "Material tracks only (the rotor does not move). One minimum-jerk curve over the combined change of the two published tracks, warming and incandescence (each normalised to its range), so both start and end at zero rate: the glow no longer peaks on the last frame. Colours and track values unchanged."
+  },
+  "camera": {
+    "position": [
+      11.020412445068358,
+      4.966976165771486,
+      3.1486892700195317
+    ],
+    "target": [
+      0,
+      1.42500114440918,
+      4.76837158203125e-07
+    ],
+    "up": [
+      -0.2838972587121988,
+      0.9554176782923456,
+      -0.0811135408064681
+    ],
+    "zoom": 1,
+    "frameWidth": 4.944589138031006,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 2964886,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

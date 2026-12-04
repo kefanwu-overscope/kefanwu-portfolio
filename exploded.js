@@ -22,7 +22,9 @@
  *   selection, drag and context menu (is-explode-pressing, home-20261120.css).
  * - Keyboard: visible focus on a card's link plays it after DWELL_MS; Enter still opens it. The slider stays
  *   the manual control (drag, arrow keys) and never autoplays while it has focus.
- * - A pass runs PLAY_FPS frames a second from the current pose to the last, where it holds. It starts once
+ * - A pass runs from the current pose to the last, where it holds: PLAY_FPS frames a second, or, for a set
+ *   whose manifest entry names its "fps" (card-motion-20261203), one pose per whole display frame at that
+ *   rate (EVEN_TOLERANCE, evenSteps). It starts once
  *   PLAY_LEAD frames ahead are decoded (or the whole sequence is); the cover stays until a pose other than
  *   frame 0 has decoded. A card whose line drawing (card-drawing-20261027.js) is still on its cover inks
  *   first: the pass waits until those overlays are gone.
@@ -68,6 +70,38 @@
   const PLAY_FPS = 40;
   // Frames decoded ahead of the shown pose before a pass moves on while the sequence is still loading (1 s).
   const PLAY_LEAD = 40;
+  // card-motion-20261203: a manifest entry may name the rate its frames were rendered for ("fps": 60; the new
+  // homepage sets are 60 fps, at most 150 frames). Such a pass steps in whole display frames from the measured
+  // rAF period (the median of the last 15 intervals; 60 Hz until 3 are known): on a display at least as fast
+  // as fps each pose stays up HOLD = round(refresh / fps) vsyncs (60 Hz: 1; 120 and 144 Hz: 2, so 72 poses a
+  // second); on a slower one each vsync advances STRIDE = round(fps / refresh) poses (30 Hz: 2). The cadence
+  // is then even and the pass length follows the display (150 frames: 75 Hz 1.99 s, 144 Hz 2.07 s, 100 Hz
+  // 2.98 s), unless that would change it by more than EVEN_TOLERANCE (90 Hz: -33 % or +33 %); then poses follow
+  // time at fps, unevenly, as the 40 fps passes always do. A late vsync counts as the vsyncs it spanned, so a
+  // pass keeps time instead of slowing down. Entries without "fps" keep the PLAY_FPS pass above, unchanged.
+  const EVEN_TOLERANCE = 0.25;
+  const vsyncIntervals = [];   // recent rAF intervals while an fps pass runs (kept across passes)
+  const vsyncPeriod = () => {
+    if (vsyncIntervals.length < 3) return 1000 / 60;
+    const sorted = [...vsyncIntervals].sort((a, b) => a - b);
+    return sorted[sorted.length >> 1];
+  };
+  // Poses an fps pass advances on one rAF: from the entry's fps, the display period (ms), the vsyncs this rAF
+  // spanned and the carry the last step left (whole vsyncs on an even display, a fraction of a pose
+  // otherwise). Pure; tools/room-tests/card-preview.test.mjs runs it on simulated displays.
+  function evenSteps(fps, period, vsyncs, carry) {
+    const ratio = fps * period / 1000;   // poses per vsync
+    const hold = ratio < 1 ? Math.max(1, Math.round(1 / ratio)) : 1;
+    const stride = ratio < 1 ? 1 : Math.max(1, Math.round(ratio));
+    if (Math.abs(hold * ratio / stride - 1) <= EVEN_TOLERANCE) {
+      const count = carry + vsyncs;
+      const turns = Math.floor(count / hold);
+      return { steps: turns * stride, carry: count - turns * hold };
+    }
+    const count = carry + vsyncs * ratio;
+    const steps = Math.floor(count + 1e-6);
+    return { steps, carry: count - steps };
+  }
   const MODES = {
     assembly: { label: "Assembly view", progress: "separated" },
     reconstruction: { label: "Assembly view", progress: "separated" },
@@ -95,6 +129,8 @@
       description: "Retract the cue and rack, hold, then release forward. Reverse to rewind." },
     drive_sway: { label: "Wheel drive & steering", progress: "through drive cycle",
       description: "The wheels roll as the robot steers left and right." },
+    wheel_drive: { label: "Wheel drive", progress: "through drive cycle",
+      description: "Both wheels turn on their axle while the chassis stays still." },
   };
   const clamp = (value) => Math.max(0, Math.min(1, value));
   let active = null;
@@ -159,8 +195,9 @@
     if (entry.streaming) entry.wake();
   }
 
-  // A pass (state.playing): PLAY_FPS frames a second toward the last pose. It never shows a pose that has
-  // not decoded and never skips one: it waits on the frame it needs, and the loader wakes it (decodeFrame).
+  // A pass (state.playing): PLAY_FPS frames a second (an fps entry: evenSteps) toward the last pose. It never
+  // shows a pose that has not decoded and never skips one: it waits on the frame it needs, and the loader wakes
+  // it (decodeFrame).
   function animate(now) {
     animationFrame = 0;
     if (!active || !allowed(active)) {
@@ -171,7 +208,8 @@
     if (!state.playing) { lastTime = 0; return; }
     // The card inks first: its line drawing still on the cover finishes before the model moves.
     if (inking(state)) { lastTime = 0; waitForInk(state); return; }
-    const elapsed = lastTime ? Math.min(64, now - lastTime) : 16;
+    const interval = lastTime ? now - lastTime : 0;
+    const elapsed = lastTime ? Math.min(64, interval) : 16;
     lastTime = now;
     const last = state.config.frames.length - 1;
     const entry = cache.get(state.key);
@@ -189,12 +227,28 @@
         if (!frames[i]?.ready) { wait(i); return; }
       }
     }
-    const next = Math.min(1, state.progress + (elapsed / 1000) * PLAY_FPS / last);
-    const index = Math.round(next * last);
+    let next, index, carry = 0;
+    if (state.config.fps) {
+      // Even cadence: whole vsyncs since the last step, HOLD vsyncs a pose (card-motion-20261203).
+      if (interval > 0 && interval < 100) {
+        vsyncIntervals.push(interval);
+        if (vsyncIntervals.length > 15) vsyncIntervals.shift();
+      }
+      const period = vsyncPeriod();
+      const vsyncs = interval > 0 ? Math.max(1, Math.round(interval / period)) : 1;
+      const step = evenSteps(state.config.fps, period, vsyncs, state.vsyncCarry);
+      index = Math.min(last, current + step.steps);
+      carry = index === last ? 0 : step.carry;
+      next = index / last;
+    } else {
+      next = Math.min(1, state.progress + (elapsed / 1000) * PLAY_FPS / last);
+      index = Math.round(next * last);
+    }
     for (let i = current + 1; i <= index; i++) {
       if (!frames[i]?.ready) { wait(i); return; }
     }
     state.waitingIndex = null;
+    state.vsyncCarry = carry;
     state.progress = next;
     draw(state);
     reflectProgress(state);
@@ -208,6 +262,7 @@
     state.playing = false;
     state.target = clamp(progress);
     state.waitingIndex = null;
+    state.vsyncCarry = 0;
     reflectProgress(state);
     stopAnimation();
     state.progress = state.target;
@@ -234,6 +289,7 @@
     state.progress = 0;
     state.playing = false;
     state.waitingIndex = null;
+    state.vsyncCarry = 0;
     state.owner = null;
     state.dragging = false;
     if (state.armed || state.dwellTimer) disarm(state);
@@ -925,6 +981,7 @@
       || (config.streaming !== true && config.width * config.height * 4 * config.frames.length > DECODED_MEMORY_LIMIT)) return null;
     const mode = Object.hasOwn(MODES, config.mode) ? config.mode : "assembly";
     return { mode, width: config.width, height: config.height, streaming: config.streaming === true,
+      fps: Number.isFinite(config.fps) && config.fps >= 10 && config.fps <= 240 ? config.fps : 0,
       frames: config.frames.map((url) => assetURL(url, ".webp")), chunks: normalizeChunks(config.chunks, config.frames.length) };
   }
 
@@ -969,7 +1026,7 @@
       target: 0, progress: 0, index: -1, external: card.dataset.scrollDriven === 'true',
       visible: rect.bottom > 0 && rect.top < innerHeight, owner: null, pointerInside: false, dragging: false,
       playing: false, plays: 0, armed: false, dwellTimer: 0, dwellHow: "", dwellAnchor: null, inkObserver: null, rangeKeys: false,
-      failed: false, loadJob: null, waitingIndex: null };
+      failed: false, loadJob: null, waitingIndex: null, vsyncCarry: 0 };
     states.set(key, state);
     statesByHost.set(card, state);
     reflectProgress(state);

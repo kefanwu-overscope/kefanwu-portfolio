@@ -1,0 +1,48 @@
+{
+  "project": "education",
+  "revision": "card-motion-20261203",
+  "status": "Agent design (card-motion-20261203, 2026-12-03) for the homepage card only; the owner had not reviewed it on that date. Detail pages, the live model and the room keep the published motion.",
+  "renderer": "Three.js r185 WebGL via the current studio inspector (tools/card-motion-20261203/render.js, a parametrised copy of tools/white-studio/export.js)",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "plan": "tools/card-motion-20261203/plans/education.json",
+  "planSha256": "64781d35b983fdb4a19c48ce900070ccaa4de400262a33cbe3209b331dd952f3",
+  "sourceManifest": "tools/card-motion-20261203/motion/education/manifest.json",
+  "sourceManifestSha256": "95a0b1abcea410189256e7ecaa2f7467a0bf75ae4fcf34cea4a51c9e4d01f540",
+  "design": {
+    "revision": "card-motion-20261203",
+    "fps": 60,
+    "by": "agent design (card-motion-20261203), not owner-approved",
+    "kind": "re-authored package (kit lift removed) plus a re-timing",
+    "policy": "The published assembly path with the common kit lift removed: the published first stage raised every part 0.035 source units (about 2.5 px) together; here no part takes that lift, so the body stays exactly at its cover pose and every part keeps its published path relative to every other part (inter-part clearance as published). The path is then re-timed: each part move (consecutive published stages of the same part or parts) runs on minimum-jerk curves measured on screen, its frames in proportion to its on-screen length; the corners between the stages of one move are taken at reduced speed instead of a stop (the path is unchanged); different parts move one after another, as published. The neck now turns upright over about 0.57 s (34 frames) instead of about 0.13 s. Card frames: one sample each, resampled exactly from the lift-removed package (motion/education/lift-removed/).",
+    "interpolation": "One sample per card frame. Between two published samples a part is placed along the rigid screw motion between them (a turn about a fixed axle or pivot stays on its arc); the live runtime interpolates position and rotation separately, which cuts the arc as a chord (here at most 0.0359 source units)."
+  },
+  "camera": {
+    "position": [
+      1.9235137701034546,
+      3.364858865737914,
+      10.079805374145508
+    ],
+    "target": [
+      -0.11672484874725343,
+      1.834681272506714,
+      -0.12138462066650373
+    ],
+    "up": [
+      -0.028539086730732306,
+      0.9893551159405654,
+      -0.14269539267546932
+    ],
+    "zoom": 1,
+    "frameWidth": 6.531311846394583,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0.0,
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 612210,
+  "chrome": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

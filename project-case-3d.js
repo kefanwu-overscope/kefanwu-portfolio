@@ -28,7 +28,7 @@ function mount() {
 
   const events = new AbortController();
   const scrollDriven = host.dataset.scrollDriven === 'true';
-  // A self-running model tour (steering, project-model-tour-20261203.js) owns the pose,
+  // A self-running model tour (steering, project-model-tour-20261204.js) owns the pose,
   // the camera, the notes and the leaders; this file keeps loading, status and reveal.
   const tourMode = Boolean(host.dataset.tour);
   let freeExploration = !scrollDriven && !tourMode, guidedProgress = 0, director = null;
@@ -37,7 +37,7 @@ function mount() {
   const canvas = document.createElement('canvas');
   canvas.id = 'case-3d-canvas';
   canvas.tabIndex = 0;
-  const canvasLabel = () => tourMode ? `${project.name}, in a guided tour of nine steps.` : freeExploration
+  const canvasLabel = () => tourMode ? `${project.name}, in a guided tour of eleven steps.` : freeExploration
     ? `${project.name}. Drag to rotate; scroll or pinch to zoom. Use the controls below to explore ${project.motionLabel.toLowerCase()}.`
     : `${project.name}. Scroll the page or choose an annotated stage to explore the motion.`;
   canvas.setAttribute('aria-label', canvasLabel());
@@ -312,16 +312,20 @@ function mount() {
     receiveStatus({ state: 'loading' });
     const current = () => ticket === generation && !disposed && !suspended;
     try {
-      const { createStudioInspector } = await import('./studio-inspector.js?v=tour-20261203');
+      const { createStudioInspector } = await import('./studio-inspector.js?v=tour2-20261204');
       if (!current() || signal.aborted) return;
+      let pixelRatio = null;
       if (tourMode) {
-        const { createTourDirector } = await import('./project-model-tour-render-20261203.js');
+        const { createTourDirector, tourPixelRatio } = await import('./project-model-tour-render-20261204.js');
         if (!current() || signal.aborted) return;
         director = createTourDirector({ host, viewport, canvas });
+        pixelRatio = tourPixelRatio;
       }
       inspector = createStudioInspector({
         beforeRender: director?.beforeRender || null,
         afterRender: director?.afterRender || null,
+        // The tour draws at the screen's density (tourPixelRatio); every other stage keeps the caps.
+        pixelRatio,
         canvas,
         transparentBackground: false,
         backgroundColor: 0xffffff,

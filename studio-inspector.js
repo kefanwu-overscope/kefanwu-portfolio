@@ -283,10 +283,13 @@ export function createStudioInspector({
   // Optional pass drawn over each finished frame (the line-layer renderers).
   // Returning true asks for one more frame. Absent, nothing changes.
   afterRender = null,
-  // Optional director (a scripted model tour, project-model-tour-render-20261203.js):
+  // Optional director (a scripted model tour, project-model-tour-render-20261204.js):
   // called before each frame is drawn, it may pose the nodes and the camera. Returning
   // true draws this frame and asks for the next. Absent, nothing changes.
   beforeRender = null,
+  // Optional canvas resolution ({ devicePixelRatio, width, height, tier } -> device pixels per
+  // CSS pixel; the tour's tourPixelRatio). Absent, the caps below apply (2, or 1.25 on tier low).
+  pixelRatio = null,
   manifestUrl,
   quality = 'auto',
   transparentBackground = false,
@@ -663,7 +666,8 @@ export function createStudioInspector({
       keyLight.shadow.mapSize.set(shadowSize, shadowSize);
       if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier === 'low' ? 1.25 : 2));
+    const ratio = typeof pixelRatio === 'function' ? Number(pixelRatio({ devicePixelRatio: window.devicePixelRatio || 1, width, height, tier })) : NaN;
+    renderer.setPixelRatio(ratio > 0 ? ratio : Math.min(window.devicePixelRatio || 1, tier === 'low' ? 1.25 : 2));
     renderer.setSize(width, height, false);
     if (camera.isOrthographicCamera) {
       viewHeight = frameWidth / Math.min(width / height, frameAspect);

@@ -288,6 +288,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
   const presentationAssets = name => name.startsWith('assets/exploded/white-20261011/') ||
     // 2026-12-03 steering model tour: the lower shaft's FEA displacement field (new dated folder).
     name.startsWith('assets/model-tour/steering-fea-20261203/') ||
+    // 2026-12-04 steering model tour v2: the same field with the von Mises stress added (new dated folder).
+    name.startsWith('assets/model-tour/steering-fea-20261204/') ||
     name.startsWith('assets/editorial/white-20261011/') ||
     ['assets/hero-fsae-20261013/subject-mask.svg', 'assets/hero-fsae-20261013/provenance.json'].includes(name) ||
     ['assets/hero-fsae-context-20261013/context-mask.svg', 'assets/hero-fsae-context-20261013/provenance.json'].includes(name) ||
@@ -310,7 +312,9 @@ await check('Original cover catalog and tracked model / scientific-image / anima
       'assets/detail-callouts-20261028/'].some(prefix => name.startsWith(prefix)) ||
     ['assets/editorial/white-20261022/', 'assets/method-20261022/', 'assets/og/', 'assets/hero-fsae-context-20261022/',
       'assets/studio-teaser-20261022/', 'models/baked/lowtier-20261022/',
-      'assets/exploded/aura-reframe-20261022/', 'assets/editorial/aura-reframe-20261022/'].some(prefix => name.startsWith(prefix));
+      'assets/exploded/aura-reframe-20261022/', 'assets/editorial/aura-reframe-20261022/'].some(prefix => name.startsWith(prefix)) ||
+    // 2026-12-03 (card-motion-20261203): new dated homepage card frame sets and the homepage manifest that reads them.
+    name === 'assets/exploded/manifest-white-20261203.json' || name.startsWith('assets/exploded/card-motion-20261203/');
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 

@@ -357,7 +357,7 @@
     </section>`;
   }
 
-  // Steering's first screen is its model tour (project-model-tour-20261203.js): the title,
+  // Steering's first screen is its model tour (project-model-tour-20261204.js): the title,
   // the stage and the three facts share it, and the tour plays once the arrival drawing has
   // built the model. ?story=classic keeps the pinned scroll story (a QA switch). Without
   // WebGL 2, with data saver on or on a device reporting under 2 GB, the same stage shows
@@ -390,7 +390,7 @@
         <svg class="tour-overlay" aria-hidden="true" focusable="false"></svg>
       </div>
       <div class="tour-controls" role="group" aria-label="Model tour"></div>
-      <p id="tour-instructions" class="sr-only">${live ? 'A self-running tour of the steering model in nine steps.' : 'The nine steps of the steering model are listed below.'}</p>
+      <p id="tour-instructions" class="sr-only">${live ? 'A self-running tour of the steering model in eleven steps.' : 'The eleven steps of the steering model are listed below.'}</p>
       <ol class="tour-beats" aria-label="The tour, step by step"></ol>
     </section>
     </div>`;
@@ -401,7 +401,7 @@
   // footprint in the 3:2 cover is scaled to fill the stage calmly. The live camera's frame 0
   // reproduces this transform (data-tour-fit), so drawing, cover and model register. Runs
   // before the first paint (render is held for this page's deferred scripts) and on resize.
-  // Same formula as homeFit() in project-model-tour-20261203.js (checked by its test).
+  // Same formula as homeFit() in project-model-tour-20261204.js (checked by its test).
   const TOUR_FOOTPRINT = { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 };
   function tourHomeFit(width, height, footprint = TOUR_FOOTPRINT, fill = 0.86, maxScale = 1.6, aspect = 1.5) {
     if (!(width > 0) || !(height > 0)) return { s: 1, tx: 0, ty: 0 };
@@ -504,7 +504,7 @@
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(layoutTour);
     });
-    import('./project-model-tour-20261203.js').catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
+    import('./project-model-tour-20261204.js').catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
   }
   if (drawArrival) {
     const host = root.querySelector('.case-animation-host');

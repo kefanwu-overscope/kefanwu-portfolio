@@ -1,5 +1,17 @@
 # Portfolio Website Project Documentation
 
+## Steering model tour v2 · 2026-12-04
+
+The tour now has eleven beats (67.3 s): every beat shows the shaded model, with the
+parts not under discussion dimmed under an opaque white veil instead of switched to
+a line drawing; captions stay about a quarter longer; the canvas draws at the
+screen's density (phones were at 0.42 of a DPR 3 screen) and 2x on DPR 1 desktops;
+a new Analysis beat ports the owner's MATLAB U-joint ripple model (the 3D surface at
+γ 3° and the 3°/3° speed-ratio trace, which follows the turning wheel); and the FEA
+shows the shaft's von Mises stress (legend 0-272 MPa, the field's own maximum, at a
+fixed cross hole) after the displacement. Notes: AGENT_HANDOFF.md (2026-12-04);
+provenance: tools/model-tour/README.md; evidence: ../releases/model-tour-v2-20261203/.
+
 ## Steering detail pages: a self-running model tour · 2026-12-03
 
 Steering's two detail pages (`case-study.html` and `project-3d.html`) no longer

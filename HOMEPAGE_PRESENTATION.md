@@ -1,5 +1,43 @@
 # Homepage presentation
 
+## Card animations at 60 frames a second, camera locked · 2026-12-04
+
+The owner asked on 2026-12-03: "开始优化所有的主页动画，要求更流畅，你可以自由发挥运动方式，但是不要移动镜头" (make all
+the homepage animations smoother; move things however you like, but do not move the camera), and later
+"详情页不用锁定镜头，只是首页锁定" (the detail pages need no locked camera, only the homepage). Commit: this
+entry's own commit, parent 39fae861 (released together with the steering model tour v2, which does not
+change the homepage). The owner has been sent two pilot films (AURA, Javelin) and has
+not answered; every rule and number below is an agent decision they can change (details:
+`AGENT_HANDOFF.md`, 2026-12-04, part 2; `tools/card-motion-20261203/README.md`). The play
+triggers in the two sections below (mouse rest, touch hold, keyboard focus) stand; this replaces
+their 40-frames-a-second pass for 14 cards.
+
+- 14 cards (aura, javelin, education, carbonSeat, brakeSim, pool, lineFollower, vineRobot, scanner,
+  materialTest, seat, formlabs, ftc, ansysCfd) play new card-only frame sets from
+  `assets/exploded/manifest-white-20261203.json`: 150 frames each, made for 60 frames a second
+  (2.48 s on a 60 Hz display). A pass shows one pose per display frame: each pose stays up 1 vsync
+  at 60 and 75 Hz and 2 at 120 and 144 Hz (measured: 2.06 s at 144 Hz, 1.97 s at 75 Hz); at 30 Hz each vsync
+  advances 2 poses; at 90 Hz poses follow time, unevenly, as the 40 fps passes do (`exploded.js`,
+  `evenSteps`).
+- The camera is the cover's for the whole pass, and the largest part stays still: javelin's
+  airframe no longer banks or bobs (only the four rotors turn, 3 turns, rest to rest);
+  lineFollower's chassis no longer sways (only the wheels turn); education's body no longer lifts
+  with the kit. Every move eases in and out (minimum-jerk). carbonSeat keeps its ten illustrative
+  cloth placements, one at a time, but each fades in and out over 6 frames instead of popping;
+  pool's retract-hold-release ends without its 0.58 s of still frames; the brake glow no longer
+  peaks on the last frame; AURA's motors leave together and its bearing stack rises as one cascade.
+- Steering and telecaster keep their published 40 fps sets (steering's detail pages carry
+  their own model tour, rebuilt in this release; telecaster's 360-degree turntable reads as a camera orbit and is an owner question).
+- Detail pages, the live 3D model and the Studio room are unchanged: a card and its detail page
+  share the cover pose but not the timing, and for javelin, lineFollower and education not what
+  moves either.
+- Card labels: javelin "Propeller rotation" (was "Javelin flight"), lineFollower "Wheel drive" (was
+  "Wheel drive & steering").
+- Cache label `?v=motion-20261203` on `exploded.js` (`index.html`, `case-study.html`); the frames are
+  in the new immutable folder `assets/exploded/card-motion-20261203/`.
+- Not verified on real 60, 120 or 144 Hz displays, phones, Safari or Firefox (headless Chrome with
+  a virtual 60 Hz display clocked by this machine's 143 Hz rAF, one Windows machine).
+
 ## A playing hold survives a drifting finger · 2026-12-03 (second entry of the day)
 
 The owner reported on 2026-12-03, from a real phone: "有个问题，在手机端手指轻微移动动画就会中断" (on a
