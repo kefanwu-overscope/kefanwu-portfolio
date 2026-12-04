@@ -81,17 +81,18 @@ test('First screen: imprint under the name, projects first, no bottom row', () =
   assert.match(hero, /<a class="button secondary studio-secondary" href="experience\.html">Enter the 3D Studio/);
   assert.doesNotMatch(hero, /hero-baseline|hero-scroll|hero-location|FROM THE WORKSHOP|Explore the work/);
   assert.doesNotMatch(html, /↗|class="kw-arrow[ "]|M3\.5 8\.5 8\.5 3\.5/, 'no north-east arrow mark, glyph or drawn (owner, 2026-11-25)');
-  // the skills strip keeps every hover-card key (skills-card-20261012.js matches the lower-cased text)
-  const keys = ['arduino', 'tig welding', 'autocad', 'topology study', 'solidworks', 'matlab', 'fea', 'cfd', 'cnc mill', 'lathe', 'waterjet', 'carbon fiber', 'team management', 'ai-assisted eng'];
-  const track = hero.match(/<div class="hero-skill-track">([\s\S]*?)<\/div>/)[1];
-  assert.deepEqual([...track.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1].toLowerCase()), keys);
+  // the scrolling skills strip above the name is gone (the owner asked to remove the scrolling bar on the homepage),
+  // and so is its hover-card script: no strip markup, no hero-skill hook and no skills-card request anywhere on the page
+  assert.doesNotMatch(html, /hero-skill|skill-strip|skills-card|Engineering tools and skills/);
+  assert.doesNotMatch(html, /<script[^>]+src="skills-card-20261012\.js/);
 });
 
 test('Cache labels: the homepage requests each changed file with its release label', () => {
   // refresh-20261120 (B1/B2/B4); hover-20261203: the cards play on a rest or a press-and-hold (exploded.js, home-20261120.css);
   // hold-20261203: a hold that plays survives a drifting finger (exploded.js); motion-20261203: 60 fps card sets
-  // with even cadence (exploded.js, manifest-white-20261203.json).
-  for (const ref of ['site-tokens-20261120.css?v=refresh-20261120', 'home-20261120.css?v=hover-20261203', 'script.js?v=refresh-20261120',
+  // with even cadence (exploded.js, manifest-white-20261203.json); tour4-20261206: the photo moves up with the copy once the
+  // skills strip is gone (home-20261120.css).
+  for (const ref of ['site-tokens-20261120.css?v=refresh-20261120', 'home-20261120.css?v=tour4-20261206', 'script.js?v=refresh-20261120',
     'card-drawing-20261027.js?v=refresh-20261120', 'exploded.js?v=motion-20261203']) {
     assert.ok(html.includes(ref), ref);
   }

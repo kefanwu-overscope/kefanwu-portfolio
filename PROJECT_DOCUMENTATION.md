@@ -1,5 +1,18 @@
 # Portfolio Website Project Documentation
 
+## Shared tour engine, the vine robot tour, clean tour FEA, the facts after the tour, no skills strip · 2026-12-04
+
+The steering tour now runs on a shared, data-driven tour engine, and the vine robot's two detail pages get their own
+self-running tour (9 beats, 83.3 s; the page now states the owner's saved reinforcement study, 1.475 mm and 119.5 MPa,
+by the owner's relayed decision). The steering tour's two FEA steps show the visible shaft in the field's colours (the
+field is drawn slightly in front of the shaft and the parts in front of it fade out for those two steps; a small grey
+spot remains where the pinion housing shows through the real upper cross hole); on a page whose first screen is a model
+tour (steering, vineRobot), My role / Result / Status follow the tour as their own block in larger type and the stage
+takes the freed height; the homepage has no skills ticker above the name. The owner asked for the FEA picture to be
+cleaned (some patches were grey), for the three columns under the stage to be enlarged onto the next page and for the
+homepage's scroll bar (the skills marquee) to go; moving the facts only on tour pages and every other specific are
+agent decisions, and the owner has not seen the result. Notes: AGENT_HANDOFF.md (2026-12-04).
+
 ## Steering model tour v2 · 2026-12-04
 
 The tour now has eleven beats (67.3 s): every beat shows the shaded model, with the
@@ -409,7 +422,7 @@ The intended feel is closer to a professional engineering product page than a pe
 - `assets/` contains optimized image assets used by the deployable site.
 - `README.md` contains local preview and deployment instructions.
 - `AGENT_HANDOFF.md` contains implementation notes for future agents.
-- white-home-20261011.css and white-case-20261011.css provide the white theme; skills-card-20261012.js drives the skill cards; project-3d.html shows the same case content in studio mode.
+- white-home-20261011.css and white-case-20261011.css provide the white theme; skills-card-20261012.js (the skill cards) is unreferenced since 2026-12-04; project-3d.html shows the same case content in studio mode.
 
 ## Key Sections
 
@@ -417,7 +430,7 @@ The intended feel is closer to a professional engineering product page than a pe
 
 The hero communicates the current role, engineering focus, and broad portfolio signals. It should stay concise and should not become a full biography.
 
-The 14-skill ticker runs above the hero name; hovering, focusing or tapping a skill opens its information card (skills-card-20261012.js). See HOMEPAGE_PRESENTATION.md for the current hero rules.
+Since 2026-12-04 there is no skills ticker above the hero name (removed at the owner's request; its script and CSS stay in the repository, unreferenced). See HOMEPAGE_PRESENTATION.md for the current hero rules.
 
 ### Selected Work
 

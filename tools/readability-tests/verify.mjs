@@ -70,6 +70,19 @@ for (const { path, value, add } of refreshEdits.edits) {
   else assert(Object.hasOwn(parent, key), `Refresh edit path exists: ${path.join('.')}`);
   parent[key] = plain(value);
 }
+// 2026-12-05 vine robot tour v2: the owner chose the saved reinforcement study's FEA numbers (1.475 mm, 119.5 MPa)
+// over an earlier, unsaved run's; the vineRobot sentences, gallery entries and media sizes that state them (never
+// detailParagraphs). Each replaces the exact baseline value it names; "add" entries are new media keys.
+const vineFeaEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261205.json'));
+assert(/^owner decision/.test(vineFeaEdits.status), 'The vine FEA edits cite the owner decision');
+for (const { path, from, value, add } of vineFeaEdits.edits) {
+  assert(!path.includes('detailParagraphs') && !path.includes('chapters'), `Vine FEA edit stays out of the chapter archives: ${path.join('.')}`);
+  assert(path[1] === 'vineRobot' || (path[0] === 'caseStudyMedia' && add), `Vine FEA edit is vineRobot's own or a new media entry: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
+  if (add) assert(parent && !Object.hasOwn(parent, path.at(-1)), `Vine FEA addition is new: ${path.join('.')}`);
+  else assert(parent && JSON.stringify(parent[path.at(-1)]) === JSON.stringify(from), `Vine FEA edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[path.at(-1)] = plain(value);
+}
 const expandedChapters = new Set(refreshEdits.expandedChapters);
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
@@ -290,6 +303,10 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     name.startsWith('assets/model-tour/steering-fea-20261203/') ||
     // 2026-12-04 steering model tour v2: the same field with the von Mises stress added (new dated folder).
     name.startsWith('assets/model-tour/steering-fea-20261204/') ||
+    // 2026-12-05 vine robot model tour v2: the reinforcement study's saved field and its provenance (new dated folder).
+    name.startsWith('assets/model-tour/vineRobot-fea-20261205/') ||
+    // 2026-12-05: the owner's SolidWorks screenshots of the saved vine reinforcement study (new dated folder).
+    name.startsWith('assets/vine-fea-saved-20261205/') ||
     name.startsWith('assets/editorial/white-20261011/') ||
     ['assets/hero-fsae-20261013/subject-mask.svg', 'assets/hero-fsae-20261013/provenance.json'].includes(name) ||
     ['assets/hero-fsae-context-20261013/context-mask.svg', 'assets/hero-fsae-context-20261013/provenance.json'].includes(name) ||

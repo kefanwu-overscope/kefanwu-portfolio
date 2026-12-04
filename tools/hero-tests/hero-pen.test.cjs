@@ -288,8 +288,9 @@ test("in Chrome, each class draws with the generator's hash and schedule, and en
     }
     // fix1: pen-checks.cjs's resize and quick-reveal cases at each class (the class sizes above; the short viewport's
     // height per class gives part of the car, under half, on screen: measured 0.39 at 1440x360, 0.235 at 768x380 and 0.28
-    // at 390x400, headless Chrome, one Windows machine)
-    const QUICK_H = { D: 360, T: 380, P: 400 };
+    // at 390x400, headless Chrome, one Windows machine). 2026-12-06: with the skills strip gone the phone photo sits 73 px
+    // higher (home-20261120.css, tour4-20261206), so P's short viewport is 73 px shorter for the same share (0.28 at 390x327)
+    const QUICK_H = { D: 360, T: 380, P: 327 };
     for (const c of CLASSES) {
       const sz = sizes[c], w = sz.viewport.width, h = sz.viewport.height, out = path.join(os.tmpdir(), `hero-pen-checks-${process.pid}-${c}.json`);
       await t.test(`pen-checks at class ${c} (${w}x${h}): a resize while drawing keeps drawing within the class and settles on a class change; the quick reveal draws no line`, async () => {

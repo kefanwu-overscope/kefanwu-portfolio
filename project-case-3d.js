@@ -28,16 +28,17 @@ function mount() {
 
   const events = new AbortController();
   const scrollDriven = host.dataset.scrollDriven === 'true';
-  // A self-running model tour (steering, project-model-tour-20261204.js) owns the pose,
+  // A self-running model tour (project-model-tour-20261205.js: steering, vineRobot) owns the pose,
   // the camera, the notes and the leaders; this file keeps loading, status and reveal.
   const tourMode = Boolean(host.dataset.tour);
+  const tourSteps = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][Number(host.dataset.tourSteps)] || host.dataset.tourSteps;
   let freeExploration = !scrollDriven && !tourMode, guidedProgress = 0, director = null;
   const listen = (node, type, listener, options = {}) => node.addEventListener(type, listener, { ...options, signal: events.signal });
   const poster = viewport.querySelector('img');
   const canvas = document.createElement('canvas');
   canvas.id = 'case-3d-canvas';
   canvas.tabIndex = 0;
-  const canvasLabel = () => tourMode ? `${project.name}, in a guided tour of eleven steps.` : freeExploration
+  const canvasLabel = () => tourMode ? `${project.name}, in a guided tour of ${tourSteps} steps.` : freeExploration
     ? `${project.name}. Drag to rotate; scroll or pinch to zoom. Use the controls below to explore ${project.motionLabel.toLowerCase()}.`
     : `${project.name}. Scroll the page or choose an annotated stage to explore the motion.`;
   canvas.setAttribute('aria-label', canvasLabel());
@@ -259,6 +260,8 @@ function mount() {
       motionError = status.motionError === true;
       if (motionReady || motionError) motionRetryInFlight = false;
       updatePressureLegend(status.manifest);
+      // A tour posed by the source motion (vineRobot) waits for it to load, or to fail.
+      director?.motionStatus?.({ ready: motionReady, error: motionError });
       // Ready behind a drawing: the status has nothing to say when the drawing ends.
       if (viewport.dataset.arrival) statusBox.hidden = true;
       // A print still waiting for its cover or layers gives way (project-motion-arrival.js).
@@ -291,7 +294,40 @@ function mount() {
     inViewport = box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < window.innerHeight && box.right > 0 && box.left < window.innerWidth;
   }
 
+  // A tour that cannot run without its source motion (project-model-tour-20261205.js fail('motion'))
+  // shows the cover and its steps as text, as without WebGL: the live model is dropped, nothing more is
+  // drawn or downloaded, and it is not loaded again (a Back/Forward return included).
+  let tourStatic = false;
+  listen(host, 'case-tour-static', () => {
+    if (tourStatic || !tourMode) return;
+    tourStatic = true;
+    // Out of the inspector's own status callback (a failed motion reports from inside it).
+    setTimeout(() => {
+      generation += 1;
+      request?.abort();
+      cancelReveal();
+      director?.dispose();
+      director = null;
+      inspector?.dispose();
+      inspector = null;
+      // The hidden canvas keeps no WebGL context (this path only: the page never draws on it again).
+      try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); } catch { /* already gone */ }
+      modelLoaded = false;
+      modelDrawn = false;
+      motionRetryInFlight = false;
+      poster?.setAttribute('aria-hidden', 'false');
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.tabIndex = -1;
+      // As without WebGL: not busy, nothing loading.
+      viewport.setAttribute('aria-busy', 'false');
+      viewport.dataset.status = 'static';
+      setText(statusText, '');
+      statusBox.hidden = true;
+    }, 0);
+  });
+
   async function loadModel() {
+    if (tourStatic) return;
     const ticket = ++generation;
     request?.abort();
     director?.dispose();
@@ -312,13 +348,15 @@ function mount() {
     receiveStatus({ state: 'loading' });
     const current = () => ticket === generation && !disposed && !suspended;
     try {
-      const { createStudioInspector } = await import('./studio-inspector.js?v=tour2-20261204');
+      const { createStudioInspector } = await import('./studio-inspector.js?v=tour4-20261206');
       if (!current() || signal.aborted) return;
       let pixelRatio = null;
       if (tourMode) {
-        const { createTourDirector, tourPixelRatio } = await import('./project-model-tour-render-20261204.js');
+        const { createTourDirector, tourPixelRatio } = await import('./project-model-tour-render-20261205.js');
         if (!current() || signal.aborted) return;
-        director = createTourDirector({ host, viewport, canvas });
+        const next = await createTourDirector({ host, viewport, canvas });
+        if (!current() || signal.aborted) { next.dispose(); return; }
+        director = next;
         pixelRatio = tourPixelRatio;
       }
       inspector = createStudioInspector({
@@ -326,6 +364,10 @@ function mount() {
         afterRender: director?.afterRender || null,
         // The tour draws at the screen's density (tourPixelRatio); every other stage keeps the caps.
         pixelRatio,
+        // A tour dims and points at parts one by one: every source part keeps its own mesh (steering always does).
+        batchParts: !tourMode,
+        // A tour that poses the model itself never fetches the source motion (vineRobot v2); steering's does.
+        sourceMotion: director ? director.sourceMotion !== false : true,
         canvas,
         transparentBackground: false,
         backgroundColor: 0xffffff,
@@ -388,10 +430,16 @@ function mount() {
 
   function retryAnimation() {
     if (!inspector || motionReady || motionRetryInFlight) return;
+    // A tour that poses the model itself (vineRobot v2: director.sourceMotion false) has no source
+    // motion to retry: a Back/Forward return must not mark a retry that never settles (fix2 VV-8).
+    if (director?.sourceMotion === false) return;
     // The runtime's retry API owns its own fetch rather than the initial
     // selection signal. Track it so a later pagehide can cancel it by disposal.
     motionRetryInFlight = true;
-    void inspector.retryMotion();
+    // A retry that settles without a status (null: nothing to load, or cancelled) clears its mark,
+    // for the inspector that started it only.
+    const runtime = inspector;
+    void Promise.resolve(inspector.retryMotion()).then((settled) => { if (!settled && runtime === inspector) motionRetryInFlight = false; });
   }
 
   listen(play, 'click', togglePlay);
@@ -494,7 +542,7 @@ function mount() {
   listen(window, 'pagehide', (event) => suspendProject(event.persisted));
   listen(window, 'studio-project-dispose', () => suspendProject(false));
   listen(window, 'pageshow', (event) => {
-    if (!event.persisted || disposed) return;
+    if (!event.persisted || disposed || tourStatic) return;
     suspended = false;
     measureVisibility();
     if (!inspector || !modelLoaded) {

@@ -151,7 +151,7 @@ window.caseStudyData = {
         [
           "Pressure containment",
           "Initial physical test and subsequent reinforcement FEA",
-          "First vessel held 1.2 psi with substantial deformation. Reinforcement at 500 lbf per face predicts 6.524 mm displacement and 0.2339 GPa peak stress; this FEA, not a pressure test, backs the 5 psi design pressure.",
+          "First vessel held 1.2 psi with substantial deformation. Reinforcement at 500 lbf per face predicts 1.475 mm displacement and 119.5 MPa peak stress; this FEA, not a pressure test, backs the 5 psi design pressure.",
           "Tested, then simulated"
         ],
         [
@@ -237,7 +237,7 @@ window.caseStudyData = {
         "title": "Pressure failures and reinforcement",
         "paragraphs": [
           "The pail held 1.2 psi, about 1.7 times the 0.71 psi at which a thin-wall hand calculation predicted wall yield, yet that was only about a quarter of the 5 psi design pressure. It also deformed substantially, the coupling released, the spool connection failed, and leaks appeared.",
-          "That set the reinforcement strategy: external structure carries the pressure load, and the polypropylene wall only seals. I added four 6.35 mm 6061-T6 plates, an aluminum lid, and three C-shaped A36 brackets while retaining viewing cutouts. FEA at 500 lbf per face predicts 6.524 mm displacement and 0.2339 GPa peak stress, with the outlet still weakest; it does not establish physical 5 psi containment."
+          "That set the reinforcement strategy: external structure carries the pressure load, and the polypropylene wall only seals. I added four 6.35 mm 6061-T6 plates, an aluminum lid, and three C-shaped A36 brackets while retaining viewing cutouts. FEA at 500 lbf per face predicts 1.475 mm displacement and 119.5 MPa peak stress; it does not establish physical 5 psi containment."
         ],
         "detailParagraphs": [
           "The first vessel held 1.2 psi with substantial deformation, compared with a 0.71 psi thin-wall hand estimate. The coupling released, the vine-to-spool connection failed, and leaks appeared: pressure retention alone did not describe the complete system.",

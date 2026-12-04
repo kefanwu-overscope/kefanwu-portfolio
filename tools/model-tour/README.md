@@ -1,8 +1,156 @@
+# Model tours: provenance and gates (steering 2026-12-03, v2 2026-12-04; shared engine and vine robot: files dated 20261205, built 2026-12-04)
+
+## The shared engine (files dated 20261205)
+
+- **Files.** `project-model-tour-20261205.js` is the engine (timeline, captions, controls, the
+  per-project registry `TOUR_MODULES`); `project-model-tour-render-20261205.js` the renderer (camera,
+  veil, leaders, drafting, FEA fields, plot panels); `project-model-tour-20261205.css` the sheet. Each
+  tour is a data module: `project-model-tour-steering-20261205.js` (the v2 tour, moved: its beats, rig,
+  FEA numbers and ripple port are the 2026-12-04 module's) and `project-model-tour-vineRobot-20261205.js`.
+  The 2026-12-04 files stay in the repository unreferenced; the room test uses the old module as an
+  oracle (the steering timeline, words, poses, veils, fields and traces are equal at every 13 ms).
+- **Opt-in.** A project has a tour only if it is in `TOUR_MODULES` and in case-study.js `TOUR_PROJECTS`
+  (id, steps, subject, cover footprint). `case-study.html` runs the live model only there (and for
+  steering, as before); every other project keeps its frames and pinned story. `?story=classic` still
+  gives a tour project its pinned story (vineRobot's with frames, as at b01d83d8).
+- **Pose channels.** A beat's `pose` keys drive the primary channel (steering's wheel, through its rig);
+  `channels` drives named ones. vineRobot v1 seeked the model's own published motion through its `growth` channel (`studio-inspector.js`
+  `seekMotion`, opt-in); v2 uses a rig with named channels instead (`rig.channels`; below).
+  A tour posed by its source motion declares it needs it (`motion.required`): the tour is not ready
+  (no clock, Play or step marks) until the model is on screen and the motion is in, so it never plays
+  without it. Meanwhile the still model stands at frame 0 with the controls disabled, as before the model
+  is shown. If the motion request fails, or the motion has not arrived `MOTION_CAP` (60 s, counted while
+  the page is visible) after the model is on screen, the tour gives up for good (`fail('motion')`): the
+  page drops the live model (`project-case-3d.js`, `case-tour-static`) and the section shows the cover and
+  the steps as text, as without WebGL. 60 s is the 8.08 MB motion at about 1.1 Mbps.
+- **Meshes.** A tour page asks the inspector to keep every part its own mesh (`batchParts: false`; steering
+  always was); other stages batch as before.
+- **Plot panels.** `camera.panel` is `ripple` (steering's MATLAB plots, unchanged) or `figures` (published
+  images shown whole, each under its page caption).
+
+## The vine robot tour, v2 (files dated 20261205; built 2026-12-04)
+
+Candidate record: `releases/model-tours-all-20261204/vine-v2/candidate-record.json` (decisions, evidence table,
+sizes, tests). Every choice is an agent decision; the owner has not seen v2. v1 (8 beats, 53.85 s, the
+published growth motion; `releases/model-tours-all-20261204/engine/`) is replaced by it.
+
+- **Nine beats, 83.3 s** (82.8 s until fix2, 2026-12-04: the Iteration beat is 0.5 s longer)**:** Result (the circular body everts), Goal, Requirements (the body returns after the
+  words), Build (the exploded view, six parts named), Iteration (the reinforcement drops away: the pail on its
+  own for the first vessel's 1.2 psi test), Analysis (the reinforcement rises back; the FEA field on it),
+  Decisions (the circular converter out, the three-partition converter in, its body everts), Validation (the
+  stick-reinforced converter in, its body everts; after the words the circular converter goes back on),
+  Status (home: frame 0). Titles, lines, tags and labels are the page's own words from the fields they name.
+- **No published motion.** The tour poses the model with a rig of rigid moves (`VINE_RIG`: channels explode,
+  cage, swap 0-3, grow) and generates the three bodies, their rods and two converters as plain arrays in the
+  data module (the renderer builds them as parts: veil, leaders and framing address them by name).
+  `TOUR.sourceMotion = false`: `studio-inspector.js` (new opt-in `sourceMotion`) never fetches the 8.08 MB
+  `motion.8bedc103188fd7b2.bin.gz`; the stub's first pose still comes with the 183 KB initial motion. Measured
+  locally (no-store server without text compression, load to 1.5 s after the tour starts, page-level bytes):
+  5.37 MB at 1440 and 5.27 MB at 390, against 12.88 / 12.78 MB for v1 on the same server. With Vercel's brotli
+  that is roughly 2.5 MB against v1's 10.07 MB (estimate, not measured). The FEA field (0.52 MB) loads with
+  the tour on every visit.
+- **Bodies: what is data and what is schematic** (source units: 0.00661 per mm, the reinforcement FE surface
+  fitted to the package's plates; the plates' recorded sizes agree within 1 %):
+  - circular: 105 mm across (the trial log's unloaded height); it leaves the coupler at the published stub's
+    radius and opens to 105 mm over the first 12 % of its growth. Perimeter 330 mm.
+  - three-chamber partitioned: 80 mm across (trial log), two internal walls forming three chambers (the paper
+    draft and the poster). Lobes of 40 mm radius, centres 40 mm apart: the equal-pressure, equal-wall-tension
+    geometry (seams at 120 degrees), which makes it 160 mm long, the owner's Converter_3partition collar
+    (6.25 x 3.5 in outside, 5.75 x 3 in inside, R0.39 in; read from the part file's own feature table, no
+    SolidWorks session). Perimeter 419 mm. The lobe spacing is schematic. Heat-sealed seams drawn as light
+    lines where the lobes meet (the photograph's white lines).
+  - stick-reinforced: 82 mm across (trial log); a flat section with rounded edges whose perimeter is set at
+    the vessel's 571 mm limit (238.7 mm tall), close to the photograph; bamboo rods 6 mm across (the material
+    test's 5.79-6.33 mm diameters) on both flat faces, every 25 mm, as long as the flat face. Height, rod
+    spacing, length and the second face are schematic.
+  - every body's everted length (2.4 units, 363 mm) and its rounded tip are display only (the specimens'
+    lengths are not recorded); no pressure, speed or travel is claimed.
+  - how a body comes out (fix2, 2026-12-04; until then each body appeared and left as a full dark section in
+    one frame, and the partitioned body's seams met at its apex as an X): the partitioned and stick-reinforced
+    bodies leave their collar's mouth as a small dome on its axis (their tip-length shape scaled about the
+    mouth's centre, rods included) until they are as long as their rounded tip, then evert as before; the
+    circular body takes over from the published stub in the stub's own shape (measured on its first pose:
+    its wall at the stub's radius 0.165 units out of the coupler, its end rolled over 0.08 units into an
+    inner return of radius 0.09 that runs back into the coupler, so its bore stays open) and unrolls into
+    its dome over the first 12 % of its growth (ring by ring, the stub's shape eased to the body's); the
+    mouth's section eases from the body's to the collar's as the body lengthens (it used to switch in one
+    step). The seams stop where the rounded tip begins. Schematic, display only; the grown shapes are
+    unchanged.
+  - converters: the three-partition one is laid out as the circular CAD (0.2 in flange round the 10 x 5 in
+    opening, a funnel, the 1.5 in collar; the package's converter is 0.4788 units deep) with the CAD collar;
+    the stick-reinforced one has no CAD on file: a collar round its section with the same 0.25 in wall
+    (schematic). Both seat on the outlet gasket's outer face. Not used (unreliable as final): the Jarbot's
+    135 mm sticks and 20 mm spacing, and the June 5 in x 30 in circular prototype.
+- **Exploded view** follows the owner's own exploded CAD (2026-07-21): lid, lid seal and motor up; converter,
+  gasket and coupler out along the outlet axis. The reinforcement, the spool (seen through the open top) and
+  the welded lid mount stay on the pail. fix2 (2026-12-04): the "Internal spool" label's anchor is on the
+  spool's top face where it shows past the lifted lid seal (it was behind the seal at 1024-1440 px), and the
+  "6061-T6 plates" label and the Status leader share an anchor on the side plate's solid band above its
+  viewing cutouts (both were in a cutout: at 320 and 390 px the label's dot picked a printed foot). Found in
+  Chrome (`releases/model-tours-all-20261204/vine-v2/fix2/d/tools/anchors.cjs`): the renderer's pick at the
+  anchor returns the part within 0.005 units, and 3 px either side too, at every width the leader shows on
+  both pages. Chrome test: `tools/hero-tests/model-tour-vineRobot-picks.test.cjs` (every leader and part
+  label at every hold, six layouts: the named part, within 0.01 units of the anchor).
+- **The first vessel (Iteration):** the reinforcement (plates, brackets, connectors, feet) drops straight
+  down out of the stage and is hidden once out of it; the pail is the only part at full shade. Its lid and
+  converter are the reinforced build's (the first build's differed); the words name the first vessel.
+  fix2 (2026-12-04): the drop is 4.2 units (was 3.6, which left 0.7-8 px of some parts on the taller stage's
+  bottom edge when they were hidden or shown again; measured in Chrome, both pages, 320-1440 px: the parts
+  are off the stage at a drop of 3.53-3.61 units under the Iteration camera and 3.65-3.78 under the Analysis
+  camera, 3.78 at 320 px with that beat's legend band); the words start at 2.7 s into the beat (was 2.2 s,
+  while the reinforcement was still falling through the stage: it has left by 2.54 s at every width, on a
+  1/60 s grid) and keep their 5.0 s, so the beat is 8.1 s.
+  Chrome check: `tools/hero-tests/model-tour-vineRobot-picks.test.cjs` (every reinforcement part, both flips,
+  six widths; and off the stage under the words).
+- **Analysis.** The owner's saved study (Static 1, the plates with cutouts as built), its results as found,
+  ship as `assets/model-tour/vineRobot-fea-20261205/reinforcement-field.bin.gz` (byte for byte the FEA run's
+  "saved" asset, 516,642 B) with `provenance.json`; registered to the plates, brackets, connectors and feet
+  (one similarity transform, scaled ICP; site to FE surface sub-mm except up to about 6.5 mm where the side
+  plates and brackets were edited after the run). Drawn steering's way: swept up from the fixed bottom-plate
+  edges, its displacement legend (0-1.475 mm), then the von Mises stress wiped over it (0-119.5 MPa,
+  SolidWorks' nodal values), four plates' load arrows ("500 lbf per face") and the fixture ("Fixed"). No
+  leader: the bottom plate's stress peak sits on the fixed edges (a restraint effect). The owner chose this
+  study's numbers for the page (2026-12-04): the beat says "FEA at 500 lbf per face predicts 1.475 mm
+  displacement and 119.5 MPa peak stress; it does not establish physical 5 psi containment.", and the page's
+  FEA sentences, gallery captions and alt texts say the same (`tools/readability-tests/approved-edits-20261205.json`);
+  the gallery's two FEA images are now the owner's own SolidWorks screenshots of that run
+  (`assets/vine-fea-saved-20261205/`, lossless copies, unedited; the earlier solid-plate images stay in the
+  repository, unreferenced). Agent wording: no material, yield margin or "outlet weakest" (the study has no
+  outlet). The earlier 6.524 mm / 0.2339 GPa (an unsaved solid-plate run) remain only in two archived
+  detailParagraphs (kept byte for byte). Not done: decimating the 36,302-vertex surface (the size is mostly
+  positions and indices; it would need the fields resampled and re-checked).
+- **A clean field (fix2/c, 2026-12-04; the shared renderer, see "Clean fields" under the steering FEA beats).**
+  The parts' own blue no longer shows through the field (about 0.5 % of its area did, at the C-brackets' front
+  ends and a foot edge, where the parts were edited after the run): each analysed part carries the field on its
+  own surface (nearest node of the same part, by the asset's `partIndex`; 37 parts) under the FE surface, which
+  is drawn 0.6 mm nearer the camera in depth (`FEA.field.lift`). The legend, loads and fixture are drawn only
+  with the field (a field that fails or has not arrived leaves the reinforcement plain, with the caption). On
+  narrow stages the camera keeps a band at the stage's top (`camera.legendBand`) for the legend (two rows: the
+  title, then the bar with its ends beside it) and the load label (`phoneBand`), so neither stands over the
+  model; and the caption keeps its whole sentence, "it does not establish physical 5 psi containment" included
+  (four lines at 320 px, no overflow).
+- **Gate:** `node tools/model-tour/clearance-motion.cjs --rig` (below).
+
+## Clearance gate (the vine tour's rig, `--rig`)
+
+- **Method:** the tour's rig at every 1/30 s of tour time and every channel key (745 distinct poses); the
+  source parts at their first pose and the tour's own converters, bodies and rods; every pair of shown parts,
+  BVH + the exact triangle-triangle test of `clearance.cjs`, placed by their rigid offsets. Pass: no pair
+  touches that did not touch at frame 0 (the assembled CAD has 67 seated contacts), except the listed
+  attachments (a body at its own collar or coupler; the rods bonded on their body).
+- **Result (2026-12-04):** pass, 0 new contacts. Positive controls: the reinforcement shifted 0.06 units toward
+  the pail touches it (13 new pairs); the grown stick-reinforced body pushed 0.6 units back into the outlet
+  touches (4). Evidence: `releases/model-tours-all-20261204/vine-v2/_out/clearance/`.
+- **Rerun (fix2, 2026-12-04; the 4.2-unit drop, the 83.3 s timeline, the bodies' new start):** pass, 745 poses,
+  0 failures, the same 67 seated contacts and the same four new pairs, all listed attachments; both positive
+  controls touch (13 and 4). Evidence: `releases/model-tours-all-20261204/vine-v2/fix2/d/out/clearance/`.
+- The published-motion mode (`--project vineRobot`, v1's gate) still runs and still passes; v2 does not use it.
+
 # Steering model tour: provenance and gate (2026-12-03; v2 2026-12-04)
 
 `project-model-tour-20261204.js` (timeline, data, controls, the ported ripple model) and
 `project-model-tour-render-20261204.js` (camera, pose, context veil, overlays, the ripple plots)
-tell the Mk.8 steering project in eleven self-running beats on both detail pages (67.3 s). This
+(since 2026-12-04 the shared engine above and `project-model-tour-steering-20261205.js`) tell the Mk.8 steering project in eleven self-running beats on both detail pages (67.3 s). This
 note records what the tour shows that is a simplification of the model or of the hardware.
 None of it is badged on the page. The 2026-12-03 files (`project-model-tour-20261203.*`,
 `assets/model-tour/steering-fea-20261203/`) stay in the repository, no longer referenced.
@@ -145,7 +293,8 @@ None of it is badged on the page. The 2026-12-03 files (`project-model-tour-2026
 - **Which part.** Only the lower shaft's CAD (8-CP01-P11) holds a Simulation study
   ("Static 1"). Its spline bore at the U-joint end and its two cross holes at the pinion
   make it the analysed shaft, `mat_steel_part_11`. In these beats it is at full shade and every
-  other part is dimmed, except the housings, which stay at full shade as in every beat.
+  other part is dimmed, except the housings, which stay at full shade as in every beat; the parts
+  standing in front of the shaft leave the stage (since fix2/c, "Clean fields" below).
 - **The study.** Its saved load and fixture faces no longer resolve, so it was rebuilt on the
   final CAD as saved: torque about the shaft axis on the spline bore, fixed at the two cross
   holes of the pinion joint, the saved mesh settings (21,027 elements, 33,143 nodes);
@@ -184,6 +333,41 @@ None of it is badged on the page. The 2026-12-03 files (`project-model-tour-2026
 - **Not claimed.** The page names no material and gives no factor of safety at the fixed cross
   holes. A reader who knows a yield strength could read the 272 MPa top of the stress legend
   against the factor of safety; the caption says the peak is where the model is held.
+
+### Clean fields (fix2/c, 2026-12-04; the shared renderer, both tours)
+
+- **What was wrong.** The owner reported grey patches over the shaft's field. Two causes:
+  - *Inside the coloured band:* the field is the FE mesh's own surface, a different tessellation of the
+    part than the site's STL (on the shaft up to 0.30 mm off it; on the vine's plates and brackets up to
+    about 6.5 mm where they were edited after the run). It was drawn over the part with a depth test and a
+    polygon offset of a few depth units, micrometres here, so wherever the STL lay outside the FE surface
+    (a vertex line along the shaft, facets at its shoulders and in the cross holes) the part won and its
+    own grey (on the vine, its blue) showed through. The FE mesh itself has no holes (welded, both assets
+    are closed; `releases/.../fix2/c/out/topology-*.json`).
+  - *Across it:* the parts round the shaft in this view (the upper yoke over the loaded end, the clamp
+    collar and its screws, the magnet mount and magnet, the bearing cage's printed parts, and five small
+    steel parts identified only by where they sit on the collar and cage) stood in front of it, veiled white.
+- **What the renderer does now.** The FE surface is drawn nearer the camera in depth only (its picture does
+  not move; `field.lift`: steering 0.4 mm, vine 0.6 mm), and under it each analysed part's own surface
+  carries the field (a skin: every vertex takes the value of the nearest FE node of that part; steering 1
+  part, 1,468 vertices, nearest nodes within 1.4 mm; vine 37 parts, 36,582 vertices, nearest nodes within
+  13.4 mm, 9.2 mm at the worst part's 99th percentile). Where a part still stands outside the lifted surface
+  (silhouettes, the vine's edited ends), the skin's colour shows, never the part's. Both follow the same
+  sweep, wipe and fade. Built once when the field arrives (5 ms steering, 47 ms vine, desktop Chrome).
+- **What leaves the stage.** In the steering FEA beats, the parts in front of the shaft
+  (`FEA_CLEAR`, 18 parts, found by casting rays through the shaft at every stage width) fade out as the
+  displacement beat's camera lands (0.5-1.3 s) and come back as the stress beat's field fades (5.3-5.65 s),
+  veiled as they fade, so every other beat is unchanged. The pinion and rack housings stay at full shade,
+  as in every beat (they cover only the shaft's end where it enters the pinion joint). The field is never
+  drawn on a part that was not analysed.
+- **Only with the field.** The legend, torque, fixture and load arrows are drawn only once the field is on
+  stage; a field that fails or has not arrived leaves the part plain with its caption.
+- **Narrow stages.** The legend is two rows (the title; the bar with its ends beside it).
+- **Measured** (`releases/.../fix2/c/c-record.json`): inside the analysed parts' silhouette at the holds,
+  device pixels that are grey or white or unchanged from the frame before the field: steering, 2000 x 1100
+  DPR 2, 1,366 of 83,680 before, 0 of 116,156 after (the interior grows because nothing covers the shaft
+  now); every width and both pages 0 to 12 after. Vine (the verifier's own measure, 1440 DPR 2): 3,917
+  part-blue pixels before, 0 after.
 
 ## Clearance gate
 

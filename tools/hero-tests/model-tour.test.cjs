@@ -1,11 +1,12 @@
-// The steering model tour (project-model-tour-20261204.js, v2 of 2026-12-03's, 2026-12-04) in Chrome:
+// The steering model tour (v2 of 2026-12-04, on the shared engine project-model-tour-20261205.js since 2026-12-05) in Chrome:
 // it plays by itself after the arrival, runs to its end and settles on frame 0 (pixel for pixel the
 // frame it started from); a mouse press on the stage pauses it, a touch drag scrolls the page and does
 // not; a marker seeks exactly to its beat's hold; reduced motion never plays and shows still beats;
 // without WebGL the stage is the cover and the steps as text; the canvas draws at the screen's density
 // (3 on a DPR 3 phone, 2 on a DPR 1 desktop); the FEA beats show the displacement, then the von Mises
 // stress; the ripple beat draws the script's two plots and its trace follows the wheel; ?story=classic
-// and every other project keep today's pinned story and never load the tour.
+// and every project without a tour keep the pinned story and never load the tour (the vine robot's own
+// tour is tools/hero-tests/model-tour-vineRobot.test.cjs).
 //
 //   node --test tools/hero-tests/model-tour.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
@@ -63,9 +64,9 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         getComputedStyle(document.querySelector(".tour-stage .card-media > img")).opacity === "0");
       const clip = await page.evaluate(() => { const r = document.querySelector(".tour-stage").getBoundingClientRect(); return { x: 0, y: r.top, width: innerWidth, height: r.height }; });
       const first = await page.screenshot({ clip });
-      // The first screen holds the title, the model and the three facts.
-      const screen = await page.evaluate(() => ({ title: document.querySelector("#case-title").getBoundingClientRect().bottom, facts: document.querySelector(".case-summary").getBoundingClientRect().bottom, stage: document.querySelector(".tour-stage").getBoundingClientRect().height }));
-      assert.ok(screen.facts <= 900 && screen.title < 300 && screen.stage >= 340, JSON.stringify(screen));
+      // The first screen holds the title and the model; the three facts start just below it (tour-facts.test.cjs).
+      const screen = await page.evaluate(() => ({ title: document.querySelector("#case-title").getBoundingClientRect().bottom, tour: document.querySelector(".case-tour").getBoundingClientRect().bottom, facts: document.querySelector(".case-summary").getBoundingClientRect().top, stage: document.querySelector(".tour-stage").getBoundingClientRect().height }));
+      assert.ok(screen.tour <= 900 && screen.facts >= 899 && screen.title < 300 && screen.stage >= 340, JSON.stringify(screen));
       await until(page, () => window.__caseTour.getState().t > 3);
       assert.equal((await tourState(page)).playing, true, "autoplay");
       await until(page, () => window.__caseTour.getState().ended, 100000);
@@ -119,8 +120,8 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
     await t.test("phone: a drag over the stage scrolls the page without pausing; a tap pauses", async () => {
       const { ctx, page, errors } = await open(PHONE, "case-study.html?project=steering");
       await until(page, () => window.__caseTour.getState().playing && window.__caseTour.getState().t > 1.5);
-      const screen = await page.evaluate(() => ({ facts: document.querySelector(".case-summary").getBoundingClientRect().bottom, overflow: document.documentElement.scrollWidth - innerWidth }));
-      assert.ok(screen.facts <= 844, `the facts end at ${screen.facts}`); assert.equal(screen.overflow, 0);
+      const screen = await page.evaluate(() => ({ tour: document.querySelector(".case-tour").getBoundingClientRect().bottom, overflow: document.documentElement.scrollWidth - innerWidth }));
+      assert.ok(screen.tour <= 844, `the tour ends at ${screen.tour}`); assert.equal(screen.overflow, 0);
       const cdp = await ctx.newCDPSession(page);
       const p = await page.evaluate(() => { const r = document.querySelector(".tour-stage").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .6 }; });
       const touch = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: p.x, y }] });
@@ -261,13 +262,13 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       await ctx.close();
     });
 
-    await t.test("?story=classic and every other project keep today's pinned story and never load the tour", async () => {
-      for (const url of ["case-study.html?project=steering&story=classic", "case-study.html?project=vineRobot", "project-3d.html?project=scanner", "project-3d.html?project=steering&story=classic"]) {
+    await t.test("?story=classic and every project without a tour keep the pinned story and never load the tour", async () => {
+      for (const url of ["case-study.html?project=steering&story=classic", "case-study.html?project=brakeSim", "case-study.html?project=vineRobot&story=classic", "project-3d.html?project=scanner", "project-3d.html?project=steering&story=classic"]) {
         const { ctx, page, errors, requests } = await open(DESKTOP, url);
         await sleep(1800);
         const s = await page.evaluate(() => ({ tour: !!document.querySelector(".case-tour, .case-tour-first"), story: !!document.querySelector(".case-motion-story.is-enhanced") }));
         assert.deepEqual(s, { tour: false, story: true }, url);
-        assert.deepEqual(requests.filter((u) => /project-model-tour-(2026120[34]|render)/.test(u) && !/\.css/.test(u)), [], `${url}: no tour module`);
+        assert.deepEqual(requests.filter((u) => /project-model-tour-/.test(u) && !/\.css/.test(u)), [], `${url}: no tour module`);
         assert.deepEqual(errors, [], url);
         await ctx.close();
       }

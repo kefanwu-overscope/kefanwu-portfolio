@@ -54,6 +54,8 @@ window.caseStudyMedia = {
   "assets/vine-reinforced-cad.webp": {"kind":"cad","width":452,"height":563},
   "assets/vine-fea-deformation.webp": {"kind":"plot","width":768,"height":584},
   "assets/vine-fea-stress.webp": {"kind":"plot","width":659,"height":557},
+  "assets/vine-fea-saved-20261205/vine-fea-displacement.webp": {"kind":"plot","width":812,"height":607},
+  "assets/vine-fea-saved-20261205/vine-fea-von-mises.webp": {"kind":"plot","width":817,"height":587},
   "assets/cover-material-test.webp": {"kind":"plot","width":1499,"height":1249},
   "assets/material-instron-frame.webp": {"kind":"photo","width":1050,"height":1400},
   "assets/material-specimen-td.webp": {"kind":"photo","width":1050,"height":1400},

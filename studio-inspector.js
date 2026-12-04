@@ -137,7 +137,7 @@ function batchRigidParts(key, manifest, root, nodes) {
   for (const geometry of retired) if (!retained.has(geometry)) geometry.dispose();
 }
 
-function buildResource(key, manifest, geometryBuffer, motionBuffer, { initial = false, loadMotion } = {}) {
+function buildResource(key, manifest, geometryBuffer, motionBuffer, { initial = false, loadMotion, batch = true } = {}) {
   if (manifest.schema !== 'studio-motion-v1' || manifest.coordinates !== 'blender-z-up') {
     throw new Error('Unsupported interactive model format.');
   }
@@ -205,7 +205,7 @@ function buildResource(key, manifest, geometryBuffer, motionBuffer, { initial = 
       }
       anchors.push({ ...(dynamic ? { positions, vertex: nearest } : { point: new THREE.Vector3().fromBufferAttribute(positions, nearest).toArray() }), bounds: geometry.boundingBox.clone() });
     }
-    batchRigidParts(key, manifest, root, nodes);
+    if (batch) batchRigidParts(key, manifest, root, nodes);
     const motion = createSampledMotion({ manifest, buffer: motionBuffer, nodes, materials, initial });
     motion.seek(0);
     root.updateMatrixWorld(true);
@@ -283,7 +283,7 @@ export function createStudioInspector({
   // Optional pass drawn over each finished frame (the line-layer renderers).
   // Returning true asks for one more frame. Absent, nothing changes.
   afterRender = null,
-  // Optional director (a scripted model tour, project-model-tour-render-20261204.js):
+  // Optional director (a scripted model tour, project-model-tour-render-20261205.js):
   // called before each frame is drawn, it may pose the nodes and the camera. Returning
   // true draws this frame and asks for the next. Absent, nothing changes.
   beforeRender = null,
@@ -306,6 +306,12 @@ export function createStudioInspector({
   // stops the page's compositor too (250 ms on the detail pages), and the drawing that
   // covers the model until it ends must not stop.
   holdDraw = null,
+  // false keeps every source part its own mesh, as steering always has (a model tour dims and points at
+  // parts one by one). Absent, parts with identical motion are batched into one mesh as before.
+  batchParts = true,
+  // false never fetches the source motion (a model tour that poses the model itself: vineRobot v2); the
+  // first pose (the initial motion) still loads with the model. Absent, nothing changes.
+  sourceMotion = true,
 } = {}) {
   if (!canvas) throw new Error('The project workbench needs a canvas.');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: transparentBackground, powerPreference: 'high-performance' });
@@ -506,7 +512,7 @@ export function createStudioInspector({
         fetchProjectBuffer(new URL(initialFile || motionFile || 'motion.bin.gz', url), { signal }),
       ]);
       if (signal.aborted) throw abortError();
-      return buildResource(key, manifest, geometryBuffer, motionBuffer, { initial: !!initialFile,
+      return buildResource(key, manifest, geometryBuffer, motionBuffer, { initial: !!initialFile, batch: batchParts,
         loadMotion: (motionSignal) => {
           cache.reserve((buffers.motion?.byteLength || 0) * 2, 0);
           return fetchProjectBuffer(new URL(motionFile || 'motion.bin.gz', url), { signal: motionSignal });
@@ -548,6 +554,23 @@ export function createStudioInspector({
     progress = next;
     poseDirty = true;
     invalidate();
+  }
+
+  // An opt-in director (the detail-page model tour, project-model-tour-render-20261205.js) poses the
+  // source motion from inside its beforeRender: this seeks it at once, so the frame about to be drawn
+  // shows that pose (setProgress takes effect on the next frame, and not at all on a frame drawn while
+  // the tour is paused). False, and nothing changes, while the motion has not loaded. Unused, nothing changes.
+  function seekMotion(value) {
+    if (disposed || !resource?.motionReady) return false;
+    const next = clampProgress(value);
+    if (next !== progress || poseDirty) {
+      progress = next;
+      resource.motion.seek(progress);
+      if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
+      poseDirty = false;
+      onProgress(progress);
+    }
+    return true;
   }
 
   function frame(time) {
@@ -645,7 +668,7 @@ export function createStudioInspector({
   }
 
   function retryMotion() {
-    if (!resource || disposed) return Promise.resolve(null);
+    if (!resource || disposed || !sourceMotion) return Promise.resolve(null);
     if (resource.motionReady || motionTask) return motionCompletion;
     motionError = false;
     motionCompletion = prepareMotion(resource, loadTicket, { restoreProgress: progress });
@@ -851,7 +874,7 @@ export function createStudioInspector({
       setProgress(entry.motionReady ? previous?.progress || 0 : 0);
       if (previous?.view) applyView(previous.view);
       frameSamples.length = 0;
-      motionCompletion = prepareMotion(entry, ticket, { signal, restoreProgress: previous?.progress || 0 });
+      motionCompletion = sourceMotion ? prepareMotion(entry, ticket, { signal, restoreProgress: previous?.progress || 0 }) : Promise.resolve(null);
       if (!contextLost) emitStatus('ready', { motionReady: entry.motionReady, message: entry.motionReady ? 'Drag to rotate · scroll to zoom' : 'Loading animation…', manifest: entry.manifest, loadMilliseconds: performance.now() - selectedAt });
       invalidate();
       return { key, manifest: entry.manifest, progress, motionReady: entry.motionReady, whenMotionReady: motionCompletion };
@@ -1029,7 +1052,7 @@ export function createStudioInspector({
 
   return {
     projectAnchor, projectRegions, pickPoint,
-    selectProject, setProgress, play, pause, resize, setView, setActive, retryMotion, fitPose, invalidate,
+    selectProject, setProgress, seekMotion, play, pause, resize, setView, setActive, retryMotion, fitPose, invalidate,
     whenMotionReady: () => motionCompletion,
     reset({ camera: resetCamera = true } = {}) {
       if (motionTask) motionTask.restoreProgress = 0;

@@ -1,0 +1,399 @@
+{
+ "schema": "model-tour-fea-provenance-v3",
+ "date": "2026-12-04",
+ "status": "shipped: the field from the owner's saved study ('Static 1' as found), chosen by the owner (2026-12-04) for the page and the tour; it does not reproduce the earlier page figures (pageFigures)",
+ "format": "gzip of FEA1 | uint32 header length | JSON header (space-padded to 4) | uint16 positions | int8 normals (padded to 4) | uint16 displacement fraction | uint16 von Mises fraction | uint16 partIndex | uint16 indices (header.indexType 'uint16'; no padding before them)",
+ "readerCompatibility": "the model tours' loader (project-model-tour-render-20261205.js loadField) reads every header field in order and keeps 'displacement' and 'vonMises', and reads the indices in the type header.indexType names, which for this file is 'uint16' (uint32 only when a header says 'uint32'; it copies each array with ArrayBuffer.slice, so the layout needs no extra alignment); it also keeps the 'partIndex' field, with which each analysed part's own surface takes the values of the nearest nodes on that part. header.anchors carries the fixed edges, the loaded plates and the two peaks in the source frame; the steering module's shaft sweep anchors (FEA_ANCHORS) do not apply; the vine tour's sweep axis is its own (project-model-tour-vineRobot-20261205.js FEA.field.axial)",
+ "builder": "built outside the repository by a field builder adapted from tools/model-tour/fea-field.py (that builder is not in the repository)",
+ "frame": "tour source frame of the site's vineRobot model (studio-motion manifest, Z up, scene units, initial pose; every reinforcement node has an identity transform)",
+ "parts": [
+  "mat_aero_part_0",
+  "mat_aero_part_1",
+  "mat_aero_part_3",
+  "mat_aero_part_6",
+  "mat_printed_part_0",
+  "mat_printed_part_1",
+  "mat_printed_part_2",
+  "mat_printed_part_3",
+  "mat_printed_part_4",
+  "mat_printed_part_5",
+  "mat_printed_part_6",
+  "mat_printed_part_7",
+  "mat_printed_part_8",
+  "mat_printed_part_9",
+  "mat_printed_part_10",
+  "mat_printed_part_11",
+  "mat_printed_part_12",
+  "mat_printed_part_13",
+  "mat_printed_part_14",
+  "mat_printed_part_15",
+  "mat_printed_part_16",
+  "mat_printed_part_17",
+  "mat_printed_part_18",
+  "mat_printed_part_19",
+  "mat_printed_part_20",
+  "mat_printed_part_21",
+  "mat_printed_part_22",
+  "mat_printed_part_23",
+  "mat_printed_part_24",
+  "mat_printed_part_25",
+  "mat_printed_part_26",
+  "mat_printed_part_27",
+  "mat_printed_part_28",
+  "mat_printed_part_29",
+  "mat_printed_part_33",
+  "mat_printed_part_34",
+  "mat_printed_part_37"
+ ],
+ "study": {
+  "solver": "SolidWorks Simulation 2025 (33.5.0), static, FFEPlus iterative solver; the saved study has the Large displacement option on, kept as saved",
+  "name": "'Static 1' in the owner's reinforcement-only FEA assembly (the lid, pail, outlet, spool and drive are suppressed; top left open)",
+  "loads": "one Normal force of 500 lbf on four plate faces: the back, bottom and both side plates (the owner's slides and documentation say 500 lbf per face, about 5.8 psi; the API does not expose the per-item/total flag, so 'per face' is the documented setting, not read back)",
+  "fixtures": "'Fixed-2': fixed geometry on two straight edges of the bottom plate (90 mesh nodes held, header.anchors.fixedSegments)",
+  "contact": "global component contact: bonded (no local contact sets)",
+  "materialsAsSaved": {
+   "plates": "'6061 Alloy' from the SolidWorks library (E 69 GPa, Poisson 0.33, yield 55.1 MPa). The page and the documentation say 6061-T6; the study's material is the library's generic 6061 entry",
+   "C-brackets": "'ASTM A36 Steel' (E 200 GPa, Poisson 0.26, yield 250 MPa)",
+   "printed connectors and joints": "'PET' (E 2.96 GPa, Poisson 0.37, no yield in the library entry)"
+  },
+  "mesh": "blended curvature-based, high quality, maximum 34.4 mm, minimum 1.72 mm, 8 elements per circle, growth 1.4 (as saved)"
+ },
+ "pageFigures": {
+  "claim": "FEA at 500 lbf per face: 6.524 mm maximum displacement and 0.2339 GPa (233.9 MPa) peak von Mises",
+  "reproduced": false,
+  "notALoadScaling": "the page figures are not this study scaled: 6.524/1.475 = 4.42 but 233.9/119.5 = 1.96",
+  "searched": "the local project folder, the PDM vault (local cache, and a partial name search of the namespace) and the project folder on the owner's Drive",
+  "why": "those figures (and the two gallery images) appear to come from an earlier run of the same load case on solid plates without the viewing cutouts, solved the same day (inferred from the images' geometry and the order of the result files); that model and its results were not found, so it cannot be re-run. The saved study is the later model with the cutouts. The owner's design documentation quotes the saved study's mesh (218,429 nodes, 124,592 elements, 655,017 DOF, 2:43 solve) together with the earlier run's 6.52 mm and 234 MPa"
+ },
+ "results": {
+  "saved": {
+   "asset": {
+    "file": "reinforcement-field.bin.gz",
+    "bytes": 516642,
+    "sha256": "b021af75dd45babbdc63eb1a8bd05aeb6097677b2430bc722641acc07c3abc92",
+    "vertices": 36302,
+    "triangles": 49806
+   },
+   "run": {
+    "what": "the owner's saved results of 'Static 1', read from the study's result file as found (not re-solved)",
+    "solidWorksMinMax": {
+     "displacementMaxMm": 1.4754107,
+     "vonMisesNodalMaxMPa": 119.53051,
+     "vonMisesElementMaxMPa": 95.9692841
+    },
+    "geometry": "the part geometry at the time of that run (the plates and the C-brackets were edited three days later; see geometryNote)"
+   },
+   "mesh": {
+    "elements": 124592,
+    "nodes": 218429,
+    "bodies": 37
+   },
+   "asSolidWorksReports": {
+    "displacementMaxMm": 1.4754107,
+    "vonMisesNodalMaxMPa": 119.53051,
+    "vonMisesElementMaxMPa": 95.9692841
+   },
+   "surfaceField": {
+    "displacementMaxMm": 1.4754106998443604,
+    "vonMisesMaxMPa": 119.53050994873047,
+    "vonMisesElementMaxMPa": 95.96928405761719,
+    "vonMisesElementValuesAveragedAtCornerNodesMaxMPa": 89.14224751790364
+   },
+   "legend": {
+    "displacementMm": [
+     0,
+     1.475
+    ],
+    "vonMisesMPa": [
+     0,
+     119.5
+    ],
+    "rule": "each legend's maximum is its own field's surface maximum to 4 significant figures (values above it, at most 0.03% over, take the top colour); never the page's 6.524 mm or 0.2339 GPa"
+   },
+   "stressAveraging": "SolidWorks' own nodal von Mises (GetStressForEntities3 by node on every face of every analysed component; the same values as its nodal plot: the field maximum equals its reported maximum)",
+   "stressFilled": {
+    "vertices": 2104,
+    "maxMPa": 47.06334686279297,
+    "why": "SolidWorks returned no nodal values (error 7) for some faces of the parts edited after this run (side plates, Bracket1, the side connectors and side joints): small cylindrical hole walls and their annular steps that no longer match the saved mesh. Those vertices take the mean of their surface neighbours (never above them). The re-solve returned values for every face"
+   },
+   "peaks": {
+    "displacement": {
+     "sitePart": "mat_aero_part_3",
+     "cadComponent": "Left Plate-1"
+    },
+    "vonMises": {
+     "sitePart": "mat_printed_part_19",
+     "cadComponent": "Bracket2-1",
+     "where": "inner corner of the middle C-bracket next to a back connector"
+    }
+   },
+   "registration": {
+    "unitsPerMm": 0.006609286332154384,
+    "rotation": [
+     [
+      0.9999999997416429,
+      1.43706925892495e-06,
+      2.268588709769255e-05
+     ],
+     [
+      2.2685843388199818e-05,
+      3.0408437300806377e-05,
+      -0.9999999992803399
+     ],
+     [
+      -1.4377591001091261e-06,
+      0.9999999995366315,
+      3.040840469159081e-05
+     ]
+    ],
+    "translationUnits": [
+     0.12276462865030291,
+     0.0760961468661029,
+     1.4690139243685825
+    ],
+    "feSurfaceVerticesToSiteSurfaceMm": {
+     "median": 0.019,
+     "p95": 3.9,
+     "max": 24.89
+    },
+    "siteSurfaceToFeSurfaceMmPerPart": {
+     "mat_aero_part_0": {
+      "median": 0.026,
+      "p95": 0.07,
+      "max": 6.49
+     },
+     "mat_aero_part_1": {
+      "median": 0.017,
+      "p95": 0.03,
+      "max": 0.72
+     },
+     "mat_aero_part_3": {
+      "median": 0.004,
+      "p95": 2.14,
+      "max": 3.23
+     },
+     "mat_aero_part_6": {
+      "median": 0.003,
+      "p95": 2.19,
+      "max": 6.37
+     },
+     "mat_printed_part_0": {
+      "median": 0.022,
+      "p95": 0.2,
+      "max": 0.53
+     },
+     "mat_printed_part_1": {
+      "median": 0.022,
+      "p95": 0.18,
+      "max": 0.46
+     },
+     "mat_printed_part_2": {
+      "median": 0.021,
+      "p95": 0.18,
+      "max": 0.41
+     },
+     "mat_printed_part_3": {
+      "median": 0.028,
+      "p95": 0.18,
+      "max": 0.53
+     },
+     "mat_printed_part_4": {
+      "median": 0.028,
+      "p95": 0.18,
+      "max": 0.44
+     },
+     "mat_printed_part_5": {
+      "median": 0.027,
+      "p95": 0.21,
+      "max": 0.46
+     },
+     "mat_printed_part_6": {
+      "median": 0.027,
+      "p95": 0.18,
+      "max": 0.46
+     },
+     "mat_printed_part_7": {
+      "median": 0.028,
+      "p95": 0.19,
+      "max": 0.52
+     },
+     "mat_printed_part_8": {
+      "median": 0.028,
+      "p95": 0.23,
+      "max": 0.47
+     },
+     "mat_printed_part_9": {
+      "median": 0.028,
+      "p95": 0.19,
+      "max": 0.39
+     },
+     "mat_printed_part_10": {
+      "median": 0.027,
+      "p95": 0.18,
+      "max": 0.39
+     },
+     "mat_printed_part_11": {
+      "median": 0.027,
+      "p95": 0.18,
+      "max": 0.52
+     },
+     "mat_printed_part_12": {
+      "median": 0.023,
+      "p95": 0.2,
+      "max": 0.36
+     },
+     "mat_printed_part_13": {
+      "median": 0.021,
+      "p95": 0.2,
+      "max": 0.41
+     },
+     "mat_printed_part_14": {
+      "median": 0.022,
+      "p95": 0.15,
+      "max": 0.33
+     },
+     "mat_printed_part_15": {
+      "median": 0.021,
+      "p95": 0.19,
+      "max": 0.52
+     },
+     "mat_printed_part_16": {
+      "median": 0.022,
+      "p95": 0.19,
+      "max": 0.48
+     },
+     "mat_printed_part_17": {
+      "median": 0.022,
+      "p95": 0.18,
+      "max": 0.39
+     },
+     "mat_printed_part_18": {
+      "median": 0.014,
+      "p95": 0.03,
+      "max": 3.03
+     },
+     "mat_printed_part_19": {
+      "median": 0.015,
+      "p95": 0.03,
+      "max": 1.39
+     },
+     "mat_printed_part_20": {
+      "median": 0.016,
+      "p95": 0.03,
+      "max": 1.09
+     },
+     "mat_printed_part_21": {
+      "median": 0.007,
+      "p95": 0.3,
+      "max": 0.57
+     },
+     "mat_printed_part_22": {
+      "median": 0.005,
+      "p95": 0.28,
+      "max": 0.64
+     },
+     "mat_printed_part_23": {
+      "median": 0.007,
+      "p95": 0.37,
+      "max": 0.62
+     },
+     "mat_printed_part_24": {
+      "median": 0.013,
+      "p95": 0.28,
+      "max": 0.6
+     },
+     "mat_printed_part_25": {
+      "median": 0.001,
+      "p95": 0.36,
+      "max": 0.63
+     },
+     "mat_printed_part_26": {
+      "median": 0.018,
+      "p95": 0.3,
+      "max": 0.58
+     },
+     "mat_printed_part_27": {
+      "median": 0.001,
+      "p95": 0.28,
+      "max": 0.62
+     },
+     "mat_printed_part_28": {
+      "median": 0.01,
+      "p95": 0.33,
+      "max": 0.6
+     },
+     "mat_printed_part_29": {
+      "median": 0.016,
+      "p95": 0.34,
+      "max": 0.61
+     },
+     "mat_printed_part_33": {
+      "median": 0.02,
+      "p95": 0.41,
+      "max": 0.98
+     },
+     "mat_printed_part_34": {
+      "median": 0.014,
+      "p95": 0.42,
+      "max": 0.99
+     },
+     "mat_printed_part_37": {
+      "median": 0.025,
+      "p95": 0.41,
+      "max": 1.33
+     }
+    }
+   }
+  },
+  "rerun": {
+   "fieldNotShipped": "the re-solve was exported as its own field for the comparison; that field is not shipped. Kept here: its numbers, mesh, peaks and the repeatability note",
+   "run": {
+    "what": "a re-solve of 'Static 1' as saved (same loads, fixtures, contact, materials, options and mesh parameters) on a copy, on the part files as they are now; the result folder pointed at the copy",
+    "solidWorksMinMax": {
+     "displacementMaxMm": 1.44044137,
+     "vonMisesNodalMaxMPa": 119.761528,
+     "vonMisesElementMaxMPa": 95.36472
+    },
+    "repeatability": "two re-solves disagree: the first on this copy (mesh 132,536 elements, 232,237 nodes, meshed from an empty mesh) gave 1.5573 mm and 124.26 MPa nodal (99.13 MPa element); remeshing the same geometry with the same settings gave 132,524 elements and the values above (8% and 4% lower), with the extremes at the same node and element numbers. The cause is not established (a re-solve without remeshing could not be run: the SolidWorks license server stopped responding). Only the second was exported.",
+    "solveSeconds": 125
+   },
+   "mesh": {
+    "elements": 132524,
+    "nodes": 232219,
+    "bodies": 37
+   },
+   "asSolidWorksReports": {
+    "displacementMaxMm": 1.44044137,
+    "vonMisesNodalMaxMPa": 119.761528,
+    "vonMisesElementMaxMPa": 95.36472
+   },
+   "peaks": {
+    "displacement": {
+     "sitePart": "mat_aero_part_6",
+     "cadComponent": "Right Plate-1"
+    },
+    "vonMises": {
+     "sitePart": "mat_printed_part_19",
+     "cadComponent": "Bracket2-1",
+     "where": "inner corner of the middle C-bracket next to a back connector"
+    }
+   }
+  }
+ },
+ "geometryNote": "the site model matches the current part files (site surface to the re-solved FE surface: p95 at most 0.42 mm, max 1.37 mm on every reinforcement part). The saved run's mesh differs locally from them by about one plate thickness (6.3 mm) on the side plates and C-brackets (p95 of the saved FE surface to the current one: 0.04 mm overall), so the saved field sits up to about 6.5 mm off the site's plates in a few places",
+ "display": {
+  "surface": "the FE mesh boundary (corner nodes of the 10-node tetrahedra), wound outward, normals split at 30 degrees; it includes the bonded interface faces between parts and the hole walls",
+  "partIndex": "each vertex's nearest site part (header.parts), for drawing the field part by part",
+  "colorScale": "SolidWorks default rainbow, hue 240 (0) to 0 (legend maximum)",
+  "deformation": "not shown",
+  "notOnTheFieldMesh": "the pail, lid, outlet and drive (the study models the reinforcement alone)"
+ },
+ "inferred": [
+  "the registration (one similarity transform found by fitting, not from CAD metadata)",
+  "per-vertex site part labels (nearest site surface)",
+  "fills of the hole-face vertices without SolidWorks nodal values (saved field only)",
+  "load direction: the normal force acts on the plates' inner faces pushing outward, as the page figure's arrows show and the plates' mean displacement confirms (header.anchors.loadedPlates)"
+ ],
+ "notClaimed": "an analysis, not a test: nothing was pressure-tested at 5 psi; no factor of safety is derived here",
+ "peaksToKnow": "the bottom plate peaks (112.9 MPa saved, 112.4 MPa re-solve) on its fixed edges, an effect of the restraint; a few back-plate nodes away from the fixture reach 65 MPa (saved) and 76 MPa (re-solve), above the 55 MPa yield of the study material (the generic 6061 library entry), below the yield of 6061-T6"
+}

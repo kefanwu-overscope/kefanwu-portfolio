@@ -1,16 +1,23 @@
-// The steering model tour (project-model-tour-20261204.js; v2 of 2026-12-03's, 2026-12-04): its
-// timeline, rig, on-stage text, FEA fields and the ported U-joint ripple model, run in Node without a
-// browser. The Chrome side is tools/hero-tests/model-tour.test.cjs.
+// The steering model tour (v2 of 2026-12-04, on the shared engine since 2026-12-05: the engine
+// project-model-tour-20261205.js and its data project-model-tour-steering-20261205.js): its timeline,
+// rig, on-stage text, FEA fields and the ported U-joint ripple model, run in Node without a browser,
+// and proof that it is the 2026-12-04 tour (project-model-tour-20261204.js, kept unreferenced as the
+// oracle). The Chrome side is tools/hero-tests/model-tour.test.cjs; the vineRobot tour and the engine's
+// other tour are tools/room-tests/model-tour-vineRobot.test.mjs.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 import {
-  STEERING_TOUR, buildTimeline, cameraAt, wheelAt, lineWeight, captionAt, overlayDraw, beatIndexAt, stageStrings, homeFit,
-  rigAngles, rackUnits, rigPose, carryPoint, RACK_UNITS_PER_RADIAN, UNITS_PER_INCH, DISPLAY_RANGE_DEG, HOUSINGS, keepTogether,
-  fieldAt, rainbow, FEA_RESULT, FEA_ANCHORS, FEA_FIELD_URL,
-  RIPPLE, RIPPLE_THETA_DEG, speedRatio, ripplePeakToPeak, speedRatioAt, rippleTraceAt, PARULA, parula, TOUR_RELEASE,
-} from '../../project-model-tour-20261204.js';
+  buildTimeline, cameraAt, wheelAt, lineWeight, captionAt, overlayDraw, beatIndexAt, stageStrings, homeFit, keepTogether,
+  fieldAt, rainbow, TOUR_RELEASE, TOUR_MODULES,
+} from '../../project-model-tour-20261205.js';
+import {
+  STEERING_TOUR, TOUR as STEERING_MODULE_TOUR, rigAngles, rackUnits, rigPose, carryPoint, RACK_UNITS_PER_RADIAN, UNITS_PER_INCH, DISPLAY_RANGE_DEG, HOUSINGS,
+  FEA_RESULT, FEA_ANCHORS, FEA_FIELD_URL, RIPPLE, RIPPLE_THETA_DEG, speedRatio, ripplePeakToPeak, speedRatioAt, rippleTraceAt, PARULA, parula,
+  STEERING_RIG, bendGeometry, rackGeometry, feaGeometry,
+} from '../../project-model-tour-steering-20261205.js';
+import * as V2 from '../../project-model-tour-20261204.js';
 import { gunzipSync } from 'node:zlib';
 import { createSteeringMotion, steeringShaftAngles } from '../../studio-steering-motion.js';
 
@@ -23,7 +30,7 @@ const raw = report.shaftAxes.map((axis) => axis.direction);
 const bend0 = raw[0][0] * raw[1][0] + raw[0][1] * raw[1][1] + raw[0][2] * raw[1][2];
 const bends = [bend0, raw[1][0] * raw[2][0] + raw[1][1] * raw[2][1] + raw[1][2] * raw[2][2]];
 const groupOf = new Map(Object.entries(report.groups).flatMap(([group, names]) => names.map((name) => [name, group])));
-const timeline = buildTimeline();
+const timeline = buildTimeline(STEERING_TOUR);
 const near = (a, b, tolerance = 1e-12, label = '') => assert(Math.abs(a - b) <= tolerance, `${label} ${a} differs from ${b}`);
 const beatOf = (id) => timeline.beats.find((beat) => beat.id === id);
 
@@ -52,7 +59,9 @@ const BEFORE = {
 };
 
 test('Eleven beats in 67.3 s; every caption readable for at least 3.8 s', () => {
-  assert.equal(TOUR_RELEASE, 'tour2-20261204');
+  assert.equal(TOUR_RELEASE, 'tour4-20261206');
+  assert.equal(STEERING_MODULE_TOUR, STEERING_TOUR, 'the module TOUR is the steering tour');
+  assert.equal(TOUR_MODULES.steering, './project-model-tour-steering-20261205.js');
   assert.equal(timeline.beats.length, 11);
   near(timeline.duration, 67.3, 1e-9, 'duration');
   assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'goal', 'requirements', 'bends', 'phasing', 'ripple', 'fea', 'stress', 'build', 'hardware', 'validation']);
@@ -168,7 +177,7 @@ test('The rig reproduces the live rig for the wheel and the middle shaft, and th
 });
 
 test('Every string on stage is the page\'s own words, FEA_RESULT\'s numbers, or the ripple plots\' own axes, from the source it names', () => {
-  const strings = stageStrings();
+  const strings = stageStrings(STEERING_TOUR);
   assert(strings.length >= 30);
   const fold = (value) => String(value).replace(/\s+/g, ' ').trim().replace(/[.]$/, '').toLowerCase();
   const STRESS = FEA_RESULT.stress.legendMaxMPa;
@@ -392,17 +401,21 @@ test('The magnet and its mount stay put while the lower shaft turns, in every be
 
 test('The home framing is the same formula in case-study.js (cover and arrival) and in the tour (camera)', async () => {
   const source = await read('case-study.js');
-  const body = source.slice(source.indexOf('  const TOUR_FOOTPRINT'), source.indexOf('  function layoutTour()'));
+  // The per-project table, then the fit itself (the default footprint is the tour's own).
+  const table = source.slice(source.indexOf('  const TOUR_PROJECTS = {'), source.indexOf('  const tourKey = '));
+  const fit = source.slice(source.indexOf('  function tourHomeFit('), source.indexOf('  function layoutTour()'));
   const context = vm.createContext({});
-  vm.runInContext(`${body}\nglobalThis.fit = tourHomeFit; globalThis.footprint = TOUR_FOOTPRINT;`, context);
-  assert.deepEqual({ ...context.footprint }, { ...STEERING_TOUR.footprint });
+  vm.runInContext(`${table}\n${fit}\nglobalThis.fit = tourHomeFit; globalThis.projects = TOUR_PROJECTS;`, context);
+  assert.deepEqual({ ...context.projects.steering.footprint }, { ...STEERING_TOUR.footprint });
+  assert.deepEqual({ id: context.projects.steering.id, steps: context.projects.steering.steps, subject: context.projects.steering.subject },
+    { id: STEERING_TOUR.id, steps: STEERING_TOUR.beats.length, subject: STEERING_TOUR.subject });
   for (const width of [320, 390, 768, 1024, 1280, 1425, 1920]) for (const height of [250, 324, 420, 511, 640, 780]) {
-    assert.deepEqual({ ...context.fit(width, height) }, homeFit(width, height), `${width}x${height}`);
+    assert.deepEqual({ ...context.fit(width, height, context.projects.steering.footprint) }, homeFit(width, height, STEERING_TOUR.footprint), `${width}x${height}`);
   }
 });
 
 test('The tour\'s canvas resolution: the screen\'s density up to 3, twice it under 1.5, about 6 MP at most; other stages keep the caps', async () => {
-  const source = await read('project-model-tour-render-20261204.js');
+  const source = await read('project-model-tour-render-20261205.js');
   // Up to the function's closing brace, LF or CRLF (a Windows checkout has CRLF line endings).
   const from = source.indexOf('export function tourPixelRatio'), close = source.slice(from).search(/\r?\n\}\r?\n/);
   assert(from >= 0 && close > 0, 'tourPixelRatio found');
@@ -419,6 +432,10 @@ test('The tour\'s canvas resolution: the screen\'s density up to 3, twice it und
   assert.equal(ratio(4, 390, 280), 3, 'never above 3');
   assert(ratio(1, 2540, 800) * ratio(1, 2540, 800) * 2540 * 800 <= 6e6 + 1, 'within the budget');
   assert(ratio(1, 2540, 800) >= 1, 'never below the old desktop cap');
+  // The function is the 2026-12-04 renderer's, unchanged.
+  const before = await read('project-model-tour-render-20261204.js');
+  const old = before.slice(before.indexOf('export function tourPixelRatio'), before.indexOf('export function tourPixelRatio') + before.slice(before.indexOf('export function tourPixelRatio')).search(/\r?\n\}\r?\n/));
+  assert.equal(source.slice(from, from + close).replace(/\r\n/g, '\n'), old.replace(/\r\n/g, '\n'));
   const inspector = await read('studio-inspector.js');
   assert.match(inspector, /renderer\.setPixelRatio\(ratio > 0 \? ratio : Math\.min\(window\.devicePixelRatio \|\| 1, tier === 'low' \? 1\.25 : 2\)\);/);
   const controller = await read('project-case-3d.js');
@@ -426,26 +443,96 @@ test('The tour\'s canvas resolution: the screen\'s density up to 3, twice it und
   assert.match(controller, /pixelRatio = tourPixelRatio;/);
 });
 
-test('Only steering renders the tour, ?story=classic keeps the pinned story, and every runtime file of v2 is new or re-labelled', async () => {
+test('The steering tour is the 2026-12-04 tour: the same timeline, words, poses, veils, fields and traces at every instant', () => {
+  const before = V2.buildTimeline();
+  near(timeline.duration, before.duration, 0, 'duration');
+  assert.deepEqual(timeline.segments, before.segments);
+  assert.deepEqual(timeline.keyOf, before.keyOf);
+  assert.deepEqual(timeline.pose, before.pose);
+  const keys = ['id', 'eyebrow', 'title', 'phoneTitle', 'line', 'phoneLine', 'evidence', 'leader', 'camera', 'lines', 'start', 'end', 'travel', 'caption', 'fade', 'holdTime', 'leaderIn', 'leaderOut', 'field', 'overlays', 'duration', 'hold'];
+  // fix2/c: the two FEA beats' field carries one addition, clear (the parts that leave the stage while the field is
+  // shown: a renderer instruction that changes no time, word, pose, veil weight or field value below); every
+  // other key of every beat is the 2026-12-04 tour's.
+  const withoutClear = (field) => { if (!field) return field; const { clear, ...rest } = field; return rest; };
+  timeline.beats.forEach((beat, i) => { for (const key of keys) assert.deepEqual(key === 'field' ? withoutClear(beat[key]) : beat[key], before.beats[i][key], `beat ${beat.id}: ${key}`); });
+  assert.deepEqual(timeline.beats.filter((beat) => beat.field?.clear).map((beat) => beat.id), ['fea', 'stress']);
+  assert.deepEqual(stageStrings(STEERING_TOUR), V2.stageStrings());
+  assert.deepEqual({ ...STEERING_TOUR.footprint }, { ...V2.STEERING_TOUR.footprint });
+  const names = manifest.nodes.map((node) => [node.name, groupOf.get(node.name)]);
+  let instants = 0;
+  for (let t = -0.25; t <= timeline.duration + 0.25; t += 0.0131) {
+    const now = { camera: cameraAt(timeline, t), wheel: wheelAt(timeline, t), caption: captionAt(timeline, t), still: captionAt(timeline, t, { still: true }), field: fieldAt(timeline, t), trace: rippleTraceAt(timeline, t),
+      veils: names.map(([name, group]) => lineWeight(timeline, t, name, group)) };
+    const then = { camera: V2.cameraAt(before, t), wheel: V2.wheelAt(before, t), caption: V2.captionAt(before, t), still: V2.captionAt(before, t, { still: true }), field: V2.fieldAt(before, t), trace: V2.rippleTraceAt(before, t),
+      veils: names.map(([name, group]) => V2.lineWeight(before, t, name, group)) };
+    assert.deepEqual(now, then, `at ${t.toFixed(4)} s`);
+    const beat = timeline.beats[beatIndexAt(timeline, t)], old = before.beats[V2.beatIndexAt(before, t)];
+    assert.deepEqual((beat.overlays || []).map((o) => overlayDraw(o, t, beat)), (old.overlays || []).map((o) => V2.overlayDraw(o, t, old)));
+    instants++;
+  }
+  assert(instants > 5000);
+  // The rig the renderer drives is the 2026-12-04 rig: every part's posed transform, and the drafting geometry.
+  const state = STEERING_RIG.prepare(manifest);
+  assert.deepEqual(state.joints, report.universalJoints.map((joint) => joint.center));
+  for (const degrees of [-45, -12.5, 0, 0.001, 30, 45]) {
+    const pose = STEERING_RIG.pose(state, { wheel: degrees });
+    assert.deepEqual(pose, V2.rigPose(axes, bend0, degrees * Math.PI / 180));
+    for (const node of manifest.nodes) {
+      const part = { group: groupOf.get(node.name), position: node.transform.position, quaternion: node.transform.quaternion };
+      const placed = STEERING_RIG.transform(state, pose, part);
+      if (part.group === 'fixed_frame') { assert.equal(placed, null); continue; }
+      const probe = [0.1, -0.2, 0.3];
+      assert.deepEqual(STEERING_RIG.carry(state, pose, part.group, probe), V2.carryPoint(axes, pose, part.group, probe));
+    }
+  }
+  assert.equal(bendGeometry(state).fitPoints.length, 15, 'three centre lines (two ends each) and three arcs (three points each)');
+  assert.deepEqual(rackGeometry(0).inward, [0, -1.1393, 0.49]);
+  assert.equal(feaGeometry().fixtureRadius, 11.0 * 0.006125);
+  assert.deepEqual(feaGeometry().far, FEA_ANCHORS.rackEndCentre);
+});
+
+test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps the pinned story; every changed runtime file is new or re-labelled', async () => {
   const source = await read('case-study.js');
-  assert.match(source, /const tourKey = key === 'steering' && new URLSearchParams\(location\.search\)\.get\('story'\) !== 'classic' \? key : null;/);
+  assert.match(source, /const tourKey = has\(TOUR_PROJECTS, key\) && new URLSearchParams\(location\.search\)\.get\('story'\) !== 'classic' \? key : null;/);
+  assert.match(source, /const liveModel = studioMode \|\| key === 'steering' \|\| Boolean\(tourKey\);/, 'live where a tour runs, and for steering as before');
   assert.match(source, /\$\{tourKey \? tourFirstScreen\(\) : `<section class="case-hero wrap"/);
-  assert.match(source, /import\('\.\/project-model-tour-20261204\.js'\)/);
-  assert.match(source, /in eleven steps/);
+  assert.match(source, /import\('\.\/project-model-tour-20261205\.js'\), import\(`\.\/project-model-tour-\$\{tourKey\}-20261205\.js`\)/);
+  const table = source.slice(source.indexOf('  const TOUR_PROJECTS = {'), source.indexOf('  const tourKey = '));
+  const context = vm.createContext({}); vm.runInContext(`${table}\nglobalThis.projects = TOUR_PROJECTS;`, context);
+  assert.deepEqual(Object.keys(context.projects), Object.keys(TOUR_MODULES), 'case-study.js and the engine list the same tours');
   const controller = await read('project-case-3d.js');
   assert.match(controller, /const tourMode = Boolean\(host\.dataset\.tour\);/);
   // \r?\n: a Windows checkout (core.autocrlf=true) has CRLF line endings.
-  assert.match(controller, /if \(tourMode\) \{\r?\n\s+const \{ createTourDirector, tourPixelRatio \} = await import\('\.\/project-model-tour-render-20261204\.js'\);/);
-  assert.match(controller, /guided tour of eleven steps/);
-  const render = await read('project-model-tour-render-20261204.js');
-  assert.match(render, /from '\.\/project-model-tour-20261204\.js';/, 'the render module imports the same specifier as case-study.js (one module instance)');
+  assert.match(controller, /if \(tourMode\) \{\r?\n\s+const \{ createTourDirector, tourPixelRatio \} = await import\('\.\/project-model-tour-render-20261205\.js'\);/);
+  assert.match(controller, /guided tour of \$\{tourSteps\} steps/);
+  assert.match(controller, /batchParts: !tourMode,/, 'a tour keeps every part its own mesh; other stages batch as before');
+  const render = await read('project-model-tour-render-20261205.js');
+  assert.match(render, /from '\.\/project-model-tour-20261205\.js';/, 'the render module imports the same specifier as case-study.js (one module instance)');
+  for (const name of ['project-model-tour-steering-20261205.js', 'project-model-tour-vineRobot-20261205.js']) {
+    const data = await read(name);
+    assert.doesNotMatch(data, /import .* from '\.\/project-model-tour-2026120[34]/, `${name} never imports the 2026-12-03/04 modules`);
+  }
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = await read(page);
-    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261204\.css">/, page);
-    assert.doesNotMatch(html, /project-model-tour-20261203/, page);
-    assert.match(html, /case-study\.js\?v=tour2-20261204/, page);
-    assert.match(html, /project-case-3d\.js\?v=tour2-20261204/, page);
+    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261205\.css">/, page);
+    assert.doesNotMatch(html, /project-model-tour-2026120[34]/, page);
+    assert.match(html, /case-study\.js\?v=tour4-20261206/, page);
+    assert.match(html, /project-case-3d\.js\?v=tour4-20261206/, page);
   }
-  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tour2-20261204">/);
-  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tour2-20261204'\)/);
+  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tour4-20261206">/);
+  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tour4-20261206'\)/);
+  // The 2026-12-04 tour stays in the repository byte for byte (published, unreferenced): the oracle above.
+  const css = await read('project-model-tour-20261205.css'), cssBefore = await read('project-model-tour-20261204.css');
+  // Every 2026-12-04 rule is in the new sheet unchanged; the additions are scoped to other tours.
+  // (Except the three facts' rules: since fix2 B2 the facts are their own block after the first screen, tour-facts.test.mjs.)
+  for (const line of cssBefore.split(/\r?\n/).filter((l) => /\{.*\}/.test(l) && !/\.case-tour-hero \.case-summary/.test(l))) assert(css.includes(line), `rule kept: ${line.slice(0, 80)}`);
+  const added = css.split(/\r?\n/).filter((l) => /\{.*\}/.test(l) && !cssBefore.includes(l));
+  // data-tour-failure=motion: only a tour that needs its source motion can give up for want of it (steering never does).
+  // tour-part-label, tour-load: vineRobot's exploded-view labels and FEA loads (overlay kinds steering never has);
+  // tour-wait: the status line of a tour waiting for its motion (steering needs none, so it never has one).
+  for (const line of added) assert(/data-tour-steps="9"|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts/.test(line), `an added rule is scoped to another tour, to figures or to a tour without its motion: ${line}`);
+  for (const beat of STEERING_TOUR.beats) for (const overlay of beat.overlays || []) assert(!['parts', 'loads', 'support'].includes(overlay.kind), `${beat.id}: steering has no ${overlay.kind} overlay`);
+  assert.equal(STEERING_TOUR.motion, undefined, 'steering never waits for a motion (no tour-wait line)');
+  assert.equal(STEERING_TOUR.sourceMotion, undefined, 'steering still fetches its source motion as before');
+  assert.equal(STEERING_TOUR.rig.channels, undefined, 'the steering rig reads only its wheel');
 });

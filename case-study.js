@@ -75,9 +75,21 @@
   configureExits(key);
 
   const project = projects[key];
-  const liveModel = studioMode || key === 'steering';
-  // The steering model tour replaces the pinned scroll story; ?story=classic keeps it (QA).
-  const tourKey = key === 'steering' && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
+  // The self-running model tours (project-model-tour-20261205.js) replace the pinned scroll story, opt-in
+  // per project: each one's data-tour value, its number of steps, the subject its instructions name, and
+  // where its model sits in its 3:2 cover (measured on the cover, pixels darker than 245; the tour
+  // module's own footprint, checked by tools/room-tests/model-tour.test.mjs). ?story=classic keeps the
+  // pinned scroll story (a QA switch). Every other project keeps it.
+  const TOUR_PROJECTS = {
+    steering: { id: 'steering-20261203', steps: 11, subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
+    vineRobot: { id: 'vineRobot-20261205', steps: 9, subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 } },
+  };
+  const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
+  const tourInfo = tourKey ? TOUR_PROJECTS[tourKey] : null;
+  const tourStepsWord = tourInfo ? ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][tourInfo.steps] : '';
+  // The live model: always on the 3D page and for steering (as before); on this page also wherever a
+  // tour runs (its pinned story under ?story=classic keeps its frames, as before).
+  const liveModel = studioMode || key === 'steering' || Boolean(tourKey);
   // The tour runs the live model only where it can: WebGL 2, streamed gzip, no data saver,
   // at least 2 GB where the browser reports memory. The probe context is released at once.
   const tourLive = (() => {
@@ -357,9 +369,10 @@
     </section>`;
   }
 
-  // Steering's first screen is its model tour (project-model-tour-20261204.js): the title,
-  // the stage and the three facts share it, and the tour plays once the arrival drawing has
-  // built the model. ?story=classic keeps the pinned scroll story (a QA switch). Without
+  // A tour project's first screen is its model tour (project-model-tour-20261205.js): the title
+  // and the stage share it, and the tour plays once the arrival drawing has built the model. The
+  // three facts follow as their own block, in larger type, just under the first screen (after the
+  // tour in reading order, before the case study). ?story=classic keeps the pinned scroll story (a QA switch). Without
   // WebGL 2, with data saver on or on a device reporting under 2 GB, the same stage shows
   // the cover and the tour's steps as text, and the model is never requested.
   function tourFirstScreen() {
@@ -371,18 +384,17 @@
         <h1 id="case-title">${escape(editorial.title)}</h1>
         <div class="hero-deck"><h2>${escape(editorial.deck)}</h2><p>${escape(editorial.description)}</p></div>
       </div>
-      <dl class="case-summary" aria-label="Case study in 30 seconds">${editorial.summary.map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>
       <nav class="case-reading-actions" aria-label="Choose how to explore this project">
         <a class="reading-primary" href="${engineering ? '#brief' : `#${escape(chapters[0].id)}`}">${jumpLabel('Read case study', 'Case study')} <span aria-hidden="true">↓</span></a>
         ${engineering?.checks?.length ? `<a href="#verification">${jumpLabel('View results', 'Results')} <span aria-hidden="true">↓</span></a>` : ''}
         <a href="#motion">${jumpLabel('Explore model', 'Model')} <span aria-hidden="true">↓</span></a>
       </nav>
     </section>
-    <section class="case-tour" id="motion" aria-labelledby="tour-title" data-motion-project="${escape(key)}" data-tour="steering-20261203">
+    <section class="case-tour" id="motion" aria-labelledby="tour-title" data-motion-project="${escape(key)}" data-tour="${escape(tourInfo.id)}" data-tour-steps="${tourInfo.steps}">
       <h2 id="tour-title" class="sr-only">${escape(project.title)}, in motion</h2>
       <div class="tour-frame">
         <div class="tour-stage">
-          <div class="case-animation-host" data-motion-live="true" data-tour="steering-20261203" data-tour-mode="${live ? 'live' : 'static'}" data-project="${escape(key)}" data-preview-title="${escape(project.title)}" role="group" aria-labelledby="tour-title" aria-describedby="tour-instructions">
+          <div class="case-animation-host" data-motion-live="true" data-tour="${escape(tourInfo.id)}" data-tour-steps="${tourInfo.steps}" data-tour-mode="${live ? 'live' : 'static'}" data-project="${escape(key)}" data-preview-title="${escape(project.title)}" role="group" aria-labelledby="tour-title" aria-describedby="tour-instructions">
             <div class="card-media"${drawArrival ? ' data-arrival="pending"' : ''}><img src="${escape(cover.src)}"${cover.srcset ? ` srcset="${escape(cover.srcset)}" sizes="(max-width: 700px) 100vw, min(100vw, 1440px)"` : ''} alt="${escape(cover.alt || project.title)}" width="${cover.width || 1800}" height="${cover.height || 1200}" loading="eager" decoding="async" fetchpriority="high"></div>
           </div>
         </div>
@@ -390,19 +402,21 @@
         <svg class="tour-overlay" aria-hidden="true" focusable="false"></svg>
       </div>
       <div class="tour-controls" role="group" aria-label="Model tour"></div>
-      <p id="tour-instructions" class="sr-only">${live ? 'A self-running tour of the steering model in eleven steps.' : 'The eleven steps of the steering model are listed below.'}</p>
+      <p id="tour-instructions" class="sr-only">${live ? `A self-running tour of the ${escape(tourInfo.subject)} model in ${tourStepsWord} steps.` : `The ${tourStepsWord} steps of the ${escape(tourInfo.subject)} model are listed below.`}</p>
       <ol class="tour-beats" aria-label="The tour, step by step"></ol>
     </section>
+    <dl class="case-summary case-tour-facts" aria-label="Case study in 30 seconds">${editorial.summary.map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>
     </div>`;
   }
 
-  // Sizes the tour's stage so the title, the stage, its controls and the three facts fill
-  // the first screen, then frames the cover (and its arrival drawing) in it: the model's
+  // Sizes the tour's stage so the title, the stage and its controls fill the first screen (the
+  // three facts start just below it: any height the stage cannot take, past its cap, is left
+  // as space above them, --tour-facts-space), then frames the cover (and its arrival drawing) in it: the model's
   // footprint in the 3:2 cover is scaled to fill the stage calmly. The live camera's frame 0
   // reproduces this transform (data-tour-fit), so drawing, cover and model register. Runs
   // before the first paint (render is held for this page's deferred scripts) and on resize.
-  // Same formula as homeFit() in project-model-tour-20261204.js (checked by its test).
-  const TOUR_FOOTPRINT = { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 };
+  // Same formula as homeFit() in project-model-tour-20261205.js (checked by its test).
+  const TOUR_FOOTPRINT = tourInfo ? tourInfo.footprint : TOUR_PROJECTS.steering.footprint;
   function tourHomeFit(width, height, footprint = TOUR_FOOTPRINT, fill = 0.86, maxScale = 1.6, aspect = 1.5) {
     if (!(width > 0) || !(height > 0)) return { s: 1, tx: 0, ty: 0 };
     const frameHeight = Math.min(width / aspect, height), frameWidth = frameHeight * aspect;
@@ -417,13 +431,16 @@
     const first = root.querySelector('.case-tour-first'), stage = first?.querySelector('.tour-stage');
     if (!stage || typeof stage.getBoundingClientRect !== 'function') return;
     try {
-      const facts = first.querySelector('.case-summary');
+      // The whole tour section: its controls (hidden in the static state) and its sr-only steps.
+      const tour = first.querySelector('.case-tour');
       const narrow = innerWidth < 900 || innerWidth / innerHeight <= .8;
-      const [low, high] = narrow ? [250, 520] : [340, 780];
+      const [low, high] = narrow ? [250, 720] : [340, 960];
       const before = stage.getBoundingClientRect().height;
-      const bottom = facts.getBoundingClientRect().bottom + (window.scrollY || 0);
+      const bottom = tour.getBoundingClientRect().bottom + (window.scrollY || 0);
       const height = Math.round(Math.max(low, Math.min(high, before + (innerHeight - (narrow ? 10 : 14)) - bottom)));
       first.style.setProperty('--tour-stage-h', `${height}px`);
+      const end = tour.getBoundingClientRect().bottom + (window.scrollY || 0);
+      first.style.setProperty('--tour-facts-space', `${Math.max(0, Math.round(innerHeight - end))}px`);
       const box = stage.getBoundingClientRect();
       const fit = tourHomeFit(box.width, box.height);
       stage.style.setProperty('--tour-fit', `translate(${fit.tx}px, ${fit.ty}px) scale(${fit.s})`);
@@ -504,7 +521,9 @@
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(layoutTour);
     });
-    import('./project-model-tour-20261204.js').catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
+    // The engine and the project's tour data together (the engine mounts the section once both are in).
+    Promise.all([import('./project-model-tour-20261205.js'), import(`./project-model-tour-${tourKey}-20261205.js`)])
+      .catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
   }
   if (drawArrival) {
     const host = root.querySelector('.case-animation-host');

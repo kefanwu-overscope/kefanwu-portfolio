@@ -63,7 +63,7 @@ const MIN_CONTRAST = 4.5;
     await page.waitForLoadState('networkidle').catch(() => {});
     await page.evaluate(() => Promise.all([...document.querySelectorAll('.hero-media img')].map((i) => i.decode().catch(() => {}))));
     await page.waitForTimeout(2400);
-    await page.addStyleTag({ content: '.hero-skill-track{animation:none!important}*{transition:none!important}' });
+    await page.addStyleTag({ content: '*{transition:none!important}' });
     await page.waitForTimeout(150);
     const info = await page.evaluate(() => {
       const copy = document.querySelector('.hero-copy');

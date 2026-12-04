@@ -657,8 +657,8 @@ const projectData = {
       { src: "assets/vine-lid-exploded.webp", alt: "Exploded CAD view of the lid assembly: motor, printed lid, TPU gasket and the flange-gripping lid mount with its bolt ring", caption: "Lid assembly" },
       { src: "assets/vine-outlet-exploded.webp", alt: "Exploded CAD view of the vine outlet with its cross-section converter, gasket and bolt ring", caption: "Outlet + converter" },
       { src: "assets/vine-reinforced-cad.webp", alt: "CAD of the reinforced robot with aluminium plates on every face and three C-shaped steel brackets", caption: "Reinforced build" },
-      { src: "assets/vine-fea-deformation.webp", alt: "FEA displacement result on the reinforcement structure, peaking at 6.5 mm", caption: "FEA — 6.5 mm peak" },
-      { src: "assets/vine-fea-stress.webp", alt: "FEA von Mises stress detail on the reinforcement, peaking at 0.234 GPa", caption: "FEA — 0.234 GPa" },
+      { src: "assets/vine-fea-saved-20261205/vine-fea-displacement.webp", alt: "FEA displacement result on the reinforcement structure, peaking at 1.475 mm", caption: "FEA — 1.475 mm peak" },
+      { src: "assets/vine-fea-saved-20261205/vine-fea-von-mises.webp", alt: "FEA von Mises stress detail on the reinforcement, peaking at 119.5 MPa", caption: "FEA — 119.5 MPa" },
     ],
     spec: {
       meta: [
@@ -677,7 +677,7 @@ const projectData = {
       "Used a fixed outlet with swappable cross-section converters, making new vine geometry a one-part change instead of a rebuild; the outlet also stiffens the cut side wall.",
       "A spool holder transfers vine tension and spool weight from the motor shaft to a bearing; a flexible coupling absorbs misalignment.",
       "First test held 1.2 psi versus a 0.71 psi thin-wall hand calculation; failures progressed from coupler to vine-to-spool joint, then leaks.",
-      "Reinforced all four faces with 6061 plate, an aluminum lid, and three C-shaped A36 brackets. FEA at 500 lbf per face (5.8 psi): 6.5 mm peak deformation, 0.234 GPa peak stress versus A36's 0.25 GPa yield.",
+      "Reinforced all four faces with 6061 plate, an aluminum lid, and three C-shaped A36 brackets. FEA at 500 lbf per face (5.8 psi): 1.475 mm peak deformation, 119.5 MPa peak stress.",
       "Ran a 45-test factorial: three body types (circular, 3-partition, stick-reinforced), two load shapes, three pressures, and two loads.",
     ],
     tools: [
@@ -722,7 +722,7 @@ const projectData = {
           "Before the pail, the team built a printed PLA prototype around a food jar to try the swappable-converter idea. Its stick-reinforced test body matched the jar's 154 x 60 mm maximum outlet, but it folded to 225 mm wide (184 mm estimated) against the 171 mm the spool could take, so it would not wind onto the spool. The preferred fix was a larger vessel rather than a smaller body.",
           "Lab high-pressure testing: the pail held 1.2 psi, about 1.7 times the 0.71 psi at which a thin-wall hand calculation predicted wall yield, with significant deformation, TPU coupler decoupling, vine-to-spool connection failure, and minor leaks. The design notes attribute the gap to ignoring the pail's corner curvature and the lid's added stiffness. Even so, the stock pail reached only about a quarter of the 5 psi design pressure. That set the reinforcement strategy: external structure carries the pressure load, and the polypropylene wall only seals.",
           "Leaks were repaired by PLA welding. The reinforcement uses four 6.35 mm 6061-T6 plates, 190 x 292 mm on each side, 152 x 292 mm on the back and 206 x 249 mm on the bottom, plus an aluminum replacement lid. PETG connectors with heat-set inserts tie the plates to three C-shaped A36 brackets that close the load path; most of the reinforcement parts were waterjet-cut. Open cutouts preserved debugging visibility.",
-          "The SolidWorks static study modeled the reinforcement structure alone, without the pail or lid and with the top open, on a 218,429-node mesh. Separate studies were run on the two bracket designs and the spool; of those, the first bracket was the weakest. Reinforcement FEA at 500 lbf per face (5.8 psi): 6.524 mm maximum deformation and 0.2339 GPa maximum stress versus A36 steel's 0.25 GPa yield. The vine outlet remains weakest. This FEA backs the 5 psi design pressure; the reinforced vessel has not been pressure-tested at 5 psi.",
+          "The SolidWorks static study modeled the reinforcement structure alone, without the pail or lid and with the top open, on a 218,429-node mesh. Separate studies were run on the two bracket designs and the spool; of those, the first bracket was the weakest. Reinforcement FEA at 500 lbf per face (5.8 psi): 1.475 mm maximum deformation and 119.5 MPa maximum stress. This FEA backs the 5 psi design pressure; the reinforced vessel has not been pressure-tested at 5 psi.",
         ],
       },
       {

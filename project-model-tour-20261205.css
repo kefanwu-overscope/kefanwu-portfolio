@@ -1,0 +1,212 @@
+/* The detail pages' model tours (project-model-tour-20261205.js; the steering tour's 2026-12-04 sheet,
+   project-model-tour-20261204.css, with rules added for other tours): one first screen holds the title
+   and the stage with its caption and controls; the three facts follow just under it. Everything here is scoped to
+   .case-tour-first / .case-tour, which only a tour project's page renders (case-study.js TOUR_PROJECTS).
+   Rules for a tour of another length are scoped by its data-tour-steps; steering's (11) are the 2026-12-04 ones. */
+
+/* ---- first screen: a grid over the hero's own elements ---- */
+.case-tour-first { --tour-stage-h: clamp(340px, calc(100svh - var(--header-height) - 280px), 960px); display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr) minmax(0, 520px) var(--gutter); column-gap: 0; }
+.case-tour-hero, .case-tour-hero .hero-heading, .case-tour-hero .hero-deck { display: contents; }
+.case-tour-hero .hero-kicker { grid-column: 2 / 4; grid-row: 1; margin: clamp(18px, 2.6vh, 30px) 0 10px; }
+.case-tour-hero h1 { grid-column: 2; grid-row: 2; align-self: end; margin: 0; padding-right: 40px; font-size: clamp(40px, 4.3vw, 64px); line-height: 1.02; }
+.case-tour-hero .hero-deck h2 { grid-column: 3; grid-row: 2; align-self: end; margin: 0; padding-bottom: 4px; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.3; color: #30383f; }
+.case-tour-first > .case-tour { grid-column: 1 / -1; grid-row: 3; margin-top: clamp(4px, 1.2vh, 14px); }
+/* The three facts: their own block just under the first screen (case-study.js layoutTour sets
+   --tour-facts-space so the block starts at the fold), in larger type than the first screen's. */
+.case-tour-first > .case-tour-facts { grid-column: 2 / 4; grid-row: 4; margin-top: var(--tour-facts-space, 14px); padding-block: 34px 10px; gap: 24px 48px; }
+.case-tour-first > .case-tour-facts dt { margin: 0 0 10px; font-size: 13px; line-height: 1.4; }
+.case-tour-first > .case-tour-facts dd { max-width: 40ch; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.55; }
+.case-tour-hero .hero-deck p { grid-column: 2; grid-row: 5; margin: 0; padding: 26px 40px 8px 0; max-width: 62ch; }
+.case-tour-hero .case-reading-actions { grid-column: 3; grid-row: 5; align-self: start; margin-top: 18px; }
+
+/* ---- the stage ---- */
+.case-tour { position: relative; scroll-margin-top: calc(var(--header-height) + 10px); }
+.case-tour .tour-frame { position: relative; }
+.case-tour .tour-stage { position: relative; height: var(--tour-stage-h); }
+.case-tour .case-animation-host { position: absolute; inset: 0; padding: 0; }
+.case-tour .card-media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; background: #fff; overflow: hidden; }
+/* The cover and the arrival drawing take the stage's home framing (data-tour-fit); the live
+   camera's frame 0 is the same view. */
+.case-tour .card-media > img { width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; transform: var(--tour-fit, none); }
+.case-tour .case-drawing :is(img, canvas) { object-fit: contain; transform-origin: 0 0; transform: var(--tour-fit, none); }
+.case-tour #case-3d-canvas { pointer-events: none; touch-action: pan-y; }
+.case-tour .case-3d-controls, .case-tour #case-3d-annotation, .case-tour #case-3d-legend, .case-tour .cover-caption { display: none !important; }
+.case-tour .case-3d-status { top: auto; bottom: 10px; left: var(--gutter); right: auto; max-width: calc(100% - 2 * var(--gutter)); padding: 0; border: 0; background: none; color: #5c6670; font-size: 12px; }
+/* The card <-> stage morph (page-transitions-20261027.js) registers its two snapshots on the plain
+   3:2 cover, height-fit in the stage. Leaving for the homepage, the stage shows that cover, unscaled,
+   for the snapshot; arriving by a morph, the cover is unscaled until the morph ends, then eases into
+   the stage's own framing (the live model's frame 0). */
+.case-tour .card-media[data-tour-poster] > img { opacity: 1 !important; transition: none !important; transform: none !important; }
+.case-tour .card-media[data-tour-poster] > canvas { visibility: hidden; }
+/* opacity, not visibility: the leader group sets its own visibility inline. */
+.case-tour:has(.card-media[data-tour-poster]) :is(.tour-caption, .tour-overlay, .tour-plot) { opacity: 0 !important; transition: none !important; }
+html[data-vt-morph=to-stage] .case-tour .card-media > img { transform: none; }
+/* During that morph and the cover's ease after it (data-tour-settle), only the cover is shown. */
+html[data-vt-morph=to-stage] .case-tour .card-media > img, .case-tour .card-media[data-tour-settle] > img { opacity: 1 !important; }
+html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-media[data-tour-settle] > canvas { visibility: hidden; }
+/* Only once the first screen is laid out (data-tour-ease, set by the tour two frames after it mounts):
+   the cover takes its framing at once on load. */
+.case-tour[data-tour-ease] .card-media > img { transition: opacity .16s ease-out, filter .16s ease-out, transform .7s cubic-bezier(.65, 0, .35, 1); }
+
+/* Exploring freely: the canvas takes drag and zoom; captions and drawings step aside. */
+.case-tour.is-free #case-3d-canvas { pointer-events: auto; touch-action: none; cursor: grab; }
+.case-tour.is-free #case-3d-canvas:active { cursor: grabbing; }
+.case-tour.is-free .tour-caption, .case-tour.is-free .tour-overlay, .case-tour.is-free .tour-plot { visibility: hidden; }
+
+/* ---- caption: on wide stages over the left of the stage, the model framed beside it ---- */
+.case-tour .tour-caption { position: absolute; z-index: 3; left: var(--gutter); top: 50%; width: min(330px, 26vw); transform: translateY(-50%); pointer-events: none; }
+.case-tour .tour-caption > p { margin: 0; opacity: 0; will-change: opacity, transform; }
+.case-tour .tour-eyebrow { margin-bottom: 12px !important; color: #5c6670; font-size: 11px; letter-spacing: .12em; }
+.case-tour .tour-title { font: 600 clamp(19px, 1.6vw, 24px)/1.18 "Inter Tight", "Inter Tight Fallback", sans-serif; letter-spacing: -.012em; color: #111315; text-wrap: balance; }
+.case-tour .tour-line { margin-top: 12px !important; font: 400 15px/1.55 "Inter", "Inter Fallback", sans-serif; color: #444d55; text-wrap: pretty; }
+.case-tour .tour-evidence:not(:empty) { display: block; margin-top: 10px; font: 11px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #5c6670; }
+
+/* ---- overlays: the leader (drawn callout) and the drafting marks, stage pixels ---- */
+.case-tour .tour-overlay { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tour-overlay path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tour-leader-halo { stroke: #fff; stroke-width: 5; stroke-opacity: .9; }
+.tour-leader-line { stroke: #505b66; stroke-width: 1; }
+.tour-leader-dot { fill: #111316; stroke: #fff; stroke-width: 3; paint-order: stroke; }
+.tour-centerline { stroke: #505b66; stroke-width: .9; stroke-dasharray: 14 3 2 3; stroke-linecap: butt !important; }
+.tour-extension { stroke: #111316; stroke-width: .9; }
+.tour-dimension { stroke: #111316; stroke-width: 1; }
+.tour-overlay .tour-arrow { fill: #111316; stroke: none; }
+.tour-dimension-label { font: 500 12.5px/1 "Inter", "Inter Fallback", sans-serif; letter-spacing: .01em; fill: #111316; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; font-variant-numeric: tabular-nums; }
+.tour-travel-label { font-size: 11.5px; fill: #30383f; }
+.tour-travel-rate { font-size: 11px; fill: #5c6670; }
+/* The FEA beat's torque arrow: a little heavier than a dimension line, so it reads as a load. */
+.tour-overlay .tour-torque { stroke-width: 1.5; }
+/* The FEA beats' legends: the plot's colour scale, its quantity and unit, 0 to the field's maximum. */
+.tour-legend-label { font: 500 11.5px/1 "Inter", "Inter Fallback", sans-serif; letter-spacing: .01em; fill: #30383f; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; font-variant-numeric: tabular-nums; }
+.tour-legend-bar { stroke: #505b66; stroke-width: .6; }
+/* The ripple beat's plots (the owner's MATLAB model): the shaded surface is a canvas under the
+   overlay; its axes, ticks, labels and the speed-ratio trace are the overlay's (crisp at any density). */
+.case-tour .tour-plot { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; opacity: 0; }
+.tour-plot-label { font: 500 11.5px/1 "Inter", "Inter Fallback", sans-serif; letter-spacing: .01em; fill: #30383f; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; font-variant-numeric: tabular-nums; }
+.tour-plot-title { font-weight: 600; fill: #111316; }
+.tour-plot-tick { font-size: 11px; fill: #5c6670; }
+.tour-plot-axis { stroke: #8a949d; stroke-width: .8; fill: none; }
+.tour-plot-grid { stroke: #e3e7ea; stroke-width: .8; fill: none; }
+.tour-plot-ideal { stroke: #111316; stroke-width: 1; stroke-dasharray: 5 3; fill: none; stroke-linecap: butt !important; }
+.tour-plot-curve { stroke: #0072bd; stroke-width: 1.6; fill: none; }
+.tour-plot-ghost { stroke: #0072bd; stroke-opacity: .22; stroke-width: 1.2; fill: none; }
+.tour-plot-dot { fill: #111316; stroke: #fff; stroke-width: 2.5; paint-order: stroke; }
+/* A figure panel (vineRobot's published FEA figures): the page's images, unmodified, in a hairline frame. */
+.tour-overlay .tour-figure-frame { fill: none; stroke: #d3d9de; stroke-width: 1; }
+
+/* ---- controls: play / pause / replay, eleven step marks on a fine track, explore ---- */
+.case-tour .tour-controls { position: relative; display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 var(--gutter); margin-left: -12px; }
+.case-tour .tour-controls button { margin: 0; border: 0; border-radius: 0; background: none; color: #68747f; font: inherit; }
+.case-tour .tour-controls button:disabled { cursor: default; }
+.tour-toggle { position: relative; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: #15232f !important; }
+.tour-toggle svg { width: 16px; height: 16px; overflow: visible; }
+.tour-toggle path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tour-toggle[data-icon=play] path { fill: currentColor; stroke-width: 1.2; }
+/* Reduced motion has no Play: the step marks show still beats. (display above would override [hidden].) */
+.case-tour .tour-toggle[hidden] { display: none; }
+.tour-toggle:disabled { opacity: .35; }
+.tour-markers { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 44px; margin: 0; padding: 0; list-style: none; }
+.tour-markers li { margin: 0; }
+.tour-marker { position: relative; width: 44px; height: 44px; padding: 0; font: 11px/1 var(--font-mono) !important; letter-spacing: .04em; }
+/* Each mark has a faint rule; the current one fills as its beat runs (--beat, 0 to 1). */
+.tour-marker::before, .tour-marker::after { content: ""; position: absolute; left: calc(50% - 9px); bottom: 9px; width: 18px; height: 1px; transform-origin: 0 0; }
+.tour-marker::before { background: #dfe4e8; }
+.tour-marker::after { background: #15232f; transform: scaleX(var(--beat, 1)); opacity: 0; }
+.tour-marker[aria-current=step] { color: #15232f !important; }
+.tour-marker[aria-current=step]::after { opacity: 1; }
+.tour-marker:hover:not(:disabled) { color: #15232f !important; }
+.tour-marker:disabled { opacity: .45; }
+.tour-explore { margin-left: auto !important; min-height: 44px; padding: 0 !important; font-size: 13px !important; color: #3d596f !important; border-bottom: 1px solid #aeb9c2 !important; height: 22px; align-self: center; }
+.tour-explore:hover:not(:disabled) { color: #111315 !important; }
+.tour-explore:disabled { opacity: .45; }
+.case-tour .tour-controls button:focus-visible { outline: 2px solid #245cab; outline-offset: -4px; }
+
+/* ---- the steps as text: read by screen readers on the live tour, shown without it ---- */
+.case-tour .tour-beats { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.case-tour[data-tour-state=static] .tour-controls, .case-tour[data-tour-state=static] .tour-caption, .case-tour[data-tour-state=static] .tour-overlay, .case-tour[data-tour-state=static] .tour-plot { display: none; }
+.case-tour[data-tour-state=static] .tour-beats { position: static; width: auto; height: auto; margin: 6px var(--gutter) 0; overflow: visible; clip-path: none; white-space: normal;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 32px; padding: 18px 0 8px; list-style: none; border-top: 1px solid var(--line); }
+.case-tour[data-tour-state=static] .tour-beats .eyebrow { margin: 0 0 8px; }
+.case-tour[data-tour-state=static] .tour-beats h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.25; letter-spacing: -.01em; }
+.case-tour[data-tour-state=static] .tour-beats p:not(.eyebrow) { margin: 0; font-size: 14px; line-height: 1.5; color: #444d55; }
+.case-tour[data-tour-state=static] .tour-beats .tour-evidence { display: block; margin-top: 6px; font: 11px/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: #5c6670; }
+.case-tour-first:has(.case-tour[data-tour-state=static]) .case-summary { grid-row: 4; }
+/* A tour that gave up for want of its source motion (project-model-tour-20261205.js MOTION_CAP): the
+   cover in its stage framing over the dropped canvas, as without WebGL; no status line. A failure while
+   the arrival's grey print is still held leaves the print to the arrival (project-case-3d.css). */
+.case-tour[data-tour-failure=motion] .card-media:not([data-arrival=pending], [data-arrival=held]) > img { opacity: 1 !important; filter: none !important; }
+.case-tour[data-tour-failure=motion] .card-media > canvas { visibility: hidden; }
+.case-tour[data-tour-failure=motion] .case-3d-status { display: none; }
+
+/* ---- narrow and portrait screens: the caption under the stage, one column ---- */
+@media (max-width: 899px), (max-aspect-ratio: 4/5) {
+  .case-tour-first { grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter); }
+  .case-tour-hero .hero-kicker { grid-column: 2; margin: 14px 0 6px; }
+  .case-tour-hero h1 { grid-column: 2; padding-right: 0; font-size: clamp(32px, 8.6vw, 44px); line-height: 1.04; }
+  .case-tour-first > .case-tour { grid-row: 3; margin-top: 6px; }
+  .case-tour-first > .case-tour-facts { grid-column: 2; grid-template-columns: 1fr; gap: 22px; padding-block: 26px 4px; }
+  .case-tour-first > .case-tour-facts > div { display: block; }
+  .case-tour-first > .case-tour-facts dt { margin: 0 0 6px; font-size: 12px; }
+  .case-tour-first > .case-tour-facts dd { max-width: 60ch; font-size: 17px; line-height: 1.5; }
+  .case-tour-hero .hero-deck h2 { grid-column: 2; grid-row: 5; padding: 26px 0 0; font-size: 22px; }
+  .case-tour-hero .hero-deck p { grid-column: 2; grid-row: 6; padding: 12px 0 0; font-size: 16px; }
+  .case-tour-hero .case-reading-actions { grid-column: 2; grid-row: 7; margin-top: 16px; }
+  .case-tour .tour-caption { position: relative; left: auto; top: auto; width: auto; height: 108px; transform: none; padding: 8px var(--gutter) 0; }
+  .case-tour .tour-eyebrow { margin-bottom: 6px !important; }
+  .case-tour .tour-title { font-size: 17px; line-height: 1.22; }
+  .case-tour .tour-line { margin-top: 5px !important; font-size: 14px; line-height: 1.42; }
+  .case-tour .tour-evidence:not(:empty) { display: inline; margin: 0 0 0 8px; }
+  /* The eleven marks take the whole row (44 px or wider from 484 px); the toggle sits beside
+     the caption's step label, just under the stage, its 44 px box ending where the label starts. */
+  .case-tour .tour-controls { position: static; padding: 0; margin: 0; gap: 0; }
+  .case-tour .tour-toggle { position: absolute; z-index: 5; left: calc(var(--gutter) - 14px); top: calc(var(--tour-stage-h) - 7px); }
+  .case-tour:not(.is-still) .tour-eyebrow { padding-left: 30px; }
+  .tour-markers { flex: 1; grid-auto-columns: minmax(0, 1fr); }
+  .tour-marker { width: 100%; }
+  /* No free orbit on narrow screens: a full-width stage under the thumb must keep scrolling. */
+  .tour-explore { display: none; }
+  .case-tour[data-tour-state=static] .tour-beats { grid-template-columns: 1fr; margin-inline: var(--gutter); }
+  /* The model failed to load: the plain cover, so the error line and Retry sit on white under it. */
+  .case-tour[data-tour-failure] .card-media > img { transform: none !important; }
+  .case-tour[data-tour-failure] .case-3d-status { bottom: 6px; background: #fff; box-shadow: 0 -4px 0 #fff; }
+  /* A tour without its motion has no error line to clear: the cover keeps the stage framing, as without WebGL. */
+  .case-tour[data-tour-failure=motion] .card-media > img { transform: var(--tour-fit, none) !important; }
+}
+/* Below eleven 44 px marks (484 px), the marks take two rows of six and five, each at least 44 px
+   square (53 px wide at 320); the controls row grows to 88 px and the stage gives that height back. */
+@media (max-width: 483px) {
+  .case-tour .tour-controls { height: 88px; align-items: stretch; }
+  .tour-markers { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(44px, 1fr)); grid-auto-columns: auto; }
+}
+/* The narrowest phones wrap a title to three lines: the caption box grows by one line. */
+@media (max-width: 360px) { .case-tour .tour-caption { height: 126px; } }
+@media (prefers-reduced-motion: reduce) {
+  .case-tour .tour-caption > p { will-change: auto; }
+}
+@media print {
+  .case-tour .tour-controls, .case-tour .tour-overlay, .case-tour .tour-caption, .case-tour .tour-plot { display: none; }
+  .case-tour .tour-beats { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
+}
+
+/* ---- a tour of nine steps (vineRobot v2): its marks keep one row on narrow screens while each is at
+   least 44 px (from 396 px), two rows below that (five, then four); its captions' box holds one more line. ---- */
+@media (max-width: 899px), (max-aspect-ratio: 4/5) {
+  .case-tour[data-tour-steps="9"] .tour-caption { height: 126px; }
+}
+@media (max-width: 483px) {
+  .case-tour[data-tour-steps="9"] .tour-controls { height: 44px; align-items: center; }
+  .case-tour[data-tour-steps="9"] .tour-markers { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); }
+}
+@media (max-width: 395px) {
+  .case-tour[data-tour-steps="9"] .tour-controls { height: 88px; align-items: stretch; }
+  .case-tour[data-tour-steps="9"] .tour-markers { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(44px, 1fr)); grid-auto-columns: auto; }
+}
+@media (max-width: 360px) { .case-tour[data-tour-steps="9"] .tour-caption { height: 144px; } }
+/* A tour waiting for its motion with the model on screen: a quiet status line at the stage's foot. */
+.case-tour .tour-wait { position: absolute; z-index: 5; left: var(--gutter); bottom: 10px; margin: 0; font: 400 12px/1.4 "Inter", "Inter Fallback", sans-serif; color: #5c6670; pointer-events: none; }
+.case-tour .tour-wait[hidden] { display: none; }
+/* Part labels (the exploded view): a part's name on a short leader, 11.5 px with a white halo. */
+.tour-part-label { font: 500 11.5px/1 "Inter", "Inter Fallback", sans-serif; letter-spacing: .01em; fill: #111316; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+/* The FEA beat's load arrows: a little heavier than a dimension line, so they read as loads. */
+.tour-overlay .tour-load { stroke-width: 1.4; }

@@ -1,5 +1,28 @@
 # Homepage presentation
 
+## Skills strip removed · 2026-12-04
+
+The owner asked (2026-12-04, translated from Chinese) to remove the scroll bar on the homepage and,
+asked which one, named the skills marquee above the name. Commit: this entry's own commit, parent
+b01d83d8; the same commit moves the model tours onto a shared engine, adds the vine robot tour,
+cleans the steering tour's FEA steps and sets My role / Result / Status after the tour on tour
+pages (AGENT_HANDOFF.md, 2026-12-04). Everything below other than the removal itself is an agent
+decision the owner can change; the owner has not seen the result.
+
+- The two-track strip of 14 skills (`.hero-skill-strip`) and its hover card are gone from
+  `index.html`; `skills-card-20261012.js` is no longer requested (it stays in the repository,
+  unreferenced). The dead `.hero-skill-*` and `.skill-glass-card` rules stay in the shared CSS. The
+  inline hero-pen block is byte-identical.
+- The freed space closes up. On phones (720 px and narrower) and tall tablets (721-1100 px wide,
+  900 px or taller), where the copy sits top-aligned over the photo, the photo, its shade and the
+  pen drawing move up with the text by the strip's box (73 px; 66 px at 370 px and narrower; 58 px
+  on tall tablets), so the text-to-photo relation is unchanged and the hero is that much shorter.
+  On laptops and desktops (and short tablets) the copy is centred: the text sits 29 px higher and
+  the photo does not move. Rules: the dated block at the end of `home-20261120.css`
+  (`?v=tour4-20261206`).
+- Keyboard order from the top is now skip link, running head, then the hero buttons (the strip's
+  first skill used to take a Tab stop).
+
 ## Card animations at 60 frames a second, camera locked · 2026-12-04
 
 The owner asked on 2026-12-03: "开始优化所有的主页动画，要求更流畅，你可以自由发挥运动方式，但是不要移动镜头" (make all

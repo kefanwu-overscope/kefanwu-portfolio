@@ -1,0 +1,17 @@
+{
+ "what": "The owner's own SolidWorks result screenshots of the saved reinforcement study 'Static 1' (2026-07-10: resultant displacement, maximum 1.475 mm; von Mises stress, maximum 1.195e+08 N/m^2 = 119.5 MPa), the run whose field the vine robot tour draws (assets/model-tour/vineRobot-fea-20261205/).",
+ "source": "two PNG screenshots in the owner's project folder, taken when the study was solved; they stay private. These are lossless WebP copies: every pixel identical (checked by decoding), no crop, no edit to the plots.",
+ "replaces": "assets/vine-fea-deformation.webp and assets/vine-fea-stress.webp on the page (kept in the repository, unreferenced): those images show an earlier run on solid plates (6.524 mm, 0.2339 GPa) that was not saved and cannot be reproduced.",
+ "decision": "The owner chose the saved study's numbers for the page (2026-12-04, relayed); the choice of these screenshots and everything else is an agent decision.",
+ "files": {
+  "vine-fea-displacement.webp": {
+   "width": 812,
+   "height": 607
+  },
+  "vine-fea-von-mises.webp": {
+   "width": 817,
+   "height": 587
+  }
+ },
+ "notClaimed": "an analysis, not a test: nothing was pressure-tested at 5 psi; no material or yield margin is stated."
+}

@@ -695,3 +695,24 @@
   .white-home .hero-tagline { margin-top: 8px; }
   .white-home .hero-actions { margin-top: 12px; row-gap: 0; }
 }
+
+/* ============ 2026-12-06: skills strip removed ============ */
+/* index.html no longer has the scrolling skills strip (.hero-skill-strip). The hero is a flex column
+   and the strip was its first in-flow child, so the copy rises by the strip's box: 50px + 23px margin
+   (720px and narrower), 50px + 16px (370px and narrower), 58px and no margin (721-1100px). Where the
+   copy is top-aligned over the photo (phones, and tall tablets), the photo and its shade move up with
+   it by the same amount; the pen drawing follows, since the engine registers its canvases to the
+   photo's getBoundingClientRect(), which includes translate. The copy-to-photo relation is then
+   b01d83d8's and the hero is that much shorter (the tall-tablet hero keeps its 60px under the CTAs).
+   Every other window centres .hero-content: the copy sits half the strip (29px) higher over a photo
+   that does not move. */
+@media (max-width: 720px) {
+  .white-home .hero-media, .white-home .hero-shade { translate: 0 -73px; }
+}
+@media (max-width: 370px) {
+  .white-home .hero-media, .white-home .hero-shade { translate: 0 -66px; }
+}
+@media (min-width: 721px) and (max-width: 1100px) and (min-height: 900px) {
+  .white-home .hero-media, .white-home .hero-shade { translate: 0 -58px; }
+  .white-home .cinematic-hero { height: calc(var(--kw-hero-h) / 2 + var(--kw-cta-end) + 2px); }
+}

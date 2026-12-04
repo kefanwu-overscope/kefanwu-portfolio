@@ -1,0 +1,101 @@
+{
+ "status": "owner decision 2026-12-04 (relayed by the coordinating agent): the vine robot's FEA numbers are the saved reinforcement study's (1.475 mm maximum displacement, 119.5 MPa peak von Mises; the study as built, plates with viewing cutouts). Only the choice of number set is the owner's; the wording below is agent judgement.",
+ "date": "2026-12-04",
+ "why": "The page's 6.524 mm / 0.2339 GPa come from an earlier run on solid plates that was not saved and cannot be reproduced (releases/model-tours-all-20261204/vine-v2/fea/record.json). Each edit names the exact baseline value it replaces. Agent wording choices: the FEA sentences no longer compare with a material's yield (the study's plate material differs from the page's alloy designation) and no longer say the outlet is weakest (the study models the reinforcement alone, without the outlet). The two gallery images are replaced by the owner's own SolidWorks screenshots of the saved run (assets/vine-fea-saved-20261205/, lossless, unedited); the old images stay in the repository, unreferenced. detailParagraphs stay byte for byte: caseStudyData.vineRobot.chapters[3].detailParagraphs[1] still states 6.524 mm / 0.2339 GPa and chapters[2].detailParagraphs[1] still says the outlet is the weakest region (an owner exception would be needed to change them). The reading paragraph caseStudyData.vineRobot.chapters[2].paragraphs[1] changes the same way (the readability check does not compare reading copy).",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "vineRobot",
+    "gallery",
+    7
+   ],
+   "from": {
+    "src": "assets/vine-fea-deformation.webp",
+    "alt": "FEA displacement result on the reinforcement structure, peaking at 6.5 mm",
+    "caption": "FEA — 6.5 mm peak"
+   },
+   "value": {
+    "src": "assets/vine-fea-saved-20261205/vine-fea-displacement.webp",
+    "alt": "FEA displacement result on the reinforcement structure, peaking at 1.475 mm",
+    "caption": "FEA — 1.475 mm peak"
+   }
+  },
+  {
+   "path": [
+    "projectData",
+    "vineRobot",
+    "gallery",
+    8
+   ],
+   "from": {
+    "src": "assets/vine-fea-stress.webp",
+    "alt": "FEA von Mises stress detail on the reinforcement, peaking at 0.234 GPa",
+    "caption": "FEA — 0.234 GPa"
+   },
+   "value": {
+    "src": "assets/vine-fea-saved-20261205/vine-fea-von-mises.webp",
+    "alt": "FEA von Mises stress detail on the reinforcement, peaking at 119.5 MPa",
+    "caption": "FEA — 119.5 MPa"
+   }
+  },
+  {
+   "path": [
+    "projectData",
+    "vineRobot",
+    "highlights",
+    5
+   ],
+   "from": "Reinforced all four faces with 6061 plate, an aluminum lid, and three C-shaped A36 brackets. FEA at 500 lbf per face (5.8 psi): 6.5 mm peak deformation, 0.234 GPa peak stress versus A36's 0.25 GPa yield.",
+   "value": "Reinforced all four faces with 6061 plate, an aluminum lid, and three C-shaped A36 brackets. FEA at 500 lbf per face (5.8 psi): 1.475 mm peak deformation, 119.5 MPa peak stress."
+  },
+  {
+   "path": [
+    "projectData",
+    "vineRobot",
+    "details",
+    3,
+    "points",
+    3
+   ],
+   "from": "The SolidWorks static study modeled the reinforcement structure alone, without the pail or lid and with the top open, on a 218,429-node mesh. Separate studies were run on the two bracket designs and the spool; of those, the first bracket was the weakest. Reinforcement FEA at 500 lbf per face (5.8 psi): 6.524 mm maximum deformation and 0.2339 GPa maximum stress versus A36 steel's 0.25 GPa yield. The vine outlet remains weakest. This FEA backs the 5 psi design pressure; the reinforced vessel has not been pressure-tested at 5 psi.",
+   "value": "The SolidWorks static study modeled the reinforcement structure alone, without the pail or lid and with the top open, on a 218,429-node mesh. Separate studies were run on the two bracket designs and the spool; of those, the first bracket was the weakest. Reinforcement FEA at 500 lbf per face (5.8 psi): 1.475 mm maximum deformation and 119.5 MPa maximum stress. This FEA backs the 5 psi design pressure; the reinforced vessel has not been pressure-tested at 5 psi."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "vineRobot",
+    "engineering",
+    "checks",
+    0,
+    2
+   ],
+   "from": "First vessel held 1.2 psi with substantial deformation. Reinforcement at 500 lbf per face predicts 6.524 mm displacement and 0.2339 GPa peak stress; this FEA, not a pressure test, backs the 5 psi design pressure.",
+   "value": "First vessel held 1.2 psi with substantial deformation. Reinforcement at 500 lbf per face predicts 1.475 mm displacement and 119.5 MPa peak stress; this FEA, not a pressure test, backs the 5 psi design pressure."
+  },
+  {
+   "path": [
+    "caseStudyMedia",
+    "assets/vine-fea-saved-20261205/vine-fea-displacement.webp"
+   ],
+   "add": true,
+   "value": {
+    "kind": "plot",
+    "width": 812,
+    "height": 607
+   }
+  },
+  {
+   "path": [
+    "caseStudyMedia",
+    "assets/vine-fea-saved-20261205/vine-fea-von-mises.webp"
+   ],
+   "add": true,
+   "value": {
+    "kind": "plot",
+    "width": 817,
+    "height": 587
+   }
+  }
+ ]
+}

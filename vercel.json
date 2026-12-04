@@ -1471,6 +1471,24 @@
       ]
     },
     {
+      "source": "/assets/vine-fea-saved-20261205/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/model-tour/vineRobot-fea-20261205/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/assets/exploded/card-motion-20261203/:path*",
       "headers": [
         {
