@@ -385,3 +385,131 @@ None of it is badged on the page. The 2026-12-03 files (`project-model-tour-2026
   - Positive controls: rack-only contact from −1.100 in; a middle-shaft-only turn makes
     contact at 4°.
 - **Evidence:** `releases/model-story-20261203/steering/build/clearance/clearance.json`.
+
+# Steering tour, v3 (files dated 20261215, built 2026-12-15): a second chapter, "How it was made", and fixes
+
+The steering tour now has two chapters on one stage: **Design** (the eleven beats above, 67.85 s) and
+**How it was made** (five beats, 53.8 s; the whole tour 121.65 s). The step row shows one chapter's steps at a
+time with a chapter switch ("Design", "How it was made") before them; Replay starts at the first chapter, the
+tour does not loop, and every Design beat is the 2026-12-05 one except the fixes listed at the end of this
+section. `tools/room-tests/model-tour.test.mjs` compares the Design chapter with the 2026-12-05 module at every
+13 ms of each beat; `tools/room-tests/model-tour-made.test.mjs` covers the second chapter.
+
+## The words
+
+Each making beat's title and line is a line of the page's own supplement section "How it was made"
+(`case-study-supplements.js`, `caseStudySupplements.steering.sections[4]`, new on 2026-12-15; the tour's copy is
+`MADE_TEXT`, and the room test checks they are equal). The five lines and their sources:
+
+| Beat | Label / value | Source |
+|---|---|---|
+| Lathe | "Lower steering shaft, turned" / "Turned to its 22 mm and 19.05 mm diameters and bored at both ends." | the owner's request (the lower shaft on the lathe); CAD of `mat_steel_part_11` (the turned profile read off the mesh; a bore at each end, 15.875 mm and 12.827 mm) |
+| Mill | "Lower steering shaft, milled" / "Four flats and two 5.05 mm cross holes, machined on the mill." | the owner's request (the lower shaft on the mill); CAD (four flats 19.99 mm across, two 5.05 mm holes). That the holes too were made on the mill is inferred |
+| Lathe | "Upper bearing cage, turned" / "Turned from 3 in rod, with both bearing seats bored to 1.625 in." | the owner's request (the upper bearing cage on the lathe); the order sheet's 3 in rod for the upper bearing cage (that the cage was cut from that rod is inferred from the order's stated purpose); CAD seats 41.275 mm = 1.625 in |
+| TIG | "Splined inserts, TIG-welded" / "Welded into both ends of the shaft between the U-joints." | the published U-joint photo (`assets/linkedin-u-joint.webp`: a bead at each end of that shaft); the owner's request (TIG welds of the steering shafts to their splined joints) |
+| TIG | "Rack mounts, TIG-welded" / "Cut from 3/16 in plate, then TIG-welded." | the order sheet's 3/16 in plate for the steering rack mount, CAD 4.699 mm; the owner's request (the rack mount TIG-welded). "Rack mounts" here are the plate tabs, not the rack mounts bought with the rack |
+
+Clauses that rested only on a plan or a slide were left out (2026-12-15, at release): how the plate was cut, and a
+weld at the top of the lower shaft (the published column photo is too coarse there to show a bead or its absence).
+No line names a material, says who did the work, or uses "every".
+The step labels ("Lathe", "Mill", "TIG") are the processes the lines name. No number on stage is new: each is in
+the line above it.
+
+## What is schematic
+
+Everything the chapter adds is built in `project-model-tour-steering-20261215.js` (`MADE_PROCEDURAL`) and drawn
+as parts of the model, in plain colours (greys, a warm off-white cup, a dark torch head; no emissive material,
+no blue, no glow; the arc is a 0.9 mm warm-white point). It is hidden at rest: with every chapter channel at 0
+(the whole Design chapter, exploring, the tour's end) the stage is the published model.
+
+- **The geometry the parts end as is the published model's.** The turned profiles were read off the meshes
+  (axis frames fitted to the rings of `mat_steel_part_11` and `mat_steel_part_15`). The room test measures the
+  last state against the published parts: the cage's turned bar within 0.002 mm of every vertex of
+  `mat_steel_part_15` (measured 0.0009 mm); the shaft's within 0.002 mm of every vertex of `mat_steel_part_11`
+  but the cross holes' rims on the flats (s 9.5-21.5 mm, inside r 10.35 mm), which the mill makes next. Then
+  the stock gives way to the published part.
+- **Stock.** The shaft from a 25.4 mm bar, 147 mm long (the order sheet lists 1 in round bar for the steering
+  shafts; that this bar is the one is inferred). The cage from a 76.2 mm (3 in) bar, 43 mm long (its length is
+  schematic).
+- **Order of operations, tools and work holding: inferred, not recorded.**
+  - Shaft, lathe: held by its pinion end in a three-jaw chuck; face the top end; turn the 22 mm outside; turn the
+    19.05 mm outside with its cone; drill the top bore (12.83 mm); turned end for end into a second chuck; face
+    the pinion end to length; bore it (15.87 mm) with its entry chamfer. Seven operations, the chuck change
+    among them.
+  - Shaft, mill: the published shaft indexed a quarter turn at a time under a 12 mm end mill (each flat faces
+    the cutter in turn: 0, 90, 180, 270 degrees), then two holes drilled through opposite flats (the second
+    after one more quarter turn, shown as the full turn back to 0). The material the cutter takes is drawn back
+    on as caps and plugs that shrink as it cuts.
+  - Cage, lathe: held by one end; face; turn the 48.26 mm outside with its chamfer; drill through; bore the first
+    bearing seat; the part is turned round (180 degrees through its middle, the chucks out meanwhile); face the
+    other end to length; bore the second seat; chamfer that end; turned back.
+  - The tools are schematic solids (the tooling is not recorded): a square-shank turning tool and a boring bar,
+    each with a dark insert at its cutting end (coloured per vertex); a twist drill (two flutes, 30-degree helix,
+    118-degree point) and a four-flute end mill (flat face), their flutes cut into the plain cylinder of their
+    radius, so a fluted tool never reaches past where the plain one did. The chucks are a body and three jaws,
+    turning slowly (0.35 turns a unit of their channel; the stock is round, so only the jaws show it). No machine,
+    vice, coolant, chips or spindle speed is shown.
+- **Welds.**
+  - Splined inserts: two seams, where the shaft's end face meets its insert's neck at both ends of the shaft
+    between the U-joints (`mat_steel_part_12`, at s = ±25.72 mm from its middle), the beads the published U-joint
+    photo shows. The lower shaft's insert and the upper shaft's insert (`mat_steel_part_9`) are not shown welded:
+    no as-built record shows those joints welded. The lower shaft stays on the stage beside the welded shaft, as it
+    sits in the column. A fillet bead in the corner (legs 2.25 by 2.35 mm, schematic), its crown rippling 28 times
+    round a seam; each seam takes 3.15 s of the beat.
+  - Rack mount: the two T-joints under its top plate, where each side tab's inner face meets the plate, 31.75 mm
+    each; a fillet bead with 3 mm legs (schematic), 16 ripples a seam. The mount's outer seams and its joint to
+    the chassis are not shown (plan step 7 welds it to the chassis; the chassis is not in the model).
+  - Each bead is laid from its start along its seam as the channel runs: 160 stations fixed along the seam,
+    those past the front waiting at it, so a laid stretch never moves (tested). One seam at a time.
+  - The torch: a tungsten, a ceramic cup and a dark head (no handle, no cable, no filler rod), leaning into the
+    joint about 23 degrees back from the direction of travel on the mount (a push angle), 2 mm back from the
+    arc's point; it comes in, lays its seam, and backs off. The arc's point is 0.9 mm out of the joint's corner
+    along both legs, inside the bead as it is laid. Filler, amperage, gas and who welded are not stated anywhere
+    the tour draws from.
+- **Leaders.** The mill beat's ends on a flat beside the first cross hole; the welds' on the last-laid bead's
+  crown, drawn only once that bead is laid and the torch has gone. The two lathe beats have none (the bar is the
+  only thing on the stage, and a line to it would cross the chuck).
+- **Cameras.** Lathe beats square to the axis, a little from below (the turned profile reads as a silhouette;
+  the up-facing faces would mirror the room's ceiling light); the cage into its bore from a little above; the
+  mill close on the pinion end (the rest of the shaft runs off the stage); the inserts along the column; the
+  rack mount from below its top plate. The last beat returns to the cover framing before the end.
+- **Fix found by the clearance check (2026-12-15).** The insert seams' arc point was first set with the
+  mount's numbers read as a radius (0.9 mm from the shaft's axis), which put the tungsten inside the shaft; the
+  check found it (201 failing poses), and the point is now in the bead's section (the arc at r 7.71-9.3 mm, the
+  tungsten's tip above the crown, both tested).
+
+## Clearance gate (the making chapter, `--made`)
+
+- **Command:** `node tools/model-tour/clearance-motion.cjs --made [--out <dir>]`.
+- **Method:** the steering rig's pose (`STEERING_RIG.pose`, the wheel and the five chapter channels) at every
+  1/30 s of the second chapter and at every channel key and every part-clearing key (±0.1 ms), repeated poses
+  skipped; the model's parts as the renderer shows them (each beat's `clear` list, re-implemented), and the
+  chapter's own stock, chucks, tools, beads, torch and arc; every pair of shown parts, BVH plus the exact
+  triangle-triangle test of `clearance.cjs`. Pass: no pair touches that did not touch in the assembled model at
+  rest (rigid parts of one group skipped), except the listed working contacts: a chuck's jaws on the bar; the
+  bar on the part it becomes (it is drawn over it); a tool on the bar it cuts; the mill's caps and plugs, cutter
+  and drill on the shaft; a bead on the parts it joins; the arc in its bead.
+- **Result (2026-12-15, rerun at release with the two insert seams):** pass, 1,191 poses, 0 failures, no other new
+  contact. The working contacts seen, in poses: chucks on bars 99-162; turning tools 9-35, drills 3-7, boring bars
+  8-10; the mill's caps and plugs on the shaft 262, the cutter on them 25 and on the shaft 48, the drill 0; the
+  insert beads on the inserts (`mat_steel_part_7` 89, `mat_steel_part_10` 182; on `mat_steel_part_12` 0: its end face is coplanar with the bead's flat leg
+  within 0.001 mm, below the exact test's tolerance); the mount beads on the mount 143; the arc in a bead 56-86 and
+  never on the torch (a 1.1 mm gap). Positive controls: the torch moved onto the laid stretch of the last insert
+  bead touches it and `mat_steel_part_7` (2 new pairs); the lathe's turning tool moved into its chuck touches it (1).
+  Evidence: `releases/steering-made-20261215/verify/_out/clearance-made/clearance-made-steering.json` (the
+  candidate's three-seam run: `releases/steering-tour-v3-20261214/build/_out/clearance-made/`).
+
+## Fixes to the Design chapter (2026-12-15)
+
+- **Captions (T2):** every caption is on screen at least 4.3 s and 0.18 s a word (title, line and evidence,
+  the longer of the wide and narrow wording). Result 6.2 s (was 5.95), its line from 1.55 s; Goal, Requirements
+  and Build lines from about 0.8 s; the stress beat 6.05 s (was 5.75), its line to 5.4 s. The chapter is 0.55 s longer.
+- **FEA beats (T3):** the parts the first list left floating once the upper yoke had gone also fade (the lower
+  joint's yoke, the middle shaft with its yokes and inserts, the support arm and its two screws), and the pinion
+  housing seen through the shaft's upper cross hole fades with them (the grey dot in the hole). The rack and
+  rack housings stay.
+- **Framing (T6):** the Result beat frames the rack too, the U-joint angle beat the wheel's plate, the phasing
+  beat has a wider margin (1.12): nothing the caption names runs off the stage's edge.
+- **Phone leaders (T7):** a beat may route its narrow-stage leader round the model (`leader.phone`) rather than
+  straight up through it; chosen per beat by scoring the stage pixels the line crosses at 320, 390 and 768.
+- **Travel label (T8):** beat 10's travel mark and rate at 12.5 px, kept inside the stage 10 px from its sides.

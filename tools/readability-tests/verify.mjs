@@ -83,6 +83,18 @@ for (const { path, from, value, add } of vineFeaEdits.edits) {
   else assert(parent && JSON.stringify(parent[path.at(-1)]) === JSON.stringify(from), `Vine FEA edit replaces the exact baseline value: ${path.join('.')}`);
   parent[path.at(-1)] = plain(value);
 }
+// 2026-12-15 steering tour v3: the second chapter's captions (How it was made), a new steering supplement section
+// at the end of the sections (never detailParagraphs or chapters; the owner asked for the animations, the wording is
+// agent judgement). "add" entries only: each creates the next array element or a new key.
+const madeEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261215.json'));
+assert(/^owner request/.test(madeEdits.status), 'The steering making edits cite the owner request');
+for (const { path, value, add } of madeEdits.edits) {
+  assert(add && !path.includes('detailParagraphs') && !path.includes('chapters'), `Steering making edit is an addition outside the chapter archives: ${path.join('.')}`);
+  assert(path[0] === 'caseStudySupplements' && path[1] === 'steering', `Steering making edit is steering's supplement: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  assert(parent && (Array.isArray(parent) ? key === parent.length : !Object.hasOwn(parent, key)), `Steering making addition is new: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
 const expandedChapters = new Set(refreshEdits.expandedChapters);
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);

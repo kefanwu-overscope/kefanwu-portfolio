@@ -570,6 +570,37 @@ window.caseStudySupplements = {
             "value": "I planned a 19-step assembly sequence covering the bearing press fits, the welds to the chassis and the joint connections, ending with every critical fastener torqued or lock-wired."
           }
         ]
+      },
+      {
+        "id": "steering-fabrication-sequence",
+        "title": "How it was made",
+        "items": [
+          {
+            "id": "steering-made-shaft-turned",
+            "label": "Lower steering shaft, turned",
+            "value": "Turned to its 22 mm and 19.05 mm diameters and bored at both ends."
+          },
+          {
+            "id": "steering-made-shaft-milled",
+            "label": "Lower steering shaft, milled",
+            "value": "Four flats and two 5.05 mm cross holes, machined on the mill."
+          },
+          {
+            "id": "steering-made-cage-turned",
+            "label": "Upper bearing cage, turned",
+            "value": "Turned from 3 in rod, with both bearing seats bored to 1.625 in."
+          },
+          {
+            "id": "steering-made-insert-welds",
+            "label": "Splined inserts, TIG-welded",
+            "value": "Welded into both ends of the shaft between the U-joints."
+          },
+          {
+            "id": "steering-made-rack-mounts",
+            "label": "Rack mounts, TIG-welded",
+            "value": "Cut from 3/16 in plate, then TIG-welded."
+          }
+        ]
       }
     ]
   },

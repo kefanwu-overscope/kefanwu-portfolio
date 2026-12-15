@@ -4,9 +4,24 @@
 //
 //   node tools/model-tour/clearance-motion.cjs [--project vineRobot] [--out <dir>] [--steps N]
 //   node tools/model-tour/clearance-motion.cjs --rig [--out <dir>] [--fps 30]
+//   node tools/model-tour/clearance-motion.cjs --made [--out <dir>] [--fps 30]
+//
+// --made (2026-12-15, the steering tour's "How it was made" chapter): every part the chapter shows, as the
+// tour poses it (STEERING_RIG of project-model-tour-steering-20261215.js: the source parts at the rig's pose,
+// and the generated stock, chucks, tools, torch, arc and beads at the chapter's channels), over the chapter's
+// time (--fps per second plus every channel and clear key; repeated poses skipped). A model part counts as shown
+// while its clear value (the renderer's clearAt) is above 0; a generated part while its place is visible with
+// opacity above 0. Every pair of shown parts is tested exactly (BVH + triangle-triangle, as below), each placed
+// by its full posed transform. Pass: no pair touches that did not touch at frame 0 (the assembled CAD's seated
+// contacts), except the listed working contacts (MADE_WORK below: a chuck's jaws on its bar, a tool on the
+// bar it cuts, the cutter and drill on the shaft they machine, a bead on the parts it joins, the arc at the
+// tungsten and the pool, the bar inside the shaft it becomes while one fades for the other); and a tool, a
+// chuck or the torch never touches a part it does not work on. Positive controls: the torch moved so its
+// tungsten tip sits on the last insert bead's crest half way along it, and the turning tool moved onto the first chuck's face, must
+// each touch something not allowed.
 //
 // --rig (2026-12-05, vineRobot tour v2): the tour's own rig instead of the published motion. Every part
-// as the tour poses it (project-model-tour-vineRobot-20261205.js: the exploded view, the reinforcement
+// as the tour poses it (project-model-tour-vineRobot-20261215.js: the exploded view, the reinforcement
 // taken off and put back, the converter swaps; the bodies and rods it generates at each growth), sampled
 // over the whole timeline (--fps per second of tour time, plus every key time; poses that repeat an earlier
 // one are skipped). Each pair of shown parts is tested exactly (BVH + triangle-triangle, as below), the
@@ -213,8 +228,8 @@ async function rigMode() {
   const FPS = Math.max(1, Number(arg('--fps', '30')));
   OUT = path.resolve(arg('--out', path.join(TREE, '..', 'clearance-rig')));
   const runtime = await import(pathToFileURL(path.join(TREE, 'studio-motion-runtime.js')).href);
-  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261205.js')).href);
-  const vine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-vineRobot-20261205.js')).href);
+  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261215.js')).href);
+  const vine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-vineRobot-20261215.js')).href);
   const { TOUR, VINE_RIG } = vine;
   const catalog = JSON.parse(fs.readFileSync(path.join(TREE, 'assets', 'studio-motion', 'index.json'), 'utf8'));
   const manifestPath = path.join(TREE, 'assets', 'studio-motion', catalog.projects.vineRobot.manifest);
@@ -314,8 +329,155 @@ async function rigMode() {
   process.exitCode = result.pass ? 0 : 1;
 }
 
+// ---------------------------------------------------------------- the steering making chapter (--made)
+const MADE_WORK = [
+  // the chucks' jaws on their bars; the bar and the shaft it becomes, while one fades for the other
+  ['made-lathe-chuck', 'made-shaft-stock'], ['made-lathe-chuck-2', 'made-shaft-stock'], ['made-cage-chuck', 'made-cage-stock'], ['made-cage-chuck-2', 'made-cage-stock'],
+  ['made-shaft-stock', 'mat_steel_part_11'], ['made-cage-stock', 'mat_steel_part_15'],
+  // the tools on the bars they cut
+  ['made-lathe-tool', 'made-shaft-stock'], ['made-lathe-tool-2', 'made-shaft-stock'], ['made-lathe-drill', 'made-shaft-stock'], ['made-lathe-drill-2', 'made-shaft-stock'],
+  ['made-cage-tool', 'made-cage-stock'], ['made-cage-tool-2', 'made-cage-stock'], ['made-cage-drill', 'made-cage-stock'], ['made-cage-bar', 'made-cage-stock'], ['made-cage-bar-2', 'made-cage-stock'],
+  // the mill: its caps and plugs are the shaft's own stock; the cutter and drill on them and on the shaft's faces
+  ['made-mill-stock', 'mat_steel_part_11'], ['made-mill-cutter', 'made-mill-stock'], ['made-mill-drill', 'made-mill-stock'], ['made-mill-cutter', 'mat_steel_part_11'], ['made-mill-drill', 'mat_steel_part_11'],
+  // the beads on the parts they join; the arc at the tungsten and the pool
+  // (the two insert seams are both ends of the shaft between the U-joints: the shaft and its two inserts and yokes)
+  ...['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10'].map((name) => ['made-insert-beads', name]),
+  ['made-mount-beads', 'mat_steel_part_16'],
+  ['made-arc', 'made-torch'], ['made-arc', 'made-insert-beads'], ['made-arc', 'made-mount-beads'],
+  ...['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_16'].map((name) => ['made-arc', name]),
+].map((pair) => pair.sort().join('|'));
+const rotQ = (q, x, y, z, out, o) => { const [qx, qy, qz, qw] = q; const tx = 2 * (qy * z - qz * y), ty = 2 * (qz * x - qx * z), tz = 2 * (qx * y - qy * x);
+  out[o] = x + qw * tx + qy * tz - qz * ty; out[o + 1] = y + qw * ty + qz * tx - qx * tz; out[o + 2] = z + qw * tz + qx * ty - qy * tx; };
+async function madeMode() {
+  const T0 = Date.now();
+  const FPS = Math.max(1, Number(arg('--fps', '30')));
+  OUT = path.resolve(arg('--out', path.join(TREE, '..', 'clearance-made')));
+  const runtime = await import(pathToFileURL(path.join(TREE, 'studio-motion-runtime.js')).href);
+  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261215.js')).href);
+  const steering = await import(pathToFileURL(path.join(TREE, 'project-model-tour-steering-20261215.js')).href);
+  const { STEERING_TOUR, STEERING_RIG } = steering;
+  const catalog = JSON.parse(fs.readFileSync(path.join(TREE, 'assets', 'studio-motion', 'index.json'), 'utf8'));
+  const manifestPath = path.join(TREE, 'assets', 'studio-motion', catalog.projects.steering.manifest);
+  const dir = path.dirname(manifestPath), m = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const raw = zlib.gunzipSync(fs.readFileSync(path.join(dir, m.buffers.geometry.url))), geometry = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
+  const state = STEERING_RIG.prepare(m), groupOf = new Map(Object.entries(state.groups).flatMap(([group, names]) => names.map((name) => [name, group])));
+  const parts = m.nodes.map((n) => {
+    const t = n.transform || {};
+    if (JSON.stringify(t.position || [0, 0, 0]) !== '[0,0,0]' || JSON.stringify(t.quaternion || [0, 0, 0, 1]) !== '[0,0,0,1]') throw new Error('non-identity transform ' + n.name);
+    const pos = Float64Array.from(runtime.readBufferView(geometry, n.geometry.position)), idx = runtime.readBufferView(geometry, n.geometry.index);
+    const p = { name: n.name, group: groupOf.get(n.name) || 'fixed_frame', position: [0, 0, 0], quaternion: [0, 0, 0, 1], local: pos, idx, nT: idx.length / 3, wpos: Float64Array.from(pos), placed: '' };
+    p.pos = p.wpos; buildBVH(p); return p;
+  });
+  for (const spec of STEERING_RIG.procedural) {
+    const base = { name: spec.name, spec, group: spec.group || null, placed: '' };
+    if (spec.build) { const g = spec.build(); const pos = Float64Array.from(g.position); parts.push({ ...base, local: pos, idx: g.index, nT: g.index.length / 3, wpos: Float64Array.from(pos) }); parts.at(-1).pos = parts.at(-1).wpos; buildBVH(parts.at(-1)); }
+    else parts.push({ ...base, dynamic: true, idx: spec.index(), nT: spec.index().length / 3, signature: null });
+  }
+  const timeline = engine.buildTimeline(STEERING_TOUR);
+  const chapter = timeline.chapters[1], from = timeline.beats[chapter.first].start, to = timeline.duration;
+  const poseAt = (t) => STEERING_RIG.pose(state, { wheel: engine.wheelAt(timeline, t), channels: Object.fromEntries(STEERING_RIG.channels.map((name) => [name, engine.channelAt(timeline, t, name)])) });
+  // The renderer's clearAt (project-model-tour-render-20261215.js), for the model parts.
+  const ease = (u) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
+  const shownOf = (t) => {
+    const beat = timeline.beats[engine.beatIndexAt(timeline, t)], shown = new Map();
+    if (!beat.clear || t < beat.start || t > beat.end) return shown;
+    const local = t - beat.start, ramp = ([a, b]) => ease((local - a) / (b - a));
+    for (const spec of beat.clear) {
+      let value = spec.out ? 1 - ramp(spec.out) : 0;
+      if (spec.in) value = Math.max(value, ramp(spec.in));
+      const names = spec.parts || parts.filter((part) => !part.spec && !spec.except.includes(part.name) && !spec.except.includes(part.group)).map((part) => part.name);
+      for (const name of names) shown.set(name, Math.min(shown.get(name) ?? 1, value));
+    }
+    return shown;
+  };
+  // Place every shown part at a pose (its vertices in source coordinates, by its posed transform).
+  const place = (t, pose, extra = null) => {
+    const clear = shownOf(t), shown = [];
+    for (const p of parts) {
+      let transform;
+      if (p.spec) { transform = STEERING_RIG.transform(state, pose, p); if (!transform.visible || !(transform.opacity > 0)) continue; }
+      else { if (!((clear.get(p.name) ?? 1) > 0)) continue; transform = STEERING_RIG.transform(state, pose, p) || { position: [0, 0, 0], quaternion: [0, 0, 0, 1] }; }
+      if (p.dynamic) {
+        const signature = p.spec.changed(pose);
+        if (signature !== p.signature) { p.signature = signature; p.local = Float64Array.from(p.spec.positions(pose, new Float32Array(p.spec.vertices * 3))); p.wpos = new Float64Array(p.local.length); p.bvh = null; p.placed = ''; }
+      }
+      let position = transform.position, quaternion = transform.quaternion;
+      if (extra && extra.name === p.name) ({ position, quaternion } = extra.transform(position, quaternion));
+      const key = `${p.signature ?? ''}|${position.join(',')}|${quaternion.join(',')}`;
+      if (key !== p.placed) {
+        for (let v = 0; v < p.local.length; v += 3) { rotQ(quaternion, p.local[v], p.local[v + 1], p.local[v + 2], p.wpos, v); p.wpos[v] += position[0]; p.wpos[v + 1] += position[1]; p.wpos[v + 2] += position[2]; }
+        if (p.bvh) refit(p); else { p.pos = p.wpos; buildBVH(p); }
+        p.placed = key;
+      }
+      shown.push(p);
+    }
+    return shown;
+  };
+  const contactsAt = (t, extra) => {
+    const shown = place(t, poseAt(t), extra), out = [];
+    for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) {
+      const A = shown[i], B = shown[j];
+      if (!A.spec && !B.spec && A.group === B.group && A.group !== 'fixed_frame') continue; // rigid together
+      const hit = collide(A, B);
+      if (hit.triPairs) out.push({ pair: [A.name, B.name].sort().join('|'), triPairs: hit.triPairs });
+    }
+    return out;
+  };
+  // Frame 0's contacts (every model part, the assembled CAD): the seated contacts, allowed throughout.
+  const restPairs = new Set();
+  { const all = place(0, poseAt(0)).filter((p) => !p.spec);
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (collide(all[i], all[j]).triPairs) restPairs.add([all[i].name, all[j].name].sort().join('|')); }
+  const allowed = new Set([...restPairs, ...MADE_WORK]);
+  const times = new Set();
+  for (let t = from; t <= to + 1e-9; t += 1 / FPS) times.add(+t.toFixed(4));
+  for (const keys of Object.values(timeline.channels)) for (const [t] of keys) if (t >= from) for (const d of [-1e-4, 0, 1e-4]) times.add(+(t + d).toFixed(4));
+  for (const beat of timeline.beats.slice(chapter.first)) for (const spec of beat.clear || []) for (const r of [spec.out, spec.in]) if (r) for (const v of r) times.add(+(beat.start + v).toFixed(4));
+  const seen = new Set(), rows = [], failures = [], touching = new Map();
+  for (const t of [...times].filter((t) => t >= from && t <= to).sort((a, b) => a - b)) {
+    const pose = poseAt(t), clear = shownOf(t), key = `${pose.key}|${engine.wheelAt(timeline, t)}|${[...clear.values()].map((v) => v > 0 ? 1 : 0).join('')}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const contacts = contactsAt(t);
+    for (const c of contacts) { const e = touching.get(c.pair) || { poses: 0, first: t, last: t }; e.poses++; e.last = t; touching.set(c.pair, e); }
+    const bad = contacts.filter((c) => !allowed.has(c.pair));
+    for (const c of bad) failures.push({ t, beat: timeline.beats[engine.beatIndexAt(timeline, t)].id, ...c });
+    rows.push({ t, contacts: contacts.length, failures: bad.length });
+  }
+  // Positive controls.
+  // (half way along the second, last insert seam, while the torch is on it; the tip moved onto the laid stretch, a quarter
+  // turn from where that bead starts)
+  const weld = timeline.beats.find((beat) => beat.id === 'made-weld-inserts');
+  let layTime = weld.start; while (engine.channelAt(timeline, layTime, 'weld') < 2.5 && layTime < weld.end) layTime += 0.001;
+  const crest = steering.insertCrown(1, -Math.PI / 2);
+  const controlTorch = contactsAt(layTime, { name: 'made-torch', transform: (position, quaternion) => ({ position: crest, quaternion }) }).filter((c) => !allowed.has(c.pair));
+  const lathe = timeline.beats.find((beat) => beat.id === 'made-lathe-shaft');
+  const controlChuck = contactsAt(lathe.holdTime, { name: 'made-lathe-tool', transform: (position, quaternion) => {
+    const chuck = STEERING_RIG.transform(state, poseAt(lathe.holdTime), parts.find((p) => p.name === 'made-lathe-chuck'));
+    return { position: chuck.position, quaternion }; } }).filter((c) => !allowed.has(c.pair));
+  const result = {
+    schema: 'model-tour-clearance-made-v1', project: 'steering', tour: STEERING_TOUR.id, chapter: chapter.label, from, to,
+    method: `The tour's rig (STEERING_RIG) and the renderer's clear rule over the "How it was made" chapter, at every 1/${FPS} s and every channel and clear key (repeated poses skipped); source parts by their posed transforms, the chapter's generated parts by their places; every pair of shown parts (but two model parts rigid in one moving group) by BVH + exact triangle-triangle test (touching within 1e-10 units counts). Pass: no pair touches that did not touch at frame 0, except the listed working contacts (MADE_WORK).`,
+    parts: parts.length, poses: rows.length, restContacts: restPairs.size,
+    working: MADE_WORK.map((pair) => ({ pair, poses: touching.get(pair)?.poses || 0, first: touching.get(pair)?.first ?? null, last: touching.get(pair)?.last ?? null })),
+    otherContacts: [...touching.entries()].filter(([pair]) => !MADE_WORK.includes(pair)).map(([pair, e]) => ({ pair, seated: restPairs.has(pair), ...e })),
+    failures: failures.slice(0, 200), failureCount: failures.length,
+    positiveControls: {
+      torchOnBead: { at: +layTime.toFixed(3), newContacts: controlTorch.length, pairs: controlTorch.slice(0, 10).map((c) => c.pair) },
+      toolOnChuck: { at: lathe.holdTime, newContacts: controlChuck.length, pairs: controlChuck.slice(0, 10).map((c) => c.pair) },
+    },
+    pass: failures.length === 0 && controlTorch.length > 0 && controlChuck.length > 0,
+    perPose: rows, seconds: (Date.now() - T0) / 1000,
+  };
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'clearance-made-steering.json'), JSON.stringify(result, null, 1));
+  console.log(JSON.stringify({ poses: result.poses, pass: result.pass, failureCount: failures.length, firstFailures: failures.slice(0, 12), working: result.working, otherContacts: result.otherContacts,
+    positiveControls: result.positiveControls, seconds: result.seconds }, null, 1));
+  process.exitCode = result.pass ? 0 : 1;
+}
+
 (async () => {
   if (process.argv.includes('--rig')) { await rigMode(); return; }
+  if (process.argv.includes('--made')) { await madeMode(); return; }
   const T0 = Date.now();
   const runtime = await import(pathToFileURL(path.join(TREE, 'studio-motion-runtime.js')).href);
   const catalog = JSON.parse(fs.readFileSync(path.join(TREE, 'assets', 'studio-motion', 'index.json'), 'utf8'));

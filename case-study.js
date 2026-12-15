@@ -81,12 +81,16 @@
   // module's own footprint, checked by tools/room-tests/model-tour.test.mjs). ?story=classic keeps the
   // pinned scroll story (a QA switch). Every other project keeps it.
   const TOUR_PROJECTS = {
-    steering: { id: 'steering-20261203', steps: 11, subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
+    // Two chapters (2026-12-15): Design, eleven steps; How it was made, five.
+    steering: { id: 'steering-20261203', steps: 16, chapters: [['Design', 11], ['How it was made', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
     vineRobot: { id: 'vineRobot-20261205', steps: 9, subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
   const tourInfo = tourKey ? TOUR_PROJECTS[tourKey] : null;
-  const tourStepsWord = tourInfo ? ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][tourInfo.steps] : '';
+  const STEP_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'];
+  const tourStepsWord = tourInfo ? STEP_WORDS[tourInfo.steps] : '';
+  const tourChapters = tourInfo?.chapters || null;
+  const tourLength = tourChapters ? `two chapters, ${tourChapters.map(([label, steps]) => `${label} (${STEP_WORDS[steps]} steps)`).join(' and ')}` : `${tourStepsWord} steps`;
   // The live model: always on the 3D page and for steering (as before); on this page also wherever a
   // tour runs (its pinned story under ?story=classic keeps its frames, as before).
   const liveModel = studioMode || key === 'steering' || Boolean(tourKey);
@@ -399,7 +403,7 @@
         <a href="#motion">${jumpLabel('Explore model', 'Model')} <span aria-hidden="true">↓</span></a>
       </nav>
     </section>
-    <section class="case-tour" id="motion" aria-labelledby="tour-title" data-motion-project="${escape(key)}" data-tour="${escape(tourInfo.id)}" data-tour-steps="${tourInfo.steps}">
+    <section class="case-tour" id="motion" aria-labelledby="tour-title" data-motion-project="${escape(key)}" data-tour="${escape(tourInfo.id)}" data-tour-steps="${tourInfo.steps}"${tourChapters ? ` data-tour-chapters="${tourChapters.length}"` : ''}>
       <h2 id="tour-title" class="sr-only">${escape(project.title)}, in motion</h2>
       <div class="tour-frame">
         <div class="tour-stage">
@@ -411,7 +415,7 @@
         <svg class="tour-overlay" aria-hidden="true" focusable="false"></svg>
       </div>
       <div class="tour-controls" role="group" aria-label="Model tour"></div>
-      <p id="tour-instructions" class="sr-only">${live ? `A self-running tour of the ${escape(tourInfo.subject)} model in ${tourStepsWord} steps.` : `The ${tourStepsWord} steps of the ${escape(tourInfo.subject)} model are listed below.`}</p>
+      <p id="tour-instructions" class="sr-only">${live ? `A self-running tour of the ${escape(tourInfo.subject)} model in ${tourLength}.` : `The ${tourStepsWord} steps of the ${escape(tourInfo.subject)} model${tourChapters ? ', in two chapters,' : ''} are listed below.`}</p>
       <ol class="tour-beats" aria-label="The tour, step by step"></ol>
     </section>
     <dl class="case-summary case-tour-facts" aria-label="Case study in 30 seconds">${editorial.summary.map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>
@@ -531,7 +535,7 @@
       frame = requestAnimationFrame(layoutTour);
     });
     // The engine and the project's tour data together (the engine mounts the section once both are in).
-    Promise.all([import('./project-model-tour-20261205.js'), import(`./project-model-tour-${tourKey}-20261205.js`)])
+    Promise.all([import('./project-model-tour-20261215.js'), import(`./project-model-tour-${tourKey}-20261215.js`)])
       .catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
   }
   if (drawArrival) {

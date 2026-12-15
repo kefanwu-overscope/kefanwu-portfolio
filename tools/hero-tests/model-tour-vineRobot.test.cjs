@@ -1,4 +1,4 @@
-// The vine everting robot's model tour, v2 (project-model-tour-vineRobot-20261205.js on the shared engine,
+// The vine everting robot's model tour, v2 (project-model-tour-vineRobot-20261215.js on the shared engine,
 // 2026-12-05) in Chrome: it plays by itself after the arrival and never requests the published 8 MB motion;
 // it runs its 83.3 s to the end and settles on frame 0 (pixel for pixel, within a level on a few pixels);
 // every hold puts its leader on the named part, its labels (the exploded view's part names) and figures
@@ -80,15 +80,15 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
   try {
     await t.test("plays by itself, never requests the published motion, runs 83.3 s and settles on frame 0; Replay starts again", async () => {
       const { ctx, page, errors, requests } = await open(DESKTOP, URL_CS);
-      await until(page, () => window.__caseTour.getState().ready && window.__caseTour.getState().t < .5 &&
+      await until(page, () => window.__caseTour?.getState().ready && window.__caseTour.getState().t < .5 &&
         getComputedStyle(document.querySelector(".tour-stage .card-media > img")).opacity === "0", 40000);
       await page.evaluate(() => window.__caseTour.pause()); await page.evaluate(() => window.__caseTour.seekTime(0)); await sleep(400);
       const clip = await page.evaluate(() => { const r = document.querySelector(".tour-stage").getBoundingClientRect(); return { x: 0, y: r.top, width: innerWidth, height: r.height }; });
       const first = await page.screenshot({ clip });
       await page.evaluate(() => window.__caseTour.play());
-      await until(page, () => window.__caseTour.getState().t > 5.0, 20000);
+      await until(page, () => window.__caseTour?.getState().t > 5.0, 20000);
       assert.equal((await tourState(page)).playing, true, "autoplay");
-      await until(page, () => window.__caseTour.getState().ended, 100000);
+      await until(page, () => window.__caseTour?.getState().ended, 100000);
       const s = await tourState(page);
       assert.ok(Math.abs(s.duration - 83.3) < 1e-6 && s.t === s.duration, `ended at ${s.t}`);
       await sleep(500);
@@ -109,7 +109,7 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
     await t.test("every hold at 1440 and 390: leaders on their parts, labels inside the stage at 11 px or more without overlaps, the bodies where the beat has them", async () => {
       for (const [options, size] of [[DESKTOP, 1440], [PHONE, 390]]) {
         const { ctx, page, errors } = await open(options, URL_CS);
-        await until(page, () => window.__caseTour.getState().ready, 40000);
+        await until(page, () => window.__caseTour?.getState().ready, 40000);
         const beats = await page.evaluate(() => window.__caseTour.timeline.beats.map((b) => ({ id: b.id, leader: b.leader?.name || null, figures: (b.overlays || []).some((o) => o.kind === "figures") })));
         assert.equal(beats.length, 9);
         const shown = { result: "tour-vine-circular", goal: "tour-vine-circular", requirements: "tour-vine-circular", outlet: "tour-vine-partitioned", bodies: "tour-vine-stick" };
@@ -150,7 +150,7 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
     await t.test("swapped converters and the reinforcement are off the stage before they are hidden; the swap is seek-exact", async () => {
       for (const [options, size] of [[DESKTOP, 1440], [PHONE, 390]]) {
         const { ctx, page, errors } = await open(options, URL_CS);
-        await until(page, () => window.__caseTour.getState().ready, 40000);
+        await until(page, () => window.__caseTour?.getState().ready, 40000);
         const beats = await page.evaluate(() => Object.fromEntries(window.__caseTour.timeline.beats.map((b) => [b.id, b.start])));
         await page.evaluate(() => window.__caseTour.pause());
         // Just before each disappears (its path 0.99 of the way; the hide is at 0.999).
@@ -183,7 +183,7 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
 
     await t.test("phone: nine marks in two rows at 390 (one row from 396 px); a drag over the stage scrolls the page without pausing; a tap pauses", async () => {
       const { ctx, page, errors } = await open(PHONE, URL_CS);
-      await until(page, () => window.__caseTour.getState().playing && window.__caseTour.getState().t > 1.5, 40000);
+      await until(page, () => window.__caseTour?.getState().playing && window.__caseTour.getState().t > 1.5, 40000);
       const marks = await page.evaluate(() => [...document.querySelectorAll(".tour-marker")].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), r.width, r.height]; }));
       assert.equal(marks.length, 9); assert.equal(new Set(marks.map((m) => m[0])).size, 2, "two rows");
       for (const [, w, h] of marks) assert.ok(w >= 44 && h >= 44, `a mark is ${w} x ${h}`);
@@ -204,7 +204,7 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
 
     await t.test("reduced motion: no autoplay; a marker shows its beat still", async () => {
       const { ctx, page, errors } = await open({ ...DESKTOP, reducedMotion: "reduce" }, URL_CS);
-      await until(page, () => window.__caseTour.getState().ready, 40000);
+      await until(page, () => window.__caseTour?.getState().ready, 40000);
       await sleep(1500);
       const idle = await tourState(page);
       assert.equal(idle.playing, false); assert.equal(idle.t, 0);
@@ -232,7 +232,7 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
     await t.test("the analysis: the saved study's field on the reinforcement, swept on, with its own legend, loads and fixture inside the stage", async () => {
       for (const [options, size] of [[DESKTOP, 1440], [PHONE, 390]]) {
         const { ctx, page, errors } = await open(options, URL_CS);
-        await until(page, () => window.__caseTour.getState().ready, 40000);
+        await until(page, () => window.__caseTour?.getState().ready, 40000);
         await page.evaluate(() => window.__caseTour.seekBeat(5));
         await until(page, () => window.__caseTourRender.fieldState().loaded, 20000); await sleep(600);
         const f = await page.evaluate(() => window.__caseTourRender.fieldState());

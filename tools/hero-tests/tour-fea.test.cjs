@@ -163,7 +163,8 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
       await seekTime(page, "fea", 0.9);
       const fading = await page.evaluate(() => window.__caseTourRender.fieldState().cleared);
       assert.ok(fading.length >= 18 && fading.every((item) => !item.hidden && item.opacity > 0 && item.opacity < 1), `half-way through the fade: ${JSON.stringify(fading.slice(0, 3))}`);
-      await seekTime(page, "stress", 5.5);
+      // (2026-12-15, T2: the stress beat is 0.3 s longer and its fade back with it, from 5.6 to 5.95 s; was 5.3 to 5.65 s at 5.5)
+      await seekTime(page, "stress", 5.8);
       const back = await page.evaluate(() => window.__caseTourRender.fieldState());
       assert.ok(back.mix > 0 && back.mix < 1 && back.cleared.every((item) => item.opacity > 0 && item.opacity < 1), "they come back as the field fades");
       assert.deepEqual(errors, []);
@@ -214,7 +215,7 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
               await sleep(300);
               const before = await page.evaluate(() => window.__caseTourRender.getState().frames.renders);
               await page.evaluate(() => window.__caseTour.play());
-              await until(page, () => window.__caseTour.getState().t > window.__caseTour.timeline.beats.find((beat) => beat.id === "stress").start + 5.7, 10000);
+              await until(page, () => window.__caseTour?.getState().t > window.__caseTour.timeline.beats.find((beat) => beat.id === "stress").start + 5.7, 10000);
               await page.evaluate(() => window.__caseTour.pause());
               const after = await page.evaluate(() => window.__caseTourRender.getState().frames.renders);
               assert.ok(after - before >= 8, `steering 1440 404: the fade back is drawn (${after - before} frames over 0.35 s)`);

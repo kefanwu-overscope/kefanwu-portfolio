@@ -1,5 +1,19 @@
 # Portfolio Website Project Documentation
 
+## Steering tour: a second chapter, "How it was made" · 2026-12-15
+
+The steering tour now plays two chapters on one stage: Design (the eleven beats, 67.85 s) and How it was made (five
+beats, 53.8 s; 121.65 s in all). The second chapter turns the lower steering shaft on the lathe, mills its four flats
+and drills its two cross holes, turns the upper bearing cage, and TIG-welds the two splined-insert seams of the
+shaft between the U-joints and the rack mount's two T-joints; the stock ends as the published parts and each bead is laid along its real seam. Its
+captions are five new lines of the page's supplement ("How it was made"); stock, order of operations, tools, work
+holding and bead sizes are schematic or inferred (listed in tools/model-tour/README.md). The Design chapter's captions
+stay longer, the FEA beats also fade the parts left floating and the housing seen through the cross hole, three beats
+frame more margin, phone leaders route round the model and beat 10's travel label is 12.5 px. The owner asked for the
+TIG, lathe and mill animations; the fatigue beat they also asked for is not included yet; every specific is an
+agent decision and the owner has not seen the result. Notes: AGENT_HANDOFF.md (2026-12-15); evidence:
+../releases/steering-tour-v3-20261214/build/ and ../releases/steering-made-20261215/.
+
 ## Shared tour engine, the vine robot tour, clean tour FEA, the facts after the tour, no skills strip · 2026-12-04
 
 The steering tour now runs on a shared, data-driven tour engine, and the vine robot's two detail pages get their own

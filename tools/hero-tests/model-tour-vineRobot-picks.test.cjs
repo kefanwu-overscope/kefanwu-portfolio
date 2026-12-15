@@ -1,4 +1,4 @@
-// The vine robot model tour (project-model-tour-vineRobot-20261205.js) in Chrome at 320x568 (DPR 2, touch),
+// The vine robot model tour (project-model-tour-vineRobot-20261215.js) in Chrome at 320x568 (DPR 2, touch),
 // 390x844 (DPR 3, touch), 768x1024 (DPR 2, touch), 1024x768, 1280x800 and 1440x900, on the case-study page
 // (fix2, 2026-12-05):
 //  * every leader at every hold (the beat's leader and each exploded-view part label) lands on its part:
@@ -97,8 +97,8 @@ test("vine robot model tour: leaders on their parts and the reinforcement off th
         await page.waitForFunction(() => window.__caseTour?.getState().ready, null, { timeout: 40000 });
         await page.evaluate(() => window.__caseTour.pause());
         await page.evaluate(async () => {
-          window.__vm = await import(new URL("project-model-tour-vineRobot-20261205.js", document.baseURI).href);
-          window.__eng = await import(new URL("project-model-tour-20261205.js", document.baseURI).href);
+          window.__vm = await import(new URL("project-model-tour-vineRobot-20261215.js", document.baseURI).href);
+          window.__eng = await import(new URL("project-model-tour-20261215.js", document.baseURI).href);
         });
         // Narrow and portrait stages put the caption under the stage (the engine's own test) and show the phone labels only.
         const phone = await page.evaluate(() => getComputedStyle(document.querySelector(".tour-caption")).position !== "absolute");

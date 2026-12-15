@@ -12,7 +12,7 @@ import {
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
 // The tour rule, read from its module (which imports three.js, so it is not imported here).
-const renderSource = await read('project-model-tour-render-20261205.js');
+const renderSource = await read('project-model-tour-render-20261215.js');
 const tourPixelRatio = Function(`${/export (function tourPixelRatio[\s\S]*?\r?\n\})\r?\n/.exec(renderSource)[1]}; return tourPixelRatio;`)();
 const near = (a, b, tolerance = 1e-9, label = '') => assert(Math.abs(a - b) <= tolerance, `${label} ${a} vs ${b}`);
 
@@ -92,8 +92,8 @@ test('project-case-3d.js: tours keep tourPixelRatio, the framed studio view keep
   // One specifier for each changed module on both pages.
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = await read(page);
-    assert.match(html, /<script defer fetchpriority="high" src="case-study\.js\?v=sharp-20261214"><\/script>/, page);
-    assert.match(html, /<script type="module" src="project-case-3d\.js\?v=sharp-20261214"><\/script>/, page);
+    assert.match(html, /<script defer fetchpriority="high" src="case-study\.js\?v=made-20261215"><\/script>/, page);
+    assert.match(html, /<script type="module" src="project-case-3d\.js\?v=made-20261215"><\/script>/, page);
     assert.doesNotMatch(html, /project-stage-density/, `${page}: the module loads only through project-case-3d.js`);
   }
 });
