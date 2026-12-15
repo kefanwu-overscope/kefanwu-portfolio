@@ -2,6 +2,7 @@ import { renderPressureLegend } from './project-pressure-legend.js';
 import { projectMotionLabels } from './project-motion-labels.js?v=dtb-20261027';
 import { projectMotionNotes } from './project-motion-notes.js?v=seat-truth-20261022';
 import { getStudioProject } from './studio-catalog.js?v=owner-facts-20261023';
+import { stagePixelRatio, lowMemoryDevice, createSlowFrameWatch } from './project-stage-density-20261214.js';
 
 const clamp = (value) => Math.max(0, Math.min(1, Number(value) || 0));
 const steeringParts = {
@@ -33,6 +34,12 @@ function mount() {
   const tourMode = Boolean(host.dataset.tour);
   const tourSteps = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][Number(host.dataset.tourSteps)] || host.dataset.tourSteps;
   let freeExploration = !scrollDriven && !tourMode, guidedProgress = 0, director = null;
+  // Every other stage draws at the screen's density (project-stage-density-20261214.js), stepping back
+  // once to the inspector's caps if its frames keep arriving late. The studio's framed view (the room
+  // stays alive behind it) keeps the caps.
+  const inStudioFrame = window.parent !== window && /[?&]studioFrame=1(?:&|$)/.test(window.location?.search || '');
+  const screenDensity = !tourMode && !inStudioFrame;
+  let densitySlow = false, densityWatch = null;
   const listen = (node, type, listener, options = {}) => node.addEventListener(type, listener, { ...options, signal: events.signal });
   const poster = viewport.querySelector('img');
   const canvas = document.createElement('canvas');
@@ -359,10 +366,21 @@ function mount() {
         director = next;
         pixelRatio = tourPixelRatio;
       }
+      if (screenDensity) {
+        const lowMemory = lowMemoryDevice();
+        pixelRatio = (input) => stagePixelRatio(input, { lowMemory, slow: densitySlow });
+        densityWatch = densitySlow ? null : createSlowFrameWatch({ requestFrame: (callback) => requestAnimationFrame(callback), onSlow: () => {
+          densitySlow = true;
+          canvas.dataset.density = 'stepped';
+          canvas.dispatchEvent(new CustomEvent('studio-view-crop')); // the inspector re-reads its resolution
+        } });
+        canvas.dataset.density = densitySlow ? 'stepped' : 'screen';
+        canvas.densityWatch = densityWatch;
+      }
       inspector = createStudioInspector({
         beforeRender: director?.beforeRender || null,
         afterRender: director?.afterRender || null,
-        // The tour draws at the screen's density (tourPixelRatio); every other stage keeps the caps.
+        // The tour draws at the screen's density (tourPixelRatio); every other stage at stagePixelRatio, except in the studio's frame.
         pixelRatio,
         // A tour dims and points at parts one by one: every source part keeps its own mesh (steering always does).
         batchParts: !tourMode,
@@ -377,6 +395,7 @@ function mount() {
         warmPrograms: !/[?&]warm=off(&|$)/.test(window.location?.search || ''),
         holdDraw: () => Boolean(viewport.dataset.arrival),
         onFrame: ({ progress: applied }) => {
+          if (current()) densityWatch?.frame();
           if (!current() || !inspector || freeExploration || tourMode) return;
           const steps = projectMotionNotes[key]?.steps || [];
           let index = 0;

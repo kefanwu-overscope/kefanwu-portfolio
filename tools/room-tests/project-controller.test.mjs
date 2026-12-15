@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 import { projectMotionLabels } from '../../project-motion-labels.js';
 import { projectMotionNotes } from '../../project-motion-notes.js';
+import * as stageDensity from '../../project-stage-density-20261214.js';
 
 const source = (await readFile(new URL('../../project-case-3d.js', import.meta.url), 'utf8'))
   .replace(/^import[^\n]+\n/gm, '')
@@ -110,6 +111,7 @@ async function setup({ offscreen = false, deferredImport = false, scrollDriven =
   const module = { createStudioInspector };
   const context = {
     window, document, AbortController, console, projectMotionLabels, projectMotionNotes,
+    ...stageDensity, // sharp-20261214: project-case-3d.js imports these (imports are stripped above)
     CustomEvent: class { constructor(type, { detail } = {}) { this.type = type; this.detail = detail; } },
     getStudioProject: key => key === project ? { name: project, motionLabel: 'Project motion' } : null,
     loadInspectorModule: () => { imports.push('inspector'); return deferredImport ? new Promise(resolve => importResolve = resolve) : Promise.resolve(module); },

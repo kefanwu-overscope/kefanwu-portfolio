@@ -201,6 +201,15 @@
     // The 1200w step was added later under its own dated directory.
     srcset: [480, 960, 1200, 1800].map(width => `${width === 1200 && key !== 'aura' && key !== 'scanner' ? 'assets/editorial/white-20261022/' : coverDirectory}${key}-wide-${width}.webp ${width}w`).join(', '),
   };
+  // The cover's sizes are the width it is drawn at (sharp-20261214), so srcset picks a file at least as
+  // wide as the screen's pixels: a portrait screen (at most 4:5) magnifies a story stage up to 1.5x
+  // (project-motion-story.js portraitFit) and a tour stage up to 1.6x (tourHomeFit below); a landscape
+  // story contains the 3:2 cover in a stage 100svh minus about 155 px tall, 470 px at least. They were
+  // "(max-width: 700px) 100vw, min(100vw, 1440px)": a 390 px DPR 3 phone took the 1200w file for a cover
+  // drawn 1755 device px wide, and a DPR 1 desktop the 1800w file for 1118 px. The head preload of both
+  // detail pages writes the same values (one request).
+  const coverSizes = tourKey ? '(max-aspect-ratio: 4/5) 160vw, min(100vw, 1440px)'
+    : '(max-aspect-ratio: 4/5) 150vw, (max-height: 547px) min(100vw, 588px), min(100vw, calc(150vh - 232px))';
   async function resolveCover() {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3000);
@@ -395,7 +404,7 @@
       <div class="tour-frame">
         <div class="tour-stage">
           <div class="case-animation-host" data-motion-live="true" data-tour="${escape(tourInfo.id)}" data-tour-steps="${tourInfo.steps}" data-tour-mode="${live ? 'live' : 'static'}" data-project="${escape(key)}" data-preview-title="${escape(project.title)}" role="group" aria-labelledby="tour-title" aria-describedby="tour-instructions">
-            <div class="card-media"${drawArrival ? ' data-arrival="pending"' : ''}><img src="${escape(cover.src)}"${cover.srcset ? ` srcset="${escape(cover.srcset)}" sizes="(max-width: 700px) 100vw, min(100vw, 1440px)"` : ''} alt="${escape(cover.alt || project.title)}" width="${cover.width || 1800}" height="${cover.height || 1200}" loading="eager" decoding="async" fetchpriority="high"></div>
+            <div class="card-media"${drawArrival ? ' data-arrival="pending"' : ''}><img src="${escape(cover.src)}"${cover.srcset ? ` srcset="${escape(cover.srcset)}" sizes="${escape(coverSizes)}"` : ''} alt="${escape(cover.alt || project.title)}" width="${cover.width || 1800}" height="${cover.height || 1200}" loading="eager" decoding="async" fetchpriority="high"></div>
           </div>
         </div>
         <div class="tour-caption" aria-hidden="true"></div>
@@ -469,7 +478,7 @@
       <div class="case-preview-layout">
         <figure class="case-preview-figure">
           <div class="case-animation-host" data-motion-live="${liveModel}" data-scroll-driven="true" data-project="${escape(key)}" data-preview-title="${escape(project.title)}" data-preview-instructions="preview-instructions" role="group" aria-labelledby="preview-title">
-            <div class="card-media"${drawArrival ? ' data-arrival="pending"' : ''}><img src="${escape(cover.src)}"${cover.srcset ? ` srcset="${escape(cover.srcset)}" sizes="(max-width: 700px) 100vw, min(100vw, 1440px)"` : ''} alt="${escape(cover.alt || project.title)}" width="${cover.width || 1800}" height="${cover.height || 1200}" loading="eager" decoding="async" fetchpriority="high"></div>
+            <div class="card-media"${drawArrival ? ' data-arrival="pending"' : ''}><img src="${escape(cover.src)}"${cover.srcset ? ` srcset="${escape(cover.srcset)}" sizes="${escape(coverSizes)}"` : ''} alt="${escape(cover.alt || project.title)}" width="${cover.width || 1800}" height="${cover.height || 1200}" loading="eager" decoding="async" fetchpriority="high"></div>
           </div>
           <figcaption class="cover-caption"><span>${escape(cover.caption || 'Explore the project model and its motion.')}</span><span class="eyebrow">Interactive project model</span></figcaption>
         </figure>

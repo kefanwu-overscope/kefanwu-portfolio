@@ -61,7 +61,10 @@ test('Both pages fetch the cover from the head: the same candidates and sizes as
   const directory = /const coverDirectory = (.*?);\r?\n/.exec(renderer)[1];
   const srcset = /srcset: (\[480, 960, 1200, 1800\]\.map\(.*?\.join\(', '\)),\r?\n/.exec(renderer)[1];
   const written = Function('key', `const coverDirectory = ${directory}; return ${srcset};`);
-  const sizes = /sizes="([^"]+)"/.exec(renderer)[1];
+  // sharp-20261214: a tour's cover and a story's have their own sizes (the width each is drawn at).
+  const [, tourSizes, storySizes] = /const coverSizes = tourKey \? '([^']+)'\r?\n\s*: '([^']+)';/.exec(renderer);
+  assert.equal((renderer.match(/ sizes="\$\{escape\(coverSizes\)\}"/g) || []).length, 2, 'both stage markups write coverSizes');
+  const sizesFor = (key, search = '') => ['steering', 'vineRobot'].includes(key) && new URLSearchParams(search).get('story') !== 'classic' ? tourSizes : storySizes;
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = text(page);
     const snippet = /<script>(\(function\(\)\{var k=new URLSearchParams[\s\S]*?)<\/script>/.exec(html)[1];
@@ -75,10 +78,11 @@ test('Both pages fetch the cover from the head: the same candidates and sizes as
     for (const key of projects) {
       const [link] = run(`?project=${key}`);
       assert.equal(link.rel, 'preload'); assert.equal(link.as, 'image'); assert.equal(link.fetchPriority, 'high');
-      assert.equal(link.imageSizes, sizes);
+      assert.equal(link.imageSizes, sizesFor(key), `${page} ${key}`);
       assert.equal(link.imageSrcset, written(key), `${page} ${key}`);
       for (const candidate of link.imageSrcset.split(', ')) assert(existsSync(new URL(`../../${candidate.split(' ')[0]}`, import.meta.url)), candidate);
     }
+    for (const key of ['steering', 'vineRobot']) assert.equal(run(`?project=${key}&story=classic`)[0].imageSizes, storySizes, `${page} ${key} classic story`);
     assert.equal(run('?project=nothing').length, 0, 'An unknown project fetches nothing');
     assert.equal(run('').length, 0);
   }
