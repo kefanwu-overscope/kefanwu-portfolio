@@ -133,7 +133,8 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
           const counts = await notField(page, await bare(page), pre, coverage, dpr);
           assert.ok(counts.pixels > 2000 && counts.bad <= Math.max(40, counts.pixels * 0.002), `${size} ${id}: ${counts.bad} of ${counts.pixels} device pixels inside the shaft are not field colours`);
         }
-        // After the stress beat every part is back, with its own material, and the field is gone.
+        // By the build beat every part is back, with its own material, and the field is gone (2026-12-15: they stay off
+        // from the stress beat through the fatigue beat and come back at its end).
         await seekBeat(page, "build");
         const after = await page.evaluate(() => window.__caseTourRender.fieldState());
         assert.ok(!after.visible && after.cleared.length === 0, `${size}: ${JSON.stringify(after.cleared)}`);
@@ -163,10 +164,14 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
       await seekTime(page, "fea", 0.9);
       const fading = await page.evaluate(() => window.__caseTourRender.fieldState().cleared);
       assert.ok(fading.length >= 18 && fading.every((item) => !item.hidden && item.opacity > 0 && item.opacity < 1), `half-way through the fade: ${JSON.stringify(fading.slice(0, 3))}`);
-      // (2026-12-15, T2: the stress beat is 0.3 s longer and its fade back with it, from 5.6 to 5.95 s; was 5.3 to 5.65 s at 5.5)
+      // (2026-12-15, the fatigue beat: the field fades at the stress beat's end (5.6 to 5.95 s) but the parts stay off into
+      // the fatigue beat, and come back at its end, 9.4 to 9.9 s; the shaft from its 0.3 ghost at 9.2 to 9.7 s.)
       await seekTime(page, "stress", 5.8);
+      const fadingField = await page.evaluate(() => window.__caseTourRender.fieldState());
+      assert.ok(fadingField.mix > 0 && fadingField.mix < 1 && fadingField.cleared.length >= 18 && fadingField.cleared.every((item) => item.hidden), "the field fades; the parts stay off");
+      await seekTime(page, "fatigue", 9.65);
       const back = await page.evaluate(() => window.__caseTourRender.fieldState());
-      assert.ok(back.mix > 0 && back.mix < 1 && back.cleared.every((item) => item.opacity > 0 && item.opacity < 1), "they come back as the field fades");
+      assert.ok(back.cleared.length >= 18 && back.cleared.every((item) => !item.hidden && item.opacity > 0 && item.opacity < 1), `they come back at the fatigue beat's end: ${JSON.stringify(back.cleared.filter((item) => item.hidden || !(item.opacity > 0 && item.opacity < 1)).slice(0, 3))}`);
       assert.deepEqual(errors, []);
       await ctx.close();
     });
@@ -209,16 +214,17 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
             assert.equal(state.drafting, 0, `${project} ${size} ${mode}: no arrows, bar or fixture without the field`);
             assert.ok(state.caption, `${project} ${size} ${mode}: the caption stays`);
             if (project === "steering" && mode === "404" && size === 1440) {
-              // Played (not sought) through the stress beat's end, the parts still fade back in: the frame changes
-              // every frame of the fade although the field, camera and pose do not.
-              await page.evaluate(() => window.__caseTour.seekTime(window.__caseTour.timeline.beats.find((beat) => beat.id === "stress").start + 5.2));
+              // Played (not sought) through the end of the fatigue beat (2026-12-15: where the parts the stress beat
+              // took off come back), the parts still fade back in: the frame changes every frame of the fade although
+              // the shaft's field, the camera and the pose do not.
+              await page.evaluate(() => window.__caseTour.seekTime(window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 9.35));
               await sleep(300);
               const before = await page.evaluate(() => window.__caseTourRender.getState().frames.renders);
               await page.evaluate(() => window.__caseTour.play());
-              await until(page, () => window.__caseTour?.getState().t > window.__caseTour.timeline.beats.find((beat) => beat.id === "stress").start + 5.7, 10000);
+              await until(page, () => window.__caseTour?.getState().t > window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 9.85, 10000);
               await page.evaluate(() => window.__caseTour.pause());
               const after = await page.evaluate(() => window.__caseTourRender.getState().frames.renders);
-              assert.ok(after - before >= 8, `steering 1440 404: the fade back is drawn (${after - before} frames over 0.35 s)`);
+              assert.ok(after - before >= 8, `steering 1440 404: the fade back is drawn (${after - before} frames over 0.5 s)`);
             }
             if (mode === "held") {
               release();

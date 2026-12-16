@@ -10,17 +10,19 @@ import test from 'node:test';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings } from '../../project-model-tour-20261215.js';
+import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings } from '../../project-model-tour-20261216.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_TEXT, MADE_PROCEDURAL, MADE_PARTS, MADE_FRAMES, INSERT_SEAMS, MOUNT_SEAMS, insertCrown,
-} from '../../project-model-tour-steering-20261215.js';
+} from '../../project-model-tour-steering-20261216.js';
 import { readBufferView } from '../../studio-motion-runtime.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
 const timeline = buildTimeline(STEERING_TOUR);
 const chapter = timeline.chapters[1], FROM = timeline.beats[chapter.first].start;
 const MADE = timeline.beats.slice(chapter.first);
-const CHANNELS = STEERING_RIG.channels;
+// The making channels (2026-12-15: the rig's sixth, 'fatigue', shows the Design chapter's fatigue beat's screws only in
+// that beat: tools/room-tests/model-tour-fatigue.test.mjs).
+const CHANNELS = STEERING_RIG.channels.filter((name) => name !== 'fatigue');
 const MM = 0.006125;
 const channelsAt = (t) => Object.fromEntries(CHANNELS.map((name) => [name, channelAt(timeline, t, name)]));
 const catalog = JSON.parse(await read('assets/studio-motion/index.json'));
@@ -40,7 +42,7 @@ function picture(t) {
 }
 
 test('Five making beats, each a line of the page\'s How it was made supplement, in the order the parts were made', () => {
-  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['How it was made', 11, 15, 5]);
+  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['How it was made', 12, 16, 5]);
   assert.deepEqual(MADE.map((beat) => [beat.id, beat.eyebrow]), [['made-lathe-shaft', 'Lathe'], ['made-mill-shaft', 'Mill'], ['made-lathe-cage', 'Lathe'], ['made-weld-inserts', 'TIG'], ['made-weld-mount', 'TIG']]);
   assert.deepEqual(MADE.map((beat) => +beat.duration.toFixed(9)), [11.2, 11, 11.4, 10.2, 10]);
   const section = data.window.caseStudySupplements.steering.sections[4];

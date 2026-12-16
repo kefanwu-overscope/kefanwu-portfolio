@@ -1,5 +1,18 @@
 # Portfolio Website Project Documentation
 
+## Steering tour: a fatigue estimate beat · 2026-12-15
+
+The steering tour's Design chapter gains a beat after the von Mises stress (17 beats, 131.85 s in all): the lower
+shaft turns see-through and the two M4 class 12.9 cross screws (drawn; they are not in the CAD) are coloured by the
+static von Mises stress at 100 N·m, with the caption "About 5 endurance events for the two M4 class 12.9 cross screws,
+from fastener fatigue data; infinite life predicted in the plain shaft section." Its words are a new supplement
+section, "Fatigue estimate", which states the load case (±100 N·m, fully reversed once per corner, 279 cycles per
+22 km endurance event on the Michigan 2024 course) and that it is an estimate, not a test. The owner asked for the
+fatigue animation, set the load case, the course, the screws' grade and fit, allowed "predicted infinite life" for
+the shaft and chose "about 5"; colouring by stress rather than by cycles, the wording and every other specific are
+agent decisions, and the owner has not seen the result. Notes: AGENT_HANDOFF.md (2026-12-15); evidence:
+../releases/steering-fatigue-20261215/.
+
 ## Steering tour: a second chapter, "How it was made" · 2026-12-15
 
 The steering tour now plays two chapters on one stage: Design (the eleven beats, 67.85 s) and How it was made (five

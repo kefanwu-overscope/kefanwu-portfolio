@@ -601,6 +601,37 @@ window.caseStudySupplements = {
             "value": "Cut from 3/16 in plate, then TIG-welded."
           }
         ]
+      },
+      {
+        "id": "steering-fatigue-estimate",
+        "title": "Fatigue estimate",
+        "items": [
+          {
+            "id": "steering-fatigue-load-case",
+            "label": "Load case",
+            "value": "±100 N·m, fully reversed once per corner: 279 cycles per 22 km endurance event on the Michigan 2024 course (1,260 m lap, 16 corners)."
+          },
+          {
+            "id": "steering-fatigue-life",
+            "label": "Estimated life",
+            "value": "About 5 endurance events for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section."
+          },
+          {
+            "id": "steering-fatigue-numbers",
+            "label": "Numbers",
+            "value": "Screws: on the order of 10³ cycles. Plain shaft section: 127.6 MPa alternating (von Mises)."
+          },
+          {
+            "id": "steering-fatigue-screw-fit",
+            "label": "Cross screws",
+            "value": "Each passes through the shaft, with a nylon lock nut on the far side."
+          },
+          {
+            "id": "steering-fatigue-basis",
+            "label": "Basis",
+            "value": "An estimate, not a test. It assumes the screws bear snugly in their holes; the tightening torque is not known and was assumed; the 100 N·m case is twice the 50 N·m design load."
+          }
+        ]
       }
     ]
   },

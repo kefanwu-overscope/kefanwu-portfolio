@@ -32,7 +32,7 @@ function mount() {
   // A self-running model tour (project-model-tour-20261205.js: steering, vineRobot) owns the pose,
   // the camera, the notes and the leaders; this file keeps loading, status and reveal.
   const tourMode = Boolean(host.dataset.tour);
-  const tourSteps = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'][Number(host.dataset.tourSteps)] || host.dataset.tourSteps;
+  const tourSteps = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen'][Number(host.dataset.tourSteps)] || host.dataset.tourSteps;
   let freeExploration = !scrollDriven && !tourMode, guidedProgress = 0, director = null;
   // Every other stage draws at the screen's density (project-stage-density-20261214.js), stepping back
   // once to the inspector's caps if its frames keep arriving late. The studio's framed view (the room
@@ -359,7 +359,7 @@ function mount() {
       if (!current() || signal.aborted) return;
       let pixelRatio = null;
       if (tourMode) {
-        const { createTourDirector, tourPixelRatio } = await import('./project-model-tour-render-20261215.js');
+        const { createTourDirector, tourPixelRatio } = await import('./project-model-tour-render-20261216.js');
         if (!current() || signal.aborted) return;
         const next = await createTourDirector({ host, viewport, canvas });
         if (!current() || signal.aborted) { next.dispose(); return; }

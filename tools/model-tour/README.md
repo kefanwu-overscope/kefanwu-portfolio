@@ -513,3 +513,129 @@ no blue, no glow; the arc is a 0.9 mm warm-white point). It is hidden at rest: w
 - **Phone leaders (T7):** a beat may route its narrow-stage leader round the model (`leader.phone`) rather than
   straight up through it; chosen per beat by scoring the stage pixels the line crosses at 320, 390 and 768.
 - **Travel label (T8):** beat 10's travel mark and rate at 12.5 px, kept inside the stage 10 px from its sides.
+
+# Steering tour, v4 (files dated 20261216, built 2026-12-15): the fatigue estimate
+
+The Design chapter gains a twelfth beat after the von Mises stress: **Fatigue** (10.2 s; the chapter 78.05 s, the
+whole tour 131.85 s, 17 beats). The engine, renderer, styles and the two tour modules were copied to new files dated
+20261216 (the 20261215 files stay in the repository, no longer referenced); apart from the fatigue beat and what it
+needs, the steering tour is the 2026-12-15 one, and the vine robot's module differs only in its import line.
+`tools/room-tests/model-tour.test.mjs` still compares every other Design beat with the 2026-12-04 module (the beats
+after the fatigue beat take camera keys one higher); `tools/room-tests/model-tour-fatigue.test.mjs` covers the new beat.
+
+The owner's words for it (2026-12-14 and 2026-12-15, the only owner authority; every other choice below is an agent's):
+a fatigue animation, a minimum fatigue life contour plot, based on the number of corners; the Michigan 2024
+course, as in the brake simulation; 22 km endurance, one fully reversed cycle per corner; 100 N·m for the fatigue
+analysis, the bottom M4 screw holes expected to fatigue first; the screws are grade 12.9, so the screws' fatigue is
+to be done, and the shaft may be written as predicted infinite life; use fastener fatigue data, the screws pass through
+the shaft with a nylon lock nut on the other side, the torque is not remembered and a reasonable one may be assumed;
+and, shown about 4.7 and 6.0 endurances, take 5 events for the fatigue animation and release it. (English renderings
+of the owner's Chinese; the originals are quoted in `AGENT_HANDOFF.md`, 2026-12-15.)
+
+## The words
+
+The beat's title, line and evidence are the page's own supplement section "Fatigue estimate"
+(`case-study-supplements.js`, `caseStudySupplements.steering.sections[5]`, new on 2026-12-15; readability fixture
+`tools/readability-tests/approved-edits-20261215-fatigue.json`). The five items and their sources:
+
+| Item | Value | Source |
+|---|---|---|
+| Load case | "±100 N·m, fully reversed once per corner: 279 cycles per 22 km endurance event on the Michigan 2024 course (1,260 m lap, 16 corners)." | the owner (100 N·m; one reversal per corner; 22 km; the Michigan 2024 course of the brake simulation); the lap and its 16 corners from that simulation's track; 22 km = 17 laps and 7 corners = 279 cycles (agent arithmetic) |
+| Life | "About 5 endurance events for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section." | the owner ("about 5", class 12.9, fastener data, "predicted infinite life" for the shaft); the agents' estimate gave 4.73 and 6.00 endurance events for the two screws (below) |
+| Numbers | "Screws: on the order of 10³ cycles. Plain shaft section: 127.6 MPa alternating (von Mises)." | the estimate (1,320 and 1,675 cycles); √3·16T/(πd³) on the plain Ø19.05 mm section at 100 N·m (a von Mises equivalent of the torsional shear) |
+| Screw fit | "Each passes through the shaft, with a nylon lock nut on the far side." | the owner |
+| Basis | "An estimate, not a test. It assumes the screws bear snugly in their holes; the tightening torque is not known and was assumed; the 100 N·m case is twice the 50 N·m design load." | the analysis' assumptions; the owner (the torque not remembered, an assumed value allowed); the page's 50 N·m calculated design load |
+
+The independent verifier reworded two items of the candidate: the basis item said "An estimate, not a test: no part
+was fatigue-tested ... a tightening torque that was not recorded", and no record or owner statement says no part was
+ever fatigue-tested (the owner said only that he does not remember the torque); the numbers item now says the shaft's
+127.6 MPa is a von Mises equivalent.
+
+On stage: the title is the load case's first clause ("±100 N·m, fully reversed once per corner"; narrow stages
+"±100 N·m, fully reversed"), the line is the life item (narrow stages: its first clause, "About 5 endurance events
+for the two M4 class 12.9 cross screws"), the evidence "Estimate" (the basis item's word), the eyebrow "Fatigue".
+The legend reads "Von Mises stress (MPa)", "0" and "1,100+". No line names a material, says which screw fails first,
+or states a pass or fail; the page's factor of safety 2.1 is not restated or changed.
+
+## What the beat shows, and what is schematic
+
+- **The two cross screws are not in the CAD.** They are drawn (`FATIGUE_PROCEDURAL` in
+  `project-model-tour-steering-20261216.js`): each a socket head cap screw (head 7 mm across, 4 mm high, 3 mm hex
+  socket), a shank drawn 3.8 mm across, and a nylon-insert lock nut (7 mm across flats, 5.05 mm high with its
+  collar) on the far flat, the screw's end 4.9 mm past it (an M4 x 30). Head and nut sizes, the length, the finish
+  (dark screws, light grey nuts, white nylon) and which side the heads are on are schematic; the heads are on the
+  camera's side. Each sits on the fitted axis of its field surface (below): 0.02 to 0.03 mm from the shaft's axis,
+  within 0.9 degrees of the CAD cross hole's axis. On the published shaft the shanks clear the 5.05 mm holes' walls
+  by 0.5 mm, and the head and nut sit on the flats within 0.011 mm (measured; the room test allows 0.05 mm into the flat and 0.15 mm short of it).
+- **The colour is the static von Mises stress on the screws, not a life.** The asset
+  `assets/model-tour/steering-fatigue-20261215/cross-screws-field.bin.gz` (75,878 B; 4,038 vertices, 7,812 triangles;
+  the layout of the shaft's field asset with one field) holds the two screws' surfaces between the shaft's outer flats
+  (plain 4.0 mm cylinders, no thread, head or nut) and the stress at each surface node of a SolidWorks static study at
+  100 N·m with contact at the shaft's holes (the coarser of two meshes), divided by 1,100 MPa and clipped (the surface
+  maximum is 1,170 MPa, so the legend ends "1,100+"). Because the load is fully reversed, the static stress at +100
+  N·m is the amplitude. The peaks depend on the mesh (the finer mesh peaks at 1,747 and 1,965 MPa) and are not used
+  for the life. Colouring by cycles (a "minimum fatigue life" plot) was not done: the life is an arithmetic estimate
+  on nominal stresses, two numbers, not a field; the life is the caption's number. Its public provenance is the
+  `provenance.json` beside the asset (derived numbers and assumptions only).
+- **The life estimate (offline, not a SolidWorks fatigue study).** VDI 2230 Part 1 endurance values for threads
+  rolled before heat treatment (70.1 MPa amplitude at 2 x 10^6 cycles, slope exponent 3, independent of preload;
+  recalled from the standard, not read from it, and corroborated by a secondary source that also reports test lives
+  2 to 4 times shorter than this line; the owner asked for fastener fatigue data, the data set is the agents' choice) on
+  the nominal stress amplitude on the M4 stress area (8.78 mm²) at the shear plane between the shaft and the pinion's
+  hollow shank inside it, bending and average shear combined (or the peak transverse shear where it governs), from the static
+  contact study on the finer mesh: 1,320 and 1,675 cycles = 4.73 and 6.00 endurance events (4.67 to 6.12 across
+  meshes and a bonded variant). A second data set (Shigley's ISO 12.9 rolled-thread endurance strength, Goodman for
+  the assumed 3.0 N·m tightening torque) gives 1,000 cycles or fewer and 1,115 cycles. Every snug case lies between 1,000 cycles
+  or fewer and about 4,600 (3.6 endurance events or fewer to 16.6; the cases the S-N data resolve span 4.0 to 16.6);
+  a hand model of the joint gives 2.7 to 2.8. Below 10^4 cycles the S-N line is extrapolated; axial
+  thread data are applied to bending and shear. With the CAD's 5.05 mm holes (a clearance fit) a hand model gives an
+  elastic nominal stress on the stress area above the screws' tensile strength (the section would deform plastically
+  in both directions on every cycle, at about 75 to 77 % of its full plastic moment) and no stress-life is claimed:
+  the estimate assumes the screws bear snugly. Which screw is shorter-lived is not stated (with the clearance holes the analysis cannot rank them).
+- **The shaft:** 127.6 MPa alternating (von Mises) on the plain section (the solid Ø19.05 mm neck), below the
+  endurance limits estimated in the shaft analysis (estimated S-N curves, not tested), which are about 1.7 to 2.0
+  times this stress across the two assumptions tried: "infinite life predicted", as the owner allowed. (The candidate
+  said "a load factor of about 4 to 5" against the endurance limit; 4 to 5 is the ratio to the S-N strength at 279
+  cycles, not to the endurance limit; corrected by the independent verifier.) Not assessed: the cross holes' edges
+  (the shaft study's local peaks there are not converged) and the splined end, where the shaft is bored (r 6.41 mm)
+  and the nominal von Mises stress at full torque is about 160 MPa. No shaft material is named on the page or in the
+  public provenance.
+
+## Staging
+
+- **Camera:** along the bisector of the two screws' head directions, the shaft upright (no tilt: a tilt along the
+  shaft would bring one screw's end together with the other's), framed on both screws end to end and the shaft round
+  them (margin 1.12). On narrow stages (below 900 px or portrait) the upright shaft runs off the stage's top, so the
+  legend takes a band at the stage's foot instead of its top (`camera.legendBand: 'bottom'`, new in the renderer) and
+  the model is framed above it, clear of the legend. The two screws read as two level bars,
+  one above the other, each with its head at one end and its nut at the other.
+- **Stage:** the parts the FEA beats took off stay off from the stress beat into this one; every other part fades out
+  as the camera travels (0.1-0.9 s), the shaft to 30 % (see-through, 0.6-1.4 s, so the shanks and their field show
+  inside it). The screws come in at 1.0-1.8 s, the field sweeps across the screen (along the line square to the view
+  and the shaft) at 1.9-3.0 s, so both screws colour together, the one from its head and the other from its nut. The
+  legend is drawn at 2.7-3.3 s, only once the field has loaded; it goes at 8.4-8.8 s, the field at 8.7-9.0 s, the
+  screws at 9.0-9.4 s; the shaft is back at full shade by 9.7 s and every other part comes back at 9.4-9.9 s, only
+  after the screws have gone (drawn through the pinion's hollow shank inside the shaft, part 20, whose cross holes are
+  3.175 mm in the vendor model, they would pass through it); the build beat starts with the whole model, as before.
+  Part 20 (named "the housing seen through the shaft's upper cross hole" in the module's `FEA_CLEAR` comment) is the
+  pinion: in the tour's mesh it fills the shaft's Ø15.875 mm pinion bore at the cross holes (5.15 to 7.94 mm from the
+  shaft's axis there) and runs 36 mm past the shaft's end out to 18 mm from the axis. Whether its holes were opened
+  for the M4 screws is an owner question.
+- **No leader:** a line to one of the two screws would rank them.
+- **If the field fails to load**, the screws still appear, uncoloured, with no legend; the caption reads the same.
+- **Caption:** 1.2-8.6 s (7.4 s; 32 words wide, 17 narrow; at least max(4.3 s, 0.18 s a word)).
+
+## Clearance
+
+The beat moves no part: the screws stand still in their holes while shown, and every other part only fades.
+`clearance-motion.cjs --made` (the making chapter) builds the screws with the other procedural parts and finds them
+hidden there (their channel is 0 outside the fatigue beat); its copy of the renderer's `clearAt` now honours the new
+`floor`. `node tools/model-tour/clearance-motion.cjs --fatigue [--out <dir>]` sweeps the fatigue beat the same way
+(every 1/30 s and every channel and clear key): the only new contacts allowed are the two screws seated in the lower
+shaft (`FATIGUE_WORK`: head and nut on its flats); positive control: the upper screw moved onto the lower one's centre
+at the hold. Its first run found both screws through the pinion's shank (part 20, whose holes are 3.175 mm) for
+0.4 s as the pinion faded back in under the fading screws, so the screws now go (9.0-9.4 s) before
+any part returns (9.4 s); the rerun: 37 poses, 0 failures, the control caught. The room test
+`tools/room-tests/model-tour-fatigue.test.mjs` pins that order (no part but the shaft is shown while the screws are)
+and checks the screws against the published shaft (shanks clear of the hole walls by more than 0.3 mm; head and nut
+on the flats within 0.05 mm into them).

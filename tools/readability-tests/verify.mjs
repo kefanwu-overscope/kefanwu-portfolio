@@ -95,6 +95,18 @@ for (const { path, value, add } of madeEdits.edits) {
   assert(parent && (Array.isArray(parent) ? key === parent.length : !Object.hasOwn(parent, key)), `Steering making addition is new: ${path.join('.')}`);
   parent[key] = plain(value);
 }
+// 2026-12-15 steering fatigue beat: the beat's captions (the ±100 N·m load case, the cross screws' estimated life,
+// the plain shaft section), a new steering supplement section after How it was made (never detailParagraphs or
+// chapters; the owner asked for the beat and gave its facts, the wording is agent judgement). Additions only.
+const fatigueEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261215-fatigue.json'));
+assert(/^owner request/.test(fatigueEdits.status), 'The steering fatigue edits cite the owner request');
+for (const { path, value, add } of fatigueEdits.edits) {
+  assert(add && !path.includes('detailParagraphs') && !path.includes('chapters'), `Steering fatigue edit is an addition outside the chapter archives: ${path.join('.')}`);
+  assert(path[0] === 'caseStudySupplements' && path[1] === 'steering', `Steering fatigue edit is steering's supplement: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  assert(parent && (Array.isArray(parent) ? key === parent.length : !Object.hasOwn(parent, key)), `Steering fatigue addition is new: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
 const expandedChapters = new Set(refreshEdits.expandedChapters);
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
@@ -319,6 +331,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     name.startsWith('assets/model-tour/vineRobot-fea-20261205/') ||
     // 2026-12-05: the owner's SolidWorks screenshots of the saved vine reinforcement study (new dated folder).
     name.startsWith('assets/vine-fea-saved-20261205/') ||
+    // 2026-12-15 steering fatigue beat: the cross screws' von Mises field and its provenance (new dated folder).
+    name.startsWith('assets/model-tour/steering-fatigue-20261215/') ||
     name.startsWith('assets/editorial/white-20261011/') ||
     ['assets/hero-fsae-20261013/subject-mask.svg', 'assets/hero-fsae-20261013/provenance.json'].includes(name) ||
     ['assets/hero-fsae-context-20261013/context-mask.svg', 'assets/hero-fsae-context-20261013/provenance.json'].includes(name) ||

@@ -81,13 +81,13 @@
   // module's own footprint, checked by tools/room-tests/model-tour.test.mjs). ?story=classic keeps the
   // pinned scroll story (a QA switch). Every other project keeps it.
   const TOUR_PROJECTS = {
-    // Two chapters (2026-12-15): Design, eleven steps; How it was made, five.
-    steering: { id: 'steering-20261203', steps: 16, chapters: [['Design', 11], ['How it was made', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
+    // Two chapters (2026-12-15): Design, twelve steps (the fatigue estimate after the stress, 2026-12-15); How it was made, five.
+    steering: { id: 'steering-20261203', steps: 17, chapters: [['Design', 12], ['How it was made', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
     vineRobot: { id: 'vineRobot-20261205', steps: 9, subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
   const tourInfo = tourKey ? TOUR_PROJECTS[tourKey] : null;
-  const STEP_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'];
+  const STEP_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen'];
   const tourStepsWord = tourInfo ? STEP_WORDS[tourInfo.steps] : '';
   const tourChapters = tourInfo?.chapters || null;
   const tourLength = tourChapters ? `two chapters, ${tourChapters.map(([label, steps]) => `${label} (${STEP_WORDS[steps]} steps)`).join(' and ')}` : `${tourStepsWord} steps`;
@@ -535,7 +535,7 @@
       frame = requestAnimationFrame(layoutTour);
     });
     // The engine and the project's tour data together (the engine mounts the section once both are in).
-    Promise.all([import('./project-model-tour-20261215.js'), import(`./project-model-tour-${tourKey}-20261215.js`)])
+    Promise.all([import('./project-model-tour-20261216.js'), import(`./project-model-tour-${tourKey}-20261216.js`)])
       .catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
   }
   if (drawArrival) {

@@ -1,0 +1,47 @@
+{
+ "status": "owner request of 2026-12-14 and 2026-12-15 (relayed by the coordinating agent; the Chinese originals are quoted in AGENT_HANDOFF.md, 2026-12-15), in English: add a fatigue animation, 50 N·m, based on the number of corners on the track, a minimum fatigue life contour plot; then change to 100 N·m for the fatigue simulation (the bottom M4 screw's hole should fatigue first); the screws are grade 12.9, do the screws' fatigue, and the shaft's fatigue life can be written as predicted infinite life; use fastener fatigue data, the screws pass through the shaft with a nylon lock nut on the other side, the torque is not remembered, assume a reasonable one; and, shown the estimate, take 5 events for the fatigue animation and release it. The request and those facts are the owner's; the five sentences below are agent wording (two of them reworded by the independent verifier).",
+ "date": "2026-12-15",
+ "why": "The steering tour's fatigue beat (the Design chapter, after the von Mises stress) captions itself with page text; these sentences are that text, added as a new supplement section after How it was made (never detailParagraphs or chapters). Sources: the owner (the ±100 N·m load case, one reversal per corner, the Michigan 2024 course, the 22 km endurance, M4 class 12.9 screws through the shaft with nylon lock nuts, fastener fatigue data, the predicted infinite shaft life, about 5 endurance events); the brake simulation's track model (1,260 m lap, 16 corners); the analysis records (releases/steering-tour-v3-20261214/fatigue/, outside the repository: about 4.7 and 6.0 endurance events for the two screws, 127.6 MPa alternating in the plain shaft section, a snug fit and an assumed torque). The page names no material, no failure order, no pass or fail, and no test.",
+ "edits": [
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    5
+   ],
+   "add": true,
+   "value": {
+    "id": "steering-fatigue-estimate",
+    "title": "Fatigue estimate",
+    "items": [
+     {
+      "id": "steering-fatigue-load-case",
+      "label": "Load case",
+      "value": "±100 N·m, fully reversed once per corner: 279 cycles per 22 km endurance event on the Michigan 2024 course (1,260 m lap, 16 corners)."
+     },
+     {
+      "id": "steering-fatigue-life",
+      "label": "Estimated life",
+      "value": "About 5 endurance events for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section."
+     },
+     {
+      "id": "steering-fatigue-numbers",
+      "label": "Numbers",
+      "value": "Screws: on the order of 10³ cycles. Plain shaft section: 127.6 MPa alternating (von Mises)."
+     },
+     {
+      "id": "steering-fatigue-screw-fit",
+      "label": "Cross screws",
+      "value": "Each passes through the shaft, with a nylon lock nut on the far side."
+     },
+     {
+      "id": "steering-fatigue-basis",
+      "label": "Basis",
+      "value": "An estimate, not a test. It assumes the screws bear snugly in their holes; the tightening torque is not known and was assumed; the 100 N·m case is twice the 50 N·m design load."
+     }
+    ]
+   }
+  }
+ ]
+}

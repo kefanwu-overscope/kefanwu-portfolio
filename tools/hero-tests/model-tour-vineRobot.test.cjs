@@ -1,4 +1,4 @@
-// The vine everting robot's model tour, v2 (project-model-tour-vineRobot-20261215.js on the shared engine,
+// The vine everting robot's model tour, v2 (project-model-tour-vineRobot-20261216.js on the shared engine,
 // 2026-12-05) in Chrome: it plays by itself after the arrival and never requests the published 8 MB motion;
 // it runs its 83.3 s to the end and settles on frame 0 (pixel for pixel, within a level on a few pixels);
 // every hold puts its leader on the named part, its labels (the exploded view's part names) and figures

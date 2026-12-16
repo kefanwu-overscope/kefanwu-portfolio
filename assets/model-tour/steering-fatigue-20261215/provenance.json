@@ -1,0 +1,74 @@
+{
+ "schema": "model-tour-fatigue-provenance-v1",
+ "date": "2026-12-15",
+ "asset": {
+  "file": "cross-screws-field.bin.gz",
+  "bytes": 75878,
+  "sha256": "9747ba5ee7e05ee96aa4461616ad5fed38f3064d2a78e29f84c7de0408c4a75c",
+  "vertices": 4038,
+  "triangles": 7812,
+  "format": "gzip of FEA1 | uint32 header length | JSON header | uint16 positions | int8 normals (padded to 4) | uint16 von Mises fraction | uint16 indices (the layout of assets/model-tour/steering-fea-20261204/lower-shaft-field.bin.gz, with one field)",
+  "frame": "the tour's source coordinates (Z up, scene units; 0.006125 units per mm), the frame of the steering model's lower shaft",
+  "builder": "a build script outside the repository; this file states what it did"
+ },
+ "screws": {
+  "hardware": "two M4 class 12.9 screws through the lower steering shaft's two cross holes, each through-bolted with a nylon-insert lock nut on the far side (the owner, 2026-12-15)",
+  "inCad": false,
+  "drawn": "the tour draws each screw as a socket head cap screw with a nylon-insert lock nut, on the fitted axis of its field surface; the head size, nut size, screw length and which side the heads are on are schematic (not recorded)",
+  "fieldSurface": "each screw's surface in the analysis: a plain cylinder 4.0 mm in diameter between the shaft's two flats (20 mm), no thread, head or nut",
+  "fittedAxes": "each screw's axis fitted to its surface nodes: 0.02 to 0.03 mm from the shaft's axis and within 0.9 degrees of the CAD cross hole's axis; radius 2.000 mm (median); both in header.anchors.screws",
+  "registration": "the analysis' part frame to the published shaft mesh: median 0.26 mm, 99th percentile 0.67 mm"
+ },
+ "field": {
+  "vonMises": {
+   "meaning": "static von Mises stress at 100 N·m at each surface node of the two screws (a nodal read-back of a SolidWorks static study with contact at the shaft's holes, the coarser of two meshes), divided by the legend's maximum (1,100 MPa) and clipped to 0..1",
+   "units": "MPa",
+   "legendMaxMPa": 1100,
+   "surfaceMaxMPa": 1170.064,
+   "clipped": "the legend's top is 1,100 MPa; nodes above it (a few, on one screw) are drawn at the top colour, and the legend's end reads 1,100+",
+   "amplitude": "the load case is fully reversed, so the static stress at +100 N·m is the stress amplitude",
+   "display": "relative display only, not a life: the peaks depend on the mesh (the finer mesh peaks at 1,747 and 1,965 MPa) and are not used for the life estimate"
+  }
+ },
+ "loadCase": {
+  "torque": "±100 N·m, fully reversed, one cycle per corner (the owner, 2026-12-15: 100 N·m for the fatigue analysis; 2026-12-14: one reversal per corner)",
+  "track": "the Michigan 2024 course, as in the brake simulation: a 1,260 m lap with 16 corners (the owner named the course)",
+  "endurance": "22 km (the owner): 17 laps and 7 corners, 279 cycles per endurance event",
+  "designLoad": "the page's 50 N·m calculated design load is unchanged; the 100 N·m case is twice it"
+ },
+ "life": {
+  "screws": {
+   "basis": "fastener fatigue data, as the owner asked (2026-12-15); the data set is the agents' choice: VDI 2230 Part 1 endurance values for threads rolled before heat treatment, an amplitude of 70.1 MPa at 2 x 10^6 cycles with a slope exponent of 3, independent of the preload. These values were recalled from the standard, not read from it, and corroborated by a secondary source, which also reports test lives 2 to 4 times shorter than this line",
+   "stress": "the nominal stress amplitude on the M4 stress area (8.78 mm²) at the shear plane between the shaft and the pinion's hollow shank inside it, from the static contact study on the finer mesh: bending and average shear combined (or the peak transverse shear where it governs)",
+   "result": "the two screws: 4.73 and 6.00 endurance events (1,320 and 1,675 cycles); 4.67 to 6.12 across the two meshes and a bonded variant",
+   "onPage": "about 5 endurance events (on the order of 10³ cycles), as the owner chose (2026-12-15)",
+   "crossCheck": "a second fastener data set (Shigley's ISO 12.9 rolled-thread endurance strength, also recalled, with a Goodman correction for the assumed preload) gives shorter lives: 1,000 cycles or fewer (3.6 endurance events or fewer) and 1,115 cycles (4.0)",
+   "spread": "every snug case lies between 1,000 cycles or fewer and about 4,600 cycles: 3.6 endurance events or fewer to 16.6; the cases the S-N data resolve span 4.0 to 16.6, and those at 1,000 cycles or fewer fall below the data's range and are not resolved; a hand model of the same joint gives 2.7 to 2.8",
+   "flags": [
+    "below 10^4 cycles the S-N line is extrapolated, outside the data's finite-life range",
+    "axial thread fatigue data are applied to bending and shear: an approximation",
+    "one screw's governing stress is pure transverse shear",
+    "which screw is shorter-lived is not stated: with the CAD's 5.05 mm holes the analysis cannot rank them"
+   ]
+  },
+  "shaft": {
+   "result": "infinite life predicted in the plain shaft section (the owner, 2026-12-15: \"predicted infinite life\" may be written)",
+   "alternatingMPa": 127.6,
+   "basis": "von Mises at ±100 N·m on the plain Ø19.05 mm section, √3·16T/(πd³) = 127.6 MPa (the shaft study's median over that section: 127.7 MPa); below the endurance limits estimated in the shaft analysis (estimated S-N curves, not tested), which are about 1.7 to 2.0 times this stress across the two assumptions tried. Not assessed: the cross holes' edges (the shaft study's local peaks there are not converged and give no valid life) and the splined end, where the shaft is bored and the nominal stress is higher (about 160 MPa)",
+   "notOnPage": "the shaft's material is not named on the page; the published factor of safety 2.1 is unchanged"
+  }
+ },
+ "assumptions": [
+  "the screws bear snugly in their holes (4.0 mm holes in the analysis); the CAD's cross holes are 5.05 mm, and with that clearance a hand model gives an elastic nominal stress above the screws' tensile strength: the section would deform plastically in both directions on every cycle, outside stress-life, so no life is claimed for it",
+  "a tightening torque of 3.0 N·m (the owner did not remember it and asked for a reasonable assumption); the headline life does not depend on the preload",
+  "the nylon-insert nut's class and the screw length are not known",
+  "the pinion's hollow shank inside the shaft (a vendor part, which the screws also pass through) is modelled with its cross holes opened to 4.0 mm; in the vendor model they are 3.175 mm, too small for an M4 screw, so the tour hides the pinion while the screws are shown (with every part but the shaft)",
+  "no friction credited: the joint is taken to slip and the screws to carry the torque in bearing"
+ ],
+ "shownOnPage": {
+  "beat": "Design chapter, after the von Mises stress beat: the shaft see-through, the two screws coloured by this field",
+  "legend": "Von Mises stress (MPa), 0 to 1,100+ (the static field at 100 N·m)",
+  "caption": "see caseStudySupplements.steering.sections[5] (the page's \"Fatigue estimate\" section); the tour quotes it",
+  "notClaimed": "no test, no measured load, no failure order, no pass or fail"
+ }
+}

@@ -1,21 +1,22 @@
 // The model tours' FEA fields, in Node (fix2/c, 2026-12-06): the parts steering's FEA beats take off the stage
 // (FEA_CLEAR: never the analysed shaft; since 2026-12-15 (T3) one housing, the one seen through the shaft's upper
 // cross hole, and the parts left floating; out as the displacement beat's camera lands, back as the
-// stress beat's field fades, so every other beat is untouched), the depth lift of each field (positive, under a
+// stress beat's field fades, so every other beat is untouched; since the fatigue estimate of 2026-12-15 they stay off
+// the stage through the fatigue beat after the stress, which brings every part back before it ends), the depth lift of each field (positive, under a
 // millimetre), the renderer drawing a field's legend and drafting only with the field, narrow stages' legend band,
 // and the vine's narrow caption keeping its qualifier. The Chrome side is tools/hero-tests/tour-fea.test.cjs.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, beatIndexAt } from '../../project-model-tour-20261215.js';
-import { STEERING_TOUR, FEA_CLEAR, FEA_KEEPS, FEA_RESULT, HOUSINGS } from '../../project-model-tour-steering-20261215.js';
-import { TOUR as VINE_TOUR, FEA as VINE_FEA } from '../../project-model-tour-vineRobot-20261215.js';
+import { buildTimeline, beatIndexAt } from '../../project-model-tour-20261216.js';
+import { STEERING_TOUR, FEA_CLEAR, FEA_KEEPS, FEA_RESULT, HOUSINGS } from '../../project-model-tour-steering-20261216.js';
+import { TOUR as VINE_TOUR, FEA as VINE_FEA } from '../../project-model-tour-vineRobot-20261216.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
 const catalog = JSON.parse(await read('assets/studio-motion/index.json'));
 const steeringNames = new Set(JSON.parse(await read(`assets/studio-motion/${catalog.projects.steering.manifest}`)).nodes.map((node) => node.name));
 
-test('Steering: the parts in front of the shaft leave only for the two FEA beats, never the shaft, and of the housings only the one in its cross hole', () => {
+test('Steering: the parts in front of the shaft leave only for the two FEA beats and the fatigue beat, never the shaft, and of the housings only the one in its cross hole', () => {
   assert.ok(FEA_CLEAR.length >= 5 && new Set(FEA_CLEAR).size === FEA_CLEAR.length);
   for (const name of FEA_CLEAR) assert.ok(steeringNames.has(name), `${name} is a part of the model`);
   assert.ok(!FEA_CLEAR.includes(FEA_RESULT.part), 'the analysed shaft stays');
@@ -28,13 +29,18 @@ test('Steering: the parts in front of the shaft leave only for the two FEA beats
   assert.deepEqual(cleared.map((beat) => beat.id), ['fea', 'stress']);
   const [fea, stress] = cleared;
   assert.equal(fea.field.clear.parts, FEA_CLEAR); assert.equal(stress.field.clear.parts, FEA_CLEAR);
-  // Out while the displacement beat's camera travels (before the sweep starts), back while the stress fades.
+  // Out while the displacement beat's camera travels (before the sweep starts); off through the stress beat and the
+  // fatigue beat (2026-12-15), back at the fatigue beat's end.
   const [a, b] = fea.field.clear.out;
   assert.ok(a >= 0 && b <= fea.travel[1] - fea.start + 1e-9 && b <= fea.field.sweep[0] - fea.start, `out over ${a}-${b} s`);
   assert.equal(fea.field.clear.in, undefined);
   assert.equal(stress.field.clear.out, undefined);
-  assert.deepEqual(stress.field.clear.in, [stress.field.out[0] - stress.start, stress.field.out[1] - stress.start].map((v) => +v.toFixed(9)));
-  assert.ok(stress.field.clear.in[1] < stress.duration, 'every part is back before the stress beat ends');
+  assert.equal(stress.field.clear.in, undefined);
+  const fatigue = timeline.beats[stress.index + 1];
+  assert.equal(fatigue.id, 'fatigue');
+  const back = fatigue.clear.find((spec) => spec.parts === FEA_CLEAR);
+  assert.ok(back && back.out === undefined && back.in[0] > fatigue.screwField.out[1] - fatigue.start && back.in[1] < fatigue.duration, 'back after the screws\' field has gone, before the fatigue beat ends');
+  for (const spec of fatigue.clear) assert.ok(spec.in && spec.in[1] < fatigue.duration, 'every part is back before the fatigue beat ends');
   // Lift: positive and under a millimetre (0.006125 source units per mm).
   assert.ok(STEERING_TOUR.field.lift > 0 && STEERING_TOUR.field.lift < 0.006125, `${STEERING_TOUR.field.lift}`);
   assert.equal(beatIndexAt(timeline, stress.end + 0.01), stress.index + 1);
@@ -52,13 +58,18 @@ test('vineRobot: the Analysis beat keeps its qualifier on narrow stages, frames 
 });
 
 test('The renderer: the field over its own skins, lifted in depth only; drafting only with the field; the narrow legend band', async () => {
-  const render = await read('project-model-tour-render-20261215.js');
+  const render = await read('project-model-tour-render-20261216.js');
   // The lift moves depth only: x and y are the unlifted clip position.
   assert.match(render, /gl_Position = vec4\(clip\.xy, lifted\.z \/ lifted\.w \* clip\.w, clip\.w\);/);
   assert.match(render, /const FIELD_DRAFTING = new Set\(\['legend', 'torque', 'fixture', 'loads', 'support'\]\);/);
   assert.match(render, /if \(beat\.field && FIELD_DRAFTING\.has\(item\.kind\) && !field\.mesh\) continue;/);
+  // (2026-12-15: the fatigue beat's legend only with the screws' field)
+  assert.match(render, /if \(beat\.screwField && FIELD_DRAFTING\.has\(item\.kind\) && !screws\.mesh\) continue;/);
   assert.match(render, /function buildSkins\(fieldPart\)/);
-  // (2026-12-15: and the making chapter's fading procedural parts)
-  assert.match(render, /hide: \[\.\.\.\(field\.mesh \? \[field\.mesh, \.\.\.field\.skins\.map\(\(skin\) => skin\.mesh\)\] : \[\]\), \.\.\.field\.fading, \.\.\.partFading\.map\(\(part\) => part\.object\)\]/, 'the field, its skins and fading parts stay out of the veil\'s G-buffer');
-  assert.match(render, /if \(spec\.legendBand && mz\.y < PHONE_LEGEND_BAND\)/);
+  // (2026-12-15: and the making chapter's fading procedural parts, and the fatigue beat's screw field)
+  assert.match(render, /hide: \[\.\.\.\(field\.mesh \? \[field\.mesh, \.\.\.field\.skins\.map\(\(skin\) => skin\.mesh\)\] : \[\]\), \.\.\.\(screws\.mesh \? \[screws\.mesh\] : \[\]\), \.\.\.field\.fading, \.\.\.partFading\.map\(\(part\) => part\.object\)\]/, 'the fields, the skins and fading parts stay out of the veil\'s G-buffer');
+  assert.match(render, /else if \(spec\.legendBand && mz\.y < PHONE_LEGEND_BAND\)/);
+  // 2026-12-15: legendBand 'bottom' (the fatigue beat) keeps the band, and the narrow legend, at the stage's foot.
+  assert.match(render, /if \(spec\.legendBand === 'bottom'\) \{ if \(mz\.y \+ mz\.height > height - PHONE_LEGEND_BAND\)/);
+  assert.match(render, /if \(foot\) legendAt = \{ x: 14, y: layout\.height - PHONE_LEGEND_BAND \+ 24 \}/);
 });

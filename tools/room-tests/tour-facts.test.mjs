@@ -11,7 +11,7 @@ import vm from 'node:vm';
 
 const root = new URL('../../', import.meta.url);
 const source = fs.readFileSync(new URL('case-study.js', root), 'utf8');
-const css = fs.readFileSync(new URL('project-model-tour-20261215.css', root), 'utf8');
+const css = fs.readFileSync(new URL('project-model-tour-20261216.css', root), 'utf8');
 const FACTS = '<dl class="case-summary" aria-label="Case study in 30 seconds">${editorial.summary.map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join(\'\')}</dl>';
 const TOUR_FACTS = FACTS.replace('class="case-summary"', 'class="case-summary case-tour-facts"');
 const slice = (from, to) => { const a = source.indexOf(from), b = source.indexOf(to, a + 1); assert.ok(a >= 0 && b > a, `${from} .. ${to}`); return source.slice(a, b); };

@@ -1,4 +1,4 @@
-// The shared tour engine's wait for a required source motion (project-model-tour-20261215.js), in Chrome.
+// The shared tour engine's wait for a required source motion (project-model-tour-20261216.js), in Chrome.
 // No shipped tour needs its source motion now (vineRobot v2 poses the model itself: sourceMotion false),
 // but the engine keeps the path, so it is exercised here on a test-only variant: the vine module is served
 // patched by Playwright's route() in this test's own browser context only (sourceMotion true, a required
@@ -28,7 +28,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const DESKTOP = { viewport: { width: 1440, height: 900 } };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 const URL_CS = "case-study.html?project=vineRobot";
-const MODULE = /project-model-tour-vineRobot-20261215\.js(\?|$)/;
+const MODULE = /project-model-tour-vineRobot-20261216\.js(\?|$)/;
 const MOTION = /assets\/studio-motion\/vineRobot\/motion\.[0-9a-f]+\.bin\.gz/;
 // The test-only variant: the shipped module with its source motion required (its 'grow' channel seeks it).
 const SHIPPED = "sourceMotion: false,";
