@@ -1,4 +1,4 @@
-// The shared tour engine's wait for a required source motion (project-model-tour-20261216.js), in Chrome.
+// The shared tour engine's wait for a required source motion (project-model-tour-20261217.js), in Chrome.
 // No shipped tour needs its source motion now (vineRobot v2 poses the model itself: sourceMotion false),
 // but the engine keeps the path, so it is exercised here on a test-only variant: the vine module is served
 // patched by Playwright's route() in this test's own browser context only (sourceMotion true, a required
@@ -28,7 +28,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const DESKTOP = { viewport: { width: 1440, height: 900 } };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 const URL_CS = "case-study.html?project=vineRobot";
-const MODULE = /project-model-tour-vineRobot-20261216\.js(\?|$)/;
+const MODULE = /project-model-tour-vineRobot-20261217\.js(\?|$)/;
 const MOTION = /assets\/studio-motion\/vineRobot\/motion\.[0-9a-f]+\.bin\.gz/;
 // The test-only variant: the shipped module with its source motion required (its 'grow' channel seeks it).
 const SHIPPED = "sourceMotion: false,";
@@ -84,7 +84,7 @@ test("model tour engine: a tour that needs its source motion", { skip: chromium 
         for (;;) {
           const w = await page.evaluate(() => { const n = document.querySelector(".tour-wait");
             return { s: window.__caseTour.getState(), m: window.__caseTourRender.motionState(), state: document.querySelector(".case-tour").dataset.tourState,
-              disabled: [...document.querySelectorAll(".tour-toggle, .tour-marker")].every((b) => b.disabled), note: n && { hidden: n.hidden, text: n.textContent, role: n.getAttribute("role"), live: n.getAttribute("aria-live") } }; });
+              disabled: [...document.querySelectorAll(".tour-toggle, .tour-segment, .tour-step, .tour-current, .tour-list-item")].every((b) => b.disabled), note: n && { hidden: n.hidden, text: n.textContent, role: n.getAttribute("role"), live: n.getAttribute("aria-live") } }; });
           if (w.m.ready) break;
           waits.push(w);
           assert.ok(!w.s.ready && !w.s.playing && w.s.t === 0 && w.s.motion === "waiting" && w.state === "waiting" && w.disabled && !(w.m.progress > 0), `waiting: ${JSON.stringify(w)}`);

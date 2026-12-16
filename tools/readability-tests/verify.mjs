@@ -83,7 +83,7 @@ for (const { path, from, value, add } of vineFeaEdits.edits) {
   else assert(parent && JSON.stringify(parent[path.at(-1)]) === JSON.stringify(from), `Vine FEA edit replaces the exact baseline value: ${path.join('.')}`);
   parent[path.at(-1)] = plain(value);
 }
-// 2026-12-15 steering tour v3: the second chapter's captions (How it was made), a new steering supplement section
+// 2026-12-15 steering tour v3: the second chapter's captions (How it was made; named Fabrication since navigator-20261215), a new steering supplement section
 // at the end of the sections (never detailParagraphs or chapters; the owner asked for the animations, the wording is
 // agent judgement). "add" entries only: each creates the next array element or a new key.
 const madeEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261215.json'));
@@ -96,7 +96,7 @@ for (const { path, value, add } of madeEdits.edits) {
   parent[key] = plain(value);
 }
 // 2026-12-15 steering fatigue beat: the beat's captions (the ±100 N·m load case, the cross screws' estimated life,
-// the plain shaft section), a new steering supplement section after How it was made (never detailParagraphs or
+// the plain shaft section), a new steering supplement section after the Fabrication one (never detailParagraphs or
 // chapters; the owner asked for the beat and gave its facts, the wording is agent judgement). Additions only.
 const fatigueEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261215-fatigue.json'));
 assert(/^owner request/.test(fatigueEdits.status), 'The steering fatigue edits cite the owner request');

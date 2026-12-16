@@ -404,7 +404,7 @@ Each making beat's title and line is a line of the page's own supplement section
 | Beat | Label / value | Source |
 |---|---|---|
 | Lathe | "Lower steering shaft, turned" / "Turned to its 22 mm and 19.05 mm diameters and bored at both ends." | the owner's request (the lower shaft on the lathe); CAD of `mat_steel_part_11` (the turned profile read off the mesh; a bore at each end, 15.875 mm and 12.827 mm) |
-| Mill | "Lower steering shaft, milled" / "Four flats and two 5.05 mm cross holes, machined on the mill." | the owner's request (the lower shaft on the mill); CAD (four flats 19.99 mm across, two 5.05 mm holes). That the holes too were made on the mill is inferred |
+| Mill | "Lower steering shaft, milled" / "Four flats and two 4.05 mm cross holes, machined on the mill." | the owner's request (the lower shaft on the mill); CAD (four flats 19.99 mm across). The hole size is the owner's as-built dimension (2026-12-15: the real holes are 4.05 mm, a snug fit on the M4 screws); the CAD, the published mesh and the mill beat's drawn holes say 5.05 mm. Until 2026-12-15 the line said "5.05 mm", the CAD's number. That the holes too were made on the mill is inferred |
 | Lathe | "Upper bearing cage, turned" / "Turned from 3 in rod, with both bearing seats bored to 1.625 in." | the owner's request (the upper bearing cage on the lathe); the order sheet's 3 in rod for the upper bearing cage (that the cage was cut from that rod is inferred from the order's stated purpose); CAD seats 41.275 mm = 1.625 in |
 | TIG | "Splined inserts, TIG-welded" / "Welded into both ends of the shaft between the U-joints." | the published U-joint photo (`assets/linkedin-u-joint.webp`: a bead at each end of that shaft); the owner's request (TIG welds of the steering shafts to their splined joints) |
 | TIG | "Rack mounts, TIG-welded" / "Cut from 3/16 in plate, then TIG-welded." | the order sheet's 3/16 in plate for the steering rack mount, CAD 4.699 mm; the owner's request (the rack mount TIG-welded). "Rack mounts" here are the plate tabs, not the rack mounts bought with the rack |
@@ -566,7 +566,8 @@ or states a pass or fail; the page's factor of safety 2.1 is not restated or cha
   (dark screws, light grey nuts, white nylon) and which side the heads are on are schematic; the heads are on the
   camera's side. Each sits on the fitted axis of its field surface (below): 0.02 to 0.03 mm from the shaft's axis,
   within 0.9 degrees of the CAD cross hole's axis. On the published shaft the shanks clear the 5.05 mm holes' walls
-  by 0.5 mm, and the head and nut sit on the flats within 0.011 mm (measured; the room test allows 0.05 mm into the flat and 0.15 mm short of it).
+  by 0.5 mm (the CAD's holes; the real part's are 4.05 mm, a snug fit, per the owner on 2026-12-15, and the drawn
+  shaft still follows the CAD), and the head and nut sit on the flats within 0.011 mm (measured; the room test allows 0.05 mm into the flat and 0.15 mm short of it).
 - **The colour is the static von Mises stress on the screws, not a life.** The asset
   `assets/model-tour/steering-fatigue-20261215/cross-screws-field.bin.gz` (75,878 B; 4,038 vertices, 7,812 triangles;
   the layout of the shaft's field asset with one field) holds the two screws' surfaces between the shaft's outer flats
@@ -592,6 +593,10 @@ or states a pass or fail; the page's factor of safety 2.1 is not restated or cha
   elastic nominal stress on the stress area above the screws' tensile strength (the section would deform plastically
   in both directions on every cycle, at about 75 to 77 % of its full plastic moment) and no stress-life is claimed:
   the estimate assumes the screws bear snugly. Which screw is shorter-lived is not stated (with the clearance holes the analysis cannot rank them).
+  (Added 2026-12-15, after the estimate: the owner says the real shaft's cross holes are 4.05 mm and a snug fit, so
+  for the shaft's holes the snug-bearing premise now rests on the owner's statement rather than on an assumption. The
+  analysis used 4.0 mm holes and was not rerun. The real pinion shank's hole size is still not known; the vendor
+  model's is 3.175 mm.)
 - **The shaft:** 127.6 MPa alternating (von Mises) on the plain section (the solid Ø19.05 mm neck), below the
   endurance limits estimated in the shaft analysis (estimated S-N curves, not tested), which are about 1.7 to 2.0
   times this stress across the two assumptions tried: "infinite life predicted", as the owner allowed. (The candidate
@@ -639,3 +644,131 @@ any part returns (9.4 s); the rerun: 37 poses, 0 failures, the control caught. T
 `tools/room-tests/model-tour-fatigue.test.mjs` pins that order (no part but the shaft is shown while the screws are)
 and checks the screws against the published shaft (shanks clear of the hole walls by more than 0.3 mm; head and nut
 on the flats within 0.05 mm into them).
+
+# Tours v5 (files dated 20261217, a label; built 2026-12-15 and 2026-12-16): the timeline navigator, "Fabrication", four look fixes
+
+Owner words, the only ones behind this version (in English translation; the originals are quoted in
+`AGENT_HANDOFF.md`, 2026-12-16): the tour's steps were "the numbers 1-12" and could the navigation be improved;
+they approved the segmented timeline and four look fixes ("A + aesthetics 1-4"); then "change the segmented timeline:
+rename 'How it was made' to 'Fabrication', it is more professional". The cross-hole size (4.05 mm, a snug fit) is
+theirs too (see the Mill row above). Every specific below is an agent decision. Files: `project-model-tour-20261217.js`
+(engine), `project-model-tour-render-20261217.js`, `project-model-tour-20261217.css`, and the two data modules
+`project-model-tour-steering-20261217.js` and `project-model-tour-vineRobot-20261217.js`; the 20261216 files stay in
+the repository, unreferenced and byte-identical. Cache label `navigator-20261215` on `case-study.js`,
+`project-case-3d.js` and `case-study-supplements.js` (both detail pages). No asset, field, GLB, number, beat order,
+timing, evidence word or `detailParagraphs` changed; caption words changed only for the hole size and the chapter name.
+
+## The navigator (it replaces the numbered step marks)
+
+- **Wide stages** (the caption beside the model): after Play/Pause and the chapter buttons, one timeline for the
+  chapter on screen, a segment per beat, each as long as its beat (`trackLayout`: its share of the chapter is its
+  duration over the chapter's). The segments are buttons (not a slider; never both), each named in full ("Step 3 of
+  12 in Design: Requirements. ..."); one tab stop, Left/Right step (into the other chapter at a chapter's end),
+  Home/End go to the chapter's ends, Enter/Space and assistive technology seek to the step's hold and pause, as the
+  marks did. The line is 2 px, light grey (#dfe4e8) ahead and near-black (#15232f) where played: the played segments
+  are full and the current one fills as its beat runs (a hovered segment's grey is #b9c2ca). Under it, the section names; adjacent beats with the
+  same eyebrow share one (steering Design: Result, Goal, Requirements, Decisions, Analysis, Fatigue, Build, Final
+  hardware, Validation; Fabrication: Lathe, Mill, Lathe, TIG; vineRobot: its nine). Every name is measured in full
+  (`fitSections`). A section too short for its name and a 6 px gap (`LABEL_GAP`) is widened to fit, to at most 1.4
+  times its share (`LABEL_STRETCH`), and never more than a sixth of the timeline in all (a `min-width` on its segments;
+  the browser's flex layout shares the rest out by duration, so the other segments stay proportional to each other);
+  a name that still does not fit is left out (blank, `data-blank`): never a number, never an ellipsis, and the tip,
+  the caption, the steps' accessible names and the phone list carry it. Each name stands under its section as drawn.
+  Narrow stages draw the line only and widen nothing. With Inter, steering's Design names all show at 1280 to 1440 px
+  (Requirements is widened, at most 1.35 times its share at 1280); at 1024 "Requirements" and "Final hardware" are
+  blank (at 900 also "Validation"); Fabrication and vineRobot show every name at every wide width. A mouse over the
+  timeline shows a tip with the step's number, section and full title (a focused step shows it too). (Verifier,
+  2026-12-16: the candidate showed a section's first step's number where its name did not fit, as "03" for
+  Requirements among the words at 1440 px; the widening and the blank replace that. Also the verifier's: the names
+  are fitted again when a resize crosses the narrow breakpoint and comes back; before, the timeline's observer read
+  the layout it was leaving, so after a trip to 820 px and back names could spill into their neighbours (measured at
+  1024: three spilled, two pairs overlapped; the same check failed at 1440).)
+- **A pointer on the timeline**: a mouse or pen press seeks at once to the time under it and drags (the model follows,
+  exactly: `trackTimeAt` reads the segments as drawn, the segment under the pointer and how far along it, so a section
+  widened for its name keeps the map exact; with no widening it equals `trackTime`); a touch scrubs only once it has moved 8 px more across than up or down, so a vertical swipe
+  that starts on the timeline scrolls the page (`touch-action: pan-y` on the track and its segments). While it scrubs
+  the clock is held (`scrub`); on release the tour plays on if it was playing when the press began and otherwise stays
+  paused where it was let go (as a video's scrubber does). A press that ends without moving is a seek to the time under
+  it. Under reduced motion every seek snaps to the step's still pose.
+- **Narrow stages** (the caption under the stage): one row of previous step, the current step's name ("03 / 12
+  Requirements", the number within its chapter) and next step, over the timeline drawn as a line only (it takes no
+  focus there; a sideways drag anywhere on the row scrubs). Tapping the name opens the list of every step (under its
+  chapter's name for steering), upward over the stage, so nothing below moves; a step there seeks to its hold and closes
+  the list; Escape, a press elsewhere or the focus leaving close it. The list does not pause a playing tour. Controls:
+  steering 132 -> 88 px at 320 and 390 (the chapter buttons, then the row), vineRobot 88 -> 44 px; at 768 steering
+  stays 88 px (it had chapters and one row of marks). The stage gets the height back: 390x844 steering 436 -> 480 px,
+  vineRobot 462 -> 506 px; at 320 the stage keeps its 250 px and the section is 44 px shorter, so the three facts are
+  44 px higher (320x568 steering: 53 px under the fold, was 97).
+- Kept: Play/Pause/Replay, the chapter buttons ("Design", "Fabrication"), no loop, the pause offscreen and in hidden
+  tabs, the text steps (no WebGL), `?story=classic`, the studio frame, Explore freely, the narrow and portrait caption
+  variants and the three facts after the tour. Focus ring #15232f (was #245cab, the only blue in the old controls).
+- Found and fixed while testing: on a phone, a sideways drag that started on a button of the row ended at once,
+  because the button's implicit pointer capture was released when the row took the capture, and that release bubbled
+  to the row's own `lostpointercapture` handler; the handler now acts only on the row's own capture.
+- Verifier's fixes (2026-12-16): the section names above (no number fallback; widening; the exact pointer map); a press
+  on the timeline after the tour ended showed "Replay" while the pointer was still down (a seek now clears the end, so
+  the button reads Play); a new press while an old scrub never got its release (a lost `pointerup`) now ends the old
+  one as cancelled first, so its hold on the clock cannot outlive it.
+
+## The chapter name
+
+Steering's second chapter is "Fabrication" (it was "How it was made", the owner's change): the chapter button, the
+steps' names ("Step 1 of 5 in Fabrication: Lathe. ..."), the phone list, the no-WebGL text steps and the page's
+supplement section heading (`case-study-supplements.js`, steering `sections[4]`, id `steering-fabrication-sequence`;
+its five sentences unchanged but for 4.05 mm) all read "Fabrication". No other heading on the page reads
+"Fabrication" (the checks table has a row "Fabrication, installation, and use", not a heading). The v3 section above
+keeps the old name as the record of what shipped then; so do the unreferenced 20261215 and 20261216 modules and the
+published provenance.
+
+## Look fixes
+
+1. **One caption place (wide stages).** The caption stands at the page gutter, `top: max(76px, 50% - 112px)`, for
+   every beat (it moved per beat before); the renderer centres the model in the stage width the caption leaves.
+2. **Narrow leaders.** The five diagonal phone leaders (02 Goal, 04 and 05 Decisions, 08 stress, 12 Validation) are
+   one shape: straight up from the caption, then a 28 px level run to the dot (`elbow-right`; the right side crossed
+   the least model of the two at 320, 390 and 768). The other phone leaders keep their routes. The elbow crosses
+   more model than the old diagonals did (pixels of the line over the model, old diagonal -> elbow): at 320 by 3-9 px
+   (0-9 px in all), at 390 on 04, 05 and 12 (6 -> 33, 0 -> 18, 0 -> 27 px), at 768 on 04, 05, 08 and 12 (15 -> 63,
+   6 -> 39, 18 -> 45, 0 -> 60 px); measured by `_work/routes.cjs` in the release folder. The dot is on its part in
+   every case.
+3. **Framing.** FEA displacement and stress (07, 08): framed on the analysed shaft and its drafting only (the lower
+   yoke leaves in these beats, so the shaft sat low and small under an empty band). Build (10): framed on
+   the whole column, so the wheel plate is no longer cut by the stage's top edge. Fatigue (09): the framing point on
+   the shaft runs 40 mm past the screws (was 22), so its top is no longer cut flat. Beat 16 (insert welds) is unchanged:
+   the lower shaft enters from the stage's bottom edge there, as before (context, not the subject).
+4. **Fabrication materials.** The chuck is a darker grey (#646b72, was #a3aab1); the tool's insert near-black
+   (#25282c) on a lighter holder (#9aa1a8; they were #3d4248 on #7d858d), so the cutting edge reads apart from its
+   holder; the stock still shares the published shaft's material (`material.like`), so it keeps its metallic highlight
+   and the handover to the published mesh is unchanged. Greys only, no emissive. The proposal's third part, a metal
+   highlight, was not implemented: the stock's material and highlight are b322b692's.
+
+**vineRobot's swap drop.** The navigator gives the phone stage 44 px back (390: 462 -> 506 px), so the converters
+swapped in the Decisions and Validation beats drop 4.8 units (`MOVES.drop`, was 4.2; same timing, so they fall
+faster): at 4.2 one was still 15.5-15.9 px inside the 390 stage's bottom edge just before it is hidden. At 4.8 every
+swapped part is at least 27.8 px below the stage (both pages, 320 to 1440 px; 8.5 px in b322b692); the
+reinforcement's drop (`cageAway` 4.2) is unchanged (at least 44.6 px below). `--rig` passes with 4.8.
+
+**The field layers' first draw.** With the closer 07/08 framing, `tools/hero-tests/tour-fea.test.cjs` (a hold is the
+same picture however it is reached) failed at 1440: the first frame that ever drew the field's layers (the lifted FE
+surface over the shaft's skin) differed from every later frame of the same pose on 3 pixels by up to 13 levels, where
+the two surfaces sit within the lift of each other. b322b692 does the same, on 4 to 7 pixels by 1 level, under its
+smaller framing. In both frames the scene, the materials, the uniforms, the camera and the GL state read back the same,
+so the cause looks to be below WebGL (it was not proven); drawing the layers once beforehand removed it (0 of 30 first
+arrivals differed). So when a field's layers are built (the FE surface and its skins; the screws' field) the renderer
+draws them once in the frame's camera, then marks the frame dirty, and the inspector draws it as usual over a cleared
+canvas, so that draw is never shown (`warmLayers`; `frames.warmed` in `__caseTourRender.getState()` counts the layers).
+
+## Tests
+
+`tools/room-tests/model-tour-navigator.test.mjs` (segment lengths, sections, `trackTime`, the drawn-segment map
+`trackTimeAt` with a widened section, the markup, the look: no ellipsis and no number for a name) and
+`tools/hero-tests/model-tour-navigator.test.cjs` (Chrome: click, drag and keyboard seeks, read against the segments
+as drawn, including a click three quarters along the widened section; the hover tip names each segment's own step;
+the release rule; a vertical swipe on the row at 390 and 320 scrolls and seeks nothing, a sideways drag scrubs;
+labels at six widths in both chapters: every name in full at 1280 and 1440, a blank (never a number) where a name
+still does not fit; the page height through chapter switches, steps, playing and the list; one caption place at
+1440, 1280 and 1024; the five elbow leaders' shape at 390 and 320; a drag that ends otherwise: a resize across the
+narrow breakpoint mid-drag (and the names fitted again as on load once back at 1440), a touch scrub cancelled, a
+click after the end; reduced motion; vineRobot). The
+assertions changed in older tests, and why, are listed in the release folder's `candidate-record.json`; the
+verifier's changes to the navigator tests are in `verify/edits/`.

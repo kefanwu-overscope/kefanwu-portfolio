@@ -1,7 +1,8 @@
 {
  "status": "owner request of 2026-12-14 (relayed by the coordinating agent; the owner asked for animations of the TIG welding of the steering rack mounts and of several steering shafts to their splined joints, the upper bearing cage on the lathe, and the lower steering shaft on the mill and the lathe). The request is the owner's; the five sentences below are agent wording.",
  "date": "2026-12-15",
- "why": "The steering tour's second chapter, How it was made, captions each making beat with a line of page text; these five plain sentences are that text, added as a new supplement section (never detailParagraphs or chapters). Evidence for each (per clause in releases/steering-made-20261215/release-record.json, gate1): the published model's dimensions (22 mm and 19.05 mm diameters, bores at both ends, four flats, two 5.05 mm cross holes, bearing seats of 1.625 in); the order sheet (3/16 in plate for the steering rack mount, 3 in rod for the upper bearing cage); the public U-joint photo (weld beads at both ends of the shaft between the U-joints); and the owner's request (the lower shaft on the lathe and the mill, the upper bearing cage on the lathe, the rack mount and the shafts' splined joints TIG-welded). Clauses resting only on a plan or a slide were left out: how the plate was cut, and a weld at the top of the lower shaft. Who machined or welded is not stated; no material is named. Only the two inserts of the shaft between the U-joints are said to be welded.",
+ "why": "The steering tour's second chapter, Fabrication (named How it was made until the navigator release, see correction below), captions each making beat with a line of page text; these five plain sentences are that text, added as a new supplement section (never detailParagraphs or chapters). Evidence for each (per clause in releases/steering-made-20261215/release-record.json, gate1): the published model's dimensions (22 mm and 19.05 mm diameters, bores at both ends, four flats, two cross holes (5.05 mm in the CAD; the sentence states the real part's 4.05 mm, see correction below), bearing seats of 1.625 in); the order sheet (3/16 in plate for the steering rack mount, 3 in rod for the upper bearing cage); the public U-joint photo (weld beads at both ends of the shaft between the U-joints); and the owner's request (the lower shaft on the lathe and the mill, the upper bearing cage on the lathe, the rack mount and the shafts' splined joints TIG-welded). Clauses resting only on a plan or a slide were left out: how the plate was cut, and a weld at the top of the lower shaft. Who machined or welded is not stated; no material is named. Only the two inserts of the shaft between the U-joints are said to be welded.",
+ "correction": "2026-12-15, cross-holes-20261215: the milled-shaft sentence (items[1]) said \"two 5.05 mm cross holes\", the CAD's hole size. Asked whether the shaft's cross holes fit the M4 screws snugly or are 5.05 mm clearance holes, the owner answered, in English translation, \"snug fit\"; then \"the real holes are 4.05 mm; release when done\" (the Chinese originals are quoted in AGENT_HANDOFF.md, 2026-12-15). The pinned value below is now the owner's as-built 4.05 mm; it was \"Four flats and two 5.05 mm cross holes, machined on the mill.\" The published model, the mill beat's drawn holes and the FEA still follow the CAD (5.05 mm); only the words change. The rest of the sentence and the other four items are unchanged. Then 2026-12-15, tour-navigator-20261215: the section title was \"How it was made\". The owner asked, in English translation, \"change the segmented timeline: rename how it was made to Fabrication, which is more professional\" (the Chinese original is quoted in AGENT_HANDOFF.md, 2026-12-15). The tour's second chapter is now named Fabrication, and this section's title follows it so that the tour and the page agree (that second part is the coordinating agent's decision, not the owner's). The pinned title below is now \"Fabrication\"; the id steering-fabrication-sequence and the five items are unchanged.",
  "edits": [
   {
    "path": [
@@ -13,7 +14,7 @@
    "add": true,
    "value": {
     "id": "steering-fabrication-sequence",
-    "title": "How it was made",
+    "title": "Fabrication",
     "items": [
      {
       "id": "steering-made-shaft-turned",
@@ -23,7 +24,7 @@
      {
       "id": "steering-made-shaft-milled",
       "label": "Lower steering shaft, milled",
-      "value": "Four flats and two 5.05 mm cross holes, machined on the mill."
+      "value": "Four flats and two 4.05 mm cross holes, machined on the mill."
      },
      {
       "id": "steering-made-cage-turned",

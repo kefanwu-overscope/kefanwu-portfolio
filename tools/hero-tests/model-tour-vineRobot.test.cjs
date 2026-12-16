@@ -1,4 +1,4 @@
-// The vine everting robot's model tour, v2 (project-model-tour-vineRobot-20261216.js on the shared engine,
+// The vine everting robot's model tour, v2 (project-model-tour-vineRobot-20261217.js on the shared engine,
 // 2026-12-05) in Chrome: it plays by itself after the arrival and never requests the published 8 MB motion;
 // it runs its 83.3 s to the end and settles on frame 0 (pixel for pixel, within a level on a few pixels);
 // every hold puts its leader on the named part, its labels (the exploded view's part names) and figures
@@ -181,12 +181,17 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
       }
     });
 
-    await t.test("phone: nine marks in two rows at 390 (one row from 396 px); a drag over the stage scrolls the page without pausing; a tap pauses", async () => {
+    await t.test("phone: one timeline of nine steps, the step's name and prev/next in one 44 px row; a drag over the stage scrolls the page without pausing; a tap pauses", async () => {
       const { ctx, page, errors } = await open(PHONE, URL_CS);
       await until(page, () => window.__caseTour?.getState().playing && window.__caseTour.getState().t > 1.5, 40000);
-      const marks = await page.evaluate(() => [...document.querySelectorAll(".tour-marker")].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), r.width, r.height]; }));
-      assert.equal(marks.length, 9); assert.equal(new Set(marks.map((m) => m[0])).size, 2, "two rows");
-      for (const [, w, h] of marks) assert.ok(w >= 44 && h >= 44, `a mark is ${w} x ${h}`);
+      // (navigator-20261215: was nine numbered marks in two rows, 88 px; now one line of nine segments over one row)
+      const nav = await page.evaluate(() => { const box = (n) => { const r = n.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width), Math.round(r.height)]; };
+        return { segments: [...document.querySelectorAll(".tour-segments:not([hidden]) .tour-segment")].map(box), buttons: [...document.querySelectorAll(".tour-step, .tour-current")].map(box),
+          controls: document.querySelector(".tour-controls").getBoundingClientRect().height }; });
+      assert.equal(nav.segments.length, 9); assert.equal(new Set(nav.segments.map((m) => m[0])).size, 1, "one line");
+      assert.equal(nav.controls, 44, "one 44 px row of controls");
+      assert.equal(nav.buttons.length, 3);
+      for (const [, w, h] of nav.buttons) assert.ok(w >= 44 && h >= 44, `a control is ${w} x ${h}`);
       const cdp = await ctx.newCDPSession(page);
       const p = await page.evaluate(() => { const r = document.querySelector(".tour-stage").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .6 }; });
       const touch = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: p.x, y }] });
@@ -202,13 +207,13 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
       await ctx.close();
     });
 
-    await t.test("reduced motion: no autoplay; a marker shows its beat still", async () => {
+    await t.test("reduced motion: no autoplay; a timeline step shows its beat still", async () => {
       const { ctx, page, errors } = await open({ ...DESKTOP, reducedMotion: "reduce" }, URL_CS);
       await until(page, () => window.__caseTour?.getState().ready, 40000);
       await sleep(1500);
       const idle = await tourState(page);
       assert.equal(idle.playing, false); assert.equal(idle.t, 0);
-      await page.click('.tour-marker[data-beat="3"]'); await sleep(700);
+      await page.click('.tour-segment[data-beat="3"]'); await sleep(700);
       const clip = { x: 0, y: 200, width: 1440, height: 500 };
       const a = await page.screenshot({ clip }); await sleep(250);
       assert.ok(a.equals(await page.screenshot({ clip })), "a still");

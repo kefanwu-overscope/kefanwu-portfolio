@@ -573,7 +573,7 @@ window.caseStudySupplements = {
       },
       {
         "id": "steering-fabrication-sequence",
-        "title": "How it was made",
+        "title": "Fabrication",
         "items": [
           {
             "id": "steering-made-shaft-turned",
@@ -583,7 +583,7 @@ window.caseStudySupplements = {
           {
             "id": "steering-made-shaft-milled",
             "label": "Lower steering shaft, milled",
-            "value": "Four flats and two 5.05 mm cross holes, machined on the mill."
+            "value": "Four flats and two 4.05 mm cross holes, machined on the mill."
           },
           {
             "id": "steering-made-cage-turned",

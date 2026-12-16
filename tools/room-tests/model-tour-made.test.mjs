@@ -1,4 +1,4 @@
-// The steering tour's second chapter, "How it was made" (2026-12-15): the lower shaft turned and milled, the
+// The steering tour's second chapter, "Fabrication" (2026-12-15; named "How it was made" until navigator-20261215): the lower shaft turned and milled, the
 // upper bearing cage turned, the splined inserts and the rack mount TIG-welded. Run in Node without a browser:
 // the chapter's words are the page's own supplement, its channels are zero outside it (so the Design chapter's
 // poses are the 2026-12-05 ones), a seek gives the same picture in any order, the beads are laid along their
@@ -10,10 +10,10 @@ import test from 'node:test';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings } from '../../project-model-tour-20261216.js';
+import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings } from '../../project-model-tour-20261217.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_TEXT, MADE_PROCEDURAL, MADE_PARTS, MADE_FRAMES, INSERT_SEAMS, MOUNT_SEAMS, insertCrown,
-} from '../../project-model-tour-steering-20261216.js';
+} from '../../project-model-tour-steering-20261217.js';
 import { readBufferView } from '../../studio-motion-runtime.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
@@ -41,13 +41,13 @@ function picture(t) {
   return { channels: pose.channels, key: pose.key, places, meshes };
 }
 
-test('Five making beats, each a line of the page\'s How it was made supplement, in the order the parts were made', () => {
-  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['How it was made', 12, 16, 5]);
+test('Five making beats, each a line of the page\'s Fabrication supplement, in the order the parts were made', () => {
+  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['Fabrication', 12, 16, 5]);
   assert.deepEqual(MADE.map((beat) => [beat.id, beat.eyebrow]), [['made-lathe-shaft', 'Lathe'], ['made-mill-shaft', 'Mill'], ['made-lathe-cage', 'Lathe'], ['made-weld-inserts', 'TIG'], ['made-weld-mount', 'TIG']]);
   assert.deepEqual(MADE.map((beat) => +beat.duration.toFixed(9)), [11.2, 11, 11.4, 10.2, 10]);
   const section = data.window.caseStudySupplements.steering.sections[4];
   assert.equal(section.id, 'steering-fabrication-sequence');
-  assert.equal(section.title, 'How it was made');
+  assert.equal(section.title, 'Fabrication', 'the page section and the chapter share one name (navigator-20261215; was How it was made)');
   // (the page's objects come from another realm: compared as JSON)
   assert.equal(JSON.stringify(section.items.map(({ label, value }) => ({ label, value }))), JSON.stringify(MADE_TEXT));
   MADE.forEach((beat, k) => {
@@ -63,8 +63,11 @@ test('Five making beats, each a line of the page\'s How it was made supplement, 
     assert(!/\b(left|right)\b/i.test(words), words);
     assert(!/[一-鿿]/.test(words), 'English only');
   }
-  // The supplement's numbers are the geometry's: 22 and 19.05 mm turned, 5.05 mm holes, 3 in rod, 1.625 in seats.
-  assert.match(MADE_TEXT[0].value, /22 mm and 19\.05 mm/); assert.match(MADE_TEXT[1].value, /5\.05 mm/); assert.match(MADE_TEXT[2].value, /3 in rod.*1\.625 in/);
+  // The supplement's numbers are the geometry's (22 and 19.05 mm turned, 3 in rod, 1.625 in seats), except the cross
+  // holes: the text states the real part's as-built 4.05 mm (the owner, 2026-12-15), while the drawn mesh keeps the
+  // CAD's 5.05 mm holes (the mill beat's drill and plugs follow the CAD). The text must not state the CAD's 5.05 mm.
+  assert.match(MADE_TEXT[0].value, /22 mm and 19\.05 mm/); assert.match(MADE_TEXT[2].value, /3 in rod.*1\.625 in/);
+  assert.match(MADE_TEXT[1].value, /two 4\.05 mm cross holes/); assert.doesNotMatch(MADE_TEXT[1].value, /5\.05/);
 });
 
 test('The making channels are zero in the Design chapter and at the end; the chapter\'s parts are shown only in it', () => {

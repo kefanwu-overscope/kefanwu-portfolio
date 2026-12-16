@@ -6,8 +6,8 @@
 //   node tools/model-tour/clearance-motion.cjs --rig [--out <dir>] [--fps 30]
 //   node tools/model-tour/clearance-motion.cjs --made [--out <dir>] [--fps 30]
 //
-// --made (2026-12-15, the steering tour's "How it was made" chapter): every part the chapter shows, as the
-// tour poses it (STEERING_RIG of project-model-tour-steering-20261216.js: the source parts at the rig's pose,
+// --made (2026-12-15, the steering tour's "Fabrication" chapter, named "How it was made" until navigator-20261215): every part the chapter shows, as the
+// tour poses it (STEERING_RIG of project-model-tour-steering-20261217.js: the source parts at the rig's pose,
 // and the generated stock, chucks, tools, torch, arc and beads at the chapter's channels), over the chapter's
 // time (--fps per second plus every channel and clear key; repeated poses skipped). A model part counts as shown
 // while its clear value (the renderer's clearAt) is above 0; a generated part while its place is visible with
@@ -21,7 +21,7 @@
 // each touch something not allowed.
 //
 // --rig (2026-12-05, vineRobot tour v2): the tour's own rig instead of the published motion. Every part
-// as the tour poses it (project-model-tour-vineRobot-20261216.js: the exploded view, the reinforcement
+// as the tour poses it (project-model-tour-vineRobot-20261217.js: the exploded view, the reinforcement
 // taken off and put back, the converter swaps; the bodies and rods it generates at each growth), sampled
 // over the whole timeline (--fps per second of tour time, plus every key time; poses that repeat an earlier
 // one are skipped). Each pair of shown parts is tested exactly (BVH + triangle-triangle, as below), the
@@ -228,8 +228,8 @@ async function rigMode() {
   const FPS = Math.max(1, Number(arg('--fps', '30')));
   OUT = path.resolve(arg('--out', path.join(TREE, '..', 'clearance-rig')));
   const runtime = await import(pathToFileURL(path.join(TREE, 'studio-motion-runtime.js')).href);
-  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261216.js')).href);
-  const vine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-vineRobot-20261216.js')).href);
+  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261217.js')).href);
+  const vine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-vineRobot-20261217.js')).href);
   const { TOUR, VINE_RIG } = vine;
   const catalog = JSON.parse(fs.readFileSync(path.join(TREE, 'assets', 'studio-motion', 'index.json'), 'utf8'));
   const manifestPath = path.join(TREE, 'assets', 'studio-motion', catalog.projects.vineRobot.manifest);
@@ -356,8 +356,8 @@ async function madeMode() {
   const FPS = Math.max(1, Number(arg('--fps', '30')));
   OUT = path.resolve(arg('--out', path.join(TREE, '..', 'clearance-made')));
   const runtime = await import(pathToFileURL(path.join(TREE, 'studio-motion-runtime.js')).href);
-  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261216.js')).href);
-  const steering = await import(pathToFileURL(path.join(TREE, 'project-model-tour-steering-20261216.js')).href);
+  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261217.js')).href);
+  const steering = await import(pathToFileURL(path.join(TREE, 'project-model-tour-steering-20261217.js')).href);
   const { STEERING_TOUR, STEERING_RIG } = steering;
   const catalog = JSON.parse(fs.readFileSync(path.join(TREE, 'assets', 'studio-motion', 'index.json'), 'utf8'));
   const manifestPath = path.join(TREE, 'assets', 'studio-motion', catalog.projects.steering.manifest);
@@ -377,13 +377,13 @@ async function madeMode() {
     else parts.push({ ...base, dynamic: true, idx: spec.index(), nT: spec.index().length / 3, signature: null });
   }
   const timeline = engine.buildTimeline(STEERING_TOUR);
-  // --made: the "How it was made" chapter; --fatigue: the Design chapter's fatigue beat.
+  // --made: the "Fabrication" chapter; --fatigue: the Design chapter's fatigue beat.
   const FATIGUE = process.argv.includes('--fatigue'), fatigueBeat = timeline.beats.find((beat) => beat.id === 'fatigue');
   const chapter = timeline.chapters[1], from = FATIGUE ? fatigueBeat.start : timeline.beats[chapter.first].start, to = FATIGUE ? fatigueBeat.end : timeline.duration;
   const sweptBeats = FATIGUE ? [fatigueBeat] : timeline.beats.slice(chapter.first);
   const WORK = FATIGUE ? FATIGUE_WORK : MADE_WORK;
   const poseAt = (t) => STEERING_RIG.pose(state, { wheel: engine.wheelAt(timeline, t), channels: Object.fromEntries(STEERING_RIG.channels.map((name) => [name, engine.channelAt(timeline, t, name)])) });
-  // The renderer's clearAt (project-model-tour-render-20261216.js), for the model parts.
+  // The renderer's clearAt (project-model-tour-render-20261217.js), for the model parts.
   const ease = (u) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
   const shownOf = (t) => {
     const beat = timeline.beats[engine.beatIndexAt(timeline, t)], shown = new Map();
@@ -488,7 +488,7 @@ async function madeMode() {
     return { position: chuck.position, quaternion }; } }).filter((c) => !allowed.has(c.pair));
   const result = {
     schema: 'model-tour-clearance-made-v1', project: 'steering', tour: STEERING_TOUR.id, chapter: chapter.label, from, to,
-    method: `The tour's rig (STEERING_RIG) and the renderer's clear rule over the "How it was made" chapter, at every 1/${FPS} s and every channel and clear key (repeated poses skipped); source parts by their posed transforms, the chapter's generated parts by their places; every pair of shown parts (but two model parts rigid in one moving group) by BVH + exact triangle-triangle test (touching within 1e-10 units counts). Pass: no pair touches that did not touch at frame 0, except the listed working contacts (MADE_WORK).`,
+    method: `The tour's rig (STEERING_RIG) and the renderer's clear rule over the "Fabrication" chapter, at every 1/${FPS} s and every channel and clear key (repeated poses skipped); source parts by their posed transforms, the chapter's generated parts by their places; every pair of shown parts (but two model parts rigid in one moving group) by BVH + exact triangle-triangle test (touching within 1e-10 units counts). Pass: no pair touches that did not touch at frame 0, except the listed working contacts (MADE_WORK).`,
     parts: parts.length, poses: rows.length, restContacts: restPairs.size,
     working: MADE_WORK.map((pair) => ({ pair, poses: touching.get(pair)?.poses || 0, first: touching.get(pair)?.first ?? null, last: touching.get(pair)?.last ?? null })),
     otherContacts: [...touching.entries()].filter(([pair]) => !MADE_WORK.includes(pair)).map(([pair, e]) => ({ pair, seated: restPairs.has(pair), ...e })),

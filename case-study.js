@@ -81,8 +81,8 @@
   // module's own footprint, checked by tools/room-tests/model-tour.test.mjs). ?story=classic keeps the
   // pinned scroll story (a QA switch). Every other project keeps it.
   const TOUR_PROJECTS = {
-    // Two chapters (2026-12-15): Design, twelve steps (the fatigue estimate after the stress, 2026-12-15); How it was made, five.
-    steering: { id: 'steering-20261203', steps: 17, chapters: [['Design', 12], ['How it was made', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
+    // Two chapters (2026-12-15): Design, twelve steps (the fatigue estimate after the stress, 2026-12-15); Fabrication, five (named How it was made until the navigator release).
+    steering: { id: 'steering-20261203', steps: 17, chapters: [['Design', 12], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
     vineRobot: { id: 'vineRobot-20261205', steps: 9, subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
@@ -535,7 +535,7 @@
       frame = requestAnimationFrame(layoutTour);
     });
     // The engine and the project's tour data together (the engine mounts the section once both are in).
-    Promise.all([import('./project-model-tour-20261216.js'), import(`./project-model-tour-${tourKey}-20261216.js`)])
+    Promise.all([import('./project-model-tour-20261217.js'), import(`./project-model-tour-${tourKey}-20261217.js`)])
       .catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
   }
   if (drawArrival) {
