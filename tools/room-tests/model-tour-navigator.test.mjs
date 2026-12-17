@@ -1,4 +1,4 @@
-// The tours' timeline navigator (navigator-20261215; project-model-tour-20261218.js and .css): the numbered step marks
+// The tours' timeline navigator (navigator-20261215; project-model-tour-20261219.js and .css): the numbered step marks
 // became one segmented timeline, a segment per beat as long as its beat, filled as it plays, with the section names
 // under it (adjacent beats with the same eyebrow share one). The behaviour in Chrome (click, drag and keyboard seeks,
 // a vertical swipe on the track, labels at six widths, the page height, the caption's one anchor, the leaders' shape)
@@ -8,9 +8,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import { buildTimeline, beatIndexAt, trackLayout, trackTime, trackTimeAt, LABEL_GAP, LABEL_STRETCH } from '../../project-model-tour-20261218.js';
-import { STEERING_TOUR } from '../../project-model-tour-steering-20261218.js';
-import { TOUR as VINE_TOUR } from '../../project-model-tour-vineRobot-20261218.js';
+import { buildTimeline, beatIndexAt, trackLayout, trackTime, trackTimeAt, LABEL_GAP, LABEL_STRETCH } from '../../project-model-tour-20261219.js';
+import { STEERING_TOUR } from '../../project-model-tour-steering-20261219.js';
+import { TOUR as VINE_TOUR } from '../../project-model-tour-vineRobot-20261219.js';
 
 const root = new URL('../../', import.meta.url);
 const read = (name) => fs.readFile(new URL(name, root), 'utf8');
@@ -106,7 +106,7 @@ test('A point on the timeline as drawn: with every segment as long as its beat i
 });
 
 test('The markup: the segments are buttons in a group (no slider role), each named by its full step; the phone gets prev, next and a list', async () => {
-  const engine = await read('project-model-tour-20261218.js');
+  const engine = await read('project-model-tour-20261219.js');
   assert.doesNotMatch(engine, /role="slider"|tour-marker/, 'not both a slider and buttons; no numbered marks');
   assert.match(engine, /<div class="tour-track" role="group" aria-label="Timeline"/);
   assert.match(engine, /<li style="flex-grow: \$\{\(segment\.to - segment\.from\)\.toFixed\(6\)\}"><button type="button" class="tour-segment" data-beat="\$\{segment\.index\}" tabindex="-1" disabled aria-label="\$\{escapeHTML\(stepLabel\(timeline\.beats\[segment\.index\]\)\)\}">/);
@@ -146,14 +146,14 @@ test('The look: a 2 px track, the existing greys and ink only, pan-y on the trac
   // Verifier: never a step number among the names either (it read as "03" between words at 1440 px): a name that still
   // does not fit once its section is widened (fitSections) is left out.
   assert.doesNotMatch(css, /data-short/);
-  const engine = await read('project-model-tour-20261218.js');
+  const engine = await read('project-model-tour-20261219.js');
   assert.doesNotMatch(engine, /data-number|dataset\.number|dataset\.short/, 'no number for a name');
   assert.match(engine, /if \(need\[k\] > b\.right - a\.left \+ 0\.1\) \{ label\.firstElementChild\.textContent = ''; label\.dataset\.blank = ''; \}/, 'left out, and marked');
   assert.match(engine, /return trackTimeAt\(timeline, shownGroup\(\), /, 'the pointer reads the segments as drawn');
   assert.match(css, /\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f; outline-offset: -4px; \}/);
   // One caption anchor on wide stages: the caption's place is the sheet's, never moved per beat by the renderer.
   assert.match(css, /\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: var\(--gutter\); top: max\(76px, calc\(50% - 112px\)\); width: min\(330px, 26vw\); transform: none;/);
-  const render = await read('project-model-tour-render-20261218.js');
+  const render = await read('project-model-tour-render-20261219.js');
   assert.doesNotMatch(render, /tour\.caption\.style\.(left|top|transform)\s*=/, 'the renderer never moves the caption');
 });
 
@@ -161,7 +161,7 @@ test('A field\'s layers are drawn once, unseen, when they are built, and that fr
   // The first frame that drew a field's layers came out a few pixels different from every later frame of the same
   // pose (tools/hero-tests/tour-fea.test.cjs, seek-exact, caught it with the closer 07/08 framing); the renderer now
   // spends that first draw where nobody sees it.
-  const render = await read('project-model-tour-render-20261218.js');
+  const render = await read('project-model-tour-render-20261219.js');
   assert.match(render, /buildSkins\(part\);[\s\S]{0,120}unwarmed\.push\(\[field\.mesh, part\], \.\.\.field\.skins\.map\(\(skin\) => \[skin\.mesh, skin\.part\]\)\);/, 'the shaft\'s FE surface and skins, once built');
   assert.match(render, /part\.object\.parent\.add\(screws\.mesh\);\r?\n\s*unwarmed\.push\(\[screws\.mesh, part\]\);/, 'the screws\' field, once built');
   const warm = render.slice(render.indexOf('function warmLayers('), render.indexOf('// The cross screws\' field (2026-12-15): attached'));

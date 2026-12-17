@@ -8,9 +8,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, beatIndexAt } from '../../project-model-tour-20261218.js';
-import { STEERING_TOUR, FEA_CLEAR, FEA_KEEPS, FEA_RESULT, HOUSINGS } from '../../project-model-tour-steering-20261218.js';
-import { TOUR as VINE_TOUR, FEA as VINE_FEA } from '../../project-model-tour-vineRobot-20261218.js';
+import { buildTimeline, beatIndexAt } from '../../project-model-tour-20261219.js';
+import { STEERING_TOUR, FEA_CLEAR, FEA_KEEPS, FEA_RESULT, HOUSINGS } from '../../project-model-tour-steering-20261219.js';
+import { TOUR as VINE_TOUR, FEA as VINE_FEA } from '../../project-model-tour-vineRobot-20261219.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
 const catalog = JSON.parse(await read('assets/studio-motion/index.json'));
@@ -58,7 +58,7 @@ test('vineRobot: the Analysis beat keeps its qualifier on narrow stages, frames 
 });
 
 test('The renderer: the field over its own skins, lifted in depth only; drafting only with the field; the narrow legend band', async () => {
-  const render = await read('project-model-tour-render-20261218.js');
+  const render = await read('project-model-tour-render-20261219.js');
   // The lift moves depth only: x and y are the unlifted clip position.
   assert.match(render, /gl_Position = vec4\(clip\.xy, lifted\.z \/ lifted\.w \* clip\.w, clip\.w\);/);
   assert.match(render, /const FIELD_DRAFTING = new Set\(\['legend', 'torque', 'fixture', 'loads', 'support'\]\);/);

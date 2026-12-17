@@ -9,13 +9,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, channelAt, wheelAt } from '../../project-model-tour-20261218.js';
+import { buildTimeline, channelAt, wheelAt } from '../../project-model-tour-20261219.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_PROCEDURAL, MADE_PARTS, MADE_FRAMES, INSERT_SEAMS, MOUNT_SEAMS, weldAt, arcOf, arcFlicker,
   ARC_LIGHT, MILL_UP_ANGLE, fillerRodAt, TINT_STOPS, TINT_WIDTH, TINT_STRENGTH, MOUNT_HOLES, tintColour, TINT_FACING, WELD_RIBBONS, SPINDLE, TOOL_HELIX, V_BLOCK, clampOpenAt, MILL_INDEX_DEG,
-  TOUR_STEEL,
-  multiplyQuaternions, rotateByQuaternion,
-} from '../../project-model-tour-steering-20261218.js';
+  TOUR_STEEL, MOUNT_TINT_STOPS, tintLutOf, ARC_POOL_LIGHT, WELD_COOL,
+  multiplyQuaternions, rotateByQuaternion, TORCH_FAR,
+} from '../../project-model-tour-steering-20261219.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
 const timeline = buildTimeline(STEERING_TOUR);
@@ -47,11 +47,12 @@ test('The arc (its light, glow and the pool) is on only while a bead is being la
     const welding = Boolean(weld && weld.arc > 0.02);
     assert.equal(Boolean(arc), welding, `at ${t.toFixed(2)}: the arc with the weld`);
     assert.equal(Boolean(pose.arc), welding, `at ${t.toFixed(2)}: the pose's arc (the renderer's arc light)`);
-    for (const name of ['made-arc', 'made-arc-glow', 'made-weld-pool']) if (!welding) assert(!shown(name, pose), `${name} off at ${t.toFixed(2)}`);
-    for (const name of ['made-insert-light', 'made-mount-light']) {
-      if (!welding) assert(!placeOf(name, pose).visible, `${name} off at ${t.toFixed(2)}`);
-      if (!welding && t > FROM) assert.equal(Math.max(...paint(name, pose)), 0, `${name} unlit at ${t.toFixed(2)}`);
-    }
+    // (realism-20261217: the mount's arc column, glare and pool are its own parts; its light is a real light in the
+    // shaders (pose.arc), so the old painted mount light is gone)
+    // (stage 2: the shaft's own arc, glow, pool and painted light are gone; both welds use the mount's parts)
+    // (correction round: no pool body, the bead's leading end is the pool)
+    for (const name of ['made-mount-arc', 'made-mount-glare']) if (!welding) assert(!shown(name, pose), `${name} off at ${t.toFixed(2)}`);
+    for (const name of ['made-arc', 'made-arc-glow', 'made-weld-pool', 'made-insert-light', 'made-insert-tint', 'made-torch']) assert(!spec(name), `${name}: no longer a part`);
     if (!welding) continue;
     on++;
     // only in a weld beat, with the torch on the seam (not lifted, not between seams) and fully drawn
@@ -61,14 +62,24 @@ test('The arc (its light, glow and the pool) is on only while a bead is being la
     assert(norm(sub(arc.position, weld.tip)) < 1.5 * 0.006125, 'the arc at the tungsten\'s tip');
     // mild variation only: within 6% of steady
     assert(Math.abs(arcFlicker(t) - 1) <= 0.061, 'no strobing');
-    assert(arc.strength <= 1.061 && arc.color.every((v) => v > 0) && arc.color[2] < arc.color[1] && arc.color[1] < arc.color[0], 'warm, never blue');
+    // the shaft's light warm, never blue; (realism-20261217) the mount's the arc's own near-white, a little cool (no
+    // channel more than 20 per cent over another), steady (its unsteadiness only in the arc's core: `level`), with the
+    // pool's orange light beside it
+    assert(arc.level <= 1.061 && arc.color.every((v) => v > 0), 'a light');
+    // (stage 2: the shaft's the same as the mount's, was warm and flickering)
+    assert(Math.max(...arc.color) <= 1.2 * Math.min(...arc.color) && arc.color[2] >= arc.color[0], 'a near-white, a little cool');
+    assert(Math.abs(arc.strength - weld.arc * ARC_LIGHT[arc.kind].gain) < 1e-9, 'steady');
+    assert(arc.pool && arc.pool.color[0] > arc.pool.color[1] && arc.pool.color[1] > arc.pool.color[2], 'the pool\'s light orange');
   }
   assert(on > 400, `the arc burns for a while (${on} samples)`);
   // At rest, at frame 0, at the end and in a still of the Design chapter: off.
   for (const t of [0, FROM - 0.01, timeline.duration]) assert.equal(poseAt(t).arc, null, `no arc at ${t}`);
   // The two kinds' lights reach no further than ARC_LIGHT says, and the mount's keeps off the plate's hole.
   // (review fix: the shaft's light reaches 18 mm, was 12)
-  assert(ARC_LIGHT.mount.reach <= 6 && ARC_LIGHT.weld.reach <= 18);
+  // (realism-20261217: the mount's is a real light falling off over 30 mm (it lights the plate, the tabs, the torch's
+  // cup and the rod, as an arc does), was a painted overlay held to 6 mm; the pool's light within 10 mm)
+  // (stage 2: the shaft's the mount's, 30 mm, was 18)
+  assert(ARC_LIGHT.mount.reach <= 30 && ARC_LIGHT.weld.reach <= 30 && ARC_POOL_LIGHT.reach <= 10);
 });
 
 test('The filler rod: shown with the torch, fed from the leading side opposite the torch at a low angle, only ever shortening', () => {
@@ -77,8 +88,10 @@ test('The filler rod: shown with the torch, fed from the leading side opposite t
     let last = Infinity, first = null, end = null, dabs = 0;
     for (let t = item.start; t <= item.end + 1e-9; t += 0.005) {
       const pose = poseAt(t), c = pose.channels, weld = weldAt(c), rod = fillerRodAt(c);
-      const torch = placeOf('made-torch', pose), rodPlace = placeOf('made-filler-rod', pose);
-      assert.equal(Boolean(rod), Boolean(weld && weld.opacity > 0), `${id} ${t.toFixed(3)}: the rod with the torch`);
+      // (realism-20261217: the mount's beat has its own torch, made-mount-torch; stage 2: the shaft's beat uses it too)
+      const torch = placeOf('made-mount-torch', pose), rodPlace = placeOf('made-filler-rod', pose);
+      // (realism-20261217: the torch is drawn until it is TORCH_FAR away, out of the picture; the rod with it)
+      assert.equal(Boolean(rod), Boolean(weld && weld.opacity > 0 && weld.far < TORCH_FAR - 1e-6), `${id} ${t.toFixed(3)}: the rod with the torch`);
       assert.equal(rodPlace.visible && rodPlace.opacity > 0, torch.visible && torch.opacity > 0, `${id} ${t.toFixed(3)}: shown together`);
       if (!rod) continue;
       if (weld.kind !== kind) continue;
@@ -88,7 +101,9 @@ test('The filler rod: shown with the torch, fed from the leading side opposite t
       assert(dot(rod.axis, weld.travel) > Math.cos(25 * Math.PI / 180), `${id}: fed along the travel`);
       assert(dot(weld.direction, weld.travel) <= 0.01, `${id}: the torch does not lean the rod's way`);
       assert(dot(rod.axis, weld.direction) < Math.cos(60 * Math.PI / 180), `${id}: rod and torch well apart`);
-      assert(dot(sub(rod.tip, weld.tip), weld.travel) > 0, `${id}: the rod's tip ahead of the arc`);
+      // (stage 2: while the torch is down; lifted, carried in or out with the torch, or crossing between seams, the rod goes
+      // with the hand, not fed)
+      if (!(weld.lifted > 0) && !weld.crossing) assert(dot(sub(rod.tip, weld.tip), weld.travel) > 0, `${id} ${t.toFixed(3)}: the rod's tip ahead of the arc`);
       if (rod.dab > 0.9) dabs++;
     }
     const size = kind === 'weld' ? [46, 32] : [50, 35];
@@ -134,77 +149,101 @@ test('The heat tint: one continuous temper gradient from the bead out, the steel
   // the steel with its colour changed: see-through over the steel (zero tint leaves the metal as it is), lit and
   // tone-mapped as the steel is, with its roughness and metalness (so the highlights pass across it, tinted), in the
   // same shadows; its colour per vertex
-  for (const name of ['made-insert-tint', 'made-mount-tint']) {
-    const material = spec(name).material;
-    assert(!material.multiply && !material.basic && !material.additive && material.toneMapped !== false, `${name}: lit, blended over the steel`);
-    assert(material.transparent && material.vertexColors && material.receiveShadow, `${name}: see-through, coloured per vertex, in the steel's shadows`);
-    assert.equal(material.roughness, TOUR_STEEL.roughness); assert.equal(material.metalness, TOUR_STEEL.metalness);
-    // and gone where its face turns edge-on (the mount's tab drew a bluish one-pixel line at its silhouette)
-    assert.deepEqual(material.facing, TINT_FACING, `${name}: fades edge-on`);
-  }
+  // (realism-20261217: the mount's tint is no longer a ribbon: it is on the plate's and tabs' own surface, below; stage 2:
+  // the shaft's too, on the shaft's and inserts' own surface, from its own weld field)
   assert(TINT_FACING[0] > 0 && TINT_FACING[0] < TINT_FACING[1] && TINT_FACING[1] <= 0.35, 'only near edge-on');
-  const renderer = await read('project-model-tour-render-20261218.js');
+  const renderer = await read('project-model-tour-render-20261219.js');
   assert.match(renderer, /if \(spec\.facing\) facingFade\(material, spec\.facing\);/);
-  assert.match(renderer, /object\.receiveShadow = spec\.shadow !== false \|\| Boolean\(spec\.material\?\.receiveShadow\);/);
+  // (realism-20261217, machines: a part may also opt out of receiving shadows alone, spec.receive false: the turned
+  // stock, whose fine turning marks the shadow map's texels beat against on a phone)
+  assert.match(renderer, /object\.receiveShadow = \(spec\.shadow !== false && spec\.receive !== false\) \|\| Boolean\(spec\.material\?\.receiveShadow\);/);
   // the mount's darker plate shows the tint at full strength; the shaft's lighter tube a little fainter
   assert.deepEqual(TINT_STRENGTH, { weld: 0.8, mount: 1 });
   assert.match(renderer, /diffuseColor\.a \*= smoothstep\([^;]*abs\(dot\(normalize\(vTourFacingN\), normalize\(vTourFacingV\)\)\)\);/);
   // wider than the bands were (4.2 mm on the shaft's seams, 3 and 2.3 mm on the mount's); round 4: 10 mm on the mount's
   // plate (6 before), so its gradient has room at a glance
   assert.deepEqual(TINT_WIDTH, { insert: [11, 7], mount: [10, 6] });
-  // its width varies gently along the seam; round the shaft's closed seams it meets itself (x 0 and 1 the same
-  // point); the mount's ends round off (narrower than its middle)
-  // (vertices run seam by seam, side by side, station by station, toe to far edge: TINT_ROWS of them)
-  const rows = (layout) => layout.f.indexOf(1) + 1, stations = (layout) => layout.count / (4 * rows(layout));
-  const vertex = (layout, k, side, i, j) => { const n = ((2 * k + side) * stations(layout) + i) * rows(layout) + j; return [0, 1, 2].map((c) => layout.position[3 * n + c]); };
-  // (its width across the metal, toe to far edge, summed row to row: the insert's far side bends round the cone)
-  const span = (layout, k, side, i) => { let sum = 0; for (let j = 1; j < rows(layout); j++) sum += Math.hypot(...vertex(layout, k, side, i, j).map((v, c) => v - vertex(layout, k, side, i, j - 1)[c])); return sum / 0.006125; };
-  for (const k of [0, 1]) {
-    const insert = WELD_RIBBONS.insertTint, mount = WELD_RIBBONS.mountTint, last = stations(insert) - 1, mid = (stations(mount) - 1) / 2;
-    assert(Math.hypot(...vertex(insert, k, 0, 0, rows(insert) - 1).map((v, c) => v - vertex(insert, k, 0, last, rows(insert) - 1)[c])) < 1e-6, `insert seam ${k}: closed`);
-    for (const side of [0, 1]) {
-      const widths = Array.from({ length: stations(insert) }, (u, i) => span(insert, k, side, i)), nominal = TINT_WIDTH.insert[side];
-      assert(Math.max(...widths) / Math.min(...widths) > 1.1 && Math.max(...widths) <= nominal * 1.16 && Math.min(...widths) >= nominal * 0.84, `insert seam ${k} side ${side}: width varies gently (${Math.min(...widths).toFixed(2)} to ${Math.max(...widths).toFixed(2)} mm of ${nominal})`);
-      // (no jump from one station to the next: the slow waves and the bead's ripples, 28 round a seam, at most 3 per cent)
-      for (let i = 1; i <= last; i++) assert(Math.abs(widths[i] - widths[i - 1]) < 0.05 * nominal, `insert seam ${k} side ${side}: smooth along the seam`);
-      const ends = [span(mount, k, side, 0), span(mount, k, side, stations(mount) - 1)], middle = span(mount, k, side, mid);
-      assert(Math.max(...ends) < 0.4 * middle, `mount seam ${k} side ${side}: rounded ends (${ends.map((e) => e.toFixed(2))} of ${middle.toFixed(2)} mm)`);
-    }
-  }
-  // the mount plate's tint stops at its holes: no drawn triangle has a corner in a hole, and it is gone at the rim
+  // (stage 2) The shaft's tint, on the shaft's and inserts' own surface: its weld field, ring seams (the renderer's ring
+  // branch), on only through the inserts' beat and the first moments of the mount's (fading out as the welded shaft
+  // goes), never in Design; its stations age behind the torch as the mount's do; cooled at the hold.
   {
-    const layout = WELD_RIBBONS.mountTint, seam = (k) => MOUNT_SEAMS[k], MM = 0.006125;
-    const holeGap = (n) => {
-      const k = layout.seam[n], s0 = seam(k), t = s0.to.map((v, i) => v - s0.from[i]), L = Math.hypot(...t), u = t.map((v) => v / L), d = [0, 1, 2].map((i) => layout.position[3 * n + i] - s0.from[i]);
-      const g = [-u[1], u[0], 0].map((v) => v * s0.gap), gl = Math.hypot(...g);
-      const a = d.reduce((sum, v, i) => sum + v * u[i], 0) / MM, w = d.reduce((sum, v, i) => sum + v * g[i] / gl, 0) / MM, down = -d[2] / MM;
-      return down < 0.2 ? Math.hypot(a - MOUNT_HOLES[k].a, w - MOUNT_HOLES[k].w) - MOUNT_HOLES[k].r : Infinity;
-    };
-    let near = 0;
-    for (let i = 0; i < layout.index.length; i++) assert(holeGap(layout.index[i]) > -1e-6, 'no tint over a hole');
-    for (let n = 0; n < layout.count; n++) if (holeGap(n) < 0.05) { near++; assert(layout.mask[n] < 0.05, 'gone at the rim'); }
-    assert(near > 0, 'the plate\'s tint reaches its holes');
-  }
-  for (const [id, kind, seams] of WELDS) {
-    const item = beat(id), name = kind === 'weld' ? 'made-insert-tint' : 'made-mount-tint', layout = kind === 'weld' ? WELD_RIBBONS.insertTint : WELD_RIBBONS.mountTint;
-    let previous = null;
-    const holdEnd = kind === 'weld' ? item.end : item.start + 7.6;
-    for (let t = item.start; t <= holdEnd + 1e-9; t += 0.02) {
-      const pose = poseAt(t), alpha = paint(name, pose).filter((unused, i) => i % 4 === 3), weld = weldAt(pose.channels);
-      if (previous) for (let n = 0; n < alpha.length; n++) assert(alpha[n] >= previous[n] - 1e-6, `${id} ${t.toFixed(2)}: the tint never fades within the beat`);
-      // nothing ahead of the arc on the seam being laid
-      if (weld && weld.kind === kind && weld.arc > 0.5) for (let n = 0; n < alpha.length; n++) if (layout.seam[n] === weld.k && layout.x[n] > weld.x + 0.02) assert.equal(alpha[n], 0, `${id}: no tint ahead of the torch`);
-      previous = alpha;
+    const inserts = beat('made-weld-inserts'), mount = beat('made-weld-mount');
+    for (let t = 0; t < FROM; t += 0.05) assert(!poseAt(t).weldField, `no tint in Design (${t.toFixed(2)})`);
+    let previous = null, lastT = 0;
+    for (let t = inserts.start + 1.6; t <= inserts.start + 7.8; t += 0.02) {
+      const field = poseAt(t).weldField, N = field.stations + 1;
+      assert.equal(field.kind, 'weld');
+      assert(field.ring && field.ring.length === 4 && field.span > 1 && field.on > 0.999, 'a ring seam, on');
+      assert.equal(field.ages.length, INSERT_SEAMS.length * N);
+      for (let k = 0; k < INSERT_SEAMS.length; k++) for (let n = 0; n < N; n++) {
+        const age = field.ages[k * N + n];
+        if (n / field.stations > field.front[k] + 0.02) assert(age < 0, `${(t - inserts.start).toFixed(2)}: seam ${k} station ${n} ahead of the arc`);
+        if (previous && previous.ages[k * N + n] >= 0) assert(Math.abs(age - previous.ages[k * N + n] - (t - lastT)) < 1e-6, `seam ${k} station ${n} ages with the clock`);
+      }
+      if (previous) field.front.forEach((x, k) => assert(x >= previous.front[k] - 1e-12, 'the front only advances'));
+      previous = field; lastT = t;
     }
-    // at the hold's end every band of every seam is there
-    const final = paint(name, poseAt(holdEnd - 0.01)).filter((unused, i) => i % 4 === 3);
-    for (let n = 0; n < final.length; n++) assert(Math.abs(final[n] - tintColour(layout.f[n])[3] * TINT_STRENGTH[kind] * layout.mask[n]) < 1e-6, `${id}: finished at ${n}`);
+    assert(Array.from(poseAt(inserts.start + 9, true).weldField.ages).every((age) => age >= WELD_COOL.done), 'cooled in a still at the hold');
+    assert.notEqual(poseAt(mount.start + 0.75).weldField?.kind, 'weld', 'the inserts\' tint gone with the welded shaft');
   }
-  // The inserts' tint goes with the welded inserts at the start of the mount beat; the mount's with its beads as the
-  // model returns home; none in the Design chapter, at frame 0 or at the end.
   const mount = beat('made-weld-mount');
-  for (const [t, name] of [[mount.start + 0.75, 'made-insert-tint'], [mount.start + 8.45, 'made-mount-tint']]) assert(Math.max(...paint(name, poseAt(t)).filter((u, i) => i % 4 === 3)) < 1e-6, `${name} gone at ${t}`);
-  for (let t = 0; t < FROM; t += 0.05) for (const name of ['made-insert-tint', 'made-mount-tint']) assert(!placeOf(name, poseAt(t)).visible, `${name} not in Design (${t.toFixed(2)})`);
+  // (realism-20261217) The mount's tint, on the plate's and tabs' own surface (the renderer's weld surface), from the
+  // weld field: its stops in temper order from the toe (an oxide grey, blue, purple, bronze, straw, the bare steel), each a
+  // multiple of the steel's colour; their curve (32 steps) continuous, never past its neighbouring stops, at most 80 per
+  // cent strength, nothing at the far edge
+  {
+    const stops = MOUNT_TINT_STOPS, firstOf = (test) => stops.findIndex(([, k]) => test(k));
+    const order = [
+      firstOf(([r, g, b]) => b > 1.2 * Math.max(r, g)),
+      firstOf(([r, g, b]) => b > g && r > g && b >= 0.9 * r && b <= 1.2 * r),
+      firstOf(([r, g, b]) => r > g && g > b && b < 0.6 * r),
+      firstOf(([r, g, b]) => r > 1.05 && r > g && g > b && g > 0.8 * r && b < 0.75 * r)];
+    assert(Math.max(...stops[0][1]) - Math.min(...stops[0][1]) < 0.1, 'an oxide grey at the toe');
+    // (the second round's limits on a temper colour: no channel above 1.2 times the steel's, none more than 2.7 times
+    // another, the blue at most 1.6 times the red or green)
+    for (const [f, k] of stops) assert(Math.max(...k) <= 1.2 + 1e-9 && Math.max(...k) <= 2.7 * Math.min(...k) && k[2] <= 1.6 * Math.max(k[0], k[1]), `${f}: a temper colour, not a paint (${k})`);
+    assert(order.every((i, n) => i > 0 && (n === 0 || i > order[n - 1])), `grey, blue, purple, bronze, straw (${order})`);
+    assert.deepEqual(stops.at(-1), [1, [1, 1, 1], 0], 'the bare steel at the far edge');
+    for (let i = 1; i < stops.length; i++) assert(stops[i][0] > stops[i - 1][0]);
+    const lut = tintLutOf();
+    assert.equal(lut.length, 32 * 4);
+    for (let i = 0; i < 32; i++) {
+      const f = i / 31, j = Math.max(0, stops.findIndex(([x]) => x >= f) - 1), a = stops[j], b = stops[Math.min(stops.length - 1, j + 1)];
+      const lo = [...a[1], a[2]], hi = [...b[1], b[2]];
+      for (let c = 0; c < 4; c++) {
+        const value = lut[4 * i + c];
+        assert(value >= Math.min(lo[c], hi[c]) - 1e-9 && value <= Math.max(lo[c], hi[c]) + 1e-9, `no overshoot at ${f.toFixed(3)}`);
+        if (i > 0) assert(Math.abs(value - lut[4 * (i - 1) + c]) < 0.25, `continuous at ${f.toFixed(3)}`);
+      }
+      assert(lut[4 * i + 3] <= 0.8 + 1e-9, 'at most 80 per cent');
+    }
+    assert.deepEqual(Array.from(lut.slice(-4)), [1, 1, 1, 0]);
+    // the field: none before the mount's channel runs, none once the model goes home (8.45 s on)
+    // (stage 2: the shaft's field may still be fading out over the beat's first 0.7 s)
+    for (const dt of [0, 0.5]) assert.notEqual(poseAt(mount.start + dt).weldField?.kind, 'mount', `no mount field at ${dt}`);
+    // (stage 2, fault 6: the tint stays with the beads through the fly-back and fades with them as the model returns
+    // home, was gone at 8.45 s while the beads were still there)
+    let on = 1;
+    for (let dt = 8.45; dt < mount.duration - 0.01; dt += 0.05) { const field = poseAt(mount.start + dt).weldField; const now = field ? field.on : 0; assert(now <= on + 1e-9, `fading at ${dt.toFixed(2)}`); on = now; }
+    assert(!poseAt(mount.start + mount.duration - 0.01).weldField, 'no field at the beat\'s end');
+    // each seam's stations: a station's age is negative until the arc reaches it (nothing ahead of the torch), then the
+    // time since, exactly (so the colours come behind the torch and never go back); the front only ever advances
+    let previous = null, lastT = 0;
+    for (let t = mount.start + 1.9; t <= mount.start + 7.9; t += 0.02) {
+      const field = poseAt(t).weldField, N = field.stations + 1;
+      assert.equal(field.ages.length, MOUNT_SEAMS.length * N);
+      for (let k = 0; k < MOUNT_SEAMS.length; k++) for (let n = 0; n < N; n++) {
+        const age = field.ages[k * N + n];
+        if (n / field.stations > field.front[k] + 0.02) assert(age < 0, `${(t - mount.start).toFixed(2)}: seam ${k} station ${n} ahead of the arc`);
+        if (previous && previous.ages[k * N + n] >= 0) assert(Math.abs(age - previous.ages[k * N + n] - (t - lastT)) < 1e-6, `${(t - mount.start).toFixed(2)}: seam ${k} station ${n} ages with the clock`);
+      }
+      if (previous) field.front.forEach((x, k) => assert(x >= previous.front[k] - 1e-12, 'the front only advances'));
+      previous = field; lastT = t;
+    }
+    // finished: in a still at the hold (a reduced-motion still, or the tour paused at the hold) every station cooled,
+    // its final colours; in play the last stretch of the second seam is still cooling at the hold and done by 6.6 s
+    for (const pose of [poseAt(mount.start + 6.6), poseAt(mount.start + 6.2, true)]) assert(Array.from(pose.weldField.ages).every((age) => age >= WELD_COOL.done), 'cooled');
+  }
   for (const t of [timeline.duration, timeline.duration + 1]) for (const name of MADE_PARTS.weld) assert(!shown(name, poseAt(t)), `${name} not at the end`);
 });
 
@@ -272,14 +311,26 @@ test('The V-blocks: a matched pair under the round section, the shaft on both V 
 });
 
 test('Every new part is exact: the same picture in forward, reverse and random seek orders, including the paint and the arc', () => {
-  const NEW = [...MADE_PARTS.holding, ...MADE_PARTS.weld, 'made-mill-head', 'made-mill-head-2', 'made-mill-cutter', 'made-mill-drill', 'made-arc'];
+  const NEW = [...MADE_PARTS.holding, ...MADE_PARTS.weld, 'made-mill-head', 'made-mill-head-2', 'made-mill-cutter', 'made-mill-drill', 'made-mount-torch', 'made-mount-tungsten'];
+  // (stage 2: the middle shaft and its inserts, turned under the torch while a seam is laid)
+  const ROLLED = ['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10'].map((name) => ({ spec: null, name, position: [0, 0, 0], quaternion: [0, 0, 0, 1],
+    group: Object.entries(state.groups).find(([, list]) => list.includes(name))?.[0] ?? null }));
   const picture = (t) => {
     const pose = poseAt(t);
-    const places = NEW.map((name) => placeOf(name, pose));
-    const paints = ['made-insert-tint', 'made-mount-tint', 'made-insert-light', 'made-mount-light'].map((name) => Array.from(paint(name, pose)).filter((u, i) => i % 53 === 0));
+    const places = [...NEW.map((name) => placeOf(name, pose)), ...ROLLED.map((part) => STEERING_RIG.transform(state, pose, part))];
+    // (realism-20261217: the mount's bead, its heat glow and oxide colours per vertex, and the weld field the renderer
+    // tints and heats the plate and tabs from; stage 2: the shaft's bead and field the same way, was its tint and light
+    // ribbons' paint)
+    const beadOf = (name) => {
+      const beads = spec(name), bead = new Float32Array(beads.vertices * 3), beadHeat = new Float32Array(beads.vertices), beadColour = new Float32Array(beads.vertices * 3);
+      beads.positions(pose, bead, { tourHeat: { array: beadHeat }, color: { array: beadColour } });
+      return { at: Array.from(bead).filter((u, i) => i % 31 === 0), heat: Array.from(beadHeat).filter((u, i) => i % 11 === 0), colour: Array.from(beadColour).filter((u, i) => i % 29 === 0) };
+    };
+    const field = pose.weldField ? { kind: pose.weldField.kind, on: pose.weldField.on, front: pose.weldField.front, ages: Array.from(pose.weldField.ages) } : null;
+    const mountBead = beadOf('made-mount-beads'), paints = beadOf('made-insert-beads');
     const rod = spec('made-filler-rod'), out = new Float32Array(rod.vertices * 3), heat = new Float32Array(rod.vertices);
     rod.positions(pose, out, { tourHeat: { array: heat } });
-    return { places, paints, arc: pose.arc, motionKey: pose.motionKey, rod: Array.from(out).filter((u, i) => i % 17 === 0), heat: Array.from(heat).filter((u, i) => i % 7 === 0) };
+    return { places, paints, mountBead, field, arcDim: pose.arcDim, arc: pose.arc, motionKey: pose.motionKey, rod: Array.from(out).filter((u, i) => i % 17 === 0), heat: Array.from(heat).filter((u, i) => i % 7 === 0) };
   };
   const times = [beat('made-mill-shaft'), beat('made-weld-inserts'), beat('made-weld-mount')].flatMap((item) => Array.from({ length: 90 }, (u, i) => item.start + (i / 89) * item.duration));
   const forward = times.map(picture);

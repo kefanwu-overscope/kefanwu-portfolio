@@ -1208,3 +1208,158 @@ material put back when the tour ends); the larger chuck (its size, its grips on 
 saddles, every chip source kept clear of its chuck); the pose at rest (the end, exploring freely); the mill's camera
 framing the tool alone. The older tests' assertions that named the removed
 beats or the old beat numbers and times are re-pinned; the list is in the release folder's `candidate-record.json`.
+
+# Realism, stage 2 (files dated 20261219, a label; built 2026-12-17): the Fabrication chapter's lathes and mill as machines
+
+The owner (2026-12-17, in English translation, relayed by the coordinating agent): the other fabrication beats' models "are not fine enough, a bit fake"; a viewer should understand
+the design and the making simply, with models and rendering as real and beautiful as they can be; a free hand. Before
+that: the lathe and the mill must not look like the part's material and must be more detailed; chips fly; the mill's
+tool turns; V-blocks; the real chuck is over twice as big; the long bar is supported at its far end; the parts are matte
+steel. Everything below (what is drawn, its sizes, colours, finishes, timing and staging) is an agent decision, and all
+of it is schematic and illustrative: no lathe, mill, fixture, toolholder, insert or chip was recorded. The machines are
+generic and unbranded: no make, model, logo, plate or scale is drawn. Only the bar, the cage and the finished parts are
+data (the published CAD meshes; the turned bars end as them, `model-tour-made.test.mjs`).
+
+## What is drawn
+
+All in `project-model-tour-steering-machines-20261219.js`, built in the page (no new asset), each part with its finish
+per vertex and an occlusion baked from the parts' own distance fields (in slices between frames, at once for a part
+shown first; a part built the same twice is baked once), lit by the tour's soft key, fill and rim; never the stock's
+steel. The page stays white; a machine is cropped by the stage, never faded into fog.
+
+- **The shaft's lathe** (`made-lathe-shaft`): a bed with a front inverted-V way and a rear flat way, its rack, lead
+  screw and feed rod, a chip tray below; a headstock with the spindle's bearing housing; a three-jaw scroll chuck about
+  106 mm across on its flange and adaptor plate, its three jaws each one stepped solid in its radial slot at 120
+  degrees, the serrated tip on the bar, with cap screws and key sockets; a saddle with its apron (handwheel, half-nut
+  lever), the cross slide with its dial and handwheel, the compound, a post with a quick-change holder and an
+  80 degree rhombic carbide insert with its lock screw; a tailstock (base, clamp, barrel, quill lock, handwheel) and a
+  live centre whose body turns with the bar.
+- **The mill** (`made-mill-shaft`): a T-slot table (a painted casting, three T-slots, the ground faces between them
+  satin, not a mirror); two ground V-blocks, each held down by strap clamps (strap, step block, stud in the table's
+  T-slot, washer and flange nut) and holding the shaft with a stirrup clamp (its screw and tommy bar turn as the
+  clamp opens to index the shaft); the head (casting, nose and quill) with the spindle nose and either an ER collet
+  nut holding a four-flute helical end mill, or a keyed drill chuck holding the drill; both turn.
+- **The cage's lathe** (`made-lathe-cage`): the same chuck, headstock and bed as the shaft's, a turning tool on its
+  saddle, the drill in the tailstock's long quill, and a boring bar (an oxide bar with a gullet ahead of its triangular
+  carbide insert and lock screw, in a sleeve holder with two set screws).
+- Sizes are drawn to sit round the published parts, not taken from any machine.
+
+## Staging
+
+Each machine dissolves in once with its work and out once after the last operation, in about 0.2 s (a fixed
+screen-pixel dither lightened toward the page, not a see-through copy), timed on the steep part of the channels so no
+dwell or still falls inside it: the shaft lathe in at 1.12-1.30 s into its beat and out at 10.26-10.46 s (at its end
+swap the first setup slides apart along the bed and the second slides in; nothing fades mid-beat); the mill's head and
+end mill in at 1.20-1.42 s, the table, V-blocks and clamps at 1.42-1.56 s (they were an opaque white for about 0.3 s
+that cut the shaft into three), the drill swapped in at 7.48-7.68 s, all out by 10.50 s; the cage's lathe in at
+1.14-1.24 s, its setups swapped at 5.38-5.64 and 5.98-6.24 s, each cage tool in and out in 0.18 s about its
+operation, all out by 9.22 s. The bars dissolve with their machines, over the finished part, which stays solid until
+the bar is whole. Turned stock does not receive the machines' shadows (shadow-map moire on phones), and its turning
+marks fade out where they would come closer than about 4 pixels.
+
+## Chips
+
+A chip is a thin opaque ribbon of steel: a matte inner face and a brighter outer one, mostly bright, some straw, bronze
+or a deep temper blue, its ends torn, its length and curl its own. On the lathes a curl grows from the insert's edge
+where it meets the bar, breaks off and falls under gravity, tumbling (it keeps none of the carriage's speed toward the
+jaws); it lands on the carriage (and rides it), on the ways or in the chip pan and stays until the machine goes. The
+mill's and drill's chips are short commas thrown off the cutter that land on the table, lying flat clear of the shaft,
+the V-blocks, the straps and the T-slots, and stay until the table goes; the boring bar's leave the bore. Every chip's
+place is a pure function of the tour's time (seekable, reversible). Chips are not solid: the clearance check tests them
+only against the chucks' swept envelopes (5,501 chip copies over 492 poses, 0 contacts), not against what they land on.
+
+# Tours v7 (files dated 20261219, tag realism-20261217): the two TIG beats (weld agent's part)
+
+The owner (2026-12-17, translated) asked for the welded parts' oxidation colour, a less fake TIG pool and glow, and
+finer, more real fabrication models, so a viewer understands the process easily. What is drawn, and what is
+schematic:
+
+- **Both welds share one torch, tungsten, filler rod, arc and glare** (`made-mount-*`, `made-filler-rod`): an
+  SR-17-style torch (pink cup, white ring, black head and back cap, angled neck, ribbed handle, cable), a 1/16 in
+  tungsten 5 mm out of the cup, a 1/16 in copper-coated rod fed low from the front and dabbed about once per three
+  ripples. Proportions are from the references in the release folder's `REFERENCE_NOTES.md`; no brand marks.
+- **The shaft turns under a fixed torch** while each insert seam is laid (one turn a seam, about 2.4 s), as on a
+  positioner. This is illustrative: how the shaft was held and turned is not recorded, and no positioner or work
+  holding is drawn. At rest, before a seam and after it the shaft is exactly as published.
+- **Beads:** only the two insert welds and the two inner rack-mount T-joints are drawn as welds (as before). Each bead
+  is a fillet that wets into both members. The insert bead (correction round) is a low, concave-to-flat fillet from
+  the shaft tube's outside down onto the insert's neck: 3.95 mm toe to toe along the shaft, rising at most 0.075 mm
+  over the tube's end edge and lying 0.035 mm over the insert's shoulder line, so neither CAD edge shows, and greyer
+  than the tube (as in the owner's photo, `assets/linkedin-u-joint.webp`, where the bead is about 3 to 4 mm wide). Its
+  toes have points on them and just past them, so the light runs on across them with no pale lip and no dark crease;
+  (last look round) the toes' normals are blended into the parts' own (the steering module's `toeNormals`, applied
+  after three's normals on every bead update), so no thin dark line runs along either toe. Ripples: 24 a seam on the
+  inserts (about 2.6 mm apart; were 44, 1.4 mm, which crawled backward at 30 Hz), 24 on the mount, crescents bowed
+  back toward the seam's start with a crisp rim, their spacing and height varied a little along the seam (`warp`,
+  `swell`); the insert ripples' relief is half stage 2's in slope (0.055 mm over 2.6 mm). Each seam ends in a small
+  crater: the pool's last shape, frozen. Sizes are drawing conventions (legs about 2.2 to 3 mm), not measured.
+- **Heat tint:** a temper-colour gradient (grey, a narrow blue and purple, wide bronze and straw, bare) on both members,
+  growing behind the torch and kept once cooled; its widths are drawing conventions. Colours are capped to the steel's
+  so they read as a thin film over silver. (Last look round, the owner's request) the bead itself changes colour as it
+  cools: grey fresh metal, then straw and bronze over the grey steel at its crown with a little purple, blue toward the
+  toes, each ripple a little different along the seam (the bead colour's `chroma`, `grey` and `wave`); the mount's
+  bead is a shade further on (bronze). A drawing convention, not a measured tint.
+- **The pool** (correction round) is not a separate body: it is the bead's own leading end, a low wet puddle as wide as
+  the bead, sunk into the joint and following it (the T-joint's corner; the shaft's curve), its front rounded into the
+  metal, dished a little under the arc and freezing continuously into the first ripple (the toes first, the crown
+  last). It is drawn as opaque liquid metal (the beads' `beadScale` hook: metalness 1, mirror-like where it is
+  cooler and less so where it glows, near-white under the arc); no rim and no disc from any side. (Last look round)
+  the hot metal shows again on the sunk shape: the bead's own light (`tourBeadHot`, a pure function of each point's
+  heat) is near white in the arc's spot, then yellow-orange, orange and dull red along a trail of about 6 to 10 mm
+  behind the arc (dull red, heat 0.3, about 8 mm back on the shaft and 6 mm on the mount; its last red about 10 and
+  8.6 mm), strongest at the pool and fading with no edge, and the steel right beside it glows faintly (the members'
+  `tourWeldHeat`). The arc is a small blue-white core with a soft column whose foot fades out just inside the pool
+  (`beamFoot`), so the pool's crown no longer cuts a hard-cornered white shape out of it; the exposure dips a little
+  while it burns (fewer than 3 large flashes a second). The earlier pool part (`made-mount-pool`) is gone, and with it
+  its clearance pair in `clearance-motion.cjs --made`.
+- **Ripples while the shaft turns** (correction round): the turning shaft carries its ripples past the camera at about
+  16.6 ripples a second while a seam is laid (0.28 a frame at 60 Hz, 0.55 at 30 Hz), which read as a backward crawl at
+  30 Hz. Their contrast now fades with the ripples' speed on screen, a pure function of the tour's time (the beads'
+  `tourBeadCrawl`, back to full as the shaft slows and at the hold); the bead's shape is unchanged, only the ripples'
+  shading. (Last look round) with 24 coarser ripples the turning shaft carries about 10 a second past the torch, 0.18
+  of a ripple a frame at 60 Hz and 0.37 at 30 Hz (measured on the 1440 film), so they are seen moving forward with the
+  shaft at both rates; their contrast while it turns is 0.4 of full (was 0.08), so the bead reads as rippled while it
+  is laid.
+- **The rack-mount tab** beside the near bead gets a little more of the beat's fill light (0.5 for the mount's parts,
+  was 0.3; the shaft keeps 0.3), so it no longer reads as a dark slab beside its neighbours. On phones the mount's hold
+  frames the whole bracket (`phoneMargin` 1.0, was 0.86, which cut the right tab at the stage's edge).
+- **Frame cost:** a bead is rewritten only while it is laid or cooling; a step that has settled (1.4 mm or more behind
+  the pool) is copied from a memo of its points and final colours, the same numbers at every pose, and the moving
+  surfaces' normals are worked on the typed arrays with three's own arithmetic (`tourVertexNormals`). Both are checked
+  float for float against the straightforward code.
+
+## Merge round (both agents' work in one tree; 2026-12-17)
+
+- **The heat stays at the seam on the inserts.** The ring weld's tint and glow took any point at the shaft tube's
+  outside radius for the tube, so the insert's spline teeth past the neck (at that same radius) were tinted and glowed
+  as if they touched the bead: a pink patch up to about 16 mm from the seam. The tube now counts only up to the neck's
+  toe (`weldSurface`, ring mode), so the heat lies on the few millimetres beside the seam, along the shaft and around
+  it. The bead, its glow and the tint beside the seam are unchanged.
+- **The mount's pool front** closes over 3.0 mm (was 1.6) with a parabolic nose, so from above it is a round tip
+  running into the joint and from the side a slope, not a square-cut wall; ahead of the arc its heat falls off
+  (`POOL_SHAPE.mount.cool` 0.55), so it reads as a duller orange rim round the bright metal under the arc, not a flat
+  pale block. The inserts' pool is unchanged. Both are drawing conventions.
+- **The tour starts no later than before.** A rig can ask (`rig.deferParts`; steering does) for its own parts (the
+  second chapter's machines, stock, tools, chips, beads, torches and the fatigue beat's screws) to be built after the
+  tour's first frame: the renderer then builds them, frames the beats that fit on them, asks the browser to compile
+  their materials and faded copies part by part, and bakes the machines' occlusion, in slices of a few milliseconds in the browser's
+  idle time, mostly in the tour's short still look before its first move; the compiled programs are waited for until
+  the browser says they are linked (at most 4 s after the last was asked for). Played from the start, all of it is done
+  before the first beat ends. A pose past the first beat while any of it is left (the Fabrication button, the phone
+  list or a timeline click at once) waits for it: the engine's clock stalls (`controller.stall`; the controls show the
+  tour playing, or, inside its first 350 ms still look, waiting for that look as before), the last picture stays, and
+  the rest is done 12 ms a frame, so no frame does it all at once (done at once it was a 105 to 118 ms frame at 1440,
+  and a first draw of a program not yet linked blocked 100 ms and more on a cold shader cache). Even so, frames in that
+  wait can be over 50 ms on a cold shader cache (the browser's GPU process linking programs) and the chosen beat shows
+  a fraction of a second after the click, where the live site showed it at once: a residual, with the numbers, in the
+  release folder. The picture then shows the chosen beat from its start. The parts, their
+  order, materials and every pose are the same either way. Measured numbers are in the release folder's
+  `CANDIDATE_READY.json`.
+- **The welded steel's weld surface comes the same way.** The weld surface (`weldSurface`: the heat tint, glow, corner
+  shade and the arc's light) made the welded plates' and shafts' shared steel a program about 10 KB larger, which took
+  250 to 300 ms to link on a cold shader cache; the first frame waited on it and the tour was ready about 0.4 s later
+  than the live one on a first visit. A deferring rig's welded looks are now first made without it (the same steel,
+  which looks the same while no weld field is on); the looks with it are made with the deferred parts (`lateWelds`),
+  compiled with them and their see-through copies, and put on the parts only once the browser has linked them
+  (`weldSwaps`, `swapWelds`), so no drawn frame waits on one. The first frame also asks for all of its own programs at
+  once (`compileAsync` on the scene), so they link side by side.

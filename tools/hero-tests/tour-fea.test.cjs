@@ -109,7 +109,7 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     await page.goto(`${server.base}/${url}`, { waitUntil: "load" });
-    await until(page, () => window.__caseTour?.getState().ready && window.__caseTourRender, 60000);
+    await until(page, () => window.__caseTour?.getState().ready && window.__caseTourRender && !window.__caseTourRender.getState().deferred, 60000); // (realism-20261217: and the second chapter built, tools/model-tour/README.md "Merge round")
     await page.evaluate(() => window.__caseTour.pause());
     return { ctx, page, errors };
   };

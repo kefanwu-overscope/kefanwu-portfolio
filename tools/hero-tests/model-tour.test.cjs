@@ -1,4 +1,4 @@
-// The steering model tour (v2 of 2026-12-04, on the shared engine project-model-tour-20261218.js since 2026-12-05) in Chrome:
+// The steering model tour (v2 of 2026-12-04, on the shared engine project-model-tour-20261219.js since 2026-12-05) in Chrome:
 // it plays by itself after the arrival, runs to its end and settles on frame 0 (pixel for pixel the
 // frame it started from); a mouse press on the stage pauses it, a touch drag scrolls the page and does
 // not; a marker seeks exactly to its beat's hold; reduced motion never plays and shows still beats;
@@ -165,7 +165,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
 
     await t.test("reduced motion: no autoplay; a timeline step shows its beat still", async () => {
       const { ctx, page, errors } = await open({ ...DESKTOP, reducedMotion: "reduce" }, "case-study.html?project=steering");
-      await until(page, () => window.__caseTour?.getState().ready);
+      await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred); // (realism-20261217: and the second chapter built, tools/model-tour/README.md "Merge round")
       await sleep(1200);
       const idle = await tourState(page);
       assert.equal(idle.playing, false); assert.equal(idle.t, 0);
@@ -177,6 +177,44 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".tour-title")).opacity), "1");
       assert.deepEqual(errors, []);
       await ctx.close();
+    });
+
+    // realism-20261217 (merge round): steering's second chapter (machines, stock, tools, chips, beads, torch) is built,
+    // keyed, compiled and baked after the tour's first frame. Entered at once, before that is done, the tour's clock
+    // waits on the last picture (stalled; the controls show it playing, or, inside the tour's first 350 ms look, waiting
+    // for that look as on the live site), and the chapter then plays from its start; nothing is drawn half made.
+    await t.test("the Fabrication chapter entered the moment the tour is ready: the clock waits, then its first beat plays from its start", async () => {
+      for (const [options, size] of [[DESKTOP, 1440], [PHONE, 390]]) {
+        const { ctx, page, errors } = await open(options, "case-study.html?project=steering");
+        await page.waitForFunction(() => window.__caseTour?.getState().ready, null, { timeout: 30000, polling: "raf" });
+        const r = await page.evaluate(() => new Promise((done) => {
+          const tour = window.__caseTour, render = window.__caseTourRender, start = tour.timeline.chapters[1].start;
+          const deferred = render.getState().deferred, t0 = performance.now();
+          [...document.querySelectorAll(".tour-chapter")].find((b) => b.dataset.chapter === "1").click();
+          const atClick = tour.getState();
+          // The first frame drawn at beat 8 (data-tour-beat is written when a frame is drawn): what was left then. Then,
+          // for the clock, the first frame it plays (a click inside the tour's first 350 ms look at the whole object
+          // waits for that look, as on the live site).
+          let first = null;
+          const step = (now) => {
+            if (!first && document.querySelector("[data-tour-beat]").dataset.tourBeat === "8") first = { shown: now - t0, stalled: render.getState().frames.stalled || 0, left: render.getState().deferred, t: tour.getState().t };
+            if (first && tour.getState().playing) return done({ deferred, start, atClick: { t: atClick.t, playing: atClick.playing, holds: atClick.holds }, ...first, firstT: first.t, t: tour.getState().t, playing: true });
+            if (now - t0 > 15000) return done({ deferred, timeout: true, first });
+            requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }));
+        assert.ok(!r.timeout, `${size}: the chapter's first beat is drawn (${JSON.stringify(r)})`);
+        assert.ok(Math.abs(r.atClick.t - r.start) < 1e-9 && (r.atClick.playing || r.atClick.holds.every((hold) => hold === "waiting")), `${size}: the click seeks to the chapter and plays, or waits only for the first look (${JSON.stringify(r)})`);
+        assert.ok(r.left === false, `${size}: built by the first frame that shows it (${JSON.stringify(r)})`);
+        assert.ok(r.firstT >= r.start && r.firstT < r.start + 0.5 && r.t >= r.start && r.t < r.start + 0.5, `${size}: it shows and plays from the chapter's start (the clock waited): ${JSON.stringify(r)}`);
+        assert.ok(!r.deferred || r.stalled > 0, `${size}: entered before the build was done, the clock waited (${JSON.stringify(r)})`);
+        await sleep(1200);
+        const later = await tourState(page);
+        assert.ok(later.playing && later.t > r.t + 0.5, `${size}: then it plays on (${later.t})`);
+        assert.deepEqual(errors, []);
+        await ctx.close();
+      }
     });
 
     await t.test("without WebGL: the cover and the thirteen steps (two chapters) as text; the model is never requested", async () => {
@@ -197,7 +235,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
           return { text: n.textContent, size: parseFloat(getComputedStyle(n).fontSize), inside: b.left >= stage.left && b.right <= stage.right && b.top >= stage.top && b.bottom <= stage.bottom }; }); });
       for (const [options, size] of [[DESKTOP, 1440], [PHONE, 390]]) {
         const { ctx, page, errors } = await open(options, "case-study.html?project=steering");
-        await until(page, () => window.__caseTour?.getState().ready);
+        await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred); // (realism-20261217: and the second chapter built, tools/model-tour/README.md "Merge round")
         const index = await page.evaluate(() => window.__caseTour.timeline.beats.findIndex((beat) => beat.id === "fea"));
         for (const [beat, stress, texts] of [[index, 0, ["100 N·m", "Fixed", "Displacement (mm)", "0", "0.0842"]], [index + 1, 1, ["100 N·m", "Fixed", "Von Mises stress (MPa)", "0", "272"]]]) {
           await page.evaluate((i) => window.__caseTour.seekBeat(i), beat);
@@ -231,7 +269,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
           return { text: n.textContent, size: parseFloat(getComputedStyle(n).fontSize), inside: b.left >= stage.left && b.right <= stage.right && b.top >= stage.top && b.bottom <= stage.bottom }; }); });
       for (const [options, size, url] of [[DESKTOP, 1440, "case-study.html?project=steering"], [PHONE, 390, "project-3d.html?project=steering"]]) {
         const { ctx, page, errors, requests } = await open(options, url);
-        await until(page, () => window.__caseTour?.getState().ready);
+        await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred); // (realism-20261217: and the second chapter built, tools/model-tour/README.md "Merge round")
         const index = await page.evaluate(() => window.__caseTour.timeline.beats.findIndex((beat) => beat.id === "fatigue"));
         assert.equal(index, 5, "the sixth beat, after the stress (machining-20261216; the ninth before)");
         await page.evaluate((i) => window.__caseTour.seekBeat(i), index);
@@ -267,7 +305,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
     await t.test("the ripple beat: the script's surface and trace inside the stage, crisp, the trace following the wheel", async () => {
       for (const [options, size, density] of [[DESKTOP, 1440, 2], [PHONE, 390, 3]]) {
         const { ctx, page, errors } = await open(options, "case-study.html?project=steering");
-        await until(page, () => window.__caseTour?.getState().ready);
+        await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred); // (realism-20261217: and the second chapter built, tools/model-tour/README.md "Merge round")
         // The tour's canvas draws at the screen's density (2x2 supersampled on a DPR 1 desktop).
         const canvas = await page.evaluate(() => { const c = document.getElementById("case-3d-canvas"); return { ratio: c.width / c.getBoundingClientRect().width }; });
         assert.ok(Math.abs(canvas.ratio - density) < 0.01, `${size}: the model canvas at ${canvas.ratio} device pixels per CSS pixel`);
@@ -305,7 +343,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
 
     await t.test("the magnet and its mount stay put while the wheel turns the lower shaft", async () => {
       const { ctx, page, errors } = await open(DESKTOP, "case-study.html?project=steering");
-      await until(page, () => window.__caseTour?.getState().ready);
+      await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred); // (realism-20261217: and the second chapter built, tools/model-tour/README.md "Merge round")
       // The wheel turns in the ripple and hardware beats; at their holds it stands at +45 and -45 degrees
       // (machining-20261216: the goal beat, at -45, was removed).
       for (const id of ["ripple", "hardware"]) {

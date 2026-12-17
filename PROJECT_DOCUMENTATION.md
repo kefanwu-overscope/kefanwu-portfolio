@@ -1,5 +1,28 @@
 # Portfolio Website Project Documentation
 
+## Steering: a more real Fabrication chapter (machines, chips, a hot TIG pool, oxidised beads) · 2026-12-17
+
+Only the steering tour's Fabrication chapter changes; its five beats, their order and timing, the captions, leaders,
+cameras (apart from the inserts beat's first 1.4 s, which starts from the cage beat's new camera) and all page text stay
+as they were, and the Design chapter (FEA and fatigue beats included) and the vineRobot tour look the same. The two
+lathes and the mill are built in the page by a new module, `project-model-tour-steering-machines-20261219.js` (no new
+asset): painted cast iron, ground ways and jaws, black-oxide tools and carbide inserts with occlusion baked from the
+parts themselves; a bed, headstock, a three-jaw chuck about 106 mm across, saddle, cross slide, compound, tool post and
+a tailstock whose live centre turns with the bar; a T-slot table with two V-blocks under strap clamps and a stirrup
+clamp, an end mill in a collet and a drill in a keyed chuck, both turning; the cage's boring bar. Each machine
+dissolves in and out over about 0.2 s. Chips are thin steel ribbons that curl off the insert, break, fall and stay
+where they land. In both TIG beats one torch, tungsten and filler rod lay the bead; the arc is a small blue-white core
+whose column fades into the pool; the pool is the bead's own hot, wet leading end, cooling through orange and dull red;
+each seam has 24 rippled crescents and a crater; heat tint grows on both members, and the bead itself oxidises as it
+cools (the owner's point); the glow stays within a few millimetres of the seam. The shaft turns under a fixed torch
+while each insert seam is laid (illustrative; how it was held is not recorded). The second chapter's parts (and the welded steel's weld
+surface) are built, compiled and baked after the tour's first frame, so the tour starts no later than before; a beat
+past the first, entered before that is done, waits on the last picture until it is (0.17-0.55 s after a click the moment the tour is ready; the live site shows it at once). Tour modules dated 20261219, cache label `realism-20261217` on `case-study.js` and
+`project-case-3d.js`. The owner asked, in a message relayed in English, for oxidised welds, a less fake pool and glow,
+finer and more real fabrication models and a simple, easy, realistic and beautiful account of the design and
+fabrication, with a free hand; every specific is an agent decision, the owner has not seen it, and no shaft material is
+named. Details, checks and residuals: `AGENT_HANDOFF.md` (2026-12-17) and `tools/model-tour/README.md`.
+
 ## Steering: matte steel everywhere; the tour shorter, with built-out machines, chips, TIG light, V-blocks, a tailstock and a larger chuck · 2026-12-16
 
 The steering tour's Design chapter is shorter: the goal, requirements, phasing and build beats left the tour (8

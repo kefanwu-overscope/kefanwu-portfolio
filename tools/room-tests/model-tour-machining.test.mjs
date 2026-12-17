@@ -10,11 +10,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, channelAt, wheelAt } from '../../project-model-tour-20261218.js';
+import { buildTimeline, channelAt, wheelAt } from '../../project-model-tour-20261219.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_PROCEDURAL, MADE_PARTS, MACHINE_COLOURS, chipsAt, CHIPS, MADE_FRAMES, CENTRE_HOLD, TAILSTOCK,
-  TOUR_STEEL, TOUR_STOCK, TOUR_PLATE, STEEL_PARTS, SHAFT_CHUCK, CHUCK_SIZES, turnedSurface,
-} from '../../project-model-tour-steering-20261218.js';
+  TOUR_STEEL, TOUR_STOCK, TOUR_PLATE, STEEL_PARTS, SHAFT_CHUCK, CHUCK_SIZES, turnedSurface, WELDED_SHAFTS,
+} from '../../project-model-tour-steering-20261219.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
 const timeline = buildTimeline(STEERING_TOUR);
@@ -76,7 +76,8 @@ test('The tailstock: the live centre sits in the centre through both outside pas
 test('The machines are their own materials: dark painted castings and dark steel tooling, never the stock\'s steel, no blue', () => {
   const stock = MADE_PROCEDURAL.filter((spec) => MADE_PARTS.stock.includes(spec.name));
   for (const spec of stock) assert.equal(spec.material.like, 'mat_steel_part_11', `${spec.name}: the stock keeps the shaft's steel`);
-  const machine = MADE_PROCEDURAL.filter((spec) => [...MADE_PARTS.tools, ...MADE_PARTS.machines].includes(spec.name) && spec.name !== 'made-torch');
+  const machine = MADE_PROCEDURAL.filter((spec) => [...MADE_PARTS.tools, ...MADE_PARTS.machines].includes(spec.name) && !['made-torch', 'made-mount-torch', 'made-mount-tungsten'].includes(spec.name));
+  // (realism-20261217: the mount's torch and tungsten are the welder's, a ceramic cup and a tungsten; not machines)
   assert(machine.length >= 20);
   for (const spec of machine) {
     assert(!spec.material.like, `${spec.name}: not the stock's material`);
@@ -170,10 +171,14 @@ test('The matte steel (round 3): the machined and welded parts and their stock, 
   // (mat_steel_part_3-6) or the quick-release shaft (2), the rack, the pinion or the fasteners
   assert.deepEqual([...STEEL_PARTS], [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map((k) => `mat_steel_part_${k}`));
   const looks = STEERING_RIG.looks;
-  assert.equal(looks.length, 3);
+  // (stage 2, the weld agent: a fourth look, last, for the shafts on stage in the shaft's weld, WELDED_SHAFTS: the same
+  // steel with the weld surface; was 3 looks)
+  assert.equal(looks.length, 4);
+  assert.deepEqual([...looks[3].parts], [...WELDED_SHAFTS]);
+  assert(looks[3].weld && !looks[3].plate && looks[3].roughness === looks[0].roughness && looks[3].color === looks[0].color);
   // (round 4: the rack mounts, cut from plate, in their own look: the same steel with the plate's finish, TOUR_PLATE)
   const plates = ['mat_steel_part_16', 'mat_steel_part_17'];
-  assert.deepEqual([...looks[0].parts], [...STEEL_PARTS.filter((name) => !plates.includes(name)), 'made-mill-stock']);
+  assert.deepEqual([...looks[0].parts], [...STEEL_PARTS.filter((name) => !plates.includes(name) && !WELDED_SHAFTS.includes(name)), 'made-mill-stock']);
   assert.deepEqual([...looks[1].parts], ['made-shaft-stock', 'made-cage-stock']);
   assert.deepEqual([...looks[2].parts], plates);
   assert.deepEqual(new Set(looks.flatMap((look) => look.parts)), new Set([...STEEL_PARTS, 'made-mill-stock', 'made-shaft-stock', 'made-cage-stock']));
@@ -183,8 +188,9 @@ test('The matte steel (round 3): the machined and welded parts and their stock, 
   assert(TOUR_PLATE.size >= 10 && TOUR_PLATE.size <= 40 && TOUR_PLATE.unit === 0.006125);
   assert(TOUR_STEEL.roughness - 2 * TOUR_PLATE.roughness * 0.5 >= 0.45, 'the plate\'s smoother patches still matte');
   assert(looks[2].plate === TOUR_PLATE && !looks[0].plate && !looks[1].plate);
-  const rendererText = await readFile(new URL('../../project-model-tour-render-20261218.js', import.meta.url), 'utf8');
-  assert.match(rendererText, /if \(look\.plate\) plateFinish\(material, look\.plate\);/);
+  const rendererText = await readFile(new URL('../../project-model-tour-render-20261219.js', import.meta.url), 'utf8');
+  // (realism-20261217: with the weld uniforms, for the plate's fine grain while the weld field is on)
+  assert.match(rendererText, /if \(look\.plate\) plateFinish\(material, look\.plate(, arcUniforms|, weldSet)?\);/);
   assert.match(rendererText, /float tourGrain = \(tourPlateNoise\(tourStreak\) - 0\.5\) \* \(1\.0 - smoothstep\(0\.25, 0\.5, fwidth\(tourStreak\.y\)\)\);/);
   for (const look of looks) {
     // the site's shared matte steel, revision 2: linear [0.2462, 0.2664, 0.2918] (sRGB #888d93, a slight cool bias;
@@ -234,10 +240,13 @@ test('At rest the model is posed at tour time 0; the looks are copies, and the m
   // Exploring freely during a beat with any channel on, and the end, pose the model at rest (tour time 0). The steel's
   // look is a copy of the model's material, set outright and kept through every beat; the model's own material (the
   // covers, frames, studio and ?story=classic draw it) is never changed, and is put back on dispose.
-  const render = await read('project-model-tour-render-20261218.js');
+  const render = await read('project-model-tour-render-20261219.js');
   assert.match(render, /const rest = state\.ended \|\| \(state\.free && channelsActive\(state\.t\)\);/);
   assert.match(render, /applyPose\(renderer, rest \? 0 : wheelAt\(timeline, state\.t\), rest \? 0 : state\.t,/);
-  assert.match(render, /const source = named\[0\]\.object\.material, material = source\.clone\(\);/);
+  // (merge round: the copy is made by makeLook, from the parts' own material; a deferring rig's welded looks are made
+  // again with the weld surface when its deferred parts are built)
+  assert.match(render, /const source = named\[0\]\.object\.material, late = /);
+  assert.match(render, /const makeLook = \(look, source, weld\) => \{\s+const material = source\.clone\(\);/);
   assert.match(render, /material\.color\.setRGB\(look\.color, look\.color, look\.color, THREE\.LinearSRGBColorSpace\);/);
   assert.match(render, /material\.roughness = look\.roughness; material\.metalness = look\.metalness;/);
   assert.match(render, /for \(const \[object, material\] of looked\) object\.material = material;/);

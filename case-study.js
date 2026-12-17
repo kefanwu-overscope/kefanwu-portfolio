@@ -535,7 +535,7 @@
       frame = requestAnimationFrame(layoutTour);
     });
     // The engine and the project's tour data together (the engine mounts the section once both are in).
-    Promise.all([import('./project-model-tour-20261218.js'), import(`./project-model-tour-${tourKey}-20261218.js`)])
+    Promise.all([import('./project-model-tour-20261219.js'), import(`./project-model-tour-${tourKey}-20261219.js`)])
       .catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
   }
   if (drawArrival) {

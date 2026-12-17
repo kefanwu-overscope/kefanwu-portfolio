@@ -10,10 +10,11 @@ import test from 'node:test';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings } from '../../project-model-tour-20261218.js';
+import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings } from '../../project-model-tour-20261219.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_TEXT, MADE_PROCEDURAL, MADE_PARTS, MADE_FRAMES, INSERT_SEAMS, MOUNT_SEAMS, insertCrown,
-} from '../../project-model-tour-steering-20261218.js';
+  MOUNT_BEAD_S, MOUNT_STEPS, MOUNT_SEAM_MM, MOUNT_POOL_MM, mountLayAt, INSERT_BEAD_S, INSERT_STEPS, INSERT_SEAM_MM, INSERT_CROWN_AR, insertProfileR, weldAt,
+} from '../../project-model-tour-steering-20261219.js';
 import { readBufferView } from '../../studio-motion-runtime.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
@@ -100,8 +101,11 @@ test('The making channels are zero in the Design chapter and at the end; the cha
     assert(!('emissive' in material) && !('emissiveIntensity' in material), `${spec.name}: no glow`);
     if (material.color) {
       const [r, g, b] = [1, 3, 5].map((i) => parseInt(material.color.slice(i, i + 2), 16));
+      // (realism-20261217: the mount's arc column is the TIG arc's own blue-white, a near-white light, never a saturated blue;
+      // its glare is white)
+      if (spec.name === 'made-mount-arc') { assert(Math.min(r, g, b) >= 0xc0 && b - Math.min(r, g) <= 0x40, `${spec.name}: a blue-white (${material.color})`); continue; }
       assert(b <= Math.max(r, g) + 12, `${spec.name}: no blue (${material.color})`);
-      if ([...MADE_PARTS.weld, 'made-arc'].includes(spec.name)) assert(r >= g && g >= b, `${spec.name}: warm (${material.color})`);
+      if (MADE_PARTS.weld.includes(spec.name)) assert(r >= g && g >= b, `${spec.name}: warm (${material.color})`);
       else assert(Math.max(r, g, b) - Math.min(r, g, b) <= 24, `${spec.name}: a grey or a warm near-white (${material.color})`);
     }
   }
@@ -126,17 +130,24 @@ test('The beads are laid progressively along their real seams, and a laid stretc
   // The rule of the module: seam k is laid over channel 1 + k + 0.15 to 1 + k + 0.9; its 160 stations are fixed along
   // the seam, those past the front waiting at it, so a station once passed keeps its place.
   const STEPS = 160, amountOf = (v, k) => Math.max(0, Math.min(1, (Math.max(0, Math.min(1, v - 1 - k)) - 0.15) / 0.75));
+  // (realism-20261217: the mount's bead has its own layout, 240 stations of MOUNT_BEAD_S.length points, then the two
+  // end caps; it is laid at the module's steady pace (mountLayAt), and the last MOUNT_POOL_MM behind the front is
+  // still the liquid pool, settling to the bead's own shape: only the stretch behind that is set; stage 2: the shaft's
+  // beads are drawn the same way, 360 stations of INSERT_BEAD_S.length points round each seam)
   for (const [name, channel, seams] of [['made-insert-beads', 'weld', INSERT_SEAMS.length], ['made-mount-beads', 'mount', MOUNT_SEAMS.length]]) {
-    const spec = MADE_PROCEDURAL.find((item) => item.name === name);
+    const spec = MADE_PROCEDURAL.find((item) => item.name === name), mount = channel === 'mount';
     const at = (v) => spec.positions({ channels: { [channel]: v } }, new Float32Array(spec.vertices * 3));
-    const per = spec.vertices / seams, K = (per - 2) / (STEPS + 2);
+    const per = spec.vertices / seams, K = (mount ? MOUNT_BEAD_S : INSERT_BEAD_S).length, steps = mount ? MOUNT_STEPS : INSERT_STEPS;
+    assert.equal(per, steps * K + 2 * (K + 1), `${name}: its stations and end caps`);
     assert(Number.isInteger(K), `${name}: ${K} points a section`);
+    const length = mount ? MOUNT_SEAM_MM : INSERT_SEAM_MM;
+    const setUpTo = (v, k) => Math.max(0, Math.floor((mountLayAt(v, k) - MOUNT_POOL_MM / length) * (steps - 1)));
     const vs = Array.from({ length: 101 }, (_, i) => 1 + (seams * i) / 100), all = vs.map(at);
     let compared = 0;
     for (let a = 0; a < vs.length; a++) for (const b of [a + 1, a + 7, vs.length - 1]) {
       if (b >= vs.length || b <= a) continue;
       for (let k = 0; k < seams; k++) {
-        const passed = Math.floor(amountOf(vs[a], k) * (STEPS - 1));
+        const passed = setUpTo(vs[a], k);
         for (let i = 0; i < passed; i++) for (let j = 0; j < 3 * K; j++) {
           const o = 3 * (k * per + i * K) + j;
           assert.equal(all[b][o], all[a][o], `${name}: seam ${k} station ${i} moved between ${vs[a].toFixed(2)} and ${vs[b].toFixed(2)}`);
@@ -147,21 +158,41 @@ test('The beads are laid progressively along their real seams, and a laid stretc
     assert(compared > 1e5, `${name}: ${compared} values compared`);
     // Seam by seam: the next is not begun while one is laid; each is whole at the end of its unit.
     for (let k = 0; k < seams; k++) { assert.equal(amountOf(1 + k + 0.5, k + 1), 0); assert.equal(amountOf(2 + k, k), 1); }
+    for (let k = 0; k < seams; k++) { assert.equal(mountLayAt(1 + k + 0.5, k + 1), 0); assert.equal(mountLayAt(2 + k, k), 1); }
     assert(at(1 + seams).every(Number.isFinite));
   }
-  // The insert beads sit at the joint: their crown 8.89 mm from the axis, 1.37 mm out of the end face.
+  // The insert beads sit at the joint: (stage 2) their crown 9.33 mm from the axis, about flush with the shaft's
+  // outside (9.52 mm), 1.5 mm out of the end face; was 8.89 mm and 1.37 mm. (Correction round: the bead slopes from the
+  // shaft's outside down onto the insert's neck, its middle 1.475 mm out of the end face and 8.87 mm from the axis; the
+  // leader's point 0.05 mm under that surface.)
   const crown = insertCrown(0, 0), f = MADE_FRAMES.middle, d = crown.map((v, c) => v - f.o[c]), s = d.reduce((sum, v, c) => sum + v * f.u[c], 0) / MM;
-  assert(Math.abs(s - (25.72 + 1.37)) < 1e-6);
+  assert.deepEqual([...INSERT_CROWN_AR], [1.475, 8.82]);
+  assert(Math.abs(insertProfileR(INSERT_CROWN_AR[0]) - 0.05 - INSERT_CROWN_AR[1]) < 0.01, `the crown point under the bead's surface (${insertProfileR(INSERT_CROWN_AR[0]).toFixed(3)} mm)`);
+  assert(Math.abs(s - (25.72 + INSERT_CROWN_AR[0])) < 1e-6);
+  assert(Math.abs(Math.hypot(...d.map((v, c) => v - f.u[c] * s * MM)) / MM - INSERT_CROWN_AR[1]) < 1e-6);
+  // (correction round) The bead's profile covers the shaft's edge (a = 0, r 9.53) by at least 0.04 mm and the insert's
+  // shoulder (a = 2.75, r 8.31 to 8.34) by at least 0.03 mm (both well over the meshes' facets, about 0.012 mm), in the
+  // pool (its lower swell) as well as set, so neither CAD line shows; and the cone between by 0.04 mm.
+  for (const hump of [1, 0.6]) {
+    assert(insertProfileR(0, hump) - 9.53 >= 0.04, `the shaft's edge under the bead (${hump})`);
+    for (const a of [2.5, 2.75]) assert(insertProfileR(a, hump) - 8.34 >= 0.03, `the shoulder under the bead at ${a} (${hump})`);
+    for (let a = 1; a <= 2.75; a += 0.05) assert(insertProfileR(a, hump) > 6.74 + (a - 1) / 1.75 * (8.31 - 6.74) + 0.04, `the cone under the bead at ${a.toFixed(2)}`);
+  }
 });
 
 test('The torch: its arc point is in the bead\'s section, its tungsten above the crown, at every insert and mount seam', () => {
-  const torch = MADE_PROCEDURAL.find((spec) => spec.name === 'made-torch'), arc = MADE_PROCEDURAL.find((spec) => spec.name === 'made-arc');
+  // (stage 2: one torch and arc for both welds, the mount's; on the shaft the arc's point is on the crown, which is about
+  // flush with the shaft's outside, the tungsten above it whichever way the shaft has turned (it turns about its own
+  // axis, so the distances from the axis hold))
+  const torch = MADE_PROCEDURAL.find((spec) => spec.name === 'made-mount-torch'), arc = MADE_PROCEDURAL.find((spec) => spec.name === 'made-mount-arc');
   for (let k = 0; k < INSERT_SEAMS.length; k++) for (const x of [0.3, 0.5, 0.7]) {
-    const seam = INSERT_SEAMS[k], v = 1 + k + 0.15 + 0.75 * x, channels = { weld: v };
+    const seam = INSERT_SEAMS[k], v = 1 + k + 0.15 + 0.75 * x, channels = { weld: v, weldTorch: 1 };
     const radial = (point) => { const d = point.map((value, c) => value - seam.frame.o[c]); const s = d.reduce((sum, value, c) => sum + value * seam.frame.u[c], 0); return [s / MM, Math.hypot(...d.map((value, c) => value - seam.frame.u[c] * s)) / MM]; };
-    const [, arcR] = radial(arc.place(channels).position), [tipS, tipR] = radial(torch.place(channels).position);
-    assert(arc.place(channels).visible && arcR > 7.71 && arcR < 9.3, `seam ${k}: the arc in the bead (r ${arcR.toFixed(2)} mm)`);
-    assert(tipR > 9.6 && Math.abs(tipS - seam.s) < 4, `seam ${k}: the tungsten above the crown (r ${tipR.toFixed(2)} mm)`);
+    const [arcS, arcR] = radial(arc.place(channels).position), [tipS, tipR] = radial(torch.place(channels).position);
+    assert.equal(weldAt(channels).kind, 'weld');
+    assert(arc.place(channels).visible && arcR > 7.71 && arcR < 9.6 && Math.abs(arcS - seam.s) < 3, `seam ${k}: the arc in the bead (r ${arcR.toFixed(2)} mm)`);
+    // (correction round: the bead is lower, its middle 8.87 mm from the axis; the tungsten at least 1 mm above it)
+    assert(tipR > INSERT_CROWN_AR[1] + 1 && Math.abs(tipS - seam.s) < 4, `seam ${k}: the tungsten above the crown (r ${tipR.toFixed(2)} mm)`);
   }
 });
 
