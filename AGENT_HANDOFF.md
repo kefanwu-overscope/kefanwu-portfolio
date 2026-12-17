@@ -2,6 +2,18 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Model tours: the caption stands beside the model on wide screens · 2026-12-17
+
+Commit: this entry's own commit, parent b909c731; written before the push, so it holds no live result.
+
+Owner report (with a screenshot about 2,000 px wide): the captions stood too far left of the model and were tiring to follow.
+
+- **Cause.** The caption held the page gutter while the model was centred in all the room to its right, so the gap grew with the window.
+- **Change (both tours, wide stages only).** The stylesheet moves the caption in from the gutter when the stage is much wider than it is tall (`left: max(var(--gutter), (100% - 400px - 1.4 stage heights) / 2)`), and the renderer reads that place and stands each beat's model at most `CAPTION_REACH` (0.16 of the stage's inner height) past the caption's gap instead of centring it in the rest. Model size, text, beats and durations are unchanged; phones and portrait tablets keep the caption under the stage.
+- **Files.** `project-model-tour-20261217.css` (linked with `?v=closer-20261217`), `project-model-tour-render-20261219.js`, both detail pages, two room tests, these two logs.
+- **Checked (headless Chrome, one Windows machine).** Every beat's leader on its part, caption inside the stage, 0 overflow and 0 errors: steering at 2560x1300, 2000x1000, 1920x700, 1440x900, 1280x800, 1024x768, 768x1024, 390x844 and 320x568 (one detail page per size); vineRobot at 2000x1000 and 1440x900.
+- **Not tested.** Real devices, Safari, Firefox. The distances are agent decisions.
+
 ## Steering: a more real Fabrication chapter (lathes and mill built out as machines, chips that land, a hot TIG pool, rippled beads that oxidise, heat tint on both members) · 2026-12-17
 
 Commit: this entry's own commit, parent f91bb9ca; written before the commit and before any push, so there is no hash and no live result here. The candidate was built outside the repository in `../releases/tour-realism-20261217/` by two agents working in parallel and merged by one of them: the weld agent (the two TIG beats, the shared render hooks, the merge, the deferred build) and the machines agent (the shaft's lathe, the mill and the cage's lathe, in `machines/`); an independent agent verifies and releases it (`CANDIDATE_READY.json` in that folder lists the files, hashes, test results, residuals and what was not tested). The cache label `realism-20261217` and the files dated 20261219 are labels only.

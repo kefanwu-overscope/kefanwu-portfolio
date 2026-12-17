@@ -152,7 +152,7 @@ test('The look: a 2 px track, the existing greys and ink only, pan-y on the trac
   assert.match(engine, /return trackTimeAt\(timeline, shownGroup\(\), /, 'the pointer reads the segments as drawn');
   assert.match(css, /\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f; outline-offset: -4px; \}/);
   // One caption anchor on wide stages: the caption's place is the sheet's, never moved per beat by the renderer.
-  assert.match(css, /\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: var\(--gutter\); top: max\(76px, calc\(50% - 112px\)\); width: min\(330px, 26vw\); transform: none;/);
+  assert.match(css, /\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\); width: min\(330px, 26vw\); transform: none;/);
   const render = await read('project-model-tour-render-20261219.js');
   assert.doesNotMatch(render, /tour\.caption\.style\.(left|top|transform)\s*=/, 'the renderer never moves the caption');
 });

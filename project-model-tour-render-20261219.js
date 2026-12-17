@@ -1613,6 +1613,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
   // so a published figure keeps some of its detail).
   const panelWidth = (width, kind) => kind === 'figures' ? Math.round(Math.max(280, Math.min(400, width * 0.27)))
     : Math.round(Math.max(250, Math.min(340, width * 0.22)));
+  // The most room between the words' gap and the model on a wide stage, as a share of the stage's height.
+  const CAPTION_REACH = 0.16;
   function beatKey(beat, home, width, height, zone) {
     const spec = beat.camera;
     const z = spec.dir === 'source' ? home.z.clone() : toWorld(spec.dir).normalize();
@@ -1624,16 +1626,18 @@ export async function createTourDirector({ host, viewport, canvas }) {
     let k, cx, zy = zone.y + zone.height / 2, captionX = null, panel = null;
     if (zone.caption) {
       const P = spec.panel ? panelWidth(width, spec.panel) : 0, G = spec.panel ? zone.gap : 0;
-      const available = width - 2 * zone.gutter - zone.caption - zone.gap - P - G;
+      const available = width - zone.captionX - zone.gutter - zone.caption - zone.gap - P - G;
       k = Math.min(zone.height / (ev * margin), available / (eu * margin));
-      captionX = zone.gutter;
+      captionX = zone.captionX;
       if (spec.panel) {
         // One column: the surface above, the trace below (figures: stacked in the column).
         const x = Math.round(captionX + zone.caption + zone.gap), y = Math.round(zone.y), h = Math.round(zone.height), top = Math.round(h * 0.56);
         panel = { kind: spec.panel, x, y, w: P, h, surface: { x, y, w: P, h: top }, trace: { x, y: y + top + 6, w: P, h: h - top - 6 } };
       }
       const left = captionX + zone.caption + zone.gap + P + G;
-      cx = (left + width - zone.gutter) / 2;
+      // (2026-12-17) beside the words, not in the middle of whatever is left: a narrow model on a wide stage stood far
+      // from its caption.
+      cx = Math.min((left + width - zone.gutter) / 2, left + CAPTION_REACH * zone.height + eu * k / 2);
     } else {
       let mz = zone;
       if (spec.panel === 'figures') {
@@ -1664,7 +1668,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
   // Frame 0's caption (the last beat's, at home): the one place every caption holds (navigator-20261215; it was
   // just left of the model as the cover shows it).
   function homeCaptionX(home, width, height, zone) {
-    return zone.caption ? zone.gutter : null;
+    return zone.caption ? zone.captionX : null;
   }
   function readFit(width, height) {
     const [s, tx, ty] = String(stage?.dataset.tourFit || '').split(' ').map(Number);
@@ -1674,8 +1678,10 @@ export async function createTourDirector({ host, viewport, canvas }) {
     const pad = Math.max(14, Math.min(28, height * .04));
     if (tour.phone()) return { x: pad, y: pad, width: width - 2 * pad, height: height - 2 * pad, caption: 0 };
     const gutter = parseFloat(getComputedStyle(section).getPropertyValue('--gutter')) || 56;
-    const caption = tour.caption.getBoundingClientRect().width || 340;
-    return { x: gutter, y: pad, width: width - 2 * gutter, height: height - 2 * pad, caption, gap: Math.round(Math.max(40, Math.min(72, width * .04))), gutter };
+    const box = tour.caption.getBoundingClientRect(), caption = box.width || 340;
+    // The stylesheet places the words (its gutter, or further in on a very wide stage); the model follows them.
+    const captionX = box.width ? Math.max(gutter, Math.round(box.left - canvas.getBoundingClientRect().left)) : gutter;
+    return { x: gutter, y: pad, width: width - 2 * gutter, height: height - 2 * pad, caption, gap: Math.round(Math.max(40, Math.min(72, width * .04))), gutter, captionX };
   }
   function ensureLayout(sourceView) {
     const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -1707,7 +1713,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
     // (realism-20261217, the coordinator: the soft ramp read as a white fog through the drill and the toolpost) a crisp
     // stage edge instead, 1.5 px wide, at the middle of the old ramp: the machine ends there as it does at the canvas's
     // own edges.
-    const right = zone.caption > 0 ? zone.gutter + zone.caption : null;
+    const right = zone.caption > 0 ? zone.captionX + zone.caption : null;
     const edge = right === null ? null : right + (2 + Math.max(10, zone.gap - 8)) / 2;
     if (edge === null) arcUniforms.uTourClear.value.set(-3, -2);
     else arcUniforms.uTourClear.value.set(2 * (edge - 0.75) / width - 1, 2 * (edge + 0.75) / width - 1);

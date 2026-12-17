@@ -56,8 +56,9 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 
 /* ---- caption: on wide stages over the left of the stage, the model framed beside it. One place for every beat
    (navigator-20261215): the gutter, its top a little above the stage's middle (at least 76 px down, so a field
-   legend has its room above it); it was centred on the stage's middle at each beat's own left before. ---- */
-.case-tour .tour-caption { position: absolute; z-index: 3; left: var(--gutter); top: max(76px, calc(50% - 112px)); width: min(330px, 26vw); transform: none; pointer-events: none; }
+   legend has its room above it). On a stage much wider than it is tall the words move in from the gutter (2026-12-17),
+   so they and the model read as one group instead of sitting at opposite sides; it was centred on the stage's middle at each beat's own left before. ---- */
+.case-tour .tour-caption { position: absolute; z-index: 3; left: max(var(--gutter), calc((100% - 400px - 1.4 * var(--tour-stage-h)) / 2)); top: max(76px, calc(50% - 112px)); width: min(330px, 26vw); transform: none; pointer-events: none; }
 .case-tour .tour-caption > p { margin: 0; opacity: 0; will-change: opacity, transform; }
 .case-tour .tour-eyebrow { margin-bottom: 12px !important; color: #5c6670; font-size: 11px; letter-spacing: .12em; }
 .case-tour .tour-title { font: 600 clamp(19px, 1.6vw, 24px)/1.18 "Inter Tight", "Inter Tight Fallback", sans-serif; letter-spacing: -.012em; color: #111315; text-wrap: balance; }
