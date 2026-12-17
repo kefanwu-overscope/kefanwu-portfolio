@@ -73,7 +73,8 @@ test('New neutral photo finishes work on old room geometry without missing custo
     assert(!shader.fragmentShader.includes('diffuseColor.rgb = mix(studioNoiseA'));
     material.dispose(); count++;
   }
-  assert.equal(count, 8);
+  // 9 since steel-20261216: steering's 'Matte machined steel' (MATTE_METAL) joined the eight surface finishes.
+  assert.equal(count, 9);
 });
 
 test('Steering weave stays source-local, opaque and restricted to its existing carbon material', () => {

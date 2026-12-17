@@ -1,0 +1,173 @@
+{
+  "project": "steering",
+  "renderer": "Three.js r185 WebGL, source geometry and sampled motion",
+  "revision": "steering-steel-20261216",
+  "palette": "studio-photo-materials.js",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "sourceManifest": "steering-steel-20261216/manifest.7c7af81339ed349c.json",
+  "sourceManifestSha256": "7c7af81339ed349c685c39eedccf8fd67f54d84d7d2922bae8e7921b6b52fc97",
+  "materialReview": {
+    "date": "2026-12-16",
+    "ownerSaid": [
+      "English rendering of the owner's words (2026-12-16): the metal they machined was mostly fairly matte, not as shiny as in the model; in particular the steering rods, the bearing cage, the splined joints and the welded mounting are steel, not aluminum.",
+      "English rendering of the owner's words (2026-12-16): change the covers, the homepage animation and the 3D studio to matte steel as well."
+    ],
+    "method": "One material slot added; the named parts move to it. Part identities come from matching the SolidWorks STL exports to the source meshes; the two rack-mount plates (no STL match) are the mirrored pair the 2026-12-15 tour welds. Geometry, normals, motion and all buffers are the published bytes.",
+    "values": {
+      "baseColorSrgb": "#888d93",
+      "baseColorLinear": [
+        0.24620132670783548,
+        0.26635560480286247,
+        0.29177064981753587
+      ],
+      "metalness": 0.85,
+      "roughness": 0.55,
+      "decidedBy": "agent (values); owner (steel, matte)"
+    },
+    "changes": [
+      {
+        "node": "mat_steel_part_7",
+        "group": "middle_shaft_and_yokes",
+        "stl": "8-CP01-P10-Short-SPLINED_INSERTS",
+        "reading": "splined insert (middle shaft, top)",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_8",
+        "group": "lower_shaft_and_yoke",
+        "stl": "8-CP01-P10-Short-SPLINED_INSERTS",
+        "reading": "splined insert (lower shaft, top)",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_9",
+        "group": "wheel_and_upper_shaft",
+        "stl": "8-CP01-P10-Short-SPLINED_INSERTS",
+        "reading": "splined insert (upper shaft)",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_10",
+        "group": "middle_shaft_and_yokes",
+        "stl": "8-CP01-P10-Short-SPLINED_INSERTS",
+        "reading": "splined insert (middle shaft, bottom)",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_11",
+        "group": "lower_shaft_and_yoke",
+        "stl": "8-CP01-P11-LOWER_SHAFT",
+        "reading": "lower steering shaft",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_12",
+        "group": "middle_shaft_and_yokes",
+        "stl": "8-CP01-P12-MIDDLE_SHAFT",
+        "reading": "middle steering shaft",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_13",
+        "group": "wheel_and_upper_shaft",
+        "stl": "8-CP01-P13-UPPER_SHAFT",
+        "reading": "upper steering shaft",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_14",
+        "group": "fixed_frame",
+        "stl": "8-CP01-P14-Lower-Bearing-Cage",
+        "reading": "lower bearing cage",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_15",
+        "group": "fixed_frame",
+        "stl": "8-CP01-P14-Upper-Bearing-Cage",
+        "reading": "upper bearing cage",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_16",
+        "group": "fixed_frame",
+        "stl": "(no STL match; 3/16 in plate tabs, mirrored pair)",
+        "reading": "welded rack mount, one side",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      },
+      {
+        "node": "mat_steel_part_17",
+        "group": "fixed_frame",
+        "stl": "(no STL match; 3/16 in plate tabs, mirrored pair)",
+        "reading": "welded rack mount, other side",
+        "from": "Satin machined steel",
+        "to": "Matte machined steel"
+      }
+    ],
+    "unchanged": [
+      "mat_steel_part_0, mat_steel_part_1 (wheel hub / quick-release body) and mat_steel_part_2 (8-CP01-P06-QR-Splined-Shaft): read as the quick release and its spline, not named by the owner.",
+      "mat_steel_part_3..6 (8-CP01-P09-U-Joint): purchased universal-joint yokes.",
+      "mat_steel_part_18 (magnet), mat_steel_part_19 (8-CP01-P23-Square-Tube-0.75, the lower cage support arm: not clearly named), mat_steel_part_20..22 (NARRco rack housing and pinion), mat_steel_part_23..27 (rack, tie-rod ends), mat_steel_part_28..40 (nuts and screws).",
+      "Printed parts, the carbon wheel plate and the purchased rack clamps (mat_printed_part_*) keep their materials."
+    ],
+    "photoFinish": "studio-photo-materials.js steering 'Matte machined steel': a fine low-contrast roughness grain (MATTE_METAL); albedo, metalness and roughness are the slot's own values in the source manifest."
+  },
+  "supersedes": "assets/exploded/white-20261011/hd/steering/provenance.json",
+  "motion": "Camera, sampled poses, frame count, occupancy masks and annotation anchors are identical to the superseded set; only material finish changes.",
+  "camera": {
+    "position": [
+      5.688638687133791,
+      6.244581222534176,
+      9.365671157836916
+    ],
+    "target": [
+      -0.16391944885253906,
+      1.2281055450439453,
+      0.16879463195800803
+    ],
+    "up": [
+      -0.22443523578674512,
+      0.9084287710088637,
+      -0.3526839845253447
+    ],
+    "zoom": 1,
+    "frameWidth": 8.000280263699034,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverCamera": {
+    "position": [
+      5.688638687133791,
+      6.244581222534176,
+      9.365671157836916
+    ],
+    "target": [
+      -0.16391944885253906,
+      1.2281055450439453,
+      0.16879463195800803
+    ],
+    "up": [
+      -0.22443523578674512,
+      0.9084287710088637,
+      -0.3526839845253447
+    ],
+    "zoom": 1,
+    "frameWidth": 8.000280263699034,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0,
+  "frameCount": 121,
+  "width": 1280,
+  "height": 854,
+  "bytes": 1745508
+}

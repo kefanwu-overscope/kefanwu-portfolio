@@ -7,7 +7,7 @@
 //   node tools/model-tour/clearance-motion.cjs --made [--out <dir>] [--fps 30]
 //
 // --made (2026-12-15, the steering tour's "Fabrication" chapter, named "How it was made" until navigator-20261215): every part the chapter shows, as the
-// tour poses it (STEERING_RIG of project-model-tour-steering-20261217.js: the source parts at the rig's pose,
+// tour poses it (STEERING_RIG of project-model-tour-steering-20261218.js: the source parts at the rig's pose,
 // and the generated stock, chucks, tools, torch, arc and beads at the chapter's channels), over the chapter's
 // time (--fps per second plus every channel and clear key; repeated poses skipped). A model part counts as shown
 // while its clear value (the renderer's clearAt) is above 0; a generated part while its place is visible with
@@ -19,9 +19,14 @@
 // chuck or the torch never touches a part it does not work on. Positive controls: the torch moved so its
 // tungsten tip sits on the last insert bead's crest half way along it, and the turning tool moved onto the first chuck's face, must
 // each touch something not allowed.
+// (machining-20261216, round 3, the shaft lathe's larger chuck) Also: each lathe chuck's swept envelope (its body and
+// its stepped jaws turned through a full turn, so a jaw that would pass a part between two checked poses is caught) is
+// tested against every other shown part but the work it grips; the chips (not solid, left out above) are tested
+// against those envelopes at every checked pose; and the turning tools moved 2 mm into each of the shaft lathe's
+// chucks at 40 mm from the axis (outside the 44 mm chuck first drawn) must touch them.
 //
 // --rig (2026-12-05, vineRobot tour v2): the tour's own rig instead of the published motion. Every part
-// as the tour poses it (project-model-tour-vineRobot-20261217.js: the exploded view, the reinforcement
+// as the tour poses it (project-model-tour-vineRobot-20261218.js: the exploded view, the reinforcement
 // taken off and put back, the converter swaps; the bodies and rods it generates at each growth), sampled
 // over the whole timeline (--fps per second of tour time, plus every key time; poses that repeat an earlier
 // one are skipped). Each pair of shown parts is tested exactly (BVH + triangle-triangle, as below), the
@@ -228,8 +233,8 @@ async function rigMode() {
   const FPS = Math.max(1, Number(arg('--fps', '30')));
   OUT = path.resolve(arg('--out', path.join(TREE, '..', 'clearance-rig')));
   const runtime = await import(pathToFileURL(path.join(TREE, 'studio-motion-runtime.js')).href);
-  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261217.js')).href);
-  const vine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-vineRobot-20261217.js')).href);
+  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261218.js')).href);
+  const vine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-vineRobot-20261218.js')).href);
   const { TOUR, VINE_RIG } = vine;
   const catalog = JSON.parse(fs.readFileSync(path.join(TREE, 'assets', 'studio-motion', 'index.json'), 'utf8'));
   const manifestPath = path.join(TREE, 'assets', 'studio-motion', catalog.projects.vineRobot.manifest);
@@ -345,7 +350,32 @@ const MADE_WORK = [
   ['made-mount-beads', 'mat_steel_part_16'],
   ['made-arc', 'made-torch'], ['made-arc', 'made-insert-beads'], ['made-arc', 'made-mount-beads'],
   ...['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_16'].map((name) => ['made-arc', name]),
+  // (machining-20261216) the machines' own seats: each headstock stands on its bed
+  ['made-lathe-bed', 'made-lathe-head'], ['made-lathe-bed', 'made-lathe-head-2'], ['made-cage-bed', 'made-cage-head'], ['made-cage-bed', 'made-cage-head-2'],
+  // (machining-20261216, the owner: the long bar's far end supported) the shaft's tailstocks on the bed; the quills of
+  // the tools they hold (the centre drill, the live centre, the drills) sliding in their barrels; the centre drill
+  // cutting the centre and the live centre seated in it (cone on cone)
+  ['made-lathe-bed', 'made-lathe-tail'], ['made-lathe-bed', 'made-lathe-tail-2'],
+  // (round 3) the shaft lathe's saddles on the ways, and each turning tool's cross slide on its saddle
+  ['made-lathe-bed', 'made-lathe-saddle'], ['made-lathe-bed', 'made-lathe-saddle-2'], ['made-lathe-saddle', 'made-lathe-tool'], ['made-lathe-saddle-2', 'made-lathe-tool-2'],
+  ['made-lathe-tail', 'made-lathe-centre-drill'], ['made-lathe-tail', 'made-lathe-centre'], ['made-lathe-tail', 'made-lathe-drill'], ['made-lathe-tail-2', 'made-lathe-drill-2'],
+  ['made-lathe-centre-drill', 'made-shaft-stock'], ['made-lathe-centre', 'made-shaft-stock'],
+  // (machining-20261216) the mill: each turning spindle (tool, holder, quill nose) under its standing head; the V-blocks
+  // on the table and the shaft in their V faces (line contact); each clamp's legs in its block's slots and its screw
+  // through its bridge and down on the shaft (the screw lifts off the shaft before the shaft turns: no screw|shaft
+  // contact while indexing, checked below)
+  ['made-mill-cutter', 'made-mill-head'], ['made-mill-drill', 'made-mill-head-2'],
+  ...['', '-2'].flatMap((n) => [['made-mill-vblock' + n, 'made-mill-table'], ['made-mill-vblock' + n, 'mat_steel_part_11'], ['made-mill-clamp' + n, 'made-mill-vblock' + n],
+    ['made-mill-clamp' + n, 'made-mill-screw' + n], ['made-mill-screw' + n, 'mat_steel_part_11']]),
+  // (machining-20261216) the weld: the pool on the parts it joins and on its bead, under the arc; the filler rod's tip
+  // dabbing into the pool's leading edge (and so the bead it feeds and the joint's edge)
+  ...['made-arc', 'made-filler-rod', 'made-insert-beads', 'made-mount-beads', 'mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_16'].map((name) => ['made-weld-pool', name]),
+  ...['made-insert-beads', 'made-mount-beads', 'mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_16'].map((name) => ['made-filler-rod', name]),
 ].map((pair) => pair.sort().join('|'));
+// (machining-20261216) Parts the swept test leaves out, as not solid: the chips (thrown off the cut, through the tool's
+// and the work's space by design, a few millimetres across), the arc's glow (a light), and the heat tint and the arc's
+// light (colour laid 0.04 to 0.07 mm over the metal round each seam). The README's machining section.
+const MADE_NOT_SOLID = new Set(['made-chips', 'made-arc-glow', 'made-insert-tint', 'made-mount-tint', 'made-insert-light', 'made-mount-light']);
 // The fatigue beat (--fatigue, 2026-12-15): the two drawn cross screws sit in the lower shaft's cross holes, their
 // heads and nuts on its flats (the shanks clear the hole walls); that seat is their working contact.
 const FATIGUE_WORK = ['fatigue-screw-upper', 'fatigue-screw-lower'].map((name) => [name, 'mat_steel_part_11'].sort().join('|'));
@@ -356,8 +386,8 @@ async function madeMode() {
   const FPS = Math.max(1, Number(arg('--fps', '30')));
   OUT = path.resolve(arg('--out', path.join(TREE, '..', 'clearance-made')));
   const runtime = await import(pathToFileURL(path.join(TREE, 'studio-motion-runtime.js')).href);
-  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261217.js')).href);
-  const steering = await import(pathToFileURL(path.join(TREE, 'project-model-tour-steering-20261217.js')).href);
+  const engine = await import(pathToFileURL(path.join(TREE, 'project-model-tour-20261218.js')).href);
+  const steering = await import(pathToFileURL(path.join(TREE, 'project-model-tour-steering-20261218.js')).href);
   const { STEERING_TOUR, STEERING_RIG } = steering;
   const catalog = JSON.parse(fs.readFileSync(path.join(TREE, 'assets', 'studio-motion', 'index.json'), 'utf8'));
   const manifestPath = path.join(TREE, 'assets', 'studio-motion', catalog.projects.steering.manifest);
@@ -372,6 +402,8 @@ async function madeMode() {
     p.pos = p.wpos; buildBVH(p); return p;
   });
   for (const spec of STEERING_RIG.procedural) {
+    // (machining-20261216) The parts that are not solid are left out (MADE_NOT_SOLID).
+    if (MADE_NOT_SOLID.has(spec.name)) continue;
     const base = { name: spec.name, spec, group: spec.group || null, placed: '' };
     if (spec.build) { const g = spec.build(); const pos = Float64Array.from(g.position); parts.push({ ...base, local: pos, idx: g.index, nT: g.index.length / 3, wpos: Float64Array.from(pos) }); parts.at(-1).pos = parts.at(-1).wpos; buildBVH(parts.at(-1)); }
     else parts.push({ ...base, dynamic: true, idx: spec.index(), nT: spec.index().length / 3, signature: null });
@@ -382,8 +414,10 @@ async function madeMode() {
   const chapter = timeline.chapters[1], from = FATIGUE ? fatigueBeat.start : timeline.beats[chapter.first].start, to = FATIGUE ? fatigueBeat.end : timeline.duration;
   const sweptBeats = FATIGUE ? [fatigueBeat] : timeline.beats.slice(chapter.first);
   const WORK = FATIGUE ? FATIGUE_WORK : MADE_WORK;
-  const poseAt = (t) => STEERING_RIG.pose(state, { wheel: engine.wheelAt(timeline, t), channels: Object.fromEntries(STEERING_RIG.channels.map((name) => [name, engine.channelAt(timeline, t, name)])) });
-  // The renderer's clearAt (project-model-tour-render-20261217.js), for the model parts.
+  // (machining-20261216: the pose takes the tour's time, for the turning cutter and drill and the dabbing rod)
+  const channelsAt = (t) => Object.fromEntries(STEERING_RIG.channels.map((name) => [name, engine.channelAt(timeline, t, name)]));
+  const poseAt = (t) => STEERING_RIG.pose(state, { wheel: engine.wheelAt(timeline, t), channels: channelsAt(t), t, channelsAt });
+  // The renderer's clearAt (project-model-tour-render-20261218.js), for the model parts.
   const ease = (u) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
   const shownOf = (t) => {
     const beat = timeline.beats[engine.beatIndexAt(timeline, t)], shown = new Map();
@@ -436,19 +470,88 @@ async function madeMode() {
   { const all = place(0, poseAt(0)).filter((p) => !p.spec);
     for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (collide(all[i], all[j]).triPairs) restPairs.add([all[i].name, all[j].name].sort().join('|')); }
   const allowed = new Set([...restPairs, ...WORK]);
+  // (round 3) Each lathe chuck's swept envelope: its profile (s along its axis from its face, r) revolved through a full
+  // turn: the body (with its key sockets, 0.05 mm proud) and its nose, and each jaw step out to its corners' radius
+  // (a step's box reaches hypot(outer radius, half its width)); the face inside the grip radius closed. The envelope
+  // holds the chuck at every angle, so a part clear of it is clear of the turning jaws between checked poses too.
+  const sweptParts = [];
+  for (const [name, lathe, end] of [['made-lathe-chuck', 'shaft', 'first'], ['made-lathe-chuck-2', 'shaft', 'second'], ['made-cage-chuck', 'cage', 'first'], ['made-cage-chuck-2', 'cage', 'second']]) {
+    const g = steering.CHUCK_SIZES[lathe](end), { R, L, grip, gripLength: gl, jaw } = g, step = (R - 1 - grip) / 3, half = jaw / 2;
+    const r0 = Math.hypot(grip + step, half), r1 = Math.hypot(grip + 2 * step, half), r2 = Math.hypot(R - 1, half), back = -L - 0.34 * R;
+    const profile = [[back, 0], [back, 0.6 * R], [-L, 0.6 * R], [-L, R + 0.05], [0, R + 0.05], [0, r2], [0.32 * gl, r2], [0.32 * gl, r1], [0.62 * gl, r1], [0.62 * gl, r0], [gl, r0], [gl, grip], [0, grip], [0, 0]];
+    const SEG = 96, pos = [], idx = [];
+    for (const [z, r] of profile) for (let k = 0; k < SEG; k++) { const a = 2 * Math.PI * k / SEG; pos.push(r * Math.cos(a) * 0.006125, r * Math.sin(a) * 0.006125, z * 0.006125); }
+    for (let i = 0; i < profile.length; i++) {
+      const j = (i + 1) % profile.length;
+      if (profile[i][1] === 0 && profile[j][1] === 0) continue;
+      for (let k = 0; k < SEG; k++) {
+        const n = (k + 1) % SEG, a = i * SEG + k, b2 = i * SEG + n, c = j * SEG + n, d = j * SEG + k;
+        if (profile[i][1] > 0) idx.push(a, b2, c); if (profile[j][1] > 0) idx.push(a, c, d);
+      }
+    }
+    const local = Float64Array.from(pos), sp = { name: 'swept:' + name, chuck: name, local, idx: Uint32Array.from(idx), nT: idx.length / 3, wpos: Float64Array.from(local), placed: '' };
+    sp.pos = sp.wpos; buildBVH(sp); sweptParts.push(sp);
+  }
+  // the work each chuck grips (and the shaft the bar becomes), which its envelope may touch
+  const GRIPPED = new Set(['made-shaft-stock', 'made-cage-stock', 'mat_steel_part_11', 'mat_steel_part_15']);
+  const swept = { poses: 0, pairs: new Map(), failures: [], chipPoses: 0, chipsChecked: 0, chipFailures: [] };
+  const chipSpec = STEERING_RIG.procedural.find((spec) => spec.name === 'made-chips'), chipGeo = chipSpec.build(), chipLocal = Float64Array.from(chipGeo.position);
+  const chipMatrices = new Float32Array(16 * steering.CHIPS.max);
+  const sweptAt = (t, pose, extra = null) => {
+    const shown = place(t, pose, extra), byName = new Map(shown.map((p) => [p.name, p])), hits = [];
+    const rings = [];
+    for (const sp of sweptParts) {
+      const chuck = byName.get(sp.chuck);
+      if (!chuck) continue;
+      const transform = STEERING_RIG.transform(state, pose, chuck), key = `${transform.position.join(',')}|${transform.quaternion.join(',')}`;
+      if (key !== sp.placed) {
+        for (let v = 0; v < sp.local.length; v += 3) { rotQ(transform.quaternion, sp.local[v], sp.local[v + 1], sp.local[v + 2], sp.wpos, v); sp.wpos[v] += transform.position[0]; sp.wpos[v + 1] += transform.position[1]; sp.wpos[v + 2] += transform.position[2]; }
+        refit(sp); sp.placed = key;
+      }
+      rings.push(sp);
+    }
+    if (!rings.length) return hits;
+    for (const ring of rings) for (const other of shown) {
+      if (other.name === ring.chuck || GRIPPED.has(other.name) || MADE_NOT_SOLID.has(other.name)) continue;
+      const hit = collide(ring, other);
+      if (hit.triPairs) hits.push({ pair: `${ring.name}|${other.name}`, triPairs: hit.triPairs });
+    }
+    if (extra) return hits;
+    swept.poses++;
+    for (const { pair, triPairs } of hits) {
+      swept.pairs.set(pair, (swept.pairs.get(pair) || 0) + 1);
+      if (swept.failures.length < 50) swept.failures.push({ t, pair, triPairs });
+    }
+    // the chips against the envelopes
+    const count = steering.chipsAt(pose, chipMatrices);
+    if (!count) return;
+    swept.chipPoses++;
+    for (let i = 0; i < count; i++) {
+      const M = chipMatrices.subarray(16 * i, 16 * i + 16), wpos = new Float64Array(chipLocal.length);
+      for (let v = 0; v < chipLocal.length; v += 3) {
+        const x = chipLocal[v], y = chipLocal[v + 1], z = chipLocal[v + 2];
+        wpos[v] = M[0] * x + M[4] * y + M[8] * z + M[12]; wpos[v + 1] = M[1] * x + M[5] * y + M[9] * z + M[13]; wpos[v + 2] = M[2] * x + M[6] * y + M[10] * z + M[14];
+      }
+      const chip = { name: 'chip', pos: wpos, wpos, idx: chipGeo.index, nT: chipGeo.index.length / 3 };
+      buildBVH(chip); swept.chipsChecked++;
+      for (const ring of rings) { const hit = collide(ring, chip); if (hit.triPairs && swept.chipFailures.length < 50) swept.chipFailures.push({ t, ring: ring.name, chip: i, triPairs: hit.triPairs }); }
+    }
+    return hits;
+  };
   const times = new Set();
   for (let t = from; t <= to + 1e-9; t += 1 / FPS) times.add(+t.toFixed(4));
   for (const keys of Object.values(timeline.channels)) for (const [t] of keys) if (t >= from) for (const d of [-1e-4, 0, 1e-4]) times.add(+(t + d).toFixed(4));
   for (const beat of sweptBeats) for (const spec of beat.clear || []) for (const r of [spec.out, spec.in]) if (r) for (const v of r) times.add(+(beat.start + v).toFixed(4));
   const seen = new Set(), rows = [], failures = [], touching = new Map();
   for (const t of [...times].filter((t) => t >= from && t <= to).sort((a, b) => a - b)) {
-    const pose = poseAt(t), clear = shownOf(t), key = `${pose.key}|${engine.wheelAt(timeline, t)}|${[...clear.values()].map((v) => v > 0 ? 1 : 0).join('')}`;
+    const pose = poseAt(t), clear = shownOf(t), key = `${pose.key}|${pose.motionKey || ''}|${engine.wheelAt(timeline, t)}|${[...clear.values()].map((v) => v > 0 ? 1 : 0).join('')}`;
     if (seen.has(key)) continue;
     seen.add(key);
     const contacts = contactsAt(t);
     for (const c of contacts) { const e = touching.get(c.pair) || { poses: 0, first: t, last: t }; e.poses++; e.last = t; touching.set(c.pair, e); }
     const bad = contacts.filter((c) => !allowed.has(c.pair));
     for (const c of bad) failures.push({ t, beat: timeline.beats[engine.beatIndexAt(timeline, t)].id, ...c });
+    if (!FATIGUE) sweptAt(t, pose);
     rows.push({ t, contacts: contacts.length, failures: bad.length });
   }
   if (FATIGUE) {
@@ -485,7 +588,54 @@ async function madeMode() {
   const lathe = timeline.beats.find((beat) => beat.id === 'made-lathe-shaft');
   const controlChuck = contactsAt(lathe.holdTime, { name: 'made-lathe-tool', transform: (position, quaternion) => {
     const chuck = STEERING_RIG.transform(state, poseAt(lathe.holdTime), parts.find((p) => p.name === 'made-lathe-chuck'));
-    return { position: chuck.position, quaternion }; } }).filter((c) => !allowed.has(c.pair));
+    // (machining-20261216: the chuck is bored through for its bar, so the tool goes onto its body, 1.4 bar radii out
+    // from the axis, where it was onto the chuck's centre)
+    const out = steering.MADE_FRAMES.shaft.e1.map((v) => v * 1.4 * 12.7 * 0.006125);
+    return { position: chuck.position.map((v, i) => v + out[i]), quaternion }; } }).filter((c) => !allowed.has(c.pair));
+  // (machining-20261216) The filler rod moved onto the torch's cup, at that same moment; and the drill, at the hold of
+  // its first hole, moved down onto the nearer V-block's centre.
+  // (the rod's vertices are placed where they are drawn, so the control moves its tip 10 mm up the torch's axis from
+  // the tungsten's tip, into the cup)
+  const controlRod = contactsAt(layTime, { name: 'made-filler-rod', transform: (position, quaternion) => {
+    const torch = STEERING_RIG.transform(state, poseAt(layTime), parts.find((p) => p.name === 'made-torch'));
+    const rod = steering.fillerRodAt(channelsAt(layTime)), axis = [0, 0, 0]; rotQ(torch.quaternion, 0, 0, 10 * 0.006125, axis, 0);
+    return { position: position.map((v, i) => v + torch.position[i] + axis[i] - rod.tip[i]), quaternion }; } }).filter((c) => !allowed.has(c.pair));
+  const mill = timeline.beats.find((beat) => beat.id === 'made-mill-shaft');
+  let drillTime = mill.start; while (engine.channelAt(timeline, drillTime, 'mill') < 6.5 && drillTime < mill.end) drillTime += 0.001;
+  // (onto the block's V, its point 16 mm below the shaft's axis, past the V's apex)
+  const controlDrill = contactsAt(drillTime, { name: 'made-mill-drill', transform: (position, quaternion) => {
+    const block = STEERING_RIG.transform(state, poseAt(drillTime), parts.find((p) => p.name === 'made-mill-vblock'));
+    const down = [0, 0, 0]; rotQ(quaternion, 0, 0, -16 * 0.006125, down, 0);
+    const mid = steering.MADE_FRAMES.shaft.u.map((v) => v * 9 * 0.006125);
+    return { position: block.position.map((v, i) => v + mid[i] + down[i]), quaternion }; } }).filter((c) => !allowed.has(c.pair));
+  // (machining-20261216) The turning tool, at the lathe's hold (the live centre in), moved in onto the centre's nose:
+  // its point 8 mm past the centre's tip and 3 mm off the axis (it must touch the centre).
+  const controlCentre = contactsAt(lathe.holdTime, { name: 'made-lathe-tool', transform: (position, quaternion) => ({ position: steering.MADE_FRAMES.shaft.point(steering.CENTRE_HOLD.tip + 8, 3, 0), quaternion }) }).filter((c) => !allowed.has(c.pair));
+  // (round 3) The turning tools moved 2 mm into the shaft lathe's chucks, 40 mm from the axis (beyond the 22.2 mm radius
+  // of the chuck first drawn): the first tool at the hold (the first chuck in), the second half way through facing the
+  // pinion end (the second chuck in, after the swap). Each must touch its chuck.
+  const SHAFT = steering.MADE_FRAMES.shaft;
+  const controlBig = contactsAt(lathe.holdTime, { name: 'made-lathe-tool', transform: (position, quaternion) => ({ position: SHAFT.point(steering.CHUCK_SIZES.shaft('first').front - steering.CHUCK_SIZES.shaft('first').gripLength - 2, 40, 0), quaternion }) })
+    .filter((c) => !allowed.has(c.pair));
+  // ... and the envelope test sees a part a turning jaw would pass: the first tool's tip moved to s -8 (behind the jaws'
+  // face, beside their second step), 32 mm out, where the jaws sweep; the envelope must touch it.
+  const controlSwept = sweptAt(lathe.holdTime, poseAt(lathe.holdTime), { name: 'made-lathe-tool', transform: (position, quaternion) => ({ position: SHAFT.point(-8, 32, 0), quaternion }) });
+  let faceTime = lathe.start; while (engine.channelAt(timeline, faceTime, 'lathe') < 7.5 && faceTime < lathe.end) faceTime += 0.001;
+  const controlBig2 = contactsAt(faceTime, { name: 'made-lathe-tool-2', transform: (position, quaternion) => ({ position: SHAFT.point(steering.CHUCK_SIZES.shaft('second').front + steering.CHUCK_SIZES.shaft('second').gripLength + 2, 40, 0), quaternion }) })
+    .filter((c) => !allowed.has(c.pair));
+  // While the shaft turns (each 90 degree index), every clamp is fully open and neither screw touches it; and while a
+  // clamp is opening or closing at all, its screw is off the shaft.
+  const indexing = [], shaftPart = parts.find((p) => p.name === 'mat_steel_part_11');
+  const shaftAt = (t) => JSON.stringify(STEERING_RIG.transform(state, poseAt(t), shaftPart));
+  let turning = 0, openChecked = 0;
+  for (let t = mill.start; t <= mill.end; t += 1 / 120) {
+    const v = engine.channelAt(timeline, t, 'mill'), open = steering.clampOpenAt(v), turns = shaftAt(t) !== shaftAt(t + 1 / 240);
+    if (turns) turning++;
+    if (!turns && !(open > 1e-3)) continue;
+    openChecked++;
+    const hits = contactsAt(t).filter((c) => /made-mill-screw/.test(c.pair) && /mat_steel_part_11|made-mill-stock/.test(c.pair));
+    if (hits.length || (turns && open < 1 - 1e-6)) indexing.push({ t: +t.toFixed(4), v: +v.toFixed(4), open: +open.toFixed(4), turns, pairs: hits.map((c) => c.pair) });
+  }
   const result = {
     schema: 'model-tour-clearance-made-v1', project: 'steering', tour: STEERING_TOUR.id, chapter: chapter.label, from, to,
     method: `The tour's rig (STEERING_RIG) and the renderer's clear rule over the "Fabrication" chapter, at every 1/${FPS} s and every channel and clear key (repeated poses skipped); source parts by their posed transforms, the chapter's generated parts by their places; every pair of shown parts (but two model parts rigid in one moving group) by BVH + exact triangle-triangle test (touching within 1e-10 units counts). Pass: no pair touches that did not touch at frame 0, except the listed working contacts (MADE_WORK).`,
@@ -496,14 +646,26 @@ async function madeMode() {
     positiveControls: {
       torchOnBead: { at: +layTime.toFixed(3), newContacts: controlTorch.length, pairs: controlTorch.slice(0, 10).map((c) => c.pair) },
       toolOnChuck: { at: lathe.holdTime, newContacts: controlChuck.length, pairs: controlChuck.slice(0, 10).map((c) => c.pair) },
+      rodOnTorch: { at: +layTime.toFixed(3), newContacts: controlRod.length, pairs: controlRod.slice(0, 10).map((c) => c.pair) },
+      drillOnVBlock: { at: +drillTime.toFixed(3), newContacts: controlDrill.length, pairs: controlDrill.slice(0, 10).map((c) => c.pair) },
+      toolOnLiveCentre: { at: lathe.holdTime, newContacts: controlCentre.length, pairs: controlCentre.slice(0, 10).map((c) => c.pair) },
+      toolIntoLargeChuck: { at: lathe.holdTime, newContacts: controlBig.length, pairs: controlBig.slice(0, 10).map((c) => c.pair), hitsChuck: controlBig.some((c) => c.pair === 'made-lathe-chuck|made-lathe-tool') },
+      toolInJawSweep: { at: lathe.holdTime, pairs: controlSwept.map((c) => c.pair), hitsEnvelope: controlSwept.some((c) => c.pair === 'swept:made-lathe-chuck|made-lathe-tool') },
+      toolIntoLargeChuck2: { at: +faceTime.toFixed(3), newContacts: controlBig2.length, pairs: controlBig2.slice(0, 10).map((c) => c.pair), hitsChuck: controlBig2.some((c) => c.pair === 'made-lathe-chuck-2|made-lathe-tool-2') },
     },
-    pass: failures.length === 0 && controlTorch.length > 0 && controlChuck.length > 0,
+    sweptChucks: { method: 'each lathe chuck\'s envelope (body, nose and stepped jaws revolved through a full turn) against every other shown solid part but the work it grips, and against every chip (each copy as drawn), at every checked pose where the chuck is shown', posesWithAChuck: swept.poses,
+      pairs: Object.fromEntries(swept.pairs), failures: swept.failures, chipPoses: swept.chipPoses, chipsChecked: swept.chipsChecked, chipFailures: swept.chipFailures },
+    notSolid: [...MADE_NOT_SOLID],
+    screwsOffWhileIndexing: { checked: 'every 1/120 s of the mill beat where the shaft turns or a clamp is open at all', samplesTurning: turning, samplesChecked: openChecked, failures: indexing.slice(0, 20), count: indexing.length },
+    pass: failures.length === 0 && controlTorch.length > 0 && controlChuck.length > 0 && controlRod.length > 0 && controlDrill.length > 0 && controlCentre.length > 0 && indexing.length === 0 && turning > 0
+      && controlBig.some((c) => c.pair === 'made-lathe-chuck|made-lathe-tool') && controlBig2.some((c) => c.pair === 'made-lathe-chuck-2|made-lathe-tool-2')
+      && controlSwept.some((c) => c.pair === 'swept:made-lathe-chuck|made-lathe-tool') && swept.poses > 0 && swept.pairs.size === 0 && swept.chipsChecked > 0 && swept.chipFailures.length === 0,
     perPose: rows, seconds: (Date.now() - T0) / 1000,
   };
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'clearance-made-steering.json'), JSON.stringify(result, null, 1));
   console.log(JSON.stringify({ poses: result.poses, pass: result.pass, failureCount: failures.length, firstFailures: failures.slice(0, 12), working: result.working, otherContacts: result.otherContacts,
-    positiveControls: result.positiveControls, seconds: result.seconds }, null, 1));
+    positiveControls: result.positiveControls, screwsOffWhileIndexing: result.screwsOffWhileIndexing, sweptChucks: result.sweptChucks, seconds: result.seconds }, null, 1));
   process.exitCode = result.pass ? 0 : 1;
 }
 

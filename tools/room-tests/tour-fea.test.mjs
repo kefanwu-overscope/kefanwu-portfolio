@@ -8,9 +8,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, beatIndexAt } from '../../project-model-tour-20261217.js';
-import { STEERING_TOUR, FEA_CLEAR, FEA_KEEPS, FEA_RESULT, HOUSINGS } from '../../project-model-tour-steering-20261217.js';
-import { TOUR as VINE_TOUR, FEA as VINE_FEA } from '../../project-model-tour-vineRobot-20261217.js';
+import { buildTimeline, beatIndexAt } from '../../project-model-tour-20261218.js';
+import { STEERING_TOUR, FEA_CLEAR, FEA_KEEPS, FEA_RESULT, HOUSINGS } from '../../project-model-tour-steering-20261218.js';
+import { TOUR as VINE_TOUR, FEA as VINE_FEA } from '../../project-model-tour-vineRobot-20261218.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
 const catalog = JSON.parse(await read('assets/studio-motion/index.json'));
@@ -58,7 +58,7 @@ test('vineRobot: the Analysis beat keeps its qualifier on narrow stages, frames 
 });
 
 test('The renderer: the field over its own skins, lifted in depth only; drafting only with the field; the narrow legend band', async () => {
-  const render = await read('project-model-tour-render-20261217.js');
+  const render = await read('project-model-tour-render-20261218.js');
   // The lift moves depth only: x and y are the unlifted clip position.
   assert.match(render, /gl_Position = vec4\(clip\.xy, lifted\.z \/ lifted\.w \* clip\.w, clip\.w\);/);
   assert.match(render, /const FIELD_DRAFTING = new Set\(\['legend', 'torque', 'fixture', 'loads', 'support'\]\);/);
@@ -67,7 +67,7 @@ test('The renderer: the field over its own skins, lifted in depth only; drafting
   assert.match(render, /if \(beat\.screwField && FIELD_DRAFTING\.has\(item\.kind\) && !screws\.mesh\) continue;/);
   assert.match(render, /function buildSkins\(fieldPart\)/);
   // (2026-12-15: and the making chapter's fading procedural parts, and the fatigue beat's screw field)
-  assert.match(render, /hide: \[\.\.\.\(field\.mesh \? \[field\.mesh, \.\.\.field\.skins\.map\(\(skin\) => skin\.mesh\)\] : \[\]\), \.\.\.\(screws\.mesh \? \[screws\.mesh\] : \[\]\), \.\.\.field\.fading, \.\.\.partFading\.map\(\(part\) => part\.object\)\]/, 'the fields, the skins and fading parts stay out of the veil\'s G-buffer');
+  assert.match(render, /hide: \[\.\.\.\(field\.mesh \? \[field\.mesh, \.\.\.field\.skins\.map\(\(skin\) => skin\.mesh\)\] : \[\]\), \.\.\.\(screws\.mesh \? \[screws\.mesh\] : \[\]\), \.\.\.field\.fading, \.\.\.partFading\.map\(\(part\) => part\.object\),[^\]]*?\.\.\.model\.parts\.filter\(\(part\) => part\.spec\?\.instances\)\.map\(\(part\) => part\.object\), \.\.\.model\.unlined\]/, 'the fields, the skins, fading parts, instanced parts (machining-20261216: the chips) and see-through or added-light parts (the weld\'s glow, tint and light) stay out of the veil\'s G-buffer');
   assert.match(render, /else if \(spec\.legendBand && mz\.y < PHONE_LEGEND_BAND\)/);
   // 2026-12-15: legendBand 'bottom' (the fatigue beat) keeps the band, and the narrow legend, at the stage's foot.
   assert.match(render, /if \(spec\.legendBand === 'bottom'\) \{ if \(mz\.y \+ mz\.height > height - PHONE_LEGEND_BAND\)/);

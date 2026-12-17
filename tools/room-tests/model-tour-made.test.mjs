@@ -10,10 +10,10 @@ import test from 'node:test';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings } from '../../project-model-tour-20261217.js';
+import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings } from '../../project-model-tour-20261218.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_TEXT, MADE_PROCEDURAL, MADE_PARTS, MADE_FRAMES, INSERT_SEAMS, MOUNT_SEAMS, insertCrown,
-} from '../../project-model-tour-steering-20261217.js';
+} from '../../project-model-tour-steering-20261218.js';
 import { readBufferView } from '../../studio-motion-runtime.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
@@ -42,9 +42,9 @@ function picture(t) {
 }
 
 test('Five making beats, each a line of the page\'s Fabrication supplement, in the order the parts were made', () => {
-  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['Fabrication', 12, 16, 5]);
+  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['Fabrication', 8, 12, 5]);
   assert.deepEqual(MADE.map((beat) => [beat.id, beat.eyebrow]), [['made-lathe-shaft', 'Lathe'], ['made-mill-shaft', 'Mill'], ['made-lathe-cage', 'Lathe'], ['made-weld-inserts', 'TIG'], ['made-weld-mount', 'TIG']]);
-  assert.deepEqual(MADE.map((beat) => +beat.duration.toFixed(9)), [11.2, 11, 11.4, 10.2, 10]);
+  assert.deepEqual(MADE.map((beat) => +beat.duration.toFixed(9)), [12.6, 11, 11.4, 10.2, 10]);
   const section = data.window.caseStudySupplements.steering.sections[4];
   assert.equal(section.id, 'steering-fabrication-sequence');
   assert.equal(section.title, 'Fabrication', 'the page section and the chapter share one name (navigator-20261215; was How it was made)');
@@ -90,16 +90,19 @@ test('The making channels are zero in the Design chapter and at the end; the cha
     const before = picture(beat.end - 0.05).places.filter((place) => place.visible && place.opacity > 0.02).length;
     assert(before <= 2, `${beat.id}: at most the beads and the arc are left 0.05 s before its end (${before})`);
   }
-  // The groups: every generated part is a stock, a tool or a bead, and has a quiet, non-emissive material.
+  // The groups: every generated part is a stock, a tool, a bead, a machine's standing part, the chips, the mill's
+  // holding (V-blocks, clamps, screws) or the weld's glow, pool, rod, tint and light (machining-20261216), and has a quiet,
+  // non-emissive material: a grey or a warm near-white; the arc, its glow and light, the pool and the rod are warm (never blue).
   const names = MADE_PROCEDURAL.map((spec) => spec.name);
-  assert.deepEqual([...MADE_PARTS.stock, ...MADE_PARTS.tools, ...MADE_PARTS.beads].sort(), [...names].sort());
+  assert.deepEqual([...MADE_PARTS.stock, ...MADE_PARTS.tools, ...MADE_PARTS.beads, ...MADE_PARTS.machines, ...MADE_PARTS.chips, ...MADE_PARTS.holding, ...MADE_PARTS.weld].sort(), [...names].sort());
   for (const spec of MADE_PROCEDURAL) {
     const material = spec.material;
     assert(!('emissive' in material) && !('emissiveIntensity' in material), `${spec.name}: no glow`);
     if (material.color) {
       const [r, g, b] = [1, 3, 5].map((i) => parseInt(material.color.slice(i, i + 2), 16));
       assert(b <= Math.max(r, g) + 12, `${spec.name}: no blue (${material.color})`);
-      assert(Math.max(r, g, b) - Math.min(r, g, b) <= 24, `${spec.name}: a grey or a warm near-white (${material.color})`);
+      if ([...MADE_PARTS.weld, 'made-arc'].includes(spec.name)) assert(r >= g && g >= b, `${spec.name}: warm (${material.color})`);
+      else assert(Math.max(r, g, b) - Math.min(r, g, b) <= 24, `${spec.name}: a grey or a warm near-white (${material.color})`);
     }
   }
 });
@@ -167,7 +170,7 @@ test('The turned bars end as the published parts: the shaft but for the mill\'s 
   const geometry = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
   const radial = (f, p) => { const d = p.map((x, k) => x - f.o[k]); const s = d.reduce((sum, x, k) => sum + x * f.u[k], 0); return [s / MM, Math.hypot(...d.map((x, k) => x - f.u[k] * s)) / MM]; };
   const segment = (p, a, b) => { const ab = [b[0] - a[0], b[1] - a[1]], ap = [p[0] - a[0], p[1] - a[1]], l = ab[0] ** 2 + ab[1] ** 2, u = l ? Math.max(0, Math.min(1, (ap[0] * ab[0] + ap[1] * ab[1]) / l)) : 0; return Math.hypot(ap[0] - u * ab[0], ap[1] - u * ab[1]); };
-  for (const [part, stock, frame, channel, end] of [['mat_steel_part_11', 'made-shaft-stock', 'shaft', 'lathe', 8.5], ['mat_steel_part_15', 'made-cage-stock', 'cage', 'cage', 9.5]]) {
+  for (const [part, stock, frame, channel, end] of [['mat_steel_part_11', 'made-shaft-stock', 'shaft', 'lathe', 9.5], ['mat_steel_part_15', 'made-cage-stock', 'cage', 'cage', 9.5]]) {
     const spec = MADE_PROCEDURAL.find((item) => item.name === stock), f = MADE_FRAMES[frame];
     const out = spec.positions({ channels: { [channel]: end } }, new Float32Array(spec.vertices * 3)), RING = 72, profile = [];
     for (let o = 0; o + 6 * RING <= out.length; o += 6 * RING) profile.push([radial(f, [...out.slice(o, o + 3)]), radial(f, [...out.slice(o + 3 * RING, o + 3 * RING + 3)])]);

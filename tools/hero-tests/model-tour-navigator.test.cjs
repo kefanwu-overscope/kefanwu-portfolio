@@ -119,17 +119,20 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       const h0 = await height(page);
       let tr = await track(page);
       const at = (f) => ({ x: tr.left + f * tr.width, y: tr.top + tr.height / 2 }), time = (f) => timeUnder(tr, at(f).x), slack = Math.max(...tr.segments.map((g) => g.duration / (g.right - g.left))) * 1.5;
-      // Every name shows at 1440, so a section or two is drawn wider than its share: the seek reads the drawn segments.
-      assert.ok(tr.segments.some((g) => Math.abs((g.right - g.left) / tr.width - g.duration / tr.span) > 0.005), "a widened section (Requirements)");
+      // Every name shows at 1440; the seek reads the drawn segments. (machining-20261216: with Design's eight steps no section
+      // is drawn wider than its share at 1440 any more (the widened one, Requirements, left the tour), so the click below goes
+      // three quarters into a widened section if there is one, else into the narrowest drawn one; the widening itself stays
+      // covered by tools/room-tests/model-tour-navigator.test.mjs.)
       // Over each drawn segment's middle the tip names that segment's step; a click on the widened one seeks into it.
       for (const g of tr.segments) {
         await page.mouse.move((g.left + g.right) / 2, tr.top + tr.height / 2); await sleep(40);
         assert.equal(await page.evaluate(() => { const n = document.querySelector(".tour-tip"); return n.hidden ? null : Number(n.dataset.beat); }), g.index, `the tip over step ${g.index + 1}`);
       }
-      const wide = tr.segments.find((g) => (g.right - g.left) / tr.width - g.duration / tr.span > 0.005);
+      const wide = tr.segments.find((g) => (g.right - g.left) / tr.width - g.duration / tr.span > 0.005)
+        || tr.segments.reduce((a, g) => (g.right - g.left < a.right - a.left ? g : a));
       await page.mouse.click(wide.left + 0.75 * (wide.right - wide.left), tr.top + tr.height / 2); await sleep(60);
       const into = await state(page);
-      assert.ok(into.beat === wide.index && Math.abs(into.t - (wide.start + 0.75 * wide.duration)) < 0.3, `three quarters along the widened step: ${into.t} vs ${wide.start + 0.75 * wide.duration}`);
+      assert.ok(into.beat === wide.index && Math.abs(into.t - (wide.start + 0.75 * wide.duration)) < 0.3, `three quarters along the drawn step: ${into.t} vs ${wide.start + 0.75 * wide.duration}`);
       await page.mouse.move(0, 0);
       // A click while playing: a seek there, and it plays on.
       let p = at(0.5); await page.mouse.click(p.x, p.y); await sleep(60);
@@ -175,7 +178,7 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       const names = await page.evaluate(() => [...document.querySelectorAll(".tour-segment")].map((b) => b.getAttribute("aria-label")));
       const expected = await page.evaluate(() => window.__caseTour.timeline.beats.map((b) => `Step ${b.local + 1} of ${window.__caseTour.timeline.chapters[b.chapter].count} in ${window.__caseTour.timeline.chapters[b.chapter].label}: ${b.eyebrow}. ${b.title.text}`));
       assert.deepEqual(names, expected);
-      assert.ok(names[12].startsWith("Step 1 of 5 in Fabrication: Lathe. "), names[12]);
+      assert.ok(names[8].startsWith("Step 1 of 5 in Fabrication: Lathe. "), names[8]); // (machining-20261216: Design is eight steps)
       assert.equal(await page.evaluate(() => document.querySelectorAll('.tour-segments:not([hidden]) .tour-segment[tabindex="0"]').length), 1, "one tab stop");
       // Tab from the play button reaches the chapter names and then the timeline's one stop.
       await page.focus(".tour-toggle");
@@ -188,12 +191,12 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       r = await step("ArrowRight"); assert.equal(r.s.beat, 1); assert.equal(r.focus, 1); assert.equal(r.s.t, r.hold); assert.equal(r.s.playing, false);
       r = await step("ArrowRight"); assert.equal(r.s.beat, 2);
       r = await step("ArrowLeft"); assert.equal(r.s.beat, 1);
-      r = await step("End"); assert.equal(r.s.beat, 11, "End: the chapter's last step"); assert.equal(r.s.chapter, 0);
+      r = await step("End"); assert.equal(r.s.beat, 7, "End: the chapter's last step"); assert.equal(r.s.chapter, 0);
       const visible = await page.evaluate(() => { const tip = document.querySelector(".tour-tip"); return !tip.hidden && tip.querySelector(".tour-tip-title").textContent; });
-      assert.equal(visible, await page.evaluate(() => window.__caseTour.timeline.beats[11].title.text), "a focused step shows its tip");
-      r = await step("ArrowRight"); assert.equal(r.s.beat, 12, "past the end of Design: the first Fabrication step"); assert.equal(r.s.chapter, 1); assert.equal(r.focus, 12, "the focus follows into the other chapter");
-      r = await step("End"); assert.equal(r.s.beat, 16);
-      r = await step("Home"); assert.equal(r.s.beat, 12);
+      assert.equal(visible, await page.evaluate(() => window.__caseTour.timeline.beats[7].title.text), "a focused step shows its tip");
+      r = await step("ArrowRight"); assert.equal(r.s.beat, 8, "past the end of Design: the first Fabrication step"); assert.equal(r.s.chapter, 1); assert.equal(r.focus, 8, "the focus follows into the other chapter");
+      r = await step("End"); assert.equal(r.s.beat, 12);
+      r = await step("Home"); assert.equal(r.s.beat, 8);
       r = await step("Enter"); assert.equal(r.s.t, r.hold);
       assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), "solid", "a visible focus ring");
       assert.deepEqual(errors, []);
@@ -206,7 +209,7 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
         const { ctx, page, errors } = await open(size, STEERING);
         await page.evaluate(() => window.__caseTour.pause());
         const rows = [];
-        for (const beat of [0, 2, 5, 8, 11, 12, 14, 16]) {
+        for (const beat of [0, 2, 5, 7, 8, 10, 12]) {
           await page.evaluate((i) => window.__caseTour.seekBeat(i), beat); await sleep(120);
           const l = await labels(page);
           assert.deepEqual(l.problems, [], `${size}, step ${beat + 1}: ${l.problems.join("; ")}`);
@@ -217,15 +220,15 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
         assert.deepEqual(errors, []);
         await ctx.close();
       }
-      // Wide: Design's nine names and Fabrication's four, all in full at 1440 and 1280 ("-" is a name left out);
-      // narrow: "NN / 12 Eyebrow".
+      // Wide: Design's six names (machining-20261216; nine before) and Fabrication's four, all in full at 1440 and 1280
+      // ("-" is a name left out); narrow: "NN / 08 Eyebrow".
       for (const size of [1440, 1280]) {
-        assert.ok(report[size].includes("Result | Goal | Requirements | Decisions | Analysis | Fatigue | Build | Final hardware | Validation"), `${size}: ${JSON.stringify(report[size])}`);
+        assert.ok(report[size].includes("Result | Decisions | Analysis | Fatigue | Final hardware | Validation"), `${size}: ${JSON.stringify(report[size])}`);
         assert.ok(report[size].includes("Lathe | Mill | Lathe | TIG"), `${size}: ${JSON.stringify(report[size])}`);
         assert.ok(report[size].every((r) => !r.split(" | ").includes("-")), `${size}: no name left out`);
       }
-      assert.ok(report[1024].some((r) => r.split(" | ").length === 9), JSON.stringify(report[1024]));
-      assert.ok(report[390].includes("01 / 12 Result") && report[390].includes("05 / 05 TIG"), JSON.stringify(report[390]));
+      assert.ok(report[1024].some((r) => r.split(" | ").length === 6), JSON.stringify(report[1024]));
+      assert.ok(report[390].includes("01 / 08 Result") && report[390].includes("05 / 05 TIG"), JSON.stringify(report[390]));
     });
 
     await t.test("the page height holds through chapter switches, step changes, playing and the phone's list; the list opens over the stage and closes", async () => {
@@ -234,7 +237,7 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
         const h0 = await height(page), heights = [h0];
         await page.click('.tour-chapter[data-chapter="1"]'); await sleep(400); heights.push(await height(page));
         await page.click('.tour-chapter[data-chapter="0"]'); await sleep(400); heights.push(await height(page));
-        for (const beat of [3, 9, 15]) { await page.evaluate((i) => window.__caseTour.seekBeat(i), beat); await sleep(150); heights.push(await height(page)); }
+        for (const beat of [3, 9, 11]) { await page.evaluate((i) => window.__caseTour.seekBeat(i), beat); await sleep(150); heights.push(await height(page)); }
         await page.evaluate(() => window.__caseTour.play()); for (let k = 0; k < 6; k++) { await sleep(500); heights.push(await height(page)); }
         if (size === 390) {
           await page.evaluate(() => window.__caseTour.pause());
@@ -245,17 +248,17 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
               chapters: [...list.querySelectorAll(".tour-list-chapter")].map((n) => n.textContent), overflow: document.documentElement.scrollWidth - innerWidth }; });
           assert.ok(open1.list && open1.expanded === "true", "the list opens");
           assert.ok(open1.top >= 0 && open1.top >= open1.stageTop - 64, `over the stage: ${JSON.stringify(open1)}`);
-          assert.equal(open1.items.length, 17); assert.ok(open1.items.every(([h, fits]) => h >= 44 && fits), "every step a 44 px target, its title whole");
+          assert.equal(open1.items.length, 13); assert.ok(open1.items.every(([h, fits]) => h >= 44 && fits), "every step a 44 px target, its title whole");
           assert.deepEqual(open1.chapters, ["Design", "Fabrication"]); assert.ok(open1.overflow <= 0);
           heights.push(await height(page));
-          await page.tap('.tour-list-item[data-beat="13"]'); await sleep(300);
-          const s = await state(page), hold = await page.evaluate(() => window.__caseTour.timeline.beats[13].holdTime);
-          assert.ok(!s.list && s.beat === 13 && s.t === hold && s.chapter === 1, `a list item seeks to its step and closes the list: ${JSON.stringify(s)}`);
+          await page.tap('.tour-list-item[data-beat="9"]'); await sleep(300);
+          const s = await state(page), hold = await page.evaluate(() => window.__caseTour.timeline.beats[9].holdTime);
+          assert.ok(!s.list && s.beat === 9 && s.t === hold && s.chapter === 1, `a list item seeks to its step and closes the list: ${JSON.stringify(s)}`);
           await page.tap(".tour-current"); await sleep(200);
           await page.keyboard.press("Escape"); await sleep(200);
           assert.equal((await state(page)).list, false, "Escape closes it");
-          await page.tap(".tour-next"); await sleep(200); assert.equal((await state(page)).beat, 14, "next");
-          await page.tap(".tour-prev"); await sleep(200); assert.equal((await state(page)).beat, 13, "previous");
+          await page.tap(".tour-next"); await sleep(200); assert.equal((await state(page)).beat, 10, "next");
+          await page.tap(".tour-prev"); await sleep(200); assert.equal((await state(page)).beat, 9, "previous");
           heights.push(await height(page));
         }
         assert.deepEqual([...new Set(heights)], [h0], `${size}: the page height`);
@@ -302,12 +305,12 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       });
     }
 
-    await t.test("wide stages: the caption stands at one place for every step; narrow stages: the five right-angle leaders", async () => {
+    await t.test("wide stages: the caption stands at one place for every step; narrow stages: the three right-angle leaders", async () => {
       for (const size of [1440, 1280, 1024]) {
         const { ctx, page, errors } = await open(size, STEERING);
         await page.evaluate(() => window.__caseTour.pause());
         const places = new Set();
-        for (let beat = 0; beat < 17; beat++) {
+        for (let beat = 0; beat < 13; beat++) {
           await page.evaluate((i) => window.__caseTour.seekBeat(i), beat); await sleep(100);
           places.add(await page.evaluate(() => { const r = document.querySelector(".tour-caption").getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)}`; }));
         }
@@ -318,7 +321,7 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       for (const size of [390, 320]) {
         const { ctx, page, errors } = await open(size, STEERING);
         await page.evaluate(() => window.__caseTour.pause());
-        for (const beat of [1, 3, 4, 7, 11]) {
+        for (const beat of [1, 4, 7]) { // (machining-20261216: bends, stress, validation; the goal and phasing beats were removed)
           await page.evaluate((i) => window.__caseTour.seekBeat(i), beat); await sleep(500);
           const shape = await page.evaluate(() => { const d = document.querySelector(".tour-leader-line").getAttribute("d"); const n = d.match(/-?[\d.]+/g).map(Number); const pts = []; for (let k = 0; k + 1 < n.length; k += 2) pts.push([n[k], n[k + 1]]); return pts; });
           assert.equal(shape.length, 3, `${size}, step ${beat + 1}: three points`);

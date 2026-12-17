@@ -5,10 +5,10 @@
   "sample": 0,
   "projects": {
     "steering": {
-      "url": "models/room-current/steering.db681ab9882824eb.glb.gz",
-      "sha256": "db681ab9882824eb5f4aa76dca3a7e4bbad26e0bb3749d552df214d6fbb1a80c",
-      "bytes": 361918,
-      "glbBytes": 626660,
+      "url": "models/room-current/steering.b065bc84d245ad8a.glb.gz",
+      "sha256": "b065bc84d245ad8a7f0a94ccbd57c79d0eff1fe725e9e5f63afa8952143236d1",
+      "bytes": 362305,
+      "glbBytes": 628456,
       "compression": "gzip",
       "triangles": 19144,
       "bounds": {
@@ -25,8 +25,8 @@
       },
       "frontYaw": -0.5667292443623301,
       "source": {
-        "manifest": "assets/studio-motion/steering/manifest.58205faed00ee856.json",
-        "manifestSha256": "58205faed00ee856ad236b9df0e0532d2e942c1f54af76c2952478477c1d5f5c",
+        "manifest": "assets/studio-motion/steering-steel-20261216/manifest.7c7af81339ed349c.json",
+        "manifestSha256": "7c7af81339ed349c685c39eedccf8fd67f54d84d7d2922bae8e7921b6b52fc97",
         "geometrySha256": "399ef952de1a515d51acb6f55fc3cee7120543f802f9dfd9841b283cb56d8057",
         "initialMotionSha256": "c0592ed4ddf75a8fd122df9e79afc82adb57ee467d73104e8446f5c4ca9b2700"
       }

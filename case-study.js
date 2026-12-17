@@ -81,8 +81,8 @@
   // module's own footprint, checked by tools/room-tests/model-tour.test.mjs). ?story=classic keeps the
   // pinned scroll story (a QA switch). Every other project keeps it.
   const TOUR_PROJECTS = {
-    // Two chapters (2026-12-15): Design, twelve steps (the fatigue estimate after the stress, 2026-12-15); Fabrication, five (named How it was made until the navigator release).
-    steering: { id: 'steering-20261203', steps: 17, chapters: [['Design', 12], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
+    // Two chapters (2026-12-15): Design, eight steps (twelve until machining-20261216, which drops goal, requirements, phasing and build); Fabrication, five (named How it was made until the navigator release).
+    steering: { id: 'steering-20261203', steps: 13, chapters: [['Design', 8], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
     vineRobot: { id: 'vineRobot-20261205', steps: 9, subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
@@ -197,13 +197,13 @@
 
   // Render at once with the same white initial pose as the live viewer and
   // streamed animation. The catalog may refine the poster afterwards.
-  // AURA and the recoloured scanner use their own dated derivative sets,
-  // which carry all four widths.
-  const coverDirectory = key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : 'assets/editorial/white-20261011/';
+  // AURA, the recoloured scanner and the matte-steel steering (steel-20261216)
+  // use their own dated derivative sets, which carry all four widths.
+  const coverDirectory = key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-steel-20261216/' : 'assets/editorial/white-20261011/';
   const cover = { ...editorial.cover,
     src: `${coverDirectory}${key}-wide-1800.webp`,
     // The 1200w step was added later under its own dated directory.
-    srcset: [480, 960, 1200, 1800].map(width => `${width === 1200 && key !== 'aura' && key !== 'scanner' ? 'assets/editorial/white-20261022/' : coverDirectory}${key}-wide-${width}.webp ${width}w`).join(', '),
+    srcset: [480, 960, 1200, 1800].map(width => `${width === 1200 && key !== 'aura' && key !== 'scanner' && key !== 'steering' ? 'assets/editorial/white-20261022/' : coverDirectory}${key}-wide-${width}.webp ${width}w`).join(', '),
   };
   // The cover's sizes are the width it is drawn at (sharp-20261214), so srcset picks a file at least as
   // wide as the screen's pixels: a portrait screen (at most 4:5) magnifies a story stage up to 1.5x
@@ -218,7 +218,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3000);
     try {
-      const response = await fetch('assets/editorial/scanner-color-20261024/animation-covers.json', { signal: controller.signal, cache: 'force-cache' });
+      const response = await fetch('assets/editorial/steering-steel-20261216/animation-covers.json', { signal: controller.signal, cache: 'force-cache' });
       if (!response.ok) throw new Error('Cover catalog unavailable');
       const catalog = await response.json();
       const entry = catalog.version === 1 && catalog.projects?.[key];
@@ -535,7 +535,7 @@
       frame = requestAnimationFrame(layoutTour);
     });
     // The engine and the project's tour data together (the engine mounts the section once both are in).
-    Promise.all([import('./project-model-tour-20261217.js'), import(`./project-model-tour-${tourKey}-20261217.js`)])
+    Promise.all([import('./project-model-tour-20261218.js'), import(`./project-model-tour-${tourKey}-20261218.js`)])
       .catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
   }
   if (drawArrival) {

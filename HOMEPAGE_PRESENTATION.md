@@ -1,5 +1,22 @@
 # Homepage presentation
 
+## Steering card: matte steel · 2026-12-16
+
+The owner asked (2026-12-16, translated from Chinese) for the covers, the homepage animation and the 3D studio to
+become matte steel like the machined steering parts. Commit: this entry's own commit, parent 24e2dd9a; the same
+commit shortens the steering tour and details its machining and welding (AGENT_HANDOFF.md, 2026-12-16). Everything
+below other than the request itself is an agent decision the owner can change; the owner has not seen the result.
+
+- Only the steering card changed. Its cover is `assets/editorial/steering-steel-20261216/steering-wide-{480,960,1200,1800}.webp`
+  (same camera, background and silhouette as the published cover; the machined and welded parts a matte grey) and its
+  animation is a new 121-frame set, `assets/exploded/steering-steel-20261216/sd/steering/`, at the same 40 fps and
+  motion as before, frame 0 the new cover. `index.html` reads the new manifest `assets/exploded/manifest-white-20261216.json`,
+  in which the other 15 cards' entries are the same as in `manifest-white-20261203.json`.
+- The camera does not move: the new frames' silhouettes match the published frames of the same index (offline check,
+  intersection over union at least 0.99 on every frame), and the card still plays on a mouse rest or a long press.
+- The homepage studio teaser and the og image are not re-rendered; they show the steering exhibit small and still
+  satin.
+
 ## Skills strip removed · 2026-12-04
 
 The owner asked (2026-12-04, translated from Chinese) to remove the scroll bar on the homepage and,

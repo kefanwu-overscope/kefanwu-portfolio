@@ -1,5 +1,37 @@
 # Portfolio Website Project Documentation
 
+## Steering: matte steel everywhere; the tour shorter, with built-out machines, chips, TIG light, V-blocks, a tailstock and a larger chuck · 2026-12-16
+
+The steering tour's Design chapter is shorter: the goal, requirements, phasing and build beats left the tour (8
+beats, 55.2 s; the tour 13 beats, 110.4 s); the page keeps all of their text. In the Fabrication chapter the lathe
+and the mill are drawn in dark, neutral machine colours, apart from the part's steel, and in more detail (chucks
+with stepped jaws, headstocks and ways, an insert on its holder and tool post, a keyed drill chuck on the tailstock, and a
+tailstock's live centre holding the long bar's far end while its outside is turned, withdrawn before the end is bored;
+on the mill a turning end mill and drill under a standing head, a T-slot table and the shaft in two clamped V-blocks
+that open for each quarter turn), whitening away from the cut; chips come off the
+cut while a tool engages (one instanced mesh, a pure function of tour time, none at a dwell, in a still or at frame
+0); the shaft's lathe has a chuck more than twice the diameter first drawn (schematic size); the shafts, bearing cages, splined inserts, welded rack mounts and their stock are a plain matte steel in both chapters (the site's shared matte steel, a mid grey with a slight cool bias and a soft, broad highlight; the bar darker, its cut faces a little lighter with fine feed marks; the rack mounts' plate with faint soft patches and streaks), in place of the earlier highlight. In both TIG beats the arc
+glows and lights the metal near it while a bead is laid, a small molten pool travels under it with the bead cooling
+behind, a filler rod feeds the pool and shortens, and a soft heat-tint gradient (grey, blue, purple, bronze, straw,
+fading to bare metal) lies over the metal beside the beads, a see-through, lit layer of the same steel, until the welded parts leave. The owner asked for the
+highlight, a shorter Design chapter (which beats to remove left to the agent), machines that do not look like the
+part, more detailed machines and chips, and in a second message TIG light, molten metal, a filler rod, oxidation
+colours, a turning mill tool and V-blocks, and in a third the long bar's far end supported on the lathe and a more
+natural tint gradient; later that day a larger lathe chuck, and matte steel (the parts are steel, not aluminum); every specific is an agent decision, and the owner has not seen this version.
+Outside the tour, in the same release, the same parts are a plain matte steel everywhere: a new material slot,
+"Matte machined steel" (#888d93, metalness 0.85, roughness 0.55, a fine roughness grain), in a new steering source
+manifest (geometry and motion unchanged; bought parts stay satin), so the live model on both detail pages and in
+`?story=classic`, the detail covers, the homepage card animation and detail frames (re-rendered from the same
+cameras into `assets/{editorial,exploded}/steering-steel-20261216/`, new manifests `manifest-white-20261216.json` and
+`manifest-detail-white-20261216.json`, frame 0 = the new cover) and the 3D studio's steering exhibit
+(`models/room-current/steering.b065bc84d245ad8a.glb.gz`, same bounds and place) all read the same steel. The tour sets
+the same values itself on its own copy of the material, so nothing is applied twice. The owner asked for the covers,
+homepage animation and studio to become matte steel too; the values and which parts are agent decisions. The pages
+still name no shaft material.
+Notes: AGENT_HANDOFF.md (2026-12-16); provenance: tools/model-tour/README.md ("Tours v6") and the steel
+provenance JSONs in the new asset folders; evidence: ../releases/tour-machining-20261216/,
+../releases/steering-steel-20261216/ and ../releases/steel-machining-20261216/.
+
 ## Steering tour: a fatigue estimate beat · 2026-12-15
 
 The steering tour's Design chapter gains a beat after the von Mises stress (17 beats, 131.85 s in all): the lower

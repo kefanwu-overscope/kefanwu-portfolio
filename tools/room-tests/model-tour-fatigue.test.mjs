@@ -13,11 +13,11 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
-import { buildTimeline, beatIndexAt, captionAt, channelAt, fieldAt, overlayDraw, stageStrings } from '../../project-model-tour-20261217.js';
+import { buildTimeline, beatIndexAt, captionAt, channelAt, fieldAt, overlayDraw, stageStrings } from '../../project-model-tour-20261218.js';
 import {
   STEERING_TOUR, STEERING_RIG, FEA_RESULT, FEA_CLEAR, FEA_ANCHORS, HOUSINGS,
   FATIGUE_RESULT, FATIGUE_FIELD_URL, FATIGUE_SCREWS, FATIGUE_PROCEDURAL, FATIGUE_VIEW, MADE_PROCEDURAL,
-} from '../../project-model-tour-steering-20261217.js';
+} from '../../project-model-tour-steering-20261218.js';
 import { readBufferView } from '../../studio-motion-runtime.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
@@ -211,7 +211,7 @@ test('Captions read: at least 4.3 s and 0.18 s a word, wide and narrow; the came
   assert.equal(beat.camera.legendBand, 'bottom', 'on narrow stages the model sits above the legend band at the stage\'s foot (the shaft runs off the top)');
 });
 
-// The renderer's clearAt (project-model-tour-render-20261217.js), for the model parts: 1 shown, 0 gone.
+// The renderer's clearAt (project-model-tour-render-20261218.js), for the model parts: 1 shown, 0 gone.
 const ease = (u) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
 async function shownAt() {
   const catalog = JSON.parse(await read('assets/studio-motion/index.json'));
@@ -239,7 +239,8 @@ async function shownAt() {
 test('The stage: the FEA beats\' cleared parts stay off into it; all but the shaft leave, the shaft see-through; all back before it ends', async () => {
   const shown = await shownAt();
   const stress = timeline.beats[beat.index - 1], build = timeline.beats[beat.index + 1];
-  assert.equal(build.id, 'build');
+  // (machining-20261216: the build beat that followed is gone; the final hardware beat follows)
+  assert.equal(build.id, 'hardware');
   assert.equal(build.clear, undefined); assert.equal(build.field, null);
   const startShown = shown(beat.start + 1e-6), endShown = shown(stress.end - 1e-6);
   for (const name of FEA_CLEAR) {

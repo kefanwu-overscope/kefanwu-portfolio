@@ -4,6 +4,11 @@
 // Coordinates are source-local, so the finish follows each moving component.
 const PRINT_SURFACE = Object.freeze({ scale: 160, bumpStrength: .1, bumpDistance: .0006, roughnessVariation: .045 });
 const SATIN_METAL = Object.freeze({ scale: 240, bumpStrength: .06, bumpDistance: .0002, roughnessVariation: .025 });
+// steel-20261216: the steering parts the owner machined and welded read as plain, fairly matte steel
+// (owner's words); the slot's albedo, metalness and roughness live in its source manifest
+// (assets/studio-motion/steering-steel-20261216/). This finish only adds a fine, low-contrast
+// roughness grain so the broad highlight does not look plastic. Values are an agent decision.
+const MATTE_METAL = Object.freeze({ scale: 240, bumpStrength: .04, bumpDistance: .0002, roughnessVariation: .06 });
 
 export const photoFinishes = {
   vineRobot: {
@@ -27,6 +32,7 @@ export const photoFinishes = {
   },
   steering: {
     'Satin machined steel': { surface: SATIN_METAL },
+    'Matte machined steel': { surface: MATTE_METAL },
     'Dark carbon steering wheel - supported by original CAD cover': {
       weave: { type: 'steering-weave', coordinateSpace: 'object', scale: 120,
         faceNormal: [0, .9781476, .2079116], faceUp: [0, -.2079116, .9781476], facePlanes: [1.680, 1.722] },

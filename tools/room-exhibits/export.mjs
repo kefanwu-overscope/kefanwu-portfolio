@@ -22,6 +22,11 @@ const SEMANTICS = { position: 'POSITION', normal: 'NORMAL', uv: 'TEXCOORD_0', co
 // Attribute-aware simplification never changes a retained vertex or its source
 // shader coordinates. Carbon and the 44-hole sheet seat remain unsimplified.
 const RATIOS = { carbonSeat: 1, seat: 1, ansysCfd: 0.12, brakeSim: 0.12, education: 0.035, telecaster: 0.035, formlabs: 0.065 };
+// steel-20261216: the room places and scales an exhibit by the union of its meshes' bounding boxes
+// (experience.js placeRoot, non-precise Box3). When a finish splits one material bucket in two, the two
+// buckets are written as primitives of one mesh over one shared vertex buffer, so every mesh keeps the
+// published bucket's bounds and the exhibit keeps its published size and place in the room.
+const SHARED_VERTEX_BUFFERS = { steering: [['Satin machined steel', 'Matte machined steel']] };
 const MAX_ERROR = 0.008;
 const SMALL_TRIANGLES = 32;
 
@@ -199,6 +204,32 @@ function mergeParts(parts, materials) {
   });
 }
 
+function shareVertexBuffers(key, merged, materials) {
+  for (const names of SHARED_VERTEX_BUFFERS[key] || []) {
+    const members = names.map(name => merged.find(part => !part.primitives && materials[part.material].name === name));
+    if (members.some(part => !part)) continue;
+    const layout = (part) => JSON.stringify(Object.entries(part.streams).map(([name, stream]) => [name, stream.size]));
+    assert(members.every(part => layout(part) === layout(members[0]) && !materials[part.material].transmission && !(materials[part.material].opacity < 0.999)));
+    const count = members.reduce((sum, part) => sum + part.count, 0), streams = {};
+    for (const [name, stream] of Object.entries(members[0].streams)) {
+      const values = new Float32Array(count * stream.size); let offset = 0;
+      for (const part of members) { values.set(part.streams[name].values, offset); offset += part.streams[name].values.length; }
+      streams[name] = { values, size: stream.size };
+    }
+    let vertex = 0;
+    const primitives = members.map(part => {
+      const indices = new (count < 65536 ? Uint16Array : Uint32Array)(part.indices.length);
+      for (let i = 0; i < part.indices.length; i++) indices[i] = part.indices[i] + vertex;
+      vertex += part.count;
+      return { indices, material: part.material, sourceNodes: part.sourceNodes };
+    });
+    const shared = { streams, count, primitives, material: members[0].material, sourceNodes: members.flatMap(part => part.sourceNodes) };
+    merged.splice(merged.indexOf(members[0]), 1, shared);
+    for (const part of members.slice(1)) merged.splice(merged.indexOf(part), 1);
+  }
+  return merged;
+}
+
 function makeGLB(key, parts, materials, source) {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (const part of parts) for (let i = 0; i < part.streams.position.values.length; i++) {
@@ -210,11 +241,15 @@ function makeGLB(key, parts, materials, source) {
   const json = { asset: { version: '2.0', generator: 'room-exhibits/export.mjs: current studio source sample zero' }, scene: 0, scenes: [{ nodes: [] }], nodes: [], meshes: [], materials: gltfMaterials, accessors: [], bufferViews: [], buffers: [], extensionsUsed: [...new Set(gltfMaterials.flatMap(m => Object.keys(m.extensions || {})))], extras: { project: key, source, sample: 0, coordinates: 'y-up', sourceTranslationAfterYUp: shift } };
   const builder = new Builder({ json });
   for (const [number, part] of parts.entries()) {
-    const primitive = { attributes: {}, material: part.material, mode: 4 };
-    for (const [name, stream] of Object.entries(part.streams)) primitive.attributes[SEMANTICS[name]] = builder.addAccessor({ componentType: 5126, type: ['SCALAR', 'SCALAR', 'VEC2', 'VEC3', 'VEC4'][stream.size], ...(name === 'position' ? { min: [] } : {}) }, stream.values, 34962);
-    primitive.indices = builder.addAccessor({ componentType: part.indices.BYTES_PER_ELEMENT === 2 ? 5123 : 5125, type: 'SCALAR' }, part.indices, 34963);
-    builder.json.meshes.push({ name: materials[part.material].name, primitives: [primitive] });
-    builder.json.nodes.push({ name: materials[part.material].name, mesh: number, extras: { sourceNodes: part.sourceNodes } });
+    const attributes = {};
+    for (const [name, stream] of Object.entries(part.streams)) attributes[SEMANTICS[name]] = builder.addAccessor({ componentType: 5126, type: ['SCALAR', 'SCALAR', 'VEC2', 'VEC3', 'VEC4'][stream.size], ...(name === 'position' ? { min: [] } : {}) }, stream.values, 34962);
+    // A shared vertex buffer (SHARED_VERTEX_BUFFERS) is one mesh with one primitive per material.
+    const primitives = (part.primitives || [part]).map(piece => ({ attributes: { ...attributes }, material: piece.material, mode: 4,
+      indices: builder.addAccessor({ componentType: piece.indices.BYTES_PER_ELEMENT === 2 ? 5123 : 5125, type: 'SCALAR' }, piece.indices, 34963) }));
+    const name = (part.primitives || [part]).map(piece => materials[piece.material].name).join(' + ');
+    builder.json.meshes.push({ name, primitives });
+    builder.json.nodes.push({ name, mesh: number, extras: { sourceNodes: part.sourceNodes,
+      ...(part.primitives ? { primitiveSourceNodes: part.primitives.map(piece => piece.sourceNodes) } : {}) } });
     builder.json.scenes[0].nodes.push(number);
   }
   return { bytes: builder.binary(), shift, sourceBoundsYUp: { min: lo, max: hi } };
@@ -251,7 +286,7 @@ for (const [key, entry] of Object.entries(INDEX.projects)) {
     finish.dispose(); probe.dispose();
   }
   const generated = geometry(manifest, geometryBuffer, motion, materials);
-  const parts = mergeParts(generated.parts, materials);
+  const parts = shareVertexBuffers(key, mergeParts(generated.parts, materials), materials);
   const source = { manifest: `assets/studio-motion/${entry.manifest}`, manifestSha256: entry.sha256, geometrySha256: manifest.buffers.geometry.sha256, initialMotionSha256: manifest.buffers.initialMotion.sha256 };
   const output = makeGLB(key, parts, materials, source);
   const compressed = gzipSync(output.bytes, { level: 9 }), hash = sha(compressed), filename = `${key}.${hash.slice(0, 16)}.glb.gz`, destination = path.join(OUTPUT, filename);

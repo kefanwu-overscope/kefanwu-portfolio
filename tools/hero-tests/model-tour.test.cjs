@@ -1,4 +1,4 @@
-// The steering model tour (v2 of 2026-12-04, on the shared engine project-model-tour-20261217.js since 2026-12-05) in Chrome:
+// The steering model tour (v2 of 2026-12-04, on the shared engine project-model-tour-20261218.js since 2026-12-05) in Chrome:
 // it plays by itself after the arrival, runs to its end and settles on frame 0 (pixel for pixel the
 // frame it started from); a mouse press on the stage pauses it, a touch drag scrolls the page and does
 // not; a marker seeks exactly to its beat's hold; reduced motion never plays and shows still beats;
@@ -7,7 +7,8 @@
 // stress; the ripple beat draws the script's two plots and its trace follows the wheel; ?story=classic
 // and every project without a tour keep the pinned story and never load the tour (the vine robot's own
 // tour is tools/hero-tests/model-tour-vineRobot.test.cjs). Since 2026-12-15 the tour has two chapters on one
-// stage, Design (twelve beats: the 2026-12-04 eleven and the fatigue estimate after the stress) and Fabrication
+// stage, Design (eight beats since machining-20261216, which removed the goal, requirements, phasing and build beats;
+// it was twelve: the 2026-12-04 eleven and the fatigue estimate after the stress) and Fabrication
 // (five): the play runs through both; a chapter button shows its steps and plays from its first beat; the making
 // beats' leaders end on the welds and the shaft; the fatigue beat colours its two cross screws by their field,
 // with its legend inside the stage.
@@ -15,7 +16,7 @@
 //   node --test tools/hero-tests/model-tour.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
 //   MODEL_TOUR_PORT chooses the local server's port (default: any free port). Without Playwright it is
-//   skipped. About 3 minutes: one full 131.85 s tour.)
+//   skipped. About 3 minutes: one full 110.4 s tour.)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -106,12 +107,13 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       // (navigator-20261215: the numbered marks became the timeline's segments; a step is chosen from the keyboard,
       // Enter on its segment, which seeks to its hold; a pointer press seeks to the time under the pointer instead,
       // tools/hero-tests/model-tour-navigator.test.cjs)
-      for (const index of [6, 2, 8, 10, 4, 0, 7, 9, 11, 1, 5, 3, "how", 14, 12, 16, 13, 15]) {
+      // (machining-20261216: thirteen beats, Design 0-7 and Fabrication 8-12)
+      for (const index of [3, 1, 5, 6, 0, 4, 7, 2, "how", 10, 8, 12, 9, 11]) {
         if (index === "how") {
           await page.click('.tour-chapter[data-chapter="1"]'); await sleep(300);
           const s = await tourState(page), start = await page.evaluate(() => window.__caseTour.timeline.chapters[1].start);
           assert.ok(s.playing && s.t >= start && s.t < start + 1, `the chapter button plays its first beat (${s.t})`);
-          assert.equal(await page.evaluate(() => [...document.querySelectorAll(".tour-segments:not([hidden]) .tour-segment")].map((b) => b.dataset.beat).join()), "12,13,14,15,16");
+          assert.equal(await page.evaluate(() => [...document.querySelectorAll(".tour-segments:not([hidden]) .tour-segment")].map((b) => b.dataset.beat).join()), "8,9,10,11,12");
           assert.equal(await page.evaluate(() => document.querySelector('.tour-chapter[data-chapter="1"]').getAttribute("aria-pressed")), "true");
           continue;
         }
@@ -125,7 +127,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       }
       // Back to the first chapter's steps; scrolling the stage more than half away holds the clock; back in view it resumes.
       await page.click('.tour-chapter[data-chapter="0"]'); await sleep(300);
-      assert.equal(await page.evaluate(() => document.querySelectorAll(".tour-segments:not([hidden]) .tour-segment").length), 12);
+      assert.equal(await page.evaluate(() => document.querySelectorAll(".tour-segments:not([hidden]) .tour-segment").length), 8);
       await page.mouse.move(700, 300); await page.mouse.wheel(0, 700); await sleep(500);
       const away = await tourState(page);
       assert.ok(away.holds.includes("offscreen") && !away.playing, "a wheel scrolls the page and the tour waits");
@@ -152,7 +154,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       await page.touchscreen.tap(p.x, p.y); await sleep(250);
       assert.ok((await tourState(page)).holds.includes("user"), "a tap pauses");
       // Every beat's caption fits its fixed box under the stage (the facts never move), in both chapters.
-      for (let index = 0; index < 17; index++) {
+      for (let index = 0; index < 13; index++) {
         await page.evaluate((i) => window.__caseTour.seekBeat(i), index); await sleep(200);
         const fit = await page.evaluate(() => { const c = document.querySelector(".tour-caption"); return { over: c.scrollHeight - c.clientHeight, ink: Math.max(...[...c.querySelectorAll("p")].map((n) => n.getBoundingClientRect().bottom)), controls: document.querySelector(".tour-controls").getBoundingClientRect().top }; });
         assert.ok(fit.over <= 0 && fit.ink <= fit.controls, `beat ${index + 1}: caption fits (${JSON.stringify(fit)})`);
@@ -177,13 +179,13 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       await ctx.close();
     });
 
-    await t.test("without WebGL: the cover and the seventeen steps (two chapters) as text; the model is never requested", async () => {
+    await t.test("without WebGL: the cover and the thirteen steps (two chapters) as text; the model is never requested", async () => {
       const bare = await chromium.launch({ channel: "chrome", headless: true, args: ["--disable-webgl", "--disable-webgl2"] });
       const { ctx, page, errors, requests } = await open(DESKTOP, "case-study.html?project=steering", { launch: bare });
       await sleep(2500);
       const s = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode,
         shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length }));
-      assert.deepEqual(s, { mode: "static", shown: 17 });
+      assert.deepEqual(s, { mode: "static", shown: 13 });
       assert.deepEqual(requests.filter((u) => /studio-motion|studio-inspector|three\.module|project-model-tour-render|steering-fea|steering-fatigue/.test(u)), []);
       assert.deepEqual(errors, []);
       await ctx.close(); await bare.close();
@@ -231,7 +233,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         const { ctx, page, errors, requests } = await open(options, url);
         await until(page, () => window.__caseTour?.getState().ready);
         const index = await page.evaluate(() => window.__caseTour.timeline.beats.findIndex((beat) => beat.id === "fatigue"));
-        assert.equal(index, 8, "the ninth beat, after the stress");
+        assert.equal(index, 5, "the sixth beat, after the stress (machining-20261216; the ninth before)");
         await page.evaluate((i) => window.__caseTour.seekBeat(i), index);
         await until(page, () => window.__caseTourRender.screwFieldState().visible, 15000); await sleep(400);
         const f = await page.evaluate(() => window.__caseTourRender.screwFieldState());
@@ -304,11 +306,12 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
     await t.test("the magnet and its mount stay put while the wheel turns the lower shaft", async () => {
       const { ctx, page, errors } = await open(DESKTOP, "case-study.html?project=steering");
       await until(page, () => window.__caseTour?.getState().ready);
-      // Beats 2, 5 and 8 turn the wheel; at the goal and hardware holds it stands at -45 degrees.
-      for (const id of ["goal", "hardware"]) {
+      // The wheel turns in the ripple and hardware beats; at their holds it stands at +45 and -45 degrees
+      // (machining-20261216: the goal beat, at -45, was removed).
+      for (const id of ["ripple", "hardware"]) {
         const index = await page.evaluate((name) => window.__caseTour.timeline.beats.findIndex((beat) => beat.id === name), id);
         await page.evaluate((i) => window.__caseTour.seekBeat(i), index); await sleep(300);
-        assert.ok(Math.abs((await page.evaluate(() => window.__caseTourRender.getState().wheel)) + Math.PI / 4) < 1e-9, `${id}: wheel at -45`);
+        assert.ok(Math.abs(Math.abs(await page.evaluate(() => window.__caseTourRender.getState().wheel)) - Math.PI / 4) < 1e-9, `${id}: wheel at 45 either way`);
         for (const name of ["mat_printed_part_2", "mat_steel_part_18"]) {
           const pose = await page.evaluate((n) => window.__caseTourRender.partPose(n), name);
           assert.equal(pose.group, "fixed_frame");

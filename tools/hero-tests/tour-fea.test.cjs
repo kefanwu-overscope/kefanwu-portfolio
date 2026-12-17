@@ -133,9 +133,10 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
           const counts = await notField(page, await bare(page), pre, coverage, dpr);
           assert.ok(counts.pixels > 2000 && counts.bad <= Math.max(40, counts.pixels * 0.002), `${size} ${id}: ${counts.bad} of ${counts.pixels} device pixels inside the shaft are not field colours`);
         }
-        // By the build beat every part is back, with its own material, and the field is gone (2026-12-15: they stay off
-        // from the stress beat through the fatigue beat and come back at its end).
-        await seekBeat(page, "build");
+        // By the hardware beat every part is back, with its own material, and the field is gone (2026-12-15: they stay off
+        // from the stress beat through the fatigue beat and come back at its end; machining-20261216: the build beat that
+        // followed the fatigue beat was removed, so the next beat is the hardware).
+        await seekBeat(page, "hardware");
         const after = await page.evaluate(() => window.__caseTourRender.fieldState());
         assert.ok(!after.visible && after.cleared.length === 0, `${size}: ${JSON.stringify(after.cleared)}`);
         for (const name of ["mat_steel_part_14", "mat_printed_part_2", "mat_steel_part_8"]) assert.equal(await page.evaluate((n) => window.__caseTourRender.partVisible(n), name), true, `${size}: ${name} is back`);

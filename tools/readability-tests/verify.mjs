@@ -357,7 +357,13 @@ await check('Original cover catalog and tracked model / scientific-image / anima
       'assets/studio-teaser-20261022/', 'models/baked/lowtier-20261022/',
       'assets/exploded/aura-reframe-20261022/', 'assets/editorial/aura-reframe-20261022/'].some(prefix => name.startsWith(prefix)) ||
     // 2026-12-03 (card-motion-20261203): new dated homepage card frame sets and the homepage manifest that reads them.
-    name === 'assets/exploded/manifest-white-20261203.json' || name.startsWith('assets/exploded/card-motion-20261203/');
+    name === 'assets/exploded/manifest-white-20261203.json' || name.startsWith('assets/exploded/card-motion-20261203/') ||
+    // 2026-12-16 (steel-20261216): the steering parts re-rendered in matte steel (new dated frame, cover and source
+    // folders), the two manifests and the cover catalog that read them, and the matte room exhibit.
+    ['assets/exploded/manifest-white-20261216.json', 'assets/exploded/manifest-detail-white-20261216.json',
+      'models/room-current/steering.b065bc84d245ad8a.glb.gz'].includes(name) ||
+    ['assets/exploded/steering-steel-20261216/', 'assets/editorial/steering-steel-20261216/',
+      'assets/studio-motion/steering-steel-20261216/'].some(prefix => name.startsWith(prefix));
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 

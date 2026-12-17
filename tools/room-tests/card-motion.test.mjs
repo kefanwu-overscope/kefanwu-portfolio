@@ -126,8 +126,9 @@ const sha = (b) => createHash('sha256').update(b).digest('hex');
 
 test('The homepage reads the new manifest; the detail pages keep theirs; the new frames are immutable', () => {
   const index = read('index.html');
-  assert.ok(index.includes('<script src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-white-20261203.json"></script>'));
-  assert.ok(read('case-study.html').includes('<script defer src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-detail-white-20261024.json"></script>'));
+  // steel-20261216: both pages read the copies whose steering entry is the matte-steel set (checked below).
+  assert.ok(index.includes('<script src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-white-20261216.json"></script>'));
+  assert.ok(read('case-study.html').includes('<script defer src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-detail-white-20261216.json"></script>'));
   const rules = json('vercel.json').headers;
   const rule = rules.find((r) => r.source === '/assets/exploded/card-motion-20261203/:path*');
   assert.ok(rule && rule.headers.some((h) => h.key === 'Cache-Control' && h.value === 'public, max-age=31536000, immutable'));
@@ -188,5 +189,46 @@ test('Frame 0 is the published cover frame; periodic passes end on it', () => {
   }
   for (const k of ['scanner', 'formlabs', 'javelin', 'lineFollower', 'pool']) {
     assert.ok(bytes(manifest.projects[k].frames[149].split('?')[0]).equals(first(k)), `${k}: the last pose is the cover`);
+  }
+});
+
+// steel-20261216: the steering parts re-rendered in matte steel. The pages read copies of the two published manifests
+// in which only the steering entry moves to the new dated set: same frame count, size, mode, label and chunk layout,
+// every frame and chunk content-addressed, the poster is frame 0, and every other project is the published entry.
+test('The steel-20261216 manifests change only steering, to the matte-steel frames', () => {
+  for (const [name, base, quality] of [['assets/exploded/manifest-white-20261216.json', manifest, 'sd'],
+    ['assets/exploded/manifest-detail-white-20261216.json', json('assets/exploded/manifest-detail-white-20261024.json'), 'hd']]) {
+    const next = json(name);
+    assert.deepEqual(Object.keys(next.projects), Object.keys(base.projects), name);
+    for (const key of Object.keys(base.projects)) if (key !== 'steering') assert.deepEqual(next.projects[key], base.projects[key], `${name} ${key}`);
+    const e = next.projects.steering, b = base.projects.steering;
+    const fixed = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !['poster', 'frames', 'provenance', 'bytes', 'chunks', 'chunkBytes'].includes(k)));
+    assert.deepEqual(fixed(e), fixed(b), name);
+    assert.equal(e.frames.length, b.frames.length); assert.equal(e.chunks.length, b.chunks.length); assert.equal(e.poster, e.frames[0]);
+    let total = 0;
+    e.frames.forEach((url, i) => {
+      const [path, v] = url.split('?v=');
+      assert.equal(path, `assets/exploded/steering-steel-20261216/${quality}/steering/${String(i).padStart(2, '0')}.webp`);
+      const f = bytes(path); total += f.length; assert.equal(v, sha(f).slice(0, 12));
+    });
+    assert.equal(e.bytes, total); assert.equal(e.chunkBytes, total);
+    e.chunks.forEach((chunk, n) => {
+      const [path, v] = chunk.url.split('?v=');
+      const c = bytes(path); assert.equal(v, sha(c).slice(0, 12)); assert.equal(c.length, chunk.bytes);
+      assert.deepEqual(chunk.frames.map((f) => f.index), b.chunks[n].frames.map((f) => f.index), `${name} chunk ${n} frames`);
+      for (const f of chunk.frames) assert.ok(c.subarray(f.offset, f.offset + f.length).equals(bytes(e.frames[f.index].split('?')[0])));
+    });
+    const prov = json(e.provenance);
+    assert.equal(prov.revision, 'steering-steel-20261216'); assert.equal(prov.supersedes, b.provenance); assert.equal(prov.frameCount, 121);
+    assert.equal(sha(bytes(`assets/studio-motion/${prov.sourceManifest}`)), prov.sourceManifestSha256);
+    const ct = next.chunkTransport;
+    assert.equal(ct.frameCount, Object.values(next.projects).reduce((a, p) => a + p.frames.length, 0));
+    assert.equal(ct.chunkCount, Object.values(next.projects).reduce((a, p) => a + p.chunks.length, 0));
+    assert.equal(ct.bytes, Object.values(next.projects).reduce((a, p) => a + p.chunkBytes, 0));
+  }
+  const rules = json('vercel.json').headers;
+  for (const dir of ['exploded', 'editorial', 'studio-motion']) {
+    const rule = rules.find((r) => r.source === `/assets/${dir}/steering-steel-20261216/:path*`);
+    assert.ok(rule && rule.headers.some((h) => h.key === 'Cache-Control' && h.value === 'public, max-age=31536000, immutable'), dir);
   }
 });

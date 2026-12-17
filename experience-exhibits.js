@@ -1,4 +1,4 @@
-import { applyPhotoFinish } from './studio-photo-materials.js?v=aesthetic-batch1-20261024';
+import { applyPhotoFinish } from './studio-photo-materials.js?v=steel-20261216';
 import { installSourceMaterial } from './studio-inspector-materials.js?v=refined-20260930';
 
 // Static source sample zero, with geometry/material provenance recorded in
@@ -7,8 +7,8 @@ import { installSourceMaterial } from './studio-inspector-materials.js?v=refined
 // GENERATED CATALOG START
 export const ROOM_EXHIBITS = Object.freeze({
   "steering": {
-    "url": "models/room-current/steering.db681ab9882824eb.glb.gz",
-    "bytes": 361918,
+    "url": "models/room-current/steering.b065bc84d245ad8a.glb.gz",
+    "bytes": 362305,
     "triangles": 19144,
     "bounds": {
       "min": [

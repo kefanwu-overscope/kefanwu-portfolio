@@ -772,3 +772,439 @@ narrow breakpoint mid-drag (and the names fitted again as on load once back at 1
 click after the end; reduced motion; vineRobot). The
 assertions changed in older tests, and why, are listed in the release folder's `candidate-record.json`; the
 verifier's changes to the navigator tests are in `verify/edits/`.
+
+# Tours v6 (files dated 20261218, a label; built 2026-12-16): a shorter Design chapter, the machines, chips; TIG light, a filler rod and heat tint; a turning cutter and V-blocks; the tailstock; a larger chuck; matte steel
+
+Owner words, the only ones behind this version (in English translation; the original is quoted in
+`AGENT_HANDOFF.md`, 2026-12-16): yes, add the metal highlight; the Design chapter is a bit too long, a few
+unimportant beats can be deleted at the agent's discretion; in Fabrication the lathe's and the mill's material looks
+the same as the part's, which must be fixed; the lathe and the mill can be modelled in more detail; and when
+machining, chips should fly out. (The message was dictated; reading its "lace" and "meal" as lathe and mill and its
+words for "the one inside" as the Design chapter is the agent's reading.) Every specific below is an agent decision, including which
+beats were removed. Files: `project-model-tour-20261218.js` (engine), `project-model-tour-render-20261218.js`,
+`project-model-tour-steering-20261218.js` and `project-model-tour-vineRobot-20261218.js` (vineRobot's module changed
+only its import of the engine); the pages still link `project-model-tour-20261217.css` (the styles did not change). The
+20261217 files stay in the repository, unreferenced and byte-identical. Cache label `machining-20261216` on
+`case-study.js` and `project-case-3d.js` (both detail pages). No asset, field, caption, fact or page text changed.
+A second message from the owner the same day asked for TIG light, molten metal, a filler rod and oxidation
+colours, a turning mill tool and V-blocks: see "The owner's addition" below. A third, after the candidate's first
+review, asked for the long bar's far end to be supported on the lathe and for a more natural heat-tint gradient: see
+"The owner's third message" below. Four review fixes from the coordinating agent (not the owner's words) are folded
+in: the caption's column kept clear of the machines, denser and more varied chips, a larger arc light with the pool
+apart from it, and a readable V in the V-blocks. Two more messages that day asked for a larger chuck on the lathe and
+for matte steel (the parts are steel, not aluminium, and were rather matte); see "The owner's fourth and fifth
+messages" below. The matte steel replaces the highlight described next. A last review by the coordinating agent (not
+the owner's words) asked for a heat tint readable at a glance on the darker matte steel, some tonal variation on the
+rack mount's large plate face, and the shared steel's second revision (slightly cooler); see "Round 4" below.
+
+## The Design chapter, shorter
+
+Four beats are gone from the tour: Goal, Requirements, Decisions "Smooth torque transmission" (phasing) and Build.
+The page keeps all of their text (the chapters, the supplements; only the tour stops quoting it). The kept beats keep
+their durations, cameras, captions and leaders; the one change among them is that the bends beat's centre lines now
+leave with its angle marks (5.45-5.75 s; they were carried into the phasing beat). Design is 8 beats, 55.2 s (was 12, 78.05 s); the tour 13 beats,
+110.4 s (was 17, 131.85 s; 109.0 s before the tailstock made the shaft's lathe beat 12.6 s, was 11.2); Fabrication
+starts at 55.2 s (was 78.05). Order: Result, Decisions (bends), Analysis
+(ripple), Analysis (FEA), Analysis (stress), Fatigue, Final hardware, Validation, then the five Fabrication beats. The
+new neighbours (Result to bends, bends to ripple, fatigue to hardware) take the engine's usual move: the camera
+travels from the last beat's hold to the next one's while the wheel stands still, and the wheel turns only at the
+holds (the 45° ripple hold and the -45° hardware hold, as before). Section names under the timeline: Result,
+Decisions, Analysis, Fatigue, Final hardware, Validation. Three phone leaders keep the right-angle shape (bends,
+stress, Validation); the other two were on removed beats.
+
+## The machines (generic, schematic; no make, no logo)
+
+The machines are now built out, and coloured apart from the part. Each is a few procedural meshes coloured per
+vertex (`MACHINE_COLOURS`): castings a dark warm grey #3d3c39 (painted); chucks, tool holders and slides dark steel
+(#4b4a47, holders #55534f); jaws and ground ways #5f5e5a and #77756f; inserts near-black carbide #1c1c1c; drills and
+cutters black oxide #2e2d2b; quills #85837e. Each colour's blue is at most its red (no blue cast); no emissive. The
+stock is the tour's matte steel with its own tones (round 3, below); the published part it hands over to carries the
+same steel, so the hand-off steps only by the cut faces' lighter tone and feed marks.
+
+- **Lathe** (shaft and cage): a three-jaw chuck (stepped jaws, a key socket between each pair, the spindle's nose,
+  a groove round the body and a recess in its face); a headstock casting behind each chuck, with a bearing boss (the
+  shaft's second chuck grips the other end, so its headstock stands there; the cage is turned round with its second
+  chuck); a bed with two ground ways; a turning tool on its tool post (an 80° rhombic insert with its clamp screw on
+  the holder's head, a square shank, two clamp screws on the post, the compound slide under it); drills in a keyed
+  drill chuck with a knurled sleeve on the tailstock's quill (a drill above 16 mm in the quill directly); on the
+  shaft's lathe two tailstocks (a casting on the ways with its barrel and a handwheel), one at each end in turn, and a
+  centre drill and a live centre (see the owner's third message below); the cage's lathe draws no tailstock body (its
+  43 mm bar is held in the chuck); the cage's boring bar in a sleeve holder.
+- **Mill**: the end mill in a collet and its nut, and the drill in a keyed drill chuck, on the spindle's nose; these
+  turn with the tool (`made-mill-cutter`, `made-mill-drill`), and the quill's sleeve and the head's casting above them
+  stand still (`made-mill-head`, `made-mill-head-2`). A T-slot table is under the shaft, which lies in two V-blocks
+  with a clamp each (see the owner's addition below). The earlier candidate's indexing head, collet and parallels are
+  gone. The holder is built into the tool's mesh, so the mill beat's camera (which fits the shaft and
+  `made-mill-cutter`) frames the tool's own vertices only (`frame`, the first vertices of the built mesh): the shot is
+  the published one (its camera keys match 24e2dd9a's at 1440 and 390), and the holder above it is cropped or fades. The cage beat's camera fits its two chucks, so with the detailed chucks it sits
+  1.2 % closer at 1440 (0.4 % at 390).
+- Edges are bevelled (`addChamferBox`); flat faces have their own vertices, so the edges stay crisp.
+- **The caption's column (review fix).** On a wide stage (where the caption sits over the stage's left side: 1024 px
+  and up) every machine part and chip whitens to white across the caption's column: white to 2 px past the caption's
+  right edge, back to itself 8 px before the model's region (`captionClear` in the renderer, one uniform set per
+  layout; off on narrow stages, where the caption is under the stage). The work itself is never whitened, so behind
+  the words there is plain white and no machine edge crosses them.
+- **The cut stays the subject.** The machine parts whiten with their distance from the cut (a white mix in their
+  own opaque materials, `machineFade`): the shaft's lathe from 80 to 190 mm about the cut, the cage's 45 to 125 mm,
+  the mill 50 to 150 mm, turning tools 30 to 95 mm about their tip, drills and the mill's tools 40 to 120 mm. The
+  standing parts (headstocks, beds and the table) show at most 40 % (`STAND` 0.4: at least 60 % white),
+  and every machine part comes and goes with its tool or chuck by its presence (whitening as a whole, never
+  see-through). The V-blocks, clamps and screws are part of the subject: they whiten only far from the shaft between
+  the blocks (75 to 170 mm about s 70). The shaft's tailstock enters its framing from the stage's right edge (its
+  casting cut by the edge; its barrel, quill and the live centre on the stage).
+- The shaft lathe beat's camera now looks from the tool's side (`dir` [0.951, 0.2442, -0.191]; it was as far behind,
+  [0.951, -0.307, 0.043]), so the bed is under the bar and the chips fall down the screen. It also fits two points
+  168 mm along the bar, 12 mm either side of its axis, so the live centre and the tailstock's barrel stay on the stage
+  at 1440, 1024 and 390; its view is 12.5 % taller than 24e2dd9a's (view height ratio 1.125 at 1440 and 390, from the
+  camera keys).
+- Size (final bytes, the owner's addition and third message included): steering's procedural parts other than the
+  stocks and the beads are 46 meshes and 109,251 triangles (were 17 and 21,256): the shaft lathe 15
+  meshes, 21,920 triangles (were 6, 8,536); the cage's lathe 10, 12,348 (were 7, 5,488); the mill 11, 11,608 (were 2,
+  6,528); the weld props 9, 63,291 (were 2, 704: the torch and the arc; the heat tint's two ribbons are 49,583 of
+  them); one instanced mesh for the chips (84 triangles). The shaft's stock is 21,312 triangles (was 17,280: the
+  centre hole); the other stocks and the beads are unchanged. Brotli at quality 11: the steering module 54,232 B (was
+  30,755), the renderer 39,972 B (was 33,272), the engine 17,878 B (was 17,884); the steering page's tour code
+  112,082 B (was 81,911). In Chrome (counting WebGL draw calls each frame, natural play): a
+  median of 10, 22, 9, 17, 14 draw calls a frame through the shaft lathe, mill, cage lathe,
+  insert-weld and mount-weld beats, 1440 and 390 (6, 6, 6, 14, 8 before); the most, 311 calls, is the shaft beat's first frames, as the whole
+  model leaves, the same as before.
+
+## Chips
+
+Steel-coloured (the matte steel's response a little lighter: 1.215 times its colour, #959aa1 with its revision 2,
+metalness 0.85, roughness 0.48; the first rounds used #b3b0a9, 0.9, 0.26, a fresh-cut sheen), one `InstancedMesh` of a curled ribbon
+(0.55 mm wide, wound 3 turns round a curl that opens from 0.7 to 1.25 mm, 3 mm long, 84 triangles), at most 160 at
+once. (Review fix: the first round's stream, 36 births a second of one 2.1-turn curl at most 40 at once, read as three
+or four small identical clumps.) While a tool cuts (the middle 60 % of each operation), births on a fixed grid of 150
+a second, each source its share of them: off a turning tool's rake face, two throws (a slow dribble that falls by the
+tool, and in 45 % of births a fast one that flies off), up and out and back from the feed; chips out of the mouth of a
+hole being bored or drilled (along its axis and outward); short tight chips off the end mill's cutting stretch (about
+70 degrees of its edge), flung along its turn. Each chip's launch speed, size, stretch and spin vary: on the lathe
+1.05 to 2.15 times the ribbon's size, stretched 1.3 to 3.5 times along its curl (long springs); out of holes 0.9 to
+1.6, 0.9 to 2.0; off the end mill 1.0 to 1.8, squashed to 0.35 to 0.7 (short tight curls); a spin of 10 to 55 radians
+a second. Each chip's randomness is an integer hash of its birth's index (no `Math.random`); it rises, falls under the
+machine's gravity (2,200 mm/s², toward the machine's down), turns, and shrinks to nothing over the last 30 % of its
+life (0.48 to 0.95 s; 0.38 to 0.67 s off the end mill), before it lands. So the chips are a pure function of the tour's
+time: seeking, scrubbing and playing backwards show exactly the chips playing forwards shows, and they start and stop
+with the cut. None are drawn at a beat's dwell (a step chosen, the tour paused there), in a reduced-motion still, at
+frame 0, at rest, exploring freely or after the end; a pause or a drag anywhere else shows the chips of that instant,
+as a paused video would. On a wide stage they whiten across the caption's column like the machines. No sparks. Only
+the three machining beats have chips.
+
+## The highlight (replaced)
+
+The proposal's look item 4 had a third part, "keep the metal highlight", not shipped in 20261217. The first two
+rounds of this candidate eased the steel to a crisper, smoother finish through the machining beats (a rig channel,
+`gloss`). The owner's fifth message (below) asked for the opposite: steel, rather matte, not as bright as the model.
+The channel and its renderer code are gone; the matte steel below keeps only a soft sheen that shows the form.
+
+## The owner's addition: TIG light, molten metal, a filler rod and heat tint; a turning cutter; V-blocks
+
+Owner words for this part (the only ones; the original is quoted in `AGENT_HANDOFF.md`, 2026-12-16; in English
+translation): when TIG welding there should be light and molten metal, and a filler rod; the oxidation colours should
+be made too; the mill's tool head must be able to turn; the work holding should use V-blocks. Every specific below
+(sizes, colours, speeds, timings, the way each is drawn) is an agent decision. All of it is schematic and illustrative:
+no torch, rod, pool, tint, V-block, clamp or spindle speed was recorded. Captions, facts and the welded seams are
+unchanged: only the two insert seams and the mount's two inner T-joints are welded; the captions make no process claim,
+name no material and say nothing of who welded.
+
+### TIG (both weld beats)
+
+- **The arc.** While a bead is being laid, and only then (the torch down on its seam, the arc ramping in and out over
+  3 % of each seam's run; never while the torch comes in, lifts, moves between seams or leaves): a small bright core at
+  the tungsten's tip (a 1.85 mm taper, radius 0.75 to 0.22 mm, warm white #fff3e2, unlit) and a warm glow round it (an additive
+  sphere, 5 mm on the inserts and 3.6 mm on the mount (review fix: were 2.6 and 2.0), brightest facing the camera and
+  fading to its rim, steady in size; depth-tested as if one radius nearer the eye, so the plates and the cup's rim
+  through it do not cut it with a hard line). Its strength (its light and its core, not the glow's size) varies by at
+  most 6 % (two small sines of the tour's time, 3.5 % at 7.3 Hz and 2.5 % at 12.7 Hz): no strobing, no flash, the same
+  at every seek. On the inserts the glow is still much smaller on screen than on the mount (at 1440, mid-seam, about 640 warm
+  pixels on the inserts against about 2,950 on the mount).
+- **Its light.** No three.js light was added. The arc's light reaches the tour's own parts (torch, bead, pool, rod,
+  tint) through a uniform term in their materials (warm [1.5, 1.08, 0.7], falling off over 4.5 mm on the inserts and
+  3.2 mm on the mount, none past 18 and 6 mm; review fix: were 3 and 2.2, 12 and 5.5 mm), and the model's own surfaces
+  round the seam (to 20 mm from the bead on the inserts) through a ribbon of warm light laid 0.07 mm over them and painted per vertex from each point's distance to the arc and how squarely it faces it
+  (`arcLightAt`; the model's materials are not changed). The mount's reach keeps it off the plate's hole. Arc and light
+  are 0 whenever the arc is off.
+- **The pool.** A small glossy ellipsoid (1.8 x 2.3 x 0.65 mm, roughness 0.14; review fix: was 1.5 x 1.9 x 0.6) at the
+  bead's leading end, 1.0 mm ahead of the tungsten (was 0.6), growing as the arc starts and shrinking as it stops. It
+  glows orange (its heat 0.78 at its middle to 0.66 at its rim, short of the yellow white), is not lit by the arc's
+  light, and is drawn after the arc's glow and writes depth, so the glow does not whiten it: molten metal beside the
+  arc's warm-white core, not under it. At 1440 px it is a few pixels across beside the glow.
+- **The bead cools.** Each ripple is laid hot and cools from orange to the bead's metal over 0.08 of a seam's run
+  (about 0.25 s on the inserts, 0.16 s on the mount) behind the arc (`beadHeatAt`, a per-vertex heat the materials'
+  `heatGlow` reads).
+- **The filler rod.** A thin rod (1.6 mm on the inserts, 2.4 mm on the mount) fed from the leading side, 20 degrees off
+  the work along the travel, opposite the torch (which leans back from the travel or across it), its rounded tip 1.7 mm
+  ahead of the arc dabbing into the pool's leading edge on every fourth ripple, backing off when the arc stops and at
+  each seam's end. It shortens as the beads are laid (46 to 32 mm, and 50 to 35 mm) and never grows; its tip glows
+  while it melts. It comes and goes with the torch.
+- **The torch between seams** now fades out at one seam's end and in at the next (it used to jump 51 mm on the shaft and
+  67 mm on the mount in one frame, while lifted).
+- **Heat tint.** One continuous, soft gradient on the metal beside each bead, a see-through layer of the same steel
+  with its colour changed; see the owner's third message and "Round 4" below (the first round drew it as five flat
+  bands). Each point colours just behind the torch, once
+  the bead beside it has cooled, and stays for the rest of the beat. The inserts' tint leaves with the welded inserts
+  (the mount beat's first 0.7 s); the mount's with its beads as the model goes home (7.6 to 8.4 s into its beat); none
+  in the Design chapter, at frame 0, at rest or after the end.
+- **No hitch when a beat starts.** The new materials carry their hooks from the start, and once the model is ready the
+  renderer compiles every tour part, hidden ones and their fade copies included (`precompile` on the rig), and the
+  see-through copies of the model's own parts too (round 4: they are made then and kept), so nothing compiles when
+  the torch appears or when the Fabrication chapter's first frame fades the whole model.
+
+### The mill
+
+- **The cutter turns.** The end mill and the drill turn with their collet nut or drill chuck and the quill's nose
+  (`made-mill-cutter`, `made-mill-drill`); the head's casting above stands still (`made-mill-head`,
+  `made-mill-head-2`). Speed as drawn: 2 turns a second (`SPINDLE`), clockwise seen from above (from the spindle), the
+  hand that cuts with the right-hand flutes (`TOOL_HELIX`) and lifts their chips. At 60 frames a second that is 12
+  degrees a frame, at 30 frames 24: far under half of the four-flute cutter's 90 degree symmetry, so it never seems to
+  stand still or run backwards. A real spindle would turn far faster; this speed is for the eye. The flutes' lands and
+  gullets are coloured apart so the turn reads. The angle is a function of the tour's time, so a paused frame or a
+  reduced-motion still shows the tools standing at that time's angle, and a seek shows the same angle every time.
+- **V-blocks.** The shaft is held on a matched pair of 90 degree V-blocks on the table, under its 19.05 mm section
+  (s 50 to 68 and 106 to 124; the flats and holes, s 0 to 26.9, overhang the near block, so neither block is under the
+  cutter or the drill's exit; the clearance check's drill-on-block control shows a block there would be caught). The shaft lies in both
+  V faces, a line of contact on each, and a stirrup clamp over each block (its lips bearing up under the block's side
+  slots, its screw with a tommy bar coming down on the shaft's top) holds it. The indexing head, collet and parallels
+  of the earlier candidate are gone. For each 90 degree index (between the four flats) both screws turn up 2.5 mm
+  (anticlockwise seen from above, a right-hand thread of 1.75 mm pitch), the shaft turns (by hand; the hand is not
+  drawn), and they turn down onto it again before the tool comes in: the shaft never turns under a closed clamp
+  (`clampOpenAt`). Sizes schematic: blocks 24 x 44 x 43.5 mm with a V about 34 mm across, a relief groove at its apex
+  and a slot down each side. (Review fix, so the V reads: the blocks 24 mm long, were 18; their tops 3.5 mm above the
+  shaft's axis, so the V faces show beside the shaft; each clamp 8 mm wide at the block's end toward the pinion, was
+  10 mm in its middle, so the V and the shaft lying in it read over the block's far 14.5 mm and its end face, which
+  faces the camera; the blocks a lighter warm grey #8f8b83, their V faces #625f59, apart from the stock.)
+- **Touching at the faceted mesh.** The shaft's mesh is a 36-sided prism there (its flats up to 0.036 mm inside the
+  true radius), so the V faces are drawn 0.02 mm in (`V_BLOCK.seat` 9.505 mm, the true radius 9.525) and the screw's
+  pad at 9.519 mm, and the clamps' lips and the blocks' feet each 0.003 mm into what they bear on: they touch at every
+  index, far below a pixel.
+
+## The owner's third message: the tailstock and the tint gradient
+
+Owner words for this part (the only ones; the original is quoted in `AGENT_HANDOFF.md`, 2026-12-16; in English
+translation): on the lathe, because the stock is long, its other end also needs support; the TIG weld's oxidation
+gradient is not natural enough. Every specific below is an agent decision (following the coordinating agent's
+guidance, with the agent's sizes). All of it is schematic and illustrative: no tailstock, centre or tint was recorded.
+The captions are unchanged.
+
+### The tailstock (the shaft's lathe beat)
+
+- **Order.** The top end is faced; a centre drill in the tailstock's drill chuck (a size 2 combined drill and
+  countersink: a 1.6 mm pilot, the 60 degree countersink to its 5 mm body) cuts a centre in the faced end; the live
+  centre feeds in and seats in it as the first outside pass starts; both outside passes (22 mm, then 19.05 mm with its
+  cone) are turned with the bar held between the chuck and the centre; the centre withdraws 15.2 mm as the tool runs
+  back from the second pass; the tailstock slides 66 mm back along the ways; then the drill bores the top end (12.83 mm,
+  about 39 mm deep), which takes the centre away, so the finished part is still the published shaft. After the bar is
+  turned round, the pinion end is only faced and bored, held in the chuck: it has no centre and no live centre, and its
+  drill's tailstock stands off that end. The cage's 43 mm bar has no tailstock.
+- **Parts.** Each tailstock is a casting on the bed's ways (90 mm long) with its barrel round the quill (20.5 mm
+  radius) and a handwheel at its back, in the dark machine colours; like the headstocks a standing part (at most 40 %
+  shown, whitening with its distance from the cut). The bed is longer to carry them. The live centre: a 60 degree point
+  and nose (ground), a bearing housing with three dark flats that turns with the bar (the flats show it turning), its
+  taper and the quill. The centre drill stands still (the work turns).
+- **Time and framing.** The beat is 12.6 s (was 11.2): the extra 1.4 s is the centre drill (0.75 s) and the centre's
+  feed and withdrawal and the tailstock's slide (0.65 s); each cut takes as long as before, and the final hold is the
+  same 1.8 s. Its camera also fits two points beyond the bar's end (see the machines above), so the support stays
+  on the stage at 1440, 1024 and 390; the tailstock's casting runs off the stage's right edge.
+- **Clearance.** The turning tool and its holder pass the centre and the quill at the bar's end with no contact; the
+  check lists the new working contacts and has a fifth positive control (below).
+
+### The heat tint, one gradient (both weld beats)
+
+- **Colours.** From the bead's toe outward on each face: a dull grey next to the bead, then blue, purple, bronze and
+  straw, fading to bare metal with no outer line. Eight stops, as fractions of the tint's width, each a multiple of the
+  steel's own linear colour (per channel; see "Round 4"): grey 0.62/0.61/0.60 at 0 and 0.66/0.65/0.64 at 0.1, blue
+  0.58/0.69/1.0 at 0.22, purple 0.86/0.65/0.95 at 0.34, bronze 1.2/0.79/0.45 at 0.5, straw 1.2/1.08/0.6 at 0.68 and
+  1.1/1.05/0.86 at 0.86, bare (the steel itself) at 1; interpolated by a monotone cubic (no overshoot between stops)
+  and laid on 29 rows across (every 2.5 % of the width to 40 %, every 5 % beyond), so there are no bands. Its strength
+  falls from 90 % at the toe to 0 at the outer edge (86 % at the blue, 84 % at the purple and bronze, 78 % and 40 %
+  through the straw), times 0.8 on the inserts and 1 on the mount. Round 3 had the strength falling from 60 % (52 % at
+  the blue, 38 % at the bronze, 26 % and 10 % through the straw): the cooler colours wider and fainter. (Reading
+  "cooler" as the lower-temperature colours, which lie further from the bead, is the agent's.)
+- **Lit, see-through, not painted.** A lit material with the steel's roughness and metalness, normal blending and
+  tone mapping, in the same shadows; its alpha per vertex. The steel's shading and its soft highlight pass across it
+  (tinted), and at 0 it leaves the metal as it was. Round 3 multiplied an unlit layer over the steel, which can only
+  darken: on the darker matte steel it read as a faint dark smear. The first round laid bands over the steel at up to
+  55 %.
+- **Widths.** 11 mm on the insert's tube side and 7 mm on its far side; 10 mm on the mount's plate (round 3: 6) and
+  6 mm on its tab (were 4.2, 3 and 2.3 mm). Each varies gently along its seam: two slow waves with seeded phases (8 % and 4 %; whole cycles
+  round the shaft's closed seams, so it meets itself), and a little with the bead's ripples (3 %); on the mount it
+  rounds off at each weld's start and stop (to 30 % at the seam's ends, which are the plate's ends) instead of being
+  cut square. Seeded and fixed: the same at every load and seek.
+- **The mount.** The plate's tint stops at its holes (it fades to nothing at each hole's rim; no triangle reaches into
+  a hole). The tab's tint is drawn on its inner face beside each bead, but this beat's camera sees the tabs edge-on,
+  so it does not show. A camera turned 19 to 33 degrees toward one tab's face was tried: it showed that face's tint but
+  hid the other joint's bead behind its tab and put the torch's cup in front of the arc, so the camera was kept.
+- **Edge-on faces.** The tint fades where its face turns edge-on to the eye: its alpha times smoothstep(0.08, 0.3,
+  |n.v|) per fragment (TINT_FACING; the renderer's facingFade). Without it the tabs, edge-on in the mount's camera,
+  squeezed the whole gradient into a one-pixel bluish line along each tab's silhouette: the gate's blue-pixel test
+  flagged it at 390 (2 pixels, blue 41 over red and green), and 320 and 768 came within 1 of the threshold. With it
+  the largest blue excess (b - max(r, g) over pixels with b > 90) was 14 in the mount beat and 15-16 in the insert
+  beat at every width in round 3 (10-12 and 10-11 in 24e2dd9a's same beats); with round 4's stronger, lit tint it is
+  24 and 25, with 0 pixels over 30, against the gate's 40. On the shaft's tube it trims
+  the tint only at the tube's silhouette, where |n.v| falls below 0.3.
+- **Unchanged.** It comes in behind the torch as the metal cools, stays for the rest of the beat and leaves with its
+  parts; nothing in Design.
+- **Blue and purple.** The temper colours include a muted blue and purple. They are the physical colours the owner
+  asked for; the site's rules against purple and blue light are about the interface and the renders' lighting. They
+  are muted (no channel more than 2.7 times another, the blue at most 1.6 times the red or green, never brighter than
+  1.2 times the steel) and only in the two weld beats; the gate's blue-pixel test (b - max(r, g) over 40 with b over
+  90) finds none at 320 to 1440.
+
+## The owner's fourth and fifth messages: a larger chuck; matte steel
+
+Owner words for this part (the only ones; the originals are quoted in `AGENT_HANDOFF.md`, 2026-12-16; in English
+translation): the lathe's stock holder they actually used is bigger than the one in the animation, more than twice
+the diameter; and when they machined the parts much of the metal was rather matte, not as bright as in the model,
+especially the steering rods, the bearing cage, the splined joint and the welded mounting, which are all steel, not
+aluminum. (A sixth message the same day, that the covers, the homepage animation and the 3D studio change to matte
+steel too, is carried out outside the tour by the steel part of the same release; the tour takes its steel values from it.) Every
+specific below is an agent decision. No size, material name or caption changed on the page.
+
+### The shaft's lathe: a larger chuck
+
+- **Chuck larger than first drawn: the owner's words; the exact diameter is schematic.** Both of the shaft beat's
+  chucks are now 106 mm across (they were 44 mm, 1.75 times the bar's radius), about 2.4 times; 40 mm deep, with
+  jaws 12.7 mm wide in proportion, their key sockets and the spindle's nose scaled with them. The jaws still grip the
+  25.4 mm bar and, after the turn round, the 19.05 mm turned end, each over 9 mm: the grip radii are on the part, the
+  chuck was not scaled as a mesh.
+- **The lathe follows.** The axis stands 1.6 chuck radii over the ways (the bed, the headstock and both tailstocks
+  follow the new swing); each tailstock's centre stays on the axis. The turning tool's compound slide starts 5 mm
+  nearer the work than before (x -1, was -6), and a saddle with its cross slide (schematic castings) now carries
+  each of the shaft's turning tools on the ways.
+- **The cage's lathe is as it was** (its chuck is about 133 mm across on the 76.2 mm bar; the owner's remark is read
+  as the shaft's beat, the picture they were sent; the two beats do not look inconsistent).
+- **Framing.** The camera fits the bar, the cut, the tool and the tailstock's centre, pinned to the old 44 mm chuck's
+  envelope, so the work keeps its size on the stage; at 1440 the larger chuck sits whole in the stage's left third,
+  at 390 it is cropped at the stage's left edge. It does not reach the caption's column at 768, 1024, 1280 or 1440.
+- **Chips keep clear of the chuck.** A chip whose start lies behind the face of the jaws holding the work (less than
+  its own bound plus 0.5 mm in front of it) is not drawn, so no chip is thrown through the chuck.
+- **The compound.** Its old 5 mm overhang toward the chuck was caught by the new swept check below on the cage's beat
+  (the cage tool's compound inside the turning jaws' sweep at 81.87 and 81.9 s); moving the compound fixed it.
+
+### Matte steel (both chapters)
+
+- **The parts.** The splined inserts (mat_steel_part_7 to 10: read as the owner's "splined joint"; the purchased
+  U-joint yokes, 3 to 6, and the quick-release spline, 2, are not), the lower, middle and upper shafts (11, 12, 13),
+  the lower and upper bearing cages (14, 15) and the two welded rack mounts (16, 17, one per side), and the lathe's
+  and mill's stock. Steel and a matte finish are the owner's words; the values are the agent's.
+- **The values.** The site's shared matte steel (settled for the covers, frames, live model and studio as well),
+  its second revision: base colour sRGB #888d93, linear 0.2462/0.2664/0.2918 per channel (a mid grey with a slight
+  cool bias; the first revision, a neutral #8c8c8c = linear 0.26225, read beige beside the bluish bought parts and is
+  withdrawn; the published satin steel is linear 0.42-0.53, bluish), metalness 0.85, roughness 0.55, environment
+  intensity 1, clearcoat, sheen and glow 0. A broad soft highlight, no mirror glint, no near-white face.
+- **Set outright, in the tour only.** The rig's `looks`: one copy of the model's material per look, with these values
+  set absolutely (not scaled from the loaded values), so the tour looks the same whether the loaded model still has
+  the satin steel or already carries the matte one; the copy keeps the model's own surface grain (its shader hook),
+  and a part fading in or out keeps it too. The model's own material is never changed: the copy is dropped and the
+  original put back when the tour lets the model go. The covers, frames, studio room and `?story=classic` are not
+  the tour's.
+- **The stock.** The bar as bought a little darker and duller (tone 0.84, roughness +0.10 over the steel); its
+  freshly turned, faced and bored faces a little lighter and smoother (tone 1.05, roughness -0.02: never below 0.5),
+  with fine feed marks: rings 1 mm apart, at most 6 % darker, faded out where they would come closer than about 4
+  pixels, so they do not shimmer. Per vertex (an attribute written with the turned profile); the mill's stock is the
+  shaft's own surface (the plain steel).
+- **Chips and beads.** Both follow the steel's colour: the chips the same steel response, a little lighter (1.215
+  times the steel, #959aa1 with the revision 2 steel, roughness 0.48, metalness 0.85; round 3 #999999; were #b3b0a9,
+  0.26, 0.9); the beads a warm grey a little darker than the steel (0.896/0.837/0.745 times it, #818280 with the
+  revision 2 steel, 0.6, 0.85; round 3 #85817a; were #8a857c, 0.5, 0.55). The heat tint: see "Round 4".
+- **Unchanged.** The FEA colours, legends and the faded-part treatment; every other part (bearings, rack and pinion,
+  U-joint yokes, printed parts, the wheel plate, fasteners).
+
+## Round 4: a readable heat tint, the mount plate's finish, the steel's second revision
+
+From the coordinating agent's review of the round 3 stills (not the owner's words): on the rack mount the tint was
+almost invisible (a faint dark smear on a flat dark grey plate) and should read at a glance at 1440 and 390 as a soft,
+natural gradient (bead, dull grey, blue, purple, bronze, straw, bare steel), the inserts' a little stronger; the large
+plate face should show some tonal variation so it reads as matte steel plate rather than flat dark paper, without
+becoming bright; and the shared steel moved to its second revision. Every value below is the agent's.
+
+- **The tint, lit.** See "The heat tint, one gradient" above: the colours are multiples of the steel's (so they follow
+  the steel's revision and the bare edge is the steel itself), drawn as a see-through, lit copy of the steel over it
+  rather than multiplied; the strength up to 90 % (was 60 %), 0.8 of it on the inserts; the mount's band 10 mm (was
+  6). The tests cap it: no channel above 1.2 times the steel, its lightness 0.55 to 1.1 times the steel's, no channel
+  more than 2.7 times another, the blue at most 1.6 times the red or green. Measured at 1440 in the mount's welded
+  still (6.2 s into the beat): on the plate's face (r4_tintmetric.py, round 3's final against round 4's), warm pixels (r - b over
+  12) 13 -> 8,372, blue ones (b - max(r, g) more than 8 over the plate's own) 3 -> 5,637, purple 0 -> 2,405
+  (390: 8 -> 2,235, 0 -> 1,515, 0 -> 638); no blue pixel by the gate's test at 320 to 1440.
+- **The plate's finish.** The two rack mounts (mat_steel_part_16 and 17, cut from plate) get a third look: the same
+  steel with soft patches up to 13 % lighter or darker and up to 0.06 smoother or rougher, about 20 mm across in two
+  octaves of value noise, and faint streaks along the plate (1.2 % at most, faded out where closer than a pixel), in
+  the plate's own coordinates so they stay on the part (TOUR_PLATE; the renderer's plateFinish). Its mean is the
+  steel's. In the same still the plate's untinted middle spreads from one grey (93.0; standard deviation
+  0.06) to p5 93.3 / p95 98.4 (standard deviation 1.78; 1.82 at 390), mean 93.0 -> 96.1. This is the tour's only departure from the shared steel; the
+  covers, frames and studio show the plates plain.
+- **The steel's second revision.** sRGB #888d93 (see "Matte steel"). The tour's steel is now a per-channel linear
+  colour; the tint, chips and beads are multiples of it, the stock's tones (0.84 and 1.05) and the plate's finish
+  scale it, so all follow.
+- **No pause at the chapter change (a fix found in the round 4 checks).** The plate's finish and the steel's new look
+  gave the model's parts shader programs nothing had compiled yet, and the Fabrication chapter's first frame, which
+  fades the whole model, linked four of them (the see-through copies of the model's own parts, two of them the
+  plate's): a first visit waited 491-497 ms there at 1440 and 390 (one Chrome launch per run, so nothing cached). The
+  renderer's `precompile` now makes those copies when the model is ready, compiles them with the tour's parts and
+  keeps them for `applyClear`; that frame links none (0 frames over 30 ms in the chapter's first 2.5 s), and the
+  tour starts when it did (about 3.2 s into the page at 1440 and 2.8 s at 390 on this machine, before and after).
+  24e2dd9a links six programs there on a first visit (its longest frames 170, 164, 85 and 79 ms). Probe:
+  `linkprobe2.cjs` in the release folder (not in the repository).
+- **Unchanged.** Caption, facts, FEA, the beats and their timing, the tint's widths on the inserts, its timing, its
+  facing fade and its holes.
+
+## Clearance (`--made`)
+
+How the check treats the new parts (an agent decision). Solid and checked: every machine part (the shaft's
+tailstocks, centre drill and live centre included), the V-blocks,
+clamps and screws, the turning cutter and drill (at every pose the tour shows, turned as drawn), the torch, the
+filler rod and the pool. Listed working contacts (they touch by design): each headstock and tailstock on its bed; the drill, the centre drill and
+the live centre in their tailstock's barrel; the centre drill and the live centre in the bar's end (the centre they cut
+and sit in); the cutter and
+the drill in their standing heads; each V-block on the table, the shaft on both of its V faces, each clamp's lips in
+its block's slots, its screw in the clamp and on the shaft; the pool in the arc and in the bead and the parts it melts
+into; the rod in the pool and (allowed, not seen) on the beads and the parts at the seam. The rod is not allowed to
+touch the torch, the fixture or anything else, and in the run it touches nothing but the pool. Left out, as not solid
+(`MADE_NOT_SOLID`): the chips (an instanced spec; they are thrown off the cut, pass through the tool's and the work's
+space as they leave it by design, a few millimetres across), the arc's glow, and the tint and light ribbons laid
+0.04 and 0.07 mm over the metal. Positive controls (each must be caught): a torch on a bead, a tool on a chuck's body
+(1.4 bar radii out from the axis, inside the chuck's body; the chuck is bored through for its bar), the rod moved onto the torch's tip, the
+drill pushed 16 mm below the shaft's axis at a V-block's middle (caught by the block, its clamp and its screw), and the
+turning tool moved onto the live centre's point (caught on the centre). A
+separate pass (`screwsOffWhileIndexing`) samples the mill beat every 1/120 s and fails if the shaft turns while a
+clamp is not fully open or if a screw touches the shaft or the stock while it turns.
+
+Round 3 (the larger chuck): each lathe chuck also gets a swept envelope, its body and its jaws' steps revolved about
+the spindle's axis (the jaws turn with the work), placed with the chuck at every pose and checked against every other
+part shown (not the stock or the part it grips); and every chip in flight is checked against everything solid. The
+saddles carry their tools (listed working contacts: each saddle on the bed, each tool on its saddle). Three more
+positive controls: a turning tool moved into each of the shaft's two chucks (at the first chuck's dwell and the
+second's first facing cut) and a tool moved into the first chuck's jaw sweep. With the compound's old 5 mm overhang
+the swept check catches the cage's tool in its jaws' sweep (the negative check that led to the fix).
+
+Run (final bytes): pass, 1,397 poses (every 1/30 s of the chapter, repeated poses skipped; 1,446 while the retired highlight
+channel still made otherwise equal poses differ), 0 failures; the swept chucks: 591 poses show a chuck, 0 contacts;
+12,501 chips in flight over 476 poses, 0 contacts; all eight positive controls caught (the three new ones on the
+chuck's body and in its jaws' sweep); the mill's indexing pass 566 samples, 0 failures.
+
+## Tests
+
+`tools/room-tests/model-tour-tig-mill.test.mjs` (the owner's addition): the arc, its light, glow and the pool only
+while a bead is laid (never in Design, at frame 0, at the end or between seams), warm and within 6 % of steady; the
+rod shown with the torch, fed along the travel opposite the torch, its tip ahead of the arc, only ever shortening
+(46 to 32 and 50 to 35 mm), dabbing; the tint one continuous gradient in temper order (grey, blue, purple, bronze,
+straw, bare; no step between neighbouring samples, no overshoot between stops, strength falling outward), each
+colour a multiple of the steel's and capped (round 4), lit and see-through over the steel with its roughness and
+metalness, its widths, gently varying along each seam, closed round the shaft, rounded at the mount's
+ends and never over the plate's holes; never ahead of the torch, never fading within its beat, complete at its end, gone with the welded parts and never in Design; the cutter
+and drill turning 12 degrees clockwise a frame at 60 fps (right-hand flutes), the heads standing; the V faces and
+the screws' seat; the clamps open whenever the shaft turns, shut through each cut; every new part, paint array,
+the rod and the arc the same in forward, reverse and random seek orders.
+
+`tools/room-tests/model-tour-machining.test.mjs`: the beat list and the chapter start (110.4 s); the tailstock (the live
+centre seated in the centre through both outside passes and turning with the bar, out and the tailstock slid back
+through the bore, none at the pinion end, no tailstock on the cage; that the bore takes the centre away is the made
+test's check that the turned bar ends as the published shaft); the machines' materials (never
+the stock's, no blue); chips the same in forward, reverse and random seek orders; chips only while a tool cuts (and
+for a chip's life after), falling, never held at a dwell; the matte steel (round 3: the parts read as steel, the
+shared values set outright, the stock's darker bar and lighter cut faces, no highlight channel, the model's own
+material put back when the tour ends); the larger chuck (its size, its grips on the part, the cage's as it was, the
+saddles, every chip source kept clear of its chuck); the pose at rest (the end, exploring freely); the mill's camera
+framing the tool alone. The older tests' assertions that named the removed
+beats or the old beat numbers and times are re-pinned; the list is in the release folder's `candidate-record.json`.
