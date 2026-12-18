@@ -13,6 +13,7 @@ Owner report (with a screenshot about 2,000 px wide): the captions stood too far
 - **Files.** `project-model-tour-20261217.css` (linked with `?v=closer-20261217`), `project-model-tour-render-20261219.js`, both detail pages, two room tests, these two logs.
 - **Checked (headless Chrome, one Windows machine).** Every beat's leader on its part, caption inside the stage, 0 overflow and 0 errors: steering at 2560x1300, 2000x1000, 1920x700, 1440x900, 1280x800, 1024x768, 768x1024, 390x844 and 320x568 (one detail page per size); vineRobot at 2000x1000 and 1440x900.
 - **Not tested.** Real devices, Safari, Firefox. The distances are agent decisions.
+- **Follow-up, same day (next commit).** Owner, on a 1,486 px window: the model now stood a little too far left. A slim model comes back toward the stage's centre, by at most 0.12 of the stage's height; wide models are unchanged. Checked at 1486x750, 2000x1000, 1280x800, 1024x768, 2560x1300 and 1440x900.
 
 ## Steering: a more real Fabrication chapter (lathes and mill built out as machines, chips that land, a hot TIG pool, rippled beads that oxidise, heat tint on both members) · 2026-12-17
 

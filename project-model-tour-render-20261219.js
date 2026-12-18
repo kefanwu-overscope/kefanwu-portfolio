@@ -1637,7 +1637,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
       const left = captionX + zone.caption + zone.gap + P + G;
       // (2026-12-17) beside the words, not in the middle of whatever is left: a narrow model on a wide stage stood far
       // from its caption.
-      cx = Math.min((left + width - zone.gutter) / 2, left + CAPTION_REACH * zone.height + eu * k / 2);
+      const near = left + CAPTION_REACH * zone.height + eu * k / 2; // a slim model comes back toward the stage's centre, by at most 0.12 of its height
+      cx = Math.min((left + width - zone.gutter) / 2, Math.max(near, Math.min(width / 2, near + 0.12 * zone.height)));
     } else {
       let mz = zone;
       if (spec.panel === 'figures') {
