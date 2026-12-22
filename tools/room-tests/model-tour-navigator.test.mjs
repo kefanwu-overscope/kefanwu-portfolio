@@ -1,4 +1,4 @@
-// The tours' timeline navigator (navigator-20261215; project-model-tour-20261219.js and .css): the numbered step marks
+// The tours' timeline navigator (navigator-20261215; project-model-tour-20261221.js and .css): the numbered step marks
 // became one segmented timeline, a segment per beat as long as its beat, filled as it plays, with the section names
 // under it (adjacent beats with the same eyebrow share one). The behaviour in Chrome (click, drag and keyboard seeks,
 // a vertical swipe on the track, labels at six widths, the page height, the caption's one anchor, the leaders' shape)
@@ -8,9 +8,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import { buildTimeline, beatIndexAt, trackLayout, trackTime, trackTimeAt, LABEL_GAP, LABEL_STRETCH } from '../../project-model-tour-20261219.js';
-import { STEERING_TOUR } from '../../project-model-tour-steering-20261219.js';
-import { TOUR as VINE_TOUR } from '../../project-model-tour-vineRobot-20261219.js';
+import { buildTimeline, beatIndexAt, trackLayout, trackTime, trackTimeAt, LABEL_GAP, LABEL_STRETCH } from '../../project-model-tour-20261221.js';
+import { STEERING_TOUR } from '../../project-model-tour-steering-20261221.js';
+import { TOUR as VINE_TOUR } from '../../project-model-tour-vineRobot-20261221.js';
 
 const root = new URL('../../', import.meta.url);
 const read = (name) => fs.readFile(new URL(name, root), 'utf8');
@@ -20,8 +20,9 @@ const steering = buildTimeline(STEERING_TOUR), vine = buildTimeline(VINE_TOUR);
 test('One group per chapter (steering: Design and Fabrication); one group for a tour without chapters (vineRobot)', () => {
   const s = trackLayout(steering), v = trackLayout(vine);
   // (machining-20261216: four Design beats removed; Design 55.2 s, the tour 110.4 s with the shaft's lathe 12.6 s)
-  assert.deepEqual(s.map((g) => [g.label, g.first, g.last]), [['Design', 0, 7], ['Fabrication', 8, 12]]);
-  near(s[0].span, 55.2, 1e-9, 'Design'); near(s[1].span, 110.4 - 55.2, 1e-9, 'Fabrication');
+  assert.deepEqual(s.map((g) => [g.label, g.first, g.last]), [['Design', 0, 6], ['Fabrication', 7, 12]]);
+  // (wow-20261221: the validation beat closes Fabrication)
+  near(s[0].span, 50.2, 1e-9, 'Design'); near(s[1].span, steering.duration - 50.2, 1e-9, 'Fabrication'); // (wow-20261222; was 52.6)
   assert.deepEqual(v.map((g) => [g.label, g.first, g.last]), [[null, 0, 8]]);
   near(v[0].span, 83.3, 1e-9, 'vineRobot');
 });
@@ -36,17 +37,17 @@ test('Each segment is as long as its beat: its share of the group is the beat\'s
       if (k) near(segment.from, group.beats[k - 1].to, 1e-12, `${beat.id}: no gap`);
     });
   }
-  // The cage on the lathe (11.4 s of 55.2 s) and the bends (5.9 s of 55.2 s).
+  // The cage on the lathe (12.6 s) and the bends (5.9 s of 50.2 s).
   const [design, fabrication] = trackLayout(steering);
-  near(fabrication.beats[2].to - fabrication.beats[2].from, 11.4 / 55.2, 1e-12, 'the cage');
-  near(design.beats[1].to - design.beats[1].from, 5.9 / 55.2, 1e-12, 'the bends');
+  near(fabrication.beats[2].to - fabrication.beats[2].from, 12.6 / (steering.duration - 50.2), 1e-12, 'the cage');
+  near(design.beats[1].to - design.beats[1].from, 5.9 / 50.2, 1e-12, 'the bends');
 });
 
 test('Section names: adjacent beats with the same eyebrow share one label', () => {
   const names = (group) => group.sections.map((s) => [s.label, s.first, s.last]);
   const [design, fabrication] = trackLayout(steering);
-  assert.deepEqual(names(design), [['Result', 0, 0], ['Decisions', 1, 1], ['Analysis', 2, 4], ['Fatigue', 5, 5], ['Final hardware', 6, 6], ['Validation', 7, 7]]);
-  assert.deepEqual(names(fabrication), [['Lathe', 8, 8], ['Mill', 9, 9], ['Lathe', 10, 10], ['TIG', 11, 12]]);
+  assert.deepEqual(names(design), [['Result', 0, 0], ['Decisions', 1, 1], ['Analysis', 2, 4], ['Fatigue', 5, 5], ['Final hardware', 6, 6]]);
+  assert.deepEqual(names(fabrication), [['Lathe', 7, 7], ['Mill', 8, 8], ['Lathe', 9, 9], ['TIG', 10, 11], ['Validation', 12, 12]]);
   assert.deepEqual(names(trackLayout(vine)[0]).map(([label]) => label), ['Result', 'Goal', 'Requirements', 'Build', 'Iteration', 'Analysis', 'Decisions', 'Validation', 'Status']);
   for (const group of [design, fabrication, trackLayout(vine)[0]]) for (const section of group.sections) {
     near(section.from, group.beats[section.first - group.first].from, 1e-12, `${section.label}: from`);
@@ -89,10 +90,10 @@ test('A point on the timeline as drawn: with every segment as long as its beat i
     assert.equal(trackTimeAt(timeline, group, plain, 50), group.start, 'left of the track: the start');
     assert.equal(trackTimeAt(timeline, group, plain, 1300), trackTime(group, 1), 'right of the track: the end, inside the group');
   }
-  // Design at 1440 px (the track 1000.9 px): the bends (step 2, 5.9 s) held wider than its share, at 120 px.
-  const [design] = trackLayout(steering), edges = draw(design, 1000.9, { 1: 120 });
-  near(edges[1][1] - edges[1][0], 120, 1e-9, 'held');
-  assert(edges[0][1] - edges[0][0] < 1000.9 * 6.2 / 55.2, 'the others give the room');
+  // Design at 1440 px (the track 1000.9 px): the bends (step 2, 5.9 s) held wider than its share, at 125 px.
+  const [design] = trackLayout(steering), edges = draw(design, 1000.9, { 1: 125 });
+  near(edges[1][1] - edges[1][0], 125, 1e-9, 'held');
+  assert(edges[0][1] - edges[0][0] < 1000.9 * 10 / 50.2, 'the others give the room');
   let previous = -Infinity;
   for (let x = 99; x <= 1102; x += 0.5) { const t = trackTimeAt(steering, design, edges, x); assert(t >= previous, 'monotonic'); previous = t; }
   edges.forEach(([left, right], k) => {
@@ -106,7 +107,7 @@ test('A point on the timeline as drawn: with every segment as long as its beat i
 });
 
 test('The markup: the segments are buttons in a group (no slider role), each named by its full step; the phone gets prev, next and a list', async () => {
-  const engine = await read('project-model-tour-20261219.js');
+  const engine = await read('project-model-tour-20261221.js');
   assert.doesNotMatch(engine, /role="slider"|tour-marker/, 'not both a slider and buttons; no numbered marks');
   assert.match(engine, /<div class="tour-track" role="group" aria-label="Timeline"/);
   assert.match(engine, /<li style="flex-grow: \$\{\(segment\.to - segment\.from\)\.toFixed\(6\)\}"><button type="button" class="tour-segment" data-beat="\$\{segment\.index\}" tabindex="-1" disabled aria-label="\$\{escapeHTML\(stepLabel\(timeline\.beats\[segment\.index\]\)\)\}">/);
@@ -124,7 +125,7 @@ test('The markup: the segments are buttons in a group (no slider role), each nam
 });
 
 test('The look: a 2 px track, the existing greys and ink only, pan-y on the track, 44 px targets, the caption at one fixed top', async () => {
-  const css = await read('project-model-tour-20261217.css'), published = await read('project-model-tour-20261216.css');
+  const css = await read('project-model-tour-20261221.css'), published = await read('project-model-tour-20261216.css');
   const nav = css.split(/\r?\n/).filter((line) => /tour-(nav|track|segments?|sections?|tip|step|current|list)\b/.test(line));
   assert(nav.length > 30, 'the navigator rules');
   const colours = new Set(nav.flatMap((line) => line.match(/#[0-9a-f]{3,6}\b/gi) || []));
@@ -146,14 +147,14 @@ test('The look: a 2 px track, the existing greys and ink only, pan-y on the trac
   // Verifier: never a step number among the names either (it read as "03" between words at 1440 px): a name that still
   // does not fit once its section is widened (fitSections) is left out.
   assert.doesNotMatch(css, /data-short/);
-  const engine = await read('project-model-tour-20261219.js');
+  const engine = await read('project-model-tour-20261221.js');
   assert.doesNotMatch(engine, /data-number|dataset\.number|dataset\.short/, 'no number for a name');
   assert.match(engine, /if \(need\[k\] > b\.right - a\.left \+ 0\.1\) \{ label\.firstElementChild\.textContent = ''; label\.dataset\.blank = ''; \}/, 'left out, and marked');
   assert.match(engine, /return trackTimeAt\(timeline, shownGroup\(\), /, 'the pointer reads the segments as drawn');
   assert.match(css, /\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f; outline-offset: -4px; \}/);
   // One caption anchor on wide stages: the caption's place is the sheet's, never moved per beat by the renderer.
   assert.match(css, /\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\); width: min\(330px, 26vw\); transform: none;/);
-  const render = await read('project-model-tour-render-20261219.js');
+  const render = await read('project-model-tour-render-20261221.js');
   assert.doesNotMatch(render, /tour\.caption\.style\.(left|top|transform)\s*=/, 'the renderer never moves the caption');
 });
 
@@ -161,13 +162,14 @@ test('A field\'s layers are drawn once, unseen, when they are built, and that fr
   // The first frame that drew a field's layers came out a few pixels different from every later frame of the same
   // pose (tools/hero-tests/tour-fea.test.cjs, seek-exact, caught it with the closer 07/08 framing); the renderer now
   // spends that first draw where nobody sees it.
-  const render = await read('project-model-tour-render-20261219.js');
+  const render = await read('project-model-tour-render-20261221.js');
   assert.match(render, /buildSkins\(part\);[\s\S]{0,120}unwarmed\.push\(\[field\.mesh, part\], \.\.\.field\.skins\.map\(\(skin\) => \[skin\.mesh, skin\.part\]\)\);/, 'the shaft\'s FE surface and skins, once built');
   assert.match(render, /part\.object\.parent\.add\(screws\.mesh\);\r?\n\s*unwarmed\.push\(\[screws\.mesh, part\]\);/, 'the screws\' field, once built');
   const warm = render.slice(render.indexOf('function warmLayers('), render.indexOf('// The cross screws\' field (2026-12-15): attached'));
   assert(warm.length > 200, 'warmLayers');
   assert.match(warm, /mesh\.visible = true; mesh\.frustumCulled = false;/, 'every layer is drawn, on stage or not');
   assert.match(warm, /renderer\.shadowMap\.needsUpdate = false;[\s\S]*renderer\.render\(scene, camera\);[\s\S]*renderer\.shadowMap\.needsUpdate = shadows;/, 'without spending the shadow update');
+  assert.match(warm, /for \(const part of parts\) part\.object\.visible = false;[\s\S]*renderer\.render\(scene, camera\);[\s\S]*for \(const part of parts\) part\.object\.visible = true;/, 'the layers alone (drawn before the first shadow map, the parts were refused with a warning each)');
   assert.match(warm, /mesh\.visible = was\.visible; mesh\.frustumCulled = was\.culled; mesh\.matrix\.copy\(was\.matrix\);/, 'and put back as it was');
   assert.match(warm, /director\.invalidate\(\);/, 'the frame is then drawn as usual (the inspector clears the canvas for it), so the warm draw is never shown');
   assert.match(render, /applyCamera\(camera, controls, [^\n]*\r?\n\s*if \(unwarmed\.length\) warmLayers\(renderer, scene, camera\);/, 'in the frame\'s own camera, before its draw');

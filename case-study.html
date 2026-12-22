@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="project-case-3d.css?v=dtb-20261027">
   <link rel="stylesheet" href="project-motion-story.css?v=polish-20261222">
   <link rel="stylesheet" href="white-case-20261011.css?v=polish-20261222">
-  <link rel="stylesheet" href="project-model-tour-20261217.css?v=closer-20261217">
+  <link rel="stylesheet" href="project-model-tour-20261221.css">
   <link rel="stylesheet" href="detail-layout-20261222.css">
   <!-- The cover is this page's largest paint: fetch it as soon as the stylesheets are in (this script waits for them, so it never competes with first paint), not once case-study.js has arrived and built the stage. The same candidates and sizes as the stage's own <img> (case-study.js: a tour's or a story's), so it is one request. -->
   <script>(function(){var k=new URLSearchParams(location.search).get("project");if(!/^(steering|vineRobot|brakeSim|scanner|javelin|materialTest|aura|carbonSeat|seat|ansysCfd|pool|lineFollower|formlabs|telecaster|education|ftc)$/.test(k||""))return;var d="assets/editorial/"+(k==="aura"?"aura-reframe-20261022/":k==="scanner"?"scanner-color-20261024/":k==="steering"?"steering-steel-20261216/":"white-20261011/"),l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSizes=(k==="steering"||k==="vineRobot")&&new URLSearchParams(location.search).get("story")!=="classic"?"(max-aspect-ratio: 4/5) 160vw, min(100vw, 1440px)":"(max-aspect-ratio: 4/5) 150vw, (max-height: 542px) min(100vw, 588px), min(100vw, calc(150vh - 225px))";l.imageSrcset=[480,960,1200,1800].map(function(w){return(w===1200&&k!=="aura"&&k!=="scanner"&&k!=="steering"?"assets/editorial/white-20261022/":d)+k+"-wide-"+w+".webp "+w+"w"}).join(", ");document.head.appendChild(l)})()</script>
@@ -58,11 +58,11 @@
   <script defer fetchpriority="high" src="case-study-data.js?v=polish-20261222"></script>
   <script defer fetchpriority="high" src="case-study-media.js?v=polish-20261222"></script>
   <script defer fetchpriority="high" src="case-study-supplements.js?v=navigator-20261215"></script>
-  <script defer fetchpriority="high" src="case-study.js?v=polish-20261222"></script>
+  <script defer fetchpriority="high" src="case-study.js?v=wow-20261222"></script>
   <script defer src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-detail-white-20261216.json"></script>
   <script id="kw-vt-hold" defer blocking="render" src="data:text/javascript,"></script>
   <script type="importmap">{"imports":{"three":"./vendor/three/0.185.0/build/three.module.js","three/addons/":"./vendor/three/0.185.0/examples/jsm/"}}</script>
-  <script type="module" src="project-case-3d.js?v=realism-20261217"></script>
+  <script type="module" src="project-case-3d.js?v=wow-20261222"></script>
   <script type="module" src="project-motion-story.js?v=polish-20261222"></script>
 </head>
 <body>

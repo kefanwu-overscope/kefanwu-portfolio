@@ -10,11 +10,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, channelAt, wheelAt } from '../../project-model-tour-20261219.js';
+import { buildTimeline, channelAt, wheelAt } from '../../project-model-tour-20261221.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_PROCEDURAL, MADE_PARTS, MACHINE_COLOURS, chipsAt, CHIPS, MADE_FRAMES, CENTRE_HOLD, TAILSTOCK,
   TOUR_STEEL, TOUR_STOCK, TOUR_PLATE, STEEL_PARTS, SHAFT_CHUCK, CHUCK_SIZES, turnedSurface, WELDED_SHAFTS,
-} from '../../project-model-tour-steering-20261219.js';
+} from '../../project-model-tour-steering-20261221.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
 const timeline = buildTimeline(STEERING_TOUR);
@@ -29,15 +29,18 @@ const beat = (id) => timeline.beats.find((item) => item.id === id);
 const CUTS = ['made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage'];
 
 // (machining-20261216, the owner's third message: the shaft's lathe beat 12.6 s, was 11.2, for the tailstock)
-test('Design is eight beats (goal, requirements, phasing and build removed); Fabrication starts at 55.2 s; 110.4 s in all', () => {
-  assert.deepEqual(timeline.beats.map((item) => item.id), ['result', 'bends', 'ripple', 'fea', 'stress', 'fatigue', 'hardware', 'validation',
-    'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount']);
+// wow-20261221: the validation beat closes the tour, after the rack mounts' weld.
+// wow-20261222: the machining beats' words stand in one piece of 4.3 s and nothing is hurried in or out (12.9, 12.25 and 12.6 s, were
+// 12.6, 11 and 11.4); the Design beats and the finale give the time back (Design 50.2 s, was 52.6), the tour 115.9 s.
+test('Design is seven beats (goal, requirements, phasing and build removed); Fabrication starts at 50.2 s and ends on the validation', () => {
+  assert.deepEqual(timeline.beats.map((item) => item.id), ['result', 'bends', 'ripple', 'fea', 'stress', 'fatigue', 'hardware',
+    'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
   for (const id of ['goal', 'requirements', 'phasing', 'build']) assert(!timeline.beats.some((item) => item.id === id), `${id} removed`);
-  assert.deepEqual(timeline.chapters.map((chapter) => [chapter.label, chapter.first, chapter.count]), [['Design', 0, 8], ['Fabrication', 8, 5]]);
-  assert.equal(+timeline.beats[8].start.toFixed(6), 55.2);
-  assert.equal(+timeline.duration.toFixed(6), 110.4);
-  // the kept beats keep their lengths (none shortened)
-  assert.deepEqual(timeline.beats.map((item) => +item.duration.toFixed(6)), [6.2, 5.9, 7.6, 6.15, 6.05, 10.2, 7.25, 5.85, 12.6, 11, 11.4, 10.2, 10]);
+  assert.deepEqual(timeline.chapters.map((chapter) => [chapter.label, chapter.first, chapter.count]), [['Design', 0, 7], ['Fabrication', 7, 6]]);
+  assert.equal(+timeline.beats[7].start.toFixed(6), 50.2);
+  // (the opening and the finale are longer; the rack mounts' beat gives its way home to the finale: 8.1 s of its 10; the
+  // shaft beats end with their words, the hardware beat first puts the assembly together round the shaft)
+  assert.deepEqual(timeline.beats.map((item) => +item.duration.toFixed(6)), [10, 5.9, 6.4, 5.8, 5.6, 8.45, 8.05, 12.9, 12.25, 12.6, 10.2, 8.1, 9.65]);
 });
 
 // (machining-20261216, the owner's third message: the long bar's far end supported) The lathe channel's operation k
@@ -179,16 +182,17 @@ test('The matte steel (round 3): the machined and welded parts and their stock, 
   // (round 4: the rack mounts, cut from plate, in their own look: the same steel with the plate's finish, TOUR_PLATE)
   const plates = ['mat_steel_part_16', 'mat_steel_part_17'];
   assert.deepEqual([...looks[0].parts], [...STEEL_PARTS.filter((name) => !plates.includes(name) && !WELDED_SHAFTS.includes(name)), 'made-mill-stock']);
-  assert.deepEqual([...looks[1].parts], ['made-shaft-stock', 'made-cage-stock']);
+  // (steering-wow-20261221: and the lower shaft as it is milled, made-mill-body, in the stock's look with its cut marks)
+  assert.deepEqual([...looks[1].parts], ['made-shaft-stock', 'made-cage-stock', 'made-mill-body']);
   assert.deepEqual([...looks[2].parts], plates);
-  assert.deepEqual(new Set(looks.flatMap((look) => look.parts)), new Set([...STEEL_PARTS, 'made-mill-stock', 'made-shaft-stock', 'made-cage-stock']));
+  assert.deepEqual(new Set(looks.flatMap((look) => look.parts)), new Set([...STEEL_PARTS, 'made-mill-stock', 'made-shaft-stock', 'made-cage-stock', 'made-mill-body']));
   // the plate's finish: soft patches and faint streaks, its mean the steel's; never more than 15 per cent lighter or
   // darker, 0.08 smoother or rougher, the streaks 3 per cent; only on the plate
   assert(TOUR_PLATE.mottle > 0 && TOUR_PLATE.mottle <= 0.15 && TOUR_PLATE.roughness >= 0 && TOUR_PLATE.roughness <= 0.08 && TOUR_PLATE.grain >= 0 && TOUR_PLATE.grain <= 0.03);
   assert(TOUR_PLATE.size >= 10 && TOUR_PLATE.size <= 40 && TOUR_PLATE.unit === 0.006125);
   assert(TOUR_STEEL.roughness - 2 * TOUR_PLATE.roughness * 0.5 >= 0.45, 'the plate\'s smoother patches still matte');
   assert(looks[2].plate === TOUR_PLATE && !looks[0].plate && !looks[1].plate);
-  const rendererText = await readFile(new URL('../../project-model-tour-render-20261219.js', import.meta.url), 'utf8');
+  const rendererText = await readFile(new URL('../../project-model-tour-render-20261221.js', import.meta.url), 'utf8');
   // (realism-20261217: with the weld uniforms, for the plate's fine grain while the weld field is on)
   assert.match(rendererText, /if \(look\.plate\) plateFinish\(material, look\.plate(, arcUniforms|, weldSet)?\);/);
   assert.match(rendererText, /float tourGrain = \(tourPlateNoise\(tourStreak\) - 0\.5\) \* \(1\.0 - smoothstep\(0\.25, 0\.5, fwidth\(tourStreak\.y\)\)\);/);
@@ -233,20 +237,26 @@ test('The mill\'s camera frames its tool alone (as before the spindle was added)
     assert(top <= 46 + 1e-6, `${name}: the framed vertices are the tool (to ${top.toFixed(2)} mm)`);
     assert(rest > 46, `${name}: the holder and the quill's nose above it are not framed (to ${rest.toFixed(1)} mm)`);
   }
-  assert.deepEqual(timeline.beats.find((item) => item.id === 'made-mill-shaft').camera?.fit ?? STEERING_TOUR.beats.find((item) => item.id === 'made-mill-shaft').camera.fit, ['mat_steel_part_11', 'made-mill-cutter']);
+  // (steering-wow-20261221: the beat's camera is a path of stated views now, the whole mill, then close on the cut; it fits
+  // no part, so no spindle can pull it back)
+  const camera = STEERING_TOUR.beats.find((item) => item.id === 'made-mill-shaft').camera;
+  assert.deepEqual(camera.fit, []);
+  assert(camera.path.length > 4 && camera.path.every((key) => key.points || (key.aim && key.span)), 'every view stated');
 });
 
 test('At rest the model is posed at tour time 0; the looks are copies, and the model\'s own material comes back when the tour lets it go', async () => {
   // Exploring freely during a beat with any channel on, and the end, pose the model at rest (tour time 0). The steel's
   // look is a copy of the model's material, set outright and kept through every beat; the model's own material (the
   // covers, frames, studio and ?story=classic draw it) is never changed, and is put back on dispose.
-  const render = await read('project-model-tour-render-20261219.js');
-  assert.match(render, /const rest = state\.ended \|\| \(state\.free && channelsActive\(state\.t\)\);/);
+  const render = await read('project-model-tour-render-20261221.js');
+  assert.match(render, /const rest = state\.ended \|\| \(state\.free && \(channelsActive\(state\.t\) \|\| Boolean\(explodeAt\(timeline, state\.t\)\)\)\);/);
   assert.match(render, /applyPose\(renderer, rest \? 0 : wheelAt\(timeline, state\.t\), rest \? 0 : state\.t,/);
   // (merge round: the copy is made by makeLook, from the parts' own material; a deferring rig's welded looks are made
   // again with the weld surface when its deferred parts are built)
   assert.match(render, /const source = named\[0\]\.object\.material, late = /);
-  assert.match(render, /const makeLook = \(look, source, weld\) => \{\s+const material = source\.clone\(\);/);
+  // (wow-20261221: the copying itself is hookedCopy's, which a tour's loaded models share)
+  assert.match(render, /const makeLook = \(look, source, weld\) => \{\s+const material = hookedCopy\(source\);/);
+  assert.match(render, /function hookedCopy\(source\) \{\s+const material = source\.clone\(\);/);
   assert.match(render, /material\.color\.setRGB\(look\.color, look\.color, look\.color, THREE\.LinearSRGBColorSpace\);/);
   assert.match(render, /material\.roughness = look\.roughness; material\.metalness = look\.metalness;/);
   assert.match(render, /for \(const \[object, material\] of looked\) object\.material = material;/);

@@ -13,11 +13,11 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
-import { buildTimeline, beatIndexAt, captionAt, channelAt, fieldAt, overlayDraw, stageStrings } from '../../project-model-tour-20261219.js';
+import { buildTimeline, beatIndexAt, captionAt, channelAt, fieldAt, overlayDraw, stageStrings, explodeAt, explodeOffset } from '../../project-model-tour-20261221.js';
 import {
-  STEERING_TOUR, STEERING_RIG, FEA_RESULT, FEA_CLEAR, FEA_ANCHORS, HOUSINGS,
+  STEERING_TOUR, STEERING_RIG, FEA_RESULT, FEA_ANCHORS, HOUSINGS,
   FATIGUE_RESULT, FATIGUE_FIELD_URL, FATIGUE_SCREWS, FATIGUE_PROCEDURAL, FATIGUE_VIEW, MADE_PROCEDURAL,
-} from '../../project-model-tour-steering-20261219.js';
+} from '../../project-model-tour-steering-20261221.js';
 import { readBufferView } from '../../studio-motion-runtime.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
@@ -157,8 +157,9 @@ test('The screws sit in the shaft\'s two cross holes, square to the shaft, and t
 
 test('The screws and their field appear in the fatigue beat only; the legend only with the field; no leader', () => {
   const names = FATIGUE_PROCEDURAL.map((part) => part.name);
-  assert.deepEqual(names, ['fatigue-screw-upper', 'fatigue-screw-lower']);
-  assert(STEERING_RIG.procedural.slice(-2).every((part, k) => part === FATIGUE_PROCEDURAL[k]));
+  // (wow-20261221: each screw and its nut a part of its own, so they come in from their own sides)
+  assert.deepEqual([...names].sort(), ['fatigue-nut-lower', 'fatigue-nut-upper', 'fatigue-screw-lower', 'fatigue-screw-upper']);
+  assert(STEERING_RIG.procedural.slice(-4).every((part, k) => part === FATIGUE_PROCEDURAL[k]));
   assert(names.every((name) => !MADE_PROCEDURAL.some((part) => part.name === name)));
   for (const part of FATIGUE_PROCEDURAL) {
     // The screws' own colours (before the field covers them): dark and light greys and white nylon, never blue.
@@ -211,7 +212,7 @@ test('Captions read: at least 4.3 s and 0.18 s a word, wide and narrow; the came
   assert.equal(beat.camera.legendBand, 'bottom', 'on narrow stages the model sits above the legend band at the stage\'s foot (the shaft runs off the top)');
 });
 
-// The renderer's clearAt (project-model-tour-render-20261219.js), for the model parts: 1 shown, 0 gone.
+// The renderer's clearAt (project-model-tour-render-20261221.js), for the model parts: 1 shown, 0 gone.
 const ease = (u) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
 async function shownAt() {
   const catalog = JSON.parse(await read('assets/studio-motion/index.json'));
@@ -236,14 +237,16 @@ async function shownAt() {
   };
 }
 
-test('The stage: the FEA beats\' cleared parts stay off into it; all but the shaft leave, the shaft see-through; all back before it ends', async () => {
+// wow-20261221: the other parts leave by sliding off the stage along the shaft (the `bare` explode group), and are hidden
+// only once they are out there: tools/hero-tests/tour-fea.test.cjs sees them gone.
+test('The stage: the FEA beats\' cleared parts stay off into it; all but the shaft leave, the shaft see-through; all back before it ends (off the stage, where they slide in from)', async () => {
   const shown = await shownAt();
   const stress = timeline.beats[beat.index - 1], build = timeline.beats[beat.index + 1];
   // (machining-20261216: the build beat that followed is gone; the final hardware beat follows)
   assert.equal(build.id, 'hardware');
   assert.equal(build.clear, undefined); assert.equal(build.field, null);
   const startShown = shown(beat.start + 1e-6), endShown = shown(stress.end - 1e-6);
-  for (const name of FEA_CLEAR) {
+  for (const name of [...endShown.keys()].filter((part) => part !== FEA_RESULT.part)) {
     assert.equal(endShown.get(name), 0, `${name} is off at the stress beat's end`);
     assert.equal(startShown.get(name), 0, `${name} is off as the fatigue beat starts`);
   }
@@ -251,7 +254,8 @@ test('The stage: the FEA beats\' cleared parts stay off into it; all but the sha
   let previous = shown(stress.start);
   for (let t = stress.start; t <= build.start + 1; t += 0.01) {
     const now = shown(t);
-    for (const [name, value] of now) assert(Math.abs(value - previous.get(name)) < 0.06, `${name} jumps at ${t.toFixed(2)} s (${previous.get(name)} to ${value})`);
+    const away = (name) => Math.hypot(...(explodeOffset(explodeAt(timeline, t), name, null) || [0])) >= 400 * MM - 1e-9;
+    for (const [name, value] of now) assert(Math.abs(value - previous.get(name)) < 0.06 || away(name), `${name} jumps at ${t.toFixed(2)} s (${previous.get(name)} to ${value})`);
     previous = now;
   }
   // Held: only the shaft (see-through) and the screws; the housings too leave (the camera looks through them).
@@ -259,7 +263,8 @@ test('The stage: the FEA beats\' cleared parts stay off into it; all but the sha
   for (const [name, value] of hold) assert.equal(value, name === FEA_RESULT.part ? 0.3 : 0, `${name} at the hold`);
   for (const name of HOUSINGS) assert.equal(hold.get(name), 0);
   const end = shown(beat.end - 1e-6);
-  for (const [name, value] of end) assert(value > 0.999, `${name} is back before the beat ends`);
+  assert(end.get(FEA_RESULT.part) > 0.999, 'the shaft is whole again before the beat ends');
+  for (const [name, value] of shown(build.start + 1e-6)) assert(value > 0.999, `${name} is drawn again as the hardware beat starts`);
   // The screws are gone before any part but the shaft comes back (drawn, they would pass through the pinion's hollow
   // shank inside the shaft, part 20, whose holes are 3.175 mm; tools/model-tour/clearance-motion.cjs --fatigue).
   for (let t = beat.start; t <= beat.end; t += 0.01) {
@@ -269,10 +274,8 @@ test('The stage: the FEA beats\' cleared parts stay off into it; all but the sha
   // The still (reduced motion) at the hold is the same picture.
   const still = shown(beat.holdTime, true);
   for (const [name, value] of hold) assert.equal(still.get(name), value);
-  // The lines: the shaft and the screws at full shade (not under the veil), everything else as in the FEA beats.
-  const spec = beat.lines;
-  assert.deepEqual(spec[0].except.slice(0, 1), [FEA_RESULT.part]);
-  for (const name of FATIGUE_SCREWS.map((screw) => screw.name)) assert(spec[0].except.includes(name));
+  // The lines: nothing on the stage is under the veil.
+  for (const spec of beat.lines) assert.deepEqual(spec.except.slice(0, 1), [FEA_RESULT.part]);
 });
 
 test('Seek-exact and reversible: any order of instants gives the same channels, fields and captions', () => {

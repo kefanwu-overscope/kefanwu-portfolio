@@ -178,7 +178,7 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       const names = await page.evaluate(() => [...document.querySelectorAll(".tour-segment")].map((b) => b.getAttribute("aria-label")));
       const expected = await page.evaluate(() => window.__caseTour.timeline.beats.map((b) => `Step ${b.local + 1} of ${window.__caseTour.timeline.chapters[b.chapter].count} in ${window.__caseTour.timeline.chapters[b.chapter].label}: ${b.eyebrow}. ${b.title.text}`));
       assert.deepEqual(names, expected);
-      assert.ok(names[8].startsWith("Step 1 of 5 in Fabrication: Lathe. "), names[8]); // (machining-20261216: Design is eight steps)
+      assert.ok(names[7].startsWith("Step 1 of 6 in Fabrication: Lathe. "), names[7]); // (wow-20261221: Design is seven steps, the validation closes Fabrication)
       assert.equal(await page.evaluate(() => document.querySelectorAll('.tour-segments:not([hidden]) .tour-segment[tabindex="0"]').length), 1, "one tab stop");
       // Tab from the play button reaches the chapter names and then the timeline's one stop.
       await page.focus(".tour-toggle");
@@ -191,12 +191,12 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       r = await step("ArrowRight"); assert.equal(r.s.beat, 1); assert.equal(r.focus, 1); assert.equal(r.s.t, r.hold); assert.equal(r.s.playing, false);
       r = await step("ArrowRight"); assert.equal(r.s.beat, 2);
       r = await step("ArrowLeft"); assert.equal(r.s.beat, 1);
-      r = await step("End"); assert.equal(r.s.beat, 7, "End: the chapter's last step"); assert.equal(r.s.chapter, 0);
+      r = await step("End"); assert.equal(r.s.beat, 6, "End: the chapter's last step"); assert.equal(r.s.chapter, 0);
       const visible = await page.evaluate(() => { const tip = document.querySelector(".tour-tip"); return !tip.hidden && tip.querySelector(".tour-tip-title").textContent; });
-      assert.equal(visible, await page.evaluate(() => window.__caseTour.timeline.beats[7].title.text), "a focused step shows its tip");
-      r = await step("ArrowRight"); assert.equal(r.s.beat, 8, "past the end of Design: the first Fabrication step"); assert.equal(r.s.chapter, 1); assert.equal(r.focus, 8, "the focus follows into the other chapter");
+      assert.equal(visible, await page.evaluate(() => window.__caseTour.timeline.beats[6].title.text), "a focused step shows its tip");
+      r = await step("ArrowRight"); assert.equal(r.s.beat, 7, "past the end of Design: the first Fabrication step"); assert.equal(r.s.chapter, 1); assert.equal(r.focus, 7, "the focus follows into the other chapter");
       r = await step("End"); assert.equal(r.s.beat, 12);
-      r = await step("Home"); assert.equal(r.s.beat, 8);
+      r = await step("Home"); assert.equal(r.s.beat, 7);
       r = await step("Enter"); assert.equal(r.s.t, r.hold);
       assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), "solid", "a visible focus ring");
       assert.deepEqual(errors, []);
@@ -220,15 +220,15 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
         assert.deepEqual(errors, []);
         await ctx.close();
       }
-      // Wide: Design's six names (machining-20261216; nine before) and Fabrication's four, all in full at 1440 and 1280
-      // ("-" is a name left out); narrow: "NN / 08 Eyebrow".
+      // Wide: Design's five names and Fabrication's five (wow-20261221: the validation closes it), all in full at 1440 and 1280
+      // ("-" is a name left out); narrow: "NN / 07 Eyebrow".
       for (const size of [1440, 1280]) {
-        assert.ok(report[size].includes("Result | Decisions | Analysis | Fatigue | Final hardware | Validation"), `${size}: ${JSON.stringify(report[size])}`);
-        assert.ok(report[size].includes("Lathe | Mill | Lathe | TIG"), `${size}: ${JSON.stringify(report[size])}`);
+        assert.ok(report[size].includes("Result | Decisions | Analysis | Fatigue | Final hardware"), `${size}: ${JSON.stringify(report[size])}`);
+        assert.ok(report[size].includes("Lathe | Mill | Lathe | TIG | Validation"), `${size}: ${JSON.stringify(report[size])}`);
         assert.ok(report[size].every((r) => !r.split(" | ").includes("-")), `${size}: no name left out`);
       }
-      assert.ok(report[1024].some((r) => r.split(" | ").length === 6), JSON.stringify(report[1024]));
-      assert.ok(report[390].includes("01 / 08 Result") && report[390].includes("05 / 05 TIG"), JSON.stringify(report[390]));
+      assert.ok(report[1024].some((r) => r.split(" | ").length === 5), JSON.stringify(report[1024]));
+      assert.ok(report[390].includes("01 / 07 Result") && report[390].includes("06 / 06 Validation"), JSON.stringify(report[390]));
     });
 
     await t.test("the page height holds through chapter switches, step changes, playing and the phone's list; the list opens over the stage and closes", async () => {
@@ -321,7 +321,7 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       for (const size of [390, 320]) {
         const { ctx, page, errors } = await open(size, STEERING);
         await page.evaluate(() => window.__caseTour.pause());
-        for (const beat of [1, 4, 7]) { // (machining-20261216: bends, stress, validation; the goal and phasing beats were removed)
+        for (const beat of [1, 4, 12]) { // (bends, stress, validation; the goal and phasing beats were removed)
           await page.evaluate((i) => window.__caseTour.seekBeat(i), beat); await sleep(500);
           const shape = await page.evaluate(() => { const d = document.querySelector(".tour-leader-line").getAttribute("d"); const n = d.match(/-?[\d.]+/g).map(Number); const pts = []; for (let k = 0; k + 1 < n.length; k += 2) pts.push([n[k], n[k + 1]]); return pts; });
           assert.equal(shape.length, 3, `${size}, step ${beat + 1}: three points`);

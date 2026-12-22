@@ -1,5 +1,202 @@
 # Model tours: provenance and gates (steering 2026-12-03, v2 2026-12-04; shared engine and vine robot: files dated 20261205, built 2026-12-04)
 
+## The steering tour of 2026-12-21: the opening, the Design beats, the finale
+
+All of it is the agents' work and choice (the owner asked for a stunning steering animation, gave a free hand and kept the
+white background). The words, the numbers, the FEA fields, their colours and legends, and the ripple plots are the released
+ones. Fabrication's five beats are documented in their own sections. The tour runs 115.9 s: Design 50.2 s (seven beats),
+then the five making beats and the validation beat, which moved from the end of Design to the end of the tour.
+One rule for every hand-over (2026-12-22): what is finished leaves by a side of the stage, not up under the page's headline,
+and the next thing is on its way in before the stage is empty (or within a tenth of a second).
+
+| Beat | What happens | View |
+| --- | --- | --- |
+| Result, 10 s | From frame 0 the column comes apart along its own bent axis in the order it goes together (23 gaps, `apart`), hangs open for about a second and closes, last gap first; whole, the wheel turns to -45 degrees and stays there | one side all the way: `orbit(-57.5, 24.7)` (the cover's) to `orbit(-33, 14)`. Narrow stages: large, down the column from the wheel to the rack |
+| Bends, 5.9 s | The wheel's end and the rack's end slide off along their own shafts (`aside-wheel`, `aside-rack`); the two joints and the shaft between them stay, whole; the angles are drawn | side elevation, square to the joints' plane |
+| Ripple, 6.4 s | The wheel's end and the lower shaft slide back; the wheel turns -45 to 45 degrees and the plot's point with it, large beside the plots | three-quarter, slow drift |
+| Displacement and stress, 5.8 and 5.6 s | Everything above the lower shaft slides off along the shaft's axis in one move (`bare`) while the camera closes in on the shaft; the view stands still while a legend is read | leaned 33 degrees |
+| Fatigue, 8.45 s | The two screws slide in along their axes, the nuts come on from the other side turning; then the field, drawn over the see-through shaft at its legend's own colours | level macro |
+| Final hardware, 8.05 s | The camera draws back from the shaft, which lies along the stage; the rack slides onto it from one side, the bearing and its arm and then the whole column, joints to wheel, from the other (`back-*`, `REBUILD`); the words and the 17.4 in after the last | from the car's side to level, from the front |
+| Validation, 9.65 s | One pull-back from the mount just welded, which never moves; the rack comes in level from the right and settles down on it, then the rest in seven whole pieces up to the wheel, each along its own shaft and from off the stage (`ARRIVALS`, `on-*`); the wheel turns once through -45 to 45 degrees; the view settles on frame 0 | `orbit(-40, -9)` to `orbit(-34, 4)` |
+
+- **What is staged, not measured.** The gaps and the slides are staging: distances chosen for the picture, along the CAD's
+  own axes (`AXES`), and no claim about the order the car is put together in. The screws and nuts are the schematic ones of
+  the fatigue estimate, now four parts (a screw and its nut each); the nuts turn one way as they come on, with no claim of
+  torque or thread pitch.
+- **Nothing pops.** A piece is off the stage before it is hidden, moved or shown again, on every stage measured (1486x750,
+  2000x1000 and 390x844); the camera's travel between two views never runs under a turning wheel but on the way home.
+- **The joints have no cross.** The CAD has none, so none is drawn. In the bends view the wheel is held at -45 degrees, where
+  the yokes' ears turned to the camera cover most of the gap; the angles drawn are those between the shafts, which do not
+  change with the wheel.
+- **The black plate** (`light.steady`, `mat_printed_part_10`): under the strips it keeps 45 % of its mirror and a small even
+  lift, by as much as the strips are on, so it does not swing between black and mid grey as it turns; at rest, its own numbers.
+  All eleven black printed parts share that material and follow it, in any beat that turns the strips on.
+- **"Fixed" on a narrow stage** (`phoneSide` on the fixture): the side is stated, so a step straight to the stress beat shows it
+  where the played tour does; worked out from the caption on screen, it depended on which of the two beats came first.
+- **The highlight** (`light.sheen`) crosses the steel once in each of result, bends, ripple, hardware and the finale, and never
+  runs over a coloured field. The steel keeps its published roughness; nothing rests on a surface in these beats, so there is
+  no contact shadow.
+- **The fine parts.** `assets/model-tour/steering-machines-20261221/steering-parts.glb.gz` (582 KB): 35 of the CAD's parts
+  tessellated again from their STL exports. Flat, cylindrical, conical and toroidal faces are read back from the STL's points
+  (within 0.02 mm); the yokes' forks, the wheel plate's outline and the mounts' cut-outs are free curves and stay within
+  0.015 mm of the published chords. (Against the published meshes, 99 points in 100 of each part are within 0.12 mm; of the upper
+  shaft, `mat_steel_part_14`, within 0.24 mm, and all of it within 0.3 mm.) No part gains a feature: the yokes have no cross pin in the CAD, so none is drawn. The
+  mounts (16, 17) keep the published meshes their weld beads were made on.
+- **Clearance**: `clearance-motion.cjs --beat result | bends | ripple | fea | fatigue | hardware | validation` finds no contact that is neither
+  seated at frame 0 nor a working one (screws in their holes, nuts on their screws, the mount's beads). It also lists seated
+  pairs that cross in clearly more places on the way than seated (the pinion in the shaft's end as the wheel turns, as before).
+- Tests: `tools/room-tests/model-tour-choreography.test.mjs`.
+
+## The engine of 2026-12-21: moving views, light, explode groups, models (files dated 20261221)
+
+Four opt-in features for a tour's data module, in `project-model-tour-20261221.js` (timing, plain functions),
+`project-model-tour-render-20261221.js` (drawing) and `project-model-tour-assets-20261221.js` (the model loader, fetched
+only by a tour that lists models). Everything follows the tour's time alone, so any order of seeks gives the same
+picture; a tour that uses none of them builds the timeline and draws the frames it did. Times in a beat are seconds into
+the beat. Lengths are source units; `MM` = 0.006125 of them is a millimetre (steering). A wrong spec throws when the
+timeline is built. `tourConflicts(timeline)` lists what the page must not show (a camera moving while a legend is read,
+light over a coloured field, anything not back at rest at the end) and must be empty (room test).
+
+### Camera paths
+
+    camera: { dir, up, fit, margin,                     // the beat's own view, as before: where the path should end
+      path: [
+        { t: 1.4, margin: 1.15 },                       // a key inherits what it does not say from the beat's own view
+        { t: 2.4, dir: SIDE, aim: 'pool', span: 20 * MM, follow: [1.5, 3.3] },   // a macro that rides with the pool
+        { t: 3.3, dir: SIDE, aim: 'pool', span: 16 * MM, follow: [1.5, 3.3] },
+        { t: 5.2 } ],                                   // and back to the beat's own view
+      drift: { push: 0.05, arc: 4, from: 5.2 } }
+
+- **A key** is a time and any of the view's fields: `dir`, `up`, `margin`, `phoneMargin`, `lens`, and what it frames:
+  `fit` / `points` / `extra`, or `aim` with `span`. A key that says what it frames frames only that, posed at its own `t`
+  (`at: [seconds]` for other times). Each key is fitted like a beat's view, so the caption's place, the centre shift and
+  narrow stages are taken care of. Keys are fitted once per stage size, in the deferred queue.
+- **`aim`**: `[x, y, z]`; `{ name, point }`, a point of a part, carried with it; or a name the rig answers,
+  `rig.points = { pool: (state, pose) => pose.arc?.position || null, tip: ... }` (steering has three: `pool`, the weld pool;
+  `shaft`, the welded shaft's axis beside the torch; `latheTip`, the turning tool's tip; null means it is not there now). `span` is how much is seen across the free stage (a number, or
+  `[wide, high]`); `phoneSpan` for narrow stages.
+- **`follow`**: the view rides with the aimed point: `true`, `[from, to]`, or `{ from, to, smooth: 0.5, along: [x, y, z],
+  amount: 1 }` (`along`: only that way). The point's track is sampled once and smoothed over `smooth` seconds, so a tool's
+  jerks do not shake the camera. Two neighbouring keys with the same follow window keep it moving between them.
+- **Speed.** The path passes through its keys without stopping and never overshoots one; it rests at its first and last
+  key, and where a key has `stop: true` or `hold: seconds`. The travel into the beat lands on the path, the next beat's
+  leaves from it. Make the last key `{ t }`, with nothing else, unless the beat's words belong to another view.
+- **`drift`**, alone or after a path, is the slow one-way move for a hold: `push` (0.08: the part grows 8 %), `arc` and
+  `tilt` (degrees), `ramp` (0.35 of its time to get up to speed). By default it starts under the travel in and lands on
+  the beat's own view as the words go. On a beat with `camera.same` it leaves that view instead (`settle: 'start'`), and
+  the next view must start from there. Keep it one way, 3 to 8 degrees; none while a legend is read.
+- **`lens`** (degrees, up to 40; 15 to 25 looks like a long lens) gives a view perspective. It eases between keys. Not in
+  a field beat (scale) and not in Explore freely (dropped there).
+- **`phone`**, in a beat's view or a key: fields that replace the view's on narrow stages (`phone: { ...orbit(0, 14), margin:
+  1.12 }`); a key does not inherit the beat's. **`full: true`**: the view is framed in the whole stage, the words' column
+  and the plots' room included, for a moment that has no words. **`camera.early: true`**: this beat's views
+  frame the page's own parts only, so they are made with the first frame (a view with `at` otherwise waits for the deferred
+  build, and with it the first picture and the tour's start). **`camera.glide: true`**: the travel in and out keeps the
+  closer view's framed point moving in a straight line on the stage (without it a travel between a macro and a whole view
+  swings the subject off the stage half way).
+- `camera.before` cannot be combined with a path; frame 0's view (first and last beats) takes neither.
+- **Labels and leaders** are placed from the beat's dwell (`hold`) and ride with the camera, so the dwell should be a
+  moment when the view has arrived. Put a leader's window after the macro.
+- **No pane.** For two days a beat could whiten the words' column over a close view (`beat.pane`), and every machine's material
+  was cut off there (`captionClear`). Both drew a hard upright edge down the picture and are gone: a beat whose close views need
+  the whole stage gives its words before and after them (`captionAgain`) and marks those views `full`.
+
+### Light
+
+    light: { softbox: [[1.2, 0], [2.2, 1], [7.6, 1], [8.3, 0]], turn: [[1.2, -70], [8.3, 70]], key: [[1.2, 1], [2.2, 0.6], ...] }
+
+- Keys ease like a channel's, and **a last value holds into the next beats**: end each beat's at its base. Bases (then the
+  page's own light, to the bit): `softbox` 0, `turn` / `tilt` / `roll` 0, `room` 0, `environment` / `key` / `fill` / `sky` 1.
+- `softbox` mixes the tour's broad strips in for the page's room; they are fixed to the camera, and `turn`, `tilt`, `roll`
+  (degrees) carry them across the part: a turn from -70 to 70 is one soft sheen passing over matte steel. `room` turns the
+  page's own room about the vertical. The last four scale the page's lights.
+- `tour.light = { surround: { low, high }, strips: [{ at: [right, up, toward the eye], long: [...], size: [half width,
+  half length], level }] }` replaces the strips (up to six; `SOFTBOX` in the renderer is the default).
+- `tour.light.sheen = { surround, strips }` is a second set of strips; the `sheen` track (0 to 1) goes from the first to it.
+  Steering's is one strip that reaches from behind the eye over the top: `roll` from 62 to -62 carries it along a bent
+  column, one length after another.
+- Frame 0, the last frame and any coloured field always have the page's own light, whatever the keys say.
+- It costs one 0.03 ms pass a frame while it moves (single machine). The background is not lit by it: it stays #fff.
+
+### Explode groups
+
+    explode: { column: { stagger: 0.4, members: [{ parts: ['wheel_and_upper_shaft'], axis: [0, 1, 0.2], distance: 60 * MM },
+                                                 { parts: ['mat_steel_part_20'], by: [0, 0, -0.25] }] } }      // on the tour
+    explode: { column: [[1.6, 0], [3, 1], [4, 1], [5.4, 0]] }                                                  // on a beat
+
+- 0 is together, 1 apart. Members leave in their order, each `stagger` (0 to 1) of a move after the one before, and come
+  back the last first. `parts` are part names or rig groups. A part in several members or groups gets the sum.
+- The offsets are added to the rig's pose; `clear`, veils, leaders, labels and framing see the moved parts. Like light,
+  the value holds into the next beat, so bring a group back to 0 where it should be whole.
+  Dimensions, angles and centre lines ride with the parts too and measure nothing true while they are apart: draw them
+  before or after.
+- **Check it**: `node tools/model-tour/clearance-motion.cjs --beat <id>` sweeps one beat with its explode groups and lists
+  every contact that is neither seated at frame 0 nor a working one.
+
+### Models for the tour
+
+    assets: { base: './assets/model-tour/steering-machines-20261221/', wait: 4000,
+      files: { chuck: { file: 'lathe-chuck.glb.gz', scale: MM }, ... },
+      sets: [['chuck', 'lathe', 'tools'], ['mill', 'millWide'], ['weld']],
+      finish: async ({ base }) => { const { shopMaterials } = await import(`${base}shop-materials.js`), lib = shopMaterials({ base });
+        return { get: (name, ao) => lib.get(name, ao), dispose: lib.dispose }; },
+      parts: [{ name: 'asset-chuck', file: 'chuck', replaces: ['made-lathe-chuck'], place: CHUCK.place, frame: [[-53, -53, -40], [53, 53, 40]],
+        material: { machine: true }, nodes: (channels, pose) => ({ 'chuck-jaw-1': { position: [12.7, 0, 0] }, 'chuck-jaw-out-1': { visible: false } }) }] }
+
+- **When.** The files are asked for after the tour's first frame, unpacked, linked and sent to the GPU in idle slices
+  (the sample chuck, 0.96 MB unpacked: longest step about 5 ms, 20 at CPU x4), one set after another in the tour's order.
+  `sets` (2026-12-22) lists the files each picture shows together: a set goes live whole or not at all, one set a frame, and only
+  while its parts are off the stage or on a jump, so nothing pops and a loaded chuck never turns in a built headstock. Until
+  then, or for good if a file of the set fails, the parts in `replaces` are shown: keep them, their timing and their `frame`.
+- **A jump** to a time from which a set is needed within 2 s (`LOOK_AHEAD`) and still on its way asks for its files first and
+  waits for it, up to `wait` ms and once a set, on the last picture; after 0.3 s the page's own loading note says so (`stall`).
+  Then the built parts play. A visitor who has asked for less motion gets no machine files until they choose a step that shows one.
+- **A file** is a GLB, plain or `.gz`: quantised attributes (KHR_mesh_quantization) and WebP are fine; Draco, meshopt and
+  KTX2 are not in vendor. `asset.extras.packed` (byte planes, from the kits' exporter) is unpacked. `scale`, `turn`
+  (quaternion) and `origin` take its frame to source units.
+- **A part**: `name` (its own, not a `made-*` name), `file`, `node` (a node of the file; the whole file without it),
+  `place(channels, pose)` as for a procedural part (`position`, `quaternion`, `scale`, `visible`, `opacity`, `fade`: the
+  replaced part's own `place` usually fits), `nodes(channels, pose)` for what moves inside it (each `position`, `quaternion`,
+  `turn: [axis, degrees]`, `scale`, `visible` over the file's own), `frame` (points in the file's units that `fit` frames,
+  the same before and after it loads), `material` (`machine`, `facing`, `arcLit`, `shader`, `envMapIntensity`: the
+  options of the procedural parts' materials), `shadow` / `cast` / `receive`, `dissolve`, `renderOrder`, `unlined`, `group`
+  (for veils and explode groups), `fades: false` when it never fades (saves its second program).
+- `beat.clear` does not take these names: fade them with `place`'s `opacity`. `pose.assets` (a Set of the files live now)
+  lets a place or a chip differ with them. All of a part's meshes share one veil number; at most 253 parts in all.
+- **`finish`** gives a file's materials by name: `get(name, ao, source)` returns a material or null (the file's own).
+  It gets `{ THREE, renderer, base, texture(name, options), room(strips) }`; `texture` resolves with a picture already
+  decoded off the main thread (a material's plain `TextureLoader` map is decoded that way too, read again from the
+  browser's cache); `room` returns a strip light as an environment map without a PMREM build. Each part gets a copy of its
+  finish with the tour's hooks. A finish tile that fails is asked for once more, then that finish goes without its detail.
+- New files go in the folder above (immutable in `vercel.json`, listed in `tools/readability-tests/verify.mjs`): a changed
+  file needs a new name once released.
+
+### The model's parts, finer (`tour.fine`), and three small switches
+
+    fine: { url: '...steering-parts.glb.gz', module: './project-model-tour-steering-parts-20261221.js', names: [...],
+            at: (t, timeline) => null | 0 to 1 }
+
+- The published parts tessellated again from the same CAD for close views, asked for after the first frame and read a part
+  an idle slice, each sent to the GPU ahead. `at` says when they are drawn: null is the published meshes to the bit (frame
+  0, the resting frame), 0 the finer mesh with the published shading, 1 with its own. They first go in on a jump, at the
+  start of a beat, while the parts are in the air or while `at` is null, over 0.8 s from the published shading; a late or
+  failed file leaves the published parts. The field's skins are made again on them. (On this machine they are in by 0.7 s
+  of the tour at 1440, by 2.1 s at 390 with the CPU slowed 4 times.)
+- `tour.seeThrough = [{ part, from }]`: a part that a `clear` turns see-through has its triangles sorted once, far to near
+  along `from`, so its fade shows no cut-open flash as its depth writing goes. `tour.unshadowed = { parts, at }`: a part
+  alone on the stage takes no shadow then (the shadow map's steps showed as bands across it in a macro).
+- An `angle` overlay with `wedge: true` fills its sector with a 13 % tint.
+- `tour.legendPicture: true` draws a legend's ramp as a 300-pixel picture of the same `rainbow()` under the bar's outline.
+  The first gradient the page painted stalled the browser's GPU process for 110 to 150 ms in the middle of the first sweep.
+
+### Checks
+
+- `node --test tools/room-tests/model-tour-engine.test.mjs` (numbers) and `tools/hero-tests/model-tour-engine.test.cjs`
+  (Chrome: a test-only variant of the steering tour with one of each; same picture in any seek order at 1440 and 390).
+- On the page, `window.__caseTourRender`: `cameraAt(t)` (the view at any time without going there), `lightState()`,
+  `assetState()` (files, live, longest step, parts). `tools/model-tour/fixture-glb.mjs <file.glb.gz> [packed]` writes the
+  loader's tiny test file.
+
 ## The shared engine (files dated 20261205)
 
 - **Files.** `project-model-tour-20261205.js` is the engine (timeline, captions, controls, the
@@ -355,7 +552,7 @@ None of it is badged on the page. The 2026-12-03 files (`project-model-tour-2026
   (silhouettes, the vine's edited ends), the skin's colour shows, never the part's. Both follow the same
   sweep, wipe and fade. Built once when the field arrives (5 ms steering, 47 ms vine, desktop Chrome).
 - **What leaves the stage.** In the steering FEA beats, the parts in front of the shaft
-  (`FEA_CLEAR`, 18 parts, found by casting rays through the shaft at every stage width) fade out as the
+  (`FEA_CLEAR`, 18 parts, until 2026-12-21; since then every other part slides off the stage instead, found by casting rays through the shaft at every stage width) fade out as the
   displacement beat's camera lands (0.5-1.3 s) and come back as the stress beat's field fades (5.3-5.65 s),
   veiled as they fade, so every other beat is unchanged. The pinion and rack housings stay at full shade,
   as in every beat (they cover only the shaft's end where it enters the pinion joint). The field is never
@@ -757,6 +954,8 @@ so the cause looks to be below WebGL (it was not proven); drawing the layers onc
 arrivals differed). So when a field's layers are built (the FE surface and its skins; the screws' field) the renderer
 draws them once in the frame's camera, then marks the frame dirty, and the inspector draws it as usual over a cleared
 canvas, so that draw is never shown (`warmLayers`; `frames.warmed` in `__caseTourRender.getState()` counts the layers).
+Since 2026-12-22 that draw holds the layers alone: the model's own parts, drawn there before the first shadow map existed, were
+refused one by one (52 WebGL warnings on each load of this tour, 123 of the vine robot's, in the releases before it).
 
 ## Tests
 
@@ -1363,3 +1562,207 @@ schematic:
   compiled with them and their see-through copies, and put on the parts only once the browser has linked them
   (`weldSwaps`, `swapWelds`), so no drawn frame waits on one. The first frame also asks for all of its own programs at
   once (`compileAsync` on the scene), so they link side by side.
+
+# Tours v8 (files dated 20261221, a label; built 2026-12-21 and 22): the three machining beats on whole machines
+
+The user asked for models and animation that are not refined enough to be rebuilt, with a free hand, and for machines that
+look like the ones in the Olin Shop instead of one material throughout. Everything in this section (the machines' look, the
+staging, the order of cuts, the framing, the light) is an agent decision. The facts kept from the user: a chuck more than twice
+the first one's size, the long bar supported at its far end, a turning cutter, V-blocks, chips, matte steel parts. The words,
+and the beats' order are unchanged; the beats run 12.9, 12.25 and 12.6 s. The text below is the state after two rounds of review.
+
+## The machines
+
+`assets/model-tour/steering-machines-20261221/`: `lathe-chuck`, `lathe-tools` and `lathe` (one lathe, in both turning
+beats; `lathe-light` in its place on a small screen), `mill` (what is seen close) and `mill-wide` (the whole machine), all
+`.glb.gz`, with seven finish maps and `shop-materials.js`: 1.93 MB as sent (1.73 on a small screen), fetched only once the tour has
+started, by `project-model-tour-assets-20261221.js`. Modelled in Blender 4.5.9 from code, by scripts kept outside this
+repository with the release's other working files: no copied mesh, picture, logo or lettering.
+
+- **Modelled after** the kinds of machine listed on the shop's public equipment page (read 2026-12-22): a geared-head engine lathe,
+  15 in swing by 40 in, and a variable-speed knee mill. They carry no name or badge. Which of the shop's machines the parts were
+  made on is not known, and nothing here should be read as saying so.
+- **Known sizes**: the lathe's swing (15.75 in over the bed, 9.7 in over the cross slide), bed (12.5 in wide), D1-6 nose and quill
+  are published figures for that kind of lathe. No dimension sheet for the mill was found: its table (48 x 9 in), quill and spindle
+  are those of machines of its pattern; the rest is read off photographs.
+- **Schematic**: the 8 in chuck, toolpost, holders, inserts, boring bar, live centre, drills, end mill, collet, V-blocks, clamps,
+  straps and step blocks are ordinary ones of their kinds. Plates and dials carry lines, never words. Backs and hidden sides are plain.
+- Each kit part stands in the place of a part the module still builds itself (`replaces`), so if a file does not arrive the beat
+  plays with the older built part. `STEERING_TOUR.assets` lists them.
+- The lower shaft on the mill is drawn whole from its own numbers (`millBody`, part `made-mill-body`): the turned
+  shaft, each flat as far as the cutter has gone, each cross hole opened by the drill. The cross holes are drawn at the CAD's
+  5.05 mm, as in the rest of the model; the caption's 4.05 mm is the user's figure for the real part.
+
+## Staging (channels `apart`, `aside`, `latheSet`, `latheBar`, `latheTurns`, `millSet`, `millTool`, `cageSet`, `cageTurns`, `cageChange`)
+
+These channels say how far each machine has come, what holds the work and how many turns its spindle has made. Every
+place is a function of the tour's time, so a seek lands on the same picture from any side. Where a channel is not set
+(a test placing one part alone) the older placement stands. A channel's key may say how it is reached: `'steady'` at one
+speed, `'start'` from rest and `'stop'` to rest, at the speed of the steady stretch beside it (a spindle).
+
+- **Between beats** one part hands over to the next machine (`handOverPlace`): the finished part is set down above the next
+  machine's headstock, turned so that the view of it is the very same picture (a cut of the camera and the part in one instant); the view
+  goes down to the machine, already running, and the part goes down with it and to the left (`goingOn`), off the stage's left side. So nothing
+  dissolves or appears. (Release round, 2026-12-22: the part stood a metre to the machine's left before, and the view ran across the
+  headstock's charts, rows of white strokes on black, which flickered over 0.8 to 0.96 of a 341 x 256 px window.)
+  Over the shaft's lathe (`SHAFT_BY_LATHE`) and the cage's (`SHAFT_BY_CAGE`) it stands clear of every part of them, and high enough
+  that the machine comes in from outside the picture at every size looked at (320 to 2000 px wide). Beside the cage's lathe it is `made-mill-body`, the shaft as the mill's beat drew it.
+- **A cut is a cut**: an instant change is two keys a thousandth of a second apart, and a frame that fell between them (one play in
+  seven at 144 a second, for each cut) showed the camera half way between two views. `cutsOf` lists every such pair and `cutTime`, in the
+  renderer, never draws a time from inside one.
+- **The shaft's lathe** (12.9 s): the steering draws off the lower shaft's two ends (90 mm, `APART`) and goes off to the left, solid; the
+  lathe comes up from below, whole while the words stand and the 22 mm pass runs; close, over the whole stage, the 19.05 mm pass; the shaft changed
+  end for end at 8.57 s, while the turned shaft fills the picture; the second chuck comes on to it in view; the bore; the finished shaft.
+  The second set-up is the machine drawn on the shaft's other side, so its spindle turns the other way about the shaft's own axis:
+  seen from the tailstock the work turns the way a right-hand drill cuts.
+- **Made out of the picture** in the shaft's beat: the bar is faced and its centre drilled before it comes; at the change of ends the
+  stub the first chuck held is cut off, that end faced and the top end bored. The second set-up is schematic: about 12 mm of the shaft
+  is in the jaws and 118 mm stands out with no steady, and the drill starts on the plain face, with no centre hole before it.
+- **The mill** (12.25 s): the shaft stays and the whole mill slides in to it along its table, its cutter drawn up clear of the shaft's
+  end until it stands there; it is seen whole for about 3 s. The first flat close and at length, the
+  next two as one quickening move while the view goes round to the shaft's end, where the square is seen forming; the first
+  cross hole; the second from in front of the bore, where the drill comes through into it. The machine slides away as it came.
+  The view comes down on the table from above, so the whole machine's castings leave by the picture's edges, solid to the last; its
+  file gives way to the close one at 4.9 s (`MILL_CLOSING`), and the last casting is gone from the picture by 5.25 s.
+- **The cage's lathe** (12.6 s): on the whole machine, two outside passes, so that the 3 in bar is seen stepping down (62 mm between
+  them is a schematic size), and the drill through; the tailstock and the carriage (saddle, slides and tool post together) run back
+  along the bed; the change of ends in the picture (`cageChange`, 5.9 to 8.3 s): the jaws open, the cage is drawn off along the
+  spindle's line and out of the picture, comes back, stands a moment in the clear 64 mm off the jaws, is turned end for end and
+  goes in, and the jaws close on it; the boring bar comes in; the
+  second seat bored; the spindle runs down, the jaws open, the machine draws back and drops out of the picture; the finished cage.
+  The second setup holds the cage 10.9 mm deeper, so the machine comes on that much, slowly, while the cage is away (`CAGE_STAGE.shift`):
+  neither the cage nor the machine jumps. One set of reversed jaws serves both setups and closes from 38.1 to 24.1 mm.
+- **Made out of the picture** in the cage's beat, for time: the first seat's boring, and facing and chamfering its second end, all
+  in the half second the cage is away. The finished part has both seats. They differ in depth by 0.95 mm in the CAD and are bored so
+  that the cage, turned round in its second setup, is the published part exactly when its mesh takes over.
+- **The milled flats** end in the cutter's round run-out, where the CAD's end square: up to 0.63 mm apart there, and within 0.05 mm of the
+  published shaft elsewhere (99 points in 100).
+- **Tools leave as they would**: a turning tool goes straight out from its cut to 9 mm clear of the bar, then back along it (`turnPath`).
+  A whole cut ends exactly at its end (`frontOf`): the sum once came out a rounding step short of the shaft's profile, and the insert
+  dropped to the axis and left through the finished shaft.
+- The order of operations, the feeds, the number of passes and the tools are assumed. Spindles turn slower than real
+  ones, so the eye can follow them: the mill's at 2 turns a second, both lathes' at 0.45 (`LATHE_SPINDLE`).
+- **Why the lathes turn so slowly** (release round, 2026-12-22; an agent decision). At 2.4 to 3.2 turns a second the chuck's three dark jaws
+  passed each point of the close views 7 to 9 times a second. Measured at 60 frames a second, more than three flashes a second (changes of
+  relative luminance of 0.10 or more, the darker side under 0.80) covered 1.00 of the worst 341 x 256 px window in the cage's beat and 0.92 in
+  the shaft's, where 0.25 is the limit for photosensitive viewers (WCAG 2.3.1). A jaw has steps, so each pass is two or three changes: at
+  0.75 of a turn it was still 0.73 and 0.60. With the view on the cut it is now at most 0.17 and 0.33 at 1486 px (0.35 and 0.48 at 2000), and a
+  quarter of a window gets lighter or darker at most five times a second (14 to 16 before; six is three flashes). If the speed, the jaws or a
+  close view changes, measure again. The seconds in which the view or a part travels still score 0.3 to 0.8 on the first measure on wide
+  screens, because different things pass each point (the list is in `AGENT_HANDOFF.md`, 2026-12-22, Known).
+- Before the shaft is indexed in the V-blocks the cutter has backed off and both clamp screws are up.
+
+## Words (`captionAgain`, `phoneCaption`)
+
+One rule for the three machining beats (2026-12-22): on wide windows the words stand with the whole machine for one unbroken 4.3 s, and again
+beside the finished part (`caption`, `captionAgain`); the close views between them have the whole stage. The first window alone meets the
+project's reading time (4.3 s, or 0.18 s a word if that is longer). While words are up the view keeps to the region beside them, so nothing is
+drawn in their column and nothing has to be cut off there: the whole lathes are seen from nearly their chuck's end, which keeps the
+headstock clear of the words from 1024 px up. On a phone the words stand under the stage and stay throughout (`phoneCaption`).
+
+## Light, finishes, chips
+
+Each beat carries one highlight along its work (`beat.light`: `softbox`, `tilt`), and gives the page's own light back by
+the end of the cage's beat. Across the two cuts between the machining beats, where the camera and the shaft turn together in one instant,
+the page's own lights are down and the strips, which ride with the camera, light the shaft alone (`HAND_LIGHT`), so its tone is the same on
+both sides. The page's background is #fff throughout. The turned marks are a fine feed (`TOUR_STOCK.marks`, 0.18 mm)
+with an uneven depth, so they read as a finish and not as rings.
+
+Chips are a function of time, not solid. The turning chips are one long curl and two short ones that curl off the insert's nose,
+wander and leave (`made-coil`), straw to brown; the mill's are small and fly one way, over the back of the work. They land on the
+tool post, slides, saddle and table (`KIT_CARRIAGE_TOPS`).
+
+## First draws
+
+The driver finishes making a program when it is first drawn, about 6 ms each on the machine used here. A kit's materials are therefore drawn once
+each while their parts are still off the stage, one in every fourth frame, shrunk to a point (`drawFirst`, render module). A changing part's
+bounds are read in one walk over its points (`tourBounds`, the same numbers as three.js's), and a part that is away is not posed again.
+
+## Checks
+
+- `clearance-motion.cjs --made`: `made-mill-body` joins the working contacts of the shaft it stands for;
+  `made-cage-drill|made-cage-tail` is the drill's quill in its barrel; `made-coil` is a chip. While the shaft turns in the V-blocks no
+  cutter or drill may touch it. `--made` places the parts the module builds itself, not the loaded files; `--kits` (2026-12-22; `--phone`
+  for a phone's files) sweeps the same beats with the loaded machines and fails on any contact that is not a machine's own joint or a
+  working one (`KIT_WORK`), with a control that must touch. New, `toolOffWork`: every 1/100 s of the outside passes outside their cuts, a turning tool may touch
+  its work nowhere but at the shoulder it has just cut to, with a control that must touch. The cage's first chuck is checked open to its
+  through hole, which its drill enters.
+- Room tests changed on purpose: `model-tour.test.mjs` (the ten channels; a caption's windows, one of which alone must be long enough; a quarter turn takes 0.4 s, so the largest step is
+  1.75 degrees; no leader in the three machining beats, whose work is alone on the stage), `model-tour-machining.test.mjs`
+  (`made-mill-body` wears the stock's look; the mill's camera is a path of stated views and fits no part),
+  `model-tour-made.test.mjs` (the turned cage is compared with its mesh as it stands at the hand-over, turned round, one
+  operation later than before: the extra pass), `model-tour-engine.test.mjs` (a light that no beat gives back must be refused:
+  `room`, since these beats now give `softbox` back). New: `model-tour-shop.test.mjs` (hand-overs, cuts, the tools' way out, the words,
+  the spindles, the sets of files that go live together, the finishes the files name; the part slots with every kit loaded, of 253; every
+  file loaded by something, 3 MB at most). In Chrome: `tools/hero-tests/model-tour-loading.test.cjs` (a file late, very late or missing, a
+  missing tile, reduced motion: never a frame with a loaded part and a built one of the same machine).
+
+# The steering tour of 2026-12-21: the two TIG beats (`made-weld-inserts`, `made-weld-mount`)
+
+The owner asked for a steering tour that looks refined, on the same white page (2026-12-21); everything below is an
+agent's judgement. Captions, facts and which joints are drawn welded are unchanged; the two beats run 10.2 s and 8.1 s.
+ Supersedes the 2026-12-17 notes above where they differ.
+
+- **What is schematic.** The torch, its tungsten and hose, the filler rod, the V-block and clamp that hold one end of the shaft, and
+  the dark steel table, dowels, riser and strap clamp the rack mount stands on are the weld kit, a loaded file (`weld.glb.gz`, the block "the
+  weld kit" in the steering module), the second version (2026-12-22). The torch is an ordinary 150 A air-cooled one with a black head, a
+  blue band on its handle and an ivory ceramic No. 5 cup, smoked at its flat mouth: the kind sold with a TIG welder on the shop's
+  public equipment page and seen in a photograph of its welding area (the cup's colour is ours). No record says what torch, rod or work holding these parts were made with, so everything is generic
+  and unbranded; the table's size and frame are made up and only its one corner exists. The arc, the puddle, the ripple count, the heat, the tint's colours and its width are drawing
+  conventions, set by eye; nothing is simulated or measured.
+- **Time is compressed.** A seam is laid in 1.8 to 3.5 s, each at its own pace (`WELD_PACE`), a dab at a time; the second
+  seam of the inserts is laid at a middle distance while the camera draws back.
+- **One seam of the mount is laid on the page.** The bracket comes in with its first T-joint already welded and cold;
+  the torch lays the second, from the far end toward the camera. How the shop ordered them is not recorded.
+- **What a dab leaves.** Position, dab and freezing come from one function of the tour's time (`dabAt`, `WELD_PACE`):
+  the rod's tip goes into the puddle's leading edge, the puddle jumps, and one ripple is left behind it. The ripples
+  are drawn in the bead's shader (`beadScale`) with their valleys smoothed to a pixel, so they do not shimmer.
+- **One weld metal.** Both welds' beads have one oxide (`WELD_OXIDE`), one roughness and one metalness, close to and at
+  the hold: satin steel, a little straw and blue in thin bands. Only the liquid is a mirror, and it is liquid only
+  within about 3 mm of the arc.
+- **A bead's ends.** On the shaft, the section hangs between the two lines where the metal meets the parts; at the start
+  and at the pool's front those lines run down the groove's two walls (`insertToes`), so an end fills the groove first and
+  then spreads over the edges, round from above. The rows are drawn in toward both ends (`rowsTo`), which even steps cut
+  to facets. The mount's seams stop 1.2 mm inside the plates' ends.
+  The start bulges back over the groove: the foot of its end face stands up to 2.2 mm in under it (`ends`), so that at a slant it
+  is seen as the round of the metal, not as a wedge running down to the groove's narrow floor.
+- **Heat.** The bead glows by its distance behind the arc (`HOT_TAIL`), not by its age alone, which on a quickly laid
+  seam lit all of it. The last of it cools from its edge to its middle once the arc is out (`craterCools`). It ends as
+  `WELD_COOL`: the glow within 1.6 s, the bead's oxide and the tint beside it by 1.95 s after the arc has passed. The
+  tint's bands grow outward as the steel heats and stay: grey at the bead's toe, a narrow blue and purple, then bronze
+  and straw fading to the bare steel; on the shaft they run round past the seam's start and fade there.
+- **Light.** The arc is a source: it throws light and the rod's shadow on the plate, bead and rod (`weldSurface`,
+  `tourSpot`), broad and brightest in the joint (`TOUR_ARC_SOFT`). The parts being welded have a fine grain and edges
+  eased over 0.4 mm, both in the shading only: no mesh was changed. The stage's lights are lowered on the steel only
+  while the camera is close (`WELD_LIGHT`; `ARC_DIM` 0.1). The page, the canvas behind the parts, the words and the
+  controls stay #fff: no glow, flare or shade is drawn on the background, and no pane covers the picture beside the
+  words; the close views are composed so that the part's own edge ends the picture there.
+- **Camera.** Each beat is one path (`camera.path`): one push in to the arc, along with the puddle, one draw back to
+  the whole part; the shaft then drifts 5 degrees and 3 per cent through its hold (`camera.drift`), and the rack mount, welded upside
+  down on its table, is turned over the right way up in one slow turn of 3 s that the finale takes on (`MOUNT_SHOWN`). The first key of a
+  path must be where the beat's `travel` lands, or the travel hides it.
+  On a narrow stage a key can look further right and up than its aim (`phoneShift`): the arc, rod and cup stay in view.
+  The bracket's close view stands wider there and a little to its upper left, so that white stays round the part's end (a quarter of the stage).
+  On a stage between 1024 and 1280 px wide a key can stand further right (`slim`, up to 40 px), clear of the words' column, or show more
+  across (`slimSpan`, a share: half as much again at 1024 in the first weld, so that the arc, rod and cup are in the picture there).
+- **Coming and going.** Between the lathe and the shaft, and between the shaft and the bracket, what leaves goes off to
+  the left as what comes follows it from the right (`handOver`, `LANE` mm apart; closer on an upright stage or a
+  phone, `SMALL_SCREEN`, so its narrow stage is never empty between the two). `camera.handOver`, the two points the
+  two views frame, makes the renderer's travel one shortest turn that keeps each point's place on the stage, and the rig
+  carries the two groups by the same turn, so each keeps its look to the eye while the view turns 150 degrees. A pose
+  carries them (`shaftBy`, `cageBy`, `mountBy`); at rest every part is exactly where the model has it. `CAGE_LEFT` is the view the
+  cage's beat ends in: if that view changes, it must change with it.
+- **What holds the work.** `weldStand` 0 to 1 is the hand-over, 1 to 2 the tube and the lower insert sliding home
+  (`DOCK`), 2 to 3 the holder drawing off the finished shaft. `mountStand` 0 to 1 is the hand-over, 1 to 2 the fixture
+  drawing away under the plate once the arc is out, its pin down out of its hole. Its clamp, over the plate, is off the
+  stage then at every size looked at (390 to 2560 px wide); it does pass through the plate there.
+- **A phone's shadows.** On a small window the stage's shadow map is 512 across with the same offset as the 1024 one, which striped
+  round steel by its own shadow. The tour's renderer lifts the offset five times for the small map (`SMALL_SHADOW`), in
+  every beat of a tour that has a light track (the steering tour); other tours and stages are untouched.
+- **Without the kit file** the page's own torch, tungsten and rod weld on as before; the V-block, the table and the fixture
+  are only in the file.
+- **Checks.** `node tools/model-tour/clearance-motion.cjs --beat made-weld-inserts` and `--beat made-weld-mount`: 0
+  contacts that are neither seated at frame 0 nor working ones (305 and 229 poses; the page's own parts, not the
+  kit's; `--kits --beat <id>` for those). The loaded weld kit has its own gate, kept with its
+  working files outside this repository: on 2026-12-22, over both beats at 60 poses a second, nothing of it touched the work, the beads as far
+  as laid or another part of it, but for the last 2.65 mm of the rod in the pool.

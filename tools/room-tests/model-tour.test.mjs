@@ -1,5 +1,5 @@
 // The steering model tour (v2 of 2026-12-04, on the shared engine since 2026-12-05: the engine
-// project-model-tour-20261219.js and its data project-model-tour-steering-20261219.js): its timeline,
+// project-model-tour-20261221.js and its data project-model-tour-steering-20261221.js): its timeline,
 // rig, on-stage text, FEA fields and the ported U-joint ripple model, run in Node without a browser,
 // and proof that its Design chapter is the 2026-12-04 tour (project-model-tour-20261204.js, kept unreferenced
 // as the oracle) but for the 2026-12-15 fixes listed below (T2 caption times, T3 the FEA beats' cleared parts,
@@ -12,14 +12,14 @@ import test from 'node:test';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 import {
-  buildTimeline, cameraAt, wheelAt, lineWeight, captionAt, overlayDraw, beatIndexAt, stageStrings, homeFit, keepTogether,
+  buildTimeline, cameraAt, wheelAt, lineWeight, captionAt, captionWindows, overlayDraw, beatIndexAt, stageStrings, homeFit, keepTogether,
   fieldAt, rainbow, TOUR_RELEASE, TOUR_MODULES,
-} from '../../project-model-tour-20261219.js';
+} from '../../project-model-tour-20261221.js';
 import {
   STEERING_TOUR, TOUR as STEERING_MODULE_TOUR, rigAngles, rackUnits, rigPose, carryPoint, RACK_UNITS_PER_RADIAN, UNITS_PER_INCH, DISPLAY_RANGE_DEG, HOUSINGS,
   FEA_RESULT, FEA_ANCHORS, FEA_FIELD_URL, RIPPLE, RIPPLE_THETA_DEG, speedRatio, ripplePeakToPeak, speedRatioAt, rippleTraceAt, PARULA, parula,
   STEERING_RIG, bendGeometry, rackGeometry, feaGeometry, MADE_PROCEDURAL, FATIGUE_PROCEDURAL, FATIGUE_RESULT,
-} from '../../project-model-tour-steering-20261219.js';
+} from '../../project-model-tour-steering-20261221.js';
 import * as V2 from '../../project-model-tour-20261204.js';
 import { gunzipSync } from 'node:zlib';
 import { createSteeringMotion, steeringShaftAngles } from '../../studio-steering-motion.js';
@@ -72,24 +72,32 @@ const REMOVED = ['goal', 'requirements', 'phasing', 'build'];
 // beat (10.2 s) after the stress: twelve Design beats in 78.05 s. machining-20261216: four Design beats removed (goal,
 // requirements, phasing, build; the kept beats are not shortened): eight Design beats in 55.2 s, the tour 109 s;
 // then the shaft's lathe beat 12.6 s, was 11.2 (the owner's third message: the tailstock), the tour 110.4 s.
-test('Two chapters: the eight Design beats in 55.2 s, then five making beats to 110.4 s; every caption at least 4.3 s and 0.18 s a word', () => {
-  assert.equal(TOUR_RELEASE, 'realism-20261217');
+// wow-20261221: the opening comes apart and closes before the first caption (result 10 s, was 6.2), and the validation
+// beat is the finale, after the rack mounts' weld: seven Design beats, six in Fabrication, at most 116 s.
+// wow-20261222: Design 50.2 s (was 52.6), the machining beats longer; every caption reads through in one piece again.
+test('Two chapters: seven Design beats in 50.2 s, then five making beats and the validation; at most 116 s; every caption at least 4.3 s and 0.18 s a word', () => {
+  assert.equal(TOUR_RELEASE, 'wow-20261221');
   assert.equal(STEERING_MODULE_TOUR, STEERING_TOUR, 'the module TOUR is the steering tour');
-  assert.equal(TOUR_MODULES.steering, './project-model-tour-steering-20261219.js');
+  assert.equal(TOUR_MODULES.steering, './project-model-tour-steering-20261221.js');
   assert.equal(timeline.beats.length, 13);
-  assert.deepEqual(timeline.chapters.map((c) => [c.label, c.first, c.last]), [['Design', 0, 7], ['Fabrication', 8, 12]]);
-  near(DESIGN_END, 55.2, 1e-9, 'the Design chapter');
-  near(timeline.duration, 110.4, 1e-9, 'duration');
-  assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'bends', 'ripple', 'fea', 'stress', 'fatigue', 'hardware', 'validation',
-    'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount']);
-  assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Decisions', 'Analysis', 'Analysis', 'Analysis', 'Fatigue', 'Final hardware', 'Validation',
-    'Lathe', 'Mill', 'Lathe', 'TIG', 'TIG']);
+  assert.deepEqual(timeline.chapters.map((c) => [c.label, c.first, c.last]), [['Design', 0, 6], ['Fabrication', 7, 12]]);
+  near(DESIGN_END, 50.2, 1e-9, 'the Design chapter');
+  assert(timeline.duration <= 116, `${timeline.duration} s in all`);
+  assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'bends', 'ripple', 'fea', 'stress', 'fatigue', 'hardware',
+    'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
+  assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Decisions', 'Analysis', 'Analysis', 'Analysis', 'Fatigue', 'Final hardware',
+    'Lathe', 'Mill', 'Lathe', 'TIG', 'TIG', 'Validation']);
   for (const id of REMOVED) assert(!STEERING_TOUR.beats.some((beat) => beat.id === id), `${id} is gone`);
   for (const beat of timeline.beats) {
-    const [a, b] = beat.caption;
+    // (the three machining beats give their words twice, with the whole machine and with the finished part, and the close views between
+    // them have the whole stage. wow-20261222: one of the two windows is long enough to read them through by itself; for one round it was
+    // the two together, with 2.5 s at a stretch)
+    const [a] = beat.caption, windows = captionWindows(beat).map((w) => w.map((t) => t - beat.start)), phone = captionWindows(beat, true), long = (list) => list.reduce((sum, [from, to]) => sum + to - from, 0);
     const wide = words(beat.title.text) + words(beat.line.text) + words(beat.evidence?.text), narrow = words((beat.phoneTitle || beat.title).text) + words((beat.phoneLine || beat.line).text) + words(beat.evidence?.text);
-    assert(b - a >= Math.max(4.3, 0.18 * Math.max(wide, narrow)) - 1e-9, `${beat.id}: caption ${b - a} s for ${wide} words`);
-    assert(beat.holdTime > a + 0.6 && beat.holdTime < b - 0.3, `${beat.id}: its hold shows the caption whole`);
+    for (const list of [windows, phone]) { const longest = Math.max(...list.map(([from, to]) => to - from)); assert(longest >= Math.max(4.3, 0.18 * Math.max(wide, narrow)) - 1e-9, `${beat.id}: caption ${longest} s for ${wide} words`); }
+    assert(phone.length === 1, `${beat.id}: a phone's in one piece`);
+    assert.equal(windows.length, beat.id.startsWith('made-lathe') || beat.id.startsWith('made-mill') ? 2 : 1, beat.id);
+    assert(windows.some(([from, to]) => beat.holdTime - beat.start > from + 0.6 && beat.holdTime - beat.start < to - 0.3), `${beat.id}: its hold shows the caption whole`);
     if (beat.leader) assert(beat.leaderIn >= (beat.travel ? beat.travel[1] : a), `${beat.id}: the leader waits for the camera`);
     // Words land late in the move, never at its start.
     if (beat.travel) assert(a >= beat.travel[0] + 0.5 * (beat.travel[1] - beat.travel[0]), `${beat.id}: caption late in the travel`);
@@ -98,27 +106,29 @@ test('Two chapters: the eight Design beats in 55.2 s, then five making beats to 
 
 // 2026-12-15 (T2): the upper bound (1.27 times) is gone; result is longer still (goal, requirements, phasing and build
 // were removed in machining-20261216).
-test('Dwell: each 2026-12-03 caption stays at least 1.24 times as long; camera moves are unchanged', () => {
+// wow-20261221: the camera moves are the new choreography's (model-tour-choreography.test.mjs).
+test('Dwell: each 2026-12-03 caption stays at least 1.24 times as long', () => {
   for (const [id, before] of Object.entries(BEFORE)) {
     const beat = STEERING_TOUR.beats.find((item) => item.id === id);
     const seconds = beat.caption[1] - beat.caption[0];
     assert(seconds >= 1.24 * before.caption, `${id}: ${seconds} s against ${before.caption} s`);
-    assert.deepEqual(beat.travel, before.travel, `${id}: the camera move is the same`);
   }
 });
 
 // 2026-12-15: over the whole tour; the display range is the Design chapter's (the mill beat indexes the lower shaft
 // through a whole turn on the same channel, model-tour-made.test.mjs).
-test('Camera and mechanism never move at the same time; the wheel stays within the display range', () => {
+// wow-20261221: a hold is no longer still (camera.drift); what stays is that no travel between two views runs under a
+// turning wheel, but for the last one: the wheel comes back to straight as the view goes home to frame 0.
+test('No travel between views while the mechanism turns, but the way home; the wheel stays within the display range', () => {
   let max = 0;
   for (let t = 0; t <= timeline.duration; t += 0.002) {
     const wheel = wheelAt(timeline, t), next = wheelAt(timeline, t + 0.002);
-    if (t <= DESIGN_END) max = Math.max(max, Math.abs(wheel));
+    if (t <= DESIGN_END || t >= beatOf('validation').start) max = Math.max(max, Math.abs(wheel));
     // (a whole turn back to 0 is the same pose: no motion)
     if (Math.abs(next - wheel) > 1e-9 && Math.abs(Math.abs(next - wheel) - 360) > 1e-9) {
       for (const at of [t, t + 0.002]) {
         const camera = cameraAt(timeline, at);
-        assert(camera.from === camera.to || camera.u === 0 || camera.u === 1, `camera moves while the wheel turns at ${at.toFixed(3)} s`);
+        assert(camera.to === 0 || camera.from === camera.to || camera.u === 0 || camera.u === 1, `camera moves while the wheel turns at ${at.toFixed(3)} s`);
       }
     }
   }
@@ -156,10 +166,10 @@ test('Continuous: no jump in the wheel, a part\'s veil, the fields or the trace 
   let previous = snapshot(0);
   for (let t = 0.004; t <= timeline.duration; t += 0.004) {
     const now = snapshot(t);
-    // (2026-12-15: the mill beat indexes the lower shaft a whole turn in quarter turns of 0.5 s each, up to 1.35 degrees
-    // a step at their fastest; back to 0 is the same pose)
+    // (2026-12-15: the mill beat indexes the lower shaft a whole turn in quarter turns; back to 0 is the same pose.
+    // steering-wow-20261221: 0.4 s each, up to 1.69 degrees a step at their fastest; they were 0.5 s and 1.35)
     const turn = Math.abs(now.wheel - previous.wheel);
-    assert(t <= DESIGN_END + 1e-9 ? turn < 1 : turn < 1.4 || Math.abs(turn - 360) < 1e-9, `wheel jumps at ${t}`);
+    assert(t <= DESIGN_END + 1e-9 ? turn < 1 : turn < 1.75 || Math.abs(turn - 360) < 1e-9, `wheel jumps at ${t}`);
     now.parts.forEach((weight, i) => assert(Math.abs(weight - previous.parts[i]) < 0.05, `part ${i} jumps at ${t}`));
     assert(Math.abs(now.field.sweep * now.field.mix - previous.field.sweep * previous.field.mix) < 0.05, `field jumps at ${t}`);
     assert(Math.abs(now.field.stress * now.field.mix - previous.field.stress * previous.field.mix) < 0.05, `stress jumps at ${t}`);
@@ -265,12 +275,13 @@ test('Every string on stage is the page\'s own words, FEA_RESULT\'s numbers, or 
 // 2026-12-15: the making chapter's two lathe beats have no leader either (the caption names the part shown alone);
 // its leaders and framings may name the chapter's own procedural parts (beads, stock, chucks). Nor has the fatigue
 // beat (a line to one of its two screws would rank them).
-test('Leaders and veils name parts that exist; only the ripple, fatigue and lathe beats have no leader; the housings are never dimmed', () => {
+test('Leaders and veils name parts that exist; only the ripple, fatigue and machining beats have no leader; the housings are never dimmed', () => {
   const names = new Set([...manifest.nodes.map((node) => node.name), ...MADE_PROCEDURAL.map((part) => part.name), ...FATIGUE_PROCEDURAL.map((part) => part.name)]);
   for (const beat of timeline.beats) {
     if (beat.id === 'ripple') assert.equal(beat.leader, null, 'the ripple words are about the plots');
     else if (beat.id === 'fatigue') assert.equal(beat.leader, null, 'no line to one screw');
-    else if (beat.id === 'made-lathe-shaft' || beat.id === 'made-lathe-cage') assert.equal(beat.leader, null, 'the part on the lathe is alone on the stage');
+    // (steering-wow-20261221, the fix round: the mill's went too: its holes are seen being drilled)
+    else if (['made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage'].includes(beat.id)) assert.equal(beat.leader, null, 'the work is alone on the stage');
     else {
       assert(names.has(beat.leader.name), `${beat.id}: leader part ${beat.leader.name}`);
       assert(beat.leader.point.every(Number.isFinite));
@@ -293,7 +304,7 @@ test('Narrow-stage leaders: the diagonal ones are one right-angle shape', async 
   const elbows = timeline.beats.filter((beat) => beat.leader?.phone?.startsWith('elbow')).map((beat) => [beat.id, beat.leader.phone]);
   assert.deepEqual(elbows, [['bends', 'elbow-right'], ['stress', 'elbow-right'], ['validation', 'elbow-right']]);
   assert(!timeline.beats.some((beat) => /diagonal/.test(beat.leader?.phone || '')), 'no diagonal leader left');
-  const render = await read('project-model-tour-render-20261219.js');
+  const render = await read('project-model-tour-render-20261221.js');
   assert.match(render, /const PHONE_ELBOW_RUN = 28;/);
   assert.match(render, /if \(tour\.phone\(\) && route\.startsWith\('elbow'\)\) \{[\s\S]{0,700}?const x = Math\.max\(6, Math\.min\(layout\.width - 6, dot\.x \+ \(route === 'elbow-left' \? -PHONE_ELBOW_RUN : PHONE_ELBOW_RUN\)\)\);\s*const start = \{ x, y: captionGeometry\.textTop - 9 \};\s*points = \[start, \{ x, y: Math\.min\(start\.y, dot\.y\) \}, dot\];/);
 });
@@ -309,7 +320,8 @@ test('The FEA beats: displacement, then stress in the same view; the shaft at fu
     assert.deepEqual(beat.pose, [], 'nothing turns while a field is on');
     for (const node of manifest.nodes) {
       const weight = lineWeight(timeline, beat.holdTime, node.name, groupOf.get(node.name));
-      assert.equal(weight, node.name === FEA_RESULT.part || HOUSINGS.includes(node.name) ? 0 : 1, `${node.name} at the ${beat.id} hold`);
+      // wow-20261221: nothing is veiled: every other part has flown off the stage (the `bare` explode group and its clear).
+      assert.equal(weight, 0, `${node.name} at the ${beat.id} hold`);
     }
   }
   assert.equal(groupOf.get(FEA_RESULT.part), 'lower_shaft_and_yoke', 'the analysed part is the lower shaft');
@@ -473,7 +485,7 @@ test('The home framing is the same formula in case-study.js (cover and arrival) 
 });
 
 test('The tour\'s canvas resolution: the screen\'s density up to 3, twice it under 1.5, about 6 MP at most; other stages keep the caps', async () => {
-  const source = await read('project-model-tour-render-20261219.js');
+  const source = await read('project-model-tour-render-20261221.js');
   // Up to the function's closing brace, LF or CRLF (a Windows checkout has CRLF line endings).
   const from = source.indexOf('export function tourPixelRatio'), close = source.slice(from).search(/\r?\n\}\r?\n/);
   assert(from >= 0 && close > 0, 'tourPixelRatio found');
@@ -501,123 +513,32 @@ test('The tour\'s canvas resolution: the screen\'s density up to 3, twice it und
   assert.match(controller, /pixelRatio = tourPixelRatio;/);
 });
 
-// 2026-12-15: the Design chapter is the 2026-12-04 tour but for the fixes pinned here, beat for beat at the same time
-// into each beat (result is 0.25 s and stress 0.3 s longer, so the beats after them start later): T2 four captions in
-// earlier and two beats longer (the stress beat's fade out with it), T3 the FEA beats' cleared parts, T6 three
-// framings (result with the rack, bends with the wheel's plate, phasing at margin 1.12), T7 narrow-stage leader routes.
-// Equal but for floating-point rounding (a later beat's times are a sum with one more term).
-const closeDeep = (a, b, label, tolerance = 1e-9) => {
-  if (typeof a === 'number' && typeof b === 'number') return near(a, b, tolerance, label);
-  if (a && b && typeof a === 'object' && typeof b === 'object') {
-    assert.deepEqual(Object.keys(a).sort(), Object.keys(b).sort(), label);
-    for (const key of Object.keys(a)) closeDeep(a[key], b[key], `${label}.${key}`, tolerance);
-    return;
-  }
-  assert.deepEqual(a, b, label);
-};
-const T_FIXES = {
-  result: { caption: [1.55, 5.85], duration: 6.2, fit: true },
-  bends: { fit: true, overlaysOut: [5.45, 5.75] },
-  stress: { caption: [0.35, 5.4], duration: 6.05, out: [5.6, 5.95], from: 5.3 },
-  // navigator-20261215 (framing): the displacement beat's view (the stress beat keeps it) framed on the analysed shaft
-  // alone, not on the lower yoke and housings that leave it (fitTo).
-  fea: { fitTo: ['mat_steel_part_11'] },
-};
-// 2026-12-15 (the fatigue estimate): the fatigue beat sits between the stress and the (since removed) build beats; every
-// other Design beat is compared with its 2026-12-04 self. machining-20261216: the goal, requirements, phasing and build
-// beats are gone, so three beats follow a different beat than they did (bends after result, ripple after bends, hardware
-// after fatigue): each one's camera leaves from its new neighbour's view and its veils cross from its new neighbour's
-// (inside the beat's own fade window); the bends beat's centre lines, which the phasing beat used to carry on, draw out
-// at its end (overlaysOut). Everything else is the 2026-12-04 beat at the same instant into it.
-test('The Design chapter is the 2026-12-04 tour at every instant into each beat, but for the 2026-12-15 fixes, the fatigue beat and the removed beats', () => {
+// The 2026-12-04 tour (still in the repository) is the oracle of what the Design beats say and measure. wow-20261221: the
+// camera, the timing and the way parts come and go are choreographed anew (model-tour-choreography.test.mjs), so the
+// comparison at every instant is gone; the words, the FEA fields, the plots' trace and the rig are still held to it.
+test('The Design beats say and measure what the 2026-12-04 tour did: words, fields, plots and rig', () => {
   const before = V2.buildTimeline();
-  const design = timeline.beats.slice(0, DESIGN.last + 1).filter((beat) => beat.id !== 'fatigue');
   const kept = before.beats.filter((beat) => !REMOVED.includes(beat.id));
-  assert.deepEqual(design.map((beat) => beat.id), kept.map((beat) => beat.id));
-  assert.deepEqual(before.beats.filter((beat) => REMOVED.includes(beat.id)).map((beat) => beat.id), REMOVED);
-  const removedSeconds = before.beats.filter((beat) => REMOVED.includes(beat.id)).reduce((sum, beat) => sum + beat.duration, 0);
-  near(removedSeconds, 22.85, 1e-9, 'the removed beats');
-  near(DESIGN_END - before.duration, 0.55 + beatOf('fatigue').duration - removedSeconds, 1e-9, 'the Design chapter: 0.25 s (result) and 0.3 s (stress) longer, the fatigue beat, less the removed beats');
-  // Camera keys by beat: a kept beat's old key is its new key; a move that left a removed beat's view now leaves the new neighbour's.
-  const keyMap = new Map([[0, 0]]);
-  kept.forEach((was, k) => keyMap.set(before.keyOf[was.index], timeline.keyOf[design[k].index]));
-  const fromKey = (beat, key) => (keyMap.has(key) ? keyMap.get(key) : timeline.keyOf[beat.index - 1]);
-  const neighbourChanged = (beat, was) => timeline.beats[beat.index - 1]?.id !== before.beats[was.index - 1]?.id;
-  assert.deepEqual(design.filter((beat, k) => neighbourChanged(beat, kept[k])).map((beat) => beat.id), ['bends', 'ripple', 'hardware']);
-  // A beat with its times counted from its own start, so beats after a longer one compare.
-  const local = (beat) => {
-    const off = (v) => (v == null ? v : +(v - beat.start).toFixed(9)), span = (r) => (r ? r.map(off) : r);
-    const { index, start, end, chapter, local: n, ...rest } = beat;
-    return { ...rest, travel: span(beat.travel), fade: span(beat.fade), caption: span(beat.caption), pose: (beat.pose || []).map(([t, d]) => [off(t), d]),
-      holdTime: off(beat.holdTime), leaderIn: off(beat.leaderIn), leaderOut: off(beat.leaderOut),
-      field: beat.field && { ...beat.field, sweep: span(beat.field.sweep), stress: span(beat.field.stress), out: span(beat.field.out) },
-      overlays: (beat.overlays || []).map((o) => ({ ...o, draw: span(o.draw), out: span(o.out) })) };
-  };
-  design.forEach((beat, i) => {
-    const was = kept[i], now = local(beat), old = local(was), fix = T_FIXES[beat.id] || {}, changed = neighbourChanged(beat, was);
-    // T2: the caption (and the leader's exit, the same time before the caption's end), the duration, the stress fade.
-    assert.deepEqual(now.caption, fix.caption || old.caption, `beat ${beat.id}: caption`);
-    near(now.leaderOut == null ? 0 : now.caption[1] - now.leaderOut, old.leaderOut == null ? 0 : old.caption[1] - old.leaderOut, 1e-9, `beat ${beat.id}: leader out`);
-    near(now.duration, fix.duration || old.duration, 1e-9, `beat ${beat.id}: duration`);
-    if (fix.out) {
-      assert.deepEqual(now.field.out, fix.out, `beat ${beat.id}: field out`);
-      for (const o of now.overlays) if (o.out) assert.deepEqual(o.out, fix.out, `beat ${beat.id}: ${o.kind} out`);
-      now.field.out = old.field.out; for (const [k, o] of now.overlays.entries()) if (o.out) o.out = old.overlays[k].out;
-    }
-    if (fix.overlaysOut) {
-      for (const [k, o] of now.overlays.entries()) { assert.deepEqual(o.out, fix.overlaysOut, `beat ${beat.id}: ${o.kind} draws out in the beat`); o.out = old.overlays[k].out; }
-    }
-    // T7: the leader's route on a narrow stage; T6: framings; T3: the cleared parts.
-    if (now.leader) { const { phone, ...leader } = now.leader; now.leader = leader; }
-    const { fit, margin, ...camera } = now.camera, { fit: oldFit, margin: oldMargin, ...oldCamera } = old.camera;
-    if (fix.fitTo) assert.deepEqual(fit, fix.fitTo, `beat ${beat.id}: framed anew`);
-    else if (fix.fit) assert(oldFit.every((name) => fit.includes(name)) && fit.length === oldFit.length + 1, `beat ${beat.id}: one more part framed`);
-    else assert.deepEqual(fit, oldFit, `beat ${beat.id}: fit`);
-    assert.equal(margin, fix.margin ?? oldMargin, `beat ${beat.id}: margin`);
-    if (now.field) delete now.field.clear;
-    // (the shared engine's named channels, 2026-12-05: none in a Design beat; the making channels are chapter 2's)
-    assert.deepEqual(now.channels, {}, `beat ${beat.id}: no making channel`);
-    for (const key of ['caption', 'leaderOut', 'duration', 'camera', 'channels']) { delete now[key]; delete old[key]; }
-    assert.deepEqual(camera, oldCamera, `beat ${beat.id}: camera`);
-    closeDeep(now, old, `beat ${beat.id}: every other key`);
-    // Every instant into the beat (up to the fixes' windows): the same camera move, wheel, veils, field, trace and drafting.
-    const names = manifest.nodes.map((node) => [node.name, groupOf.get(node.name)]);
-    const upTo = Math.min(beat.duration, was.duration, fix.from ?? Infinity);
-    const fadeEnd = changed && beat.fade ? beat.fade[1] - beat.start : 0, overlaysFrom = fix.overlaysOut ? fix.overlaysOut[0] : Infinity;
-    let instants = 0;
-    for (let at = 0; at < upTo; at += 0.0131) {
-      const t = beat.start + at, u = was.start + at;
-      // (a field's or trace's index is its beat's: compared by id)
-      const byId = (x, tl) => (x && typeof x.index === 'number' ? { ...x, index: x.index < 0 ? x.index : tl.beats[x.index].id } : x);
-      const now = { wheel: wheelAt(timeline, t), field: byId(fieldAt(timeline, t), timeline), trace: byId(rippleTraceAt(timeline, t), timeline) };
-      const then = { wheel: V2.wheelAt(before, u), field: byId(V2.fieldAt(before, u), before), trace: byId(V2.rippleTraceAt(before, u), before) };
-      if (at >= fadeEnd) { now.veils = names.map(([name, group]) => lineWeight(timeline, t, name, group)); then.veils = names.map(([name, group]) => V2.lineWeight(before, u, name, group)); }
-      if (at < overlaysFrom) { now.drafting = (beat.overlays || []).map((o) => overlayDraw(o, t, beat)); then.drafting = (was.overlays || []).map((o) => V2.overlayDraw(o, u, was)); }
-      closeDeep(now, then, `${beat.id} at ${at.toFixed(4)} s into it`);
-      const c = cameraAt(timeline, t), d = V2.cameraAt(before, u);
-      assert.deepEqual([c.from, c.to], [fromKey(beat, d.from), keyMap.get(d.to)], `${beat.id} camera keys at ${at.toFixed(4)} s`); near(c.u, d.u, 1e-9, `${beat.id} camera move`);
-      // (a caption is compared by its beat's id)
-      const caption = captionAt(timeline, t), oldCaption = V2.captionAt(before, u);
-      if (!fix.caption) {
-        const { index: a, ...restNow } = caption, { index: b, ...restOld } = oldCaption;
-        assert.equal(a < 0 ? a : timeline.beats[a].id, b < 0 ? b : before.beats[b].id, `${beat.id} caption beat at ${at.toFixed(4)} s`);
-        closeDeep(restNow, restOld, `${beat.id} caption at ${at.toFixed(4)} s`);
-      }
-      instants++;
-    }
-    assert(instants > 200, `${beat.id}: ${instants} instants`);
-    // Across the new neighbour: inside the fade the veils move monotonically from the neighbour's to the beat's own.
-    if (changed && beat.fade) {
-      for (const [name, group] of names) {
-        const a = lineWeight(timeline, beat.start - 1e-6, name, group), b = lineWeight(timeline, beat.fade[1] + 1e-6, name, group);
-        near(lineWeight(timeline, beat.start + 1e-6, name, group), a, 1e-4, `${beat.id}: ${name} continuous at the start`);
-        let last = a;
-        for (let t = beat.start; t <= beat.fade[1]; t += 0.01) { const w = lineWeight(timeline, t, name, group); assert((w - last) * (b - a) >= -1e-9, `${beat.id}: ${name} monotone`); last = w; }
-      }
-    }
-  });
+  assert.deepEqual(kept.map((beat) => beat.id), [...timeline.beats.slice(0, DESIGN.last + 1).map((beat) => beat.id).filter((id) => id !== 'fatigue'), 'validation']);
+  for (const was of kept) {
+    const beat = beatOf(was.id);
+    for (const key of ['title', 'line', 'phoneTitle', 'phoneLine', 'evidence', 'eyebrow']) assert.deepEqual(beat[key], was[key], `${was.id}: ${key}`);
+    // The displacement sweeps as long as it did, once the camera is still; the stress wipes over it as its beat begins.
+    if (was.field?.sweep) near(beat.field.sweep[1] - beat.field.sweep[0], was.field.sweep[1] - was.field.sweep[0], 1e-9, `${was.id}: sweep`);
+    if (was.field?.stress) assert(beat.field.stress && beat.field.stress[1] - beat.field.stress[0] >= 1 - 1e-9 && beat.field.stress[1] < beat.holdTime, `${was.id}: stress`);
+  }
+  const ripple = beatOf('ripple'), old = before.beats.find((beat) => beat.id === 'ripple');
+  // The plot's point is a function of the wheel's angle, the same one; the wheel comes to the beat at -45 degrees (it turns
+  // in the opening) and passes through the same range.
+  for (let at = 0.001; at < ripple.duration; at += 0.0131) {
+    const now = rippleTraceAt(timeline, ripple.start + at), of = V2.RIPPLE.thetaFromWheel;
+    near(now.wheel, wheelAt(timeline, ripple.start + at), 1e-12, 'the wheel on the stage'); near(now.theta, of(now.wheel), 1e-12, 'the point');
+    assert(now.from <= now.theta && now.theta <= now.to, 'the point on the drawn trace');
+  }
+  const { index: a, wheel: x, ...whole } = rippleTraceAt(timeline, ripple.end - 1e-6), { index: b, wheel: y, ...was } = V2.rippleTraceAt(before, old.end - 1e-6);
+  for (const key of ['from', 'to']) near(whole[key], was[key], 1e-9, `the trace drawn in the end: ${key}`);
   // The words on stage: the 2026-12-04 tour's (but for the removed beats', and with the fatigue beat's), then the making chapter's.
-  const strings = stageStrings(STEERING_TOUR).filter((item) => item.beat !== 'fatigue'), oldStrings = V2.stageStrings().filter((item) => !REMOVED.includes(item.beat));
+  const all = stageStrings(STEERING_TOUR).filter((item) => item.beat !== 'fatigue'), strings = [...all.filter((item) => !item.beat.startsWith('made-')), ...all.filter((item) => item.beat.startsWith('made-'))], oldStrings = V2.stageStrings().filter((item) => !REMOVED.includes(item.beat));
   assert.deepEqual(strings.slice(0, oldStrings.length), oldStrings);
   assert(strings.slice(oldStrings.length).every((item) => item.beat.startsWith('made-')));
   assert.deepEqual({ ...STEERING_TOUR.footprint }, { ...V2.STEERING_TOUR.footprint });
@@ -646,33 +567,33 @@ test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps t
   assert.match(source, /const tourKey = has\(TOUR_PROJECTS, key\) && new URLSearchParams\(location\.search\)\.get\('story'\) !== 'classic' \? key : null;/);
   assert.match(source, /const liveModel = studioMode \|\| key === 'steering' \|\| Boolean\(tourKey\);/, 'live where a tour runs, and for steering as before');
   assert.match(source, /\$\{tourKey \? tourFirstScreen\(\) : `<section class="case-hero wrap"/);
-  assert.match(source, /import\('\.\/project-model-tour-20261219\.js'\), import\(`\.\/project-model-tour-\$\{tourKey\}-20261219\.js`\)/);
+  assert.match(source, /import\('\.\/project-model-tour-20261221\.js'\), import\(`\.\/project-model-tour-\$\{tourKey\}-20261221\.js`\)/);
   const table = source.slice(source.indexOf('  const TOUR_PROJECTS = {'), source.indexOf('  const tourKey = '));
   const context = vm.createContext({}); vm.runInContext(`${table}\nglobalThis.projects = TOUR_PROJECTS;`, context);
   assert.deepEqual(Object.keys(context.projects), Object.keys(TOUR_MODULES), 'case-study.js and the engine list the same tours');
   const controller = await read('project-case-3d.js');
   assert.match(controller, /const tourMode = Boolean\(host\.dataset\.tour\);/);
   // \r?\n: a Windows checkout (core.autocrlf=true) has CRLF line endings.
-  assert.match(controller, /if \(tourMode\) \{\r?\n\s+const \{ createTourDirector, tourPixelRatio \} = await import\('\.\/project-model-tour-render-20261219\.js'\);/);
+  assert.match(controller, /if \(tourMode\) \{\r?\n\s+const \{ createTourDirector, tourPixelRatio \} = await import\('\.\/project-model-tour-render-20261221\.js'\);/);
   assert.match(controller, /guided tour of \$\{tourSteps\} steps/);
   assert.match(controller, /batchParts: !tourMode,/, 'a tour keeps every part its own mesh; other stages batch as before');
-  const render = await read('project-model-tour-render-20261219.js');
-  assert.match(render, /from '\.\/project-model-tour-20261219\.js';/, 'the render module imports the same specifier as case-study.js (one module instance)');
-  for (const name of ['project-model-tour-steering-20261219.js', 'project-model-tour-vineRobot-20261219.js']) {
+  const render = await read('project-model-tour-render-20261221.js');
+  assert.match(render, /from '\.\/project-model-tour-20261221\.js';/, 'the render module imports the same specifier as case-study.js (one module instance)');
+  for (const name of ['project-model-tour-steering-20261221.js', 'project-model-tour-vineRobot-20261221.js']) {
     const data = await read(name);
     assert.doesNotMatch(data, /import .* from '\.\/project-model-tour-2026120[34]/, `${name} never imports the 2026-12-03/04 modules`);
   }
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = await read(page);
-    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261217\.css\?v=closer-20261217">/, page);
+    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=polish-20261222/, page);
-    assert.match(html, /project-case-3d\.js\?v=realism-20261217/, page);
+    assert.match(html, /case-study\.js\?v=wow-20261222/, page);
+    assert.match(html, /project-case-3d\.js\?v=wow-20261222/, page);
   }
   assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=steel-20261216">/);
   assert.match(controller, /import\('\.\/studio-inspector\.js\?v=steel-20261216'\)/);
   // The 2026-12-04 tour stays in the repository byte for byte (published, unreferenced): the oracle above.
-  const css = await read('project-model-tour-20261217.css'), cssBefore = await read('project-model-tour-20261204.css'), cssPublished = await read('project-model-tour-20261216.css');
+  const css = await read('project-model-tour-20261221.css'), cssBefore = await read('project-model-tour-20261204.css'), cssPublished = await read('project-model-tour-20261216.css');
   // navigator-20261215: the rules the timeline replaced, named one by one: the numbered marks and their rows (wide, narrow,
   // the nine-step and the chapter rows), the caption centred on the stage's height (now at one fixed top), the blue focus
   // ring (now near-black) and the narrow control rows' heights (one 88 px rule for a tour in chapters).
@@ -697,12 +618,14 @@ test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps t
   // 2026-12-15: a tour in chapters (steering) has its chapter buttons and a wrapping control row on narrow stages.
   // navigator-20261215: the timeline (tour-nav, tour-track, tour-segment(s), tour-section(s), tour-tip; on narrow stages
   // tour-step, tour-current, tour-list), the caption at its fixed top and the near-black focus ring.
-  for (const line of added) assert(/data-tour-steps="9"|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
+  for (const line of added) assert(/data-tour-steps="9"|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-wedge|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
   for (const beat of STEERING_TOUR.beats) for (const overlay of beat.overlays || []) assert(!['parts', 'loads', 'support'].includes(overlay.kind), `${beat.id}: steering has no ${overlay.kind} overlay`);
   assert.equal(STEERING_TOUR.motion, undefined, 'steering never waits for a motion (no tour-wait line)');
   assert.equal(STEERING_TOUR.sourceMotion, undefined, 'steering still fetches its source motion as before');
   // 2026-12-15: the steering rig reads its wheel and, in the making chapter only, its five making channels; and, in the
   // fatigue beat only, the channel that shows its two cross screws.
   // (realism-20261217: and the two weld beats' torch channels, the torch on its way in and out)
-  assert.deepEqual([...STEERING_TOUR.rig.channels], ['lathe', 'mill', 'cage', 'weld', 'mount', 'fatigue', 'mountTorch', 'weldTorch']);
+  // (steering-wow-20261221: and how the machining beats' machines come, hold the work and go, and their spindles' turns; and
+  // what each weld is held in, on its way in and out)
+  assert.deepEqual([...STEERING_TOUR.rig.channels], ['lathe', 'mill', 'cage', 'weld', 'mount', 'fatigue', 'mountTorch', 'weldTorch', 'weldStand', 'mountStand', 'latheSet', 'latheBar', 'latheTurns', 'millSet', 'millTool', 'cageSet', 'cageTurns', 'cageChange', 'apart', 'aside']);
 });

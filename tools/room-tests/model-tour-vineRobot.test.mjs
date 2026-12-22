@@ -1,5 +1,5 @@
-// The vine everting robot's model tour, v2 (project-model-tour-vineRobot-20261219.js) on the shared engine
-// (project-model-tour-20261219.js): its timeline and rig (the exploded view, the reinforcement off and on,
+// The vine everting robot's model tour, v2 (project-model-tour-vineRobot-20261221.js) on the shared engine
+// (project-model-tour-20261221.js): its timeline and rig (the exploded view, the reinforcement off and on,
 // the converter swaps, the bodies' eversion), its words against the page's own data, its modelled bodies
 // against the recorded evidence, its parts against the model, and the engine's wait for a required motion
 // (no tour needs one now; the engine keeps it) — in Node without a browser. The Chrome side is
@@ -10,11 +10,11 @@ import vm from 'node:vm';
 import { readFile, stat } from 'node:fs/promises';
 import {
   buildTimeline, cameraAt, wheelAt, channelAt, lineWeight, captionAt, overlayDraw, beatIndexAt, stageStrings, homeFit, fieldAt, TOUR_MODULES, MOTION_CAP,
-} from '../../project-model-tour-20261219.js';
+} from '../../project-model-tour-20261221.js';
 import {
   TOUR, PARTS, VINE, FEA, REINFORCEMENT, MM, BODIES, SECTIONS, SEAM_COLUMNS, OUTLET, CONVERTER, DISPLAY_LENGTH, ROD_COUNT,
   VINE_RIG, ASSEMBLIES, MOVES, assemblyState, bodyPositions, rodPositions, converterGeometry, BODY_VERTICES, GROWN, bodyColors,
-} from '../../project-model-tour-vineRobot-20261219.js';
+} from '../../project-model-tour-vineRobot-20261221.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
 const catalog = JSON.parse(await read('assets/studio-motion/index.json'));
@@ -46,7 +46,7 @@ function snapshot(t) {
 }
 
 test('The engine lists the vine robot tour; nine beats; every caption on screen long enough for its words', () => {
-  assert.equal(TOUR_MODULES.vineRobot, './project-model-tour-vineRobot-20261219.js');
+  assert.equal(TOUR_MODULES.vineRobot, './project-model-tour-vineRobot-20261221.js');
   assert.equal(TOUR.key, 'vineRobot');
   assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'goal', 'requirements', 'build', 'test', 'fea', 'outlet', 'bodies', 'status']);
   assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Goal', 'Requirements', 'Build', 'Iteration', 'Analysis', 'Decisions', 'Validation', 'Status']);
@@ -331,7 +331,7 @@ test('The cover framing and the nine marks: case-study.js lists the tour with th
   assert.deepEqual({ ...entry.footprint }, { ...TOUR.footprint });
   assert.deepEqual([entry.id, entry.steps, entry.subject], [TOUR.id, TOUR.beats.length, TOUR.subject]);
   for (const [width, height] of [[320, 250], [390, 280], [768, 420], [1425, 511]]) assert.deepEqual({ ...context.fit(width, height, entry.footprint) }, homeFit(width, height, TOUR.footprint));
-  const css = await read('project-model-tour-20261217.css');
+  const css = await read('project-model-tour-20261221.css');
   // navigator-20261215: the nine numbered marks (one row of nine from 396 px, two rows of five and 88 px under it) became
   // one timeline: on a narrow stage its line, the step's name and prev/next in one 44 px row at every width. Only a tour
   // in chapters adds a row, for its chapter names (steering, 88 px).
@@ -343,7 +343,7 @@ test('The cover framing and the nine marks: case-study.js lists the tour with th
 });
 
 test('The page never fetches the vine\'s published motion for the tour; steering\'s inspector is unchanged', async () => {
-  const inspector = await read('studio-inspector.js'), controller = await read('project-case-3d.js'), render = await read('project-model-tour-render-20261219.js');
+  const inspector = await read('studio-inspector.js'), controller = await read('project-case-3d.js'), render = await read('project-model-tour-render-20261221.js');
   assert.match(inspector, /sourceMotion = true,/);
   assert.match(inspector, /motionCompletion = sourceMotion \? prepareMotion\(entry, ticket, \{ signal, restoreProgress: previous\?\.progress \|\| 0 \}\) : Promise\.resolve\(null\);/);
   assert.match(inspector, /if \(!resource \|\| disposed \|\| !sourceMotion\) return Promise\.resolve\(null\);/);
@@ -355,8 +355,8 @@ test('The page never fetches the vine\'s published motion for the tour; steering
 // runs without it, gives up for good after a failure or MOTION_CAP, says it is loading while it waits, waits
 // again for a new renderer's motion, and keeps the model on the stage until the cover has decoded.
 test('A tour that needs its motion waits (and says so), gives up for good, and never leaves a blank stage', async (t) => {
-  const { mountTour } = await import('../../project-model-tour-20261219.js');
-  const { STEERING_TOUR } = await import('../../project-model-tour-steering-20261219.js');
+  const { mountTour } = await import('../../project-model-tour-20261221.js');
+  const { STEERING_TOUR } = await import('../../project-model-tour-steering-20261221.js');
   const NEEDS = Object.freeze({ ...TOUR, motion: Object.freeze({ channel: 'growth', required: true }) });
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
   const saved = { window: globalThis.window, document: globalThis.document };
@@ -428,11 +428,21 @@ test('A tour that needs its motion waits (and says so), gives up for good, and n
     assert.deepEqual([section.dataset.tourFailure, section.dataset.tourFailurePending, statics.length], ['motion', undefined, 1]);
     controller.dispose();
 
-    // Steering and the vine v2 tour need no motion: ready when shown; no status line; a motion report changes nothing.
+    // Steering and the vine v2 tour need no motion: ready when shown; a motion report changes nothing. No status line on the
+    // vine's; steering's (wow-20261222) is for a picture that waits for its loaded machines: empty and hidden until one has
+    // waited 0.3 s (stall), and again after.
     for (const tour of [STEERING_TOUR, TOUR]) {
       ({ controller, section, statics, frame } = mount(tour));
-      assert.equal(frame.children.length, 0, `${tour.key}: no status line`);
+      const note = frame.children[0];
+      assert.equal(frame.children.length, tour.assets ? 1 : 0, `${tour.key}: a status line only for a tour that may wait`);
       controller.revealed();
+      if (note) {
+        assert.deepEqual([note.hidden, note.textContent], [true, '']);
+        controller.stall(true); t.mock.timers.tick(299); assert.equal(note.hidden, true, 'a short wait says nothing');
+        t.mock.timers.tick(1); assert.deepEqual([note.hidden, note.textContent], [false, 'Loading the animation…']);
+        controller.stall(false); assert.deepEqual([note.hidden, note.textContent], [true, '']);
+        controller.stall(true); t.mock.timers.tick(100); controller.stall(false); t.mock.timers.tick(1000); assert.equal(note.hidden, true);
+      }
       controller.motionSettled({ error: true });
       t.mock.timers.tick(MOTION_CAP * 2);
       s = controller.getState();

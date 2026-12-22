@@ -349,6 +349,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     name.startsWith('assets/vine-fea-saved-20261205/') ||
     // 2026-12-15 steering fatigue beat: the cross screws' von Mises field and its provenance (new dated folder).
     name.startsWith('assets/model-tour/steering-fatigue-20261215/') ||
+    // 2026-12-21 steering tour's machines: models fetched after the tour has started (new dated folder).
+    name.startsWith('assets/model-tour/steering-machines-20261221/') ||
     // polish-20261222: the CFD chapter 01 picture, a lossless crop of a screenshot already published (new dated folder).
     name === 'assets/ansys-cfd-20261222/task-list.webp' ||
     name.startsWith('assets/editorial/white-20261011/') ||

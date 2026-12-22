@@ -359,7 +359,7 @@ function mount() {
       if (!current() || signal.aborted) return;
       let pixelRatio = null;
       if (tourMode) {
-        const { createTourDirector, tourPixelRatio } = await import('./project-model-tour-render-20261219.js');
+        const { createTourDirector, tourPixelRatio } = await import('./project-model-tour-render-20261221.js');
         if (!current() || signal.aborted) return;
         const next = await createTourDirector({ host, viewport, canvas });
         if (!current() || signal.aborted) { next.dispose(); return; }
