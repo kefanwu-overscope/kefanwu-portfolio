@@ -709,6 +709,8 @@ no blue, no glow; the arc is a 0.9 mm warm-white point). It is hidden at rest: w
   beat has a wider margin (1.12): nothing the caption names runs off the stage's edge.
 - **Phone leaders (T7):** a beat may route its narrow-stage leader round the model (`leader.phone`) rather than
   straight up through it; chosen per beat by scoring the stage pixels the line crosses at 320, 390 and 768.
+  `leader.phonePoint` (2026-12-22, optional) is another point on the same part for narrow stages: the FEA beat's leader comes
+  in from the right there, to the rim's right side, clear of the legend at the upper left.
 - **Travel label (T8):** beat 10's travel mark and rate at 12.5 px, kept inside the stage 10 px from its sides.
 
 # Steering tour, v4 (files dated 20261216, built 2026-12-15): the fatigue estimate

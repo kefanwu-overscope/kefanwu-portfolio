@@ -2,6 +2,18 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Steering tour: on phones the FEA leader no longer runs across the colour legend · 2026-12-22
+
+Commit: this entry's own commit, parent 0ec85271; written before the push, so it holds no hash and no live result.
+
+Found by an agent's check of the live site after 0ec85271, not reported by the owner; how it is fixed is an agent decision.
+
+- **The fault.** In "Steering shaft in torsion" the narrow layout's leader ran left to the shaft's loaded end. On a short phone that end is level with the "Displacement (mm)" legend, so the line went through its bar and numbers at 320x568, 320x640, 360x640, 375x667 and 390x664 (checked on case-study.html; 390x664 on project-3d.html too), and stood only a few px under it a little above that height. The stage follows the visible height, so ordinary phones with their browser bars showing are probably affected too. 0795ff14 ran the line right and was clear.
+- **The fix.** On narrow stages the leader comes in from the right again, to the right side of the same rim (the displacement maximum runs round it) and across none of the coloured shaft. A small optional field, `leader.phonePoint` (`project-model-tour-render-20261221.js`), gives a beat another point for narrow stages; only this beat uses it. Wide layouts keep their point and route.
+- **Files.** `project-model-tour-render-20261221.js` and `project-model-tour-steering-20261221.js`, edited in place (served max-age=0, must-revalidate, so no label, HTML or `vercel.json` change); one test in `tools/hero-tests/tour-fea.test.cjs`; `tools/model-tour/README.md`; these two logs.
+- **Checked (headless Chrome, one Windows machine, local server).** The beat at 33 narrow sizes from 320x560 to 1024x1366: at least 37 px from the legend and 19 px from the torque arrow and the "100 N·m" and "Fixed" labels (before: 0 px from the legend on the short ones), the dot on the shaft. Windows wider than high but under 900 px wide share that layout: the old line crossed the legend at 667x331, 667x375, 740x360, 800x600 and 844x390 and stood under 1 px from it at 880x700; now the same clearances hold. The same line, dot and labels as 0ec85271 at 1024x768, 1280x800, 1440x900, 1486x750 and 2000x1000 in the FEA, stress and hardware beats. The other two steering beats with a legend had no crossing (the stress leader is 144 px or more away; the fatigue beat has no leader), nor has the vine robot's Analysis step (no leader). The new test fails on 0ec85271's modules at the four short sizes and passes now. Room tests 395/395, readability 22/22 with the index at the parent and with this change added, the ten tour and stage hero test files 76/76, none skipped.
+- **Not tested.** Real phones and touch, Safari and Firefox, the deployed site; the other hero tests were not run again.
+
 ## Steering tour: one product film on white, the parts drawn apart and home again, modelled machines with real, different finishes, the assembly as the finale · 2026-12-22
 
 Commit: this entry's own commit, parent 0795ff14; written before the push, so it holds no hash and no live result.

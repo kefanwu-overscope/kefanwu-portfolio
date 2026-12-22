@@ -4344,7 +4344,7 @@ const orbit = (round, above, leans = 0) => {
 const lean = (dir, degrees) => { const z = vNorm(dir), l = vNorm(vSub(AXES.lower, vScale(z, AXES.lower[0] * z[0] + AXES.lower[1] * z[1] + AXES.lower[2] * z[2]))), n = vCross(z, l); return vAdd(vScale(l, Math.sin(degrees * DEG)), vScale(n, Math.cos(degrees * DEG))); };
 const SHAFT_LEAN = lean([1, -0.25, 0.2], 33), SCREWS_LEVEL = lean(FATIGUE_VIEW.dir, 6);
 // The loaded end's rim (the displacement maximum runs round it) on its upper left as the FEA view shows it: `front` degrees
-// round toward the eye from the outline, 0.3 mm in from the end.
+// round toward the eye from the outline, 0.3 mm in from the end (180 less the same degrees: its right side).
 const rimPoint = (front) => {
   const { loadedEndCentre: end, axisDirection: axis, outerRadius } = FEA_ANCHORS, z = vNorm([1, -0.25, 0.2]);
   const side = vNorm(vCross(z, axis)), near = vCross(axis, side), sign = Math.sign(near[0] * z[0] + near[1] * z[1] + near[2] * z[2]) || 1;
@@ -4542,7 +4542,9 @@ export const STEERING_TOUR = Object.freeze({
       line: fea('At 100 N·m: maximum displacement 0.0842 mm.', 'displacement'),
       evidence: fea('FEA', 'kind'),
       // The loaded end's rim, upper left: the displacement maximum runs round it, and the line crosses none of the field.
-      leader: { phone: 'left', name: 'mat_steel_part_11', point: rimPoint(24) },
+      // Under a narrow stage it comes in from the right, to the same rim's right side: the legend stands at the upper left
+      // there, and on a short phone the end is level with its bar (2026-12-22).
+      leader: { phone: 'right', name: 'mat_steel_part_11', point: rimPoint(24), phonePoint: rimPoint(156) },
       duration: 5.8, travel: [0, 1.5], caption: [0.9, 5.62], hold: 4.0,
       // (navigator-20261215: framed on the analysed shaft and its drafting only, not on the lower yoke and the two
       // housings it framed before; the yoke leaves in this beat, so the shaft sat low and small under an empty band)

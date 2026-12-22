@@ -2,7 +2,8 @@
 // white or part-coloured patches inside their silhouette at the holds), nothing stands over it (steering's other
 // parts slide off the stage for the two FEA beats and the fatigue beat and come back after), the legend and drafting appear
 // only with the field (a field that fails or has not arrived leaves the part plain), on narrow stages the vine's
-// legend and load label stand clear of the model, and the vine's narrow caption keeps its qualifier.
+// legend and load label stand clear of the model, and the vine's narrow caption keeps its qualifier; on upright phones, short
+// ones too, steering's leader stands clear of the legend and the drafting (2026-12-22).
 //
 //   node --test tools/hero-tests/tour-fea.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright". Without
@@ -188,6 +189,37 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
       assert.ok(shaft && !shaft.hidden && shaft.opacity > 0.3 && shaft.opacity < 1 && rest.length >= 18 && rest.every((item) => item.hidden), `the shaft turns whole again at the fatigue beat's end: ${JSON.stringify(back.cleared.slice(0, 3))}`);
       assert.deepEqual(errors, []);
       await ctx.close();
+    });
+
+    // 2026-12-22: the leader ran left across the legend on phones up to about 670 px high (their stage is short, so the
+    // shaft's loaded end is level with the legend's bar); 390x844 was clear.
+    await t.test("steering, upright phones: the FEA leaders stand at least 8 px clear of the legend, the torque, the fixture and their labels, and end on the shaft", async () => {
+      const close = []; // every size and beat, so that a failure names them all
+      for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 664], [390, 844]]) {
+        const { ctx, page, errors } = await open({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, "case-study.html?project=steering");
+        await until(page, () => window.__caseTourRender.fieldState().loaded, 30000);
+        for (const [id, legend] of [["fea", ["Displacement (mm)", "0", "0.0842"]], ["stress", ["Von Mises stress (MPa)", "0", "272"]]]) {
+          await seekBeat(page, id);
+          const seen = await page.evaluate(() => {
+            const overlay = document.querySelector(".tour-overlay"), shown = (n) => Number(getComputedStyle(n).opacity) > 0.5;
+            const along = (n) => { const m = n.getScreenCTM(), length = n.getTotalLength(), points = []; for (let s = 0; s <= length; s += 1) { const p = n.getPointAtLength(s).matrixTransform(m); points.push([p.x, p.y]); } return points; };
+            const group = overlay.querySelector(".tour-leader"), line = getComputedStyle(group).visibility === "visible" ? along(overlay.querySelector(".tour-leader-line")) : [];
+            const gap = (left, top, right, bottom) => Math.min(...line.map(([x, y]) => Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom))));
+            const items = [...overlay.querySelectorAll("text, .tour-legend-bar")].filter((n) => shown(n) && (n.textContent.trim() || n.matches(".tour-legend-bar") && n.getAttribute("width"))).map((n) => { const b = n.getBoundingClientRect(); return [n.textContent.trim() || "bar", gap(b.left, b.top, b.right, b.bottom)]; });
+            const drawn = [...overlay.querySelectorAll(".tour-drafting path")].filter((n) => n.getAttribute("d") && shown(n)).map((n, k) => [`drafting ${k}`, Math.min(...along(n).map(([x, y]) => gap(x, y, x, y)))]);
+            return { points: line.length, gaps: [...items, ...drawn], drafting: drawn.length, hit: window.__caseTourRender.leaderHit() };
+          });
+          const at = `${width}x${height} ${id}`;
+          assert.ok(seen.points > 50, `${at}: the leader is drawn`);
+          assert.deepEqual([...legend, "bar", "100 N·m", "Fixed"].filter((text) => !seen.gaps.some(([name]) => name === text)), [], `${at}: legend, bar, torque and fixture shown (${JSON.stringify(seen.gaps)})`);
+          assert.ok(seen.drafting >= 3, `${at}: the torque's arc and head and the fixture are measured (${seen.drafting})`);
+          close.push(...seen.gaps.filter(([, px]) => px < 8).map(([name, px]) => `${at}: ${name} ${px.toFixed(1)} px`));
+          assert.equal(seen.hit?.hit, "mat_steel_part_11", `${at}: the leader ends on the shaft`);
+        }
+        assert.deepEqual(errors, []);
+        await ctx.close();
+      }
+      assert.deepEqual(close, [], "the leader stands at least 8 px clear");
     });
 
     await t.test("vineRobot: the reinforcement is all field at the Analysis hold (no part colour shows through)", async () => {

@@ -2641,7 +2641,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
       const key = `${layoutKey}:${cameraKey}`;
       if (key !== fixtureKey) {
         fixtureKey = key;
-        const placed = placingCamera(camera, beat), caption = measureCaption(), dot = project(placed, first.leader.point);
+        const placed = placingCamera(camera, beat), caption = measureCaption(), dot = project(placed, first.leader.phonePoint || first.leader.point);
         const rise = Math.max(caption.left + 6, Math.min(caption.right - 6, dot.x));
         fixtureSide = rise > (placed === camera ? at : project(placed, geometry.fixture)).x ? -1 : 1;
       }
@@ -3170,7 +3170,9 @@ export async function createTourDirector({ host, viewport, canvas }) {
     const key = `${captionState.index}:${layoutKey}`;
     if (key !== captionGeometryKey) { captionGeometry = measureCaption(); captionGeometryKey = key; }
     const part = model.byName.get(beat.leader.name);
-    const anchor = carry(pose, part?.group || 'fixed_frame', beat.leader.point, beat.leader.name);
+    // (legend-fix, 2026-12-22: leader.phonePoint, another point on the same part for narrow stages, where the line comes in from
+    // the other side)
+    const anchor = carry(pose, part?.group || 'fixed_frame', (tour.phone() && beat.leader.phonePoint) || beat.leader.point, beat.leader.name);
     const dot = project(camera, anchor);
     let points;
     const route = qaRoute || beat.leader.phone || 'up';
