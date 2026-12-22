@@ -1,5 +1,29 @@
 # Homepage presentation
 
+## Hero fade, compact phone rows, the studio beside project 16, smaller phone headings, one mark and icon · 2026-12-22
+
+The owner answered "做2到10" (do 2 to 10) to ten numbered suggestions. Commit: this entry's own commit, parent
+1228ed4a; the same commit changes the detail pages (AGENT_HANDOFF.md, 2026-12-22). What was approved is the items
+themselves; every specific below is an agent decision the owner can change; the owner has not seen the result.
+
+- **Hero.** The photo fades into the page through one slanted, eased sweep in its own mask, level under the header and
+  at the foot. There is no white plate behind the copy, no outline on the letters and no oval or car-shaped mask any
+  more; nothing is painted over the photo. Upright tablets (721-1100 px) bring the sky in on a second slant beside the
+  name; the smallest phones (up to 370 px) end the car's mask at the hoop's top. The car, the name, the copy and the pen drawing are where they were. Rules:
+  "hero fade (start)" to "(end)" in `home-20261120.css`; `tools/hero-tests/hero-halo-20261024.cjs` measures it.
+- **Last row.** From 1001 px wide, with all 16 projects listed and an empty search, the studio picture, heading and
+  button fill the two cells beside project 16 (`.studio-tile`) and `#studio` is hidden. A filter or a search hides the
+  tile and shows the section; narrower windows always show the section. The tile is not a card and is not counted.
+- **Phone list, 600 px and narrower.** One row a project: square picture left, words right, about four a screen at
+  390x844. Cover, line drawing and frames share one enlarged plate and crop per project, so frame 0 is still the cover.
+  The row's 1 px rule is the slider's track (44 px target). 601-720 px keeps two columns. A press-and-hold on the picture still
+  plays the model, and a swipe still scrolls the page.
+- **Headings.** "Built to work." and "Own the whole loop." are 72 px from 1001 px wide, then 64, 56, 44 and 40 px.
+- **Mark and icon.** The square KW mark is also the detail pages' mark (there on the page's own 56 px column) and the tab icon (`icon-kw-20261222.*`,
+  `apple-touch-icon-20261222.png`), linked on every page.
+- **Labels.** `home-20261120.css`, `script.js` and `page-transitions-20261027.js` at `?v=polish-20261222`.
+- **Not tested.** Real phones, Safari, Firefox, screen readers, slow networks. Known limits are in the handoff entry.
+
 ## Steering card: matte steel · 2026-12-16
 
 The owner asked (2026-12-16, translated from Chinese) for the covers, the homepage animation and the 3D studio to

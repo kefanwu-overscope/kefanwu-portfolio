@@ -61,6 +61,35 @@ test('Filter tabs show the number of cards carrying each tag', () => {
   for (const [, f, , n] of tabs) assert.equal(+n, f === 'all' ? cards.length : tally[f], `${f} count`);
 });
 
+test('The studio closes the grid after project 16 without being a project (polish-20261222)', () => {
+  const from = html.indexOf('id="project-cards"'), end = html.indexOf('</section>', from);
+  const at = html.indexOf('<a class="studio-tile" href="experience.html">');
+  assert.ok(at > html.indexOf('data-project="ftc"') && at < end, 'after the 16th card, inside the grid');
+  assert.equal(html.match(/class="studio-tile"/g).length, 1);
+  const tile = html.slice(at, html.indexOf('</a>', at));
+  assert.doesNotMatch(tile, /project-card|data-project|data-category|card-no|project-body|<p[ >]/, 'no number, no count, no search text, no note');
+  assert.match(tile, /<h2 id="studio-tile-title">Step inside my workshop\.<\/h2>\s*<span class="studio-entry-cta">Enter the 3D Studio<\/span>/);
+  assert.match(tile, /<img src="assets\/studio-teaser-20261022\/studio-1600\.webp"[^>]* loading="lazy"/, 'the picture already on the site, not loaded early');
+  // its own section stays in the page for a filter, a search and fewer columns; the style sheet and script.js show one of the two
+  assert.match(html, /<section id="studio" class="studio-entry section-shell" aria-labelledby="studio-entry-title">/);
+  const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8'), js = readFileSync(new URL('../../script.js', import.meta.url), 'utf8');
+  assert.match(css, /\.white-home \.studio-tile \{ display: none; \}\r?\n@media \(min-width: 1001px\) \{\r?\n  \.white-home \.studio-entry:not\(\.is-shown\) \{ display: none; \}/);
+  assert.match(js, /studioTile\?\.classList\.toggle\("is-hidden", narrowed\);\s+studioSection\?\.classList\.toggle\("is-shown", narrowed\);/);
+  assert.match(js, /const threeColumns = window\.matchMedia\("\(min-width: 1001px\)"\);/, 'the same width as the style sheet');
+});
+
+test('Phone rows: every card has its own crop, and its cover asks for the size it is drawn at (polish-20261222)', () => {
+  const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8');
+  const crops = [...css.matchAll(/\.project-card\[data-project="(\w+)"\] \{ --zoom: ([\d.]+); --cx: ([\d.]+); --cy: ([\d.]+); \}/g)];
+  assert.deepEqual(crops.map((m) => m[1]), ORDER);
+  // the enlarged plate always covers the square from side to side
+  for (const [, key, zoom, cx] of crops) assert.ok(cx * zoom >= 0.5 && (1 - cx) * zoom >= 0.5, `${key}: no bare edge`);
+  for (const c of cards) assert.match(c.body, /<img [^>]*sizes="\(max-width: 600px\) min\(64vw, 308px\),/, `${c.key} cover sizes`);
+  // a row's crop is not the detail page's stage: at these widths a return crossfades instead of morphing onto it
+  assert.match(css, /@media \(max-width: 600px\) \{\r?\n  \.white-home \.project-grid \{ --pic:/);
+  assert.match(readFileSync(new URL('../../page-transitions-20261027.js', import.meta.url), 'utf8'), /const ROWS = 600;\r?\n\s+const landscape = \(\) => innerWidth > ROWS && /);
+});
+
 test('Section openers, no notes under headings, and the leadership spread after the grid', () => {
   for (const [num, label] of [['01', 'Projects'], ['02', 'Leadership'], ['03', 'How I work'], ['04', 'Let’s build something']]) {
     assert.match(html, new RegExp(`<p class="kw-opener"><span class="kw-num">${num}</span><span class="kw-label">${label}</span>`), `${num} ${label}`);
@@ -91,8 +120,8 @@ test('Cache labels: the homepage requests each changed file with its release lab
   // refresh-20261120 (B1/B2/B4); hover-20261203: the cards play on a rest or a press-and-hold (exploded.js, home-20261120.css);
   // hold-20261203: a hold that plays survives a drifting finger (exploded.js); motion-20261203: 60 fps card sets
   // with even cadence (exploded.js, manifest-white-20261203.json); tour4-20261206: the photo moves up with the copy once the
-  // skills strip is gone (home-20261120.css).
-  for (const ref of ['site-tokens-20261120.css?v=refresh-20261120', 'home-20261120.css?v=tour4-20261206', 'script.js?v=refresh-20261120',
+  // skills strip is gone (home-20261120.css); polish-20261222: phone rows, studio tile and hero fade (home-20261120.css, script.js).
+  for (const ref of ['site-tokens-20261120.css?v=refresh-20261120', 'home-20261120.css?v=polish-20261222', 'script.js?v=polish-20261222',
     'card-drawing-20261027.js?v=refresh-20261120', 'exploded.js?v=motion-20261203']) {
     assert.ok(html.includes(ref), ref);
   }
@@ -102,6 +131,17 @@ test('Cache labels: the homepage requests each changed file with its release lab
   assert.deepEqual(links.slice(-3), ['white-home-20261011.css', 'site-tokens-20261120.css', 'home-20261120.css'], 'the overlays load after the white homepage sheet');
   const cardDrawing = readFileSync(new URL('../../card-drawing-20261027.js', import.meta.url), 'utf8');
   assert.match(cardDrawing, /const PENCIL = 0\.45;/, 'B4: the waiting pencil drawing at 45 %');
+});
+
+test('Phone rows: one 1px line is the row\'s rule and its slider\'s track; a figure in a sentence keeps a plain hyphen', () => {
+  const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const phone = css.slice(css.indexOf('phones: the projects as compact rows')).match(/@media \(max-width: 600px\) \{\n([\s\S]*?)\n\}/)[1];
+  assert.match(phone, /\.project-card:not\(\.project-card--studio\)::before \{ position: absolute; inset: auto 0 0;/, 'the rule runs across the whole row');
+  // the track adds no line of its own at rest: only what the card has played is inked over the rule
+  assert.match(phone, /::-webkit-slider-runnable-track \{\n    height: 1px; border-radius: 0; background: linear-gradient\(to right, #6b7782 0 var\(--explode-progress, 0%\), #0000 var\(--explode-progress, 0%\) 100%\);/);
+  assert.match(phone, /::-moz-range-track \{ height: 1px; background: none; \}/);
+  // Inter's tabular figures widen the hyphen: "2,206 - point"
+  assert.match(css, /\.project-body \.fig \{ white-space: nowrap; font-variant-numeric: normal; \}/);
 });
 
 test('No north-east arrow marks anywhere on the site (owner, 2026-11-25)', () => {

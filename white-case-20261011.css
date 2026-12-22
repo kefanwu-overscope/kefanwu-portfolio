@@ -9,7 +9,7 @@
   --accent: #145ca4;
 }
 ::selection { background: #d5e7fa; color: #111315; }
-.site-header { background: #fff; }
+.site-header { background: #fff; border-bottom-color: #d9dde1; }
 .nav-back, .nav-studio { color: var(--ink); background: #fff; border-color: #bac2c9; }
 .nav-back:hover, .nav-studio:hover { background: #f2f5f7; border-color: #68747f; }
 .case-summary dd, .brief-goal { color: #30383f; }
@@ -21,8 +21,6 @@
 .image-affordance { color: #161d23; background: #fffffff0; border-color: #a9b3bd; }
 .image-open:hover .image-affordance { background: #e9f1f8; }
 .gallery-browse, .text-link, .case-contact a { border-bottom-color: #aeb9c2; }
-.next-section { background: #f5f6f7; }
-.studio-invitation { border-color: var(--line); }
 .lightbox { background: #fff; border-color: #d0d7de; }
 .lightbox::backdrop { background: #1c2736a8; }
 .icon-button { border-color: #b8c1ca; }

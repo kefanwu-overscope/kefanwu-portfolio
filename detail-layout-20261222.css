@@ -1,0 +1,99 @@
+/* Detail-page layout pass: reading type, line length, section rhythm, figure and gallery alignment and the
+   lightbox surface, for everything below the model. Loaded last on case-study.html and project-3d.html;
+   screen only, so the print rules in case-study.css keep theirs. Nothing here matches inside a page's first
+   screen (.case-hero, .case-tour-first) or the scroll story (.case-motion-story), so the stage, its sizing
+   and its labels are untouched. Content and its order are untouched. */
+@media screen {
+  /* ---- reading type: small text up (labels 12 px, notes and captions 15 px) ---- */
+  .chapter-nav a { font-size: 13px; }
+  .chapter-nav .mono { font-size: 12px; }
+  :is(.design-brief, .chapter-copy, .section-heading, .next-link) .eyebrow { font-size: 12px; }
+  .chapter-figure figcaption { font-size: 15px; }
+  .evidence-type, .evidence-basis { font-size: 12px; }
+  .verification-table thead th { font-size: 12px; }
+  .verification-cell-label { font-size: 12px; }
+  /* The finding is what a reader scans the review for: it takes the facts' ink, the method stays grey. */
+  .verification-table td:last-child { color: #30383f; }
+  .chapter-detail-link { font-size: 15px; }
+  .section-heading > p { max-width: 34ch; font-size: 15px; line-height: 1.55; text-wrap: balance; }
+  .gallery-item figcaption { font-size: 15px; line-height: 1.5; }
+  .gallery-item figcaption .mono { font-size: 12px; margin-top: 3px; }
+  :is(.evidence-section, .record-section, .studio-invitation) .text-link { font-size: 15px; }
+  .tool-list li { padding: 6px 10px; font-size: 13px; line-height: 1.5; }
+  .source-spec { font-size: 15px; }
+  .source-spec dt { font-size: 12px; }
+  .documented-specs dt { font-size: 13px; }
+  .bom-table { font-size: 15px; }
+  .bom-table caption { font-size: 14px; }
+  .bom-table thead th { font-size: 12px; }
+  .bom-table tbody th { font-size: 12px; }
+  .bom-table td:last-child, .bom-table td span { font-size: 14px; }
+  .studio-invitation p { font-size: 16px; line-height: 1.6; }
+  .site-footer { font-size: 13px; }
+  .site-footer > span { font-size: 13px; }
+  .lightbox-bottom { font-size: 13px; }
+  .lightbox-help { font-size: 12px; }
+
+  /* ---- line length: 56ch of this type is about 75 characters (its letters are narrower than its zero) ---- */
+  :is(.source-detail-body, .iteration-takeaway) > p, .source-detail-body li, .record-intro, .documented-specs dd,
+  :is(.chapter-wide, .chapter-equation) .chapter-copy > p:not(.eyebrow) { max-width: 56ch; }
+  /* Multi-line disclosure titles keep a heading's leading. */
+  .source-details summary, .bom-details > summary { line-height: 1.4; }
+
+  /* ---- section rhythm: the sections after the chapters take the chapters' rule and spacing ---- */
+  .requirements-review { padding-block: clamp(48px, 5vw, 72px); }
+  .evidence-section, .bom-section { padding-block: clamp(48px, 5vw, 72px); border-top: 1px solid var(--line); }
+  .record-section { padding-top: clamp(48px, 5vw, 72px); border-top: 1px solid var(--line); }
+}
+
+/* Wide screens: figures start on their column line; the review takeaway sits on the table's columns. */
+@media screen and (min-width: 1001px) {
+  .chapter:not(.chapter-wide):not(.chapter-equation):not(.chapter-text-only) .chapter-figure { justify-self: start; }
+}
+@media screen and (min-width: 901px) {
+  .iteration-takeaway { grid-template-columns: 23% minmax(0, 1fr); column-gap: 0; }
+  .iteration-takeaway h3 { padding-right: 28px; }
+}
+
+/* Tablet and desktop gallery: every photo in a row takes one height (a 4:3 tile of its column span),
+   whole (contain, never cropped), starting on its column line, so image edges and captions line up across
+   a row; a photo wider than 4:3 keeps the column width and sits on the tile's foot. */
+@media screen and (min-width: 701px) {
+  .gallery-grid { container-type: inline-size; }
+  .gallery-grid .gallery-item { justify-self: start; }
+  .gallery-grid .gallery-item.media-photo { --tile-h: calc(((100cqw - 110px) / 3 + 22px) * .75); justify-self: stretch; max-width: none; }
+  .gallery-grid .gallery-item.media-photo .image-open { width: min(100%, calc(var(--tile-h) * var(--media-ratio, 1.3333))); height: var(--tile-h); }
+  .gallery-grid .gallery-item.media-photo .image-open img { width: 100%; height: 100%; object-fit: contain; object-position: left bottom; }
+}
+/* Tablets and small laptops: two photos a row (three columns of ~200-300 px made thumbnails), each tile a 4:3 of half the row. */
+@media screen and (min-width: 701px) and (max-width: 1279px) {
+  .gallery-grid .gallery-item.media-photo { grid-column: span 3; --tile-h: calc((100cqw - 22px) / 2 * .75); }
+}
+
+/* A gallery of one (the CFD case, the FTC robot) has no row to share: it takes a wide chapter figure's size, not one tile of an empty row. */
+@media screen and (min-width: 701px) {
+  .gallery-grid .gallery-item:only-child { grid-column: 1 / -1; --media-limit: min(68svh, 640px); }
+  .gallery-grid .gallery-item.media-photo:only-child { --tile-h: min(60svh, 560px); }
+}
+
+/* Stacked layouts (one column of chapters up to 1000px, the review as a list up to 900px) run the full page width. */
+@media screen and (max-width: 1000px) { .chapter-copy > p:not(.eyebrow) { max-width: 56ch; } }
+@media screen and (max-width: 900px) { .verification-table tbody td { max-width: 56ch; } }
+
+/* Lightbox: a photo without a set surface is letterboxed in the page's light grey, not near-black. */
+@media screen {
+  .lightbox-stage[data-media-kind="photo"][data-media-surface="dark"] { background: #f5f6f7; }
+}
+
+/* The contact links under the next project hold one line: at 15px that takes a 360px window; narrower ones keep 14px. */
+@media screen and (min-width: 360px) and (max-width: 700px) { .case-contact { font-size: 15px; } }
+
+@media screen and (max-width: 700px) {
+  .gallery-item figcaption { font-size: 14px; }
+  .requirements-review, .evidence-section, .bom-section { padding-block: 55px; }
+  .record-section { padding-top: 55px; }
+  .site-footer > span { margin-top: 6px; }
+  /* The parts list gives its width to the component column (the order record is one or two words). */
+  .bom-table th, .bom-table td { padding-right: 12px; }
+  .bom-table td:last-child { min-width: 0; }
+}

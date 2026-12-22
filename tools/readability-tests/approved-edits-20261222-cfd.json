@@ -1,0 +1,123 @@
+{
+ "status": "owner approval of item 2 of the site polish list, given with items 2 to 10 (2026-12-21). The item read: CFD page: replace the chat screenshots; for chapter 02, use the pressure render already on the site. The rest is agent judgement and not the owner's words: the crop to the task list in chapter 01, the wall-shear render in chapter 04, the shorter gallery and every caption.",
+ "date": "2026-12-21",
+ "why": "Chapters 01 and 02 of the CFD case showed whole chat-window screenshots, one with Chinese characters and an interface warning in it. Chapter 01 now shows a lossless crop of the same screenshot's task list (assets/ansys-cfd-20261222/task-list.webp); the other screenshot leaves the gallery, so neither the image archive nor the enlarged view can show it. Captions reuse words already on the page; paragraphs and detailParagraphs are untouched.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "ansysCfd",
+    "gallery",
+    4,
+    "src"
+   ],
+   "from": "assets/ansys-cfd-agent-orchestration.webp",
+   "value": "assets/ansys-cfd-20261222/task-list.webp"
+  },
+  {
+   "path": [
+    "projectData",
+    "ansysCfd",
+    "gallery",
+    5
+   ],
+   "from": {
+    "src": "assets/ansys-cfd-smooth-cp-validation.webp",
+    "alt": "AI agent report comparing smooth conforming CFD result to the original wrap mesh",
+    "caption": "Conforming Cp validation"
+   },
+   "remove": true
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ansysCfd",
+    "chapters",
+    1,
+    "image"
+   ],
+   "from": 5,
+   "value": 0
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ansysCfd",
+    "chapters",
+    1,
+    "evidence"
+   ],
+   "from": "Meshing comparison record",
+   "value": "Simulation output"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ansysCfd",
+    "chapters",
+    1,
+    "note"
+   ],
+   "from": "The documented conforming-pressure comparison against the earlier wrap approach.",
+   "value": "The original conforming Cp result."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ansysCfd",
+    "chapters",
+    3,
+    "image"
+   ],
+   "from": 0,
+   "value": 3
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ansysCfd",
+    "chapters",
+    3,
+    "note"
+   ],
+   "from": "The original conforming Cp result, with credibility limits retained in the technical record.",
+   "value": "Wall shear stress, with credibility limits retained in the technical record."
+  },
+  {
+   "path": [
+    "caseStudyMedia",
+    "assets/ansys-cfd-agent-orchestration.webp"
+   ],
+   "from": {
+    "kind": "document",
+    "width": 2190,
+    "height": 1374
+   },
+   "remove": true
+  },
+  {
+   "path": [
+    "caseStudyMedia",
+    "assets/ansys-cfd-smooth-cp-validation.webp"
+   ],
+   "from": {
+    "kind": "document",
+    "width": 1262,
+    "height": 1185
+   },
+   "remove": true
+  },
+  {
+   "path": [
+    "caseStudyMedia",
+    "assets/ansys-cfd-20261222/task-list.webp"
+   ],
+   "value": {
+    "kind": "document",
+    "width": 702,
+    "height": 616
+   },
+   "add": true
+  }
+ ]
+}

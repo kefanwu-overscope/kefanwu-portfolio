@@ -1,6 +1,6 @@
 /* One continuous page surface: no model panel, card edge or separate backdrop. */
 :root { --bg:#181818; }
-.case-motion-story { --story-top:77px; position:relative; width:100%; margin:0; background:var(--bg); scroll-margin-top:calc(var(--story-top) - 140px); overflow-anchor:none; }
+.case-motion-story { --story-top:72px; position:relative; width:100%; margin:0; background:var(--bg); scroll-margin-top:calc(var(--story-top) - 135px); overflow-anchor:none; }
 .case-motion-story [hidden] { display:none!important; }
 .case-motion-pin { position:relative; height:calc(100svh - var(--story-top)); min-height:470px; padding:0; isolation:isolate; overflow:clip; }
 .case-motion-story.is-enhanced > .case-motion-pin { position:sticky; top:var(--story-top); }
@@ -33,9 +33,9 @@
 .case-motion-story[data-label-pending=true] .motion-leader { opacity:0; }
 .case-motion-story[data-notes-visible=true][data-anchor-visible=true] .motion-leader { opacity:.8; }
 .case-motion-story.is-free .motion-leader { display:none; }
-.motion-scroll-cue { position:absolute; bottom:72px; left:50%; transform:translateX(-50%); z-index:3; color:#afb4b8; font:11px var(--font-mono); letter-spacing:.06em; transition:opacity 180ms; }
+.motion-scroll-cue { position:absolute; bottom:46px; left:50%; transform:translateX(-50%); z-index:3; color:#afb4b8; font:11px var(--font-mono); letter-spacing:.06em; transition:opacity 180ms; }
 .motion-scroll-cue span { display:block; text-align:center; margin-top:8px; font-size:18px; }
-.case-motion-story[data-notes-visible=true] .motion-scroll-cue,.case-motion-story.is-free .motion-scroll-cue { opacity:0; pointer-events:none; }
+.case-motion-story[data-notes-visible=true] .motion-scroll-cue,.case-motion-story[data-at-start=false] .motion-scroll-cue,.case-motion-story.is-free .motion-scroll-cue { opacity:0; pointer-events:none; }
 .motion-story-footer { position:absolute; z-index:4; left:var(--gutter); right:var(--gutter); bottom:8px; display:flex; gap:25px; align-items:center; justify-content:space-between; padding:0; border:0; }
 /* 44px stage targets; the visible mark stays a short numeral underline. */
 .motion-step-buttons { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,44px); align-items:center; gap:0; margin:0 0 0 -15px; }
@@ -115,6 +115,8 @@
  .case-motion-story.is-free .case-preview-figure { inset:30px 0 206px; }
  .case-motion-story.is-free .case-3d-controls { bottom:-174px; }
 }
+/* Under 700px of window the tallest covers reach the hint's line, so a short landscape window does without it. */
+@media(orientation:landscape) and (max-height:699px) { .motion-scroll-cue { display:none; } }
 @media(prefers-reduced-motion:reduce) {
  .case-motion-story.is-enhanced > .case-motion-pin { position:relative; top:0; }
  .case-motion-story .case-preview-figure,.case-motion-story .motion-notes,.motion-scroll-cue,.motion-leader { transition:none; }

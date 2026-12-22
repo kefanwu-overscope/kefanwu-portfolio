@@ -8,6 +8,8 @@
 // Found in round r2: a card still gliding when the next filter or search change landed, and left out
 // by it, lost its subgrid rows (they were matched from a rect that included the running glide), so
 // its title rode up over its image while it faded. The mid-glide case below covers it.
+// polish-20261222: the studio is on the page exactly once whatever is listed. Three columns and all 16 projects:
+// the tile beside project 16. A filter, a search or fewer columns: its own section. The tile fades with the cards.
 //
 //   node --test tools/hero-tests/home-filter.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
@@ -52,14 +54,18 @@ const grid = (page) => page.evaluate(() => {
   const cards = [...document.querySelectorAll("#project-cards .project-card[data-project]")];
   const shown = (c) => getComputedStyle(c).display !== "none" && c.getBoundingClientRect().height > 0;
   const empty = document.querySelector(".search-empty");
+  const tile = document.querySelector("#project-cards > .studio-tile");
   return {
     label: document.getElementById("filter-status").textContent,
     hidden: cards.filter((c) => c.classList.contains("is-hidden")).map((c) => [c.dataset.project, getComputedStyle(c).display]),
     shown: cards.filter(shown).map((c) => c.dataset.project),
     height: Math.round(document.getElementById("project-cards").getBoundingClientRect().height),
     empty: Boolean(empty && !empty.hidden && getComputedStyle(empty).display !== "none"),
-    leftovers: cards.filter((c) => c.style.position || c.style.display || c.inert).map((c) => c.dataset.project),
-    animating: cards.filter((c) => c.getAnimations().length).length,
+    leftovers: [...cards, tile].filter((c) => c.style.position || c.style.display || c.inert).map((c) => c.dataset.project || c.className),
+    animating: [...cards, tile].filter((c) => c.getAnimations().length).length,
+    studio: [tile, document.getElementById("studio")].filter(shown).map((el) => el.id || el.className),
+    studioLinks: [tile, document.querySelector("#studio a")].filter(shown).map((el) => el.getAttribute("href")),
+    threeColumns: matchMedia("(min-width: 1001px)").matches,
   };
 });
 // Every card the filter leaves out computes display none, the rest are on screen.
@@ -70,6 +76,8 @@ function assertHidden(g, count, label) {
   assert.equal(g.shown.length, count, `${label}: cards on screen ${g.shown.join(",")}`);
   assert.deepEqual(g.leftovers, [], `${label}: inline leave styles left behind`);
   assert.equal(g.animating, 0, `${label}: animations still running`);
+  assert.deepEqual(g.studio, [g.threeColumns && count === 16 ? "studio-tile" : "studio"], `${label}: the studio is on the page once`);
+  assert.deepEqual(g.studioLinks, ["experience.html"], `${label}: and it leads to the studio`);
 }
 
 test("homepage filters and search hide the cards they leave out", { skip: !chromium && "Playwright not found (set PLAYWRIGHT_MODULE)" }, async (t) => {
@@ -89,6 +97,7 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
         const reduced = Boolean(opts.reducedMotion);
         const all = await grid(page);
         assert.equal(all.shown.length, 16, "all 16 cards at first");
+        assertHidden(all, 16, `${name} at first`);
         await page.evaluate(() => document.getElementById("project-cards").scrollIntoView({ block: "start" }));
         await sleep(1000);   // the smooth scroll ends (page positions are compared in any case)
         // Motorsport: vineRobot leaves. Its fade (160 ms) keeps it where it stood and its words do not
@@ -104,17 +113,29 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
             })];
           };
           const before = rel();
+          const tile = document.querySelector(".studio-tile");
+          const place = () => { const b = tile.getBoundingClientRect(); return [b.left + scrollX, b.top + scrollY, b.width, b.height]; };
+          const stood = place(), wide = matchMedia("(min-width: 1001px)").matches;
           document.querySelector("button.filter[data-filter=motorsport]").click();
-          let shift = 0, frames = 0, minOpacity = 1;
+          let shift = 0, frames = 0, minOpacity = 1, tileFrames = 0, tileShift = 0;
           for (let i = 0; i < 6; i += 1) {
             await new Promise((r) => requestAnimationFrame(r));
+            if (getComputedStyle(tile).display !== "none") {
+              tileFrames += 1;
+              place().forEach((v, k) => { tileShift = Math.max(tileShift, Math.abs(v - stood[k])); });
+            }
             if (getComputedStyle(card).display === "none") break;
             frames += 1;
             minOpacity = Math.min(minOpacity, Number(getComputedStyle(card).opacity));
             rel().forEach((v, k) => { shift = Math.max(shift, Math.abs(v - before[k])); });
           }
-          return { shift, frames };
+          return { shift, frames, wide, tileFrames, tileShift };
         });
+        if (reduced || !leave.wide) assert.equal(leave.tileFrames, 0, "no studio tile on screen after the change");
+        else {
+          assert.ok(leave.tileFrames >= 3, `the studio tile fades with the cards (${leave.tileFrames} frames)`);
+          assert.ok(leave.tileShift <= 1, `and stays where it stood (${leave.tileShift.toFixed(1)} px)`);
+        }
         if (reduced) assert.equal(leave.frames, 0, "reduced motion: the card leaves at once");
         else {
           assert.ok(leave.frames >= 3, `the leaving card fades where it stood (${leave.frames} frames)`);
@@ -176,12 +197,15 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
             await new Promise((r) => setTimeout(r, 120));
             const glide = new Map(cards.map((c) => [c, glideY(c)]));
             const before = new Map(cards.map((c) => [c, rel(c)]));
+            // The phone rows (polish-20261222) size their own rows: only a card on the grid's subgrid rows needs them kept.
+            const subgrid = new Set(cards.filter((c) => getComputedStyle(c).gridTemplateRows.startsWith("subgrid")));
             document.querySelector("button.filter[data-filter=motorsport]").click();
             const leaving = cards.filter((c) => c.style.position === "absolute");
             const result = {
               leaving: leaving.length,
               glidingLeavers: leaving.filter((c) => Math.abs(glide.get(c)) > 1).map((c) => c.dataset.project),
-              noRows: leaving.filter((c) => !c.style.gridTemplateRows).map((c) => c.dataset.project),
+              noRows: leaving.filter((c) => subgrid.has(c) && !c.style.gridTemplateRows).map((c) => c.dataset.project),
+              subgrid: subgrid.size,
               shift: 0, titleOverMedia: 0, frames: 0,
             };
             for (let i = 0; i < 30; i += 1) {
@@ -190,8 +214,8 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
               result.frames += 1;
               live.forEach((c) => {
                 rel(c).forEach((v, k) => { result.shift = Math.max(result.shift, Math.abs(v - before.get(c)[k])); });
-                const title = c.querySelector(".project-body h3").getBoundingClientRect();
-                if (title.top < c.querySelector(".card-media").getBoundingClientRect().bottom - 1) result.titleOverMedia += 1;
+                const title = c.querySelector(".project-body h3").getBoundingClientRect(), image = c.querySelector(".card-media").getBoundingClientRect();
+                if (title.top < image.bottom - 1 && title.left < image.right - 1) result.titleOverMedia += 1;
               });
               await new Promise((r) => requestAnimationFrame(r));
             }
@@ -200,6 +224,7 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
           const info = JSON.stringify(mid);
           assert.ok(mid.glidingLeavers.length >= 1, `a card still gliding vertically leaves on the second change ${info}`);
           assert.ok(mid.frames >= 3, `the leaving cards fade where they stood ${info}`);
+          assert.equal(mid.subgrid > 0, opts.viewport.width > 600, `cards share subgrid rows except in the phone rows ${info}`);
           assert.deepEqual(mid.noRows, [], `every leaving card keeps its subgrid rows ${info}`);
           assert.ok(mid.shift <= 1, `the leaving cards' words move ${mid.shift.toFixed(1)} px while they fade ${info}`);
           assert.equal(mid.titleOverMedia, 0, `no leaving card's title rides up over its image ${info}`);

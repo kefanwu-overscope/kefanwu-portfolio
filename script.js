@@ -314,6 +314,13 @@ const realProjectCards = cards.filter((card) => !card.classList.contains("projec
 const filterStatus = document.getElementById("filter-status");
 const projectSearch = document.getElementById("project-search");
 const searchEmpty = document.querySelector(".search-empty");
+// The studio fills the two cells beside project 16 at three-column widths, only while every project is listed
+// and the search is empty; its own section takes over otherwise (home-20261120.css). It is not a card: it is
+// not counted or searched, it only fades with the cards that leave and enter.
+const studioTile = document.querySelector(".studio-tile");
+const studioSection = document.getElementById("studio");
+const threeColumns = window.matchMedia("(min-width: 1001px)");
+const gridItems = () => (studioTile && threeColumns.matches ? [...cards, studioTile] : cards);
 
 // Filter motion (FLIP): cards that stay glide from where they were to their new places (a card
 // that would travel more than 0.8 of a screen fades in at its new place instead of whooshing
@@ -332,7 +339,7 @@ const ENTER_MS = 240;
 const ENTER_DELAY = 80;
 const JUMP_FADE_MS = 200;   // a long jump (> 0.8 screens) fades in at its new place
 const JUMP_SCREENS = 0.8;
-const LEAVE_STYLE = ["position", "left", "top", "width", "height", "margin", "display", "box-sizing", "pointer-events", "grid-template-rows"];
+const LEAVE_STYLE = ["position", "left", "top", "width", "height", "margin", "display", "box-sizing", "pointer-events", "grid-template-rows", "grid-column"];
 const flipSupported = Boolean(projectGrid && Element.prototype.animate && window.CSS?.supports?.("translate", "1px 1px"))
   && !/[?&]cards=static(&|$)/.test(location.search);
 const flipping = new Map(); // card -> { anims, leaving }
@@ -401,7 +408,7 @@ function subgridRows(card) {
 // First: where every shown card (or card still fading out) is on screen right now.
 function flipFirst() {
   const first = new Map();
-  cards.forEach((card) => {
+  gridItems().forEach((card) => {
     const motion = flipping.get(card);
     if (card.classList.contains("is-hidden") && !motion?.leaving) return;
     first.set(card, {
@@ -417,7 +424,7 @@ function flipPlay(first) {
   const leaving = [];
   const staying = [];   // shown before and after (including a card that was still fading out)
   const entering = [];  // newly shown: fades in where it lands
-  cards.forEach((card) => {
+  gridItems().forEach((card) => {
     const shown = !card.classList.contains("is-hidden");
     const before = first.get(card);
     if (shown && before) staying.push([card, before]);
@@ -435,6 +442,7 @@ function flipPlay(first) {
         position: "absolute", left: `${rect.left - left}px`, top: `${rect.top - top}px`,
         width: `${rect.width}px`, height: `${rect.height}px`, margin: "0",
         display: "grid", boxSizing: "border-box", pointerEvents: "none",
+        gridColumn: "auto",   // the studio tile's own columns would be its containing block
       });
       if (rows) card.style.gridTemplateRows = rows;
       card.inert = true;
@@ -487,7 +495,7 @@ function applyProjectFilter(button) {
     item.setAttribute("aria-pressed", isActive ? "true" : "false");
   });
   cards.forEach((card) => {
-    // The studio tile stays visible under every filter.
+    // (A .project-card--studio card, not used since the studio section, would stay under every filter.)
     const categoryMatch = filter === "all"
       || card.classList.contains("project-card--studio")
       || (card.dataset.category || "").split(/\s+/).includes(filter);
@@ -496,11 +504,14 @@ function applyProjectFilter(button) {
     card.classList.toggle("is-hidden", !show);
     if (!show) window.cardExplosions?.reset(card, true);
   });
+  const narrowed = filter !== "all" || Boolean(query);
+  studioTile?.classList.toggle("is-hidden", narrowed);
+  studioSection?.classList.toggle("is-shown", narrowed);
   const shown = realProjectCards.filter((card) => !card.classList.contains("is-hidden")).length;
   if (filterStatus) {
     filterStatus.textContent = `Showing ${shown} of ${realProjectCards.length} projects`;
     // Visible only while a category or search narrows the grid; always announced.
-    filterStatus.classList.toggle("is-idle", filter === "all" && !query);
+    filterStatus.classList.toggle("is-idle", !narrowed);
   }
   if (searchEmpty) searchEmpty.hidden = shown !== 0;
   if (first) flipPlay(first);

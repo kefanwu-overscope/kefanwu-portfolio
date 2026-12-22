@@ -18,11 +18,12 @@
   --line: #33363b;
   --accent: #9acaff;
   --gutter: 56px;
-  --header-height: 77px;
+  --header-height: 72px;
   --font-mono: "IBM Plex Mono", monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 140px; scrollbar-gutter: stable; }
+/* An anchor lands 12px under the sticky header and the chapter bar: 72 + 51 + 12 (phones: 57 + 49 + 10). */
+html { scroll-behavior: smooth; scroll-padding-top: 135px; scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 "Inter", "Inter Fallback", sans-serif; -webkit-font-smoothing: antialiased; }
 body.lightbox-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
@@ -44,16 +45,26 @@ h3 { font-size: 23px; letter-spacing: -.02em; }
 .skip-link { position: fixed; z-index: 20; top: 12px; left: var(--gutter); padding: 12px 18px; background: var(--ink); color: var(--bg); transform: translateY(-170%); }
 .skip-link:focus { transform: none; }
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
-.site-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; min-height: 76px; }
-.wordmark { display: inline-flex; align-items: center; gap: 12px; font-family: "Inter", sans-serif; font-size: 12px; font-weight: 600; line-height: 1; padding-block: 8px; }
-.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 2px; background: var(--ink); color: var(--bg); font-size: 11px; letter-spacing: -.05em; }
+.site-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; min-height: calc(var(--header-height) - 1px); }
+/* The homepage's name and square ink mark (site-tokens-20261120.css .brand, home-20261120.css .kw-rh .brand),
+   at the same size and height. The header stands on this page's own column (.wrap), so the mark sits on the
+   titles' left edge and Resume on the figures' right edge, as each homepage section does under its header. */
+.wordmark { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #111316; font: 600 16px/20px "Inter", "Inter Fallback", sans-serif; }
+.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; background: #111316; color: #fff; font: 600 13px/1 "Inter Tight", "Inter Tight Fallback", sans-serif; letter-spacing: .01em; }
 .nav-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
-.nav-back, .nav-studio { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 9px 16px; border: 1px solid #6c9bc9; border-radius: 4px; background: #203449; color: #d6eaff; font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; transition: background .18s, border-color .18s; }
+.nav-back, .nav-studio { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 9px 16px; border: 1px solid #6c9bc9; background: #203449; color: #d6eaff; font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; transition: background .18s, border-color .18s; }
 .nav-back > span[aria-hidden] { font-size: 20px; line-height: 1; }
 .nav-back:hover, .nav-studio:hover { background: #2c4865; border-color: var(--accent); }
 .site-header [hidden] { display: none !important; }
 .nav-links { display: flex; align-items: center; gap: clamp(22px, 3vw, 44px); font-size: 12px; }
 .nav-links a { padding-block: 12px; }
+/* Wide header: the homepage's link type, on the two buttons too. */
+@media (min-width: 701px) {
+  .nav-links { color: #30383f; font: 500 15px/20px "Inter", "Inter Fallback", sans-serif; }
+  .nav-back, .nav-studio { font-size: 14px; font-weight: 500; }
+}
+/* A tour's first screen (its title, stage, captions and controls) was laid out under a 77px header and keeps that place. */
+@media (min-width: 701px) { .case-tour-first { --header-height: 77px; padding-top: 5px; } }
 .nav-links a:hover, .site-footer a:hover { color: var(--accent); }
 .case-hero { padding-top: clamp(32px, 4.5vw, 64px); }
 .hero-kicker { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-bottom: 25px; }
@@ -108,7 +119,8 @@ h3 { font-size: 23px; letter-spacing: -.02em; }
 .chapter.chapter-text-only { grid-template-columns: 1fr; }
 .chapter-text-only .chapter-copy { max-width: 760px; }
 .chapter-nav { position: sticky; top: var(--header-height); z-index: 9; border-block: 1px solid var(--line); background: var(--bg); }
-.chapter-nav-inner { --fade-start: 0px; --fade-end: 0px; display: flex; gap: clamp(20px, 3.5vw, 55px); align-items: center; overflow-x: auto; scrollbar-width: none;
+/* The gaps close first on a narrower window, so a small laptop still shows (or clearly starts) the last chapter. */
+.chapter-nav-inner { --fade-start: 0px; --fade-end: 0px; display: flex; gap: clamp(22px, 8vw - 60px, 55px); align-items: center; overflow-x: auto; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
   mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent); }
 /* Keyboard focus scrolls a link clear of the edge fades. */
@@ -225,20 +237,24 @@ h3 { font-size: 23px; letter-spacing: -.02em; }
 .bom-table td:last-child { padding-right: 0; min-width: 105px; color: var(--muted); font-size: 12px; }
 .bom-table strong { font-weight: 500; }
 .bom-table td span { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
-.next-section { background: #1a1c20; padding-block: clamp(44px, 6vw, 84px); }
-.next-inner { display: grid; grid-template-columns: 1.5fr 1fr; gap: 45px; align-items: center; }
-.next-primary { min-width: 0; }
-.next-link { display: block; min-width: 0; }
+/* The next project: its cover beside its name, one link; below a rule, the contact links on their own line, then the studio. */
+.next-section { border-block: 1px solid var(--line); padding-block: clamp(24px, 3vw, 44px) 30px; }
+.next-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 45px; align-items: center; min-width: 0; }
+.next-copy { min-width: 0; }
 .next-link .eyebrow { display: block; margin-bottom: 18px; }
-.next-title { display: flex; align-items: center; justify-content: space-between; gap: 18px; font-family: "Inter Tight", sans-serif; font-size: clamp(35px, 4.3vw, 64px); line-height: 1.1; letter-spacing: -.01em; }
+/* A cover is the project's frame 0, 3:2 on white, so it has no edge of its own; the box holds its place until it loads.
+   A short window gets a smaller box, so the whole block fits under the header and the chapter bar. A cover whose
+   model stands small and low in its frame (nextFrame in case-study.js) is drawn larger and centred: only white is cut. */
+.next-cover { display: block; justify-self: end; width: min(100%, 620px, max(330px, 150svh - 540px)); aspect-ratio: 3 / 2; overflow: hidden; }
+.next-cover img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--next-zoom, 1)) translate(var(--next-x, 0%), var(--next-y, 0%)); }
+.next-title { display: block; font-family: "Inter Tight", sans-serif; font-size: clamp(35px, 4.3vw, 64px); line-height: 1.1; letter-spacing: -.01em; transition: color .2s; }
 .next-title .next-name { min-width: 0; text-wrap: pretty; }
-.next-title .next-arrow { flex-shrink: 0; transition: transform .2s; font-family: "Inter", sans-serif; font-weight: 400; font-size: 36px; color: var(--accent); }
-.next-link:hover .next-title .next-arrow { transform: translateX(6px); }
-.case-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 26px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.next-link:hover .next-title { color: var(--accent); }
+.case-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: clamp(20px, 2.4vw, 34px); padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.4; }
 .case-contact a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border-bottom: 1px solid #606874; color: var(--ink); }
 .case-contact a:hover { color: var(--accent); }
-.studio-invitation { padding-left: 40px; border-left: 1px solid #41454c; }
-.studio-invitation p { font-size: 14px; color: var(--muted); margin-block: 10px 18px; max-width: 33ch; }
+.studio-invitation { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 10px 28px; padding-top: 22px; }
+.studio-invitation p { font-size: 14px; color: var(--muted); }
 /* The studio is a same-tab page: a plain arrow, not the external-link mark. */
 .studio-invitation .text-link > span[aria-hidden="true"] { font-size: 0; }
 .studio-invitation .text-link > span[aria-hidden="true"]::after { content: "\2192"; font-size: 13px; }
@@ -310,14 +326,13 @@ h3 { font-size: 23px; letter-spacing: -.02em; }
   .chapter-copy h2 { font-size: 36px; }
   .chapter-copy > p:not(.eyebrow) { font-size: 17px; max-width: 65ch; }
   .chapter-figure { justify-self: start; }
-  .next-inner { grid-template-columns: 1.25fr 1fr; gap: 30px; }
+  .next-link { gap: 30px; }
 }
 @media (max-width: 700px) {
   /* One 56px header row: wordmark, the way back, and the résumé. */
   :root { --gutter: 22px; --header-height: 57px; }
   html { scroll-padding-top: 116px; }
   .site-nav { gap: 12px; min-height: 56px; padding-block: 6px; }
-  .wordmark { padding-block: 7px; }
   .brand-name { display: none; }
   .nav-actions { gap: 8px; }
   .nav-back, .nav-studio { gap: 7px; padding: 8px 12px; text-transform: capitalize; }
@@ -374,12 +389,13 @@ h3 { font-size: 23px; letter-spacing: -.02em; }
   .gallery-item .image-affordance { width: 28px; height: 28px; bottom: 8px; right: 8px; font-size: 18px; }
   .record-layout { grid-template-columns: 1fr; gap: 34px; }
   .record-intro { font-size: 16px; }
-  .next-inner { grid-template-columns: 1fr; gap: 35px; }
+  .next-link { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .next-link .eyebrow { margin-bottom: 12px; }
   .next-title { font-size: 43px; }
   /* Underlined links separate themselves when the line wraps on a phone. */
-  .case-contact { gap: 0 22px; margin-top: 20px; font-size: 14px; }
+  .case-contact { gap: 0 clamp(14px, 4.4vw, 22px); margin-top: 12px; font-size: 14px; }
   .case-contact > span { display: none; }
-  .studio-invitation { border-left: 0; border-top: 1px solid #41454c; padding-left: 0; padding-top: 30px; }
+  .studio-invitation { grid-template-columns: minmax(0, 1fr); justify-items: start; padding-top: 30px; }
   .site-footer { display: block; padding-block: 25px; }
   .site-footer > span { display: block; font-size: 11px; }
   .lightbox { width: 100%; height: 100dvh; padding: 12px 16px; border: 0; }

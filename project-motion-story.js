@@ -58,6 +58,8 @@ export function portraitFit({ footprint, width, height, aspect = 1.5, pixelRatio
   const round = value => Math.round(value * 100) / 100;
   return { scale: Math.round(scale * 1e4) / 1e4, x: round(width / 2 - scale * centerX), y: round(boxTop + scale * boxHeight / 2 - scale * centerY) };
 }
+// The first stage's note appears once the pose has moved this far (the share of the whole timeline).
+const FIRST_NOTE = .018;
 // Phones keep only the project name in the story heading. The slash and mode
 // label share one wrapper so the stylesheet can drop them without parsing text.
 function wrapHeadingMode(eyebrow) {
@@ -364,7 +366,8 @@ export function attachMotionStory(story) {
     output.value = `${percent}%`; output.textContent = `${percent}%`;
     range.setAttribute('aria-valuetext', `${percent} percent — ${step.title}`);
     story.dataset.shownProgress = shown.toFixed(4);
-    const notesVisible = annotationRequested || reduced.matches || !pinned || (shown > .018 && shown < .995);
+    reflectStart();
+    const notesVisible = annotationRequested || reduced.matches || !pinned || (shown > FIRST_NOTE && shown < .995);
     const appearing = notesVisible && story.dataset.notesVisible !== 'true';
     if (appearing) entrancePending = true;
     // Notes leaving at either end of the story take their leader back with them.
@@ -383,7 +386,11 @@ export function attachMotionStory(story) {
     range.value = String(Math.round(target * 1000));
     range.style.setProperty('--motion-progress', `${target * 100}%`);
     story.dataset.scrollProgress = target.toFixed(4);
+    reflectStart();
   }
+  // "Scroll to explore" speaks only before the first stage: neither the page's position nor the pose on screen
+  // (which follows it, or waits for its frames) has left the start. The notes also hide at the end, the hint must not return there.
+  function reflectStart() { story.dataset.atStart = String(target <= FIRST_NOTE && shown <= FIRST_NOTE); }
   function emit(progress, immediate = false) {
     if (!active()) return;
     if (!immediate && Math.abs(progress - sent) < .00005) return;
@@ -415,7 +422,7 @@ export function attachMotionStory(story) {
     target = progressFromScroll(window.scrollY, start, travel); reflectTarget(); schedule();
   }
   function measure({ sync = true } = {}) {
-    const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height || 77;
+    const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height || 72;
     const top = headerHeight;
     story.style.setProperty('--story-top', `${top}px`);
     travel = storyTravel(notes.steps.length, innerWidth, innerHeight);

@@ -199,21 +199,31 @@
   // streamed animation. The catalog may refine the poster afterwards.
   // AURA, the recoloured scanner and the matte-steel steering (steel-20261216)
   // use their own dated derivative sets, which carry all four widths.
-  const coverDirectory = key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-steel-20261216/' : 'assets/editorial/white-20261011/';
-  const cover = { ...editorial.cover,
-    src: `${coverDirectory}${key}-wide-1800.webp`,
-    // The 1200w step was added later under its own dated directory.
-    srcset: [480, 960, 1200, 1800].map(width => `${width === 1200 && key !== 'aura' && key !== 'scanner' && key !== 'steering' ? 'assets/editorial/white-20261022/' : coverDirectory}${key}-wide-${width}.webp ${width}w`).join(', '),
+  // The page's own cover and the next project's, at the foot of the page, come from the same files.
+  const coverFiles = (key) => {
+    const coverDirectory = key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-steel-20261216/' : 'assets/editorial/white-20261011/';
+    return {
+      src: `${coverDirectory}${key}-wide-1800.webp`,
+      // The 1200w step was added later under its own dated directory.
+      srcset: [480, 960, 1200, 1800].map(width => `${width === 1200 && key !== 'aura' && key !== 'scanner' && key !== 'steering' ? 'assets/editorial/white-20261022/' : coverDirectory}${key}-wide-${width}.webp ${width}w`).join(', '),
+    };
   };
+  const cover = { ...editorial.cover, ...coverFiles(key) };
+  const nextCover = coverFiles(nextKey);
+  // Two covers hold their model small and low in the frame. Beside the next project's name they are drawn larger
+  // and centred, to stand among the others: [zoom, centre x, centre y] of the picture, measured from the files.
+  const nextFrame = { aura: [1.45, .5, .592], education: [1.7, .513, .724] }[nextKey];
+  const nextZoom = nextFrame ? nextFrame[0] : 1;
+  const nextStyle = nextFrame ? ` style="--next-zoom:${nextZoom};--next-x:${(50 - nextFrame[1] * 100).toFixed(1)}%;--next-y:${(50 - nextFrame[2] * 100).toFixed(1)}%"` : '';
   // The cover's sizes are the width it is drawn at (sharp-20261214), so srcset picks a file at least as
   // wide as the screen's pixels: a portrait screen (at most 4:5) magnifies a story stage up to 1.5x
   // (project-motion-story.js portraitFit) and a tour stage up to 1.6x (tourHomeFit below); a landscape
-  // story contains the 3:2 cover in a stage 100svh minus about 155 px tall, 470 px at least. They were
+  // story contains the 3:2 cover in a stage 100svh minus about 150 px tall, 470 px at least. They were
   // "(max-width: 700px) 100vw, min(100vw, 1440px)": a 390 px DPR 3 phone took the 1200w file for a cover
   // drawn 1755 device px wide, and a DPR 1 desktop the 1800w file for 1118 px. The head preload of both
   // detail pages writes the same values (one request).
   const coverSizes = tourKey ? '(max-aspect-ratio: 4/5) 160vw, min(100vw, 1440px)'
-    : '(max-aspect-ratio: 4/5) 150vw, (max-height: 547px) min(100vw, 588px), min(100vw, calc(150vh - 232px))';
+    : '(max-aspect-ratio: 4/5) 150vw, (max-height: 542px) min(100vw, 588px), min(100vw, calc(150vh - 225px))';
   async function resolveCover() {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3000);
@@ -503,7 +513,7 @@
     </section>`).join('')}</div>
     ${requirementsReview()}
     <section class="evidence-section wrap" id="evidence" aria-labelledby="evidence-title">
-      <div class="section-heading"><div><p class="eyebrow">The project images</p><h2 id="evidence-title">A closer look.</h2></div><p>${archive.length ? `${archive.length} more image${archive.length === 1 ? '' : 's'}. Open any to browse all ${gallery.length}.` : `${gallery.length === 1 ? 'The project image appears' : `All ${gallery.length} project images appear`} in the chapters above. Open any to browse the complete set.`}</p></div>
+      <div class="section-heading"><div><p class="eyebrow">The project images</p><h2 id="evidence-title">A closer look.</h2></div><p>${archive.length ? `${archive.length} more image${archive.length === 1 ? '. Open it' : 's. Open any'} to browse all ${gallery.length}.` : `${gallery.length === 1 ? 'The project image appears' : `All ${gallery.length} project images appear`} in the chapters above. Open any to browse the complete set.`}</p></div>
       ${archive.length ? `<div class="gallery-grid">${archive.map(({ image, index }) => `<figure class="gallery-item ${mediaClass(image)}"${mediaStyle(image)}>${imageButton(image, index)}<figcaption><span class="mono">${number(index + 1)}</span><span>${escape(image.caption || image.alt)}</span></figcaption></figure>`).join('')}</div>` : gallery.length ? `<button type="button" class="text-link gallery-browse" data-image="0">Browse ${gallery.length === 1 ? 'the image' : `all ${imageCount(gallery.length)}`}</button>` : ''}
     </section>
     ${billOfMaterials()}
@@ -515,10 +525,11 @@
       </div>
     </section>
     <section class="next-section" aria-label="Continue exploring"><div class="next-inner wrap">
-      <div class="next-primary">
-        <a class="next-link" href="${casePage}?project=${encodeURIComponent(nextKey)}"><span class="eyebrow">Next case / ${escape(next.number)}</span><span class="next-title"><span class="next-name">${escape(next.title)}</span></span></a>
-        <p class="case-contact"><a href="mailto:kwu@olin.edu">kwu@olin.edu</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kefan-wu-olin/" target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><span aria-hidden="true">·</span><a href="${escape(resumeHref)}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a></p>
-      </div>
+      <a class="next-link" href="${casePage}?project=${encodeURIComponent(nextKey)}">
+        <span class="next-copy"><span class="eyebrow">Next case / ${escape(next.number)}</span><span class="next-title"><span class="next-name">${escape(next.title)}</span></span></span>
+        <span class="next-cover"${nextStyle}><img src="${escape(nextCover.src)}" srcset="${escape(nextCover.srcset)}" sizes="(max-width: 700px) calc(${nextZoom} * (100vw - 44px)), calc(${nextZoom} * min(44vw, 620px))" width="1800" height="1200" alt="" loading="lazy" decoding="async"></span>
+      </a>
+      <p class="case-contact"><a href="mailto:kwu@olin.edu">kwu@olin.edu</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kefan-wu-olin/" target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><span aria-hidden="true">·</span><a href="${escape(resumeHref)}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a></p>
       <div class="studio-invitation"><h3>${studioMode ? 'Explore the studio.' : 'Explore the hardware.'}</h3><p>${inStudioFrame ? 'Return to the room to explore more engineering projects.' : studioMode || project.noStudio ? 'Browse more projects in the interactive engineering studio.' : 'Rotate the model and control its motion in the interactive studio.'}</p><a class="text-link" href="${studioURL}">${studioLabel} 3D Studio <span aria-hidden="true">→</span></a></div>
     </div></section>
   </article>`;
@@ -634,6 +645,8 @@
   root.addEventListener('error', (event) => {
     if (!(event.target instanceof HTMLImageElement)) return;
     if (event.target.closest('.case-animation-host')) return;
+    // The next project's cover is decoration inside a link that names it: without it, the name stands alone.
+    if (event.target.closest('.next-cover')) { event.target.closest('.next-cover').remove(); return; }
     const fallback = document.createElement('span');
     fallback.className = 'image-unavailable';
     fallback.textContent = 'Image preview unavailable. Open original.';

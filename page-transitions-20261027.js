@@ -149,7 +149,10 @@
     const IMAGE_MS = 600;          // longest a morph keeps its stand-in for an image still decoding
     const STAGE_PX = 96, STAGE_ENTER = 0.5, CARD_LEAVE = 0.25, CARD_RETURN = 0.5, PORTRAIT = 0.8;
     const STAGE_WINDOW = 1040;     // shorter than this, no project's stage can land half on screen
-    const landscape = () => innerWidth / innerHeight > PORTRAIT;
+    // Up to 600px the homepage's cards are rows with their own square crop (home-20261120.css, polish-20261222):
+    // the stage would land beside the model and cross the row's words, so those windows crossfade as well.
+    const ROWS = 600;
+    const landscape = () => innerWidth > ROWS && innerWidth / innerHeight > PORTRAIT;
     const quiet = (vt) => { [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => { if (p) p.catch(() => {}); }); };
 
     let named = null;

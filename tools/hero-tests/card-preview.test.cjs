@@ -725,10 +725,13 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
         await cancels(page);
         await resetLog(page);
         const c = await card(page, key);
+        // On the picture, clear of its slider (polish-20261222: the phone rows' pictures are smaller).
+        const y = await page.evaluate(([k, wanted]) => Math.min(wanted, document.querySelector(`.project-card[data-project="${k}"] .card-explode-controls`).getBoundingClientRect().top - 8), [key, c.y + 60]);
+        assert.ok(y > c.y, `rest ${rest} ms: the swipe starts on the picture, above the slider`);
         const y0 = await page.evaluate(() => scrollY);
-        await touch(cdp, "touchStart", c.x, c.y + 60);
+        await touch(cdp, "touchStart", c.x, y);
         if (rest) await sleep(rest);
-        for (let i = 1; i <= 12; i += 1) { await sleep(16); await touch(cdp, "touchMove", c.x, c.y + 60 - i * 20); }
+        for (let i = 1; i <= 12; i += 1) { await sleep(16); await touch(cdp, "touchMove", c.x, y - i * 20); }
         await touch(cdp, "touchEnd");
         await settleScroll(page);
         const y1 = await page.evaluate(() => scrollY);

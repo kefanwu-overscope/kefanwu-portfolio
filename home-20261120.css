@@ -232,6 +232,8 @@
 .white-home .project-meta > .meta-sep { display: none; }
 .white-home .project-body p.project-sub { grid-row: 3; margin: 12px 0 0; max-width: 40ch; color: var(--kw-text); font: 400 16px/24px var(--kw-f-text); }
 .white-home .project-status { grid-row: 4; margin: 12px 0 0; }
+/* In a sentence: Inter's tabular figures also widen the hyphen ("2,206-point"). */
+.white-home .project-body .fig { white-space: nowrap; font-variant-numeric: normal; }
 .white-home .project-card .card-open {
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: transparent;
   transition: text-decoration-color var(--kw-t-micro) var(--kw-ease-fade);
@@ -309,6 +311,25 @@
 .white-home .studio-entry-preview { grid-column: 6 / -1; aspect-ratio: 16 / 9; min-height: 0; background: #15171c; }
 .white-home .studio-entry-preview img,
 .white-home .studio-entry-link:hover .studio-entry-preview img { transform: none; transition: none; }
+
+/* The studio at the end of the catalogue (index.html .studio-tile, polish-20261222): from three columns up the
+   16 cards leave two cells empty beside the last one, and the studio's picture, heading and button fill them
+   instead of a section of its own. Only while all 16 projects are listed and the search is empty: script.js
+   gives the tile .is-hidden and the section .is-shown otherwise, so one of the two is always on the page. It is
+   not a card (no number, not counted, not searched); it fades with the cards when a filter changes. */
+.white-home .studio-tile { display: none; }
+@media (min-width: 1001px) {
+  .white-home .studio-entry:not(.is-shown) { display: none; }
+  .white-home .studio-tile {
+    display: grid; grid-column: 2 / -1; grid-row: span 5; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; align-items: center; gap: 20px 28px;
+    position: relative; padding-bottom: 48px; color: var(--kw-ink);
+  }
+  .white-home .studio-tile.is-hidden { display: none; }
+  .white-home .studio-tile-preview { position: relative; grid-column: 1 / -1; align-self: stretch; overflow: hidden; background: #15171c; }
+  .white-home .studio-tile-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  .white-home .studio-tile h2 { margin: 0; color: var(--kw-ink); font: 600 32px/40px var(--kw-f-display); letter-spacing: -.02em; }
+  .white-home .studio-tile:hover .studio-entry-cta { background: var(--kw-ink); color: #fff; }
+}
 
 /* ============ How I work ============ */
 .white-home .approach { padding-block: 0 112px; }
@@ -419,10 +440,12 @@
   .white-home .archive-tools { flex-wrap: wrap; }
   .white-home .project-search { flex: 1 1 100%; }
   .white-home .project-search input { width: 100%; }
-  .white-home .kw-section-head h2 { font-size: 64px; line-height: 64px; }
+  .white-home .kw-section-head h2,
+  .white-home .section-head.kw-section-head h2 { font-size: 64px; line-height: 64px; }
 }
 @media (max-width: 900px) {
-  .white-home .kw-section-head h2 { font-size: 56px; line-height: 56px; }
+  .white-home .kw-section-head h2,
+  .white-home .section-head.kw-section-head h2 { font-size: 56px; line-height: 56px; }
   .white-home .leadership-copy h2 { font-size: 36px; line-height: 40px; }
   .white-home .method-evidence,
   .white-home .method-grid { gap: 24px; }
@@ -486,7 +509,8 @@
   .white-home .work-archive { padding-block: 72px 48px; }
   .white-home .kw-section-head { margin-bottom: 32px; }
   .white-home .kw-section-head .kw-opener { margin-bottom: 32px; }
-  .white-home .kw-section-head h2 { font-size: 44px; line-height: 44px; letter-spacing: -.03em; }
+  .white-home .kw-section-head h2,
+  .white-home .section-head.kw-section-head h2 { font-size: 44px; line-height: 44px; letter-spacing: -.03em; }
   .white-home .archive-tools { display: block; margin-bottom: 32px; border-bottom: 0; }
   .white-home .filter-bar {
     flex-wrap: nowrap; gap: 0 22px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--kw-hair);
@@ -553,11 +577,93 @@
   .white-home .hero-actions { gap: 12px 16px; }
   .white-home .hero-actions .studio-secondary { padding-inline: 14px; gap: 12px; font-size: 15px; }
   .white-home .hero-actions .text-link { font-size: 15px; }
-  .white-home .kw-section-head h2 { font-size: 40px; line-height: 40px; }
+  .white-home .kw-section-head h2,
+  .white-home .section-head.kw-section-head h2 { font-size: 40px; line-height: 40px; }
   .white-home .contact h2 { font-size: 48px; line-height: 46px; }
   .white-home .contact-rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 14px; }
   .white-home .contact-email,
   .white-home .contact .contact-email { font-size: 26px; line-height: 32px; }
+}
+
+/* ============ phones: the projects as compact rows (polish-20261222) ============ */
+/* One column of full-width cards showed about two projects a screen; here a row is a square picture at the
+   left (its number in the corner, on the title's line) and the words at the right, about four a screen at
+   390x844. The picture stands on the row's rule, and that stretch of the rule is the card's slider: a 44px
+   target across the rule, 22px of it over the picture's foot and 22px over the next row's empty top.
+   One crop: a model fills a fifth to a half of its 3:2 cover, too little for a square this size, so each card
+   enlarges the whole 3:2 plate (--zoom, in picture widths) about its model's centre (--cx, --cy) and
+   .card-media cuts it square. The cover, the line drawing and the moving frames are all laid on that same
+   plate, so they stay registered and the drawing's wipe keeps its 640:427 geometry. The values come from
+   every frame of each card's pass (white-20261216 manifest): no pose is cut. Only the CFD card runs past its
+   square, on purpose: the plane is fitted and its streamlines fade out at the sides. */
+@media (max-width: 600px) {
+  .white-home .project-grid { --pic: min(35vw, 168px); isolation: isolate; }
+  .white-home .project-card:not(.project-card--studio) {
+    position: relative; grid-row: auto; grid-template: auto / var(--pic) minmax(0, 1fr); column-gap: 16px; align-items: end;
+    padding: 24px 0 0; overflow: visible; isolation: auto;   /* the slider's lower half lies over the next row */
+  }
+  .white-home .project-card:not(.project-card--studio)::before { position: absolute; inset: auto 0 0; grid-area: auto; }
+  .white-home .project-card .card-no { position: absolute; top: 24px; left: 0; z-index: 3; grid-area: auto; padding: 0; line-height: 26px; }
+  .white-home .project-card .card-media { grid-area: 1 / 1; width: var(--pic); height: calc(var(--pic) + 22px); margin-bottom: -22px; aspect-ratio: auto; background: none; }
+  .white-home .project-card .card-media > img,
+  .white-home .project-card .card-media > img.card-draw-lines,
+  .white-home .project-card .card-explode-stage {
+    position: absolute; inset: calc(var(--pic) * (.5 - var(--zoom) * var(--cy) * 427 / 640)) auto auto calc(var(--pic) * (.5 - var(--zoom) * var(--cx)));
+    width: calc(var(--pic) * var(--zoom)); height: auto; max-width: none; aspect-ratio: 640 / 427;
+    /* the plate's white foot ends at the rule: nothing of it over the rule or the focus ring */
+    clip-path: inset(0 0 max(0px, calc(var(--pic) * (var(--zoom) * (1 - var(--cy)) * 427 / 640 - .5))) 0);
+  }
+  .white-home .project-card .card-media > .card-draw-veil { inset: 0 0 22px; height: auto; }
+  /* The preview's name stays the slider's accessible name; there is no room for it over the model. */
+  .white-home .card-explode-label { display: none; }
+  .white-home .project-card .card-explode-controls,
+  .white-home .project-card:is([data-explode-mode="assembling"], [data-explode-mode="flow"]) .card-explode-controls { right: 0; left: 0; width: auto; min-width: 0; min-height: 44px; }
+  .white-home .card-explode-controls input { min-height: 44px; transform: translateY(-.5px); }
+  /* The row's rule is the slider's track: one 1px line across the row, inked behind the dot while the card plays. */
+  .white-home .card-explode-controls input::-webkit-slider-runnable-track {
+    height: 1px; border-radius: 0; background: linear-gradient(to right, #6b7782 0 var(--explode-progress, 0%), #0000 var(--explode-progress, 0%) 100%);
+  }
+  .white-home .card-explode-controls input::-webkit-slider-thumb { margin-top: -3.5px; }
+  .white-home .card-explode-controls input::-moz-range-track { height: 1px; background: none; }
+  .white-home .card-explode-controls input::-moz-range-progress { height: 1px; border-radius: 0; }
+  .white-home .project-card:not(.project-card--studio) .project-body { display: block; grid-area: 1 / 2; align-self: start; padding: 0 0 16px; }
+  .white-home .project-body h3 { font-size: 20px; line-height: 26px; }
+  .white-home .project-body .project-meta { margin-top: 2px; line-height: 19px; }
+  .white-home .project-body p.project-sub { display: block; min-height: 0; margin-top: 8px; line-height: 22px; }
+  .white-home .project-status { margin-top: 8px; }
+  .white-home .project-download-text { padding-block: 13px; margin-block: -13px; }
+  .white-home .project-card[data-project="ansysCfd"] :is(.card-explode-poster, .card-media > img, .card-explode-stage) {
+    -webkit-mask-image: linear-gradient(90deg, #0000 11.7%, #000 17.7%, #000 71.1%, #0000 77.1%); mask-image: linear-gradient(90deg, #0000 11.7%, #000 17.7%, #000 71.1%, #0000 77.1%);
+  }
+  .white-home .project-card[data-project="steering"] { --zoom: 1.85; --cx: 0.495; --cy: 0.473; }
+  .white-home .project-card[data-project="vineRobot"] { --zoom: 2.07; --cx: 0.452; --cy: 0.500; }
+  .white-home .project-card[data-project="brakeSim"] { --zoom: 1.52; --cx: 0.500; --cy: 0.498; }
+  .white-home .project-card[data-project="scanner"] { --zoom: 1.61; --cx: 0.498; --cy: 0.500; }
+  .white-home .project-card[data-project="javelin"] { --zoom: 2.11; --cx: 0.489; --cy: 0.500; }
+  .white-home .project-card[data-project="materialTest"] { --zoom: 1.65; --cx: 0.500; --cy: 0.501; }
+  .white-home .project-card[data-project="aura"] { --zoom: 1.69; --cx: 0.500; --cy: 0.500; }
+  .white-home .project-card[data-project="carbonSeat"] { --zoom: 2.11; --cx: 0.484; --cy: 0.500; }
+  .white-home .project-card[data-project="seat"] { --zoom: 1.69; --cx: 0.534; --cy: 0.515; }
+  .white-home .project-card[data-project="ansysCfd"] { --zoom: 1.53; --cx: 0.444; --cy: 0.512; }
+  .white-home .project-card[data-project="pool"] { --zoom: 1.73; --cx: 0.500; --cy: 0.500; }
+  .white-home .project-card[data-project="lineFollower"] { --zoom: 1.34; --cx: 0.502; --cy: 0.500; }
+  .white-home .project-card[data-project="formlabs"] { --zoom: 1.50; --cx: 0.500; --cy: 0.500; }
+  .white-home .project-card[data-project="telecaster"] { --zoom: 1.65; --cx: 0.498; --cy: 0.504; }
+  .white-home .project-card[data-project="education"] { --zoom: 1.59; --cx: 0.500; --cy: 0.506; }
+  .white-home .project-card[data-project="ftc"] { --zoom: 1.91; --cx: 0.500; --cy: 0.515; }
+}
+@media (max-width: 480px) {
+  /* A role in two parts takes two lines without leaving its dot at the end of the first. */
+  .white-home .project-meta .meta-turn { display: block; height: 0; overflow: hidden; }
+}
+@media (max-width: 370px) {
+  .white-home .project-grid { --pic: max(102px, 35vw - 10px); }
+  .white-home .project-card:not(.project-card--studio) { column-gap: 12px; }
+  .white-home .project-meta .nowrap { white-space: normal; }
+  .white-home .project-body .project-meta { font-size: 13px; line-height: 18px; letter-spacing: -.01em; }
+  .white-home .project-body h3 { font-size: 19px; line-height: 24px; }
+  .white-home .project-card .card-no { line-height: 24px; }
+  .white-home .project-body p.project-sub { font-size: 15px; line-height: 21px; }
 }
 
 /* ============ motion and forced colours ============ */
@@ -568,6 +674,7 @@
 @media (forced-colors: active) {
   .white-home .hero-actions .button, .white-home .studio-entry-cta, .white-home .contact-rows .button { border: 1px solid ButtonText; }
   .white-home .role-path strong::after, .white-home .kw-tag::before { background: CanvasText; forced-color-adjust: none; }
+  .white-home .card-explode-controls input::-webkit-slider-thumb { background: CanvasText; forced-color-adjust: none; }
 }
 /* Forced colours from 721px up: the name paints above the copy (white-home-20261011.css), and its
    backplate covers the font's full ascent and descent, which reaches the imprint 8-12px under the h1.
@@ -695,6 +802,124 @@
   .white-home .hero-tagline { margin-top: 8px; }
   .white-home .hero-actions { margin-top: 12px; row-gap: 0; }
 }
+
+/* ============ 2026-12-22: hero fade (start) ============ */
+/* One fade for the whole first screen. It replaces the white plate behind the copy
+   (white-home-20261011.css, .hero-copy::before, and every --halo-* tweak above, which now draw
+   nothing) and the oval and car-shaped masks on the photo. White here is only the page showing
+   through the photo's masks, so nothing is painted over the photo or over the hero drawing.
+   - Sweep: a slanted, eased ramp from the page at the upper left to the full photo at the nose.
+     --fade-a is the distance along it to the end of the longest copy line (on phones, to the end of
+     "WU."), --fade-b from there to the nose; both follow the layout, so the text keeps 4.5:1.
+   - Level: the photo comes in from under the header down to the top of the main hoop (t0 to t1) and
+     leaves from the wheels' contact line to the photo's foot (f0 to f1), level across the full width.
+   - Car: .hero-subject holds the car, the driver and the suspension at the photo's own pixels, inside
+     the car's outline (provenance.json in assets/hero-fsae-context-20261022/) with a blur that starts
+     outside it; --fade-hold ends it just above the hoop and just below the wheels (g).
+   Browsers without masks or svh units keep the earlier rules.
+   Photo landmarks in 2200x1238: hoop top y 368, wheels' contact y 940-950, nose x 882-900, y 790-930.
+   --fade-w and --fade-hm are the photo box, --fade-s its scale (object-fit: cover).
+   tools/hero-tests/hero-halo-20261024.cjs measures contrast, car pixels and the ramp. */
+@supports ((mask-image: linear-gradient(#000, #000)) or (-webkit-mask-image: linear-gradient(#000, #000))) and (height: 100svh) {
+  .white-home .hero-copy { text-shadow: none; }
+  .white-home .hero-copy::before { content: none; }
+  .white-home .hero-media {
+    --fade-h: clamp(760px, 100svh, 1100px); --fade-w: calc(108vw - 11px); --fade-hm: calc(var(--fade-h) - 28px);
+    --fade-s: max(var(--fade-w) / 2200, var(--fade-hm) / 1238);
+    --fade-x: calc(max(64px, 50vw - 725px) + 396px); --fade-y: .667;
+    --fade-a: calc(.958 * var(--fade-x) + .287 * var(--fade-y) * var(--fade-hm));
+    --fade-b: max(.594 * var(--fade-w) - 439.7 * var(--fade-s) + .172 * var(--fade-hm) - var(--fade-a), 80px);
+    --fade-t0: 44px; --fade-t1: calc(60% - 382 * var(--fade-s));
+    --fade-f0: calc(60% + 197 * var(--fade-s)); --fade-f1: 100%;
+    --fade-g: calc(60% + 219 * var(--fade-s)); --fade-gl: calc(40 * var(--fade-s));
+    --fade-angle: 106.7deg;
+    --fade-top: #0000 var(--fade-t0), rgb(0 0 0/.006) calc(var(--fade-t0) + (var(--fade-t1) - var(--fade-t0)) * .1),
+      rgb(0 0 0/.038) calc(var(--fade-t0) + (var(--fade-t1) - var(--fade-t0)) * .2), rgb(0 0 0/.112) calc(var(--fade-t0) + (var(--fade-t1) - var(--fade-t0)) * .3),
+      rgb(0 0 0/.239) calc(var(--fade-t0) + (var(--fade-t1) - var(--fade-t0)) * .4), rgb(0 0 0/.392) calc(var(--fade-t0) + (var(--fade-t1) - var(--fade-t0)) * .5),
+      rgb(0 0 0/.563) calc(var(--fade-t0) + (var(--fade-t1) - var(--fade-t0)) * .6), rgb(0 0 0/.743) calc(var(--fade-t0) + (var(--fade-t1) - var(--fade-t0)) * .7),
+      rgb(0 0 0/.883) calc(var(--fade-t0) + (var(--fade-t1) - var(--fade-t0)) * .8), rgb(0 0 0/.97) calc(var(--fade-t0) + (var(--fade-t1) - var(--fade-t0)) * .9),
+      #000 var(--fade-t1);
+    --fade-sweep: linear-gradient(var(--fade-angle),
+      #0000 0px, rgb(0 0 0/.004) calc(var(--fade-a) * .15), rgb(0 0 0/.021) calc(var(--fade-a) * .3),
+      rgb(0 0 0/.041) calc(var(--fade-a) * .4), rgb(0 0 0/.069) calc(var(--fade-a) * .5), rgb(0 0 0/.105) calc(var(--fade-a) * .6),
+      rgb(0 0 0/.15) calc(var(--fade-a) * .7), rgb(0 0 0/.204) calc(var(--fade-a) * .8), rgb(0 0 0/.267) calc(var(--fade-a) * .9),
+      rgb(0 0 0/.34) var(--fade-a), rgb(0 0 0/.422) calc(var(--fade-a) + var(--fade-b) * .125), rgb(0 0 0/.505) calc(var(--fade-a) + var(--fade-b) * .25),
+      rgb(0 0 0/.596) calc(var(--fade-a) + var(--fade-b) * .375), rgb(0 0 0/.685) calc(var(--fade-a) + var(--fade-b) * .5), rgb(0 0 0/.769) calc(var(--fade-a) + var(--fade-b) * .625),
+      rgb(0 0 0/.84) calc(var(--fade-a) + var(--fade-b) * .75), rgb(0 0 0/.894) calc(var(--fade-a) + var(--fade-b) * .875), rgb(0 0 0/.935) calc(var(--fade-a) + var(--fade-b) * 1),
+      rgb(0 0 0/.965) calc(var(--fade-a) + var(--fade-b) * 1.125), rgb(0 0 0/.985) calc(var(--fade-a) + var(--fade-b) * 1.25), #000 calc(var(--fade-a) + var(--fade-b) * 1.5));
+    --fade-level: linear-gradient(var(--fade-top),
+      #000 var(--fade-f0), rgb(0 0 0/.978) calc(var(--fade-f0) + (var(--fade-f1) - var(--fade-f0)) * .1),
+      rgb(0 0 0/.912) calc(var(--fade-f0) + (var(--fade-f1) - var(--fade-f0)) * .2), rgb(0 0 0/.802) calc(var(--fade-f0) + (var(--fade-f1) - var(--fade-f0)) * .3),
+      rgb(0 0 0/.654) calc(var(--fade-f0) + (var(--fade-f1) - var(--fade-f0)) * .4), rgb(0 0 0/.5) calc(var(--fade-f0) + (var(--fade-f1) - var(--fade-f0)) * .5),
+      rgb(0 0 0/.346) calc(var(--fade-f0) + (var(--fade-f1) - var(--fade-f0)) * .6), rgb(0 0 0/.198) calc(var(--fade-f0) + (var(--fade-f1) - var(--fade-f0)) * .7),
+      rgb(0 0 0/.088) calc(var(--fade-f0) + (var(--fade-f1) - var(--fade-f0)) * .8), rgb(0 0 0/.022) calc(var(--fade-f0) + (var(--fade-f1) - var(--fade-f0)) * .9),
+      #0000 var(--fade-f1));
+    --fade-car: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2200' height='1238'%3E%3Cfilter id='f' x='-20%25' y='-30%25' width='140%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' stroke='%23000' stroke-width='132' stroke-linejoin='round' d='M1462 372 1512 374 1586 556 1662 636 1722 650 1782 686 1794 760 1788 818 1700 830 1566 862 1506 948 1300 958 1150 938 918 928 882 882 900 790 958 732 1100 668 1296 606 1384 512 1416 488Z'/%3E%3C/svg%3E");
+    --fade-hold: linear-gradient(#0000 max(var(--fade-t1) - 62 * var(--fade-s), var(--fade-t0)), #000 var(--fade-t1), #000 var(--fade-g), #0000 min(var(--fade-g) + var(--fade-gl), 99%));
+  }
+  .white-home .hero-media .hero-photo-background {
+    opacity: 1; filter: none;
+    -webkit-mask-image: var(--fade-sweep), var(--fade-level); -webkit-mask-composite: source-in;
+    mask-image: var(--fade-sweep), var(--fade-level); mask-composite: intersect;
+  }
+  .white-home .hero-media .hero-subject {
+    -webkit-mask-image: var(--fade-car), var(--fade-hold); -webkit-mask-composite: source-in;
+    mask-image: var(--fade-car), var(--fade-hold); mask-composite: intersect;
+    mask-size: cover, 100% 100%; mask-position: var(--hero-photo-position), 0 0;
+  }
+  /* The hero is 720px at least on short windows, 760px otherwise. */
+  @media (min-width: 721px) and (max-height: 760px) { .white-home .hero-media { --fade-h: max(720px, 100svh); } }
+  /* Where the copy takes shorter lines, the sweep starts at their end. */
+  @media (min-width: 1101px) and (max-width: 1279px) { .white-home .hero-media { --fade-x: 384px; --fade-y: .6; } }
+  @media (min-width: 1280px) and (max-aspect-ratio: 29/20) { .white-home .hero-media { --fade-x: calc(max(64px, 50vw - 725px) + 356px); --fade-y: .62; } }
+  @media (min-width: 1101px) and (max-width: 1279px) and (max-aspect-ratio: 4/3) { .white-home .hero-media { --fade-x: 312px; --fade-y: .7; } }
+  @media (min-width: 1280px) and (max-aspect-ratio: 27/20) { .white-home .hero-media { --fade-x: calc(max(64px, 50vw - 725px) + 288px); --fade-y: .66; } }
+  /* Tablets: a 570px photo box, centred; the nose sits just right of the copy. The photo's top left corner lies
+     on the bright sky beside the name, so a second slant (--fade-sky, from the upper left like the sweep, but
+     flatter) brings the sky in before the sweep does. */
+  @media (min-width: 721px) and (max-width: 1100px) {
+    .white-home .hero-media {
+      --fade-w: calc(100vw - 10px); --fade-hm: 570px; --fade-a: 366px;
+      --fade-b: max(.479 * var(--fade-w) - 151.1 * var(--fade-s) + 81.8px - var(--fade-a), 80px);
+      --fade-t0: 0px; --fade-t1: calc(50% - 265 * var(--fade-s));
+      --fade-f0: calc(50% + 321 * var(--fade-s)); --fade-g: calc(50% + 343 * var(--fade-s));
+      --fade-sky: linear-gradient(150deg, #0000 120px,
+        rgb(0 0 0/.028) 155px, rgb(0 0 0/.104) 190px, rgb(0 0 0/.216) 225px, rgb(0 0 0/.352) 260px, rgb(0 0 0/.5) 295px,
+        rgb(0 0 0/.648) 330px, rgb(0 0 0/.784) 365px, rgb(0 0 0/.896) 400px, rgb(0 0 0/.972) 435px, #000 470px);
+    }
+    .white-home .hero-media .hero-photo-background {
+      -webkit-mask-image: var(--fade-sweep), var(--fade-level), var(--fade-sky);
+      mask-image: var(--fade-sweep), var(--fade-level), var(--fade-sky);
+    }
+  }
+  /* Upright tablets: the sky's slant reaches the nose, so the car's outline ends in a wider blur, and the sweep in less room. */
+  @media (min-width: 760px) and (max-width: 900px) {
+    .white-home .hero-media {
+      --fade-b: 60px; --fade-gl: calc(120 * var(--fade-s));
+      --fade-car: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2200' height='1238'%3E%3Cfilter id='f' x='-30%25' y='-45%25' width='160%25' height='190%25'%3E%3CfeGaussianBlur stdDeviation='33'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' stroke='%23000' stroke-width='200' stroke-linejoin='round' d='M1462 372 1512 374 1586 556 1662 636 1722 650 1782 686 1794 760 1788 818 1700 830 1566 862 1506 948 1300 958 1150 938 918 928 882 882 900 790 958 732 1100 668 1296 606 1384 512 1416 488Z'/%3E%3C/svg%3E");
+    }
+  }
+  /* Phones: the name sits over the photo's upper left and the copy starts just under the wheels.
+     --fade-copy is the copy's top inside the photo box, so the photo leaves the page level there. */
+  @media (max-width: 720px) {
+    .white-home .hero-media {
+      --fade-copy: calc(125px + 1.66 * clamp(88px, 25.2vw, 134px) + clamp(172px, 48vw, 220px) - clamp(144px, 65vw - 106px, 174px));
+      --fade-angle: 150deg; --fade-a: clamp(186px, 57vw - 57px, 242px); --fade-b: 70px;
+      --fade-t0: 0px; --fade-t1: 28.6%; --fade-s: clamp(350px, 100vw, 430px) / 1238;
+      --fade-f0: calc(var(--fade-copy) - 40px); --fade-f1: min(var(--fade-copy) + 38px, 100%);
+      --fade-g: 77.4%; --fade-gl: 12px;
+    }
+  }
+  /* The smallest phones: the hoop stands right under "WU.", so the car's mask ends within 9px at the hoop's top
+     and shows no patch of the trees above it. */
+  @media (max-width: 370px) {
+    .white-home .hero-media {
+      --fade-copy: clamp(285px, 43vw + 135px, 294px); --fade-angle: 144deg; --fade-a: 192px; --fade-b: 42px;
+      --fade-hold: linear-gradient(#0000 calc(var(--fade-t1) - 5px), #000 calc(var(--fade-t1) + 4px), #000 var(--fade-g), #0000 min(var(--fade-g) + var(--fade-gl), 99%));
+    }
+  }
+}
+/* ============ 2026-12-22: hero fade (end) ============ */
 
 /* ============ 2026-12-06: skills strip removed ============ */
 /* index.html no longer has the scrolling skills strip (.hero-skill-strip). The hero is a flex column

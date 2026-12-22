@@ -1525,6 +1525,15 @@
       ]
     },
     {
+      "source": "/assets/ansys-cfd-20261222/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/assets/studio-motion/steering-steel-20261216/:path*",
       "headers": [
         {

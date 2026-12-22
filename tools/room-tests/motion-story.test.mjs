@@ -65,7 +65,7 @@ function setup({ reducedMotion = false, scroll = 923, width = 1280, height = 900
   story.append(pin); pin.append(host, nodes['.motion-notes'], nodes['.motion-story-footer']);
   nodes['.motion-notes'].append(nodes['.motion-step-count'], nodes['#preview-title'], nodes['.motion-note-body'], nodes['.motion-evidence-note']);
   nodes['.motion-story-footer'].append(nodes['.motion-step-buttons'], nodes['#motion-story-progress'], nodes['.motion-story-timeline output'], nodes['.motion-explore']);
-  const header = new Element(); header.getBoundingClientRect = () => ({ height: 77 });
+  const header = new Element(); header.getBoundingClientRect = () => ({ height: 72 });
   document.selectors.set('.site-header', header);
   document.createElement = () => new Element();
   const geometry = { top: storyTop, mediaHeight, pinHeight: 540 };
@@ -74,7 +74,7 @@ function setup({ reducedMotion = false, scroll = 923, width = 1280, height = 900
     width: context.innerWidth, height: geometry.mediaHeight });
   pin.getBoundingClientRect = () => {
     const natural = geometry.top - window.scrollY;
-    const stickyTop = Number.parseFloat(story.properties.get('--story-top') || 77);
+    const stickyTop = Number.parseFloat(story.properties.get('--story-top') || 72);
     const travel = Number.parseFloat(story.properties.get('--story-travel') || 1200);
     const top = reduced.matches || story.classList.contains('is-unpinned') ? natural : Math.min(Math.max(natural, stickyTop), natural + travel);
     return { left: 0, width: context.innerWidth, top, bottom: top + geometry.pinHeight, height: geometry.pinHeight };
@@ -424,7 +424,7 @@ test('Viewport changes remeasure scroll distance without advancing displayed ann
   h.scrollToProgress(.5); h.drain(); h.show(.5);
   h.geometry.mediaHeight = 200; h.context.innerWidth = 390; h.window.emit('resize'); h.drain();
   assert.equal(h.controller.getState().travel, 3150, 'Seven stages at half of a 900px phone viewport each');
-  assert.equal(h.story.properties.get('--story-top'), '77px');
+  assert.equal(h.story.properties.get('--story-top'), '72px');
   assert.equal(h.controller.getState().shown, .5);
   assertNoteAt(h, .5);
 });
@@ -432,12 +432,35 @@ test('Viewport changes remeasure scroll distance without advancing displayed ann
 test('Scroll travel scales with the annotated stages and pins directly below the header', () => {
   const steering = setup({ mediaHeight: 600 });
   assert.equal(steering.controller.getState().travel, 3465);
-  assert.equal(steering.controller.getState().start, 923);
-  assert.equal(steering.story.properties.get('--story-top'), '77px');
+  assert.equal(steering.controller.getState().start, 928);
+  assert.equal(steering.story.properties.get('--story-top'), '72px');
   const offline = setup({ project: 'materialTest', mediaHeight: 600 });
   assert.equal(offline.controller.getState().travel, 2475);
   const compact = setup({ mediaHeight: 140 });
   assert.equal(compact.controller.getState().travel, 3465, 'Travel no longer depends on the rendered model height');
+});
+
+test('"Scroll to explore" speaks only before the first stage, and again once the visitor is back at the start', async () => {
+  const [css, markup] = await Promise.all(['../../project-motion-story.css', '../../case-study.js'].map(file => readFile(new URL(file, import.meta.url), 'utf8')));
+  assert.match(css, /\.case-motion-story\[data-at-start=false\] \.motion-scroll-cue[^{]*\{ opacity:0;/, 'The stylesheet hides the hint away from the start');
+  assert.equal((markup.match(/motion-scroll-cue/g) || []).length, 1);
+  for (const size of [{ width: 1486, height: 750 }, { width: 390, height: 844 }]) for (const project of Object.keys(setup().context.notes)) {
+    const h = setup({ project, ...size }), at = () => h.story.dataset.atStart;
+    assert.equal(at(), 'true', `${project}: shown at the start`);
+    h.scrollToProgress(.1);
+    assert.equal(at(), 'false', `${project}: gone as soon as the page has moved on, before the pose follows`);
+    h.show(.1); h.scrollToProgress(1); h.drain(); h.show(1);
+    assert.equal(h.story.dataset.notesVisible, 'false', 'The last note has left the finished model');
+    assert.equal(at(), 'false', `${project}: the hint does not take its place`);
+    h.scrollToProgress(0); h.drain();
+    assert.equal(at(), 'false', `${project}: still hidden while the pose rewinds`);
+    h.show(0);
+    assert.equal(at(), 'true', `${project}: back at the start`);
+  }
+  // A page that opens part-way down (a restored position) never shows it.
+  const restored = setup({ scroll: 3000 });
+  assert.equal(restored.controller.getState().shown, 0);
+  assert.equal(restored.story.dataset.atStart, 'false');
 });
 
 test('Resizing into explicit short-screen mode reveals the current note without a new pose event', () => {
@@ -570,7 +593,7 @@ test('Explicit stage selection remeasures a section moved by late fonts or case 
   const h = setup({project:'materialTest'});
   h.geometry.top += 25;
   h.choose(1); h.drain();
-  assert.equal(h.controller.getState().start, 948);
+  assert.equal(h.controller.getState().start, 953);
   assertScrollBoundary(h,h.notes.steps[1].at);
   assert.equal(h.story.dataset.userSeeking,'true');
 });

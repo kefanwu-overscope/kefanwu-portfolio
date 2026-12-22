@@ -1273,9 +1273,9 @@ window.caseStudyData = {
           "The first wrap mesh ran, but lost CAD surface fidelity and resisted reliable headless refinement. That failure made a superficially successful solve an unsuitable basis for continuing the workflow.",
           "A conforming multi-region mesh with one pressure-far-field boundary preserved a smoother surface representation and avoided brittle region extraction. The change addressed the automation and geometry problem; mesh accuracy still requires its own checks."
         ],
-        "image": 5,
-        "evidence": "Meshing comparison record",
-        "note": "The documented conforming-pressure comparison against the earlier wrap approach."
+        "image": 0,
+        "evidence": "Simulation output",
+        "note": "The original conforming Cp result."
       },
       {
         "id": "setup",
@@ -1305,9 +1305,9 @@ window.caseStudyData = {
           "The deliverable combines a system prompt, SOP, PyFluent playbook, recovery catalog, quality gates, templates, and reference scripts. Estimated reference dimensions keep derived coefficients at process-validation level.",
           "The interactive pressure and streamline display uses a separate 400-iteration reconstruction. Its minimum cell quality, missing prism layers, first-order numerics, and lack of mesh-independence testing limit it to qualitative interpretation; it is not a recovered copy of the missing original solution or evidence of validated aircraft performance."
         ],
-        "image": 0,
+        "image": 3,
         "evidence": "Process-validation CFD",
-        "note": "The original conforming Cp result, with credibility limits retained in the technical record."
+        "note": "Wall shear stress, with credibility limits retained in the technical record."
       }
     ],
     "recordNote": "The animated pressure display is a later qualitative reconstruction, separate from the original gallery and teaching package. Its 400-iteration solve has minimum orthogonal quality around 3.187e-9, no prism boundary layer or grid-independence study, and first-order transport. It does not establish design-grade aerodynamic performance.",

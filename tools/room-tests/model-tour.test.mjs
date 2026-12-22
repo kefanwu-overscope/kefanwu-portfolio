@@ -666,7 +666,7 @@ test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps t
     const html = await read(page);
     assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261217\.css\?v=closer-20261217">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=realism-20261217/, page);
+    assert.match(html, /case-study\.js\?v=polish-20261222/, page);
     assert.match(html, /project-case-3d\.js\?v=realism-20261217/, page);
   }
   assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=steel-20261216">/);

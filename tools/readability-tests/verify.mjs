@@ -107,6 +107,22 @@ for (const { path, value, add } of fatigueEdits.edits) {
   assert(parent && (Array.isArray(parent) ? key === parent.length : !Object.hasOwn(parent, key)), `Steering fatigue addition is new: ${path.join('.')}`);
   parent[key] = plain(value);
 }
+// polish-20261222, CFD pictures: chapters 01, 02 and 04 change picture (and 02, 04 their caption), the two chat-window
+// screenshots leave the gallery and the media sizes, and the crop of one of them joins. A chapter's picture fields
+// only, never its text; each edit names the exact baseline value it replaces or removes, "add" entries are new.
+const cfdEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261222-cfd.json'));
+assert(/^owner approval/.test(cfdEdits.status), 'The CFD picture edits cite the owner approval');
+for (const { path, from, value, add, remove } of cfdEdits.edits) {
+  const scope = path[0] === 'caseStudyMedia' ? path.length === 2 && path[1].startsWith('assets/ansys-cfd-')
+    : path[1] === 'ansysCfd' && (path[2] === 'gallery' || (path[2] === 'chapters' && path.length === 5 && ['image', 'evidence', 'note'].includes(path[4])));
+  assert(scope, `CFD picture edit stays with the CFD pictures: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  if (add) assert(parent && !Object.hasOwn(parent, key), `CFD picture addition is new: ${path.join('.')}`);
+  else assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `CFD picture edit replaces the exact baseline value: ${path.join('.')}`);
+  if (!remove) parent[key] = plain(value);
+  else if (Array.isArray(parent)) { assert.equal(key, parent.length - 1, 'Only the last picture leaves a gallery, so no index moves'); parent.pop(); }
+  else delete parent[key];
+}
 const expandedChapters = new Set(refreshEdits.expandedChapters);
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
@@ -333,6 +349,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     name.startsWith('assets/vine-fea-saved-20261205/') ||
     // 2026-12-15 steering fatigue beat: the cross screws' von Mises field and its provenance (new dated folder).
     name.startsWith('assets/model-tour/steering-fatigue-20261215/') ||
+    // polish-20261222: the CFD chapter 01 picture, a lossless crop of a screenshot already published (new dated folder).
+    name === 'assets/ansys-cfd-20261222/task-list.webp' ||
     name.startsWith('assets/editorial/white-20261011/') ||
     ['assets/hero-fsae-20261013/subject-mask.svg', 'assets/hero-fsae-20261013/provenance.json'].includes(name) ||
     ['assets/hero-fsae-context-20261013/context-mask.svg', 'assets/hero-fsae-context-20261013/provenance.json'].includes(name) ||
@@ -417,6 +435,9 @@ for (const key of keys) {
       const hero = h.root.querySelector('.case-hero'); for (const hash of ['#brief', '#verification', '#motion']) assert(hero.querySelector(`a[href="${hash}"]`), `Early ${hash} shortcut`);
       assert(h.root.innerHTML.indexOf('class="case-reading-actions"') < h.root.innerHTML.indexOf('id="motion"'), 'Reading shortcuts precede pinned model');
       const next = h.root.querySelector('.next-link'); assert.equal(new URL(next.href).searchParams.get('project'), editorial.next);
+      // polish-20261222: the block's one link holds the next project's own cover; the contact links are outside it.
+      assert.match(next.querySelector('.next-cover img').getAttribute('src'), new RegExp(`/${editorial.next}-wide-1800\\.webp$`)); assert.equal(next.querySelectorAll('a').length, 0);
+      assert(!next.querySelector('.case-contact') && h.root.querySelector('.next-section .case-contact'), 'Contact links sit outside the next-project link');
     }
     for (const selector of ['.case-summary', '#brief', '.chapter', '#verification', '#evidence', '#record', '#bom']) assert.deepEqual(main.root.querySelectorAll(selector).map(content), studio.root.querySelectorAll(selector).map(content), `${key}: identical ${selector} in both modes`);
   });
@@ -462,7 +483,9 @@ await check('All original gallery items remain accessible through lightbox navig
       assert.equal(h.document.activeElement, button, 'Gallery close restores the opener focus');
     }
   }
-  assert.equal(references, 100);
+  // 100 until polish-20261222, when one CFD screenshot left (approved-edits-20261222-cfd.json).
+  assert.equal(references, 99);
+  for (const key of keys) for (const h of Object.values(rendered.get(key))) assert.doesNotMatch(h.root.innerHTML, /ansys-cfd-(agent-orchestration|smooth-cp-validation)/, `${key}: the replaced chat screenshots stay out`);
 });
 
 await check('Archive links, initial deep links, hash changes, and retained-studio restoration open their records', async () => {
@@ -555,4 +578,4 @@ await check('The page continuity bootstrap is identical on all three pages, filt
   }
 });
 
-console.log(`Passed ${checks} readability groups: 16 projects, 64 verbatim chapter archives, both page modes, 100 gallery references, and native / retained navigation. CSS geometry requires the separate browser checks.`);
+console.log(`Passed ${checks} readability groups: 16 projects, 64 verbatim chapter archives, both page modes, 99 gallery references, and native / retained navigation. CSS geometry requires the separate browser checks.`);
