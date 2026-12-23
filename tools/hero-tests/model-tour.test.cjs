@@ -12,12 +12,12 @@
 // (five): the play runs through both; a chapter button shows its steps and plays from its first beat; the making
 // beats' leaders end on the welds and the shaft; the fatigue beat colours its two cross screws by their field,
 // with its legend inside the stage.
-// wow-20261221: the validation beat closes the tour (Design seven beats, Fabrication six with it); 115.9 s.
+// wow-20261221: the validation beat closes the tour (Design seven beats, Fabrication six with it); 115.9 s, 118.3 s since steering-process-20261222.
 //
 //   node --test tools/hero-tests/model-tour.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
 //   MODEL_TOUR_PORT chooses the local server's port (default: any free port). Without Playwright it is
-//   skipped. About 3 minutes: one full 115.9 s tour.)
+//   skipped. About 3 minutes: one full 118.3 s tour.)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -304,6 +304,39 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         assert.deepEqual(errors, []);
         await ctx.close();
       }
+    });
+
+    // steering-process-20261222: the chuck is drawn whole and solid beside the words in both lathe beats, and hangs out of the views' spans toward
+    // them; how far depends on the window's size and shape. From the moment the view is in on the work until the chuck goes, white stands between.
+    await t.test("the lathe beats: the chuck stands clear of the words at every desktop size", async () => {
+      const { ctx, page, errors } = await open(DESKTOP, "case-study.html?project=steering");
+      await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred);
+      // (every machine file in, so no seek waits for one; then each instant is measured once its own picture has been drawn)
+      await until(page, () => { const files = Object.values(window.__caseTourRender.assetState()?.files || {}); return files.length > 0 && files.every((state) => state === "ready"); });
+      for (const [width, height] of [[1024, 768], [1180, 820], [1280, 800], [1366, 768], [1440, 900], [1486, 750], [1536, 864], [1920, 1080], [2560, 1440]]) {
+        await page.setViewportSize({ width, height }); await sleep(500);
+        for (const [id, from, to] of [["made-lathe-shaft", 3.6, 12], ["made-lathe-cage", 2.2, 12.4]]) { let met = 0; for (let u = from; u <= to + 1e-6; u += 0.4) {
+          const drawn = await page.evaluate(({ id, u }) => {
+            const beat = window.__caseTour.timeline.beats.find((item) => item.id === id), { renders } = window.__caseTourRender.getState().frames;
+            window.__caseTour.pause?.(); window.__caseTour.seekTime(beat.start + u); return renders;
+          }, { id, u });
+          await page.waitForFunction((renders) => window.__caseTourRender.getState().frames.renders > renders && !window.__caseTourRender.assetState().waiting, drawn, { timeout: 10000 });
+          const seen = await page.evaluate(() => new Promise((done) => {
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              const frame = document.querySelector(".tour-frame").getBoundingClientRect(), range = document.createRange();
+              const rects = [".tour-title", ".tour-line"].flatMap((name) => { range.selectNodeContents(document.querySelector(`.tour-caption ${name}`)); return [...range.getClientRects()]; });
+              const chuck = window.__caseTourRender.tourPartBoxes().filter((box) => box.name === "kit-chuck"); // (its two bodies and three jaws)
+              done({ words: Math.max(...rects.map((rect) => rect.right)) - frame.left, chuck: chuck.length ? Math.min(...chuck.map((box) => box.left)) : null });
+            }));
+          }));
+          assert.ok(seen.words > 100, "the words are there");
+          if (seen.chuck === null) continue;
+          met += 1; assert.ok(seen.chuck - seen.words >= 16, `${width}x${height}, ${id} at ${u.toFixed(1)} s: ${(seen.chuck - seen.words).toFixed(1)} px of white between the words and the chuck`);
+        }
+        assert.ok(met >= 18, `${width}x${height}, ${id}: the chuck was measured ${met} times`); }
+      }
+      assert.deepEqual(errors, []);
+      await ctx.close();
     });
 
     await t.test("the ripple beat: the script's surface and trace inside the stage, crisp, the trace following the wheel", async () => {

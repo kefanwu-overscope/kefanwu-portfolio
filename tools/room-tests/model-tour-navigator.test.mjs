@@ -37,9 +37,9 @@ test('Each segment is as long as its beat: its share of the group is the beat\'s
       if (k) near(segment.from, group.beats[k - 1].to, 1e-12, `${beat.id}: no gap`);
     });
   }
-  // The cage on the lathe (12.6 s) and the bends (5.9 s of 50.2 s).
+  // The cage on the lathe (14.1 s) and the bends (5.9 s of 50.2 s).
   const [design, fabrication] = trackLayout(steering);
-  near(fabrication.beats[2].to - fabrication.beats[2].from, 12.6 / (steering.duration - 50.2), 1e-12, 'the cage');
+  near(fabrication.beats[2].to - fabrication.beats[2].from, 14.1 / (steering.duration - 50.2), 1e-12, 'the cage');
   near(design.beats[1].to - design.beats[1].from, 5.9 / 50.2, 1e-12, 'the bends');
 });
 

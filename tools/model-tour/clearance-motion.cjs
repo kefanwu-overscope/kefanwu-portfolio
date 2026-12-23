@@ -383,6 +383,11 @@ const MADE_WORK = [
   // dabbing into the pool's leading edge (and so the bead it feeds and the joint's edge)
   ...['made-arc', 'made-filler-rod', 'made-insert-beads', 'made-mount-beads', 'mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_16'].map((name) => ['made-weld-pool', name]),
   ...['made-insert-beads', 'made-mount-beads', 'mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_16'].map((name) => ['made-filler-rod', name]),
+  // (process-20261222) the rack mount's three plates, bodies of the published part 16: seated on the base, then welded to it
+  ...['made-mount-upright-1', 'made-mount-upright-2'].map((name) => ['made-mount-base', name]),
+  // the tungsten in its torch, both drawn small (KIT_BODY)
+  ['made-mount-torch', 'made-mount-tungsten'],
+  ...['made-mount-base', 'made-mount-upright-1', 'made-mount-upright-2'].flatMap((name) => [['made-mount-beads', name], ['made-filler-rod', name]]),
   // (correction round: no pool body (was made-mount-pool), the pool is the beads' own leading end; the filler rod's tip
   // dabbing into it is the made-filler-rod pairs above)
 ].map((pair) => pair.sort().join('|'));
@@ -404,6 +409,8 @@ const rotQ = (q, x, y, z, out, o) => { const [qx, qy, qz, qw] = q; const tx = 2 
 const KIT_WORK = new Set([
   // the lathe: its headstock on its bed; the jaws on the bars; the centre in the bar's end; the drills in their holes
   ['kit-lathe-bed/lathe-bed', 'kit-lathe-head/lathe-head'], ['kit-lathe-centre/lathe-centre-point', 'made-shaft-stock'], ['kit-lathe-drill-2/lathe-drill-2-bit', 'made-shaft-stock'], ['kit-cage-drill/cage-drill', 'made-cage-stock'],
+  // (steering-process-20261222: the top end's drill is in the picture now)
+  ['kit-lathe-drill/lathe-drill-bit', 'made-shaft-stock'],
   ...[1, 2, 3].flatMap((k) => [[`kit-chuck/chuck-jaw-${k}`, 'made-shaft-stock'], [`kit-chuck/chuck-jaw-out-${k}`, 'made-cage-stock']]),
   // the mill, whole and close: its castings on each other, the V-blocks on the table, the clamps on their screws
   ...['mill-column/mill-column-body', 'mill-table/mill-table-body', 'mill-lite-table/mill-lite-table-body'].map((name) => [`kit-${name}`, 'kit-mill-knee/mill-knee-body']),
@@ -414,8 +421,8 @@ const KIT_WORK = new Set([
   ...['', '-2'].flatMap((n) => [[`kit-mill-clamp${n}/mill-clamp`, `kit-mill-screw${n}/mill-screw`], [`kit-mill-vblock${n}/mill-vblock`, 'kit-mill-table/mill-table-body'], [`kit-mill-vblock${n}/mill-vblock`, 'made-mill-body'], [`kit-mill-screw${n}/mill-screw`, 'made-mill-body']]),
   ['kit-mill-cutter/mill-cutter', 'made-mill-body'], ['kit-mill-drill/mill-drill', 'made-mill-body'],
   // the welding: the hose on the torch; the rod's tip in the joint's edge and its bead
-  ['kit-torch-hose/torch-hose', 'kit-torch/torch'], ['kit-filler-rod/filler-rod', 'made-insert-beads'], ['kit-filler-rod/filler-rod', 'made-mount-beads'],
-  ...['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_16'].map((name) => ['kit-filler-rod/filler-rod', name]),
+  ['kit-torch-hose/torch-hose', 'kit-torch/torch'], ['kit-torch-tungsten/torch-tungsten', 'kit-torch/torch'], ['kit-filler-rod/filler-rod', 'made-insert-beads'], ['kit-filler-rod/filler-rod', 'made-mount-beads'],
+  ...['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_16', 'made-mount-base', 'made-mount-upright-1', 'made-mount-upright-2'].map((name) => ['kit-filler-rod/filler-rod', name]),
 ].map((pair) => pair.sort().join('|')));
 async function loadKits(steering) {
   const THREE = await import(pathToFileURL(path.join(TREE, 'vendor/three/0.185.0/build/three.module.js')).href);
@@ -501,6 +508,12 @@ async function madeMode() {
     // (machining-20261216) The parts that are not solid are left out (MADE_NOT_SOLID).
     if (MADE_NOT_SOLID.has(spec.name)) continue;
     const base = { name: spec.name, spec, group: spec.group || null, placed: '' };
+    // (process-20261222) A body of a published part (spec.body): the renderer's own split, on the part's own mesh.
+    if (spec.body) {
+      const of = parts.find((part) => part.name === spec.body.of), body = engine.bodyOf(of.local, of.idx, spec.body.near), pos = new Float64Array(3 * body.vertices.length);
+      body.vertices.forEach((from, to) => { for (let c = 0; c < 3; c++) pos[3 * to + c] = of.local[3 * from + c]; });
+      parts.push({ ...base, local: pos, idx: body.index, nT: body.index.length / 3, wpos: Float64Array.from(pos) }); parts.at(-1).pos = parts.at(-1).wpos; buildBVH(parts.at(-1)); continue;
+    }
     if (spec.build) { const g = spec.build(); const pos = Float64Array.from(g.position); parts.push({ ...base, local: pos, idx: g.index, nT: g.index.length / 3, wpos: Float64Array.from(pos) }); parts.at(-1).pos = parts.at(-1).wpos; buildBVH(parts.at(-1)); }
     else parts.push({ ...base, dynamic: true, idx: spec.index(), nT: spec.index().length / 3, signature: null });
   }
@@ -560,9 +573,9 @@ async function madeMode() {
       const moved = exploded && engine.explodeOffset(exploded, p.name, p.group);
       if (moved) position = position.map((v, c) => v + moved[c]);
       if (extra && extra.name === p.name) ({ position, quaternion } = extra.transform(position, quaternion));
-      const key = `${p.signature ?? ''}|${position.join(',')}|${quaternion.join(',')}`;
+      const [kx, ky, kz] = transform.scale || [1, 1, 1], key = `${p.signature ?? ''}|${position.join(',')}|${quaternion.join(',')}|${kx},${ky},${kz}`;
       if (key !== p.placed) {
-        for (let v = 0; v < p.local.length; v += 3) { rotQ(quaternion, p.local[v], p.local[v + 1], p.local[v + 2], p.wpos, v); p.wpos[v] += position[0]; p.wpos[v + 1] += position[1]; p.wpos[v + 2] += position[2]; }
+        for (let v = 0; v < p.local.length; v += 3) { rotQ(quaternion, p.local[v] * kx, p.local[v + 1] * ky, p.local[v + 2] * kz, p.wpos, v); p.wpos[v] += position[0]; p.wpos[v + 1] += position[1]; p.wpos[v + 2] += position[2]; }
         if (p.bvh) refit(p); else { p.pos = p.wpos; buildBVH(p); }
         p.placed = key;
       }
@@ -740,10 +753,10 @@ async function madeMode() {
   // the inserts or the beads)
   const controlTorch = contactsAt(layTime, { name: 'made-mount-torch', transform: (position, quaternion) => { const down = [0, 0, 0]; rotQ(quaternion, 0, 0, -6 * 0.006125, down, 0); return { position: crest.map((v, i) => v + down[i]), quaternion }; } })
     .filter((c) => !allowed.has(c.pair) && c.pair !== 'made-mount-torch|made-mount-tungsten');
-  // (realism-20261217) the mount's own torch, half way along its second seam, moved onto the first seam's laid bead
+  // (realism-20261217) the mount's own torch, half way along its second seam, moved onto the first seam's laid bead (process-20261222: the one laid first, by WELD_ORDER)
   const mountWeld = timeline.beats.find((beat) => beat.id === 'made-weld-mount');
   let mountTime = mountWeld.start; while (engine.channelAt(timeline, mountTime, 'mount') < 2.5 && mountTime < mountWeld.end) mountTime += 0.001;
-  const controlMountTorch = contactsAt(mountTime, { name: 'made-mount-torch', transform: (position, quaternion) => ({ position: steering.mountCrown(0, 0.5), quaternion }) }).filter((c) => !allowed.has(c.pair));
+  const controlMountTorch = contactsAt(mountTime, { name: 'made-mount-torch', transform: (position, quaternion) => ({ position: steering.mountCrown(steering.WELD_ORDER.mount[0], 0.5), quaternion }) }).filter((c) => !allowed.has(c.pair));
   const lathe = timeline.beats.find((beat) => beat.id === 'made-lathe-shaft');
   const controlChuck = contactsAt(lathe.holdTime, { name: 'made-lathe-tool', transform: (position, quaternion) => {
     const chuck = STEERING_RIG.transform(state, poseAt(lathe.holdTime), parts.find((p) => p.name === 'made-lathe-chuck'));
@@ -781,7 +794,8 @@ async function madeMode() {
   const controlSwept = sweptAt(lathe.holdTime, poseAt(lathe.holdTime), { name: 'made-lathe-tool', transform: (position, quaternion) => ({ position: SHAFT.point(-8, 32, 0), quaternion }) });
   let faceTime = lathe.start; while (engine.channelAt(timeline, faceTime, 'lathe') < 8.5 && faceTime < lathe.end) faceTime += 0.001; // (the second setup has closed on the shaft: its bore)
   // (steering-wow-20261221: the second is that setup's drill now, on the page's stage in place of its turning tool)
-  const controlBig2 = contactsAt(faceTime, { name: 'made-lathe-drill-2', transform: (position, quaternion) => ({ position: SHAFT.point(steering.CHUCK_SIZES.shaft('second').front + steering.CHUCK_SIZES.shaft('second').gripLength + 2, 40, 0), quaternion }) })
+  // (steering-process-20261222: the one chuck keeps its place, the shaft is turned end for end to it: the first set-up's end of the axis)
+  const controlBig2 = contactsAt(faceTime, { name: 'made-lathe-drill-2', transform: (position, quaternion) => ({ position: SHAFT.point(steering.CHUCK_SIZES.shaft('first').front - steering.CHUCK_SIZES.shaft('first').gripLength - 2, 40, 0), quaternion }) })
     .filter((c) => !allowed.has(c.pair));
   // While the shaft turns (each 90 degree index), every clamp is fully open and neither screw touches it; and while a
   // clamp is opening or closing at all, its screw is off the shaft.
@@ -807,7 +821,7 @@ async function madeMode() {
     return { s: +along.toFixed(2), r: +Math.sqrt(Math.max(0, at.reduce((sum, v) => sum + v * v, 0) - along * along)).toFixed(2) };
   };
   const offWork = { checked: 'every 1/100 s of the outside passes outside their cuts', samples: 0, onShoulder: 0, passes: [], failures: [] };
-  const PASSES = { 'made-lathe-shaft': { 2: { to: -2, r: 11 }, 3: { to: 44.064, r: 11 } }, 'made-lathe-cage': { 1: { to: -0.3, r: 31 }, 2: { to: -0.3, r: 24.129 } } };
+  const PASSES = { 'made-lathe-shaft': { 2: { to: 12, r: 11 }, 3: { to: 44.064, r: 11 } }, 'made-lathe-cage': { 1: { to: 12, r: 31 }, 2: { to: 12, r: 24.129 } } };
   for (const [beat, channel, first, last, pair] of [['made-lathe-shaft', 'lathe', 3, 5, 'made-lathe-tool|made-shaft-stock'], ['made-lathe-cage', 'cage', 2, 4, 'made-cage-stock|made-cage-tool']]) {
     const at = timeline.beats.find((item) => item.id === beat);
     for (let t = at.start; t <= at.end; t += 0.01) {

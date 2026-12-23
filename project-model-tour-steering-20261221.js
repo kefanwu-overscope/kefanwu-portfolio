@@ -802,8 +802,12 @@ export function turnedSurface(part, a, b) {
   const radial = Math.abs(b[0] - a[0]) < Math.abs(b[1] - a[1]);
   const end = (s) => Math.abs(s - part.s0) < 1e-6 || Math.abs(s - part.s1) < 1e-6;
   const fresh = radial ? !end(a[0]) : Math.max(a[1], b[1]) < part.R0 - 1e-6;
-  return { fresh: fresh ? 1 : 0, across: radial ? 1 : 0 };
+  // (steering-process-20261222, its second round: the diameter a roughing pass leaves is a little duller than the finishing pass's beside it: FIRST_PASS of the
+  // way from the bar's own look to a fresh cut's, so the step between two passes shows)
+  const first = fresh && !radial && Math.abs(a[1] - part.rough) < 1e-3 && Math.abs(b[1] - part.rough) < 1e-3;
+  return { fresh: first ? FIRST_PASS : fresh ? 1 : 0, across: radial ? 1 : 0 };
 }
+const FIRST_PASS = 0.62, MILLED = 1.35; // (and the milled flats brighter than either: millBody)
 function turnedPositions(part, cuts, out, cut = null) {
   const profile = turnedProfile(part, cuts), frame = part.frame, count = profile.length;
   const cos = Array.from({ length: RING }, (unused, k) => Math.cos(2 * Math.PI * k / RING)), sin = cos.map((unused, k) => Math.sin(2 * Math.PI * k / RING));
@@ -859,16 +863,20 @@ function toolOpacity(v, first, last) {
 // through both outside passes; the quill withdraws and the tailstock slides back for the drill, whose bore takes the
 // centre away, so the finished part is still the published shaft. The pinion end is only faced and bored, held in
 // the chuck, so it has no centre. The sizes of the centre, the centre drill and the tailstock are schematic.)
+const SHAFT_COLLAR = 12;
 const SHAFT_TURN = Object.freeze({
-  frame: MADE_FRAMES.shaft, s0: -14, s1: 133, R0: 12.7,
+  // (steering-process-20261222: the bar as long as the shaft, held by a collar of itself, SHAFT_COLLAR mm long: the 22 mm pass stops short of
+  // the jaws, and what they held is turned to size after the change of ends. It was 14 mm longer, a stub that was faced off out of
+  // the picture; the change of ends is in the picture now.)
+  frame: MADE_FRAMES.shaft, s0: 0, s1: 133, R0: 12.7, rough: 11,
   ops: [
     { kind: 'face', from: 130.167, to: 133, tool: 'turnTop', at: 130.167 },
     { kind: 'bore', from: 131, to: 125.2, knots: [[125.2, 0.8], [127.223, 0.8], [130.167, 2.5], [133, 2.5]], tool: 'centreTop', park: 8 },
-    { kind: 'od', from: 130.167, to: -2, knots: [[-2, 11], [130.167, 11]], tool: 'turnTop' },
+    { kind: 'od', from: 130.167, to: SHAFT_COLLAR, knots: [[SHAFT_COLLAR, 11], [130.167, 11]], tool: 'turnTop' },
     { kind: 'od', from: 130.167, to: 44.064, knots: [[44.064, 11], [45.539, 9.525], [130.167, 9.525]], tool: 'turnTop' },
     { kind: 'bore', from: 134, to: 91.28, knots: [[91.28, 6.413], [133, 6.413]], tool: 'drillTop' },
     { kind: 'swap' },
-    { kind: 'face', from: -14, to: 0, tool: 'turnEnd', at: 0 },
+    { kind: 'od', from: -1.5, to: SHAFT_COLLAR, knots: [[-1.5, 11], [SHAFT_COLLAR, 11]], tool: 'turnEnd' },
     { kind: 'bore', from: -2, to: 24.131, knots: [[0, 9.207], [1.271, 7.937], [24.131, 7.937]], tool: 'drillEnd' },
   ],
 });
@@ -881,22 +889,26 @@ const SHAFT_TOOL_PHI = -SHAFT_TILT;
 // A 76.2 mm bar (the order sheet's 3 in rod for the upper bearing cage; its length here is schematic), held by one
 // end: face, turn the 48.26 mm outside with its chamfer, drill through, bore the top bearing seat; then held by
 // its outside: face the other end to length, bore the other bearing seat and chamfer that end.
+const CAGE_COLLAR = 12;
 const CAGE_TURN = Object.freeze({
-  frame: MADE_FRAMES.cage, s0: -12, s1: 31, R0: 38.1,
+  // (steering-process-20261222: the blank as long as the cage and the 1 mm faced off its other end, held by a collar of itself, as the shaft's
+  // bar is; the collar is turned off after the change of ends. It was 12 mm longer, a stub faced off out of the picture.)
+  frame: MADE_FRAMES.cage, s0: -1, s1: 31, R0: 38.1, rough: 31,
   ops: [
     { kind: 'face', from: 28.892, to: 31, tool: 'turnTop', at: 28.892 },
     // (steering-wow-20261221: the pass stops 0.3 mm past the cage's end, 0.7 clear of the turning jaws; it was 1 and grazed them)
     // (the fix round: in two passes, so the 3 in bar is seen stepping down: the first to 62 mm, a schematic size)
-    { kind: 'od', from: 28.892, to: -0.3, knots: [[-1, 31], [28.892, 31]], tool: 'turnTop' },
-    { kind: 'od', from: 28.892, to: -0.3, knots: [[-1, 24.129], [27.622, 24.129], [28.892, 22.859]], tool: 'turnTop' },
+    { kind: 'od', from: 28.892, to: CAGE_COLLAR, knots: [[CAGE_COLLAR, 31], [28.892, 31]], tool: 'turnTop' },
+    { kind: 'od', from: 28.892, to: CAGE_COLLAR, knots: [[CAGE_COLLAR, 24.129], [27.622, 24.129], [28.892, 22.859]], tool: 'turnTop' },
     // (the fix round: right through the bar, into the chuck's own hole; it stopped inside it)
-    { kind: 'bore', from: 32, to: -13, knots: [[-13, 12.278], [31, 12.278]], tool: 'drill' },
+    { kind: 'bore', from: 32, to: -4, knots: [[-4, 12.278], [31, 12.278]], tool: 'drill' },
     { kind: 'bore', from: 31, to: 16.51, knots: [[16.51, 20.637], [27.622, 20.637], [28.892, 21.907]], tool: 'barTop' },
     { kind: 'swap' },
-    { kind: 'face', from: -12, to: 0, tool: 'turnEnd', at: 0 },
-    // (steering-wow-20261221: this end's chamfer before its bore, so the turning tool has gone when the boring bar comes:
-    // both ride one carriage)
-    { kind: 'od', from: -1, to: 1.27, knots: [[0, 22.859], [1.27, 24.129]], tool: 'turnEnd' },
+    { kind: 'face', from: -1, to: 0, tool: 'turnEnd', at: 0 },
+    // (steering-wow-20261221: this end's chamfer before its bore; steering-process-20261222: in one pass with the collar)
+    // (its second round: in two passes, as the first end's: in one, short, the wide rim was gone from one look to the next)
+    { kind: 'od', from: -1.5, to: CAGE_COLLAR, knots: [[-1.5, 31], [CAGE_COLLAR, 31]], tool: 'turnEnd' },
+    { kind: 'od', from: -1.5, to: CAGE_COLLAR, knots: [[0, 22.859], [1.27, 24.129], [CAGE_COLLAR, 24.129]], tool: 'turnEnd' },
     { kind: 'bore', from: -2, to: 11.43, knots: [[0, 21.907], [1.27, 20.637], [11.43, 20.637]], tool: 'barEnd' },
   ],
 });
@@ -1036,15 +1048,16 @@ const ripple = (x, count) => 1 + 0.06 * Math.cos(2 * Math.PI * count * x);
 // Two seams: both ends of the shaft between the U-joints, the welds the published U-joint photo shows. The lower
 // shaft's and the upper shaft's inserts are not shown welded (no as-built record shows those joints welded).
 export const INSERT_SEAMS = Object.freeze([
-  // (stage 2: each begun at the top as the camera sees it, -105 deg, so the torch is seen side on and the shaft turning
-  // under it (insertRollAt) brings the new bead round toward the camera; was 0, the side facing it)
-  Object.freeze({ frame: MADE_FRAMES.middle, s: 25.72, out: 1, start: -105 * DEG, lean: 0.05 }),
-  Object.freeze({ frame: MADE_FRAMES.middle, s: -25.72, out: -1, start: -105 * DEG, lean: 0.2 }),
+  // (process-20261222, the second round: each begun at the foot of the shaft as the camera sees it, -88 degrees, the camera at -50: the torch and
+  // the rod come from below, on the welder's side, and the shaft turning under them (insertRollAt) carries the new bead up the side in view)
+  Object.freeze({ frame: MADE_FRAMES.middle, s: 25.72, out: 1, start: -88 * DEG, lean: 0.05 }),
+  Object.freeze({ frame: MADE_FRAMES.middle, s: -25.72, out: -1, start: -88 * DEG, lean: 0.2 }),
 ]);
 // (the fix round: each ends 1.2 mm inside the plate's own ends, MOUNT_ENDS, so its start and its crater close on the two plates)
 export const MOUNT_SEAMS = Object.freeze([
-  Object.freeze({ from: [0.9123, -0.9434, 0.1366], to: [1.0917, -0.9464, 0.1366], gap: -1 }),
-  // (steering-wow-20261221: welded the other way, from its far end toward the open side, where the camera is; the clamp is behind the torch)
+  // (process-20261222, the second round: both welded from their far end toward the open end, where the camera is, so the open line shrinks toward the
+  // eye and the bead grows behind it; the first of the two ran the other way, so its ripples bow the other way now)
+  Object.freeze({ from: [1.0917, -0.9464, 0.1366], to: [0.9123, -0.9434, 0.1366], gap: 1 }),
   Object.freeze({ from: [1.0849, -1.3555, 0.1366], to: [0.9055, -1.3525, 0.1366], gap: -1 }),
 ]);
 function beadIndex(section, seams, steps = BEAD_STEPS) {
@@ -1119,14 +1132,19 @@ const pace = ({ from = 0.15, to = 0.9, speed = [[0, 1], [1, 1]], step = 0, dabs 
   // x along the seam at p, the share of the channel's unit gone; the share gone when x is reached; whether the bead is being laid
   return Object.freeze({ from, to, x: (p) => at((p - from) / (to - from)), p: (x) => from + (to - from) * of(x), rate: (p) => rateAt((p - from) / (to - from)) });
 };
-// The shaft's first seam: slow under the close view, then run on as the view draws back; its second at one speed. The
-// mount's first at one speed; its second brought on fast as the view comes in, then slow to its end.
+// By seam, not by the order they are laid in (WELD_ORDER). (process-20261222: each starts gently and runs at one speed; the joint laid second
+// takes less of its unit's time at the start, the torch swinging over from the first.)
 export const WELD_PACE = Object.freeze({
-  weld: Object.freeze([pace({ from: 0.13, to: 0.955, speed: [[0, 0.5], [0.08, 0.8], [0.62, 0.9], [0.76, 6], [0.97, 6], [1, 3]] }), pace({ from: 0.24, to: 0.95, speed: [[0, 0.4], [0.12, 1], [1, 1]] })]),
-  mount: Object.freeze([pace({ from: 0.15, to: 0.9, least: 0.25 }), pace({ from: 0.13, to: 0.9, speed: [[0, 1.6], [0.1, 2.6], [0.24, 2.6], [0.36, 1], [1, 0.8]], step: 0.5, dabs: (x) => dabCount('mount', 1, x) })]),
+  weld: Object.freeze([pace({ from: 0.2, to: 0.95, speed: [[0, 0.7], [0.12, 1], [1, 1]] }), pace({ from: 0.3, to: 0.93, speed: [[0, 0.7], [0.1, 1], [1, 1]] })]),
+  mount: Object.freeze([pace({ from: 0.36, to: 0.93 }), pace({ from: 0.16, to: 0.92, speed: [[0, 0.8], [0.12, 1], [1, 1]], step: 0.4, dabs: (x) => dabCount('mount', 1, x) })]),
 });
 // How far seam k of a weld ('weld', the shaft's; 'mount') is laid at its channel's v (0 to 1).
-export const weldLayAt = (kind, v, k) => WELD_PACE[kind][k].x(steadyAt(v, k));
+// (process-20261222: the order a weld's seams are laid in, by seam: the one at the picture's left first, beside
+// the words, on the shaft and on the mount. A channel's first unit lays WELD_ORDER[kind][0]; the seams themselves, their beads and their tint keep their places.)
+export const WELD_ORDER = Object.freeze({ weld: Object.freeze([0, 1]), mount: Object.freeze([1, 0]) });
+export const weldUnitOf = (kind, k) => WELD_ORDER[kind].indexOf(k);
+const steadyOn = (kind, v, k) => steadyAt(v, weldUnitOf(kind, k));
+export const weldLayAt = (kind, v, k) => WELD_PACE[kind][k].x(steadyOn(kind, v, k));
 export const mountLayAt = (v, k) => weldLayAt('mount', v, k);
 // The insert bead's corner is where the end face meets the neck; 28 ripples round a seam (about 2 mm apart).
 const INSERT_RIPPLE_CORNER_R = 7.71;
@@ -1176,15 +1194,11 @@ export const insertCrown = (k, phi) => { const seam = INSERT_SEAMS[k]; return se
 // dish, POOL_SHAPE): on the shaft [1.475, 8.8] mm (the surface about 8.75 mm), was the crown [1.5, 9.33]; on the mount
 // [1.55, 1.55] (the pool's top about 1.5 mm out along both legs), was [1.8, 1.8])
 export const INSERT_TIP = Object.freeze([1.475, 8.8]), MOUNT_TIP = Object.freeze([1.55, 1.55]);
-// Out of the corner, leaning back from the direction of travel (a push angle of about 23 degrees).
-const mountLean = (seam) => { const f = mountFrame(seam); return vNorm(vAdd(vAdd(vScale(f.gap, 1), vScale(f.down, 1.5)), vScale(f.t, -0.5))); };
 // (stage 2) The two TIG welds as the torch, the rod, the arc and the pool read them: each weld's seams, the arc's point
 // in its bead's section (corner), a point's place on a seam (at(seam, roll)(x, section point)), the torch's lean and the
 // crown's normal x along a seam, the channel that brings its torch in and takes it out, and for the shaft its roll
 // (rollOf: the shaft turns under the torch, below).
 const TAU = 2 * Math.PI;
-// The direction the torch travels relative to the shaft at phi round it (x increasing: phi decreasing).
-const insertTravel = (seam, phi) => vNorm(vSub(vScale(seam.frame.e1, Math.sin(phi)), vScale(seam.frame.e2, Math.cos(phi))));
 // (stage 2) A seam of the shaft's runs a little past a whole turn, INSERT_SPAN, so its end overlaps its start (a TIG
 // weld round a tube is tied in over its start); x along it from 0 to 1.
 export const INSERT_SPAN = 1.06;
@@ -1196,20 +1210,43 @@ const insertPhi = (seam, x, roll) => seam.start - TAU * INSERT_SPAN * x + roll;
 export const INSERT_ROLL_PARTS = Object.freeze(['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10']);
 const ROLLED = new Set([...INSERT_ROLL_PARTS, 'made-insert-beads']);
 function rollOf(v, k) { const front = weldLayAt('weld', v, k); return front > 0 && front < 1 ? TAU * front : 0; }
-export const insertRollAt = (c = {}) => { const v = c.weld || 0; return v > 1 && v < 1 + INSERT_SEAMS.length ? rollOf(v, Math.floor(v - 1)) : 0; };
+export const insertRollAt = (c = {}) => { const v = c.weld || 0; return v > 1 && v < 1 + INSERT_SEAMS.length ? rollOf(v, WELD_ORDER.weld[Math.floor(v - 1)]) : 0; };
 // A point, or a part's place, turned with the shaft (pose.roll, about the middle shaft's axis).
 const rollQuaternion = (theta) => { const u = MADE_FRAMES.middle.u, h = theta / 2, k = Math.sin(h); return [u[0] * k, u[1] * k, u[2] * k, Math.cos(h)]; };
 const rollPoint = (pose, point) => (pose.roll ? vAdd(MADE_FRAMES.middle.o, rotateByQuaternion(vSub(point, MADE_FRAMES.middle.o), pose.rollQuaternion)) : point);
 const rollPlace = (pose, placed) => (pose.roll ? { ...placed, position: rollPoint(pose, placed.position), quaternion: multiplyQuaternions(pose.rollQuaternion, placed.quaternion) } : placed);
+// ---- where the torch and the rod are held (process-20261222; agent decisions, schematic) ----
+// Both are held so that they stay inside the picture or leave it by its right side or its foot, never across the words or under the page's head. On
+// the shaft both come from below. On the mount the torch lies over the open middle between the uprights, never across a joint still to be laid, and
+// swings from one side to the other pointing toward the eye half way (`swing`), so it stays under the picture's top; the rod runs from the pool
+// toward the eye and down. The directions are the picture's: the shaft's [right, up, toward the eye] in the view SHAFT_FACE degrees round it,
+// its axis level; the mount's [along the base from its open end, across it, up off it] (MOUNT_AXES).
+const SHAFT_FACE = -50 * DEG;
+const shaftWay = ([right, up, toward]) => { const f = MADE_FRAMES.middle; return vNorm(vAdd(vScale(f.u, -right), vAdd(vScale(f.radial(SHAFT_FACE + Math.PI / 2), up), vScale(f.radial(SHAFT_FACE), toward)))); };
+const MOUNT_AXES = Object.freeze({ t: Object.freeze([0.9998645468238482, -0.016458675667882183, 0]), b: Object.freeze([0.016458675667882183, 0.9998645468238482, 0]), h: Object.freeze([0, 0, -1]) });
+const mountWay = ([t, b, h]) => vNorm(vAdd(vScale(MOUNT_AXES.t, t), vAdd(vScale(MOUNT_AXES.b, b), vScale(MOUNT_AXES.h, h))));
+// A point of the rack mount in its own millimetres: along the base (0 its middle, -16 its open end), across it, up off the face that is welded.
+const MOUNT_ORIGIN = Object.freeze([1.0, -1.15, 0.1366]);
+export const mountPoint = (t, b, h) => vAdd(MOUNT_ORIGIN, vAdd(vScale(MOUNT_AXES.t, t * MM), vAdd(vScale(MOUNT_AXES.b, b * MM), vScale(MOUNT_AXES.h, h * MM))));
+// (on an upright stage the shaft lies nearer the diagonal, and both are held a little higher off it)
+const HOLD_TALL = typeof matchMedia === 'function' && matchMedia('(orientation: portrait), (max-width: 767px)').matches;
+const HOLD = Object.freeze({
+  weld: INSERT_SEAMS.map(() => Object.freeze(HOLD_TALL ? { lean: shaftWay([0.08, -0.6, 0.79]), hand: shaftWay([0.4, -0.8, 0]), out: shaftWay([0.3, -0.95, 0.1]), rod: shaftWay([-0.45, -0.8, -0.25]) }
+    : { lean: shaftWay([0.36, -0.55, 0.755]), hand: shaftWay([0.6, -0.8, 0]), out: shaftWay([0.35, -0.93, 0.1]), rod: shaftWay([-0.45, -0.8, -0.25]) })),
+  mount: [Object.freeze({ lean: mountWay([0.15, -0.83, 0.52]), hand: mountWay([1, 0, -0.1]), out: mountWay([-1, 0, 0]), rod: mountWay([-0.93, -0.1, 0.3]) }),
+    Object.freeze({ lean: mountWay([0.15, 0.83, 0.52]), hand: mountWay([1, 0, -0.1]), out: mountWay([0, 0.95, 0.28]), rod: mountWay([-0.8, 0.42, 0.3]) })],
+  swing: mountWay([-0.85, 0, 0.3]),
+});
+const heldBy = (kind, seams) => (key) => (seam) => HOLD[kind][seams.indexOf(seam)][key];
 const TIG = Object.freeze({
   weld: Object.freeze({ kind: 'weld', seams: INSERT_SEAMS, corner: INSERT_TIP, torch: 'weldTorch',
     at: (seam, roll = 0) => (x, [a, r]) => seam.frame.point(seam.s + seam.out * a, r, insertPhi(seam, x, roll)),
     // (out of the joint's corner, leaning back from the travel, a push angle of about 20 degrees)
     // (stage 2: 25 degrees off the radial toward the insert, was 42, so the torch stands up over the shaft in the picture)
-    lean: (seam, x, roll = 0) => { const phi = insertPhi(seam, x, roll); return vNorm(vAdd(vAdd(vScale(seam.frame.u, seam.lean ?? 0.52 * seam.out), vScale(seam.frame.radial(phi), 1.1)), vScale(insertTravel(seam, phi), seam.push ?? -0.12))); },
+    lean: heldBy('weld', INSERT_SEAMS)('lean'), hand: heldBy('weld', INSERT_SEAMS)('hand'), out: heldBy('weld', INSERT_SEAMS)('out'), rod: heldBy('weld', INSERT_SEAMS)('rod'),
     normal: (seam, x, roll = 0) => vNorm(vAdd(vScale(seam.frame.u, seam.out), seam.frame.radial(insertPhi(seam, x, roll)))),
     roll: (v, k) => rollOf(v, k), over: (seam, x) => seam.frame.radial(insertPhi(seam, x, 0)), arc: 24 }),
-  mount: Object.freeze({ kind: 'mount', seams: MOUNT_SEAMS, corner: MOUNT_TIP, torch: 'mountTorch', at: (seam) => mountAt(seam), lean: (seam) => mountLean(seam), crosses: false,
+  mount: Object.freeze({ kind: 'mount', seams: MOUNT_SEAMS, corner: MOUNT_TIP, torch: 'mountTorch', at: (seam) => mountAt(seam), lean: heldBy('mount', MOUNT_SEAMS)('lean'), hand: heldBy('mount', MOUNT_SEAMS)('hand'), out: heldBy('mount', MOUNT_SEAMS)('out'), rod: heldBy('mount', MOUNT_SEAMS)('rod'), swing: HOLD.swing, arc: 14,
     normal: (seam) => vNorm(vAdd(mountFrame(seam).gap, mountFrame(seam).down)) }),
 });
 // realism-20261217: the mount's torch moves as a hand moves it, never fading. It comes in along its own axis from out of
@@ -1226,36 +1263,41 @@ export const torchOut = (u) => (u <= 0 ? 1 : u < 1 ? (1 - u) ** 3 : u < 2 ? (u -
 const burnAt = (P, p) => (p > P.from && p < P.to ? Math.min(smoothM((p - P.from) / 0.02), smoothM((P.to - p) / 0.012)) : 0);
 function mountTorchAt(v, reach, J = TIG.mount) {
   const seams = J.seams, corner = J.corner;
-  const k = Math.min(seams.length - 1, Math.max(0, Math.floor(v - 1)));
-  const P = WELD_PACE[J.kind][k], p = steadyAt(v, k), x = P.x(p);
+  // (n: the unit of the channel, k: the seam it lays, WELD_ORDER)
+  const n = Math.min(seams.length - 1, Math.max(0, Math.floor(v - 1))), order = WELD_ORDER[J.kind], k = order[n];
+  const P = WELD_PACE[J.kind][k], p = steadyAt(v, n), x = P.x(p);
   const arc = burnAt(P, p);
   const far = TORCH_FAR * torchOut(reach);
-  const crossing = J.crosses !== false && ((k === 0 && p > P.to && v < 2) || (k === 1 && p < P.from && v >= 2));
+  const crossing = J.crosses !== false && ((n === 0 && p > P.to && v < 2) || (n === 1 && p < P.from && v >= 2));
   if (crossing) {
     // (0.2 s lifting off the first seam's end and 0.3 s down to the second's start: s from 0 to 1 over both)
     // (steering-wow-20261221: the first share J.split of it (the mount's beat gives it a tenth of a second of the 0.6), and J.clear mm back
     // along its axis on the way, out of the picture and back, so the view swings in past the empty joint, not past the handle)
-    const split = J.split ?? 0.4, s = k === 0 ? split * (p - P.to) / (1 - P.to) : split + (1 - split) * p / P.from, e = smoothM(s);
+    const split = J.split ?? 0.4, s = n === 0 ? split * (p - P.to) / (1 - P.to) : split + (1 - split) * p / P.from, e = smoothM(s);
     const back = J.clear ? J.clear * smoothM(Math.min(1, s / 0.42)) * (1 - smoothM(Math.max(0, s - 0.42) / 0.58)) : 0;
-    const lean0 = J.lean(seams[0], 1, 0), lean1 = J.lean(seams[1], 0, 0);
-    const p0 = vAdd(J.at(seams[0], 0)(1, corner), vScale(lean0, 2 * MM)), p3 = vAdd(J.at(seams[1], 0)(0, corner), vScale(lean1, 2 * MM));
+    const first = seams[order[0]], second = seams[order[1]], lean0 = J.lean(first, 1, 0), lean1 = J.lean(second, 0, 0);
+    const p0 = vAdd(J.at(first, 0)(1, corner), vScale(lean0, 2 * MM)), p3 = vAdd(J.at(second, 0)(0, corner), vScale(lean1, 2 * MM));
     // (stage 2: over the shaft, J.over, it lifts straight off the shaft and comes straight down onto it, J.arc mm, so it
     // stays above the shaft as the view swings, not out along its leans)
-    const up0 = J.over ? J.over(seams[0], 1) : lean0, up1 = J.over ? J.over(seams[1], 0) : lean1, lift = (J.arc || TORCH_ARC) * MM;
+    const up0 = J.over ? J.over(first, 1) : lean0, up1 = J.over ? J.over(second, 0) : lean1, lift = (J.arc || TORCH_ARC) * MM;
     const position = cubic(p0, vAdd(p0, vScale(up0, lift)), vAdd(p3, vScale(up1, lift)), p3, e);
-    const direction = vNorm(vAdd(vScale(lean0, 1 - e), vScale(lean1, e)));
-    const n0 = J.normal(seams[0], 1, 0), n1 = J.normal(seams[1], 0, 0);
+    // (over: leaned toward `J.swing` half way, so it turns from one lean to the other through the picture, not up out of it)
+    const direction = vNorm(vAdd(vAdd(vScale(lean0, 1 - e), vScale(lean1, e)), vScale(J.swing || [0, 0, 0], 4 * e * (1 - e))));
+    const n0 = J.normal(first, 1, 0), n1 = J.normal(second, 0, 0);
     const normal = vNorm(vAdd(vScale(n0, 1 - e), vScale(n1, e)));
-    return { position: vAdd(position, vScale(direction, (far + back) * MM)), quaternion: basisZ(direction, [0, 0, 1]), opacity: 1, arc: 0, tip: vSub(position, vScale(direction, 2 * MM)),
-      direction, normal, k: e < 0.5 ? 0 : 1, p, x: e < 0.5 ? 1 : 0, far, crossing: true, cross: e, roll: 0 };
+    const out0 = J.out ? J.out(first) : direction, out1 = J.out ? J.out(second) : direction, hand0 = J.hand ? J.hand(first) : null, hand1 = J.hand ? J.hand(second) : null;
+    return { position: vAdd(position, vAdd(vScale(direction, back * MM), vScale(vLerp(out0, out1, e), far * MM))), quaternion: basisZ(direction, [0, 0, 1]), opacity: 1, arc: 0, tip: vSub(position, vScale(direction, 2 * MM)),
+      direction, normal, ...(hand0 ? { hand: vLerp(hand0, hand1, e) } : {}), k: order[e < 0.5 ? 0 : 1], n, p, x: e < 0.5 ? 1 : 0, far, crossing: true, cross: e, roll: 0 };
   }
   // (stage 2: it stands TORCH_STANDOFF mm off before the arc strikes and after it stops, in the picture, was 26 mm; and
   // mid-seam the welder held the rod back and the arc a little longer for a moment; not since steering-wow-20261221)
   // (the shaft turns under the torch as its seam is laid, J.roll, so its torch stays where it is in the picture)
   const roll = J.roll ? J.roll(v, k) : 0, tip = J.at(seams[k], roll)(x, corner), direction = J.lean(seams[k], x, roll);
   const lift = p < P.from ? 1 - smoothM(p / P.from) : p > P.to ? smoothM((p - P.to) / (1 - P.to)) : 0;
-  const position = vAdd(tip, vScale(direction, (2 + TORCH_STANDOFF * lift + far) * MM));
-  return { position, quaternion: basisZ(direction, [0, 0, 1]), opacity: 1, arc, tip, direction, k, p, x, far, lifted: (TORCH_STANDOFF * lift + far) * MM, roll,
+  // (process-20261222: it comes and goes the way its handle lies, J.out, so it enters and leaves by the picture's side; `hand`, that way)
+  const out = J.out ? J.out(seams[k]) : direction;
+  const position = vAdd(tip, vAdd(vScale(direction, (2 + TORCH_STANDOFF * lift) * MM), vScale(out, far * MM)));
+  return { position, quaternion: basisZ(direction, [0, 0, 1]), opacity: 1, arc, tip, direction, ...(J.hand ? { hand: J.hand(seams[k]) } : {}), k, n, p, x, far, lift: TORCH_STANDOFF * lift, lifted: (TORCH_STANDOFF * lift + far) * MM, roll,
     normal: J.normal(seams[k], x, roll) };
 }
 
@@ -1272,7 +1314,7 @@ const CLOCK_STEP = 1 / 240, CLOCK_BACK = 20, CLOCK_STATIONS = 16, CLOCK_N = CLOC
 const clockCache = new WeakMap();
 // The station n of seam k is passed when the mount's channel reaches this value (mountLayAt = n / CLOCK_STATIONS).
 let PASS = null;
-const passValue = (kind, k, n) => (PASS || (PASS = Object.fromEntries(Object.entries(WELD_PACE).map(([each, seams]) => [each, seams.map((P, j) => Array.from({ length: CLOCK_N }, (unused, i) => 1 + j + easeOf(P.p(i / CLOCK_STATIONS))))]))))[kind][k][n];
+const passValue = (kind, k, n) => (PASS || (PASS = Object.fromEntries(Object.entries(WELD_PACE).map(([each, seams]) => [each, seams.map((P, j) => Array.from({ length: CLOCK_N }, (unused, i) => 1 + weldUnitOf(each, j) + easeOf(P.p(i / CLOCK_STATIONS))))]))))[kind][k][n];
 function passTimes(pose, kind, seams) {
   const at = pose.channelsAt, t = pose.t;
   if (typeof at !== 'function' || !(t > 0)) return null;
@@ -1315,7 +1357,7 @@ export function weldAges(pose, kind, seams) {
   for (let k = 0; k < seams; k++) for (let n = 0; n < CLOCK_N; n++) {
     const i = k * CLOCK_N + n, passed = v >= passValue(kind, k, n) - 1e-9;
     if (times) ages[i] = times[i] <= pose.t ? pose.t - times[i] : -1;
-    else ages[i] = passed ? (pose.still ? COOLED : 2 * (steadyAt(v, k) - steadyAt(passValue(kind, k, n), k))) : -1;
+    else ages[i] = passed ? (pose.still ? COOLED : 2 * (steadyOn(kind, v, k) - steadyOn(kind, passValue(kind, k, n), k))) : -1;
   }
   return ages;
 }
@@ -1524,8 +1566,9 @@ function beadColourInto(colour, c, q, s, cooled, grey = 0, chroma = 1) {
 }
 // (the arc's strength on seam k at the weld channel v: as the torch's, mountTorchAt; 0 on any other seam)
 const arcOnSeam = (kind, v, k) => {
-  if (Math.min(1, Math.max(0, Math.floor(v - 1))) !== k || !(v > 1 + k) || !(v < 2 + k)) return 0;
-  return burnAt(WELD_PACE[kind][k], steadyAt(v, k));
+  const n = weldUnitOf(kind, k);
+  if (Math.min(1, Math.max(0, Math.floor(v - 1))) !== n || !(v > 1 + n) || !(v < 2 + n)) return 0;
+  return burnAt(WELD_PACE[kind][k], steadyOn(kind, v, k));
 };
 // (perf, stage 2: a step whose section is settled, its pool term exactly 1 (MOUNT_POOL_MM or more behind the front),
 // has the same points, places and final oxide at any pose: they are kept per seam and step, written once by the same
@@ -1586,7 +1629,7 @@ const beadSurface = (B) => {
       // (molten while the arc is on the seam's front and MOLTEN_AFTER s after: the front's own age; a still shows it set)
       const frontAge = ageAt(ages, k, B.ageX(amount), B.ageX(amount)), molten = pose.still || !(amount > 0) ? 0 : 1 - smoothM(Math.max(0, frontAge) / MOLTEN_AFTER);
       frontAge_ = frontAge;
-      const arc = pose.still ? 0 : arcOnSeam(B.kind, v, k), sectionOf = beadSection(B, k, seam, amount, molten, arc > 0 ? arc * dabAt(B.kind, k, amount, steadyAt(v, k), 0.16) : 0);
+      const arc = pose.still ? 0 : arcOnSeam(B.kind, v, k), sectionOf = beadSection(B, k, seam, amount, molten, arc > 0 ? arc * dabAt(B.kind, k, amount, steadyOn(B.kind, v, k), 0.16) : 0);
       // (the pool's leading edge, its nose `lead` mm ahead of the arc; every step past it is the leading edge's own
       // section, collapsed to the pool's sink point: written once, then copied)
       const xf = sectionOf.xf, rowOf = rowsTo(xf, B.steps, B.length);
@@ -1863,7 +1906,7 @@ const mountBeadKey = (pose) => {
 // (the fix round, perf) What a weld's beads' points depend on, for the renderer: how far each seam is laid and its drop's swell under the arc. While they
 // only cool, their colours and heat change and their points do not, and the renderer keeps their normals and bounds.
 const beadShape = (B) => (pose) => { const v = pose.channels?.[B.kind] || 0; return B.seams.map((seam, k) => { const amount = B.lay(v, k), arc = pose.still ? 0 : arcOnSeam(B.kind, v, k);
-  return `${amount}:${arc > 0 ? arc * dabAt(B.kind, k, amount, steadyAt(v, k), 0.16) : 0}`; }).join(); };
+  return `${amount}:${arc > 0 ? arc * dabAt(B.kind, k, amount, steadyOn(B.kind, v, k), 0.16) : 0}`; }).join(); };
 const insertBeadShape = beadShape(INSERT_BEAD_SPEC), mountBeadShape = beadShape(MOUNT_BEAD_SPEC);
 
 // The tint and the arc's light on the mount's own plate and tabs (the renderer's weld surface, on the plate's look): each
@@ -1898,7 +1941,7 @@ export function mountWeldField(pose) {
   const on = smoothM(v) * (1 - smoothM(v - (1 + MOUNT_SEAMS.length)));
   if (!(on > 0)) return null;
   return { kind: 'mount', on, seams: pose.mountBy ? MOUNT_FIELD_SEAMS.map((seam) => seamCarried(pose.mountBy, seam)) : MOUNT_FIELD_SEAMS, ages: mountAges(pose), front: MOUNT_SEAMS.map((seam, k) => mountLayAt(v, k)), stations: CLOCK_STATIONS, unit: MM,
-    length: MOUNT_SEAM_MM, lut: tintLutOf(), width: MOUNT_TINT_WIDTH, legs: MOUNT_LEG, cool: WELD_COOL, edges: MOUNT_EDGES };
+    length: MOUNT_SEAM_MM, lut: tintLutOf(), width: MOUNT_TINT_WIDTH, legs: MOUNT_LEG, cool: WELD_COOL, edges: MOUNT_EDGES, seat: pose.mountBy ? carriedPlace(pose.mountBy, SEATED) : SEATED, own: mountOwn(pose.channels) };
 }
 // (stage 2) The shaft's weld field, for the same weld surface on the shaft and its inserts (their look): each seam a ring
 // round the shaft's axis (from: its centre on the end face; to: out along the axis; gap and down: the directions of its
@@ -1917,7 +1960,7 @@ export function insertWeldField(pose) {
     return seamCarried(pose.shaftBy, { from: own, to: vAdd(own, vScale(f.u, seam.out * 10 * MM)), gap: f.radial(seam.start + roll), down: f.radial(seam.start + roll + Math.PI / 2) });
   });
   return { kind: 'weld', on, seams, ages: agesOf(pose, 'weld'), front: INSERT_SEAMS.map((seam, k) => weldLayAt('weld', v, k)), stations: CLOCK_STATIONS, unit: MM,
-    length: INSERT_SEAM_MM, lut: tintLutOf(), width: INSERT_TINT_WIDTH, cool: WELD_COOL, ring: INSERT_RING, span: INSERT_SPAN, crawl: rippleCrawl(pose, 'weld', INSERT_SEAMS.length) };
+    length: INSERT_SEAM_MM, lut: tintLutOf(), width: INSERT_TINT_WIDTH, cool: WELD_COOL, ring: INSERT_RING, span: INSERT_SPAN, crawl: rippleCrawl(pose, 'weld', INSERT_SEAMS.length), seat: shaftSeat(pose), own: shaftOwn(c), spin: teethCalm(pose) };
 }
 // (correction round) The shaft's ripples while it turns under the torch: their fine shading (the bead's shader) moves
 // past the eye at about 19 ripples a second, more than half a ripple a frame at 30 frames a second, so it would crawl and
@@ -1933,9 +1976,22 @@ export const RIPPLE_CRAWL = Object.freeze({ keep: 0.3, slow: 8, fast: 16 });
 function rippleCrawl(pose, kind, seams) {
   const at = pose.channelsAt, v = pose.channels?.[kind] || 0;
   if (pose.still || typeof at !== 'function' || !(v > 1) || !(v < 1 + seams)) return 1;
-  const h = 1 / 60, k = Math.min(seams - 1, Math.floor(v - 1)), read = (t) => weldLayAt(kind, at(t)?.[kind] || 0, k);
+  const h = 1 / 60, k = WELD_ORDER[kind][Math.min(seams - 1, Math.floor(v - 1))], read = (t) => weldLayAt(kind, at(t)?.[kind] || 0, k);
   const rate = Math.abs(read(pose.t + h) - read(pose.t - h)) / (2 * h) * (kind === 'mount' ? MOUNT_FINE : INSERT_FINE).ripples;
   return 1 - (1 - RIPPLE_CRAWL.keep) * smoothM((rate - RIPPLE_CRAWL.slow) / (RIPPLE_CRAWL.fast - RIPPLE_CRAWL.slow));
+}
+// process-20261222: the splined ends' teeth as the shaft turns under the arc: near the eye their lit and shaded sides pass ten times a second and more,
+// a flicker. While it turns their shading goes TEETH_CALM.most of the way to that of the round they stand on, by how fast it turns (turns a
+// second), and comes back as it stops; a still shows them plain.
+const TEETH_CALM = Object.freeze({ most: 0.68, slow: 0.1, fast: 0.42, over: 0.18 });
+function teethCalm(pose) {
+  const at = pose.channelsAt;
+  if (pose.still || typeof at !== 'function' || !(pose.channels?.weldStand >= 2 && pose.channels.weldStand < 3)) return 0;
+  // (turns laid by a moment, over both joints; its speed is taken over `over` s each way, so the shading comes and goes with no step)
+  const laid = (t) => { const v = at(t)?.weld || 0; return WELD_ORDER.weld.reduce((sum, k) => sum + (v > 1 ? weldLayAt('weld', v, k) : 0), 0); };
+  const h = TEETH_CALM.over / 3, L = Array.from({ length: 7 }, (unused, i) => laid(pose.t + (i - 3) * h));
+  const calm = [1, 2, 3, 3, 2, 1].reduce((sum, w, i) => sum + w * smoothM((Math.abs(L[i + 1] - L[i]) / h - TEETH_CALM.slow) / (TEETH_CALM.fast - TEETH_CALM.slow)), 0) / 12;
+  return TEETH_CALM.most * calm;
 }
 // The exposure's dip while the arc burns (the arc reads as bright on the white page): up to ARC_DIM, in over 0.35 s as it
 // strikes and out over 0.4 s after it stops (two dips per beat, no flashes).
@@ -2014,7 +2070,7 @@ function arcEndsOf(pose) {
   }
   const rod = kitRodPlace(c), out = rod.visible ? rotateByQuaternion([0, 0, 1], rod.quaternion) : null;
   // (the fix round: the pool's light on the plates warms and dies with the crater after the arc is out)
-  const J = TIG[weld.kind], at = weld.crossing ? J.at(J.seams[0], J.roll ? J.roll(weld.v, 0) : 0)(1, J.corner) : weld.tip, glow = 0.9 * hot;
+  const J = TIG[weld.kind], firstSeam = WELD_ORDER[weld.kind][0], at = weld.crossing ? J.at(J.seams[firstSeam], J.roll ? J.roll(weld.v, firstSeam) : 0)(1, J.corner) : weld.tip, glow = 0.9 * hot;
   const pool = hot > 0.01 ? { position: vAdd(at, vScale(weld.normal, 0.3 * MM)), strength: Math.max(weld.arc * ARC_POOL_LIGHT.gain, glow), color: vLerp([1, 0.36, 0.1], ARC_POOL_LIGHT.color, weld.arc), radius: ARC_POOL_LIGHT.radius, reach: ARC_POOL_LIGHT.reach } : null;
   return { foot: weld.tip, top: weld.position, hot, pool, unit: MM, rod: rod.visible ? { a: vAdd(rod.position, vScale(out, 0.8 * MM)), b: vAdd(rod.position, vScale(out, 40 * MM)), radius: ROD[weld.kind].radius } : null };
 }
@@ -2030,7 +2086,7 @@ function mountTorchPlace(c) {
   if (!weld || !(weld.far < TORCH_FAR - 1e-6)) return { visible: false };
   // (stage 2: on the shaft, turning under it, the handle runs away from the camera's side and out over the insert, so
   // the torch is seen side on and its hose leaves the picture behind it, not across the shaft)
-  const handle = weld.insert ? vAdd(weld.travel, [0, 0, 0.8]) : vAdd(vScale(weld.travel, -1), vScale(weld.normal, 0.35));
+  const handle = weld.hand ? weld.hand : weld.insert ? vAdd(weld.travel, [0, 0, 0.8]) : vAdd(vScale(weld.travel, -1), vScale(weld.normal, 0.35));
   return { visible: true, position: weld.position, quaternion: basisZ(weld.direction, handle) };
 }
 function mountArcPlace(c) {
@@ -2058,14 +2114,12 @@ function mountGlarePlace(c) {
 // tungsten; it dabs once for each ripple, the ripple it makes, and its tip balls a little as it melts; its rise above
 // the crown is less, the arc's point now being on the crown)
 // (stage 2: the shaft's seams as the mount's, its dabs INSERT_DABS a seam)
-const ROD = Object.freeze({ weld: Object.freeze({ radius: 0.8, length: [46, 32], rise: 0.1, every: 1 }), mount: Object.freeze({ radius: 0.8, length: [50, 35], rise: -0.1, every: 1 }),
+const ROD = Object.freeze({ weld: Object.freeze({ radius: 0.8, length: [46, 32], rise: 0.1, every: 1 }), mount: Object.freeze({ radius: 0.8, length: [50, 35], rise: -0.1, every: 1, away: 2.6 }),
   angle: 20 * DEG, lead: 1.15, rise: 0.6 });
 // (the fix round: held where it is seen to feed the pool and leaves by the stage's top, clear of the words: on the mount ahead of the pool and up out
 // of the corner between the two plates; on the shaft ahead of the pool and up along the tube)
-const rodAxisOf = (weld) => {
-  if (weld.kind === 'mount') { const f = mountFrame(weld.seam); return vNorm(vAdd(vAdd(vScale(f.t, 0.54), vScale(f.down, 0.68)), vScale(f.gap, 0.38))); }
-  return vNorm(vAdd(vAdd(vScale(weld.travel, 0.42), vScale(weld.normal, 0.58)), vScale(weld.seam.frame.u, -1)));
-};
+// (process-20261222: HOLD's rod, by seam)
+const rodAxisOf = (weld) => TIG[weld.kind].rod(weld.seam);
 export function fillerRodAt(c = {}) {
   const weld = weldAt(c);
   if (!weld || !(weld.opacity > 0)) return null;
@@ -2081,12 +2135,10 @@ export function fillerRodAt(c = {}) {
   // moves, not faded: its tip moved as the torch is moved off its working place)
   // (stage 2: and on the way out it goes faster than the torch, 1.8 times as far, so it leaves the picture with it, not
   // after it)
-  // (on the shaft it goes straight up off the shaft, not along the torch's lean, which in the second seam's view points
-  // at the caption)
-  const away = weld.insert ? weld.seam.frame.radial(insertPhi(weld.seam, weld.x, weld.roll || 0)) : weld.direction;
-  if (weld.lifted) tip = vAdd(tip, vScale(away, weld.lifted + (weld.insert ? 0.8 : 0) * (weld.far || 0) * MM));
-  // (steering-wow-20261221: also back along itself, clear of the torch, whose handle now lies the rod's way)
-  if (weld.lifted) tip = vAdd(tip, vScale(axis, (weld.insert ? 1 : 0.9) * (weld.far || 0) * MM));
+  // (process-20261222: lifted off with the torch by its standoff, off the metal; and away along itself, as a hand draws it back; on the mount,
+  // where it lies nearly along the line of sight, further, so the two come and go together in the picture)
+  const off = weld.insert ? weld.seam.frame.radial(insertPhi(weld.seam, weld.x, weld.roll || 0)) : weld.normal;
+  tip = vAdd(tip, vAdd(vScale(off, 0.5 * (weld.lift || 0) * MM), vScale(axis, (size.away ?? 1.3) * (weld.far || 0) * MM)));
   const used = weld.seams.reduce((sum, seam, k) => sum + weldLayAt(weld.kind, weld.v, k), 0) / weld.seams.length;
   return { kind: weld.kind, tip, axis, normal: weld.normal, length: size.length[0] + (size.length[1] - size.length[0]) * used, radius: size.radius,
     heat: weld.arc * (0.45 + 0.5 * dab), opacity: 1, dab, used };
@@ -2280,7 +2332,39 @@ const CHANNELS = Object.freeze(['lathe', 'mill', 'cage', 'weld', 'mount', 'fatig
   // (steering-wow-20261221: how each machine comes, holds the work and goes, and its spindle's turns: LATHE_STAGE below)
   'latheSet', 'latheBar', 'latheTurns', 'millSet', 'millTool', 'cageSet', 'cageTurns', 'cageChange',
   // (the fix round: the steering leaving the lower shaft, and the finished shaft shown beside the next machine: HAND_OVERS)
-  'apart', 'aside']);
+  'apart', 'aside',
+  // (steering-process-20261222: 1, the machine's castings are left out and only what holds and cuts the work is drawn: workOnly below)
+  // (and the shaft's change of ends, in the picture: shaftChange below)
+  // (its second round: how far what stands away from the cut has gone into the page's white: receding and castingFade below)
+  'workOnly', 'latheChange', 'recede', 'shown']);
+// ---- the work leads (steering-process-20261222; agent decisions on the owner's words: show the process, not the machine) ----
+// The machining beats open on a look at the machine and are then about the work: with the channel workOnly at 1 the lathe's headstock, bed,
+// saddle and tailstock are not drawn, only the chuck and its jaws, the live centre, the tools in their holders and post. It changes to 1 at
+// an instant in which all four have gone into the white (castingFade), so nothing is seen to go. (Between 0 and 1, the cage's beat: the
+// castings stand round the work's own gear, cageRides.) The mill's table stays under its V-blocks.
+const workOnly = (c) => (c.workOnly || 0) >= 1;
+// (its third round, agent decisions on the owner's word that the lathe and the mill may be shown a little more: what holds and what cuts keeps its own
+// colour, steel, black jaws, a dark post, grey V-blocks; it had gone near white. RECEDE, mm from its own place: only what lies beyond the first softens,
+// and would be white at the second. It comes on while the view closes on the work, channel recede to 1.)
+const RECEDE = Object.freeze({ chuck: Object.freeze([80, 210]), tool: Object.freeze([240, 420]), centre: Object.freeze([40, 160]), drill: Object.freeze([80, 220]), bar: Object.freeze([60, 200]),
+  // (the cage's cuts are seen along the slide, not across it: there it softens sooner, so the work leads)
+  cageTool: Object.freeze([160, 310]),
+  // (the mill's: each V-block and clamp round the shaft where it holds it, its cutter and its drill round their own tips)
+  hold: Object.freeze([40, 160]), cutter: Object.freeze([40, 130]), bit: Object.freeze([40, 130]) });
+const receding = (c, focus, [near, far]) => { const k = 40 * (1 - smoothM(c.recede || 0)) + 1; return { focus, near: near * k * MM, far: far * k * MM, presence: 1 }; };
+// (The castings round the work: whole and solid through the look at the machine; as the view closes in, their far ends go into the page's white first, before they
+// would come under the words, and the white closes in on the work, `from` to `to`, mm from it; past recede 1, to 2, what is left of them goes. The lathe leaves nothing behind
+// the chuck; the mill keeps the table under its V-blocks and its spindle over them.)
+// (`cage`: the headstock's `from` in the cage's beat, whose words come up beside it from 0.9 s: its far end is the first to go)
+// (the mill slides in out of the same white and has its colour as it stops: at full strength its cables, slots and handwheel, crossing the picture in under a second, flickered)
+// (`gone`: it is not drawn from recede 1 on, all of it white by then: the headstock, whose chuck is smaller than its kit's and whose carriage comes up to it, and the mill's column)
+const CASTINGS = Object.freeze({ lathe: Object.freeze({ from: Object.freeze([900, 1500]), to: Object.freeze([70, 190]) }), headstock: Object.freeze({ from: Object.freeze([900, 1500]), cage: Object.freeze([720, 1150]), to: Object.freeze([60, 160]), gone: true }),
+  table: Object.freeze({ from: Object.freeze([1500, 2400]), to: Object.freeze([70, 200]) }), column: Object.freeze({ from: Object.freeze([1500, 2400]), to: Object.freeze([40, 150]), gone: true }), head: Object.freeze({ from: Object.freeze([1500, 2400]), to: Object.freeze([200, 420]) }) });
+const castingFade = (c, focus, { from, to }) => { const on = smoothM(c.recede || 0), at = (k) => from[k] * (to[k] / from[k]) ** on * MM; return { focus, near: at(0), far: at(1), presence: (1 - smoothM((c.recede || 0) - 1)) * (c.millSet >= 1 && c.millSet < 2 ? smoothM((c.millSet - 1.45) / 0.5) : 1) }; };
+// (where the work is, by the machine: the lathe's at the tool's end of the bar, so its headstock is the first to go)
+// (the mill's table and column from the table's own top under the first V-block, so its slots' floors keep the tone of the table beside them)
+const castingFocus = (stand) => (stand.startsWith('made-cage') ? MADE_FRAMES.cage.point(100) : !stand.startsWith('made-mill') ? MADE_FRAMES.shaft.point(112)
+  : stand.startsWith('made-mill-head') ? MADE_FRAMES.shaft.point(14) : vAdd(MADE_FRAMES.shaft.point(14), vScale(MILL_UP, -V_BLOCK.table * MM)));
 // ---- the shaft's lathe on the stage (steering-wow-20261221; agent decisions) ----
 // latheSet: 0 away; 1 below the stage; 2 risen, LATHE_STAGE.back mm short of the bar with its jaws open; 3 on the bar, its
 // jaws closed; 4 the second setup, the bar held by its other end (the change is made out of the picture, the camera on
@@ -2290,6 +2374,34 @@ const CHANNELS = Object.freeze(['lathe', 'mill', 'cage', 'weld', 'mount', 'fatig
 // (the fix round: and 3.5 to 4, the second setup reaches the shaft's turned end, LATHE_STAGE.reach mm short of it with its
 // jaws open and its tailstock still run back; the jaws close at 4)
 const LATHE_STAGE = Object.freeze({ drop: 1080, sink: 1000, back: 22, open: 7, clear: 52, reach: 74 });
+// ---- the shaft's change of ends, in the picture (steering-process-20261222; agent decisions) ----
+// latheChange: to 1 the jaws let the bar go (its live centre and its turning tool have left by the picture's right side before); to 2 it is drawn SHAFT_CHANGE.out mm off along the spindle's
+// line; to 3 it is turned end for end in the picture's plane, in the clear; to 4 it goes back in, held by the end that was turned; to 5 the
+// jaws close on it. So the chuck keeps its place and the free end is again the one to the right, where the tool, and then the drill,
+// come to it (each end is drilled in its turn). To 6 the jaws open again; to 7 it is drawn off; to 8 it is turned on the same way, to the model's own place, while the chuck
+// sinks out of the picture. Everything the second setup works with is told in the shaft's own frame and turned with it.
+const SHAFT_CHANGE = Object.freeze({ centre: (2 + 126 + 1.5) / 2, out: 24, tool: Object.freeze([150, 210]), waits: 74, centreOff: 420, drill: 420, sink: 1000 });
+const between = (x, a, b) => clampM((x - a) / (b - a));
+function shaftChange(c) {
+  const X = c.latheChange || 0;
+  if (!(X > 0)) return null;
+  return {
+    setup: X < 2.5 ? 1 : 2, X,
+    open: X < 5 ? smoothM(X) * (1 - smoothM(X - 4)) : smoothM(X - 5),
+    out: X < 5 ? smoothM(between(X, 1, 2.1)) * (1 - smoothM(between(X, 2.9, 4))) : smoothM(between(X, 6, 7)) * (1 - smoothM(between(X, 7.1, 8))),
+    turn: X < 5 ? smoothM(between(X, 1.75, 3.25)) : 1 + smoothM(between(X, 6.6, 8)),
+    sink: clampM(between(X, 6.6, 7.8)) ** 2,
+  };
+}
+// A thing of the shaft's own frame as the change has it: turned about the upright through the shaft's middle, and drawn off.
+const shaftTurnedBy = (halfTurns, off) => {
+  // (its second round: about the line from the front, so it swings round like a clock's hand, its length always seen; about the upright it pointed at the viewer)
+  const frame = SHAFT_TURN.frame, front = vCross(frame.u, LATHE_UP.get(SHAFT_TURN)), centre = frame.point(SHAFT_CHANGE.centre), a = Math.PI * halfTurns / 2, sine = Math.sin(a), q = [front[0] * sine, front[1] * sine, front[2] * sine, Math.cos(a)];
+  return { q, dir: (d) => rotateByQuaternion(d, q), point: (p) => vAdd(vAdd(rotateByQuaternion(vSub(p, centre), q), centre), vScale(frame.u, off * MM)) };
+};
+// The second setup's own turn (its works are told where the shaft stands in the model).
+let secondSetup = null;
+const SECOND_SETUP = () => (secondSetup ||= shaftTurnedBy(1, 0));
 // A machine arriving: past its place by a little, then back onto it (its weight).
 const arrive = (x, k = 0.55) => { const y = clampM(x) - 1; return 1 + (k + 1) * y * y * y + k * y * y; };
 const stageAt = (value, stage) => {
@@ -2303,14 +2415,15 @@ const stageAt = (value, stage) => {
 // (the fix round: the machine is one object throughout: millSet 1 to 2 it slides in whole along its table's own axis, its stirrups
 // passing along the shaft with their screws up; to 3 the screws come down; 4 to 4.25 they go up again, and to 5 it slides away
 // as it came. Its tools change by the head's going up, millTool.)
-const MILL_STAGE = Object.freeze({ slide: 2900, change: 95 });
+const MILL_STAGE = Object.freeze({ slide: 1700, change: 95, up: 26 });
 function millStage(c) {
   const S = c.millSet;
   if (S === undefined) return undefined;
   if (!(S >= 1) || S >= 5) return null;
   const T = c.millTool || 0, gone = clampM((S - 4.2) / 0.8);
   return { up: 0, along: MILL_STAGE.slide * (S < 2 ? 2 - S : gone * gone), open: S < 4 ? 1 - smoothM(S - 2) : smoothM((S - 4) / 0.25), head: 0,
-    cutter: T < 1 ? MILL_STAGE.change * T * T : null, drill: T >= 1 ? MILL_STAGE.change * (2 - T) * (2 - T) : null };
+    // (steering-process-20261222: it comes drawn up, clear of the shaft's end, and is brought down as the screws close)
+    cutter: T < 1 ? MILL_STAGE.change * T * T + (S < 3 ? MILL_STAGE.up * (1 - smoothM(S - 2)) : 0) : null, drill: T >= 1 ? MILL_STAGE.change * (2 - T) * (2 - T) : null };
 }
 // The cage's lathe on the stage: cageSet below 2 away; 2 on the blank, its jaws closed; to 2.9 its tailstock, the drill in it and
 // its carriage run back along the bed; 3 the second setup, the cage held by its turned end; 4 to 4.25 its jaws open, and it draws
@@ -2334,13 +2447,19 @@ function cageStage(c) {
 function cageOff(c) {
   const X = c.cageChange || 0;
   if (!(X > 1) || X >= 3) return null;
+  // (steering-process-20261222: only as far off as it needs to turn in the clear, so it never leaves the picture)
+  if (workOnly(c)) return X < 2 ? { off: CAGE_STAGE.clear * smoothM(X - 1), turn: 0 } : { off: CAGE_STAGE.clear * (1 - smoothM(between(X - 2, 0.6, 1))), turn: 1 - smoothM(between(X - 2, 0, 0.72)) };
   if (X < 2) return { off: CAGE_STAGE.off * (X - 1) ** 2, turn: 0 };
   // (in to CAGE_STAGE.clear mm off the jaws, turned there in the clear, then home)
   // (publish round: it stands there a moment, 0.18 of the move, before it turns, so that its turning is seen)
   const x = X - 2, clear = CAGE_STAGE.clear;
   return { off: (CAGE_STAGE.off - clear) * (1 - clampM(x / 0.27)) ** 2 + clear * (1 - smoothM((x - 0.76) / 0.24)), turn: 1 - smoothM((x - 0.4) / 0.42) };
 }
-const latheStage = (c) => (c.latheSet === undefined ? undefined : stageAt(c.latheSet, LATHE_STAGE));
+const latheStage = (c) => {
+  if (c.latheSet === undefined) return undefined;
+  const stage = stageAt(c.latheSet, LATHE_STAGE), change = stage && shaftChange(c);
+  return change ? { ...stage, setup: change.setup, open: change.open, up: stage.up - SHAFT_CHANGE.sink * change.sink, change } : stage;
+};
 // (round 6, the coordinator: a dissolve of about 0.2 s, so no still sits in it) in over 0.45 to 0.73 of the first unit
 // (the cage: about 1.12 to 1.31 s into its beat; the shaft lathe is staged on its own, SHAFT_STAGE)
 const fadeIn = (v) => smoothM((v - 0.45) / 0.28);
@@ -2534,7 +2653,8 @@ function chipSources(c) {
   for (const [part, channel, phi] of [[SHAFT_TURN, 'lathe', SHAFT_TOOL_PHI], [CAGE_TURN, 'cage', CAGE_TOOL_PHI]]) {
     const v = c[channel] || 0;
     if (!(v > 1)) continue;
-    const turn = part === CAGE_TURN ? cageTurnAt(v) : null, up = LATHE_UP.get(part), frame = part.frame;
+    const staged = part === SHAFT_TURN && c.latheSet !== undefined, second = staged && (c.latheChange || 0) >= 2.5;
+    const turn = part === CAGE_TURN ? cageTurnAt(v) : second ? { quaternion: SECOND_SETUP().q, centre: SHAFT_TURN.frame.point(SHAFT_CHANGE.centre) } : null, up = LATHE_UP.get(part), frame = part.frame;
     const moved = (point) => (turn ? vAdd(rotateByQuaternion(vSub(point, turn.centre), turn.quaternion), turn.centre) : point);
     const turned = (dir) => (turn ? rotateByQuaternion(dir, turn.quaternion) : dir);
     // (round 3) the face of the jaws holding the work: the first chuck's before the part is turned end for end, the
@@ -2553,14 +2673,15 @@ function chipSources(c) {
         if (top ? tipS > faceS - 0.5 : tipS < faceS + 0.5) return;
         const radius = op.knots[op.knots.length - 1][1];
         const axis = turned(vScale(frame.u, top ? 1 : -1));
-        sources.push({ kind: 'bore', origin: moved(frame.point(faceS)), axis, e1: turned(frame.e1), e2: turned(frame.e2), radius, up, share: 0.45, keep: { point: jaws, axis }, floor: part === CAGE_TURN ? frame.o : null });
+        sources.push({ kind: 'bore', origin: moved(frame.point(faceS)), axis, e1: turned(frame.e1), e2: turned(frame.e2), radius, up, share: 0.3, keep: { point: jaws, axis }, floor: part === CAGE_TURN ? frame.o : null });
       } else {
         const q = at.quaternion, back = turned(rotateByQuaternion([1, 0, 0], q));
-        // (steering-wow-20261221: the second pass, seen close, has one long chip instead: COIL)
-        if (part === SHAFT_TURN && k === 3 && c.latheSet !== undefined) return;
+        // (steering-wow-20261221: the second pass, seen close, has one long chip instead: COIL; steering-process-20261222: both have, and the
+        // collar's short pass)
+        if (staged) return;
         // (realism-20261217: the shaft's, curled at the insert and carried on the carriage: SHAFT_CHIPS)
         const carrier = part === SHAFT_TURN ? (op.tool === 'turnTop' ? 'made-lathe-tool' : 'made-lathe-tool-2') : null;
-        sources.push({ kind: 'turn', origin: moved(at.position), back, out: turned(rotateByQuaternion([0, 1, 0], q)), up, share: carrier ? SHAFT_CHIPS.share : 0.55, keep: { point: jaws, axis: back }, carrier, floor: carrier ? null : frame.o });
+        sources.push({ kind: 'turn', origin: moved(at.position), back, out: turned(rotateByQuaternion([0, 1, 0], q)), up, share: carrier ? SHAFT_CHIPS.share : 0.36, keep: { point: jaws, axis: back }, carrier, floor: carrier ? null : frame.o });
       }
     });
   }
@@ -2571,7 +2692,7 @@ function chipSources(c) {
     const frame = MADE_FRAMES.shaft, along = frame.u, side = vCross(MILL_UP, along);
     if (k < 4) {
       const at = millToolPlace('cutter')(c);
-      if (at.visible) sources.push({ kind: 'mill', origin: at.position, along, side, up: MILL_UP, share: 1 });
+      if (at.visible) sources.push({ kind: 'mill', origin: at.position, along, side, up: MILL_UP, share: 0.6 });
     } else {
       const hole = HOLES[k - 4], mouth = vAdd(frame.point(hole.s), vScale(MILL_UP, FLAT.distance * MM)), at = millToolPlace('drill')(c);
       if (at.visible && vDot(vSub(mouth, at.position), MILL_UP) > 0.5 * MM) sources.push({ kind: 'drill', origin: mouth, along, side, up: MILL_UP, radius: HOLE_RADIUS, share: 0.7 });
@@ -2587,7 +2708,7 @@ function chipState(source, j, n, age, ctx) {
   if (age > CHIP_SHORT) return null;
   const r = (k) => chipRandom(j, n * 16 + k), spread = (k) => r(k) - 0.5, mm = (vector, value) => vScale(vector, value * MM);
   // (the end mill's short chips live shorter: a tight stream off its edge, not a spray over the stage)
-  const life = CHIP_SHORT * (source.kind === 'mill' ? 0.34 + 0.12 * r(1) : source.kind === 'drill' ? 0.36 + 0.16 * r(1) : 0.5 + 0.5 * r(1));
+  const life = CHIP_SHORT * (source.kind === 'mill' ? 0.34 + 0.12 * r(1) : source.kind === 'drill' ? 0.36 + 0.16 * r(1) : source.kind === 'bore' ? 0.3 + 0.2 * r(1) : 0.5 + 0.5 * r(1));
   if (age > life) return null;
   // (round 6, the coordinator: rings floating in front of the work) how much of its ribbon a chip has: a turning or
   // boring chip a curl of one to two turns, a drill's a turn or less, an end mill's a short comma (under a turn)
@@ -2604,13 +2725,14 @@ function chipState(source, j, n, age, ctx) {
     velocity = vAdd(vAdd(mm(axis, 90 + 150 * r(4)), mm(radial, 40 + 70 * r(5))), mm(source.up, 40 * r(6)));
     // (the fix round: a cross hole's, small, up its flutes and over the back of the work)
     if (source.kind === 'drill') velocity = vAdd(vAdd(mm(source.up, 80 + 90 * r(4)), mm(source.side, 90 + 110 * r(5))), mm(source.along, 60 * r(6) - 30));
-    size = source.kind === 'drill' ? 0.45 + 0.35 * r(7) : 0.9 + 0.7 * r(7); across = 0.8 + 0.3 * r(14); along = 0.9 + 1.1 * r(15); reveal = source.kind === 'drill' ? 0.26 + 0.18 * r(16) : 0.4 + 0.35 * r(16);
+    size = source.kind === 'drill' ? 0.45 + 0.35 * r(7) : 1.25 + 0.8 * r(7); across = 0.8 + 0.3 * r(14); along = 1.1 + 1.3 * r(15); reveal = source.kind === 'drill' ? 0.26 + 0.18 * r(16) : 0.4 + 0.35 * r(16);
   } else {
     // off the far stretch of the cutter's edge, all one way: over the back of the work and down behind it
     // (the fix round: small and many, never across the flats toward the viewer; they were few, large and every way)
     const a = 0.3 + 1.1 * r(2), radial = vAdd(vScale(source.along, Math.cos(a)), vScale(source.side, Math.sin(a)));
     origin = vAdd(origin, mm(radial, CUTTER_RADIUS));
-    velocity = vAdd(vAdd(mm(source.side, 170 + 170 * r(3)), mm(source.up, 50 + 90 * r(4))), mm(source.along, 90 * r(5) - 70));
+    // (steering-process-20261222: and less far, so they fall by the work and not into the words' column)
+    velocity = vAdd(vAdd(mm(source.side, 110 + 110 * r(3)), mm(source.up, 50 + 90 * r(4))), mm(source.along, 90 * r(5) - 70));
     size = 0.5 + 0.4 * r(6); across = 0.75 + 0.4 * r(14); along = 0.7 + 0.5 * r(15); reveal = 0.2 + 0.14 * r(16);
   }
   // (round 3: the chips never pass through the chuck. A lathe's chips move only away from the chuck holding the work
@@ -2643,7 +2765,7 @@ function millRestFlight(source, j, n) {
     // (the fix round: the same way as the short ones, over the back of the work)
     const a = 0.3 + 1.1 * r(2), radial = vAdd(vScale(source.along, Math.cos(a)), vScale(source.side, Math.sin(a)));
     origin = vAdd(origin, mm(radial, CUTTER_RADIUS));
-    velocity = vAdd(vAdd(mm(side, 170 + 190 * r(3)), mm(up, 60 + 90 * r(4))), mm(along, 110 * r(5) - 90));
+    velocity = vAdd(vAdd(mm(side, 115 + 105 * r(3)), mm(up, 60 + 90 * r(4))), mm(along, 110 * r(5) - 90));
   } else {
     const a = 2 * Math.PI * r(2), radial = vAdd(vScale(along, Math.cos(a)), vScale(side, Math.sin(a)));
     origin = vAdd(origin, mm(radial, HOLE_RADIUS * 0.7));
@@ -2681,12 +2803,13 @@ function millRestChip(source, j, n, age, pose) {
   const flight = millRestFlight(source, j, n);
   if (!flight) return null;
   const stage = millStage(pose.channels || {}), k = Math.min(1, 0.45 + age / 0.04) * (stage === undefined ? smoothM((millPresence(pose.channels?.mill || 0) - 0.2) / 0.8) : stage ? 1 : 0);
-  if (!(k > 1e-4)) return null;
+  // (they lie on the table, and go with it as it goes into the page's white)
+  const size = k * (1 - smoothM((age - flight.land) / 0.2) * smoothM((pose.channels?.recede || 0) - 1));
+  if (!(size > 1e-4)) return null;
   const left = flight.land - Math.min(age, flight.land), half = -flight.tumble * left / 2, sine = Math.sin(half);
   const spin = [flight.tumbleAxis[0] * sine, flight.tumbleAxis[1] * sine, flight.tumbleAxis[2] * sine, Math.cos(half)];
-  // (they lie on the table as it slides away)
   const lain = flight.at(Math.min(age, flight.land));
-  return { position: stage ? vAdd(lain, vScale(MADE_FRAMES.shaft.u, stage.along * MM)) : lain, quaternion: multiplyQuaternions(flight.restQ, spin), scale: flight.scale.map((v) => v * k), reveal: flight.reveal, seed: flight.seed, tint: flight.tint };
+  return { position: stage ? vAdd(lain, vScale(MADE_FRAMES.shaft.u, stage.along * MM)) : lain, quaternion: multiplyQuaternions(flight.restQ, spin), scale: flight.scale.map((v) => v * size), reveal: flight.reveal, seed: flight.seed, tint: flight.tint };
 }
 // ---- the shaft lathe's turning chips (realism-20261217; schematic) ----
 // The owner: chips must fly. Each is a length of continuous chip: it curls off the insert's rake face, riding on the
@@ -2934,8 +3057,12 @@ const steelHex = (k) => `#${STEEL_RGB.map((v, c) => {
 // and faced surfaces a little lighter and smoother with the marks of a fine feed (0.18 mm a turn; the fix round: they were even rings 1 mm
 // apart, which read as corrugations in close): each groove as deep as chance has it, and the slow unevenness over them, at most 7 % darker;
 // whatever would come closer than about 3 pixels fades out, so they never shimmer: offsets on TOUR_STEEL.
-export const TOUR_STOCK = Object.freeze({ bar: Object.freeze({ tone: 0.84, roughness: 0.1 }), cut: Object.freeze({ tone: 1.05, roughness: -0.02 }),
-  marks: Object.freeze({ pitch: 0.18, depth: 0.07 }) });
+export const TOUR_STOCK = Object.freeze({ bar: Object.freeze({ tone: 0.5, roughness: 0.2 }), cut: Object.freeze({ tone: 1.27, roughness: -0.05 }),
+  marks: Object.freeze({ pitch: 0.18, depth: 0.07 }),
+  // (steering-process-20261222: how far the look has gone back to the plain steel: the cage's, while the chuck leaves it, so that the
+  // model's own part takes its place in the same tone and with the same shadows on it; its walls darkened by about 11 levels of 255, and
+  // by 33 where they lie in shadow, from one frame to the next)
+  settle: (c) => smoothM(between(c.cageSet || 0, 4.1, 5)) });
 // The parts read as that steel: the splined inserts (the owner's "splined joint"; the U-joint yokes, bought, are not),
 // the lower, middle and upper shafts, the lower and upper bearing cages, and the two welded rack mounts (one per side).
 export const STEEL_PARTS = Object.freeze(['mat_steel_part_7', 'mat_steel_part_8', 'mat_steel_part_9', 'mat_steel_part_10', 'mat_steel_part_11',
@@ -2951,6 +3078,26 @@ export const STEEL_PARTS = Object.freeze(['mat_steel_part_7', 'mat_steel_part_8'
 export const TOUR_PLATE = Object.freeze({ unit: MM, size: 20, mottle: 0.13, roughness: 0.06, grain: 0.012, fine: true });
 const PLATE_PARTS = Object.freeze(['mat_steel_part_16', 'mat_steel_part_17']);
 export const WELDED_SHAFTS = Object.freeze(['mat_steel_part_7', 'mat_steel_part_8', 'mat_steel_part_10', 'mat_steel_part_11', 'mat_steel_part_12']);
+// ==== process-20261222: the pieces that are welded (agent decisions; tools/model-tour/README.md, "the two TIG beats") ====
+// The rack mount is three plates and the shaft between the U-joints three pieces, a tube and two splined ends. The shaft's are three parts
+// of the model already. The mount is one part of the model, but its mesh is three closed bodies that only touch: a base plate and two
+// uprights. The tour draws each body by itself (the renderer's `body`: bodyOf), so what is seen apart is the published mesh itself, and put
+// together the three are the published part, corner for corner; that part takes their place again once they are one (mountStand 3).
+// Each piece has its own finish while it is a piece, all the same steel (schematic): `tone` times the common steel's, its grain `depth`
+// deep and lying along `run`; a plate's faces with the mill's skin on them and its cut edges (`cut`) bright; the tube drawn, its marks along
+// it; the splined ends turned, theirs round them. It goes as the piece becomes part of the whole.
+const SHAFT_AT = MADE_FRAMES.middle.o.map((v) => v / MM), SHAFT_RUN = MADE_FRAMES.middle.u;
+const SHAFT_PIECES = Object.freeze({
+  mat_steel_part_12: Object.freeze({ name: 'tube', finish: Object.freeze({ unit: MM, tone: 0.7, depth: 0.34, run: SHAFT_RUN, at: SHAFT_AT }) }),
+  mat_steel_part_7: Object.freeze({ name: 'lower splined end', finish: Object.freeze({ unit: MM, tone: 1.16, depth: 0.16, run: SHAFT_RUN, at: SHAFT_AT, ring: true }) }),
+  mat_steel_part_10: Object.freeze({ name: 'upper splined end', finish: Object.freeze({ unit: MM, tone: 1.16, depth: 0.16, run: SHAFT_RUN, at: SHAFT_AT, ring: true }) }),
+});
+// (near: the middle of the body's box; away: how far off its place an upright waits, mm out along the base and up off it; further up on a phone)
+export const MOUNT_PIECES = Object.freeze([
+  Object.freeze({ name: 'made-mount-base', near: mountPoint(-0.2, 0, -2.35), finish: Object.freeze({ unit: MM, tone: 0.74, cut: 1.18, depth: 0.2, run: MOUNT_AXES.b, face: MOUNT_AXES.h }) }),
+  Object.freeze({ name: 'made-mount-upright-1', near: mountPoint(15.6, -35.65, 2.7), away: Object.freeze(HOLD_TALL ? [-8, 28] : [-18, 5]), finish: Object.freeze({ unit: MM, tone: 1.0, cut: 1.3, depth: 0.2, run: MOUNT_AXES.t, face: MOUNT_AXES.b }) }),
+  Object.freeze({ name: 'made-mount-upright-2', near: mountPoint(15.6, 35.85, 2.7), away: Object.freeze(HOLD_TALL ? [7, 33] : [27, 5]), finish: Object.freeze({ unit: MM, tone: 1.0, cut: 1.3, depth: 0.2, run: MOUNT_AXES.t, face: MOUNT_AXES.b }) }),
+]);
 const STEEL_LOOKS = Object.freeze([
   // (the mill's stock is the shaft's own material: what is left over the flats is the turned shaft's surface)
   Object.freeze({ name: 'matte steel', parts: [...STEEL_PARTS.filter((name) => !PLATE_PARTS.includes(name) && !WELDED_SHAFTS.includes(name)), 'made-mill-stock'], ...TOUR_STEEL }),
@@ -2961,7 +3108,10 @@ const STEEL_LOOKS = Object.freeze([
   // (stage 2: and the shafts on stage in the shaft's weld, the same steel with the weld surface: the heat tint, glow and
   // the arc's real light while the shaft's weld field is on (insertWeldField), off otherwise; last, so the other looks
   // keep their places)
-  Object.freeze({ name: 'matte steel shaft', parts: [...WELDED_SHAFTS], ...TOUR_STEEL, weld: 'weld' }),
+  Object.freeze({ name: 'matte steel shaft', parts: WELDED_SHAFTS.filter((name) => !SHAFT_PIECES[name]), ...TOUR_STEEL, weld: 'weld' }),
+  // (process-20261222: the pieces of the two welds, each the same steel with its own finish until it is part of the whole, PIECE_FINISH)
+  ...Object.entries(SHAFT_PIECES).map(([name, own]) => Object.freeze({ name: `matte steel ${own.name}`, parts: [name], ...TOUR_STEEL, weld: 'weld', own: own.finish })),
+  ...MOUNT_PIECES.map((piece) => Object.freeze({ name: `matte steel ${piece.name}`, parts: [piece.name], ...TOUR_STEEL, plate: TOUR_PLATE, weld: true, own: piece.finish })),
 ]);
 // machining-20261216: the machines' parts, their colours per vertex (MACHINE_COLOURS): the tools and chucks dark
 // steel (a little metallic, satin), the castings painted (matte). Each whitens with its distance from the work and as a
@@ -3028,6 +3178,8 @@ export const MADE_PARTS = Object.freeze({
   // (realism-20261217: the mount's tint and light are on its plate's own surface now; its arc, glare and pool its own)
   // (correction round: no pool body, the bead's leading end is the pool)
   weld: ['made-filler-rod', 'made-mount-arc', 'made-mount-glare'],
+  // (process-20261222) the rack mount's three plates before they are one, bodies of the published part 16
+  plates: MOUNT_PIECES.map((piece) => piece.name),
 });
 // ---- the machines round the work (machining-20261216; schematic, not recorded) ----
 // Each lathe's up (the machine's vertical) is square to its axis and toward the camera of its beat, the tools in front
@@ -3172,12 +3324,13 @@ function vScrewPlace(at) {
       quaternion: multiplyQuaternions(basisZ(MILL_UP, along), [0, 0, Math.sin(turn / 2), Math.cos(turn / 2)]), fade: { ...HOLDING_FADE, presence } };
   };
 }
-// The mill's spindle speed as drawn (machining-20261216; the owner: the mill's tool must turn): 2 turns a second,
+// The mill's spindle speed as drawn (machining-20261216; the owner: the mill's tool must turn): 0.9 of a turn a second,
 // clockwise seen from above (from the spindle), the hand that lifts the right-hand flutes' chips. At 60 frames a second
-// a turn of 12 degrees a frame (24 at 30): well under half the end mill's 90 degree flute spacing, so it never reads as
-// standing still or turning backwards. A function of the tour's time (seeking shows the same angle); it keeps turning
+// a turn of 5.4 degrees a frame (10.8 at 30): well under half the end mill's 90 degree flute spacing, so it never reads as
+// standing still or turning backwards. (steering-process-20261222, an agent decision: it was 2; the view is on the cutter now, and its
+// four flutes flickered across it eight times a second, over a third of a 341 x 256 px window.) A function of the tour's time (seeking shows the same angle); it keeps turning
 // while the shaft is indexed, as a spindle would.
-export const SPINDLE = Object.freeze({ turnsPerSecond: 2, direction: 'clockwise from above' });
+export const SPINDLE = Object.freeze({ turnsPerSecond: 0.9, direction: 'clockwise from above' });
 const spinAt = (pose) => -2 * Math.PI * SPINDLE.turnsPerSecond * (pose?.t || 0);
 // Both lathes' (release round, 2026-12-22): 0.45 of a turn a second, so one of the chuck's three dark jaws passes a point 1.35
 // times a second, each with two or three edges. They passed 7 to 9 times a second, which strobed across the bright chuck face in
@@ -3277,40 +3430,53 @@ const SHAFT_STAGED = (() => {
   const tailAway = (at) => 0.5 * (at.stage?.away || 0) + Math.max(0, -(at.stage?.along || 0)) / run; // (of `run`)
   // (staged, the carriage runs on after its last pass, behind its tailstock, out of the close view: mm)
   const runBack = (at, v) => (at.stage && at.stage.setup === 1 ? LATHE_STAGE.clear * smoothM((v - 4.94) / 0.055) : 0);
+  // (steering-process-20261222: and it waits further out along the bed until its first pass, with its saddle, the tailstock and its live centre, all as far, so
+  // that its post does not stand before the bar and none of them comes nearer to another)
+  const waits = (at, v) => (at.stage && at.stage.setup === 1 && v < 3.2 ? SHAFT_CHANGE.waits * (1 - smoothM(between(v, 3, 3.17))) : 0);
   const spin = (c) => frame.radial(2 * Math.PI * (c.latheTurns === undefined ? CHUCK_TURNS * (c.lathe || 0) : c.latheTurns));
   const chuck = (which) => (c) => {
     const at = shown(c, which === 'first' ? 1 : 2);
-    if (!at) return hidden;
+    if (!at || at.stage?.change?.sink >= 1) return hidden;
+    // (steering-process-20261222: one chuck, in one place, whichever end it holds)
+    if (at.stage?.change) return pose(chuckPose(part, 'first').position, basisZ(u, spin(c)), at);
     const p = chuckPose(part, which), sign = which === 'first' ? -1 : 1;
     return pose(along(p.position, sign * run * at.off), basisZ(p.flip ? vScale(u, -1) : u, spin(c)), at);
   };
   const head = (which) => {
     const sign = which === 'first' ? -1 : 1, quaternion = machineQuaternion(vScale(u, -sign), up);
-    return (c) => { const at = shown(c, which === 'first' ? 1 : 2); return at ? pose(frame.point(headFront(part, which) + sign * run * at.off), quaternion, at) : hidden; };
+    return (c) => { const at = !workOnly(c) && shown(c, which === 'first' ? 1 : 2); return at ? pose(frame.point(headFront(part, which) + sign * run * at.off), quaternion, at) : hidden; };
   };
   // (steering-wow-20261221: the second setup's turning tool faces its end out of the picture, so staged it is not drawn: only
   // that end's drill is seen at work)
   const tool = (name, setup) => (c) => {
+    // (steering-process-20261222: one turning tool: it waits out of the picture while the ends are changed, then turns the collar down)
+    if (name === 'turnTop' && c.latheChange !== undefined && (c.latheChange > 0 || (c.lathe || 0) > 4.87)) {
+      const at = shown(c, 1) || shown(c, 2), v = c.lathe || 0, X = c.latheChange, second = X >= 2.5, last = 1 + SHAFT_STAGE.swap + 1;
+      const away = second ? Math.max(1 - smoothM(between(X, 4, 5)), smoothM(between(v, last + 0.86, last + 1.06))) : smoothM(between(v, 4.87, 5.12)), t = parkedTool(second ? 'turnEnd' : 'turnTop', v), first = parkedTool('turnTop', 3);
+      if (!at || !t?.visible || away >= 1) return hidden;
+      const s = vDot(vSub(t.position, frame.o), u) / MM, r = Math.hypot(...vSub(t.position, frame.point(s))) / MM, front = vCross(u, up);
+      return pose(vAdd(frame.point(second ? 2 * SHAFT_CHANGE.centre - s : s, r, SHAFT_TOOL_PHI), vAdd(vScale(u, SHAFT_CHANGE.tool[0] * away * MM), vScale(front, SHAFT_CHANGE.tool[1] * away * MM))), first.quaternion, at);
+    }
     const at = shown(c, setup), t = at && !(at.stage && setup === 2) && parkedTool(name, c.lathe || 0);
     if (!t?.visible) return hidden;
-    return pose(along(t.position, runBack(at, c.lathe || 0) - run * at.off), t.quaternion, at);
+    return pose(along(t.position, runBack(at, c.lathe || 0) + waits(at, c.lathe || 0) - run * at.off), t.quaternion, at);
   };
   const saddle = (name, setup) => {
     const quaternion = machineQuaternion(u, up);
     return (c) => {
-      const at = shown(c, setup), t = at && !(at.stage && setup === 2) && parkedTool(name, c.lathe || 0);
+      const at = !workOnly(c) && shown(c, setup), t = at && !(at.stage && setup === 2) && parkedTool(name, c.lathe || 0);
       if (!t?.visible) return hidden;
-      return pose(frame.point(vDot(vSub(t.position, frame.o), u) / MM + runBack(at, c.lathe || 0) - run * at.off), quaternion, at);
+      return pose(frame.point(vDot(vSub(t.position, frame.o), u) / MM + runBack(at, c.lathe || 0) + waits(at, c.lathe || 0) - run * at.off), quaternion, at);
     };
   };
   const tail = (which) => {
     const raw = tailstockPlace(which), sign = which === 'first' ? 1 : -1;
     return (c) => {
-      const v = c.lathe || 0, at = shown(c, which === 'first' ? 1 : 2);
+      const v = c.lathe || 0, at = !workOnly(c) && shown(c, which === 'first' ? 1 : 2);
       if (!at) return hidden;
       // (the raw place's s and turn, at a channel value where it stands)
       const r = raw({ lathe: which === 'first' ? Math.min(v, 1 + TAILSTOCK.drillOp + 0.85) : Math.min(SHAFT_STAGE.end - 0.01, Math.max(v, 1 + SHAFT_STAGE.swap + 0.99)) });
-      return r.visible ? pose(along(r.position, sign * run * (at.off + tailAway(at))), r.quaternion, at) : hidden;
+      return r.visible ? pose(along(r.position, sign * run * (at.off + tailAway(at)) + waits(at, v)), r.quaternion, at) : hidden;
     };
   };
   // The live centre (steering-wow-20261221: staged, it rides in its tailstock's quill from the machine's arrival and turns
@@ -3320,8 +3486,9 @@ const SHAFT_STAGED = (() => {
     if (!at?.stage) return liveCentrePlace(c);
     const v = c.lathe || 0, a = opAt(v, CENTRE_HOLD.first), b = opAt(v, CENTRE_HOLD.last);
     if (v >= 1 + CENTRE_HOLD.last + 0.995) return hidden;
-    const out = (1 - smoothM(a / 0.15)) + smoothM((b - 0.82) / 0.08);
-    return pose(frame.point(CENTRE_HOLD.tip + CENTRE_HOLD.back * out + Math.max(0, -at.stage.along)), basisZ(u, spin(c)), at);
+    const out = (1 - smoothM(a / 0.15)) + smoothM((b - 0.82) / 0.08), leave = c.latheChange === undefined ? 0 : SHAFT_CHANGE.centreOff * smoothM(between(b, 0.86, 0.994));
+    if (leave >= SHAFT_CHANGE.centreOff) return hidden;
+    return pose(frame.point(CENTRE_HOLD.tip + CENTRE_HOLD.back * out + Math.max(0, -at.stage.along) + waits(at, v) + leave), basisZ(u, spin(c)), at);
   };
   // The drills ride with their tailstocks while parked in the quill: the top end's from the end of its bore, the pinion
   // end's from its tailstock's arrival to its bore.
@@ -3330,13 +3497,20 @@ const SHAFT_STAGED = (() => {
     return (c) => {
       const v = c.lathe || 0, at = shown(c, which === 'first' ? 1 : 2);
       if (!at || (at.stage && which === 'first' && v < 1 + k)) return hidden;
+      // (steering-process-20261222: the pinion end's drill comes along the spindle's line from out of the picture, and goes back there)
+      if (at.stage && c.latheChange !== undefined) {
+        const p = opAt(v, k), t = p > 0 && p < 1 ? raw(v) : null, far = 1 - smoothM(p / 0.2) + smoothM((p - 0.8) / 0.2);
+        if (!t?.visible) return hidden;
+        const [position, quaternion] = which === 'first' ? [t.position, t.quaternion] : [SECOND_SETUP().point(t.position), multiplyQuaternions(SECOND_SETUP().q, t.quaternion)];
+        return pose(vAdd(position, vScale(u, SHAFT_CHANGE.drill * far * MM)), quaternion, at);
+      }
       if (which === 'first' && v < 1 + k + 0.8) { const t = raw(v); return t?.visible ? { ...t, fade: { ...latheFade(part, 1), presence: Math.min(t.opacity, at.presence) }, opacity: 1 } : hidden; }
       const t = raw(Math.min(1 + k + 1 - 1e-4, Math.max(1 + k + 1e-4, v)));
       if (!t?.visible) return hidden;
       return pose(along(t.position, sign * run * (at.off + tailAway(at))), t.quaternion, at);
     };
   };
-  const bed = (c) => { const at = shown(c, 1) || shown(c, 2); return at ? pose(frame.point(0), machineQuaternion(u, up), at.stage ? at : { ...at, presence: stageIn(c.lathe || 0) }) : hidden; };
+  const bed = (c) => { const at = !workOnly(c) && (shown(c, 1) || shown(c, 2)); return at ? pose(frame.point(0), machineQuaternion(u, up), at.stage ? at : { ...at, presence: stageIn(c.lathe || 0) }) : hidden; };
   return {
     'made-lathe-chuck': chuck('first'), 'made-lathe-chuck-2': chuck('second'), 'made-lathe-head': head('first'), 'made-lathe-head-2': head('second'),
     'made-lathe-tool': tool('turnTop', 1), 'made-lathe-tool-2': tool('turnEnd', 2), 'made-lathe-saddle': saddle('turnTop', 1), 'made-lathe-saddle-2': saddle('turnEnd', 2),
@@ -3378,12 +3552,15 @@ const SHOP_LATHE = (() => {
     'made-lathe-centre': (o) => shopLiveCentre({ quillLength: QUILL_LENGTH }, o),
   };
 })();
+// (steering-process-20261222, its last round: these headstocks, drawn when the machine's files did not come, go by `recede` 1 as the kit's does, by a
+// dither of themselves: they had stayed behind the words)
+const headGoes = (name, place) => (!/-head(-2)?$/.test(name) ? place : (c, pose) => { const at = place(c, pose), left = 1 - smoothM(((c.recede || 0) - 0.5) / 0.5); return at.visible && left < 1 ? { ...at, opacity: Math.min(at.opacity ?? 1, left) } : at; });
 const shopLathe = (spec) => {
   if (!spec.name.startsWith('made-lathe-')) return spec;
   let build = SHOP_LATHE[spec.name];
   if (spec.up) { const sign = Math.sign(localUp(spec.place, 'lathe', LATHE_UP.get(SHAFT_TURN))[2]) || 1; build = builtOnce(`turning-tool:${sign}`, (o) => shopTurningTool({ up: sign, slide: true, saddleTop: SADDLE.top, slideY: SADDLE.slide }, o)); }
   if (!build && spec.build) { const old = spec.build; build = () => shopWrap(old(), SHOP_TOOL_FINISHES); }
-  return Object.freeze({ ...spec, material: SHOP_MATERIAL, build, place: shopShown(SHAFT_STAGED[spec.name] || spec.place), shadow: true });
+  return Object.freeze({ ...spec, material: SHOP_MATERIAL, build, place: shopShown(headGoes(spec.name, SHAFT_STAGED[spec.name] || spec.place)), shadow: true });
 };
 // realism-20261217 (round 6, the coordinator: the mill and the cage to the shaft lathe's level): the cage's lathe as a
 // shop shows it, as the shaft's (its chucks, headstocks, bed and turning tools the shaft lathe's parts in the cage's
@@ -3406,11 +3583,12 @@ const shopCage = (spec) => {
   let build = SHOP_CAGE[spec.name];
   if (spec.up) { const sign = Math.sign(localUp(spec.place, 'cage', LATHE_UP.get(CAGE_TURN))[2]) || 1; build = builtOnce(`turning-tool:${sign}`, (o) => shopTurningTool({ up: sign, slide: true, saddleTop: SADDLE.top, slideY: SADDLE.slide }, o)); }
   if (!build) return spec;
-  return Object.freeze({ ...spec, material: SHOP_MATERIAL, build, place: shopShown((c, pose) => cageRides(spec.name, spec.place)(c, pose)), shadow: true });
+  return Object.freeze({ ...spec, material: SHOP_MATERIAL, build, place: shopShown(headGoes(spec.name, (c, pose) => cageRides(spec.name, spec.place)(c, pose))), shadow: true });
 };
 // The mill's tools' finishes (their lands ground, their flutes dark) and its V-blocks' strap clamps (mm, in the block's
 // frame: along the block where the strap lies, clear of the stirrup at CLAMP.x0 to x1; the stud in the table's slot at
 // MILL_TABLE.slots' +-60; the strap's nose on the wing's top, its heel on a step block near the table's edge).
+// (steering-process-20261222: not drawn, here as in the kit, MILL_STRAPS_OFF: they stood behind the words; the chips still keep clear of where they were)
 const MILL_TOOL_FINISHES = [[MILL_LANDS[0], FINISH.ground], [MILL_LANDS[1], FINISH.dark]];
 const MILL_STRAPS = Object.freeze({ x: Object.freeze([11, 23]), thick: 6, nose: 17.6, stud: MILL_TABLE.slots[2], heel: Object.freeze([84, 100]) });
 const CAGE_STOCK_PLACE = cageTurned(stockPlace('cage'));
@@ -3420,7 +3598,14 @@ export const MADE_PROCEDURAL = Object.freeze([
   Object.freeze({ name: 'made-shaft-stock', group: 'lower_shaft_and_yoke', material: STEEL, vertices: turnedPoints(SHAFT_TURN) * 2 * RING, index: () => turnedIndex(SHAFT_TURN), cutMarks: true, dissolve: true, receive: false,
     positions: (pose, out, attributes) => turnedPositions(SHAFT_TURN, cutsOf(SHAFT_TURN, pose.channels?.lathe || 0), out, attributes?.tourCut?.array), changed: (pose) => `${pose.channels?.lathe || 0}`,
     // (steering-wow-20261221: slid in along its axis over the finished shaft, latheBar)
-    place: (c) => { const v = c.lathe || 0; return v > 0 ? { visible: true, opacity: v < 1 ? stageIn(Math.min(v, 1)) : 1, position: vScale(SHAFT_TURN.frame.u, (c.latheBar || 0) * MM) } : { visible: false }; } }),
+    // (steering-process-20261222: and turned end for end in the picture, shaftChange)
+    place: (c) => {
+      const v = c.lathe || 0, change = c.latheSet === undefined ? null : shaftChange(c);
+      if (!(v > 0)) return { visible: false };
+      if (!change) return { visible: true, opacity: v < 1 ? stageIn(Math.min(v, 1)) : 1, position: vScale(SHAFT_TURN.frame.u, (c.latheBar || 0) * MM) };
+      const by = shaftTurnedBy(change.turn, SHAFT_CHANGE.out * change.out);
+      return { visible: true, opacity: 1, position: by.point([0, 0, 0]), quaternion: by.q };
+    } }),
   ...latheParts('made-lathe', SHAFT_TURN, 'lathe', SHAFT_TOOL_PHI, [
     Object.freeze({ name: 'made-lathe-drill', material: TOOL, build: () => drillAssemblyGeometry(6.3, 70, 16, QUILL_LENGTH), place: latheToolPlace(SHAFT_TURN, 'lathe', 'drillTop', SHAFT_TOOL_PHI) }),
     Object.freeze({ name: 'made-lathe-drill-2', material: TOOL, build: () => drillAssemblyGeometry(7.8, 60, 16, QUILL_LENGTH), place: latheToolPlace(SHAFT_TURN, 'lathe', 'drillEnd', SHAFT_TOOL_PHI) }),
@@ -3434,7 +3619,7 @@ export const MADE_PROCEDURAL = Object.freeze([
     place: (c) => ({ visible: c.millSet === undefined && (c.mill || 0) > 0 && (c.mill || 0) < 1 + MILL_OPS }) }),
   // (machining-20261216: the cutter and the drill turn with their holders and the spindle's nose, the head stands still)
   // (realism-20261217, round 6: the mill as a shop shows it, project-model-tour-steering-machines-20261221.js: its
-  // spindles, head, table, V-blocks with strap clamps, stirrups and screws in the shop look; each comes and goes as a
+  // spindles, head, table, V-blocks (no strap clamps since 2026-12-22), stirrups and screws in the shop look; each comes and goes as a
   // short dither of itself (its presence, as the shaft's lathe), never a white shape over the shaft (fault 1))
   Object.freeze({ name: 'made-mill-cutter', material: SHOP_MATERIAL, shadow: true, spin: true, build: () => shopSpindle(shopWrap(endMillGeometry(CUTTER_RADIUS, 46, MILL_LANDS), MILL_TOOL_FINISHES), 30, false), place: shopShown(spun(toolFaded(millToolPlace('cutter'), 36, 120))) }),
   Object.freeze({ name: 'made-mill-head', material: SHOP_MATERIAL, shadow: true, build: (o) => shopMillHead({ top: millTop(30, false) }, o), place: shopShown(toolFaded(millToolPlace('cutter'), 36, 120)) }),
@@ -3443,11 +3628,11 @@ export const MADE_PROCEDURAL = Object.freeze([
   // (machining-20261216) the mill's table, and the V-blocks with their clamps (the owner: hold the shaft in V-blocks)
   Object.freeze({ name: 'made-mill-table', material: SHOP_MATERIAL, shadow: true, build: (o) => shopMillTable({ T: V_BLOCK.table - 0.003 }, o), place: shopShown(millRides(millStandPlace(STAND))) }),
   ...V_BLOCK.at.flatMap((at, i) => [
-    Object.freeze({ name: `made-mill-vblock${i ? '-2' : ''}`, material: SHOP_MATERIAL, shadow: true, build: builtOnce('mill-vblock', (o) => shopVBlock(V_BLOCK, { straps: MILL_STRAPS }, o)), place: shopShown(millRides(vBlockPlace(at))) }),
+    Object.freeze({ name: `made-mill-vblock${i ? '-2' : ''}`, material: SHOP_MATERIAL, shadow: true, build: builtOnce('mill-vblock', (o) => shopVBlock(V_BLOCK, {}, o)), place: shopShown(millRides(vBlockPlace(at))) }),
     Object.freeze({ name: `made-mill-clamp${i ? '-2' : ''}`, material: SHOP_MATERIAL, shadow: true, build: builtOnce('mill-clamp', (o) => shopStirrup(CLAMP, V_BLOCK, o)), place: shopShown(millRides(vBlockPlace(at))) }),
     Object.freeze({ name: `made-mill-screw${i ? '-2' : ''}`, material: SHOP_MATERIAL, shadow: true, build: builtOnce('mill-screw', (o) => shopStirrupScrew(CLAMP, o)), place: shopShown(millRides(vScrewPlace(at))) }),
   ]),
-  Object.freeze({ name: 'made-cage-stock', material: STEEL, vertices: turnedPoints(CAGE_TURN) * 2 * RING, index: () => turnedIndex(CAGE_TURN), cutMarks: true, dissolve: true, receive: false,
+  Object.freeze({ name: 'made-cage-stock', material: STEEL, vertices: turnedPoints(CAGE_TURN) * 2 * RING, index: () => turnedIndex(CAGE_TURN), cutMarks: true, dissolve: true, // (the shadows on it come up as its look settles: TOUR_STOCK.settle)
     positions: (pose, out, attributes) => turnedPositions(CAGE_TURN, cutsOf(CAGE_TURN, pose.channels?.cage || 0), out, attributes?.tourCut?.array), changed: (pose) => `${pose.channels?.cage || 0}`, place: (c, pose) => cageRides('made-cage-stock', CAGE_STOCK_PLACE)(c, pose) }),
   // (every cage part but the first chuck turns round with the cage)
   ...latheParts('made-cage', CAGE_TURN, 'cage', CAGE_TOOL_PHI, [
@@ -3464,11 +3649,13 @@ export const MADE_PROCEDURAL = Object.freeze([
     positions: (pose, out, attributes) => insertBeadSurface(pose, out, attributes), normals: insertBeadNormals, changed: insertBeadKey, shape: insertBeadShape, place: beadPlace('weld', INSERT_SEAMS.length) }),
   // (realism-20261217: the mount's bead, its ripples and oxide colours: mountBeadSurface; its colours and heat change as it
   // cools, so its key carries the tour's time while any of it is cooling)
+  // (process-20261222: the mount's three plates, each a closed body of the published part)
+  ...MOUNT_PIECES.map((piece) => Object.freeze({ name: piece.name, group: 'fixed_frame', material: { like: 'mat_steel_part_16' }, body: Object.freeze({ of: 'mat_steel_part_16', near: piece.near }), place: (c) => piecePlace(piece, c) })),
   Object.freeze({ name: 'made-mount-beads', unlined: true, shadow: false, material: MOUNT_BEAD_MATERIAL, vertices: MOUNT_BEAD_VERTICES, index: mountBeadIndex,
     colors: () => new Float32Array(MOUNT_BEAD_VERTICES * 3).fill(STEEL_RGB[1]), colorsMove: true, beadCoords: 4,
     positions: (pose, out, attributes) => mountBeadSurface(pose, out, attributes), normals: mountBeadNormals, changed: mountBeadKey, shape: mountBeadShape, place: beadPlace('mount', MOUNT_SEAMS.length) }),
   // (realism-20261217) the mount's torch and tungsten, its arc, glare and pool (above)
-  Object.freeze({ name: 'made-mount-torch', material: MOUNT_TORCH_MATERIAL, build: mountTorchGeometry, place: mountTorchPlace }),
+  Object.freeze({ name: 'made-mount-torch', material: MOUNT_TORCH_MATERIAL, build: mountTorchGeometry, place: kitTorchPlace }),
   Object.freeze({ name: 'made-mount-tungsten', material: TUNGSTEN_MATERIAL, shadow: false, build: mountTungstenGeometry, place: mountTorchPlace }),
   Object.freeze({ name: 'made-mount-arc', material: MOUNT_ARC_MATERIAL, shadow: false, renderOrder: 6, build: mountArcGeometry, place: mountArcPlace }),
   Object.freeze({ name: 'made-mount-glare', material: MOUNT_GLARE_MATERIAL, shadow: false, renderOrder: 9, build: glareGeometry, place: mountGlarePlace }),
@@ -3560,47 +3747,42 @@ function madeTransform(state, pose, part) {
   return { position, quaternion, visible: Boolean(placed.visible), opacity: placed.opacity ?? 1, ...(placed.fade ? { fade: placed.fade } : {}), ...(placed.scale ? { scale: placed.scale } : {}) };
 }
 // ---- the weld kit (steering-wow-20261221; tour.assets; tools/model-tour/README.md, "the two TIG beats") ----
-// The torch, its tungsten and hose, the filler rod, the V-block the shaft turns in and the fixture the rack mount
-// stands on: a loaded file, each part in the frame of the page's own part it stands in for. Without the file the page's
-// own torch, tungsten and rod weld on; the V-block and the fixture are only in the file. Schematic: the shop's own torch and
-// work holding are not recorded.
-const frameTurn = (X, Y, Z) => quatFromBasis(X, Y, Z);
-const MIDDLE_TURN = frameTurn([1, 0, 0], [0, 0.6360778846444237, -0.771624860062372], [0, 0.771624860062372, 0.6360778846444237]);
-const MOUNT_STAND = Object.freeze({ position: Object.freeze([0.9986, -1.14945, 0.1366]), quaternion: Object.freeze(frameTurn([0.9998645468238482, -0.016458675667882183, 0], [-0.016458675667882183, -0.9998645468238482, 0], [0, 0, -1])) });
+// The torch, its tungsten and the filler rod: a loaded file, each part in the frame of the page's own part it stands
+// in for. Without the file the page's own torch, tungsten and rod weld on. Schematic: the shop's own torch and work holding are not
+// recorded. (process-20261222: the file's V-block, table, clamps and hose are not drawn: they stood in front of the pieces being joined.)
 // The rod held at one angle a seam while the shaft turns under it (its axis half way along the seam), and between the two seams drawn
 // back along itself, ROD_OUT mm, out of the picture, and fed in again where the second begins.
-const ROD_OUT = 240, ROD_REST = Object.freeze(INSERT_SEAMS.map((seam, k) => { const c = { weld: 1 + k + easeOf(WELD_PACE.weld[k].p(0.5)), weldTorch: 1 }; return Object.freeze(fillerRodAt(c).axis); }));
+const ROD_OUT = 240;
 function kitRodPlace(c) {
   const rod = fillerRodAt(c), weld = weldAt(c);
   if (!rod) return { visible: false };
   let position = rod.tip, axis = rod.axis;
-  if (rod.kind === 'weld') {
-    axis = ROD_REST[weld.k];
-    if (weld.crossing) {
-      const k = weld.k, J = TIG.weld, tip = J.at(J.seams[k], 0)(k ? 0 : 1, J.corner), out = ROD_OUT * smoothM(k ? (1 - weld.cross) / 0.4 : weld.cross / 0.45);
-      if (out >= ROD_OUT) return { visible: false };
-      position = vAdd(tip, vScale(axis, (3 + out) * MM));
-    }
+  if (weld.crossing) {
+    const k = weld.k, J = TIG[weld.kind], start = weld.n > 0 && weld.cross >= 0.5, tip = J.at(J.seams[k], 0)(start ? 0 : 1, J.corner), out = ROD_OUT * smoothM(start ? (1 - weld.cross) / 0.14 : weld.cross / 0.2);
+    if (out >= ROD_OUT) return { visible: false };
+    position = vAdd(tip, vScale(axis, (3 + out) * MM));
   }
-  // (it slides in and out along itself, as a hand feeds it, not along the torch's lean)
-  if (weld.far > 0) { const d = 1.8 * weld.far * MM; position = rod.kind === 'mount' ? vAdd(rod.tip, vScale(vSub(rod.axis, weld.direction), d)) : vAdd(vAdd(rod.tip, vScale(rod.axis, 0.8 * weld.far * MM)), vScale(weld.seam.frame.radial(insertPhi(weld.seam, weld.x, weld.roll || 0)), -0.8 * weld.far * MM)); }
   return { visible: true, position, quaternion: basisZ(axis, [0.31, 0.2, 0.93]) };
 }
-// (the hose's own frame, where it leaves the handle; turned half round on the mount, whose torch lies the other way)
-const HOSE = Object.freeze({ position: Object.freeze([0, 140.953888 * MM, 124.303024 * MM]), quaternion: Object.freeze([-0.40557978, -0.40557981, -0.57922792, 0.57922804]) });
 // (the torch's body drawn at KIT_BODY.scale of its file's size and KIT_BODY.back mm up its axis: a small cup standing 8.5 mm off the
-// tungsten's point, as for a corner, so the arc and the pool show under it)
-const KIT_BODY = Object.freeze({ scale: 1, back: 0 });
+// tungsten's point, as for a corner, so the arc and the pool show under it; the page's own torch the same)
+const KIT_BODY = Object.freeze({ scale: 0.45, back: 4.8 });
+// (KIT_LOOK: the file's torch as a compact, pale one, in its shader only: the handle, which stood across the pieces, is folded onto the head's barrel,
+// the long back cap is drawn in, and the black is a warm grey, so the steel stays the darkest thing in the picture. It casts no shadow, for the
+// shadow map would have the handle's. Without the file the page's own torch is drawn as it was. Schematic.)
+const KIT_LOOK = Object.freeze({ key: 'tour-torch-compact', vertex: [['#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+	vec3 torchAt = position / 64.0; float torchR = length(torchAt.xy);
+	bool torchHandle = torchR > 11.1 && torchAt.z > 55.0 && torchAt.y > 6.0;
+	if (torchHandle) objectNormal = vec3(torchAt.xy / torchR, 0.0);`], ['#include <begin_vertex>', `#include <begin_vertex>
+	if (torchHandle) { transformed.xy = torchAt.xy / torchR * 11.0 * 64.0; transformed.z = 64.0 * (75.3 + (torchAt.z - 0.36 * (torchAt.y - 11.0) - 75.3) * 11.0 / torchR); }
+	if (torchAt.z > 113.0 && !torchHandle) transformed.z = 64.0 * (113.0 + 0.14 * (torchAt.z - 113.0));`]],
+  fragment: [['#include <color_fragment>', `#include <color_fragment>
+	float torchL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+	diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.4, 0.385, 0.36), 0.85 * (1.0 - smoothstep(0.03, 0.2, torchL)));`]] });
 function kitTorchPlace(c) {
   const at = mountTorchPlace(c);
   if (!at.visible) return at;
   return { ...at, position: vAdd(at.position, rotateByQuaternion([0, 0, KIT_BODY.back * MM], at.quaternion)), scale: [KIT_BODY.scale, KIT_BODY.scale, KIT_BODY.scale] };
-}
-function kitHosePlace(c) {
-  const at = kitTorchPlace(c);
-  if (!at.visible) return at;
-  const own = (c.weld || 0) > 0 || (c.weldTorch || 0) > 0 ? HOSE.quaternion : multiplyQuaternions(HOSE.quaternion, [0, 0, 1, 0]);
-  return { ...at, position: vAdd(at.position, rotateByQuaternion(vScale(HOSE.position, KIT_BODY.scale), at.quaternion)), quaternion: multiplyQuaternions(at.quaternion, own) };
 }
 // ---- the hand-overs and the holders' moves (the fix round of steering-wow-20261221; agent decisions) ----
 // From the lathe's cage to the shaft, and from the shaft to the rack mount, the view goes from one place and side to another, a turn of
@@ -3611,19 +3793,14 @@ function kitHosePlace(c) {
 // travel's window and the same ease), it gives where each group is: a turn about its point and a shift, none at all where it is at rest.
 // One device rule for the whole tour, read once: a phone's narrow stage has the lighter lathe and the closer hand-overs.
 const SMALL_SCREEN = typeof matchMedia === 'function' && matchMedia('(max-width: 767px)').matches;
-// (wow-20261222: any upright stage, a tablet's too, has the closer hand-overs; a window nearly twice as wide as it is high the longest one,
-// so the cage has gone when the shaft stands)
+// (wow-20261222: any upright stage, a tablet's too, has the closer hand-overs. process-20261222: shorter on every stage, so the one is still going
+// as the other comes in, and the stage is not left empty; the one that leaves is off the picture before it is put back in its place)
 const UPRIGHT = SMALL_SCREEN || (typeof matchMedia === 'function' && matchMedia('(orientation: portrait)').matches);
-const VERY_WIDE = typeof matchMedia !== 'function' || matchMedia('(min-aspect-ratio: 9/5)').matches;
-const LANE = Object.freeze(UPRIGHT ? { shaft: 205, mount: 185 } : { shaft: VERY_WIDE ? 490 : 445, mount: 240 }), SHAFT_RIDE = Object.freeze([1.2, 6.6]);
+// (longer on a window more than twice as wide as it is high, or the one that leaves has not left when it is put back)
+const VERY_WIDE = typeof matchMedia === 'function' && matchMedia('(min-aspect-ratio: 41/20)').matches;
+const LANE = Object.freeze(UPRIGHT ? { shaft: 132, mount: 132 } : VERY_WIDE ? { shaft: 350, mount: 330 } : { shaft: 255, mount: 238 });
 // (the travel between two views as the renderer makes it for a beat's camera.handOver: the shortest single turn from one's axes to the other's)
 const viewTurn = ({ dir, up }) => { const z = vNorm(dir), x = vNorm(vCross(up, z)); return quatFromBasis(x, vCross(z, x), z); };
-// A view a share k of the way from one to another, by that same turn.
-function viewBetween(from, to, k) {
-  const qa = viewTurn(from), whole = multiplyQuaternions(viewTurn(to), [-qa[0], -qa[1], -qa[2], qa[3]]), q = whole[3] < 0 ? whole.map((v) => -v) : whole;
-  const sine = Math.hypot(q[0], q[1], q[2]), half = Math.atan2(sine, q[3]) * k, s = Math.sin(half) / (sine || 1), turn = multiplyQuaternions([q[0] * s, q[1] * s, q[2] * s, Math.cos(half)], qa);
-  return { dir: rotateByQuaternion([0, 0, 1], turn), up: rotateByQuaternion([0, 1, 0], turn) };
-}
 function handOver(from, to, a, b, lane) {
   const qa = viewTurn(from), whole = multiplyQuaternions(viewTurn(to), [-qa[0], -qa[1], -qa[2], qa[3]]), q = whole[3] < 0 ? whole.map((v) => -v) : whole;
   const sine = Math.hypot(q[0], q[1], q[2]), axis = sine > 1e-9 ? [q[0] / sine, q[1] / sine, q[2] / sine] : [1, 0, 0], half = Math.atan2(sine, q[3]), right = rotateByQuaternion([1, 0, 0], qa);
@@ -3637,34 +3814,33 @@ const carriedPoint = (by, point) => vAdd(vAdd(by.about, rotateByQuaternion(vSub(
 const carriedPlace = (by, placed) => ({ ...placed, position: carriedPoint(by, placed.position), quaternion: multiplyQuaternions(by.turn, placed.quaternion) });
 const seamCarried = (by, seam) => (by ? { from: carriedPoint(by, seam.from), to: carriedPoint(by, seam.to), gap: rotateByQuaternion(seam.gap, by.turn), down: rotateByQuaternion(seam.down, by.turn) } : seam);
 const between01 = (v = 0) => v > 0 && v < 1;
-// The shaft's holder: weldStand 0 to 1 the hand-over; 1 to 2 the tube and then the lower insert slide home along the shaft's own line
-// (DOCK mm, from where they came in apart); 2 to 3 the holder draws off the upper insert, HOLDER_OUT mm, and the shaft stands alone.
-// The rack mount's fixture: mountStand 0 to 1 the hand-over; 1 to 2 it draws away under the plate, FIXTURE_OUT mm, its pin down out of the hole in the picture
-// (its clamp, over the plate, is off the stage then).
-const DOCK = Object.freeze({ mat_steel_part_12: Object.freeze([30, 0, 0.72]), mat_steel_part_7: Object.freeze([62, 0.12, 1]) }), HOLDER_OUT = 300, FIXTURE_OUT = 420;
-const dockAt = (name, v) => { const D = DOCK[name]; if (!D || !(v > 0) || v >= 2) return 0; const p = v <= 1 ? 0 : easeInverse(v - 1), u = clampM((p - D[1]) / (D[2] - D[1])); return D[0] * (1 - u) ** 3 * (1 + 0.6 * u); };
-const holderOff = (v) => (v > 2 && v < 3 ? vScale(MADE_FRAMES.middle.u, HOLDER_OUT * easeInverse(v - 2) ** 2.2 * MM) : null);
-const fixtureOff = (v) => (v > 1 && v < 2 ? vScale([0.99986, -0.01646, 0], FIXTURE_OUT * easeInverse(v - 1) ** 2 * MM) : null);
-const slid = (placed, by) => (by ? { ...placed, position: vAdd(placed.position, by) } : placed);
-const stood = (value = 0, last = 2) => value > 0 && value < last;
-const STAND_LOOK = Object.freeze({ arcLit: true });
-// (the shaft's holder, turning with the shaft or standing still: carried in with it, drawn off along it)
-const holderPlace = (c, pose, turns) => {
-  if (!stood(c.weldStand, 3)) return { visible: false };
-  let placed = { position: MADE_FRAMES.middle.o, quaternion: MIDDLE_TURN };
-  if (turns && pose?.roll) placed = rollPlace(pose, placed);
-  if (pose?.shaftBy) placed = carriedPlace(pose.shaftBy, placed);
-  return { visible: true, ...slid(placed, holderOff(c.weldStand)) };
-};
+// (process-20261222: neither weld has a stand in the picture any more, only its pieces; schematic)
+// The shaft's pieces: weldStand 0 to 1 the hand-over; 1 to 2 the splined ends slide home into the tube along the shaft's own line (DOCK: how
+// far off along it, mm, and the share of the time each takes); 2 to 3 their own finishes go, and it is one shaft.
+// The rack mount's: mountStand 0 to 1 the hand-over; 1 to 2 the uprights, standing as they will, close in over the base's ends and settle on it; 2 to 3 their own
+// finishes go; at 3 the published part takes their place, the same surface.
+const DOCK = Object.freeze({ mat_steel_part_7: Object.freeze([20, 0, 1]), mat_steel_part_10: Object.freeze([-20, 0, 1]) });
+const shareOf = (v, from, to) => clampM((easeInverse(clampM(v)) - from) / (to - from));
+const dockAt = (name, v) => { const D = DOCK[name]; return D && v > 0 && v < 2 ? D[0] * (1 - smoothM(shareOf(v - 1, D[1], D[2]))) : 0; };
+const SEATED = Object.freeze({ position: Object.freeze([0, 0, 0]), quaternion: Object.freeze([0, 0, 0, 1]) });
+function piecePlace(piece, c) {
+  const v = c.mountStand || 0;
+  if (!(v > 0 && v < 3)) return { visible: false };
+  if (!piece.away || v >= 2) return { visible: true, ...SEATED };
+  const apart = 1 - smoothM(shareOf(v - 1, 0, 0.85)), down = 1 - smoothM(shareOf(v - 1, 0.15, 1));
+  return { visible: true, position: vAdd(vScale(MOUNT_AXES.b, piece.away[0] * apart * MM), vScale(MOUNT_AXES.h, piece.away[1] * down * MM)), quaternion: SEATED.quaternion };
+}
+// (how much of their own finish the pieces show, how far their joints are shut, how plain the open joints' lines are)
+const ownOf = (v, shut) => (v > 0 && v < 3 ? [1 - smoothM(v - 2), v >= 2 ? 1 : shut, v >= 2 ? 1 : smoothM((shut - 0.9) / 0.1)] : [0, 1, 0]);
+const mountOwn = (c = {}) => ownOf(c.mountStand || 0, 1 - smoothM(1 - shareOf((c.mountStand || 0) - 1, 0.45, 1)));
+const shaftOwn = (c = {}) => ownOf(c.weldStand || 0, 1 - smoothM(1 - shareOf((c.weldStand || 0) - 1, 0, 1)));
+const shaftSeat = (pose) => { const own = pose.roll ? rollPlace(pose, SEATED) : SEATED; return pose.shaftBy ? carriedPlace(pose.shaftBy, own) : own; };
 export const WELD_KIT = Object.freeze({
   files: Object.freeze({ weld: Object.freeze({ file: 'weld.glb.gz', scale: MM }) }),
   parts: Object.freeze([
-    Object.freeze({ name: 'kit-torch', file: 'weld', node: 'torch', replaces: ['made-mount-torch'], place: kitTorchPlace, material: { arcLit: true }, fades: false }),
+    Object.freeze({ name: 'kit-torch', file: 'weld', node: 'torch', replaces: ['made-mount-torch'], place: kitTorchPlace, cast: false, material: { arcLit: true, shader: KIT_LOOK }, fades: false }),
     Object.freeze({ name: 'kit-torch-tungsten', file: 'weld', node: 'torch-tungsten', replaces: ['made-mount-tungsten'], place: mountTorchPlace, cast: false, material: { arcLit: true, arcHeated: { at: 'top', reach: 1.6, gain: 3.4 } }, fades: false }),
-    Object.freeze({ name: 'kit-torch-hose', file: 'weld', node: 'torch-hose', place: kitHosePlace, material: { arcLit: true }, fades: false }),
     Object.freeze({ name: 'kit-filler-rod', file: 'weld', node: 'filler-rod', replaces: ['made-filler-rod'], place: kitRodPlace, cast: false, material: { arcLit: true, arcHeated: { at: 'foot', reach: 1.9, gain: 2.6 } }, fades: false }),
-    Object.freeze({ name: 'kit-v-block', file: 'weld', node: 'weld-v-block', material: STAND_LOOK, place: (c, pose) => holderPlace(c, pose, false), fades: false }),
-    Object.freeze({ name: 'kit-mount-fixture', file: 'weld', node: 'mount-fixture', material: STAND_LOOK, place: (c, pose) => ({ visible: stood(c.mountStand), ...(pose?.mountBy ? carriedPlace(pose.mountBy, MOUNT_STAND) : slid(MOUNT_STAND, fixtureOff(c.mountStand))) }), fades: false }),
   ]),
 });
 // Where the camera looks while a seam is welded: the arc's point on its seam (rig.points.pool).
@@ -3672,14 +3848,14 @@ const poolPoint = (state, pose) => weldAt(pose?.channels || {})?.tip || null;
 // A view of the shaft between the U-joints: `phi` degrees round it, `tilt` degrees toward its upper end, its axis across the
 // picture (its upper end to the right), rising `roll` degrees to the right.
 const shaftView = (phi, tilt, roll = 0) => {
-  const f = MADE_FRAMES.middle, r = f.radial(phi * DEG), up = f.radial((phi - 90) * DEG), z = vAdd(vScale(r, Math.cos(tilt * DEG)), vScale(f.u, Math.sin(tilt * DEG)));
-  return { dir: z, up: vAdd(vScale(up, Math.cos(roll * DEG)), vScale(f.u, Math.sin(roll * DEG))) };
+  const f = MADE_FRAMES.middle, r = f.radial(phi * DEG), up = f.radial((phi + 90) * DEG), right = vScale(f.u, -1), z = vAdd(vScale(r, Math.cos(tilt * DEG)), vScale(right, Math.sin(tilt * DEG)));
+  return { dir: z, up: vAdd(vScale(up, Math.cos(roll * DEG)), vScale(right, Math.sin(roll * DEG))) };
 };
-// The rack mount's second seam from ahead of its pool and off to the plate's side: the bead behind it, under the torch's lean.
-const MOUNT_MACRO = (() => { const f = mountFrame(MOUNT_SEAMS[1]); return { dir: vAdd(vAdd(vScale(f.gap, 0.84), vScale(f.down, 0.34)), vScale(f.t, 0.62)), up: vNorm(vAdd(f.down, vScale(f.gap, 0.3))) }; })();
-// The rack mount on its table, from above and a little to its open side, its tabs standing up: how it comes in. (up: the way its tabs point, down in the car)
+// (process-20261222) The rack mount's pieces from their open end, `az` degrees round to the right and `el` degrees above, its uprights' way up.
+const mountView = (az, el) => { const c = Math.cos(el * DEG), A = MOUNT_AXES; return { dir: vNorm(vAdd(vScale(A.t, -Math.cos(az * DEG) * c), vAdd(vScale(A.b, Math.sin(az * DEG) * c), vScale(A.h, Math.sin(el * DEG))))), up: A.h }; };
 const MOUNT_SHOWN = Object.freeze({ dir: Object.freeze([0.62, 0.1, -0.78]), up: Object.freeze([0, 0, 1]) }); // the finished mount, the way up the car has it
-const MOUNT_TABLE = (() => { const az = 108 * DEG, el = 29 * DEG; return { dir: [Math.cos(az) * Math.cos(el), Math.sin(az) * Math.cos(el), -Math.sin(el)], up: [0, 0, -1] }; })();
+// The three plates as they come in, apart.
+const MOUNT_COMES = mountView(38, 27);
 // A lathe or the mill seen from `az` degrees round toward its right-hand end from its front, `el` degrees above; and points
 // about it, in mm along its bed, up and toward its front, to frame it by.
 const shopView = (X, Y) => {
@@ -3694,13 +3870,22 @@ const shopView = (X, Y) => {
 const cageView = shopView(MADE_FRAMES.cage.u, LATHE_UP.get(CAGE_TURN));
 // The cage's last view in its own beat, which the weld's hand-over leaves from: one value for both.
 const CAGE_LEFT = Object.freeze(cageView(88, 43));
+// (process-20261222: how the shaft lies in the picture, its axis falling this many degrees to the right, as it comes in, close, drawn back and
+// welded; on an upright stage nearer the picture's diagonal, so it is larger there: less so on a short one)
+const SHORT = typeof matchMedia === 'function' && matchMedia('(max-height: 760px)').matches;
+const SHAFT_LIES = Object.freeze(!UPRIGHT ? [9, 7, 8, 8] : SHORT ? [21, 11, 18, 18] : [44, 22, 38, 38]);
+const SHAFT_SPANS = Object.freeze((SHORT ? [[166, 100], [162, 98], [68, 44], [66, 43], [126, 77], [124, 76], [122, 75]] : [[134, 146], [130, 142], [60, 64], [58, 62], [112, 121], [110, 119], [108, 117]]).map(([w, h]) => Object.freeze([w * MM, h * MM])));
 // The shaft as it comes in and as it stands welded; and the lathe beat's last view, which the hand-over leaves from.
-const SHAFT_COMES = shaftView(-47, 15, -36), SHAFT_STANDS = shaftView(-48, 8, -8);
+const SHAFT_COMES = shaftView(-52, 12, SHAFT_LIES[0]), SHAFT_STANDS = shaftView(-52, 8, SHAFT_LIES[3]);
 const MOUNT_CENTRE = Object.freeze([1.0, -1.15, 0.1]);
-const SHAFT_LANE = Object.freeze([MADE_FRAMES.cage.point(14.4), MADE_FRAMES.middle.point(40)]), MOUNT_LANE = Object.freeze([MADE_FRAMES.middle.o, MOUNT_CENTRE]);
-const SHAFT_HAND_OVER = handOver(CAGE_LEFT, SHAFT_COMES, ...SHAFT_LANE, LANE.shaft), MOUNT_HAND_OVER = handOver(SHAFT_STANDS, MOUNT_TABLE, ...MOUNT_LANE, LANE.mount);
+// (a point on the shaft's line, `along` mm to the picture's left of its middle, `low` mm under it in the picture: room for the torch and the rod below)
+// (on a short phone the picture's middle lies a little lower than the stage's, whose top is under the page's head: how far, mm)
+const SHAFT_DOWN = SHORT ? 7 : 0, MOUNT_DOWN = SHORT ? 4 : 0;
+const SHAFT_AIM = (along, low = 5) => MADE_FRAMES.middle.point(along, low, SHAFT_FACE - Math.PI / 2);
+const SHAFT_LANE = Object.freeze([MADE_FRAMES.cage.point(14.4), MADE_FRAMES.middle.point(0)]), MOUNT_LANE = Object.freeze([MADE_FRAMES.middle.o, MOUNT_CENTRE]);
+const SHAFT_HAND_OVER = handOver(CAGE_LEFT, SHAFT_COMES, ...SHAFT_LANE, LANE.shaft), MOUNT_HAND_OVER = handOver(SHAFT_STANDS, MOUNT_COMES, ...MOUNT_LANE, LANE.mount);
 // What a pose carries, by the part's name (null: nothing moved).
-const carriedBy = (pose, name) => (ROLLED.has(name) ? pose.shaftBy : name === 'mat_steel_part_16' || name === 'made-mount-beads' ? pose.mountBy : name === 'mat_steel_part_15' ? pose.cageBy : null) || null;
+const carriedBy = (pose, name) => (ROLLED.has(name) ? pose.shaftBy : name === 'mat_steel_part_16' || name === 'made-mount-beads' || MOUNT_PIECES.some((piece) => piece.name === name) ? pose.mountBy : name === 'mat_steel_part_15' ? pose.cageBy : null) || null;
 // The light on the parts through each weld (the page itself stays white): the tour's own strips while the view is close, so the metal has
 // a bright side and a dark one for the arc to show against; back to the page's room by the beat's end.
 // (publish round: across the two cuts between the machining beats the camera and the part turn together in one instant, so the picture is the
@@ -3708,10 +3893,13 @@ const carriedBy = (pose, name) => (ROLLED.has(name) ? pose.shaftBy : name === 'm
 // after it, and the strips, which ride with the camera, light the part alone meanwhile, this much stronger.)
 const HAND_LIGHT = 2.3;
 const WELD_LIGHT = Object.freeze({
-  weld: { softbox: [[0.6, 0], [1.8, 0.6], [8.2, 0.6], [9.4, 0.85]], environment: [[0.6, 1], [1.8, 0.7], [6.2, 0.7], [9.4, 1]], key: [[0.6, 1], [1.8, 0.45], [6.2, 0.45], [9.4, 0.2]], fill: [[6.2, 1], [9.4, 0.3]], sky: [[0.6, 1], [1.8, 0.55], [6.2, 0.55], [9.4, 0.5]] },
+  // (process-20261222: the strips' roll is this chapter's own here, set and given back while they are dark. In the three beats before, the roll
+  // now stands at 60 degrees, where it used to creep to 61.6 toward a later key)
+  weld: { roll: [[0, 60], [0.001, 0], [8.3, 0]], softbox: [[0.5, 0], [1.6, 0.85], [8.3, 0.85]], environment: [[0.5, 1], [1.6, 0.95], [8.3, 1]], key: [[0.5, 1], [1.6, 0.2], [8.3, 0.2]], fill: [[0.5, 1], [1.6, 0.5], [5.6, 0.5], [8.3, 0.3]], sky: [[0.5, 1], [1.6, 0.55], [5.6, 0.55], [8.3, 0.5]] },
   // (the strips ride with the camera, the page's own lights stand still: while the mount and its table are carried in, turned as they come,
   // the strips light them, or their tops flash as they pass through the key light)
-  mount: { softbox: [[1.3, 0.85], [3.0, 0.6], [6.6, 0.6], [7.6, 0]], environment: [[1.3, 1], [3.0, 0.7], [5.8, 0.7], [7.6, 1]], key: [[1.3, 0.2], [3.0, 0.45], [5.8, 0.45], [7.6, 1]], fill: [[1.3, 0.3], [3.0, 1]], sky: [[1.3, 0.5], [3.0, 0.55], [5.8, 0.55], [7.6, 1]] },
+  // (its last keys half a second before its end, as they were, so the finale's own light runs on from them unchanged)
+  mount: { roll: [[1.2, 0], [2.6, -40], [7.5, -40], [9, -80], [9.001, 62]], softbox: [[1.2, 0.85], [2.6, 0.9], [7.5, 0.9], [9, 0]], environment: [[1.2, 1], [2.6, 1], [7.3, 1], [9, 1]], key: [[1.2, 0.2], [2.6, 0.06], [7.8, 0.06], [9, 1]], fill: [[1.2, 0.3], [2.6, 0.5], [7.3, 0.5], [9, 0.7], [9.5, 0.668]], sky: [[1.2, 0.5], [2.6, 0.55], [7.3, 0.55], [9, 1]] },
 });
 // The shaft's axis beside the torch, a little to the torch's side: what the view rides along the shaft with.
 const alongShaft = (state, pose) => { const c = pose?.channels || {}, weld = (c.weld || 0) > 0 || (c.weldTorch || 0) > 0 ? weldAt(c) : null, f = MADE_FRAMES.middle; return weld ? f.point(vDot(vSub(weld.tip, f.o), f.u) / MM, -1.4, -148 * DEG) : null; };
@@ -3752,7 +3940,7 @@ export const STEERING_RIG = Object.freeze({
       if (pose.roll) pose.rollQuaternion = rollQuaternion(pose.roll);
       // (the fix round: the hand-overs, and the shaft's own pieces sliding home)
       const comes = between01(channels.weldStand) ? SHAFT_HAND_OVER(channels.weldStand) : null, goes = between01(channels.mountStand) ? MOUNT_HAND_OVER(channels.mountStand) : null;
-      pose.shaftBy = comes?.comes || goes?.leaves || null; pose.cageBy = comes?.leaves || (channels.weldStand >= 1 ? SHAFT_HAND_OVER(1).leaves : null); pose.mountBy = goes?.comes || null;
+      pose.shaftBy = comes?.comes || goes?.leaves || null; pose.cageBy = comes?.leaves || (channels.weldStand >= 1 ? SHAFT_HAND_OVER(1).leaves : null) || cageShown(channels.shown); pose.mountBy = goes?.comes || null;
       // machining-20261216: the arc as a light (the renderer's arc light; null when the torch is not welding), and a key
       // that changes with the tour's time while something moves with it alone (the mill's spindle, chips in flight,
       // the arc's slight unsteadiness), so those frames are drawn
@@ -3793,6 +3981,8 @@ export const STEERING_RIG = Object.freeze({
     if (part.group === 'fixed_frame') {
       // (the fix round: the bearing cage and the rack mount are fixed parts the hand-overs carry; at rest, their own place)
       const own = { position: part.position, quaternion: part.quaternion }, by = carriedBy(pose, part.name);
+      // (process-20261222: not while its three plates stand in for it)
+      if (part.name === 'mat_steel_part_16' && (pose.channels?.mountStand || 0) > 0) return { ...(by ? carriedPlace(by, own) : own), visible: pose.channels.mountStand >= 3 };
       return by ? carriedPlace(by, own) : pose.channels || part.name === 'mat_steel_part_16' || part.name === 'mat_steel_part_15' ? own : null;
     }
     // (stage 2: the shaft between the U-joints and its inserts turned under the torch, pose.roll; the wheel is at 0 there)
@@ -3824,8 +4014,13 @@ const MADE_BY_NAME = new Map([...MADE_PROCEDURAL, ...FATIGUE_PROCEDURAL].map((sp
 // they never do, the beats show those. One copy of each node serves every setup it stands in, for no two of them are on
 // the stage together: `stands` lists [the part whose place it takes, the axis it is mirrored on, its scale, its offset in
 // mm along its own axes].
-const CAGE_LATHE = 1; // (one lathe, its true size, in both beats)
-const MACHINING_BASE = Object.freeze({ chuck: Object.freeze({ file: 'lathe-chuck.glb.gz', scale: MM }), lathe: Object.freeze({ file: SMALL_SCREEN ? 'lathe-light.glb.gz' : 'lathe.glb.gz', scale: MM }), tools: Object.freeze({ file: 'lathe-tools.glb.gz', scale: MM }), mill: Object.freeze({ file: 'mill.glb.gz', scale: MM }), millWide: Object.freeze({ file: 'mill-wide.glb.gz', scale: MM }) });
+const CAGE_LATHE = 1, CAGE_CHUCK_KIT = 0.55; // (steering-process-20261222: one chuck, of one size, in both beats)
+// (steering-process-20261222, an agent decision: the kit's chuck is 200 mm across, and at a size at which the 25 mm bar reads it filled the
+// stage from top to bottom and ran under the words; at 0.55 it is 110 mm, two and a half times the first tour's 44, and whole in the picture)
+const SHAFT_TOOL_KIT = 0.8, SHAFT_CHUCK_KIT = 0.55, KIT_CHUCK_BACK = 154;
+// (steering-process-20261222, its fourth round: the close mill from this release's own folder: the same points as before, its shade worked out without the strap clamps the page
+// does not draw. They left soft black squares on the table with nothing standing on them.)
+const MACHINING_BASE = Object.freeze({ chuck: Object.freeze({ file: 'lathe-chuck.glb.gz', scale: MM }), lathe: Object.freeze({ file: SMALL_SCREEN ? 'lathe-light.glb.gz' : 'lathe.glb.gz', scale: MM }), tools: Object.freeze({ file: 'lathe-tools.glb.gz', scale: MM }), mill: Object.freeze({ file: '../steering-process-20261222/mill.glb.gz', scale: MM }), millWide: Object.freeze({ file: 'mill-wide.glb.gz', scale: MM }) });
 // A cage lathe part on its stage (cageStage): its place in the setup's own operations, moved with the machine; its tools
 // aboard from the machine's arrival (the bar drawn back in its holder until the picture has it, and again before the machine backs off, CAGE_STAGE.bar); the spindle's
 // own turns. The blank stands in its place from the start; the machine comes to it and leaves it behind, finished.
@@ -3840,6 +4035,28 @@ const CAGE_JAWS = -36.1131 / 360;
 // (release round: the jaws turn with cageTurns alone, each setup's own angle held as it is at that change; they turned with the
 // operations' channel as well, unevenly, up to half a turn a second more)
 const CAGE_JAWS_AT = Object.freeze({ 1: cageOp('barTop') + 1 - 1e-3, 2: CAGE_END - 1 + 1e-4 });
+// (steering-process-20261222) The cage's tools round the work: each comes in from beyond the picture's right side for its own
+// operations and goes back there; one turning tool, on the operator's side, for both setups. (Its third round: in the look at the lathe
+// it waits CAGE_FAR.waits mm along the bed in its post, on the carriage, the tailstock as far behind it, and comes up to the slug from there.)
+const CAGE_WORK = Object.freeze({ 'made-cage-drill': 'drill', 'made-cage-bar': 'barTop', 'made-cage-bar-2': 'barEnd' });
+const CAGE_FAR = Object.freeze({ axial: 420, tool: Object.freeze([170, 230]), waits: 190 });
+const cageWaits = (c) => CAGE_FAR.waits * (1 - smoothM(between(c.cage || 0, 0.6 + cageOp('turnTop'), 1 + cageOp('turnTop'))));
+function cageWork(name, place, c) {
+  const v = c.cage || 0, frame = CAGE_TURN.frame, u = frame.u, op = CAGE_WORK[name], still = { visible: false };
+  if (op) {
+    const k = cageOp(op), p = opAt(v, k), at = p > 0 && p < 1 ? place(c) : null, far = 1 - smoothM(p / 0.2) + smoothM((p - 0.8) / 0.2);
+    return at?.visible ? { visible: true, opacity: 1, position: vAdd(at.position, vScale(u, CAGE_FAR.axial * far * MM)), quaternion: at.quaternion } : still;
+  }
+  if (name !== 'made-cage-tool') return still;
+  const second = v >= 1 + CAGE_SWAP + 0.5, first = 1 + cageOp('turnTop'), last = 1 + cageOp('turnTop', true) + 1, first2 = 1 + cageOp('turnEnd'), last2 = 1 + cageOp('turnEnd', true) + 1;
+  const away = second ? Math.max(1 - smoothM(between(c.cageChange || 0, 4, 5)), smoothM(between(v, last2 - 0.13, last2 + 0.12))) : smoothM(between(v, last - 0.13, last + 0.12)), waits = second ? 0 : cageWaits(c);
+  if (away >= 1) return still;
+  const t = latheToolAt(CAGE_TURN, second ? 'turnEnd' : 'turnTop', second ? Math.min(last2 - 1e-4, Math.max(first2 + 1e-4, v)) : Math.min(last - 1e-4, Math.max(first + 1e-4, v)), CAGE_TOOL_PHI);
+  const s = vDot(vSub(t.position, frame.o), u) / MM, r = Math.hypot(...vSub(t.position, frame.point(s))) / MM, Y = frame.radial(CAGE_TOOL_PHI);
+  // (a degree round its tip, away from the face: square to it, the shank's front ran 0.3 mm into the raw face as the tip came to the middle)
+  const back = vAdd(vScale(u, Math.cos(DEG)), vScale(Y, -Math.sin(DEG))), out = vAdd(vScale(Y, Math.cos(DEG)), vScale(u, Math.sin(DEG)));
+  return { visible: true, opacity: 1, position: vAdd(frame.point(second ? 2 * CAGE_MIDDLE - s : s, r, CAGE_TOOL_PHI), vAdd(vScale(u, (CAGE_FAR.tool[0] * away + waits) * MM), vScale(Y, CAGE_FAR.tool[1] * away * MM))), quaternion: quatFromBasis(back, out, vCross(back, out)) };
+}
 const cageRides = (name, place) => (c, pose) => {
   const stage = cageStage(c);
   if (stage === undefined) return place(c, pose);
@@ -3852,6 +4069,12 @@ const cageRides = (name, place) => (c, pose) => {
     return { ...at, opacity: 1, position: vAdd(vAdd(rotateByQuaternion(vSub(position, centre), turn), centre), vScale(u, change.off * MM)), quaternion: multiplyQuaternions(turn, at.quaternion || [0, 0, 0, 1]) };
   }
   const own = CAGE_SETUP_OF[name];
+  if (stage && c.workOnly > 0 && !name.startsWith('made-cage-chuck')) {
+    if (!/head|bed|tail|saddle/.test(name)) return cageWork(name, place, c);
+    // (the castings, where the first setup has them; the carriage and the tailstock wait with the tool)
+    const at = workOnly(c) || (own !== undefined && own !== stage.setup) ? null : place({ ...c, cage: 1 + 1e-4 }, pose);
+    return at?.visible ? { ...at, opacity: 1, position: vAdd(at.position, vScale(CAGE_TURN.frame.u, (/tail|saddle/.test(name) ? cageWaits(c) : 0) * MM)) } : { visible: false };
+  }
   if (!stage || (own !== undefined && own !== stage.setup)) return { visible: false };
   const v = cageSetup(c.cage || 0, stage.setup), at = place({ ...c, cage: name === 'made-cage-drill' ? Math.max(CAGE_DRILLED + 1e-4, v) : name.startsWith('made-cage-chuck') && c.cageTurns !== undefined ? CAGE_JAWS_AT[own] : v }, pose);
   if (!at?.visible) return { visible: false };
@@ -3865,74 +4088,73 @@ const cageRides = (name, place) => (c, pose) => {
   return { ...at, opacity: 1, position, quaternion };
 };
 const placeOfMade = (name) => CAGE_STANDS.find((stand) => stand.name === name)?.place || MADE_BY_NAME.get(name).place;
-function standsPlace(stands) {
+// (the headstock, white by then, draws this far back off the chuck before it is left out, mm: so the chuck's back flange comes out from behind it, and does not appear)
+const HEADSTOCK_BACK = 70;
+function standsPlace(stands, pale = null) {
   const list = stands.map(([name, mirror = '', scale = 1, offset = null]) => ({ name, offset, scale: ['x', 'y', 'z'].map((axis) => (axis === mirror ? -scale : scale)), place: null }));
   return (c, pose) => {
+    if (pale?.gone && c.recede >= 1) return { visible: false };
     for (const stand of list) {
       if (!stand.place) stand.place = placeOfMade(stand.name);
       const at = stand.place(c, pose);
       if (!at?.visible) continue;
-      const quaternion = at.quaternion || [0, 0, 0, 1], position = stand.offset ? vAdd(at.position, rotateByQuaternion(vScale(stand.offset, MM), quaternion)) : at.position;
-      return { visible: true, position, quaternion, scale: stand.scale, stand: stand.name };
+      const quaternion = at.quaternion || [0, 0, 0, 1];
+      let position = stand.offset ? vAdd(at.position, rotateByQuaternion(vScale(stand.offset, MM), quaternion)) : at.position;
+      if (pale?.gone) position = vAdd(position, vScale(stand.name.startsWith('made-cage') ? CAGE_TURN.frame.u : MADE_FRAMES.shaft.u, -HEADSTOCK_BACK * smoothM(((c.recede || 0) - 0.78) / 0.22) * MM));
+      return { visible: true, position, quaternion, scale: stand.scale, stand: stand.name, ...(pale ? { fade: pale.to ? castingFade(c, castingFocus(stand.name), pale.cage && stand.name.startsWith('made-cage') ? { from: pale.cage, to: pale.to } : pale) : receding(c, position, pale === RECEDE.tool && stand.name.startsWith('made-cage') ? RECEDE.cageTool : pale) } : {}) };
     }
     return { visible: false };
   };
 }
 // The chuck's jaws (mm out from the axis, in the kit's own size), by the setup it stands in; the reversed set for the
 // cage's large bar.
-const JAW_GRIPS = Object.freeze({ 'made-lathe-chuck': [12.7, false], 'made-lathe-chuck-2': [9.525, false], 'made-cage-chuck': [38.1 / CAGE_LATHE, true], 'made-cage-chuck-2': [24.129 / CAGE_LATHE, true] });
-const chuckStands = standsPlace([['made-lathe-chuck'], ['made-lathe-chuck-2'], ['made-cage-chuck', '', CAGE_LATHE], ['made-cage-chuck-2', '', CAGE_LATHE]]);
+const JAW_GRIPS = Object.freeze({ 'made-lathe-chuck': [12.7 / SHAFT_CHUCK_KIT, false], 'made-lathe-chuck-2': [9.525 / SHAFT_CHUCK_KIT, false], 'made-cage-chuck': [38.1 / CAGE_CHUCK_KIT, true], 'made-cage-chuck-2': [24.129 / CAGE_CHUCK_KIT, true] });
+const chuckStands = standsPlace([['made-lathe-chuck', '', SHAFT_CHUCK_KIT], ['made-lathe-chuck-2', '', SHAFT_CHUCK_KIT], ['made-cage-chuck', '', CAGE_CHUCK_KIT], ['made-cage-chuck-2', '', CAGE_CHUCK_KIT]], RECEDE.chuck);
 function chuckNodes(c, pose) {
   const at = chuckStands(c, pose), [closed, outside] = JAW_GRIPS[at.stand] || [12.7, false], nodes = {};
   // (its jaws open before it comes onto the work, LATHE_STAGE)
   // (the integration round: the cage's reversed jaws stay in for its second setup and close further, from the bar's radius to the cage's)
   const shaft = String(at.stand).startsWith('made-lathe'), stage = shaft ? latheStage(c) : cageStage(c);
-  const held = shaft || !stage || !(c.cageChange > 0) ? closed : JAW_GRIPS['made-cage-chuck'][0] + (JAW_GRIPS['made-cage-chuck-2'][0] - JAW_GRIPS['made-cage-chuck'][0]) * stage.grip, grip = held + (stage ? (shaft ? LATHE_STAGE : CAGE_STAGE).open * stage.open : 0);
+  // (steering-process-20261222: the shaft's close from the bar's radius to the turned end's as it is changed, open meanwhile)
+  const held = shaft && stage?.change ? (JAW_GRIPS['made-lathe-chuck'][0] + (JAW_GRIPS['made-lathe-chuck-2'][0] - JAW_GRIPS['made-lathe-chuck'][0]) * smoothM(between(stage.change.X, 1.2, 3.8))) : shaft || !stage || !(c.cageChange > 0) ? closed : JAW_GRIPS['made-cage-chuck'][0] + (JAW_GRIPS['made-cage-chuck-2'][0] - JAW_GRIPS['made-cage-chuck'][0]) * stage.grip, grip = held + (stage ? (shaft ? LATHE_STAGE : CAGE_STAGE).open * stage.open : 0);
   for (const k of [1, 2, 3]) { nodes[`chuck-jaw-${k}`] = { position: [grip, 0, 0], visible: !outside }; nodes[`chuck-jaw-out-${k}`] = { position: [grip, 0, 0], visible: outside }; }
   return nodes;
 }
-const machinePart = (file, node, stands, extra = {}) => Object.freeze({ name: `kit-${node}`, file, node: file === 'chuck' ? undefined : node, fades: false, replaces: stands.map(([name]) => name).filter((name) => MADE_BY_NAME.has(name)),
-  place: file === 'chuck' ? chuckStands : standsPlace(stands), ...extra });
-const KIT_CASTING = Object.freeze({ receive: false });
-const millBefore = (pose, s) => beatTime(pose, 'made-mill-shaft') < s;
-const millClose = (stands) => { const place = standsPlace(stands); return (c, pose) => (millBefore(pose, MILL_CLOSING.swap) ? { visible: false } : place(c, pose)); };
-const MILL_CASTING = { shadow: false, material: { machine: true } }; // (machine: whitens by its place's fade)
-const MILL_WIDE = [['mill-ends', 'table', MILL_CASTING], ['mill-column', 'tool', MILL_CASTING], ['mill-knee', 'tool', MILL_CASTING], ['mill-upper', 'tool', MILL_CASTING],
-  ['mill-lite-table', 'table', { cast: false, material: { machine: true } }], ['mill-lite-fixture', 'table', { material: { machine: true } }], ['mill-lite-head', 'tool', MILL_CASTING], ['mill-lite-cutter', 'cutter', { cast: false, material: { machine: true } }]];
-// (wow-20261222: the whole machine slides in over the standing shaft with its cutter drawn up this far, mm, clear of the shaft's end, and
-// brings it down as the screws close)
-const MILL_CUTTER_UP = 26;
-// The table's own place; the castings go along the shaft with the cutter, whose place gives its s.
-// (the fix round: there, whole and solid, from its first frame out of the picture until the view has closed on the work)
-// (publish round: and solid to the last: the view comes down on the table from above, so the column, the knee and the head's castings
-// have all left by the picture's edges by MILL_CLOSING.to; they went into the white by their distance, a mist over half a machine)
-const MILL_CLOSING = Object.freeze({ to: 5.25, swap: 4.9 });
-const millWhole = (follows, light) => (c, pose) => {
-  if (!millBefore(pose, light ? MILL_CLOSING.swap : MILL_CLOSING.to)) return { visible: false };
-  const at = placeOfMade('made-mill-table')(c, pose);
+// (`pale`: it softens away from the cut, receding, or as a casting, castingFade)
+const PALE = Object.freeze({ machine: true });
+const machinePart = (file, node, stands, { pale = null, ...extra } = {}) => Object.freeze({ name: `kit-${node}`, file, node: file === 'chuck' ? undefined : node, fades: false, replaces: stands.map(([name]) => name).filter((name) => MADE_BY_NAME.has(name)),
+  place: file === 'chuck' ? chuckStands : standsPlace(stands, pale), ...(pale || file === 'chuck' ? { material: PALE } : {}), ...extra });
+const KIT_CASTING = Object.freeze({ receive: false, pale: CASTINGS.lathe });
+// (steering-process-20261222, its third round: the mill's column, knee, ram and motor, and its table's two ends, for the look at the whole machine: from the file the published tour
+// had for it. The table's ends stay with the table, the rest with its spindle, whose place along the shaft gives theirs. They are away once the view is on the work, all of it white by then.)
+const MILL_WHOLE = Object.freeze([['mill-ends', 'table'], ['mill-column', 'head'], ['mill-knee', 'head'], ['mill-upper', 'head']].map(Object.freeze));
+const millWhole = (follows) => (c, pose) => {
+  const at = c.millSet !== undefined && !(c.recede >= 1) ? placeOfMade('made-mill-table')(c, pose) : null;
   if (!at?.visible) return { visible: false };
-  const fade = { focus: MILL_FOCUS.focus, near: 8000 * MM, far: 9000 * MM, presence: 1 };
-  if (follows === 'table') return { visible: true, position: at.position, quaternion: at.quaternion, fade };
-  const u = MADE_FRAMES.shaft.u, tool = placeOfMade('made-mill-head')(c, pose), s = tool?.visible ? vDot(vSub(tool.position, at.position), u) : 0;
-  const lift = follows === 'cutter' ? MILL_CUTTER_UP * (1 - smoothM((c.millSet || 0) - 2)) : 0;
-  return { visible: true, position: vAdd(vAdd(at.position, vScale(u, s)), vScale(MILL_UP, lift * MM)), quaternion: at.quaternion, fade };
+  const u = MADE_FRAMES.shaft.u, head = follows === 'head' ? placeOfMade('made-mill-head')(c, pose) : null, along = head?.visible ? vDot(vSub(head.position, at.position), u) : 0;
+  return { visible: true, position: vAdd(at.position, vScale(u, along)), quaternion: at.quaternion, fade: castingFade(c, castingFocus('made-mill'), CASTINGS.column) };
 };
+// (steering-process-20261222, an agent decision: the V-blocks stand without the strap clamps, step blocks and studs that hold them down on the
+// table: dark, larger than the shaft, on both sides of it, they hid the work)
+const MILL_STRAPS_OFF = Object.freeze({ 'mill-vblock_2': Object.freeze({ visible: false }), 'mill-vblock_3': Object.freeze({ visible: false }) });
+const MILL_PALE = Object.freeze({ cutter: RECEDE.cutter, drill: RECEDE.bit, table: CASTINGS.table, head: CASTINGS.head, 'head-2': CASTINGS.head });
+const CAGE_HEAD = KIT_CHUCK_BACK * (1 - CAGE_CHUCK_KIT) - 13.35; // (its headstock, up to the back of the chuck at its size, mm)
 const MACHINING_PARTS = () => [
   machinePart('chuck', 'chuck', [['made-lathe-chuck'], ['made-lathe-chuck-2'], ['made-cage-chuck'], ['made-cage-chuck-2']], { nodes: chuckNodes }),
-  machinePart('lathe', 'lathe-head', [['made-lathe-head'], ['made-lathe-head-2', 'z'], ['made-cage-head', '', 1, [-13.35, 0, 0]], ['made-cage-head-2', '', 1, [-13.35, 0, 0]]], KIT_CASTING),
+  machinePart('lathe', 'lathe-head', [['made-lathe-head', '', 1, [KIT_CHUCK_BACK * (1 - SHAFT_CHUCK_KIT), 0, 0]], ['made-lathe-head-2', 'z'], ['made-cage-head', '', 1, [CAGE_HEAD, 0, 0]], ['made-cage-head-2', '', 1, [CAGE_HEAD, 0, 0]]], { ...KIT_CASTING, cast: false, pale: CASTINGS.headstock }),
   machinePart('lathe', 'lathe-bed', [['made-lathe-bed'], ['made-cage-bed', '', 1, [2, 0, 0]]], KIT_CASTING),
   machinePart('lathe', 'lathe-tail', [['made-lathe-tail'], ['made-lathe-tail-2', 'z'], ['made-cage-tail', '', CAGE_LATHE]], KIT_CASTING),
   machinePart('lathe', 'lathe-saddle', [['made-lathe-saddle'], ['made-lathe-saddle-2', 'x'], ['made-cage-saddle', '', CAGE_LATHE]], KIT_CASTING),
-  machinePart('tools', 'lathe-tool', [['made-lathe-tool'], ['made-lathe-tool-2', 'z'], ['made-cage-tool', '', CAGE_LATHE], ['made-cage-tool-2', '', CAGE_LATHE]], KIT_CASTING),
-  machinePart('tools', 'cage-bar', [['made-cage-bar'], ['made-cage-bar-2']], { nodes: (c) => ({ 'cage-bar-holder': { position: [0, 0, c.cageSet === undefined ? 0 : CAGE_STAGE.bar * (1 - smoothM(((c.cage || 0) - CAGE_END + 1) / 0.12) + smoothM(((c.cage || 0) - CAGE_END + 0.12) / 0.11))] } }) }),
-  machinePart('tools', 'cage-drill', [['made-cage-drill']]),
+  machinePart('tools', 'lathe-tool', [['made-lathe-tool', '', SHAFT_TOOL_KIT], ['made-lathe-tool-2', 'z'], ['made-cage-tool', '', SHAFT_TOOL_KIT], ['made-cage-tool-2', '', SHAFT_TOOL_KIT]], { ...KIT_CASTING, pale: RECEDE.tool }),
+  machinePart('tools', 'cage-bar', [['made-cage-bar'], ['made-cage-bar-2']], { pale: RECEDE.bar, nodes: (c) => (workOnly(c) ? { 'cage-bar-post': { visible: false } } : { 'cage-bar-holder': { position: [0, 0, c.cageSet === undefined ? 0 : CAGE_STAGE.bar * (1 - smoothM(((c.cage || 0) - CAGE_END + 1) / 0.12) + smoothM(((c.cage || 0) - CAGE_END + 0.12) / 0.11))] } }) }),
+  machinePart('tools', 'cage-drill', [['made-cage-drill']], { pale: RECEDE.drill }),
   machinePart('tools', 'lathe-centre-drill', [['made-lathe-centre-drill']]),
-  machinePart('tools', 'lathe-centre', [['made-lathe-centre']]),
-  machinePart('tools', 'lathe-drill', [['made-lathe-drill']]),
-  machinePart('tools', 'lathe-drill-2', [['made-lathe-drill-2']]),
-  ...['table', 'cutter', 'head', 'drill', 'head-2'].map((name) => machinePart('mill', `mill-${name}`, [[`made-mill-${name}`]], { ...(name === 'table' ? {} : { cast: false }), place: millClose([[`made-mill-${name}`]]) })),
-  ...['vblock', 'clamp', 'screw'].flatMap((name) => ['', '-2'].map((second) => machinePart('mill', `mill-${name}`, [[`made-mill-${name}${second}`]], { name: `kit-mill-${name}${second}`, place: millClose([[`made-mill-${name}${second}`]]) }))),
-  ...MILL_WIDE.map(([node, follows, extra]) => machinePart('millWide', node, [], { place: millWhole(follows, node.startsWith('mill-lite')), ...extra })),
+  machinePart('tools', 'lathe-centre', [['made-lathe-centre']], { pale: RECEDE.centre }),
+  machinePart('tools', 'lathe-drill', [['made-lathe-drill']], { pale: RECEDE.drill }),
+  machinePart('tools', 'lathe-drill-2', [['made-lathe-drill-2']], { pale: RECEDE.drill }),
+  ...['table', 'cutter', 'head', 'drill', 'head-2'].map((name) => machinePart('mill', `mill-${name}`, [[`made-mill-${name}`]], { ...(name === 'table' ? {} : { cast: false }), pale: MILL_PALE[name] })),
+  ...['vblock', 'clamp', 'screw'].flatMap((name) => ['', '-2'].map((second) => machinePart('mill', `mill-${name}`, [[`made-mill-${name}${second}`]], { name: `kit-mill-${name}${second}`, pale: RECEDE.hold, ...(name === 'vblock' ? { nodes: () => MILL_STRAPS_OFF } : {}) }))),
+  ...MILL_WHOLE.map(([node, follows]) => machinePart('millWide', node, [], { shadow: false, material: PALE, place: millWhole(follows) })),
 ];
 // The kits' finishes (shop-materials.js, beside them), for every file of the tour's models.
 const shopFinish = async ({ base }) => {
@@ -3955,11 +4177,8 @@ const SHAFT_ALONE = boxPoints(MADE_FRAMES.shaft, LATHE_UP.get(SHAFT_TURN), [-4, 
 const millView = shopView(MADE_FRAMES.shaft.u, MILL_UP);
 const millPoint = (at, y = 0, z = 0) => boxPoints(MADE_FRAMES.shaft, MILL_UP, [at, at], [y, y], [z, z])[0];
 const MILL_ALONE = boxPoints(MADE_FRAMES.shaft, MILL_UP, [-4, 134], [-12, 12], [-12, 12]);
-// (the fix round: the machine from its knee to its head's top, which the stage is wide enough for; its whole height on a phone)
-const MILL_UPPER = [...boxPoints(MADE_FRAMES.shaft, MILL_UP, [-560, 700], [-430, -30], [-157, 157]), ...boxPoints(MADE_FRAMES.shaft, MILL_UP, [-193, 96], [990, 1000], [-348, 54])];
-// The cage's lathe, whole; the cage alone.
+// The cage on its lathe; the cage alone.
 const cagePoint = (at, y = 0, z = 0) => boxPoints(MADE_FRAMES.cage, CAGE_UP, [at, at], [y, y], [z, z])[0];
-const CAGE_WIDE = (w) => ({ aim: cagePoint(24, -14, 60), span: [w * MM, 300 * MM], phoneSpan: [330 * MM, 360 * MM], margin: 1, lens: 40 });
 const CAGE_ALONE = boxPoints(MADE_FRAMES.cage, CAGE_UP, [0, 28.9], [-24, 24], [-24, 24]);
 // Points a view aims at or follows (the rig's points): the shaft's turning tool's tip along the bar.
 const VIEW_POINTS = Object.freeze({
@@ -3988,20 +4207,30 @@ const SHAFT_PART = 'mat_steel_part_11';
 const APART_RACK = new Set([...[16, 17, 20, 21, 22, 23, 24, 25, 26, 27, 31, 32, 33, 34].map((k) => `mat_steel_part_${k}`), 'mat_printed_part_0', 'mat_printed_part_1']);
 // (publish round: a little along the shaft first, clear of its two ends, then all of it off the stage's left side:
 // off its two ends it was cut by the stage's top edge, under the page's words)
-const APART = Object.freeze({ clear: 90, left: 1750, on: Object.freeze({ lathe: Object.freeze([1900, 900]), cage: Object.freeze([1300, 540]) }) });
+// (steering-process-20261222, its fourth round: the milled shaft follows the view down a little, 95 mm in the half second it is still in the picture: on phones it had left a tenth of a
+// second before the lathe came, and the stage stood empty)
+const APART = Object.freeze({ clear: 90, left: 1750, on: Object.freeze({ cage: Object.freeze([-60, 100]) }) });
+// (its second round: a viewer could not tell what the finished shaft had to do with the raw bar. So as the view goes down to the lathe the shaft goes with
+// it, laying itself level over the bar it was made from, side by side at one size (OVER.lift mm above it, OVER.on along, clear of the jaws), stays there while its outline is drawn in
+// the bar (the overlay `outline`), and goes off along its own axis to the right, OVER.off mm, rising OVER.rise clear of the live centre and its tailstock. `v`, 0 to 1: to OVER.laid it comes, from OVER.goes it leaves.)
+const OVER = Object.freeze({ lift: 41, on: 8, rise: 62, off: 460, laid: 0.6, goes: 0.7 });
+// (and so the finished cage beside the raw slug it comes from, before the slug's face: `shown` 1, CAGE_BESIDE.off mm along their axis; to 2 it goes off up to
+// the right, over the tool on its way in, CAGE_BESIDE.gone mm each way, where it stays out of the picture until the turned one is let go and it takes its own place, `shown` 0)
+const CAGE_BESIDE = Object.freeze({ off: 84, gone: 1400 });
+const cageShown = (v = 0) => (v > 0 ? { about: [0, 0, 0], turn: [0, 0, 0, 1], shift: vAdd(vScale(MADE_FRAMES.cage.u, (CAGE_BESIDE.off + CAGE_BESIDE.gone * clampM(v - 1) ** 2) * MM), vScale(CAGE_UP, CAGE_BESIDE.gone * clampM(v - 1) ** 2 * MM)) } : null);
+const partTurn = (q, k) => { const w = q[3] < 0 ? q.map((x) => -x) : q, sine = Math.hypot(w[0], w[1], w[2]), half = k * Math.atan2(sine, w[3]), s = sine > 1e-9 ? Math.sin(half) / sine : 0; return [w[0] * s, w[1] * s, w[2] * s, Math.cos(half)]; };
+function shaftOver(part, v) {
+  const m = smoothM(between(v, 0, OVER.laid)), q = partTurn(SHAFT_BY_LATHE.turn, 1 - m), gone = between(v, OVER.goes, 1), away = OVER.off * gone ** 2, centre = shaftPoint(65);
+  const at = vAdd(vLerp(SHAFT_BY_LATHE.point(centre), shaftPoint(65 + OVER.on, OVER.lift + OVER.rise * smoothM(gone / 0.6)), m), vScale(MADE_FRAMES.shaft.u, away * MM));
+  return { position: vAdd(rotateByQuaternion(vSub(part.position, centre), q), at), quaternion: multiplyQuaternions(q, part.quaternion) };
+}
 // A finished shaft going on as its view leaves it, `v` 0 to 1: so far to the stage's left and down, mm.
 const goingOn = (view, [left, down], v) => { const [x, y] = viewAxes(view); return vScale(vAdd(vScale(x, -left), vScale(y, -down)), v * MM); };
 function handedOver(pose, part) {
   const { apart = 0, aside = 0 } = pose.channels || {};
   // (beside the cage's lathe it is the shaft as the mill's beat drew it, made-mill-body: the model's mesh has softer flats and the
   // steering's shadows baked on, and the change showed)
-  // (as the view goes down to the lathe the shaft goes down with it and to the left, clear of the headstock: `on`, mm left and down; so it
-  // leaves by the stage's left side, not up under the page's headline)
-  if (part.name === SHAFT_PART) {
-    if (!(aside >= 1 && aside < 2)) return null;
-    const at = SHAFT_BY_LATHE.place(part);
-    return { position: vAdd(at.position, goingOn(LATHE_FIRST, APART.on.lathe, aside - 1)), quaternion: at.quaternion };
-  }
+  if (part.name === SHAFT_PART) return aside >= 1 && aside < 2 ? shaftOver(part, aside - 1) : null;
   if (!(apart > 0)) return null;
   const along = (APART_RACK.has(part.name) ? -1 : 1) * APART.clear * smoothM(apart / 0.4), left = APART.left * clampM((apart - 0.26) / 0.74) ** 2;
   return { position: vAdd(part.position, vAdd(vScale(MADE_FRAMES.shaft.u, along * MM), vScale(viewAxes(SHAFT_LEFT)[0], -left * MM))), quaternion: part.quaternion };
@@ -4012,10 +4241,10 @@ function handedOver(pose, part) {
 // 1.0 m to its left, and the view ran past the headstock's charts, rows of white strokes on black, which flickered over most of the
 // picture. High enough that no layout has the machine in the picture at the cut; no higher, or the stage stands empty on the way.)
 const SHAFT_LEFT = Object.freeze({ dir: [0.4028, -0.9047, 0.1392], up: [-0.0566, 0.1272, 0.9903] }), LATHE_FIRST = latheView(30, 18);
-const SHAFT_BY_LATHE = handOverPlace(SHAFT_LEFT, LATHE_FIRST, shaftPoint(65), beside(LATHE_FIRST, shaftPoint(70, -10, 78), -420, 800));
+const SHAFT_BY_LATHE = handOverPlace(SHAFT_LEFT, LATHE_FIRST, shaftPoint(65), beside(LATHE_FIRST, shaftPoint(70, -10, 78), 250, 540));
 // The milled shaft as its beat leaves it, and the cage's lathe as the view comes to it from there.
 const MILL_FIRST = millView(-16, 18), MILLED_LEFT = millView(-28, 30), CAGE_FIRST = cageView(32, 22);
-const SHAFT_BY_CAGE = handOverPlace(MILLED_LEFT, CAGE_FIRST, shaftPoint(65), beside(CAGE_FIRST, cagePoint(14), -300, 520));
+const SHAFT_BY_CAGE = handOverPlace(MILLED_LEFT, CAGE_FIRST, shaftPoint(65), beside(CAGE_FIRST, cagePoint(14), 250, 540));
 // (for tools/room-tests/model-tour-shop.test.mjs: each hand-over's two views, and the place between them)
 export const HAND_OVERS = Object.freeze([{ beat: 'made-lathe-shaft', from: SHAFT_LEFT, to: LATHE_FIRST, place: SHAFT_BY_LATHE }, { beat: 'made-lathe-cage', from: MILLED_LEFT, to: CAGE_FIRST, place: SHAFT_BY_CAGE }].map(Object.freeze));
 export { SHAFT_TURN, CAGE_TURN };
@@ -4027,8 +4256,8 @@ export { SHAFT_TURN, CAGE_TURN };
 // (bright off the cut, then straw, bronze and blue in patches) belong to the ribbon itself and wander along it, so no two turns are
 // alike and it is seen to turn as it comes. Not in the clearance check.
 // (the fix round: 44 pieces a turn, was 14; an even spring before, which left toward the chuck across the view)
-const COIL = Object.freeze({ beat: 'made-lathe-shaft', tool: 'turnTop', born: Object.freeze([[6.04, 7.28], [7.34, 7.7], [7.74, 8.06]]), turns: 12, turnsPerSecond: 8, around: 44,
-  radius: 3.1, pitch: 2.5, width: 1.9, thick: 0.26, sag: 17, fall: 0.75 });
+const COIL = Object.freeze({ beat: 'made-lathe-shaft', tool: 'turnTop', born: Object.freeze([[3.5, 4.2], [4.25, 4.9], [5.4, 6.0], [6.05, 6.53]]), turns: 12, turnsPerSecond: 8, around: 44,
+  radius: 3.9, pitch: 3, width: 2.3, thick: 0.3, sag: 17, fall: 0.75 });
 const COIL_STATIONS = COIL.turns * COIL.around + 1, COIL_VERTICES = COIL_STATIONS * 8;
 // How far into its beat the tour is (s): the beats follow one another from 0.
 let beatStarts = null;
@@ -4136,7 +4365,7 @@ function millBody(v, sink) {
     const open = drilled[h].started && (near ? true : drilled[h].tip > B.bore - 0.4), radius = open ? HOLE_RADIUS : 0;
     // where the flat ends across it: the end mill's round, its centre one radius behind its front
     const endAt = (z) => (front <= 0 ? 0 : Math.max(0, front - CUTTER_RADIUS + Math.sqrt(CUTTER_RADIUS ** 2 - z * z)));
-    const flat = (q, z) => [S.at(Math.min(q, endAt(z)), D, z), S.dir(1, 0), Math.min(q, endAt(z)) - Math.sqrt(CUTTER_RADIUS ** 2 - z * z)];
+    const flat = (q, z) => [S.at(Math.min(q, endAt(z)), D, z), S.dir(1, 0), Math.min(q, endAt(z)) - Math.sqrt(CUTTER_RADIUS ** 2 - z * z), MILLED];
     const across = (n) => (j) => -zh + 2 * zh * j / n, z12 = across(12);
     grid(1, 12, (i, j) => flat(i ? centre - H : 0, z12(j)));
     for (const side of [-1, 1]) grid(1, 2, (i, j) => flat(centre - H + 2 * H * i, side < 0 ? -zh + (zh - H) * j / 2 : H + (zh - H) * j / 2));
@@ -4144,11 +4373,11 @@ function millBody(v, sink) {
     grid(1, 12, (i, j) => flat(i ? 60 : centre + H, z12(j)));
     // its end: the round's wall, and the turned face beyond
     const round = (z) => Math.sqrt(R * R - z * z);
-    grid(1, 12, (i, j) => { const z = z12(j), q = endAt(z), l = CUTTER_RADIUS; return [S.at(q, i ? (front > 0 ? round(z) : D) : D, z), S.dir(0, -z / l, -Math.sqrt(1 - (z / l) ** 2)), 0]; });
-    grid(1, 12, (i, j) => { const z = z12(j), x = round(z); const q = i ? B.step : endAt(z); return [S.at(q, x, z), S.dir(x / R, z / R), q]; });
+    grid(1, 12, (i, j) => { const z = z12(j), q = endAt(z), l = CUTTER_RADIUS; return [S.at(q, i ? (front > 0 ? round(z) : D) : D, z), S.dir(0, -z / l, -Math.sqrt(1 - (z / l) ** 2)), 0, MILLED]; });
+    grid(1, 12, (i, j) => { const z = z12(j), x = round(z); const q = i ? B.step : endAt(z); return [S.at(q, x, z), S.dir(x / R, z / R), q, FIRST_PASS]; });
     // the turned face between this flat and the next
     const from = angle + flatHalf, sweep = Math.PI / 2 - 2 * flatHalf;
-    grid(1, 10, (i, j) => { const a = from + sweep * j / 10; return [frame.point(i ? B.step : 0, R, a), frame.radial(a), i ? B.step : 0]; });
+    grid(1, 10, (i, j) => { const a = from + sweep * j / 10; return [frame.point(i ? B.step : 0, R, a), frame.radial(a), i ? B.step : 0, FIRST_PASS]; });
     // the end face, from the bore's mouth out to whatever is there
     const cutOpen = front > 0;
     grid(1, 12, (i, j) => { const z = z12(j), x = cutOpen ? D : round(z), l = Math.hypot(x, z); return [i ? S.at(0, x, z) : S.at(0, x / l * B.mouth, z / l * B.mouth), vScale(u, -1), i ? l : B.mouth]; });
@@ -4194,9 +4423,9 @@ const MILL_BODY_PART = Object.freeze({ name: 'made-mill-body', group: 'lower_sha
   positions(pose, out, attributes) {
     const cut = attributes?.tourCut?.array, normals = MILL_NORMALS.array || (MILL_NORMALS.array = new Float32Array(millBodyShape().vertices * 3));
     let n = 0;
-    const sink = { count: 0, face() {}, point(p, d, across) {
+    const sink = { count: 0, face() {}, point(p, d, across, finish = 1) {
       out[n] = p[0]; out[n + 1] = p[1]; out[n + 2] = p[2]; normals[n] = d[0]; normals[n + 1] = d[1]; normals[n + 2] = d[2];
-      if (cut) { cut[2 * sink.count] = 1; cut[2 * sink.count + 1] = across; }
+      if (cut) { cut[2 * sink.count] = finish; cut[2 * sink.count + 1] = across; }
       n += 3; sink.count += 1;
     } };
     millBody(milledAt(pose.channels), sink);
@@ -4255,6 +4484,27 @@ export function rackGeometry(rack) {
 // The FEA beats' drafting on the analysed shaft (source coordinates, FEA_ANCHORS): the torque
 // as a circular arrow round the spline bore where it went in, the fixture at the pinion joint's
 // cross holes.
+// The turned parts' diameters as the lathe beats mark them (steering-process-20261222): where along the part (s, mm), and the radius that is
+// cut there (each the turning's own, SHAFT_TURN and CAGE_TURN; the page's words give the same sizes). The slug's stands clear of the jaws, which
+// turn past its other end.
+const SIZE_MARKS = Object.freeze({ large: Object.freeze([SHAFT_TURN, 27, 11]), small: Object.freeze([SHAFT_TURN, 88, 9.525]),
+  blank: Object.freeze([CAGE_TURN, 29, 38.1]), seat: Object.freeze([CAGE_TURN, 28.892, 20.637]) });
+// The finished part drawn in its raw stock (its second round), as a drawing shows a hidden shape: its outline along its axis (s and radius, mm: the turning's own numbers)
+// and its rings, and how far off its place it starts from (the finished part beside its stock), to come into the stock.
+const OUTLINES = Object.freeze({
+  // (`cut`: once its channel is past this it only goes, where it is)
+  shaft: Object.freeze({ part: SHAFT_TURN, channel: 'lathe', cut: 3.2, lift: OVER.lift, along: OVER.on, profile: Object.freeze([[0, 11], [44.064, 11], [45.539, 9.525], [130.167, 9.525]].map(Object.freeze)), rings: Object.freeze([[130.167, 9.525, 1], [44.064, 11, 0.5], [0, 11, 0.5]].map(Object.freeze)) }),
+  cage: Object.freeze({ part: CAGE_TURN, channel: 'cage', cut: 1.2, along: CAGE_BESIDE.off, profile: Object.freeze([[0, 24.129], [28.892, 24.129]].map(Object.freeze)), rings: Object.freeze([[28.892, 24.129, 1], [28.892, 20.637, 1], [0, 24.129, 0.5]].map(Object.freeze)) }),
+});
+export function outlineGeometry(name, pose) {
+  const { part, lift = 0, along = 0, profile, rings, channel, cut } = OUTLINES[name], { frame } = part, up = LATHE_UP.get(part);
+  const at = ([s, r]) => ({ centre: frame.point(s), radius: r * MM });
+  return { e1: frame.e1, e2: frame.e2, front: vCross(frame.u, up), stays: (pose?.channels?.[channel] || 0) > cut, from: vAdd(vScale(up, lift * MM), vScale(frame.u, along * MM)), profile: profile.map(at), rings: rings.map(([s, r, whole]) => ({ ...at([s, r]), whole })) };
+}
+export function sizeGeometry(name) {
+  const [part, s, r] = SIZE_MARKS[name];
+  return { centre: part.frame.point(s), e1: part.frame.e1, e2: part.frame.e2, radius: r * MM };
+}
 export function feaGeometry() {
   const { loadedEndCentre: end, loadedEndInner: inner, axisDirection: axis, outerRadius, holeA, holeB } = FEA_ANCHORS;
   const add = (p, d, k) => p.map((v, c) => v + d[c] * k);
@@ -4304,7 +4554,7 @@ export const MADE_TEXT = Object.freeze([
 // (from this camera the bead is the first surface hit at every 5 degrees round it, both pages, 320 to 1440 px).
 // (stage 2: on the bead's upper front in the second seam's view, toward the caption; was 195 deg, on the far side of
 // the old view's shaft)
-const INSERT_LEADER_PHI = -60 * DEG;
+const INSERT_LEADER_PHI = -38 * DEG;
 const WELDED_INSERTS = ['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_11', 'mat_steel_part_8'];
 // ---- The opening, the shaft on its own and the finale (wow-20261221) ----
 // How the assembly comes apart: along its own axes, one gap at a time. A gap moves every part outboard of it, so two
@@ -4403,7 +4653,7 @@ function fineAt(t, timeline) {
 const FINE = Object.freeze({ url: 'assets/model-tour/steering-machines-20261221/steering-parts.glb.gz', module: './project-model-tour-steering-parts-20261221.js', at: fineAt,
   names: Object.freeze([...S(11, 12, 13, 14, 15, 7, 8, 9, 10, 3, 4, 5, 6, 27, 25, 26, 22, 28, 29, 30, 35, 31, 32, 33, 34, 36, 37, 38, 39, 40, 18, 19), ...P(10)]) });
 const FINALE = 'validation';
-// The tour's loaded models (steering-wow-20261221): one folder, one set of finishes, each kit its own files and parts.
+// The tour's loaded models (steering-wow-20261221): one set of finishes, each kit its own files and parts, all in one folder but the close mill (steering-process-20261222).
 const TOUR_ASSETS = Object.freeze({ base: './assets/model-tour/steering-machines-20261221/', wait: 4000, finish: shopFinish,
   // (the files each picture shows together: the lathe's, the mill's, the welding's)
   sets: Object.freeze([Object.freeze(['chuck', 'lathe', 'tools']), Object.freeze(['mill', 'millWide']), Object.freeze(['weld'])]),
@@ -4420,7 +4670,7 @@ export const STEERING_TOUR = Object.freeze({
   explode: Object.freeze({ apart: Object.freeze({ stagger: APART_STAGGER, members: OPENING_APART }), bare: Object.freeze({ stagger: 0, members: [BARE] }),
     'aside-wheel': Object.freeze({ stagger: 0, members: [ASIDE.wheel] }), 'aside-rack': Object.freeze({ stagger: 0, members: [ASIDE.rack] }),
     ...arriving(REBUILD, 'back', arrivalGroup), ...arriving(ARRIVALS, 'on', arrivalGroup) }),
-  geometry: Object.freeze({ bends: bendGeometry, rack: rackGeometry, fea: feaGeometry }),
+  geometry: Object.freeze({ bends: bendGeometry, rack: rackGeometry, fea: feaGeometry, size: sizeGeometry, outline: outlineGeometry }),
   // Camera fit extras (camera.extra): the drafting's own points.
   fit: Object.freeze({ bends: (state) => bendGeometry(state).fitPoints, rack: () => rackGeometry(0).fitPoints, fea: () => feaGeometry().fitPoints }),
   field: Object.freeze({ url: FEA_FIELD_URL, part: FEA_RESULT.part, fields: ['displacement', 'vonMises'],
@@ -4643,44 +4893,62 @@ export const STEERING_TOUR = Object.freeze({
       title: made(0, 'label'), line: made(0, 'value'),
       // No leader: the bar is the only thing on the stage, and a line to it would cross the chuck.
       leader: null,
-      // (steering-wow-20261221, agent decisions, the fix round: the steering slides off its lower shaft both ways along the
-      // shaft; the view goes down from the finished shaft to the lathe, its bar already turning between chuck and centre, the
-      // whole machine for about a second; then beside the words, chuck, bar, tool and centre, for the 22 mm pass; in close for the
-      // 19.05 mm pass, the chip coming off the insert, to the shoulder; the shaft's other end goes into the jaws, and the pinion
-      // end is bored; and the finished shaft alone, the words back beside it. A phone keeps the words throughout.)
+      // (steering-process-20261222, agent decisions, after the owner's words that the process counts, not the machine, which may be shown at the
+      // start, and, of the second round, a little more: the steering slides off its lower shaft; one move goes down to the lathe, whole beside the words' place,
+      // headstock, chuck, carriage and tailstock, stays on it for a second, all but still, and goes in to the raw bar between chuck and centre, the castings
+      // softening into the page as it does. Then the work: the 22 mm
+      // pass and the 19.05 mm pass from right to left, each with its one long chip and, once reached, its size; the top end drilled; the
+      // shaft drawn off, turned end for end and put back; the raw collar the jaws held turned down; the pinion end bored, seen into its
+      // mouth; and the finished shaft alone.)
       // Held in the first pass.
-      duration: 12.9, travel: [0, 1.0], caption: [1.7, 6.0], captionAgain: [11.2, 12.8], phoneCaption: [1.6, 12.75], hold: 4.6,
+      duration: 13.5, travel: [0, 1.0], caption: [2.85, 13.4], phoneCaption: [1.6, 13.35], hold: 5.8,
       camera: { ...latheView(59, 25), lens: 20, fit: [], aim: shaftPoint(70, -10, 78), span: 750 * MM, margin: 1.04,
         path: [
           // (the whole steering kept in the picture until it has gone: closing on the shaft at once ran its wheel into the stage's top)
-          { t: 0.6, ...SHAFT_LEFT, aim: vAdd(shaftPoint(65), vScale(SHAFT_LEFT.up, 190 * MM)), span: [860 * MM, 900 * MM], phoneSpan: 700 * MM, margin: 1 },
-          { t: 1.0, ...SHAFT_LEFT, aim: shaftPoint(65), span: [400 * MM, 235 * MM], phoneSpan: 460 * MM, margin: 1, stop: true },
-          { t: 1.001, ...LATHE_FIRST, aim: SHAFT_BY_LATHE.point(shaftPoint(65)), span: [400 * MM, 235 * MM], phoneSpan: 460 * MM, margin: 1, stop: true },
-          { t: 2.1, ...latheView(57, 21), ...SHAFT_WIDE(780), aim: shaftPoint(-50, -10, 78) },
-          { t: 5.85, ...latheView(54, 23), ...SHAFT_WIDE(735), aim: shaftPoint(-88, -10, 78) },
-          { t: 7.3, ...latheView(18, 32), aim: 'latheTip', full: true, span: 62 * MM, follow: { from: 5.9, to: 8.1 } },
-          { t: 8.0, ...latheView(6, 34), aim: 'latheTip', full: true, span: 46 * MM, follow: { from: 5.9, to: 8.1 } },
-          { t: 8.55, ...latheView(-10, 26), aim: shaftPoint(46.2, 3), full: true, span: 21 * MM, phoneSpan: 22 * MM, stop: true },
-          { t: 9.55, ...latheView(-36, 20), aim: shaftPoint(58), full: true, span: [168 * MM, 84 * MM], phoneSpan: 176 * MM },
-          { t: 10.15, ...latheView(-37, 17), aim: shaftPoint(-3), full: true, span: 60 * MM },
-          { t: 10.75, ...latheView(-36, 15), aim: shaftPoint(1), full: true, span: 42 * MM },
-          { t: 11.2, ...latheView(-34, 15), aim: shaftPoint(-3), full: true, span: 24 * MM, phoneSpan: 30 * MM },
-          { t: 12.2, ...latheView(-20, 18), points: SHAFT_ALONE, margin: 1.32 },
-          { t: 12.9, ...latheView(-16, 18), points: SHAFT_ALONE, margin: 1.25 },
+          { t: 0.6, ...SHAFT_LEFT, aim: vAdd(shaftPoint(65), vScale(SHAFT_LEFT.up, 190 * MM)), span: [860 * MM, 900 * MM], phoneSpan: [700 * MM, 640 * MM], margin: 1 },
+          { t: 1.0, ...SHAFT_LEFT, aim: shaftPoint(65), span: [300 * MM, 184 * MM], phoneSpan: 236 * MM, margin: 1, stop: true },
+          { t: 1.001, ...LATHE_FIRST, aim: SHAFT_BY_LATHE.point(shaftPoint(65)), span: [300 * MM, 184 * MM], phoneSpan: 236 * MM, margin: 1, stop: true },
+          { t: 1.75, ...latheView(42, 18), aim: shaftPoint(40, -60, 60), span: [1000 * MM, 480 * MM], phoneSpan: [620 * MM, 600 * MM], lens: 30, phone: { aim: shaftPoint(100, -60, 60) } },
+          { t: 2.65, ...latheView(38, 18), aim: shaftPoint(42, -52, 60), span: [930 * MM, 446 * MM], phoneSpan: [580 * MM, 560 * MM], lens: 30, phone: { aim: shaftPoint(98, -54, 60) } },
+          // (from high enough that the tool's post, on the operator's side, stands below the bar. A wide stage aims nearer the chuck than the cut, here and in the
+          // cage's beat, so that the whole chuck, which hangs out of the span toward the words, stands clear of them at every size; `slim` adds to it under 1280 px)
+          { t: 3.65, ...latheView(11, 30), aim: shaftPoint(33, 0), span: [220 * MM, 117 * MM], phoneSpan: 176 * MM, lens: 20, phone: { aim: shaftPoint(62, 6) } },
+          { t: 6.8, ...latheView(15, 31), aim: shaftPoint(31, -2), span: [220 * MM, 112 * MM], phoneSpan: 172 * MM, lens: 20, phone: { aim: shaftPoint(62) } },
+          { t: 7.6, ...latheView(34, 19), aim: shaftPoint(45), span: [214 * MM, 115 * MM], phoneSpan: 166 * MM, lens: 24, phone: { aim: shaftPoint(64) } },
+          { t: 8.6, ...latheView(24, 14), aim: shaftPoint(52), span: [232 * MM, 150 * MM], phoneSpan: 190 * MM, lens: 24, phone: { aim: shaftPoint(66) } },
+          { t: 9.6, ...latheView(26, 28), aim: shaftPoint(41, 3), span: [218 * MM, 126 * MM], phoneSpan: 170 * MM, lens: 24, phone: { aim: shaftPoint(60) } },
+          { t: 10.8, ...latheView(54, 25), aim: shaftPoint(60, 2), span: [200 * MM, 114 * MM], phoneSpan: 134 * MM, lens: 30, phone: { aim: shaftPoint(62) } },
+          { t: 11.5, ...latheView(44, 18), aim: shaftPoint(60), span: [210 * MM, 130 * MM], phoneSpan: 176 * MM, lens: 30, phone: { aim: shaftPoint(74) } },
+          { t: 12.15, ...latheView(8, 17), aim: shaftPoint(56), span: [230 * MM, 168 * MM], phoneSpan: 200 * MM, lens: 30, slim: 14, phone: { aim: shaftPoint(72) } },
+          { t: 12.7, ...latheView(-20, 18), points: SHAFT_ALONE, margin: 1.13 },
+          { t: 13.5, ...latheView(-16, 18), points: SHAFT_ALONE, margin: 1.06 },
         ] },
-      light: { softbox: [[0.2, 0], [1.0, 1], [1.9, 0.65], [6.0, 0.65], [6.85, 0.3], [8.1, 0.3], [8.6, 0.4], [9.9, 0.4], [10.7, 0.3], [11.9, 1]], turn: [[6.1, 0], [8.0, -50], [9.9, 40], [12.1, 0]], environment: [[0.2, 1], [1.0, 1.2], [11.5, 1.2], [12.8, HAND_LIGHT]], key: [[0.2, 1], [1.0, 1.2], [11.5, 1.2], [12.8, 0]], fill: [[0.2, 1], [1.0, 1], [1.9, 1.5], [6.0, 1.5], [6.85, 1.15], [11.5, 1.15], [12.8, 0]], sky: [[0.2, 1], [1.0, 1], [1.9, 1.4], [6.0, 1.4], [6.85, 1.15], [11.5, 1.15], [12.8, 0]] },
+      light: { softbox: [[0.2, 0], [1.0, 1], [1.9, 0.65], [6.6, 0.65], [7.45, 0.3], [8.7, 0.3], [9.2, 0.4], [10.5, 0.4], [11.3, 0.3], [12.5, 1]], turn: [[6.7, 0], [8.6, -50], [10.5, 40], [12.7, 0]], environment: [[0.2, 1], [1.0, 1.2], [12.1, 1.2], [13.4, HAND_LIGHT]], key: [[0.2, 1], [1.0, 1.2], [12.1, 1.2], [13.4, 0]], fill: [[0.2, 1], [1.0, 1], [1.9, 1.5], [6.6, 1.5], [7.45, 1.15], [12.1, 1.15], [13.4, 0]], sky: [[0.2, 1], [1.0, 1], [1.9, 1.4], [6.6, 1.4], [7.45, 1.15], [12.1, 1.15], [13.4, 0]] },
       pose: [], lines: [],
+      // (each diameter marked as it is reached, until the bar is let go)
+      // (and the stage's top edge soft while the steering wheel, the machine or the chuck's jaws run out through it, here and in the next two beats)
+      overlays: [
+        { kind: 'edge', foot: true, draw: [0.55, 0.68], out: [12.1, 12.4] },
+        { kind: 'outline', at: 'shaft', draw: [2.8, 3.35], out: [6.6, 6.8] },
+        { kind: 'size', at: 'large', label: text('22 mm', 'caseStudySupplements.steering.sections[4].items[0].value'), draw: [4.95, 5.3], out: [7.45, 7.6] },
+        { kind: 'size', at: 'small', label: text('19.05 mm', 'caseStudySupplements.steering.sections[4].items[0].value'), draw: [6.55, 6.85], out: [7.6, 7.75] },
+      ],
       // (every other part has slid out of the picture by then; the finished shaft goes once the view has left it behind)
-      clear: [{ except: ['mat_steel_part_11'], out: [0.995, 0.9955] }, { parts: ['mat_steel_part_11'], out: [2.1, 2.101] }],
-      // The bar comes faced and centred (operations 0 and 1 are not shown); the two outside passes; the change of ends with the
-      // camera on the shoulder (8.27 s): the top end's bore and the pinion end's face are made there, out of the picture; the
-      // pinion end's bore.
+      clear: [{ except: ['mat_steel_part_11'], out: [0.995, 0.9955] }, { parts: ['mat_steel_part_11'], out: [4, 4.001] }],
+      // The bar comes faced and centred (operations 0 and 1 are not shown); the two outside passes; the top end's bore; the change of
+      // ends (latheChange, 7.8 to 9.3 s); the collar; the pinion end's bore; and the shaft out of the jaws and into its own place.
       channels: {
-        apart: [[0.0, 0], [0.98, 1, 'steady'], [2.1, 1], [2.101, 0], [12.9, 0]],
-        aside: [[1.0, 0], [1.001, 1], [2.0, 1.95], [2.1, 1.95], [2.101, 0], [12.9, 0]],
-        lathe: [[1.0, 0], [1.001, 3], [2.3, 3], [2.7, 3.2], [5.65, 3.8], [6.0, 4.2], [8.1, 4.8], [8.4, 4.999], [8.57, 4.999], [8.571, 8], [9.65, 8], [10.05, 8.2], [10.75, 8.8], [11.3, 9], [12.9, 9], [12.9, 0]],
-        latheSet: [[1.0, 0], [1.001, 3], [8.57, 3], [8.571, 3.5], [9.4, 4], [10.8, 4], [11.7, 5, 'steady'], [12.9, 5], [12.9, 0]],
-        latheTurns: [[1.0, 0], [8.57, latheTurn(7.57), 'steady'], [9.4, latheTurn(7.57)], [9.65, latheTurn(7.57, -0.25), 'start'], [11.25, latheTurn(5.97, -0.25), 'steady'], [11.65, latheTurn(5.97, -0.65), 'stop'], [12.9, latheTurn(5.97, -0.65)], [12.9, 0]],
+        apart: [[0.0, 0], [0.98, 1, 'steady'], [4, 1], [4.001, 0], [13.5, 0]],
+        aside: [[1.0, 0], [1.001, 1], [1.66, 1.6, 'steady'], [3.35, 1.7, 'steady'], [4, 1.99, 'steady'], [4.001, 0], [13.5, 0]],
+        lathe: [[1.0, 0], [1.001, 3], [2.95, 3], [3.45, 3.2], [4.95, 3.8], [5.35, 4.2], [6.55, 4.8], [6.8, 5.0], [7, 5.2], [7.6, 5.8], [7.8, 6.0], [9.3, 7], [9.45, 7.2], [10.2, 7.8], [10.35, 8], [10.55, 8.2], [11.2, 8.8], [11.4, 9], [13.5, 9], [13.5, 0]],
+        latheSet: [[1.0, 0], [1.001, 3], [13.5, 3], [13.5, 0]],
+        latheChange: [[0, 0], [7.8, 0], [7.95, 1, 'steady'], [8.15, 1.75, 'steady'], [8.95, 3.25, 'steady'], [9.15, 4, 'steady'], [9.3, 5, 'steady'], [11.35, 5], [11.5, 6, 'steady'], [12.7, 8, 'steady'], [13.5, 8], [13.5, 0]],
+        // (the spindle stands still through the glimpse and starts once the view has settled, before the tool reaches the bar: turning while the view
+        // came down to it, its jaws made a seventh light and dark change in one second at 2000 px wide)
+        latheTurns: [[1.0, 0], [1.001, latheTurn(1.45)], [2.9, latheTurn(1.45)], [3.2, latheTurn(1.45, 0.3), 'start'], [7.55, latheTurn(5.95), 'steady'], [7.8, latheTurn(5.95, 0.25), 'stop'], [9.3, latheTurn(5.95, 0.25)], [9.5, latheTurn(5.95, 0.45), 'start'], [11.1, latheTurn(7.55, 0.45), 'steady'], [11.35, latheTurn(7.55, 0.7), 'stop'], [13.5, latheTurn(7.55, 0.7)], [13.5, 0]],
+        // (the carriage and the ways under the tool stay, soft, to the end of the second pass)
+        workOnly: [[0, 0], [6.5, 0], [6.501, 1], [13.5, 1], [13.5, 0]],
+        recede: [[0, 0], [2.4, 0], [3.5, 1], [5.5, 1], [6.45, 2], [13.5, 2], [13.5, 0]],
       },
     },
     {
@@ -4688,140 +4956,163 @@ export const STEERING_TOUR = Object.freeze({
       title: made(1, 'label'), line: made(1, 'value'),
       // (the fix round: no leader: the holes are seen being drilled, and it could only be drawn in the last half second)
       leader: null,
-      // (steering-wow-20261221, agent decisions, the fix round: the turned shaft stays; the mill slides in to it, whole, its column
-      // and head with it; the first flat close and at length; the next two as one quickening move while the view goes round to
-      // the shaft's end, where the square is seen forming; the drill; into the mouth of the bore as the second hole breaks
-      // through into it and out below; the machine slides away as it came; and back to the finished end. The words stand with
-      // the whole machine and again beside the finished end; a phone keeps them throughout.)
-      duration: 12.25, travel: [0, 0.001], caption: [0.2, 4.5], captionAgain: [10.7, 12.2], phoneCaption: [0.2, 12.15], hold: 11.65,
+      // (steering-process-20261222, agent decisions: the turned shaft stays; the mill slides in to it, whole, out of the white, its column, its head and spindle over the
+      // table, and stands for a second beside the words' place; the V-blocks take the shaft as the view goes in to it. Its castings soften into the page meanwhile, but
+      // for the table round the V-blocks.
+      // Then the work, large, beside the words: the first flat, at length; a quarter turn and the next, three times, while the view goes round to
+      // the end, where the square is seen; the drill through one pair of flats, a quarter turn, and through the other; the table goes into the white and the V-blocks slide away; and
+      // the finished shaft alone. The turns take 0.55 to 0.8 s.)
+      duration: 12.55, travel: [0, 0.001], caption: [2.3, 12.45], phoneCaption: [0.2, 12.45], hold: 11.95,
       camera: { ...millView(-24, 24), lens: 16, fit: [], points: SHAFT_ALONE, margin: 1.1,
         path: [
           // (the shaft is a turned body here: the same picture as the lathe beat's last, seen from this machine's side)
-          { t: 0.001, ...MILL_FIRST, points: MILL_ALONE, margin: 1.25, lens: 20, stop: true },
-          { t: 1.25, ...millView(-29, 13), points: MILL_UPPER, margin: 1.06 },
-          { t: 4.2, ...millView(-26, 13), points: MILL_UPPER, margin: 0.97 },
-          // (down onto the table from above, so that its castings leave by the picture's edges, solid; then down to the work's level)
-          { t: 5.25, ...millView(-25, 47), aim: millPoint(21, 4.6), full: true, span: [104 * MM, 52 * MM], phoneSpan: 92 * MM, lens: 11 },
-          { t: 5.95, ...millView(-26, 9), aim: millPoint(21, 4.4), full: true, span: [84 * MM, 38 * MM], lens: 9 },
-          { t: 6.3, ...millView(-30, 9), aim: millPoint(20, 3.4), full: true, span: [80 * MM, 36 * MM], lens: 9 },
-          { t: 7.85, ...millView(-52, 12), aim: millPoint(10, 3), full: true, span: [60 * MM, 38 * MM], lens: 10 },
-          { t: 8.85, ...millView(-59, 11), aim: millPoint(8, 4), full: true, span: [50 * MM, 35 * MM], lens: 10 },
-          { t: 9.65, ...millView(-62, 10), aim: millPoint(5, 1), full: true, span: [32 * MM, 26 * MM], lens: 9 },
-          { t: 10.2, ...millView(-61, 11), aim: millPoint(5, 1), full: true, span: [30 * MM, 25 * MM], lens: 9 },
-          { t: 11.4, ...millView(-36, 27), points: SHAFT_ALONE, margin: 0.99 },
-          { t: 12.25, ...millView(-28, 30), points: SHAFT_ALONE, margin: 0.96 },
+          { t: 0.001, ...MILL_FIRST, points: MILL_ALONE, margin: 1.06, lens: 20, stop: true },
+          { t: 0.95, ...millView(-30, 13), aim: millPoint(-20, 195), span: [880 * MM, 880 * MM], phoneSpan: [760 * MM, 760 * MM], margin: 1, lens: 30 },
+          { t: 1.9, ...millView(-33, 15), aim: millPoint(-12, 170), span: [790 * MM, 790 * MM], phoneSpan: [690 * MM, 690 * MM], margin: 1, lens: 30 },
+          { t: 3.15, ...millView(-42, 24), aim: millPoint(20, 5), span: [92 * MM, 64 * MM], phoneSpan: 84 * MM, lens: 24 },
+          { t: 5.05, ...millView(-46, 25), aim: millPoint(19, 5), span: [88 * MM, 62 * MM], phoneSpan: 80 * MM, lens: 24 },
+          { t: 6.55, ...millView(-56, 20), aim: millPoint(16, 5), span: [80 * MM, 58 * MM], phoneSpan: 74 * MM, lens: 24 },
+          { t: 8, ...millView(-79, 9), aim: millPoint(8, 3), span: [68 * MM, 50 * MM], phoneSpan: 62 * MM, lens: 24 },
+          { t: 8.45, ...millView(-77, 11), aim: millPoint(8, 3), span: [68 * MM, 50 * MM], phoneSpan: 62 * MM, lens: 24 },
+          { t: 9.35, ...millView(-50, 28), aim: millPoint(16, 5), span: [76 * MM, 56 * MM], phoneSpan: 70 * MM, lens: 24, slim: 70 },
+          { t: 10.55, ...millView(-46, 29), aim: millPoint(19, 4), span: [82 * MM, 58 * MM], phoneSpan: 76 * MM, lens: 24, slim: 70 },
+          { t: 11.8, ...millView(-33, 29), points: SHAFT_ALONE, margin: 0.99 },
+          { t: 12.55, ...millView(-28, 30), points: SHAFT_ALONE, margin: 0.96 },
         ] },
-      light: { softbox: [[0.1, 1]], tilt: [[0.1, 0], [1.2, 35], [9.65, 35], [12.05, -30]], environment: [[0.15, HAND_LIGHT], [1.2, 1.2], [11.2, 1.2], [12.2, HAND_LIGHT]], key: [[0.15, 0], [1.2, 1.2], [11.2, 1.2], [12.2, 0]], fill: [[0.15, 0], [1.2, 1], [11.2, 1], [12.2, 0]], sky: [[0.15, 0], [1.2, 1], [11.2, 1], [12.2, 0]] },
+      light: { softbox: [[0.1, 1]], tilt: [[0.1, 0], [1.2, 35], [10.25, 35], [12.35, -30]], environment: [[0.15, HAND_LIGHT], [1.2, 1.2], [11.55, 1.2], [12.5, HAND_LIGHT]], key: [[0.15, 0], [1.2, 1.2], [11.55, 1.2], [12.5, 0]], fill: [[0.15, 0], [1.2, 1], [11.55, 1], [12.5, 0]], sky: [[0.15, 0], [1.2, 1], [11.55, 1], [12.5, 0]] },
       // The shaft turns a quarter at a time between cuts (each flat faces the cutter), then once more for the second hole.
-      pose: [[0, 0], [5.83, 0], [6.24, 90], [6.69, 90], [7.09, 180], [7.49, 180], [7.89, 270], [9.11, 270], [9.51, 360], [12.25, 360], [12.25, 0]],
+      pose: [[0, 0], [4.2, 0], [5, 90], [5.7, 90], [6.45, 180], [7.1, 180], [7.8, 270], [9.5, 270], [10.05, 360], [12.55, 360], [12.55, 0]],
       lines: [],
+      overlays: [{ kind: 'edge', foot: true, draw: [0.1, 0.35], out: [11.65, 11.95] }],
       // (the model's own shaft gives way to the same shaft as it is cut, MILL_BODY)
       clear: [{ except: [], out: [-1, 0] }],
       channels: {
-        mill: [[0, 1], [4.45, 1], [4.85, 1.2], [5.72, 1.8], [5.83, 2], [6.24, 2], [6.32, 2.2], [6.61, 2.8], [6.69, 3], [7.09, 3], [7.16, 3.2], [7.42, 3.8], [7.49, 4], [7.89, 4], [7.96, 4.2], [8.2, 4.8], [8.27, 5], [8.61, 5], [8.71, 5.2], [9.02, 5.8], [9.11, 6], [9.51, 6], [9.61, 6.2], [10.07, 6.8], [10.17, 7], [12.25, 7], [12.25, 0]],
-        millSet: [[0, 0], [0.001, 1], [0.05, 1], [1.4, 2], [1.95, 3], [10.17, 3], [10.171, 4], [11.03, 5, 'steady'], [12.25, 5], [12.25, 0]],
-        millTool: [[0, 0], [8.23, 0], [8.43, 1], [8.65, 2], [12.25, 2], [12.25, 0]],
+        mill: [[0, 1], [2.7, 1], [3.15, 1.2], [4.03, 1.8], [4.2, 2], [5, 2], [5.1, 2.2], [5.55, 2.8], [5.7, 3], [6.45, 3], [6.55, 3.2], [6.95, 3.8], [7.1, 4], [7.8, 4], [7.89, 4.2], [8.21, 4.8], [8.35, 5], [8.77, 5], [8.95, 5.2], [9.37, 5.8], [9.5, 6], [10.05, 6], [10.2, 6.2], [10.6, 6.8], [10.75, 7], [12.55, 7], [12.55, 0]],
+        millSet: [[0, 0], [0.001, 1], [0.05, 1], [0.95, 2], [2.0, 2], [2.75, 3], [10.75, 3], [10.751, 4], [11.6, 5, 'steady'], [12.55, 5], [12.55, 0]],
+        millTool: [[0, 0], [8.35, 0], [8.57, 1], [8.85, 2], [12.55, 2], [12.55, 0]],
+        // (its fourth round: the table stands until the drill has left the second hole; it had begun to go while the drill was still in it)
+        recede: [[0, 0], [1.75, 0], [2.8, 1], [10.6, 1], [11.15, 2], [12.55, 2], [12.55, 0]],
       },
     },
     {
       id: 'made-lathe-cage', eyebrow: 'Lathe',
       title: made(2, 'label'), line: made(2, 'value'),
       leader: null,
-      // (steering-wow-20261221, agent decisions, the fix round: the view goes down from the milled shaft to the blank turning in
-      // its lathe, beside the words: the 3 in bar steps down in two passes and is drilled through; the drill draws back and the
-      // drilled bore comes up until it fills the picture; out of it with the boring bar at work on the second bearing seat,
-      // from above its mouth; the spindle runs down, the jaws open, the cage is lifted off; and the finished cage alone,
-      // turning a little under the light, the words back beside it. A phone keeps the words throughout.)
-      duration: 12.6, travel: [0, 0.001], caption: [0.85, 5.15], captionAgain: [10.9, 12.5], phoneCaption: [0.85, 12.45], hold: 4.0,
+      // (steering-process-20261222, agent decisions: the same lathe again, so a shorter look at it: one move from the milled shaft down to the lathe with the raw slug of
+      // 3 in bar, dark, in its chuck, the finished cage beside it, its carriage coming up with the tool, and on in to the slug; its outline goes from the one into the other. The slug is faced, stepped down in two
+      // passes, drilled through, and its first seat bored, seen into its mouth, with its size; it is drawn off, turned end for end and put back; the
+      // end the jaws held is faced and its rim turned off in two passes to the cage's outside; the other seat is bored; the chuck draws back and goes
+      // down, and the finished cage stands alone. (The other end is faced and turned in 2.04 s, not 1.64: its solid toolpost, going to and fro in 1.64, flickered on phones.) While the outside is cut it is seen more from the side and from above, over the tool's post.)
+      duration: 14.1, travel: [0, 0.001], caption: [0.9, 14], phoneCaption: [0.85, 13.95], hold: 4.4,
       camera: { ...cageView(60, 27), lens: 20, fit: [], aim: cagePoint(24, -14, 60), span: 770 * MM, margin: 1.04,
         path: [
           { t: 0.001, ...CAGE_FIRST, points: SHAFT_ALONE.map(SHAFT_BY_CAGE.point), margin: 0.96, lens: 16, stop: true },
-          { t: 1.3, ...cageView(64, 28), ...CAGE_WIDE(690), aim: cagePoint(-50, -14, 70) },
-          { t: 5.0, ...cageView(61, 26), ...CAGE_WIDE(640), aim: cagePoint(-78, -14, 70) },
-          { t: 6.0, ...cageView(56, 24), aim: cagePoint(46), full: true, span: [210 * MM, 104 * MM], phoneSpan: 170 * MM, lens: 24 },
-          { t: 7.6, ...cageView(58, 27), aim: cagePoint(44), full: true, span: [190 * MM, 96 * MM], phoneSpan: 150 * MM, lens: 24 },
-          { t: 8.7, ...cageView(50, 37), aim: cagePoint(26, 0, 4), full: true, span: 50 * MM, lens: 14 },
-          { t: 9.7, ...cageView(58, 34), aim: cagePoint(24, 0, 3), full: true, span: 42 * MM, lens: 14 },
-          { t: 10.32, ...cageView(62, 34), aim: cagePoint(18, 0, 2), full: true, span: 56 * MM, lens: 14 },
-          { t: 11.4, ...cageView(72, 37), points: CAGE_ALONE, margin: 1.0, lens: 16 },
-          { t: 12.6, ...cageView(88, 43), points: CAGE_ALONE, margin: 1.24, lens: 16 },
+          { t: 0.6, ...cageView(50, 22), aim: cagePoint(-8, -50, 60), span: [720 * MM, 420 * MM], phoneSpan: [500 * MM, 480 * MM], lens: 34, phone: { aim: cagePoint(36, -60, 60) } },
+          { t: 1.25, ...cageView(47, 21), aim: cagePoint(-4, -42, 50), span: [650 * MM, 380 * MM], phoneSpan: [450 * MM, 420 * MM], lens: 33, phone: { aim: cagePoint(34, -52, 50) } },
+          { t: 2.3, ...cageView(33, 31), aim: cagePoint(27, 0), span: [192 * MM, 126 * MM], phoneSpan: 184 * MM, lens: 26, phone: { aim: cagePoint(42, 0) } },
+          { t: 3.1, ...cageView(34, 34), aim: cagePoint(2, 0), span: [150 * MM, 112 * MM], phoneSpan: 146 * MM, lens: 26, slim: 36, phone: { aim: cagePoint(14, 0) } },
+          { t: 4.9, ...cageView(38, 35), aim: cagePoint(0, 0), span: [140 * MM, 104 * MM], phoneSpan: 136 * MM, lens: 26, slim: 36, phone: { aim: cagePoint(14, 0) } },
+          { t: 6, ...cageView(54, 23), aim: cagePoint(6, 1), span: [134 * MM, 98 * MM], phoneSpan: 118 * MM, lens: 30, slim: 36, phone: { aim: cagePoint(15, 0) } },
+          { t: 7.4, ...cageView(55, 24), aim: cagePoint(12, 1), span: [134 * MM, 96 * MM], phoneSpan: 114 * MM, lens: 30, slim: 36, phone: { aim: cagePoint(15, 0) } },
+          { t: 8.2, ...cageView(48, 23), aim: cagePoint(30, 0), span: [178 * MM, 123 * MM], phoneSpan: 156 * MM, lens: 30, slim: 36, phone: { ...cageView(44, 22), aim: cagePoint(40, 0) } },
+          { t: 9.2244, ...cageView(36, 33), aim: cagePoint(-1, 0), span: [142 * MM, 106 * MM], phoneSpan: 140 * MM, lens: 30, slim: 36, phone: { aim: cagePoint(14, 0) } },
+          { t: 10.8415, ...cageView(42, 34), aim: cagePoint(-3, 0), span: [138 * MM, 100 * MM], phoneSpan: 128 * MM, lens: 30, slim: 36, phone: { aim: cagePoint(14, 0) } },
+          { t: 11.8, ...cageView(59, 26), aim: cagePoint(6, 1), span: [132 * MM, 96 * MM], phoneSpan: 108 * MM, lens: 30, phone: { aim: cagePoint(14, 0) } },
+          { t: 12.35, ...cageView(66, 30), aim: cagePoint(11, 0), span: [140 * MM, 106 * MM], phoneSpan: 122 * MM, lens: 26 },
+          { t: 13.05, ...cageView(78, 37), points: CAGE_ALONE, margin: 1.12, lens: 16 },
+          { t: 14.1, ...cageView(88, 43), points: CAGE_ALONE, margin: 1.24, lens: 16 },
         ] },
-      light: { softbox: [[0.2, 1], [1.2, 0.65], [6.2, 0.65], [7.1, 1], [10.5, 1], [11.2, 0.3], [12.3, 0.3], [12.55, 0]], tilt: [[0.2, -30], [1.2, 0], [7.5, 0], [8.5, 30], [10.0, 0], [11.2, -35], [12.58, 0]], environment: [[0.15, HAND_LIGHT], [1.0, 1.2], [10.5, 1.2], [11.3, 1]], key: [[0.15, 0], [1.0, 1.2], [10.5, 1.2], [11.3, 1]], fill: [[0.15, 0], [1.2, 1.5], [6.2, 1.5], [7.1, 1]], sky: [[0.15, 0], [1.2, 1.4], [6.2, 1.4], [7.1, 1]] },
+      light: { softbox: [[0.2, 1], [2, 0.8], [7, 0.8], [7.9, 1], [12, 1], [12.7, 0.3], [13.8, 0.3], [14.05, 0]], tilt: [[0.2, -30], [2, 0], [8.6, 0], [9.722, 30], [11.5, 0], [12.7, -35], [14.08, 0]], environment: [[0.15, HAND_LIGHT], [1.7, 1.2], [12, 1.2], [12.8, 1]], key: [[0.15, 0], [1.7, 1.2], [12, 1.2], [12.8, 1]], fill: [[0.15, 0], [1.8, 1]], sky: [[0.15, 0], [1.8, 1]] },
       pose: [], lines: [],
       // The cage comes back as itself once the machine has gone (the turned bar is its shape).
-      clear: [{ except: ['mat_steel_part_15'], out: [-1, 0] },
-        { parts: ['mat_steel_part_15'], out: [-1, 0], in: [11.25, 11.2501] }],
+      overlays: [
+        { kind: 'edge', foot: true, draw: [0.1, 0.3], out: [12.7, 13] },
+        { kind: 'outline', at: 'cage', draw: [1.45, 2.05], out: [4.8, 5] },
+        { kind: 'size', at: 'blank', label: text('3 in', 'caseStudySupplements.steering.sections[4].items[2].value'), draw: [1.45, 1.68], out: [2.02, 2.14] },
+        { kind: 'size', at: 'seat', inside: true, label: text('1.625 in', 'caseStudySupplements.steering.sections[4].items[2].value'), draw: [6.9, 7.1], out: [7.48, 7.58] },
+      ],
+      // (the finished cage beside the slug at first, and from 12.75 s in its own place: cageShown)
+      clear: [{ except: ['mat_steel_part_15'], out: [-1, 0] }],
       channels: {
-        aside: [[0, 0], [0.001, 2], [0.9, 2.95, 'start'], [0.9001, 0], [12.6, 0]],
-        // (the blank comes faced; the two outside passes; the drill; the change of ends in the picture, 5.9 to 7.75 s; the second seat)
-        cage: [[0, 0], [0.001, 2], [1.1, 2], [1.4, 2.2], [2.55, 2.8], [2.75, 3], [2.95, 3.2], [4.0, 3.8], [4.2, 3.999], [4.4, 4.2], [5.45, 4.8], [5.7, 4.999], [6.45, 4.999], [6.451, 9], [8.1, 9], [8.35, 9.2], [9.45, 9.8], [9.7, 9.999], [11.25, 9.999], [11.2501, 0], [12.6, 0]],
-        cageSet: [[0, 0], [0.001, 2], [5.55, 2], [6.15, 2.9], [6.45, 2.9], [6.451, 3], [10.15, 3], [10.151, 4], [10.4, 4.25], [10.92, 5, 'start'], [12.6, 5], [12.6, 0]],
-        cageChange: [[0, 0], [5.9, 0], [6.05, 1, 'steady'], [6.45, 2, 'steady'], [7.65, 3, 'steady'], [7.78, 4, 'steady'], [8.3, 5, 'steady'], [12.6, 5], [12.6, 0]],
-        cageTurns: [[0, 0], [5.6, latheTurn(5.6), 'steady'], [5.92, latheTurn(5.6, 0.32), 'stop'], [7.8, latheTurn(5.6, 0.32)], [8.1, latheTurn(5.6, 0.62), 'start'], [9.55, latheTurn(7.05, 0.62), 'steady'], [10.15, latheTurn(7.05, 1.22), 'stop'], [12.6, latheTurn(7.05, 1.22)], [12.6, 0]],
+        aside: [[0, 0], [0.001, 2], [0.5, 2.95], [1.2, 2.95], [1.2001, 0], [14.1, 0]],
+        shown: [[0, 0], [0.001, 1], [1.64, 1], [2.5, 2, 'steady'], [12.75, 2], [12.7501, 0], [14.1, 0]],
+        // (the raw blank faced; the two outside passes; the drill; the first seat; the change of ends; that end faced; the collar's two passes, the second with
+        // its chamfer; the second seat)
+        cage: [[0, 0], [0.001, 0.6], [1.2, 0.6], [2.4, 1, 'steady'], [2.68, 1.2], [3, 1.8], [3.1, 2], [3.2, 2.2], [3.95, 2.8], [4.05, 3], [4.15, 3.2], [4.9, 3.8], [5.02, 4], [5.2, 4.2], [5.8, 4.8], [5.95, 5], [6.13, 5.2], [6.85, 5.8], [7.05, 5.999], [7.92, 5.999], [7.921, 7], [8.78, 7], [9.1, 7.2], [9.4732, 7.8], [9.5727, 8], [9.6722, 8.2], [10.2444, 8.8], [10.3439, 9], [10.4434, 9.2], [11.0156, 9.8], [11.14, 10], [11.3, 10.2], [11.82, 10.8], [12, 10.999], [12.75, 10.999], [12.7501, 0], [14.1, 0]],
+        cageSet: [[0, 0], [0.001, 2], [7.92, 2], [7.921, 3], [12.02, 3], [12.021, 4], [12.13, 4.25], [12.65, 5, 'start'], [14.1, 5], [14.1, 0]],
+        // (its tool comes in over 0.3 s, from the moment the jaws have closed: in 0.13 s it was a flicker)
+        cageChange: [[0, 0], [7.5, 0], [7.62, 1, 'steady'], [7.92, 2, 'steady'], [8.67, 3, 'steady'], [8.77, 4, 'steady'], [9.07, 5, 'steady'], [14.1, 5], [14.1, 0]],
+        cageTurns: [[0, 0], [6.9, latheTurn(6.9), 'steady'], [7.25, latheTurn(6.9, 0.35), 'stop'], [8.9, latheTurn(6.9, 0.35)], [9.1, latheTurn(6.9, 0.55), 'start'], [11.7, latheTurn(9.5, 0.55), 'steady'], [12.02, latheTurn(9.5, 0.87), 'stop'], [14.1, latheTurn(9.5, 0.87)], [14.1, 0]],
+        // (between 0 and 1: the castings stand round the work's gear, cageRides)
+        workOnly: [[0, 0], [0.001, 0.5], [2.6, 0.5], [2.601, 1], [14.1, 1], [14.1, 0]],
+        recede: [[0, 0], [0.6, 0], [1.85, 1], [2.55, 2], [14.1, 2], [14.1, 0]],
       },
     },
     {
+      // (process-20261222, the second round; agent decisions) Three pieces that become one: two splined ends and a tube on one line, apart
+      // and all but still for 1.2 s; both ends slide home together and stop, an open dark groove at each; near, the groove at the left closes
+      // under the arc, the teeth of its end on one side of it and the plain tube on the other; then the whole shaft in view for the
+      // joint at the right, so it is plain that it is the other end's; the torch and the rod leave below, and the finished shaft stands alone.
       id: 'made-weld-inserts', eyebrow: 'TIG',
       title: made(3, 'label'), line: made(3, 'value'),
-      // The last bead (the lower end of the shaft between the U-joints), on its crest at the side toward the caption,
+      // The first bead laid (the lower end of the shaft between the U-joints), on its crest at the side toward the caption,
       // once the torch has gone.
-      leader: { phone: 'left', name: 'made-insert-beads', point: insertCrown(1, INSERT_LEADER_PHI) },
-      // (drawn once that bead is laid and the torch has backed off)
-      leaderAt: 8.15,
-      duration: 10.2, travel: [0, 1.2], caption: [1.5, 9.75], hold: 8.8,
-      // steering-wow-20261221, the fix round: the cage goes off and the shaft comes in behind it in its V-block, its tube and lower insert
-      // sliding home; one push in on the first joint, the view leaning over with the shaft until it stands up the stage, so the
-      // tube's own sides close the picture and nothing runs under the words; then one long draw back along it, the torch crossing to
-      // the second joint on the way, to the whole shaft standing alone. (phoneShift: on a narrow stage the close view
-      // looks that much further right, so the arc, the rod and the cup are in it; slim: the pixels a stage of 1024 px stands
-      // the view further right, clear of the words' column, slimSpan: how much more across it sees, so the arc and the torch are in the
-      // picture there, both falling to none at 1280.)
-      camera: { ...SHAFT_STANDS, handOver: SHAFT_LANE, fit: ['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10'], at: [9.2], margin: 1.22,
+      leader: { phone: 'left', name: 'made-insert-beads', point: insertCrown(0, INSERT_LEADER_PHI) },
+      // (drawn once both beads are laid and the torch has gone)
+      leaderAt: 7.5,
+      // (steering-process-20261222, its last round: the torch and the filler rod go soft over the timeline, where the stage ends)
+      overlays: [{ kind: 'edge', top: false, foot: true, draw: [2.6, 2.85], out: [7.6, 7.85] }],
+      duration: 8.8, travel: [0, 1.1], caption: [1.25, 8.45], hold: 8.0,
+      camera: { ...SHAFT_STANDS, handOver: SHAFT_LANE, fit: ['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10'], at: [8.0], margin: 1.02,
         path: [
-          { t: 1.2, ...SHAFT_COMES, aim: vAdd(MADE_FRAMES.middle.point(26), vScale(SHAFT_COMES.up, 44 * MM)), span: [300 * MM, 186 * MM], phoneSpan: 200 * MM, margin: 1 },
-          { t: 1.7, ...shaftView(-51, 17, -50), aim: 'shaft', follow: SHAFT_RIDE, slim: 40, span: 62 * MM, phoneSpan: 70 * MM, phoneShift: [6 * MM, 0], margin: 1 },
-          { t: 2.5, ...shaftView(-58, 20, -80), aim: 'shaft', follow: SHAFT_RIDE, slimSpan: 0.5, span: 14 * MM, phoneSpan: 16 * MM, phoneShift: [5 * MM, 1.4 * MM], margin: 1 },
-          { t: 4.5, ...shaftView(-64, 14, -84), aim: 'shaft', follow: SHAFT_RIDE, slimSpan: 0.5, span: 12.8 * MM, phoneSpan: 14.5 * MM, phoneShift: [5 * MM, 1.4 * MM], margin: 1 },
-          { t: 5.2, ...shaftView(-61, 10, -70), aim: 'shaft', follow: SHAFT_RIDE, slim: 40, span: 25 * MM, phoneSpan: 26 * MM, phoneShift: [4 * MM, 0.7 * MM], margin: 1 },
-          { t: 5.9, ...shaftView(-57, 5, -52), aim: 'shaft', follow: SHAFT_RIDE, slim: 40, span: 36 * MM, phoneSpan: 36 * MM, phoneShift: [3 * MM, 0], margin: 1 },
-          { t: 7.0, ...shaftView(-53, 7, -29), aim: MADE_FRAMES.middle.point(-14), slim: 40, span: 62 * MM, phoneSpan: 80 * MM, margin: 1 },
-          { t: 8.1 },
-        ], drift: { arc: 5, push: 0.03, from: 7.6, to: 10.2 } },
+          { t: 1.1, ...SHAFT_COMES, aim: SHAFT_AIM(0, 0), span: [178 * MM, 96 * MM], phoneSpan: SHAFT_SPANS[0], margin: 1, phone: { aim: SHAFT_AIM(0, -SHAFT_DOWN) } },
+          { t: 2.45, ...shaftView(-51, 9, SHAFT_LIES[0]), aim: SHAFT_AIM(0, 0), span: [172 * MM, 93 * MM], phoneSpan: SHAFT_SPANS[1], margin: 1, phone: { aim: SHAFT_AIM(0, -SHAFT_DOWN) } },
+          { t: 3.7, ...shaftView(-50, 5, SHAFT_LIES[1]), aim: SHAFT_AIM(20), span: [87 * MM, 46.5 * MM], phoneSpan: SHAFT_SPANS[2], margin: 1, phone: { aim: SHAFT_AIM(24, 2 - 0.4 * SHAFT_DOWN) } },
+          { t: 5.3, ...shaftView(-50, 3, SHAFT_LIES[1]), aim: SHAFT_AIM(20), span: [84 * MM, 45 * MM], phoneSpan: SHAFT_SPANS[3], margin: 1, phone: { aim: SHAFT_AIM(24, 2 - 0.4 * SHAFT_DOWN) } },
+          { t: 6.25, ...shaftView(-50, 0, SHAFT_LIES[2]), aim: SHAFT_AIM(1, 6), span: [132 * MM, 71 * MM], phoneSpan: SHAFT_SPANS[4], margin: 1, phone: { aim: SHAFT_AIM(0, 3 - SHAFT_DOWN) } },
+          { t: 7.1, ...shaftView(-50, 2, SHAFT_LIES[2]), aim: SHAFT_AIM(1, 5), span: [130 * MM, 70 * MM], phoneSpan: SHAFT_SPANS[5], margin: 1, phone: { aim: SHAFT_AIM(0, 3 - SHAFT_DOWN) } },
+          { t: 8.8, ...SHAFT_STANDS, aim: SHAFT_AIM(1, 2), span: [127 * MM, 68 * MM], phoneSpan: SHAFT_SPANS[6], margin: 1, phone: { aim: SHAFT_AIM(0, -SHAFT_DOWN) } },
+        ] },
       light: WELD_LIGHT.weld,
       pose: [], lines: [],
-      clear: [{ except: ['mat_steel_part_15', ...WELDED_INSERTS], out: [-1, 0] }, { parts: ['mat_steel_part_15'], out: [1.5, 1.51] },
+      clear: [{ except: ['mat_steel_part_15', ...WELDED_INSERTS], out: [-1, 0] }, { parts: ['mat_steel_part_15'], out: [1.1, 1.11] },
         { parts: ['mat_steel_part_11', 'mat_steel_part_8'], out: [-1, 0] }],
-      channels: { weldStand: [[0, 0], [1.2, 1], [2.0, 2], [7.45, 2], [8.3, 3], [10.2, 3], [10.2, 0]], weld: [[1.3, 0], [1.5, 1], [5.0, 2], [7.3, 3], [10.2, 3]], weldTorch: [[0.75, 0], [1.45, 1], [7.2, 1], [7.85, 2], [10.2, 2], [10.2, 0]] },
+      channels: { weldStand: [[0, 0], [1.1, 1], [2.3, 1], [3.05, 2], [8.8, 2]], weld: [[0.1, 0], [0.7, 1], [3.35, 1], [5.3, 2], [7.15, 3], [8.8, 3]], weldTorch: [[2.9, 0], [3.55, 1], [7.05, 1], [7.55, 2], [8.8, 2], [8.8, 0]] },
     },
     {
+      // (process-20261222, the second round; agent decisions) Three flat plates that become one bracket: a base and two uprights, apart and all but
+      // still for 1.2 s, each with its whole outline and its 3/16 in edge in view; the uprights close in and settle, a dark open line along
+      // each foot; from the open end, low, the arc runs the whole of the left joint toward the eye, both plates' ends in the picture; the view
+      // goes round 38 degrees to the same picture of the right one; then the bracket is tipped up as one part into the pose the
+      // finale takes over (MOUNT_SHOWN, unchanged). Half way up it is at its tallest: a key of its own there keeps it all in the picture.
       id: 'made-weld-mount', eyebrow: 'TIG',
       title: made(4, 'label'), line: made(4, 'value'),
       // The bead nearer the caption, half way along.
       leader: { phone: 'left', name: 'made-mount-beads', point: mountCrown(1, 0.5) },
-      // (drawn once that bead is laid)
-      leaderAt: 6.4,
+      // (drawn once both beads are laid and the mount is turning)
+      leaderAt: 8.0,
       // (the beat ends with the finished mount in view: from there the finale has the camera and the parts)
-      duration: 8.1, travel: [0, 1.25], caption: [1.3, 7.9], hold: 7.2,
-      // steering-wow-20261221, the fix round: the shaft goes off and the rack mount comes in behind it on its table, one seam already laid; one
-      // push down to the end of the other as the torch works toward it, so what the picture ends on is the bracket's own end; the arc
-      // goes out, the bead cools close to, and its colours come up as the view draws back to the whole part.
-      // (the integration round: the mount is turned over from its fixture in one slow turn, 3 s, that ends as the finale takes it on; it was 1.4 s, a whip)
-      camera: { ...MOUNT_SHOWN, handOver: MOUNT_LANE, fit: ['mat_steel_part_16'], at: [7.4], margin: 1.05, phoneMargin: 1.0,
+      duration: 9.5, travel: [0, 1.1], caption: [1.25, 9.2], hold: 8.3,
+      camera: { ...MOUNT_SHOWN, handOver: MOUNT_LANE, fit: ['mat_steel_part_16'], at: [9.4], margin: 1.05, phoneMargin: 1.0,
         path: [
-          { t: 1.25, ...MOUNT_TABLE, fit: ['mat_steel_part_16'], at: [2], margin: 1.3, phoneMargin: 1.1 },
-          { t: 3.2, ...MOUNT_MACRO, aim: mountCrown(1, 0.655), slim: 40, span: 17 * MM, phoneSpan: 21 * MM, phoneShift: [-1.5 * MM, 1.5 * MM], margin: 1 },
-          { t: 5.1, ...MOUNT_MACRO, aim: mountCrown(1, 0.775), slim: 40, span: 14.5 * MM, phoneSpan: 18 * MM, phoneShift: [-1.5 * MM, 1.5 * MM], margin: 1 },
-          { t: 6.45, ...viewBetween(MOUNT_MACRO, MOUNT_SHOWN, 0.5), fit: ['mat_steel_part_16'], at: [7.4], margin: 1.12, phoneMargin: 1.05 },
-          { t: 8.1 },
+          { t: 1.1, ...MOUNT_COMES, aim: mountPoint(12, 3, 5), span: [152 * MM, 80 * MM], phoneSpan: [118 * MM, 106 * MM], margin: 1, phone: { aim: mountPoint(14, 0, 18 + 2.4 * MOUNT_DOWN) } },
+          { t: 2.4, ...mountView(34, 27), aim: mountPoint(12, 3, 5), span: [148 * MM, 78 * MM], phoneSpan: [116 * MM, 104 * MM], margin: 1, phone: { aim: mountPoint(14, 0, 18 + 2.4 * MOUNT_DOWN) } },
+          { t: 3.7, ...mountView(23, 28), aim: mountPoint(13, 0, 7), span: [114 * MM, 60 * MM], phoneSpan: [102 * MM, 78 * MM], margin: 1, phone: { aim: mountPoint(8, 2, 10 + MOUNT_DOWN) } },
+          { t: 5.8, ...mountView(20, 29), aim: mountPoint(13, 0, 7), span: [112 * MM, 59 * MM], phoneSpan: [100 * MM, 76 * MM], margin: 1, phone: { aim: mountPoint(8, 2, 10 + MOUNT_DOWN) } },
+          { t: 6.75, ...mountView(-18, 30), aim: mountPoint(13, 1, 7), span: [118 * MM, 62 * MM], phoneSpan: [101 * MM, 80 * MM], margin: 1, phone: { aim: mountPoint(8, -2, 11 + MOUNT_DOWN) } },
+          { t: 7.7, ...mountView(-16, 33), aim: mountPoint(13, 1, 7), span: [118 * MM, 63 * MM], phoneSpan: [101 * MM, 80 * MM], margin: 1, phone: { aim: mountPoint(9, -2, 11 + MOUNT_DOWN) } },
+          // (tipped up as one part: half way it is at its tallest)
+          { t: 8.65, dir: mountWay([-0.149, -0.058, 0.987]), up: mountWay([0.963, 0.22, 0.158]), aim: mountPoint(20, 0, 2.5), span: [118 * MM, 88 * MM], phoneSpan: [103 * MM, 103 * MM], margin: 1 },
+          { t: 9.5 },
         ] },
       light: WELD_LIGHT.mount,
       pose: [], lines: [],
-      clear: [{ except: ['mat_steel_part_16', ...INSERT_ROLL_PARTS], out: [-1, 0] }, { parts: INSERT_ROLL_PARTS, out: [1.25, 1.26] }],
+      clear: [{ except: ['mat_steel_part_16', ...INSERT_ROLL_PARTS], out: [-1, 0] }, { parts: INSERT_ROLL_PARTS, out: [1.09, 1.1] }, { parts: ['mat_steel_part_16'], out: [-1, 0], in: [9.25, 9.2501] }],
       // (realism-20261217: mountTorch brings the torch and the rod in from out of the picture, 0 to 1, and takes them out
       // again, 1 to 2; it was a fade in and out)
-      channels: { mountStand: [[0, 0], [1.25, 1], [5.35, 1], [6.35, 2], [6.35, 0]],
-        weld: [[0, 3], [1.25, 3], [1.25, 0]], mount: [[0, 0], [0.001, 2], [1.5, 2], [5.1, 3], [8.1, 3], [8.1, 0]],
-        mountTorch: [[1.0, 0], [1.9, 1], [4.85, 1], [5.5, 2], [8.1, 2], [8.1, 0]] },
+      channels: { weldStand: [[0, 2], [1.1, 2], [1.1, 0]], mountStand: [[0, 0], [1.1, 1], [2.3, 1], [3.3, 2], [7.9, 2], [9.25, 3], [9.5, 3], [9.5, 0]],
+        weld: [[0, 3], [1.1, 3], [1.1, 0]], mount: [[0, 0], [1.1, 1], [3.6, 1], [5.9, 2], [7.6, 3], [9.5, 3], [9.5, 0]],
+        mountTorch: [[3.1, 0], [3.8, 1], [7.5, 1], [8.2, 2], [9.5, 2], [9.5, 0]] },
     },
     {
       id: 'validation', eyebrow: 'Validation',

@@ -109,14 +109,15 @@ test('The filler rod: shown with the torch, fed from the leading side opposite t
       // (steering-wow-20261221: not while it swings from one seam's lean to the other's, off the work, no arc)
       if (!weld.crossing) assert(dot(weld.direction, weld.travel) <= 0.01, `${id}: the torch does not lean the rod's way`);
       // (steering-wow-20261221, the fix round: 50 degrees and more, was 60: on the mount the rod stands up into the corner's open side, 52 degrees off the torch)
-      assert(dot(rod.axis, weld.direction) < Math.cos(50 * Math.PI / 180), `${id}: rod and torch well apart`);
+      // (process-20261222: while welding; between the mount's joints the torch swings over and the rod is drawn back out of the picture)
+      if (!weld.crossing) assert(dot(rod.axis, weld.direction) < Math.cos(50 * Math.PI / 180), `${id}: rod and torch well apart`);
       // (stage 2: while the torch is down; lifted, carried in or out with the torch, or crossing between seams, the rod goes
       // with the hand, not fed)
       if (!(weld.lifted > 0) && !weld.crossing) assert(dot(sub(rod.tip, weld.tip), weld.travel) > 0, `${id} ${t.toFixed(3)}: the rod's tip ahead of the arc`);
       if (rod.dab > 0.9) dabs++;
     }
-    // (steering-wow-20261221, the fix round: the mount's rod comes in half used, 42.5 mm: its first seam was laid before the beat)
-    const size = kind === 'weld' ? [46, 32] : [42.5, 35];
+    // (process-20261222: both of the mount's joints are laid in its beat again, so its rod comes in unused, 50 mm)
+    const size = kind === 'weld' ? [46, 32] : [50, 35];
     assert(Math.abs(first - size[0]) < 0.5 && Math.abs(end - size[1]) < 1e-6, `${id}: ${first} mm down to ${end} mm`);
     assert(dabs > 10, `${id}: the rod dabs into the pool (${dabs} samples)`);
   }
@@ -194,7 +195,7 @@ test('The heat tint: one continuous temper gradient from the bead out, the steel
       previous = field; lastT = t;
     }
     assert(Array.from(poseAt(inserts.start + 9, true).weldField.ages).every((age) => age >= WELD_COOL.done), 'cooled in a still at the hold');
-    assert.notEqual(poseAt(mount.start + 0.75).weldField?.kind, 'weld', 'the inserts\' tint gone with the welded shaft');
+    assert.notEqual(poseAt(mount.start + 1.2).weldField?.kind, 'weld', 'the inserts\' tint gone with the welded shaft');
   }
   const mount = beat('made-weld-mount');
   // (realism-20261217) The mount's tint, on the plate's and tabs' own surface (the renderer's weld surface), from the
@@ -230,12 +231,13 @@ test('The heat tint: one continuous temper gradient from the bead out, the steel
     assert.deepEqual(Array.from(lut.slice(-4)), [1, 1, 1, 0]);
     // the field: none before the mount's channel runs, none once the model goes home (8.45 s on)
     // (stage 2: the shaft's field may still be fading out over the beat's first 0.7 s)
-    // (steering-wow-20261221, the fix round: the bracket comes in with its first seam laid and cold, so its field is there from the start: that
-    // seam's stations all cooled, the second's none reached until the arc is struck)
-    for (const dt of [0.1, 0.5, 1.2]) {
+    // (process-20261222: the plates come in unwelded: while the finished shaft leaves the field is still the shaft's, cold; then the mount's, no
+    // station of either joint reached until the arc is struck)
+    for (const dt of [0.1, 0.5, 1.09]) assert.equal(poseAt(mount.start + dt).weldField.kind, 'weld', `${dt}: the leaving shaft's tint`);
+    for (const dt of [1.15, 2.5, 3.7]) {
       const field = poseAt(mount.start + dt).weldField, N = field.stations + 1;
       assert.equal(field.kind, 'mount');
-      for (let n = 0; n < N; n++) assert(field.ages[n] >= WELD_COOL.done && field.ages[N + n] < 0, `${dt}: the first seam cold, the second bare (${n})`);
+      for (let n = 0; n < N; n++) assert(field.ages[n] < 0 && field.ages[N + n] < 0, `${dt}: both joints bare (${n})`);
     }
     // (stage 2, fault 6: the tint stays with the beads through the fly-back and fades with them as the model returns
     // home, was gone at 8.45 s while the beads were still there)
@@ -246,7 +248,7 @@ test('The heat tint: one continuous temper gradient from the bead out, the steel
     // each seam's stations: a station's age is negative until the arc reaches it (nothing ahead of the torch), then the
     // time since, exactly (so the colours come behind the torch and never go back); the front only ever advances
     let previous = null, lastT = 0;
-    for (let t = mount.start + 1.9; t <= mount.start + 7.9; t += 0.02) {
+    for (let t = mount.start + 1.9; t <= mount.start + 9.4; t += 0.02) {
       const field = poseAt(t).weldField, N = field.stations + 1;
       assert.equal(field.ages.length, MOUNT_SEAMS.length * N);
       for (let k = 0; k < MOUNT_SEAMS.length; k++) for (let n = 0; n < N; n++) {
@@ -262,15 +264,17 @@ test('The heat tint: one continuous temper gradient from the bead out, the steel
     // finished: in a still at the hold (a reduced-motion still, or the tour paused at the hold) every station cooled,
     // its final colours; in play the last stretch of the second seam is still cooling at the hold and done by 6.6 s
     // (steering-wow-20261221: the second seam is watched close to, to its end at 5.55 s: done by 7.55 s, its hold 7.45 s)
-    for (const pose of [poseAt(mount.start + 7.55), poseAt(mount.holdTime, true)]) assert(Array.from(pose.weldField.ages).every((age) => age >= WELD_COOL.done), 'cooled');
+    // (process-20261222: the second seam ends at 7.6 s of the beat's 9.5: done by 9.55 s, as the finale begins)
+    for (const pose of [poseAt(mount.start + 10.9), poseAt(mount.holdTime, true)]) assert(Array.from(pose.weldField.ages).every((age) => age >= WELD_COOL.done), 'cooled');
   }
   for (const t of [timeline.duration, timeline.duration + 1]) for (const name of MADE_PARTS.weld) assert(!shown(name, poseAt(t)), `${name} not at the end`);
 });
 
-test('The mill\'s cutter and drill turn with the spindle: 2 turns a second, clockwise seen from above, right-hand flutes; no aliasing', () => {
+test('The mill\'s cutter and drill turn with the spindle: 0.9 of a turn a second, clockwise seen from above, right-hand flutes; no aliasing', () => {
   assert.equal(TOOL_HELIX, 'right');
-  assert.equal(SPINDLE.turnsPerSecond, 2);
-  // per frame at 60 and 30 fps: 12 and 24 degrees, under half the four-flute cutter's (90) and the drill's (180) symmetry
+  // (steering-process-20261222: it was 2: with the view on the cutter its four flutes flickered eight times a second)
+  assert.equal(SPINDLE.turnsPerSecond, 0.9);
+  // per frame at 60 and 30 fps: 5.4 and 10.8 degrees, under half the four-flute cutter's (90) and the drill's (180) symmetry
   for (const fps of [60, 30]) { const step = 360 * SPINDLE.turnsPerSecond / fps; assert(step < 90 / 2 && step > 3, `${fps} fps: ${step} degrees a frame`); }
   const mill = beat('made-mill-shaft'), frame = MADE_FRAMES.shaft;
   let turning = 0;
@@ -285,9 +289,9 @@ test('The mill\'s cutter and drill turn with the spindle: 2 turns a second, cloc
       const p0 = rotateByQuaternion([1, 0, 0], a.quaternion), p1 = rotateByQuaternion([1, 0, 0], b.quaternion);
       const cross = [p0[1] * p1[2] - p0[2] * p1[1], p0[2] * p1[0] - p0[0] * p1[2], p0[0] * p1[1] - p0[1] * p1[0]];
       const angle = Math.atan2(-dot(cross, axis), dot(p0, p1)) * 180 / Math.PI;
-      // (unless the head itself moved between the two samples, the turn is the spindle's 12 degrees)
+      // (unless the head itself moved between the two samples, the turn is the spindle's 5.4 degrees)
       const same = norm(sub(a.position, b.position)) < 1e-9;
-      if (same) { assert(Math.abs(angle - 12) < 1e-6, `${name}: 12 degrees clockwise a frame (${angle})`); turning++; }
+      if (same) { assert(Math.abs(angle - 5.4) < 1e-6, `${name}: 5.4 degrees clockwise a frame (${angle})`); turning++; }
       else assert(angle > 0, `${name}: clockwise`);
     }
     // the standing head does not turn
@@ -364,7 +368,7 @@ test('Every new part is exact: the same picture in forward, reverse and random s
 
 // (steering-wow-20261221, the fix round, perf) The renderer keeps a bead's normals and bounds while its `shape` stays the same: then its points must be the same.
 test('The weld beads\' shape key: the same key, the same points; and while they only cool it does not change', () => {
-  for (const [id, name, from, to] of [['made-weld-inserts', 'made-insert-beads', 1.4, 9.6], ['made-weld-mount', 'made-mount-beads', 1.4, 7.5]]) {
+  for (const [id, name, from, to] of [['made-weld-inserts', 'made-insert-beads', 1.4, 8.6], ['made-weld-mount', 'made-mount-beads', 1.4, 7.5]]) {
     const part = spec(name), item = beat(id), points = new Map();
     let kept = 0, last = null;
     for (let t = item.start + from; t < item.start + to; t += 1 / 20) {
@@ -387,7 +391,7 @@ test('The hand-overs: each group leaves and comes with the view, and is where it
   const inserts = beat('made-weld-inserts'), mount = beat('made-weld-mount');
   const step = (name, a, b) => { let far = 0, before = null; for (let t = a; t <= b; t += 0.01) { const p = place(name, t); if (p?.position && before) far = Math.max(far, norm(sub(p.position, before))); before = p?.position || before; } return far / 0.006125; };
   // (a step of 0.01 s moves nothing more than 14 mm: a carry, not a cut)
-  for (const [name, a, b] of [['mat_steel_part_15', inserts.start, inserts.start + 1.19], ['mat_steel_part_12', inserts.start + 0.01, inserts.start + 2.2], ['mat_steel_part_12', mount.start, mount.start + 1.24], ['mat_steel_part_16', mount.start + 0.01, mount.start + 1.5]]) assert(step(name, a, b) < 14, `${name}: ${step(name, a, b).toFixed(1)} mm in 0.01 s`);
+  for (const [name, a, b] of [['mat_steel_part_15', inserts.start, inserts.start + 1.19], ['mat_steel_part_12', inserts.start + 0.01, inserts.start + 2.2], ['mat_steel_part_12', mount.start, mount.start + 1.09], ['mat_steel_part_16', mount.start + 0.01, mount.start + 1.5]]) assert(step(name, a, b) < 14, `${name}: ${step(name, a, b).toFixed(1)} mm in 0.01 s`);
   // the bracket at rest from the hand-over's end, exactly
   const rest = place('mat_steel_part_16', mount.start + 1.3).position;
   for (const t of [2, 4, 7]) assert.deepEqual(place('mat_steel_part_16', mount.start + t).position, rest);

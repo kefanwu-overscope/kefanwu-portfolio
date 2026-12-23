@@ -351,6 +351,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     name.startsWith('assets/model-tour/steering-fatigue-20261215/') ||
     // 2026-12-21 steering tour's machines: models fetched after the tour has started (new dated folder).
     name.startsWith('assets/model-tour/steering-machines-20261221/') ||
+    // 2026-12-22 steering tour, the making shown closer: the close mill with its shade worked out again (new dated folder).
+    name.startsWith('assets/model-tour/steering-process-20261222/') ||
     // polish-20261222: the CFD chapter 01 picture, a lossless crop of a screenshot already published (new dated folder).
     name === 'assets/ansys-cfd-20261222/task-list.webp' ||
     name.startsWith('assets/editorial/white-20261011/') ||

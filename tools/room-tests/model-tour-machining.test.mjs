@@ -13,7 +13,7 @@ import { readFile } from 'node:fs/promises';
 import { buildTimeline, channelAt, wheelAt } from '../../project-model-tour-20261221.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_PROCEDURAL, MADE_PARTS, MACHINE_COLOURS, chipsAt, CHIPS, MADE_FRAMES, CENTRE_HOLD, TAILSTOCK,
-  TOUR_STEEL, TOUR_STOCK, TOUR_PLATE, STEEL_PARTS, SHAFT_CHUCK, CHUCK_SIZES, turnedSurface, WELDED_SHAFTS,
+  TOUR_STEEL, TOUR_STOCK, TOUR_PLATE, STEEL_PARTS, SHAFT_CHUCK, CHUCK_SIZES, turnedSurface, WELDED_SHAFTS, MOUNT_PIECES,
 } from '../../project-model-tour-steering-20261221.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
@@ -32,6 +32,7 @@ const CUTS = ['made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage'];
 // wow-20261221: the validation beat closes the tour, after the rack mounts' weld.
 // wow-20261222: the machining beats' words stand in one piece of 4.3 s and nothing is hurried in or out (12.9, 12.25 and 12.6 s, were
 // 12.6, 11 and 11.4); the Design beats and the finale give the time back (Design 50.2 s, was 52.6), the tour 115.9 s.
+// steering-process-20261222: the machining beats staged again, each with a look at its machine at the start: 13.5, 12.55 and 14.1 s, the tour 118.3 s.
 test('Design is seven beats (goal, requirements, phasing and build removed); Fabrication starts at 50.2 s and ends on the validation', () => {
   assert.deepEqual(timeline.beats.map((item) => item.id), ['result', 'bends', 'ripple', 'fea', 'stress', 'fatigue', 'hardware',
     'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
@@ -39,8 +40,10 @@ test('Design is seven beats (goal, requirements, phasing and build removed); Fab
   assert.deepEqual(timeline.chapters.map((chapter) => [chapter.label, chapter.first, chapter.count]), [['Design', 0, 7], ['Fabrication', 7, 6]]);
   assert.equal(+timeline.beats[7].start.toFixed(6), 50.2);
   // (the opening and the finale are longer; the rack mounts' beat gives its way home to the finale: 8.1 s of its 10; the
-  // shaft beats end with their words, the hardware beat first puts the assembly together round the shaft)
-  assert.deepEqual(timeline.beats.map((item) => +item.duration.toFixed(6)), [10, 5.9, 6.4, 5.8, 5.6, 8.45, 8.05, 12.9, 12.25, 12.6, 10.2, 8.1, 9.65]);
+  // shaft beats end with their words, the hardware beat first puts the assembly together round the shaft.
+  // steering-process-20261222: the three machining beats restaged round the cut, each with a look at its machine first: 0.6, 0.3 and 1.1 s longer; the
+  // two weld beats show their pieces apart, pushed together and joined: 8.8 and 9.5 s, were 10.2 and 8.1, together as long as they were)
+  assert.deepEqual(timeline.beats.map((item) => +item.duration.toFixed(6)), [10, 5.9, 6.4, 5.8, 5.6, 8.45, 8.05, 13.5, 12.55, 14.1, 8.8, 9.5, 9.65]);
 });
 
 // (machining-20261216, the owner's third message: the long bar's far end supported) The lathe channel's operation k
@@ -153,8 +156,8 @@ test('Chips come only while a tool cuts (and for a chip\'s life after), fall und
   for (const item of timeline.beats) assert.equal(chips(item.holdTime, true).length, 0, `${item.id}: none at its dwell held still`);
   for (let t = beat('made-lathe-shaft').start; t < beat('made-lathe-cage').end; t += 0.37) assert.equal(chips(t, true).length, 0, `none as a still at ${t}`);
   // A chip falls: followed through its life, its height along the machine's up ends below where it began (a chip of
-  // the first outside pass).
-  const t0 = beat('made-lathe-shaft').start + 4.2, b0 = Math.floor(t0 * CHIPS.rate);
+  // the top end's drill; steering-process-20261222: the outside passes throw one long ribbon now, COIL, no short chips).
+  const t0 = beat('made-lathe-shaft').start + 7.2, b0 = Math.floor(t0 * CHIPS.rate);
   const sources = CHIPS.sources(channelsAt(b0 / CHIPS.rate));
   assert(sources.length, 'a cut at the sample time');
   const up = sources[0].up, heights = [];
@@ -176,8 +179,15 @@ test('The matte steel (round 3): the machined and welded parts and their stock, 
   const looks = STEERING_RIG.looks;
   // (stage 2, the weld agent: a fourth look, last, for the shafts on stage in the shaft's weld, WELDED_SHAFTS: the same
   // steel with the weld surface; was 3 looks)
-  assert.equal(looks.length, 4);
-  assert.deepEqual([...looks[3].parts], [...WELDED_SHAFTS]);
+  // (process-20261222: and then a look for each piece of the two welds, the same steel with its own finish until it is welded:
+  // the tube and its two splined ends, taken out of the fourth look, and the rack mount's three plates, checked below)
+  assert.equal(looks.length, 10);
+  const PIECES = ['mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_12'], plateNames = MOUNT_PIECES.map((piece) => piece.name), owned = looks.slice(4);
+  assert.deepEqual([...looks[3].parts], [...WELDED_SHAFTS].filter((name) => !PIECES.includes(name)));
+  assert.deepEqual(owned.map((look) => look.parts.length), [1, 1, 1, 1, 1, 1]);
+  assert.deepEqual(new Set(owned.flatMap((look) => look.parts)), new Set([...PIECES, ...plateNames]));
+  // believable steel, no colour coding: a grey tone between 0.65 and 1.2 of the steel's, its sawn edges at most 1.3
+  for (const look of owned) assert(look.weld && look.own && look.own.tone >= 0.65 && look.own.tone <= 1.2 && (look.own.cut ?? 1) <= 1.3 && look.own.depth <= 0.4 && look.own.unit === 0.006125, `${look.name}: its own finish`);
   assert(looks[3].weld && !looks[3].plate && looks[3].roughness === looks[0].roughness && looks[3].color === looks[0].color);
   // (round 4: the rack mounts, cut from plate, in their own look: the same steel with the plate's finish, TOUR_PLATE)
   const plates = ['mat_steel_part_16', 'mat_steel_part_17'];
@@ -185,7 +195,7 @@ test('The matte steel (round 3): the machined and welded parts and their stock, 
   // (steering-wow-20261221: and the lower shaft as it is milled, made-mill-body, in the stock's look with its cut marks)
   assert.deepEqual([...looks[1].parts], ['made-shaft-stock', 'made-cage-stock', 'made-mill-body']);
   assert.deepEqual([...looks[2].parts], plates);
-  assert.deepEqual(new Set(looks.flatMap((look) => look.parts)), new Set([...STEEL_PARTS, 'made-mill-stock', 'made-shaft-stock', 'made-cage-stock', 'made-mill-body']));
+  assert.deepEqual(new Set(looks.flatMap((look) => look.parts)), new Set([...STEEL_PARTS, 'made-mill-stock', 'made-shaft-stock', 'made-cage-stock', 'made-mill-body', ...plateNames]));
   // the plate's finish: soft patches and faint streaks, its mean the steel's; never more than 15 per cent lighter or
   // darker, 0.08 smoother or rougher, the streaks 3 per cent; only on the plate
   assert(TOUR_PLATE.mottle > 0 && TOUR_PLATE.mottle <= 0.15 && TOUR_PLATE.roughness >= 0 && TOUR_PLATE.roughness <= 0.08 && TOUR_PLATE.grain >= 0 && TOUR_PLATE.grain <= 0.03);
@@ -204,8 +214,9 @@ test('The matte steel (round 3): the machined and welded parts and their stock, 
     assert.equal(look.envMapIntensity, 1);
     assert.equal(look.color, TOUR_STEEL.color); assert.equal(look.roughness, TOUR_STEEL.roughness);
   }
-  // the bar darker and duller, its cut faces a little lighter, never smoother than roughness 0.5
-  assert(TOUR_STOCK.bar.tone < 1 && TOUR_STOCK.bar.roughness > 0 && TOUR_STOCK.cut.tone > 1 && TOUR_STOCK.cut.tone <= 1.08);
+  // the bar darker and duller, its cut faces lighter, never smoother than roughness 0.5
+  // (steering-process-20261222, its second round: lighter by up to 0.3, was 0.08: side by side on one bar the raw and the cut were hard to tell apart)
+  assert(TOUR_STOCK.bar.tone < 1 && TOUR_STOCK.bar.roughness > 0 && TOUR_STOCK.cut.tone > 1 && TOUR_STOCK.cut.tone <= 1.3);
   assert(TOUR_STEEL.roughness + TOUR_STOCK.cut.roughness >= 0.5, 'nothing shiny');
   assert(TOUR_STOCK.marks.depth > 0 && TOUR_STOCK.marks.depth <= 0.08);
   assert(!STEERING_RIG.channels.includes('gloss') && !('gloss' in STEERING_RIG), 'the earlier highlight is gone');
@@ -220,7 +231,11 @@ test('The matte steel (round 3): the machined and welded parts and their stock, 
   const cut = new Float32Array(stock.vertices * 2);
   stock.positions(poseAt(beat('made-lathe-shaft').start + 6), new Float32Array(stock.vertices * 3), { tourCut: { array: cut } });
   const fresh = Array.from({ length: stock.vertices }, (unused, i) => cut[2 * i]);
-  assert(fresh.includes(0) && fresh.includes(1) && fresh.every((v) => v === 0 || v === 1));
+  // (steering-process-20261222, its second round: and the diameter the first pass leaves, a little duller than the second's beside it)
+  const rough = Math.fround(0.62);
+  assert(fresh.includes(0) && fresh.includes(1) && fresh.includes(rough) && fresh.every((v) => v === 0 || v === 1 || v === rough));
+  assert.deepEqual(turnedSurface({ ...shaft, rough: 11 }, [44, 11], [0, 11]), { fresh: 0.62, across: 0 });
+  assert.deepEqual(turnedSurface({ ...shaft, rough: 11 }, [130, 9.525], [46, 9.525]), { fresh: 1, across: 0 });
 });
 
 test('The mill\'s camera frames its tool alone (as before the spindle was added), so the cut keeps its size in the frame', () => {
@@ -270,7 +285,8 @@ test('The shaft\'s lathe: a chuck more than twice the first one (the owner); the
   const first = CHUCK_SIZES.shaft('first'), second = CHUCK_SIZES.shaft('second');
   assert(first.R / (12.7 * 1.75) > 2.3 && first.R / (12.7 * 1.75) < 2.5);
   assert.equal(first.grip, 12.7); assert.equal(second.grip, 9.525); assert.equal(first.gripLength, 9); assert.equal(second.gripLength, 9);
-  assert.equal(first.front, -3); assert.equal(second.front, 118.5);
+  // (steering-process-20261222: the bar has no stub now, the first setup holds it by the collar turned off after the change of ends)
+  assert.equal(first.front, 11); assert.equal(second.front, 118.5);
   const cage = CHUCK_SIZES.cage('first');
   assert.equal(cage.R, 38.1 * 1.75); assert.equal(cage.L, 22); assert.equal(cage.grip, 38.1);
   // the saddles are machine parts, on the ways under the shaft's turning tools
@@ -281,6 +297,7 @@ test('The shaft\'s lathe: a chuck more than twice the first one (the owner); the
     for (let t = beat(name).start; t < beat(name).end; t += 0.1) {
       for (const source of CHIPS.sources(channelsAt(t))) { assert(source.keep, `${name} ${t}: a ${source.kind} source keeps clear of its chuck`); kept++; }
     }
-    assert(kept > 10, `${name}: ${kept} sources`);
+    // (steering-process-20261222: the shaft's outside passes throw their one ribbon, no short chips)
+    assert(kept > 6, `${name}: ${kept} sources`);
   }
 });

@@ -143,6 +143,14 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 .tour-explore:hover:not(:disabled) { color: #111315 !important; }
 .tour-explore:disabled { opacity: .45; }
 .case-tour .tour-controls button:focus-visible { outline: 2px solid #15232f; outline-offset: -4px; }
+/* (steering-process-20261222: a step's keyboard mark is a slim ring round its own piece of the line, not a box as tall as its
+   44 px button. No ring on a mouse click; but the browser shows the focus mark at the next key pressed after one, any key at all, a
+   screenshot's Shift or Print Screen included, so the mark itself has to be quiet. The button's own
+   outline stays, unseen, for forced colours, which draw it.) */
+.case-tour .tour-controls .tour-segment:focus-visible { z-index: 1; outline-color: transparent; }
+.tour-segment:focus-visible .tour-segment-bar { outline: 2px solid #15232f; outline-offset: 3px; border-radius: 1px; }
+.case-tour .tour-controls .tour-chapter:focus-visible { outline-offset: -8px; border-radius: 13px; }
+@media (forced-colors: active) { .tour-segment:focus-visible .tour-segment-bar { outline: none; } }
 
 /* ---- the steps as text: read by screen readers on the live tour, shown without it ---- */
 .case-tour .tour-beats { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

@@ -75,14 +75,15 @@ const REMOVED = ['goal', 'requirements', 'phasing', 'build'];
 // wow-20261221: the opening comes apart and closes before the first caption (result 10 s, was 6.2), and the validation
 // beat is the finale, after the rack mounts' weld: seven Design beats, six in Fabrication, at most 116 s.
 // wow-20261222: Design 50.2 s (was 52.6), the machining beats longer; every caption reads through in one piece again.
-test('Two chapters: seven Design beats in 50.2 s, then five making beats and the validation; at most 116 s; every caption at least 4.3 s and 0.18 s a word', () => {
+test('Two chapters: seven Design beats in 50.2 s, then five making beats and the validation; at most 118.5 s; every caption at least 4.3 s and 0.18 s a word', () => {
   assert.equal(TOUR_RELEASE, 'wow-20261221');
   assert.equal(STEERING_MODULE_TOUR, STEERING_TOUR, 'the module TOUR is the steering tour');
   assert.equal(TOUR_MODULES.steering, './project-model-tour-steering-20261221.js');
   assert.equal(timeline.beats.length, 13);
   assert.deepEqual(timeline.chapters.map((c) => [c.label, c.first, c.last]), [['Design', 0, 6], ['Fabrication', 7, 12]]);
   near(DESIGN_END, 50.2, 1e-9, 'the Design chapter');
-  assert(timeline.duration <= 116, `${timeline.duration} s in all`);
+  // (process-20261222: the two weld beats, staged again, take the 18.3 s they had before; the machining beats 39.75 s, were 37.75, for a look at each machine)
+  assert(timeline.duration <= 118.5, `${timeline.duration} s in all`);
   assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'bends', 'ripple', 'fea', 'stress', 'fatigue', 'hardware',
     'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
   assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Decisions', 'Analysis', 'Analysis', 'Analysis', 'Fatigue', 'Final hardware',
@@ -91,12 +92,12 @@ test('Two chapters: seven Design beats in 50.2 s, then five making beats and the
   for (const beat of timeline.beats) {
     // (the three machining beats give their words twice, with the whole machine and with the finished part, and the close views between
     // them have the whole stage. wow-20261222: one of the two windows is long enough to read them through by itself; for one round it was
-    // the two together, with 2.5 s at a stretch)
+    // the two together, with 2.5 s at a stretch. steering-process-20261222: once, beside the work, from the first cut to the finished part)
     const [a] = beat.caption, windows = captionWindows(beat).map((w) => w.map((t) => t - beat.start)), phone = captionWindows(beat, true), long = (list) => list.reduce((sum, [from, to]) => sum + to - from, 0);
     const wide = words(beat.title.text) + words(beat.line.text) + words(beat.evidence?.text), narrow = words((beat.phoneTitle || beat.title).text) + words((beat.phoneLine || beat.line).text) + words(beat.evidence?.text);
     for (const list of [windows, phone]) { const longest = Math.max(...list.map(([from, to]) => to - from)); assert(longest >= Math.max(4.3, 0.18 * Math.max(wide, narrow)) - 1e-9, `${beat.id}: caption ${longest} s for ${wide} words`); }
     assert(phone.length === 1, `${beat.id}: a phone's in one piece`);
-    assert.equal(windows.length, beat.id.startsWith('made-lathe') || beat.id.startsWith('made-mill') ? 2 : 1, beat.id);
+    assert.equal(windows.length, 1, beat.id);
     assert(windows.some(([from, to]) => beat.holdTime - beat.start > from + 0.6 && beat.holdTime - beat.start < to - 0.3), `${beat.id}: its hold shows the caption whole`);
     if (beat.leader) assert(beat.leaderIn >= (beat.travel ? beat.travel[1] : a), `${beat.id}: the leader waits for the camera`);
     // Words land late in the move, never at its start.
@@ -627,5 +628,6 @@ test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps t
   // (realism-20261217: and the two weld beats' torch channels, the torch on its way in and out)
   // (steering-wow-20261221: and how the machining beats' machines come, hold the work and go, and their spindles' turns; and
   // what each weld is held in, on its way in and out)
-  assert.deepEqual([...STEERING_TOUR.rig.channels], ['lathe', 'mill', 'cage', 'weld', 'mount', 'fatigue', 'mountTorch', 'weldTorch', 'weldStand', 'mountStand', 'latheSet', 'latheBar', 'latheTurns', 'millSet', 'millTool', 'cageSet', 'cageTurns', 'cageChange', 'apart', 'aside']);
+  // (steering-process-20261222: and when the machines' castings are left out, and the shaft's change of ends in the picture)
+  assert.deepEqual([...STEERING_TOUR.rig.channels], ['lathe', 'mill', 'cage', 'weld', 'mount', 'fatigue', 'mountTorch', 'weldTorch', 'weldStand', 'mountStand', 'latheSet', 'latheBar', 'latheTurns', 'millSet', 'millTool', 'cageSet', 'cageTurns', 'cageChange', 'apart', 'aside', 'workOnly', 'latheChange', 'recede', 'shown']);
 });

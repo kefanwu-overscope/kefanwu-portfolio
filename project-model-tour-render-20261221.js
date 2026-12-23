@@ -13,7 +13,7 @@
 // transform case-study.js gives the cover and its arrival drawing (data-tour-fit on the
 // stage). At s = 1 it is the source view itself.
 import * as THREE from 'three';
-import { tourReady, cameraAt, wheelAt, channelAt, lineWeight, overlayDraw, beatIndexAt, homeFit, fieldAt, rainbow, travelEase,
+import { tourReady, bodyOf, cameraAt, wheelAt, channelAt, lineWeight, overlayDraw, beatIndexAt, homeFit, fieldAt, rainbow, travelEase,
   viewState, stateView, blendState, trackAt, driftState, smoothSamples, sampleAt, explodeAt, explodeOffset, lightAt, LIGHT_BASE, cutTime } from './project-model-tour-20261221.js';
 
 const WORLD_ROTATION = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
@@ -230,12 +230,24 @@ const tourFill = (lo, hi, diffuse, from, to, near = '') => `
 // 0.5, was 0.3, so the tab's inner face beside the near bead, facing away from the card, is not so dark beside the plate;
 // the shaft's, ring mode, as before)
 const TOUR_FILL = tourFill('(uTourWeldShape.w < 0.0 ? 0.3 : 0.4)', '0.95', '0.8', '-0.6', '0.95', ' + tourNear'), BEAD_FILL = tourFill('mix(uTourBeadFill.x, 0.3, tourBeadToe)', 'mix(uTourBeadFill.y, 0.85, tourBeadToe)', 'mix(0.6, 0.9, tourBeadToe)', 'mix(0.0, -0.6, tourBeadToe)', 'mix(0.95, 0.9, tourBeadToe)');
-function weldSurface(material, uniforms) {
-  return addHook(material, 'tour-weld-surface', (shader) => {
+// process-20261222: a look with `own` is a piece still apart from what it is welded to (steering's plates, tube and splined ends). Its
+// weld field is read where the piece will sit (uTourWeldSeat: the seated part's place, so its grain and edges ride with it as it closes in).
+// uTourWeldOwn: how much of its own finish it shows (0 none: the look is then exactly the common one), how far the joint is shut (0 to 1:
+// the shade in its corner), how plain the open joint's line is, and how much a `ring` piece's teeth are shaded as the round they stand on
+// (weld.spin, 0 to 1: while it turns fast, so they do not flicker). own: { tone, cut (its cut edges' tone), depth (its grain's),
+// run (the way its grain lies, a unit in the part's own frame), face (a plate's face; without it the piece is round, run its axis or, with
+// `ring`, round it), at (a point on a round one's axis) }.
+function weldSurface(material, uniforms, own = null) {
+  return addHook(material, own ? 'tour-weld-surface-seated' : 'tour-weld-surface', (shader) => {
     Object.assign(shader.uniforms, uniforms);
+    if (own) {
+      Object.assign(shader.uniforms, { uTourOwn: { value: new THREE.Vector4(own.tone, own.cut ?? own.tone, own.depth, own.ring ? 1 : 0) }, uTourOwnRun: { value: new THREE.Vector3(...own.run) },
+        uTourOwnFace: { value: new THREE.Vector3(...(own.face || [0, 0, 0])) }, uTourOwnAt: { value: new THREE.Vector3(...(own.at || [0, 0, 0])) }, uTourOwnMm: { value: 1 / own.unit } });
+      shader.vertexShader = shader.vertexShader.replace('void main() {', 'uniform mat4 uTourWeldSeat;\nuniform float uTourOwnMm;\nvarying vec3 vTourOwn;\nvarying vec3 vTourOwnN;\nvoid main() {\n\tvTourOwn = position * uTourOwnMm;\n\tvTourOwnN = normal;');
+    }
     shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec3 vTourWeldWorld;\nvoid main() {')
-      .replace('#include <project_vertex>', '#include <project_vertex>\n\tvTourWeldWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    shader.fragmentShader = shader.fragmentShader.replace('void main() {', `#define TOUR_ARC_SOFT
+      .replace('#include <project_vertex>', `#include <project_vertex>\n\tvTourWeldWorld = (${own ? 'uTourWeldSeat' : 'modelMatrix'} * vec4(transformed, 1.0)).xyz;`);
+    shader.fragmentShader = shader.fragmentShader.replace('void main() {', `${own ? '#define TOUR_SEATED\n' : ''}#define TOUR_ARC_SOFT
 ${ARC_UNIFORMS}${ARC_DIRECT}
 #ifndef TOUR_WELD_ON
 #define TOUR_WELD_ON
@@ -252,11 +264,25 @@ uniform vec4 uTourWeldRing;
 uniform float uTourWeldAge[34];
 uniform vec4 uTourWeldLut[32];
 varying vec3 vTourWeldWorld;
+#ifdef TOUR_SEATED
+uniform mat4 modelMatrix;
+uniform mat4 uTourWeldSeat;
+uniform vec4 uTourWeldOwn;
+uniform vec4 uTourOwn;
+uniform vec3 uTourOwnRun;
+uniform vec3 uTourOwnFace;
+uniform vec3 uTourOwnAt;
+varying vec3 vTourOwn;
+varying vec3 vTourOwnN;
+#endif
 ${HOT_COLOUR}float tourWeldHash(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float tourWeldNoise(vec2 p) {
 	vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
 	return mix(mix(tourWeldHash(i), tourWeldHash(i + vec2(1.0, 0.0)), u.x), mix(tourWeldHash(i + vec2(0.0, 1.0)), tourWeldHash(i + vec2(1.0, 1.0)), u.x), u.y);
 }
+// (a line of half width h, d from its middle, as a screen's pixel p wide sees it; and how far, mm, one pixel goes along a direction)
+float tourHair(float d, float h, float p) { p = max(p, 1e-4); return (clamp(d + 0.5 * p, -h, h) - clamp(d - 0.5 * p, -h, h)) / p; }
+#define tourSpan(way) (0.85 * uTourArcScale * (abs(dot(tourPixX, way)) + abs(dot(tourPixY, way))))
 float tourWeldAgeAt(int k, float x, float front) {
 	if (x > front + 1e-4 || front <= 0.0) return -1.0;
 	float f = clamp(x, 0.0, 1.0) * 16.0;
@@ -269,12 +295,12 @@ float tourWeldAgeAt(int k, float x, float front) {
 }
 void main() {`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-	float tourWeldTint = 0.0, tourWeldHeat = 0.0, tourWeldAo = 1.0;
+	float tourWeldTint = 0.0, tourWeldHeat = 0.0, tourWeldAo = 1.0, tourOpen = 0.0;
 	vec3 tourWeldColour = vec3(1.0), tourLean = vec3(0.0), tourNear = vec3(0.0);
 	if (uTourWeldOn > 0.0) {
 		// (the face's own normal, from the screen derivatives: faces end-on to a seam, the plate's cut end, show its tint
 		// as rings round the corner; they take it at half strength)
-		vec3 tourWeldN = normalize(cross(dFdx(vTourWeldWorld), dFdy(vTourWeldWorld)));
+		vec3 tourPixX = dFdx(vTourWeldWorld), tourPixY = dFdy(vTourWeldWorld), tourWeldN = normalize(cross(tourPixX, tourPixY));
 		// (the fix round: the near card's offset, a card of light about 70 mm off; the steel's fine grain, along the plate's rolling and round the
 		// shaft as it was turned, in the light alone; and, below, the plates' edges eased over a few tenths of a millimetre in the light)
 		{
@@ -334,7 +360,13 @@ void main() {`)
 						if (w > 0.0 && u < 0.1) tourLean += uTourWeldGap[k] * ease * max(0.0, 1.0 + u / R);
 						tourLean -= uTourWeldDown[k] * ease * max(0.0, 1.0 - (w + uTourWeldRing.y) / R) * step(0.0, u + uTourWeldRing.y);
 						tourLean -= uTourWeldGap[k] * ease * max(0.0, 1.0 - (u + uTourWeldRing.y) / R);
-					} else tourLean += uTourWeldT[k] * ease * (max(0.0, 1.0 - max(0.0, e1) / R) - max(0.0, 1.0 - max(0.0, e0) / R));
+					} else {
+						#ifdef TOUR_SEATED
+						// (a piece that runs on past the joint's ends has no edge there)
+						ease *= 1.0 - uTourWeldOwn.x * max(step(min(e0, e1), -0.3), step(0.1, w));
+						#endif
+						tourLean += uTourWeldT[k] * ease * (max(0.0, 1.0 - max(0.0, e1) / R) - max(0.0, 1.0 - max(0.0, e0) / R));
+					}
 				}
 				if (over > 12.0 || u > 24.0 || w > 24.0 || u < -8.0 || w < -8.0) continue;
 				r = length(vec2(u, w) - 0.8) + 0.65 * max(0.0, -u) + 0.65 * max(0.0, -w);
@@ -347,6 +379,38 @@ void main() {`)
 				tourWeldDir = uTourWeldT[k];
 			}
 			float front = k == 0 ? uTourWeldFront.x : uTourWeldFront.y;
+			#ifdef TOUR_SEATED
+			// (the open joint, until the pool has gone by: a hairline where the two pieces meet, as wide as it is and no wider than the screen can show,
+			// in the shade they throw on each other, their broken edges leaning into it; the ends and the outside, which no bead covers, keep a
+			// faint one until the pieces' own finishes are gone. A ring's joint has no hairline: its groove is its own steel, shaded down to the root, and
+			// the end face round it goes into one even shade from its rim: near black at the insert, it read as rings within rings)
+			{
+				float ahead = 1.0 - smoothstep(-0.012, 0.012, front * 1.03 - 0.013 - clamp(xs, 0.0, 1.0));
+				if (uTourWeldShape.w < 0.0) {
+					float ga = dot(rel, uTourWeldT[k]) * uTourArcScale, gr = length(rel - dot(rel, uTourWeldT[k]) * uTourWeldT[k]) * uTourArcScale, deep = uTourWeldRing.w - gr;
+					// (the bead begins thin: its first millimetres leave the groove open, until the pool comes round over them)
+					ahead = max(ahead, (1.0 - smoothstep(0.012, 0.05, xs)) * (1.0 - smoothstep(-0.012, 0.012, front * 1.03 - 0.013 - xs + 1.0 / uTourWeldShape.w)));
+					bool face = abs(dot(tourWeldN, uTourWeldT[k])) > 0.9 && ga < 0.2;
+					float open = 1.0 - smoothstep(uTourWeldRing.z - 0.6, uTourWeldRing.z, ga);
+					if (face) tourOpen = max(tourOpen, ahead * 0.38 * smoothstep(0.0, 1.9, deep));
+					else if (ga > -0.2 && open > 0.0) {
+						tourOpen = max(tourOpen, ahead * open * (0.48 * smoothstep(0.0, 1.6, deep) + 0.18 * exp(-max(ga, 0.0) / 0.8) * smoothstep(0.0, 0.8, deep)));
+					}
+				} else {
+					float gu = dot(rel, uTourWeldGap[k]) * uTourArcScale, gw = dot(rel, uTourWeldDown[k]) * uTourArcScale;
+					bool inner = gu > -0.08;
+					if (inner ? gw > -0.08 : gu > -uTourWeldRing.y - 0.4) {
+						float pu = tourSpan(uTourWeldGap[k]), pw = tourSpan(uTourWeldDown[k]), past = over - uTourWeldRing.x;
+						float d = inner ? max(gu, gw) : gw, p = inner && gu > gw ? pu : pw;
+						float hair = tourHair(d, 0.08, p) * (1.0 - smoothstep(0.02, 0.04 + tourSpan(uTourWeldT[k]), past));
+						float shade = (inner ? 0.46 * exp(-max(d, 0.0) / 1.0) : 0.18 * exp(-abs(d) / 0.5)) * exp(-max(0.0, past) / 0.5);
+						float still = inner ? ahead : max(ahead, 0.55 * uTourWeldOwn.x);
+						tourOpen = max(tourOpen, still * (1.0 - (1.0 - shade) * (1.0 - 0.66 * hair)));
+						if (!inner) tourLean += uTourWeldDown[k] * (gw < 0.0 ? 1.0 : -1.0) * 0.55 * still * uTourWeldOwn.z * (1.0 - smoothstep(0.08, 0.28, abs(gw))) * smoothstep(0.5, 1.6, 0.28 / max(pw, 1e-5)) * step(past, 0.04);
+					}
+				}
+			}
+			#endif
 			float age = tourWeldAgeAt(k, xs, front);
 			// (ahead of the pool the steel is not yet welded but warms within a millimetre or two of it: the heat runs on
 			// past the front and fades, so there is no edge across the plate where the arc is)
@@ -385,9 +449,38 @@ void main() {`)
 			tourWeldHeat = max(tourWeldHeat, 0.17 * exp(-max(0.0, (front - xh) * uTourWeldShape.z - 3.0) / 3.5) * (uTourWeldShape.w < 0.0 ? smoothstep(1.2, 4.0, xh * uTourWeldShape.z) : smoothstep(1.5, 5.0, xh * uTourWeldShape.z)) * smoothstep(0.0, 3.2, (front - xh) * uTourWeldShape.z - 0.5 * tourToe) * (0.4 * exp(-ah / 0.2) + 0.6 * pow(1.0 - smoothstep(0.0, uTourWeldCool.x, ah), 1.2)) * exp(-tourToe * tourToe / 0.16));
 		}
 		tourWeldTint *= uTourWeldOn; tourWeldHeat *= uTourWeldOn; tourWeldAo = mix(1.0, tourWeldAo, uTourWeldOn);
+		#ifdef TOUR_SEATED
+		tourWeldAo = mix(1.0, tourWeldAo, uTourWeldOwn.y);
+		if (uTourWeldOwn.x > 0.0) {
+			vec3 q = vTourOwn - uTourOwnAt;
+			vec2 lay; float cut = 0.0;
+			if (dot(uTourOwnFace, uTourOwnFace) > 0.0) {
+				vec3 side = cross(uTourOwnFace, uTourOwnRun);
+				cut = 1.0 - smoothstep(0.6, 0.85, abs(dot(normalize(vTourOwnN), uTourOwnFace)));
+				vec2 flatLay = vec2(dot(q, uTourOwnRun), dot(q, side)), cutLay = vec2(dot(q, uTourOwnFace), dot(q, uTourOwnRun) + dot(q, side));
+				lay = mix(flatLay, cutLay, step(0.5, cut));
+			} else {
+				vec3 e1 = normalize(cross(uTourOwnRun, vec3(0.31, 0.93, 0.12))), e2 = cross(uTourOwnRun, e1);
+				vec2 round = vec2(dot(q, uTourOwnRun), 8.0 * atan(dot(q, e2), dot(q, e1)));
+				lay = uTourOwn.w > 0.5 ? round.yx : round;
+			}
+			float away = 1.0 - smoothstep(0.35, 0.9, fwidth(lay.y) * 2.6);
+			float streak = 0.55 * tourWeldNoise(vec2(lay.x * 0.05, lay.y * 2.6)) + 0.45 * tourWeldNoise(vec2(lay.x * 0.11 + 5.0, lay.y * 1.1 + 9.0)) - 0.5;
+			diffuseColor.rgb *= 1.0 + uTourWeldOwn.x * (mix(uTourOwn.x, uTourOwn.y, cut) * (1.0 + uTourOwn.z * streak * mix(0.35, 1.0, away)) - 1.0);
+		}
+		diffuseColor.rgb *= 1.0 - tourOpen * uTourWeldOwn.z;
+		#endif
 		diffuseColor.rgb *= mix(vec3(1.0), tourWeldColour, clamp(tourWeldTint, 0.0, 1.0)) * mix(vec3(1.0), vec3(0.5, 0.2, 0.14), smoothstep(0.0, 0.1, tourWeldHeat)) * (1.0 - 0.8 * smoothstep(0.04, 0.24, tourWeldHeat));
 	}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+	#ifdef TOUR_SEATED
+	tourLean = mat3(modelMatrix) * (inverse(mat3(uTourWeldSeat)) * tourLean);
+	if (uTourOwn.w > 0.5 && uTourWeldOwn.w > 0.0) {
+		vec3 q = vTourOwn - uTourOwnAt;
+		vec3 out1 = normalize(mat3(viewMatrix) * (mat3(modelMatrix) * (q - uTourOwnRun * dot(q, uTourOwnRun))));
+		normal = normalize(mix(normal, out1, uTourWeldOwn.w * (1.0 - smoothstep(0.3, 0.6, abs(dot(normalize(vTourOwnN), uTourOwnRun))))));
+	}
+	#endif
 	if (uTourWeldOn > 0.0) normal = normalize(normal + (viewMatrix * vec4(tourLean, 0.0)).xyz * uTourWeldOn);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 	totalEmissiveRadiance += tourHot(tourWeldHeat) * 2.0;`)
@@ -548,6 +641,7 @@ const weldUniformsOf = (uniforms, kind) => (uniforms?.weldSets && kind === 'weld
 const weldUniformSet = () => ({ uTourWeldOn: { value: 0 }, uTourWeldA: { value: [new THREE.Vector3(), new THREE.Vector3()] }, uTourWeldT: { value: [new THREE.Vector3(), new THREE.Vector3()] },
   uTourWeldGap: { value: [new THREE.Vector3(), new THREE.Vector3()] }, uTourWeldDown: { value: [new THREE.Vector3(), new THREE.Vector3()] },
   uTourWeldFront: { value: new THREE.Vector2() }, uTourWeldShape: { value: new THREE.Vector4(10, 7, 1, 1) }, uTourWeldCool: { value: new THREE.Vector4(0.45, 0.1, 0.62, 0.022) }, uTourWeldRing: { value: new THREE.Vector4() },
+  uTourWeldSeat: { value: new THREE.Matrix4() }, uTourWeldOwn: { value: new THREE.Vector4(0, 1, 0, 0) },
   uTourWeldAge: { value: new Float32Array(34).fill(-1) }, uTourWeldLut: { value: new Float32Array(128) },
   // (correction round: the bead's ripples' contrast, 1 full; less while the shaft turns under the torch, beadScale)
   uTourBeadCrawl: { value: 1 } });
@@ -742,14 +836,24 @@ void main() {`)
 // (steering-wow-20261221, the fix round: marks.pitch is the feed's own; each groove takes a depth of its own, and so do the
 // runs of two, four, eight and sixteen of them, each weaker than the one before, so at any distance the finest marks to be
 // seen are a few pixels apart and uneven, as a turned face is, and the light breaks along them)
-function stockTone(material, stock) {
+// (steering-process-20261222: its numbers are shared by every program made of the look, in `live`, and go back to the plain steel's as
+// far as stock.settle(channels) says, 0 to 1: settleStock; the shadows lying on it come up with it, `shade`, on a stock that takes any)
+function settleStock({ stock, tone, rough, marks, shade }, k = 0) {
+  shade.value = stock.settle ? k : 1;
+  tone.set(stock.bar.tone, stock.cut.tone).lerp({ x: 1, y: 1 }, k); rough.set(stock.bar.roughness, stock.cut.roughness).multiplyScalar(1 - k);
+  marks.set(stock.marks.pitch, stock.marks.depth * (1 - k), .05 * (1 - k)); // (their pitch, how dark, how far they tilt the face)
+}
+function stockTone(material, stock, live = []) {
+  const look = { stock, tone: new THREE.Vector2(), rough: new THREE.Vector2(), marks: new THREE.Vector3(), shade: { value: 1 } };
+  settleStock(look); live.push(look);
   return addHook(material, 'tour-stock', (shader) => {
-    shader.uniforms.uTourTone = { value: new THREE.Vector2(stock.bar.tone, stock.cut.tone) };
-    shader.uniforms.uTourRough = { value: new THREE.Vector2(stock.bar.roughness, stock.cut.roughness) };
-    shader.uniforms.uTourMarks = { value: new THREE.Vector2(stock.marks.pitch, stock.marks.depth) };
+    shader.uniforms.uTourTone = { value: look.tone };
+    shader.uniforms.uTourRough = { value: look.rough };
+    shader.uniforms.uTourMarks = { value: look.marks };
+    shader.uniforms.uTourShade = look.shade;
     shader.vertexShader = shader.vertexShader.replace('void main() {', 'attribute vec2 tourCut;\nvarying vec2 vTourCut;\nvoid main() {')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvTourCut = tourCut;');
-    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec2 uTourTone;\nuniform vec2 uTourRough;\nuniform vec2 uTourMarks;\nvarying vec2 vTourCut;\n' + `float tourChance(float n) { return fract(sin(mod(n, 4096.0) * 12.9898) * 43758.5453); }
+    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec2 uTourTone;\nuniform vec2 uTourRough;\nuniform vec3 uTourMarks;\nuniform float uTourShade;\nvarying vec2 vTourCut;\n' + `float tourChance(float n) { return fract(sin(mod(n, 4096.0) * 12.9898) * 43758.5453); }
 // (x: the depth there, 0 to 1; y: how steeply it changes along the feed)
 vec2 tourFeed(float at, float pixel) {
 	float sum = 0.0, slope = 0.0, all = 0.0, weight = 1.0, pitch = uTourMarks.x;
@@ -761,13 +865,14 @@ vec2 tourFeed(float at, float pixel) {
 }
 ` + 'void main() {')
       .replace('#include <color_fragment>', `#include <color_fragment>
-	float tourFresh = step(0.5, vTourCut.x);
+	float tourFresh = step(0.25, vTourCut.x);
 	vec2 tourMarks = tourFeed(vTourCut.y, fwidth(vTourCut.y));
-	diffuseColor.rgb *= mix(uTourTone.x, uTourTone.y, tourFresh) * (1.0 - uTourMarks.y * tourFresh * tourMarks.x);`)
+	diffuseColor.rgb *= mix(uTourTone.x, uTourTone.y, vTourCut.x) * (1.0 - uTourMarks.y * tourFresh * tourMarks.x);`)
+      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= (\( directLight\.visible && receiveShadow \) \? get(?:Point)?Shadow\([^;]*: 1\.0);/g, 'directLight.color *= mix( 1.0, $1, uTourShade );'))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\troughnessFactor = clamp(roughnessFactor + mix(uTourRough.x, uTourRough.y, tourFresh), 0.04, 1.0);')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 	vec3 tourAcross = dFdx(vViewPosition) * dFdx(vTourCut.y) + dFdy(vViewPosition) * dFdy(vTourCut.y);
-	if (tourFresh > 0.5 && dot(tourAcross, tourAcross) > 0.0) normal = normalize(normal + normalize(tourAcross) * tourMarks.y * 0.05);`);
+	if (tourFresh > 0.5 && dot(tourAcross, tourAcross) > 0.0) normal = normalize(normal + normalize(tourAcross) * tourMarks.y * uTourMarks.z);`);
   });
 }
 
@@ -876,6 +981,19 @@ function readModel(nodes, manifest, tour, arcUniforms = null, { defer = false } 
       geometry.computeVertexNormals();
       // (machining-20261216: a part built round its tool frames the tool alone, its first `frame` vertices)
       samples = sampleOf(built.position, built.frame ?? built.position.length / 3);
+    } else if (spec.body) {
+      // (process-20261222: one closed body of one of the model's own parts, its surface as it is there (bodyOf): steering's bracket plates)
+      const whole = nodes[manifest.nodes.findIndex((node) => node.name === spec.body.of)].geometry, at = whole.attributes.position, corners = new Float32Array(at.count * 3);
+      for (let i = 0; i < at.count; i++) { corners[3 * i] = at.getX(i); corners[3 * i + 1] = at.getY(i); corners[3 * i + 2] = at.getZ(i); }
+      const body = bodyOf(corners, whole.index ? whole.index.array : Uint32Array.from({ length: at.count }, (unused, i) => i), spec.body.near);
+      for (const [name, from] of Object.entries(whole.attributes)) {
+        const array = new from.array.constructor(body.vertices.length * from.itemSize);
+        body.vertices.forEach((v, i) => { for (let c = 0; c < from.itemSize; c++) array[i * from.itemSize + c] = from.array[from.isInterleavedBufferAttribute ? v * from.data.stride + from.offset + c : v * from.itemSize + c]; });
+        geometry.setAttribute(name, new THREE.BufferAttribute(array, from.itemSize, from.normalized));
+      }
+      geometry.setIndex(new THREE.BufferAttribute(Uint32Array.from(body.index), 1));
+      const own = Float32Array.from(body.vertices.flatMap((v) => [corners[3 * v], corners[3 * v + 1], corners[3 * v + 2]]));
+      samples = sampleOf(own, own.length / 3);
     } else {
       const attribute = new THREE.BufferAttribute(new Float32Array(spec.vertices * 3), 3);
       attribute.setUsage(THREE.DynamicDrawUsage);
@@ -946,7 +1064,7 @@ function readModel(nodes, manifest, tour, arcUniforms = null, { defer = false } 
   // without it: the weld surface adds nothing while no weld field is on, and none is before the Fabrication chapter,
   // which waits for the deferred work.)
   let weldsGiven = !defer;
-  const lateWelds = [], weldSwaps = [];
+  const lateWelds = [], weldSwaps = [], stockLooks = [];
   const makeLook = (look, source, weld) => {
     const material = hookedCopy(source);
     // (the colour linear, as the model's own colours are: one grey value or a triple; or a CSS colour)
@@ -958,12 +1076,12 @@ function readModel(nodes, manifest, tour, arcUniforms = null, { defer = false } 
     if ('clearcoat' in material) material.clearcoat = 0;
     if ('sheen' in material) material.sheen = 0;
     if (material.emissive) material.emissive.setRGB(0, 0, 0);
-    if (look.stock) stockTone(material, look.stock);
+    if (look.stock) stockTone(material, look.stock, stockLooks);
     // (stage 2: a look's `weld` names its field's kind, true for the mount's)
     const weldSet = weldUniformsOf(arcUniforms, look.weld);
     if (look.plate) plateFinish(material, look.plate, weldSet);
     // (realism-20261217: and a plate that is welded in the tour, its heat tint, glow, corners and the arc's light)
-    if (weld && look.weld && arcUniforms) weldSurface(material, weldSet);
+    if (weld && look.weld && arcUniforms) weldSurface(material, weldSet, look.own);
     material.name = `${source.name} (tour: ${look.name})`;
     material.userData.tourLook = look.name;
     return material;
@@ -996,7 +1114,7 @@ function readModel(nodes, manifest, tour, arcUniforms = null, { defer = false } 
   // (realism-20261217: the parts' deferred bakes, done in slices between frames or at once when a part is first shown,
   // each writing into its own attributes: bakeParts and applyPose below)
   for (const entry of bakes) byName.get(entry.name).bake = entry;
-  const model = { rig, parts, byName, groupOf, created, unlined: unlinedOf(), bakes, pending, weldSwaps,
+  const model = { rig, parts, byName, groupOf, created, unlined: unlinedOf(), bakes, pending, weldSwaps, stockLooks,
     // (merge round) the welded looks given to their parts (once compiled: runDeferred)
     swapWelds() { for (const [part, interim, welded] of weldSwaps.splice(0)) if (part.object.material === interim) part.object.material = welded; },
     // (merge round) the deferred parts, for about ms (Infinity: all): true when every one is built, its looks given
@@ -1585,9 +1703,9 @@ export async function createTourDirector({ host, viewport, canvas }) {
   // leaves it). The 'mount' set is the shared one above, so a material asking for no kind gets the mount's, as before.
   // Not enumerable, so spreading the uniforms into a shader leaves it out.)
   Object.defineProperty(arcUniforms, 'weldSets', { value: { mount: arcUniforms, weld: { ...arcUniforms, ...weldUniformSet() } } });
-  const weldPoint = new THREE.Vector3(), weldNormal = new THREE.Matrix3();
+  const weldPoint = new THREE.Vector3(), weldNormal = new THREE.Matrix3(), weldTurn = new THREE.Quaternion(), weldOne = new THREE.Vector3(1, 1, 1);
   function setWeldField(set, weld, world) {
-    if (!weld) { set.uTourWeldOn.value = 0; set.uTourBeadCrawl.value = 1; return; }
+    if (!weld) { set.uTourWeldOn.value = 0; set.uTourBeadCrawl.value = 1; set.uTourWeldOwn.value.set(0, 1, 0, 0); return; } // (process-20261222: and no piece's own finish or calmed teeth: they stayed on the shaft at frame 0)
     weld.seams.forEach((seam, k) => {
       set.uTourWeldA.value[k].fromArray(seam.from).applyMatrix4(world);
       weldPoint.fromArray(seam.to).applyMatrix4(world);
@@ -1596,6 +1714,10 @@ export async function createTourDirector({ host, viewport, canvas }) {
       set.uTourWeldDown.value[k].fromArray(seam.down).applyMatrix3(weldNormal).normalize();
     });
     set.uTourWeldOn.value = weld.on;
+    // (process-20261222: the pieces still apart: where they sit, seat { position, quaternion }, and their own finish, own [amount, shut, open])
+    weldPoint.fromArray(weld.seat?.position || [0, 0, 0]); weldTurn.fromArray(weld.seat?.quaternion || [0, 0, 0, 1]);
+    set.uTourWeldSeat.value.compose(weldPoint, weldTurn, weldOne).premultiply(world);
+    set.uTourWeldOwn.value.set(...(weld.own || [0, 1, 0]), weld.spin || 0);
     set.uTourWeldFront.value.set(weld.front[0], weld.front[1]);
     set.uTourWeldAge.value.set(weld.ages);
     set.uTourWeldLut.value.set(weld.lut);
@@ -2057,6 +2179,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
         }
       }
     }
+    for (const look of model.stockLooks) if (look.stock.settle) settleStock(look, look.stock.settle(pose.channels || {}));
     // machining-20261216: the TIG arc's light (steering's weld beats): its place carried into the world with the
     // model, its strength (0 when the torch is not welding), colour and reach in millimetres.
     const arc = pose.arc;
@@ -2103,7 +2226,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
         arcUniforms.uTourPoolStrength.value = poolLight.strength;
         arcUniforms.uTourPoolShape.value.set(poolLight.radius, poolLight.reach);
       }
-    } else { arcUniforms.uTourArcMode.value = 0; arcUniforms.uTourArcDim.value = 0; for (const set of Object.values(arcUniforms.weldSets)) { set.uTourWeldOn.value = 0; set.uTourBeadCrawl.value = 1; } }
+    } else { arcUniforms.uTourArcMode.value = 0; arcUniforms.uTourArcDim.value = 0; for (const set of Object.values(arcUniforms.weldSets)) setWeldField(set, null); }
     lastMotionKey = pose.motionKey || '';
     const poseKey = (pose.key || '') + (pose.exploded ? `|${pose.exploded.key}` : '') + (assets?.live.size ? `|${assets.live.size}` : '');
     if ((wheel !== lastWheel || poseKey !== lastPoseKey) && renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
@@ -2561,7 +2684,10 @@ export async function createTourDirector({ host, viewport, canvas }) {
         } catch { /* not laid out yet */ }
         drafting.style.setProperty('--travel', String(f));
         for (const node of [pool.get('tick-fixed'), pool.get('tick-riding'), label]) node.style.opacity = f.toFixed(3);
-      } else if (item.kind === 'torque') paintTorque(camera, item, f);
+      } else if (item.kind === 'size') paintSize(camera, item, f, pose);
+      else if (item.kind === 'outline') paintOutline(camera, item, f, pose);
+      else if (item.kind === 'edge') { if (item.top !== false) paintEdge(f); if (item.foot) paintEdge(f, true); }
+      else if (item.kind === 'torque') paintTorque(camera, item, f);
       else if (item.kind === 'fixture') paintFixture(camera, item, f, beat);
       else if (item.kind === 'legend') paintLegend(item, f, beat);
       else if (item.kind === 'ripple') paintRipple(item, f, state, beat);
@@ -2575,6 +2701,83 @@ export async function createTourDirector({ host, viewport, canvas }) {
     // page composites exactly as it did before the beat: frame 0 at the end is frame 0 at the start.
     if (plot.canvas && !plot.used) { plot.canvas.style.opacity = '0'; plot.canvas.style.display = 'none'; }
     plot.used = false;
+  }
+
+  // steering-process-20261222: the stage's top edge let go softly into the white above it, under the page's title, while a machine or its
+  // spindle runs out through it: the stage's own white from nothing to whole over its top 44 px (30 on a phone), under every mark.
+  // (its third round: with foot: true its bottom edge too, over the timeline, where a machine's table or bed is cut off by the stage's end; top: false,
+  // its bottom edge alone)
+  // (its last round: a picture of that white, as the legend's ramp is: painted as a gradient, the bands stopped two frames for about 75 ms each as they first came in)
+  let edgePictures = null;
+  function edgePicture(foot) {
+    if (!edgePictures) {
+      const canvas = document.createElement('canvas'), n = 180, pen = (canvas.width = 1, canvas.height = n, canvas.getContext('2d', { willReadFrequently: true })), stops = [[0, 1], [.2, .9], [.5, .5], [.8, .1], [1, 0]];
+      edgePictures = [false, true].map((up) => {
+        const column = pen.createImageData(1, n);
+        for (let i = 0; i < n; i++) {
+          const at = up ? 1 - (i + .5) / n : (i + .5) / n, k = stops.findIndex(([x]) => x >= at), [[x0, a0], [x1, a1]] = [stops[k - 1], stops[k]];
+          column.data.fill(255, 4 * i, 4 * i + 3); column.data[4 * i + 3] = Math.round(255 * (a0 + (a1 - a0) * (at - x0) / (x1 - x0)));
+        }
+        pen.putImageData(column, 0, 0);
+        return canvas.toDataURL('image/png');
+      });
+    }
+    return edgePictures[foot ? 1 : 0];
+  }
+  function paintEdge(f, foot = false) {
+    const name = foot ? 'edge-foot' : 'edge', tall = (tour.phone() ? 30 : 44) + 1, fresh = !pool.has(name), band = element(name, 'image', 'tour-edge');
+    if (fresh) { band.setAttribute('preserveAspectRatio', 'none'); band.setAttribute('href', edgePicture(foot)); drafting.prepend(band); }
+    for (const [key, value] of Object.entries({ x: 0, y: foot ? layout.height + 1 - tall : -1, width: layout.width, height: tall })) band.setAttribute(key, value);
+    band.style.opacity = f.toFixed(3);
+  }
+
+  // steering-process-20261222 (second round): a round part's outline drawn in the raw stock it will be cut from, a fine white line on a thin
+  // dark casing: its two sides along its axis and its rings, geometry.outline(item.at, pose) = { e1, e2, front, from, profile, rings };
+  // it comes down from the finished part (`from`) as it is drawn on, and stays. A cut surface is as light as the line: it goes as it is reached.
+  function paintOutline(camera, item, f, pose) {
+    const { e1, e2, front, from, stays, profile, rings } = data.geometry.outline(item.at, pose), fall = stays ? 1 : Math.max(0, (f - .35) / .65), down = 1 - fall * fall * (3 - 2 * fall);
+    const at = (centre, a, b) => project(camera, centre.map((v, k) => v + a[k] * b + from[k] * down));
+    // (across the part on the screen: the long way of a ring there, as paintSize has it; `near`: across it toward the viewer)
+    const across = ({ centre, radius }) => {
+      const o = at(centre, e1, 0), [p, q] = [e1, e2].map((e) => { const x = at(centre, e, radius); return { x: x.x - o.x, y: x.y - o.y }; });
+      const turn = .5 * Math.atan2(2 * (p.x * q.x + p.y * q.y), p.x * p.x + p.y * p.y - q.x * q.x - q.y * q.y), c = Math.cos(turn), s = Math.sin(turn);
+      const n = e1.map((v, k) => v * c + e2[k] * s), near = e1.map((v, k) => e2[k] * c - v * s), sign = near.reduce((sum, v, k) => sum + v * front[k], 0) < 0 ? -1 : 1;
+      return [n, near.map((v) => v * sign)];
+    };
+    const sides = [1, -1].map((side) => profile.map((station) => at(station.centre, across(station)[0], side * station.radius)));
+    const paths = [...sides, ...rings.map((ring) => { const [n, near] = across(ring), whole = ring.whole * 2 * Math.PI; return Array.from({ length: 41 }, (unused, k) => { const a = whole * k / 40; return at(ring.centre, n.map((v, i) => v * Math.cos(a) + near[i] * Math.sin(a)), ring.radius); }); })];
+    const d = paths.map((points) => pathOf(partial(points, stays ? 1 : Math.min(1, f / .35)))).join('');
+    const casing = element(`outline-${item.at}-casing`, 'path', 'tour-dimension'), line = element(`outline-${item.at}`, 'path', 'tour-dimension');
+    casing.setAttribute('d', d); casing.style.cssText = `stroke:#3a4046;stroke-width:3.4px;opacity:${stays ? .55 * f : .55}`;
+    line.setAttribute('d', d); line.style.cssText = `stroke:#fff;stroke-width:1.6px;opacity:${stays ? f : 1}`;
+  }
+
+  // steering-process-20261222: a round part's diameter as a drawing marks it, at a station along it: two arrows from outside onto its
+  // two outlines, square to it on the screen, its number beyond the upper one (or inside a hole: one line from side to side, a
+  // head at each). The tour gives the station by name: geometry.size(item.at, pose) = { centre, e1, e2, radius } (e1, e2 across the part).
+  function paintSize(camera, item, f, pose) {
+    const { centre, e1, e2, radius } = data.geometry.size(item.at, pose), at = project(camera, centre), phone = tour.phone();
+    const [p, q] = [e1, e2].map((e) => { const x = project(camera, centre.map((v, k) => v + e[k] * radius)); return { x: x.x - at.x, y: x.y - at.y }; });
+    // (the outline's own two points: the ring's long way on the screen is square to the part's axis there)
+    const turn = 0.5 * Math.atan2(2 * (p.x * q.x + p.y * q.y), p.x * p.x + p.y * p.y - q.x * q.x - q.y * q.y), c = Math.cos(turn), s = Math.sin(turn);
+    let n = { x: p.x * c + q.x * s, y: p.y * c + q.y * s };
+    if (n.y > 0) n = { x: -n.x, y: -n.y };
+    const reach = Math.hypot(n.x, n.y) || 1, u = { x: n.x / reach, y: n.y / reach }, out = (item.inside ? -1 : 1) * (phone ? 20 : 32), k = Math.min(1, f / .7);
+    const point = (r) => ({ x: at.x + u.x * r, y: at.y + u.y * r }), top = point(reach), foot = point(-reach), above = point(reach + Math.max(0, out)), below = point(-reach - Math.max(0, out));
+    const id = `size-${item.at}`;
+    // (inside: over the work itself, so on a white casing, as the leaders are)
+    if (item.inside) { const casing = element(`${id}-casing`, 'path', 'tour-dimension'); casing.setAttribute('d', pathOf(partial([foot, top], k))); casing.style.cssText = 'stroke:#fff;stroke-width:4px;opacity:.85'; }
+    const mark = element(id, 'path', 'tour-dimension');
+    mark.style.strokeWidth = '1.5px'; mark.style.opacity = Math.max(0, Math.min(1, (f - .35) / .35)).toFixed(3); // (seen from half its length on: no stub is left as it goes)
+    mark.setAttribute('d', item.inside ? pathOf(partial([foot, top], k)) : `${pathOf(partial([above, top], k))}${pathOf(partial([below, foot], k))}`);
+    element(`${id}-heads`, 'path', 'tour-arrow').setAttribute('d', f > .7 ? (item.inside ? `${arrowhead(top, foot, 10, 3.6)}${arrowhead(foot, top, 10, 3.6)}` : `${arrowhead(top, above, 10, 3.6)}${arrowhead(foot, below, 10, 3.6)}`) : '');
+    const label = element(`${id}-label`, 'text', 'tour-dimension-label');
+    label.textContent = item.label.text;
+    // (inside: its number beside the line's middle, in the hole or on the face it crosses; on a phone, whose picture is small, it runs
+    // on from its arrow, away from what stands to the left of it: the chuck)
+    label.setAttribute('text-anchor', item.inside || phone ? 'start' : 'middle');
+    label.setAttribute('x', (item.inside ? at.x + 9 : above.x - (phone ? 3 : 0)).toFixed(1)); label.setAttribute('y', (item.inside ? at.y + 4 : above.y - 7).toFixed(1));
+    label.style.opacity = String(Math.max(0, (f - .5) / .5).toFixed(3));
   }
 
   // ---- the FEA beat's drafting ----

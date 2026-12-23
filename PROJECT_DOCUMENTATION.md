@@ -2,19 +2,22 @@
 
 ## Steering: the model tour as one product film on white · 2026-12-22
 
-The steering tour was re-staged on the white page: 13 beats, 115.9 s, with the same captions, numbers and FEA fields. It
+The steering tour was re-staged on the white page: 13 beats, 118.3 s, with the same captions, numbers and FEA fields. It
 opens by drawing the assembly apart along its own axes and closes by building it up on the rack mount just welded
 (Validation is now the last beat). The Fabrication beats use modelled machines, loaded after the tour has started: a
-geared-head lathe, a knee mill and a TIG kit in `assets/model-tour/steering-machines-20261221/`, each surface with its own
-finish. They are schematic and unbranded and follow the kinds of machine on the shop's public equipment page; which machine
-made the parts is not known. If a file does not arrive, simpler parts drawn by the page stand in.
-The lathes' spindles turn at 0.45 turn a second as drawn, so that the chuck's jaws do not strobe in the close views.
+geared-head lathe, a knee mill and a TIG kit in `assets/model-tour/steering-machines-20261221/` (the mill's close file in
+`assets/model-tour/steering-process-20261222/`), each surface with its own finish. They are schematic and unbranded and follow
+the kinds of machine on the shop's public equipment page; which machine made the parts is not known. If a file does not arrive, simpler parts drawn by the page stand in.
+The five Fabrication beats are about the work: each machining beat looks at its whole machine for a second or two, the machine goes
+softly into the page's white as the view goes in, and then the part, what holds it and what cuts it are left; the finished part's outline lies on
+its raw stock while it is cut; both welds start from separate pieces that close up, show an open seam and are joined.
+The lathes' spindles turn at 0.45 turn a second as drawn and the mill's at 0.9, so that jaws and flutes do not strobe in the close views.
 
 Runtime files: `project-model-tour-20261221.{js,css}` (timeline, captions, controls), `project-model-tour-render-20261221.js`
 (renderer), `project-model-tour-assets-20261221.js` (loads the machines), `project-model-tour-steering-20261221.js` with
 `-steering-machines-` and `-steering-parts-` (the tour's data, the stand-ins, the finer steering parts) and
 `project-model-tour-vineRobot-20261221.js` (the vine tour, unchanged but for its imports). Details, what is schematic and how
-to check it: `AGENT_HANDOFF.md`, the 2026-12-22 entry, and `tools/model-tour/README.md`.
+to check it: `AGENT_HANDOFF.md`, the 2026-12-22 entries on the steering tour, and `tools/model-tour/README.md`.
 
 ## Steering: a more real Fabrication chapter (machines, chips, a hot TIG pool, oxidised beads) · 2026-12-17
 

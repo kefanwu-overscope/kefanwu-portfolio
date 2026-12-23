@@ -38,6 +38,44 @@ export const TOUR_MODULES = Object.freeze({
 
 export const clamp01 = (value) => Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
 export const smoothstep = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); };
+// process-20261222: the separate closed bodies a part's mesh is made of. Two triangles are of one body when they share an edge that no
+// other triangle has (by the places of its ends: a corner drawn twice, for a hard edge, counts once); an edge where two bodies only touch
+// has four and joins none. bodyOf gives the one whose box has its middle nearest `near`: which of the mesh's corners it has (`vertices`, in
+// their order) and its triangles, numbered among those. Nothing is moved, so the body is the part's own surface.
+export function closedBodies(position, index) {
+  const faces = index.length / 3, parent = Uint32Array.from({ length: faces }, (unused, i) => i), at = new Map(), edges = new Map();
+  const root = (i) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  const place = Uint32Array.from({ length: position.length / 3 }, (unused, i) => {
+    const key = `${Math.round(position[3 * i] * 1e6)},${Math.round(position[3 * i + 1] * 1e6)},${Math.round(position[3 * i + 2] * 1e6)}`;
+    if (!at.has(key)) at.set(key, i);
+    return at.get(key);
+  });
+  for (let f = 0; f < faces; f++) for (let e = 0; e < 3; e++) {
+    const a = place[index[3 * f + e]], b = place[index[3 * f + (e + 1) % 3]];
+    if (a === b) continue;
+    const key = a < b ? `${a},${b}` : `${b},${a}`, own = edges.get(key);
+    if (own) own.push(f); else edges.set(key, [f]);
+  }
+  for (const own of edges.values()) if (own.length === 2) parent[root(own[1])] = root(own[0]);
+  const bodies = new Map();
+  for (let f = 0; f < faces; f++) {
+    const key = root(f);
+    if (!bodies.has(key)) bodies.set(key, { vertices: new Set(), faces: [], low: [Infinity, Infinity, Infinity], high: [-Infinity, -Infinity, -Infinity] });
+    const body = bodies.get(key);
+    for (let e = 0; e < 3; e++) {
+      const v = index[3 * f + e];
+      body.faces.push(v); body.vertices.add(v);
+      for (let c = 0; c < 3; c++) { body.low[c] = Math.min(body.low[c], position[3 * v + c]); body.high[c] = Math.max(body.high[c], position[3 * v + c]); }
+    }
+  }
+  return [...bodies.values()].map((body) => ({ ...body, vertices: [...body.vertices].sort((a, b) => a - b) }));
+}
+export function bodyOf(position, index, near) {
+  const away = (body) => Math.hypot(...near.map((v, c) => (body.low[c] + body.high[c]) / 2 - v));
+  const body = closedBodies(position, index).reduce((best, each) => (best && away(best) <= away(each) ? best : each), null);
+  const place = new Map(body.vertices.map((v, i) => [v, i]));
+  return { vertices: body.vertices, index: body.faces.map((v) => place.get(v)) };
+}
 export const smootherstep = (u) => { u = clamp01(u); return u * u * u * (u * (u * 6 - 15) + 10); };
 // Camera travel: an ease that starts and lands with no velocity and spends its middle
 // at a confident pace (smootherstep).

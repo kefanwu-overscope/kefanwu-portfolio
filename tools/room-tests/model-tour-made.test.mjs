@@ -10,9 +10,9 @@ import test from 'node:test';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { readFile } from 'node:fs/promises';
-import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings, captionWindows } from '../../project-model-tour-20261221.js';
+import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings, captionWindows, bodyOf, closedBodies } from '../../project-model-tour-20261221.js';
 import {
-  STEERING_TOUR, STEERING_RIG, MADE_TEXT, MADE_PROCEDURAL, MADE_PARTS, MADE_FRAMES, INSERT_SEAMS, MOUNT_SEAMS, insertCrown,
+  STEERING_TOUR, STEERING_RIG, MADE_TEXT, MADE_PROCEDURAL, MADE_PARTS, MADE_FRAMES, INSERT_SEAMS, MOUNT_SEAMS, insertCrown, weldUnitOf, WELD_PACE, MOUNT_PIECES,
   MOUNT_BEAD_S, MOUNT_STEPS, MOUNT_SEAM_MM, MOUNT_POOL_MM, weldLayAt, mountLayAt, INSERT_BEAD_S, INSERT_STEPS, INSERT_SEAM_MM, INSERT_CROWN_AR, insertProfileR, weldAt,
 } from '../../project-model-tour-steering-20261221.js';
 import { readBufferView } from '../../studio-motion-runtime.js';
@@ -46,7 +46,7 @@ function picture(t) {
 test('Five making beats, each a line of the page\'s Fabrication supplement, in the order the parts were made', () => {
   assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['Fabrication', 7, 12, 6]);
   assert.deepEqual(MADE.map((beat) => [beat.id, beat.eyebrow]), [['made-lathe-shaft', 'Lathe'], ['made-mill-shaft', 'Mill'], ['made-lathe-cage', 'Lathe'], ['made-weld-inserts', 'TIG'], ['made-weld-mount', 'TIG']]);
-  assert.deepEqual(MADE.map((beat) => +beat.duration.toFixed(9)), [12.9, 12.25, 12.6, 10.2, 8.1]);
+  assert.deepEqual(MADE.map((beat) => +beat.duration.toFixed(9)), [13.5, 12.55, 14.1, 8.8, 9.5]); // (steering-process-20261222: they were 12.9, 12.25, 12.6, 10.2 and 8.1)
   const section = data.window.caseStudySupplements.steering.sections[4];
   assert.equal(section.id, 'steering-fabrication-sequence');
   assert.equal(section.title, 'Fabrication', 'the page section and the chapter share one name (navigator-20261215; was How it was made)');
@@ -58,7 +58,10 @@ test('Five making beats, each a line of the page\'s Fabrication supplement, in t
   });
   // The words: no material, no "I" or "every", no side, English only.
   const strings = stageStrings(STEERING_TOUR).filter((item) => item.beat.startsWith('made-')).map((item) => item.text);
-  assert.equal(strings.length, 10);
+  // (steering-process-20261222: and four size marks on the lathes' work, each a number of its own beat's line)
+  assert.equal(strings.length, 14);
+  for (const beat of MADE) for (const mark of beat.overlays || []) if (mark.kind === 'size') assert(beat.line.text.includes(mark.label.text), `${beat.id}: ${mark.label.text} is in its line`);
+  assert.deepEqual(MADE.map((beat) => (beat.overlays || []).filter((mark) => mark.kind === 'size').map((mark) => mark.label.text)), [['22 mm', '19.05 mm'], [], ['3 in', '1.625 in'], [], []]);
   for (const words of [...strings, ...section.items.flatMap((item) => [item.label, item.value]), section.title]) {
     assert(!/material|steel|aluminium|aluminum|A36|4130|1018|6061|chromoly|yield/i.test(words), `${words}: no material`);
     assert(!/\bI\b|\bevery\b|\bmy\b/i.test(words), `${words}: no "I", "my" or "every"`);
@@ -97,7 +100,7 @@ test('The making channels are zero in the Design chapter and at the end; the cha
   // holding (V-blocks, clamps, screws) or the weld's glow, pool, rod, tint and light (machining-20261216), and has a quiet,
   // non-emissive material: a grey or a warm near-white; the arc, its glow and light, the pool and the rod are warm (never blue).
   const names = MADE_PROCEDURAL.map((spec) => spec.name);
-  assert.deepEqual([...MADE_PARTS.stock, ...MADE_PARTS.tools, ...MADE_PARTS.beads, ...MADE_PARTS.machines, ...MADE_PARTS.chips, ...MADE_PARTS.holding, ...MADE_PARTS.weld].sort(), [...names].sort());
+  assert.deepEqual([...MADE_PARTS.stock, ...MADE_PARTS.tools, ...MADE_PARTS.beads, ...MADE_PARTS.machines, ...MADE_PARTS.chips, ...MADE_PARTS.holding, ...MADE_PARTS.weld, ...MADE_PARTS.plates].sort(), [...names].sort()); // (process-20261222: and the rack mount's three plates)
   for (const spec of MADE_PROCEDURAL) {
     const material = spec.material;
     assert(!('emissive' in material) && !('emissiveIntensity' in material), `${spec.name}: no glow`);
@@ -129,7 +132,8 @@ test('The beads are laid progressively along their real seams, and a laid stretc
   assert.deepEqual(INSERT_SEAMS.map((seam) => [seam.frame === MADE_FRAMES.middle ? 'middle' : seam.frame === MADE_FRAMES.shaft ? 'lower' : 'other', seam.s]),
     [['middle', 25.72], ['middle', -25.72]]);
   assert.equal(MOUNT_SEAMS.length, 2);
-  // The rule of the module: seam k is laid over channel 1 + k + 0.15 to 1 + k + 0.9; its 160 stations are fixed along
+  // (process-20261222: a weld's seams are laid in WELD_ORDER, by the joint nearer the caption first: seam k in the channel's unit n = weldUnitOf)
+  // The rule of the module: seam k is laid over channel 1 + n + 0.15 to 1 + n + 0.9; its 160 stations are fixed along
   // the seam, those past the front waiting at it, so a station once passed keeps its place.
   const STEPS = 160, amountOf = (v, k) => Math.max(0, Math.min(1, (Math.max(0, Math.min(1, v - 1 - k)) - 0.15) / 0.75));
   // (realism-20261217: the mount's bead has its own layout, 240 stations of MOUNT_BEAD_S.length points, then the two
@@ -162,7 +166,7 @@ test('The beads are laid progressively along their real seams, and a laid stretc
     assert(compared > 1e5, `${name}: ${compared} values compared`);
     // Seam by seam: the next is not begun while one is laid; each is whole at the end of its unit.
     for (let k = 0; k < seams; k++) { assert.equal(amountOf(1 + k + 0.5, k + 1), 0); assert.equal(amountOf(2 + k, k), 1); }
-    for (let k = 0; k < seams; k++) { if (k + 1 < seams) assert.equal(layAt(1 + k + 0.5, k + 1), 0); assert.equal(layAt(2 + k, k), 1); }
+    for (let k = 0; k < seams; k++) { const n = weldUnitOf(channel, k); for (let j = 0; j < seams; j++) if (weldUnitOf(channel, j) > n) assert.equal(layAt(1 + n + 0.5, j), 0); assert.equal(layAt(2 + n, k), 1); }
     for (let k = 0; k < seams; k++) for (let v = 1, last = 0; v <= 1 + seams; v += 0.005) { const now = layAt(v, k); assert(now >= last, `${name}: seam ${k} only ever advances`); last = now; }
     assert(at(1 + seams).every(Number.isFinite));
   }
@@ -191,14 +195,42 @@ test('The torch: its arc point is in the bead\'s section, its tungsten above the
   // axis, so the distances from the axis hold))
   const torch = MADE_PROCEDURAL.find((spec) => spec.name === 'made-mount-torch'), arc = MADE_PROCEDURAL.find((spec) => spec.name === 'made-mount-arc');
   for (let k = 0; k < INSERT_SEAMS.length; k++) for (const x of [0.3, 0.5, 0.7]) {
-    const seam = INSERT_SEAMS[k], v = 1 + k + 0.15 + 0.75 * x, channels = { weld: v, weldTorch: 1 };
+    const seam = INSERT_SEAMS[k], v = 1 + weldUnitOf('weld', k) + WELD_PACE.weld[k].p(x), channels = { weld: v, weldTorch: 1 };
     const radial = (point) => { const d = point.map((value, c) => value - seam.frame.o[c]); const s = d.reduce((sum, value, c) => sum + value * seam.frame.u[c], 0); return [s / MM, Math.hypot(...d.map((value, c) => value - seam.frame.u[c] * s)) / MM]; };
-    const [arcS, arcR] = radial(arc.place(channels).position), [tipS, tipR] = radial(torch.place(channels).position);
+    const [arcS, arcR] = radial(arc.place(channels).position), [tipS, tipR] = radial(MADE_PROCEDURAL.find((spec) => spec.name === 'made-mount-tungsten').place(channels).position);
+    // (process-20261222: the torch's body drawn smaller, KIT_BODY, a few mm back along the same axis as its tungsten)
+    { const a = torch.place(channels), b = MADE_PROCEDURAL.find((spec) => spec.name === 'made-mount-tungsten').place(channels); assert.deepEqual(a.quaternion, b.quaternion); assert(Math.hypot(...a.position.map((x, c) => x - b.position[c])) < 6 * MM); }
     assert.equal(weldAt(channels).kind, 'weld');
     assert(arc.place(channels).visible && arcR > 7.71 && arcR < 9.6 && Math.abs(arcS - seam.s) < 3, `seam ${k}: the arc in the bead (r ${arcR.toFixed(2)} mm)`);
     // (correction round: the bead is lower, its middle 8.87 mm from the axis; the tungsten at least 1 mm above it)
     assert(tipR > INSERT_CROWN_AR[1] + 1 && Math.abs(tipS - seam.s) < 4, `seam ${k}: the tungsten above the crown (r ${tipR.toFixed(2)} mm)`);
   }
+});
+
+// (process-20261222) The rack mount as separate plates: not drawn for the tour but the published part's own closed bodies.
+test('The three plates are the published rack mount: its own bodies, every triangle once, exactly in place when they are welded; apart, still, then one part', async () => {
+  const raw = zlib.gunzipSync(await readFile(new URL(`../../assets/studio-motion/steering/${manifest.buffers.geometry.url}`, import.meta.url)));
+  const geometry = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength), node = manifest.nodes.find((item) => item.name === 'mat_steel_part_16');
+  const position = readBufferView(geometry, node.geometry.position), index = readBufferView(geometry, node.geometry.index);
+  assert.equal(closedBodies(position, index).length, 3, 'the published bracket is three closed bodies, a base and two uprights');
+  const corners = (list, at) => { const out = []; for (let i = 0; i < list.length; i += 3) out.push([0, 1, 2].map((k) => at(list[i + k]).join(',')).join(' ')); return out; };
+  const whole = corners(index, (v) => [...position.slice(3 * v, 3 * v + 3)]).sort(), split = [];
+  for (const piece of MOUNT_PIECES) {
+    const spec = MADE_PROCEDURAL.find((item) => item.name === piece.name), body = bodyOf(position, index, spec.body.near);
+    assert.equal(spec.body.of, 'mat_steel_part_16');
+    split.push(...corners(body.index, (v) => [...position.slice(3 * body.vertices[v], 3 * body.vertices[v] + 3)]));
+  }
+  assert.deepEqual(split.sort(), whole, 'the three together are the published mesh, triangle for triangle');
+  // where they stand: the same place as the published part from the moment they are shut to the moment it takes over
+  const beat = MADE.at(-1), at = (name, t, spec = null) => STEERING_RIG.transform(state, STEERING_RIG.pose(state, { wheel: 0, channels: channelsAt(t), t }), { spec, name, group: spec ? spec.group || null : 'fixed_frame', position: [0, 0, 0], quaternion: [0, 0, 0, 1] });
+  const plates = (t) => MOUNT_PIECES.map((piece) => at(piece.name, t, MADE_PROCEDURAL.find((item) => item.name === piece.name)));
+  const rest = plates(beat.start + 4)[0];
+  for (const dt of [3.4, 4.5, 6, 7.5, 9.2]) for (const place of plates(beat.start + dt)) { assert(place.visible); assert.deepEqual([place.position, place.quaternion], [rest.position, rest.quaternion], `shut at ${dt}`); }
+  // apart and still for at least 1.2 s before they close
+  const still = plates(beat.start + 1.16), later = plates(beat.start + 2.29);
+  still.forEach((place, k) => { assert.deepEqual([place.position, place.quaternion], [later[k].position, later[k].quaternion], `${MOUNT_PIECES[k].name} waits`); if (k) assert(Math.hypot(...place.position.map((x, c) => x - rest.position[c])) > 10 * MM, `${MOUNT_PIECES[k].name} apart`); });
+  // the published part takes over in one picture, never both
+  for (let dt = 0; dt < beat.duration; dt += 0.05) { const shown = plates(beat.start + dt).filter((place) => place.visible).length; assert(shown === 0 || shown === 3); assert.equal(at('mat_steel_part_16', beat.start + dt)?.visible === false, shown === 3, `${dt.toFixed(2)}: the plates or the part`); }
 });
 
 test('The turned bars end as the published parts: the shaft but for the mill\'s holes, the cage whole', async () => {
@@ -209,7 +241,7 @@ test('The turned bars end as the published parts: the shaft but for the mill\'s 
   // (steering-wow-20261221: the cage is compared as it stands when its mesh takes over: turned end for end in its second
   // chuck, where its two seats, 0.95 mm different in depth, must be the published part's own)
   const turn = (q, p) => { const [x, y, z, w] = q, c = [y * p[2] - z * p[1] + w * p[0], z * p[0] - x * p[2] + w * p[1], x * p[1] - y * p[0] + w * p[2]]; return [p[0] + 2 * (y * c[2] - z * c[1]), p[1] + 2 * (z * c[0] - x * c[2]), p[2] + 2 * (x * c[1] - y * c[0])]; };
-  for (const [part, stock, frame, channel, end] of [['mat_steel_part_11', 'made-shaft-stock', 'shaft', 'lathe', 9.5], ['mat_steel_part_15', 'made-cage-stock', 'cage', 'cage', 9.999]]) {
+  for (const [part, stock, frame, channel, end] of [['mat_steel_part_11', 'made-shaft-stock', 'shaft', 'lathe', 9.5], ['mat_steel_part_15', 'made-cage-stock', 'cage', 'cage', 10.999]]) {
     const spec = MADE_PROCEDURAL.find((item) => item.name === stock), f = MADE_FRAMES[frame];
     const out = spec.positions({ channels: { [channel]: end } }, new Float32Array(spec.vertices * 3)), RING = 72, profile = [];
     if (channel === 'cage') {

@@ -21,7 +21,7 @@ const ARGS = ["--ignore-gpu-blocklist", "--enable-gpu-rasterization", "--use-ang
 let chromium = null;
 try { ({ chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright")); } catch (e) { /* skipped below */ }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const MODELS = /assets\/model-tour\/steering-machines-20261221\/([^?]+)/;
+const MODELS = /assets\/model-tour\/steering-(?:machines-20261221|process-20261222)\/([^?]+)/;
 const DESKTOP = { viewport: { width: 1440, height: 900 } };
 
 function startServer() {
@@ -125,7 +125,8 @@ test("model tour loading: a machine's files come on together, or it keeps its pl
     const machines = () => asked.filter((name) => name !== "steering-parts.glb.gz");
     assert.deepEqual(machines(), []);
     await fabrication(page);
-    await page.waitForFunction(() => { const s = window.__caseTourRender.assetState(); return s.live.includes("lathe") && s.parts.some((part) => part.visible && part.name === "kit-lathe-head"); }, null, { timeout: 20000 });
+    // (steering-process-20261222: the step's still shows the bar in its chuck and the tool, no longer the lathe's headstock)
+    await page.waitForFunction(() => { const s = window.__caseTourRender.assetState(); return s.live.includes("lathe") && s.parts.some((part) => part.visible && part.name.startsWith("kit-chuck")); }, null, { timeout: 20000 });
     assert(machines().length > 0); assert.deepEqual((await seen(page)).mixed, []); await ctx.close();
   });
 });

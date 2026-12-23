@@ -7,7 +7,7 @@ import test from 'node:test';
 import { access, readFile, readdir } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { buildTimeline, captionAt, captionWindows, channelAt, tourConflicts, cutsOf, cutTime } from '../../project-model-tour-20261221.js';
-import { STEERING_TOUR, STEERING_RIG, MADE_PROCEDURAL, MADE_FRAMES, HAND_OVERS, SHAFT_TURN, CAGE_TURN, LATHE_SPINDLE } from '../../project-model-tour-steering-20261221.js';
+import { STEERING_TOUR, STEERING_RIG, MADE_PROCEDURAL, MADE_FRAMES, HAND_OVERS, SHAFT_TURN, CAGE_TURN, LATHE_SPINDLE, TOUR_STOCK } from '../../project-model-tour-steering-20261221.js';
 
 const timeline = buildTimeline(STEERING_TOUR), beatOf = (id) => timeline.beats.find((beat) => beat.id === id), MM = 0.006125;
 const beats = ['made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage'].map(beatOf);
@@ -78,17 +78,18 @@ test('A turning tool leaves its cut straight out, and comes back along the bar o
   }
 });
 
-test('Words: the machining beats give theirs with the whole machine and again beside the finished part, none over the close views; a phone keeps them throughout', () => {
+// (steering-process-20261222: the words stand beside the work from the first cut to the finished part, in one piece; before them only the
+// glimpse of the machine and the dive to the work. They stood with the whole machine and again with the finished part, none over the cuts.)
+test('Words: the machining beats give theirs beside the work, in one piece, from the first cut to the finished part; a phone keeps them as long', () => {
   for (const beat of [beats[0], beats[1], beats[2]]) {
     const wide = captionWindows(beat), phone = captionWindows(beat, true);
-    assert.equal(wide.length, 2); assert.equal(phone.length, 1);
-    assert(phone[0][0] <= wide[0][0] && phone[0][1] >= wide[1][1] - 0.06, `${beat.id}: a phone's words stand as long as both`);
-    for (const [a, b] of wide) { assert(a < b && a >= beat.start && b <= beat.end); assert.equal(captionAt(timeline, (a + b) / 2).index, beat.index); assert.equal(captionAt(timeline, (a + b) / 2).parts[1].opacity, 1); }
-    const between = (wide[0][1] + wide[1][0]) / 2;
-    assert.equal(captionAt(timeline, between).index, -1, `${beat.id}: none over the close view`);
-    assert.equal(captionAt(timeline, between, { narrow: true }).index, beat.index);
+    assert.equal(wide.length, 1); assert.equal(phone.length, 1);
+    const [a, b] = wide[0];
+    assert(phone[0][0] <= a && phone[0][1] >= b - 0.06, `${beat.id}: a phone's words stand as long`);
+    assert(a >= beat.start && a <= beat.start + 2.85 + 1e-6 && b >= beat.end - 0.12 && b <= beat.end, `${beat.id}: from the first cut to the end`);
+    assert.equal(captionAt(timeline, (a + b) / 2).index, beat.index); assert.equal(captionAt(timeline, (a + b) / 2).parts[1].opacity, 1);
   }
-  // (the integration round) while they stand the view keeps to the region beside them; between them it has the whole stage, so no edge
+  // (the integration round) while they stand the view keeps to the region beside them; before them it has the whole stage, so no edge
   // is ever drawn down the picture: no pane, no clearing
   for (const beat of beats.slice(0, 3)) for (const key of beat.camera.path) {
     const up = captionWindows(beat).some(([a, b]) => beat.start + key.t > a + 0.05 && beat.start + key.t < b - 0.05);
@@ -96,15 +97,17 @@ test('Words: the machining beats give theirs with the whole machine and again be
   }
 });
 
-// (wow-20261222: the shaft lathe's second set-up is drawn turned end for end, the chuck at the picture's other end, so its spindle turns
-// the other way there and the cutter still meets the top of the cut; the times are the longer beats')
-test('Spindles: one speed while they cut, the other way round in the mirrored set-up, and a stop that slows to it', () => {
+// (steering-process-20261222: the shaft is turned end for end in the picture and the one chuck keeps its place, so its spindle turns the same
+// way in both set-ups; before, the second was drawn mirrored and turned the other way)
+test('Spindles: one speed while they cut, in both set-ups, and a stop that slows to it', () => {
   const speed = (name, beat, t) => (channelAt(timeline, beat.start + t + 0.01, name) - channelAt(timeline, beat.start + t - 0.01, name)) / 0.02;
-  const shaft = [1.5, 3, 5, 7, 8.4].map((t) => speed('latheTurns', beats[0], t)), cage = [0.5, 3, 5.4, 8.3, 9.4].map((t) => speed('cageTurns', beats[2], t));
+  const shaft = [3.3, 3.6, 5.6, 7.1, 9.6, 10.4].map((t) => speed('latheTurns', beats[0], t)), cage = [0.5, 3, 6.6, 9.6, 11].map((t) => speed('cageTurns', beats[2], t));
   for (const list of [shaft, cage]) for (const value of list) assert(Math.abs(value - list[0]) < 1e-6, `${value} is ${list[0]}`);
-  for (const t of [9.8, 10.5, 11.1]) assert(Math.abs(speed('latheTurns', beats[0], t) + shaft[0]) < 1e-4, `the second set-up turns the other way at ${t}`);
+  // it stands still while the view comes down to it, and runs before the tool reaches the bar
+  for (const t of [1.1, 1.5, 2.8]) assert.equal(speed('latheTurns', beats[0], t), 0, `still at ${t}`);
+  assert(channelAt(timeline, beats[0].start + 3.2, 'lathe') < 3.2, 'at speed before the first cut');
   // from there down to rest, never faster
-  for (const [name, beat, a, b, way] of [['latheTurns', beats[0], 11.25, 11.65, -1], ['cageTurns', beats[2], 5.6, 5.92, 1], ['cageTurns', beats[2], 9.55, 10.15, 1]]) {
+  for (const [name, beat, a, b, way] of [['latheTurns', beats[0], 7.55, 7.8, 1], ['latheTurns', beats[0], 11.1, 11.35, 1], ['cageTurns', beats[2], 6.9, 7.25, 1], ['cageTurns', beats[2], 11.7, 12.02, 1]]) {
     let last = Infinity;
     for (let t = a + 0.02; t < b - 0.02; t += 0.02) { const now = way * speed(name, beat, t); assert(now < last && now > 0, `${name} slows`); last = now; }
     assert(last < 0.25 * way * speed(name, beat, a - 0.1), `${name} has all but stopped`);
@@ -153,20 +156,50 @@ test('The sets of files that come on together are the files the pictures show', 
   for (const [set, seen] of used) assert.deepEqual([...seen].sort(), [...set].sort());
 });
 
+// (steering-process-20261222) The work leads, and the machine introduces it: each machining beat opens on a look at its machine, whole and solid; as
+// the view goes in to the work its castings go into the page's white, from their far ends, and are left out once nothing of them is to be seen;
+// what holds the work and what cuts it stay, in their own colours.
+test('Each machining beat looks at its machine first, then its castings go and the work, what holds it and what cuts it stay', async () => {
+  const root = new URL('../../assets/studio-motion/', import.meta.url), catalog = JSON.parse(await readFile(new URL('index.json', root), 'utf8'));
+  const state = STEERING_RIG.prepare(JSON.parse(await readFile(new URL(catalog.projects.steering.manifest, root), 'utf8'))), { parts } = STEERING_TOUR.assets, mm = MADE_FRAMES.shaft.point(1).reduce((sum, v, i) => sum + (v - MADE_FRAMES.shaft.point(0)[i]) ** 2, 0) ** 0.5;
+  const part = (spec) => ({ spec, name: spec.name, group: spec.group || spec.name, position: [0, 0, 0], quaternion: [0, 0, 0, 1] });
+  const channelsAt = (t) => Object.fromEntries(STEERING_RIG.channels.map((name) => [name, channelAt(timeline, t, name)]));
+  const at = (item, t) => { const place = STEERING_RIG.transform(state, STEERING_RIG.pose(state, { wheel: 0, channels: channelsAt(t), t, channelsAt }), item); return place?.visible ? place : null; };
+  const named = (...names) => names.map((name) => { const spec = parts.find((item) => item.name === name); assert(spec, name); return part(spec); });
+  const lathe = named('kit-lathe-head', 'kit-lathe-bed', 'kit-lathe-saddle', 'kit-lathe-tail'), mill = named('kit-mill-table', 'kit-mill-head', 'kit-mill-column', 'kit-mill-knee', 'kit-mill-upper', 'kit-mill-ends');
+  const gear = [named('kit-chuck', 'kit-lathe-tool', 'kit-lathe-centre'), named('kit-mill-vblock', 'kit-mill-vblock-2', 'kit-mill-cutter'), named('kit-chuck', 'kit-lathe-tool')];
+  // [the castings, solid from and to at least, the last of them gone by, a time in the cut, the gear in it]
+  for (const [k, [castings, from, to, gone, cut]] of [[lathe, 1.2, 2.4, 6.5, 5], [mill, 0.95, 1.75, 10.86, 4], [lathe, 0.3, 0.6, 2.6, 4.9]].entries()) {
+    const beat = beats[k], solid = (place) => place && place.fade.presence === 1 && place.fade.near > 700 * mm; // (the headstock ends nearer than that: at rest no white shows on it)
+    for (let t = from; t <= to; t += 0.05) for (const item of castings) assert(solid(at(item, beat.start + t)), `${beat.id}: ${item.name} stands solid at ${t.toFixed(2)} s`);
+    // nothing of a casting is left when it stops being drawn, so nothing is seen to go (but for the mill's head, which goes up out of the picture with its cutter and gives way to the drill's)
+    for (const item of castings.filter(({ name }) => name !== 'kit-mill-head')) {
+      let last = null, lastAt = 0;
+      for (let t = 0.02; t < beat.duration - 0.01; t += 0.01) { const place = at(item, beat.start + t); if (place) { last = place; lastAt = t; } }
+      assert(lastAt <= gone || last.fade.presence === 0, `${beat.id}: ${item.name} is still there ${lastAt.toFixed(2)} s in`);
+      assert(last.fade.presence < 0.02 || last.fade.far < 161 * mm, `${beat.id}: ${item.name} is white before it is left out`);
+    }
+    // the gear keeps its colour for the first 40 mm round its own place at least
+    for (const item of gear[k]) { const place = at(item, beat.start + cut); assert(place, `${beat.id}: ${item.name} in the cut`); assert(place.fade.presence === 1 && place.fade.near >= 40 * mm, `${beat.id}: ${item.name} keeps its colour`); }
+  }
+  // each of these pictures fades out under the page's title; the cage's stock ends in the plain steel's look before the model's part takes its place
+  for (const beat of beats) assert.equal(beat.overlays.filter((item) => item.kind === 'edge').length, 1, beat.id);
+  const settled = (t) => TOUR_STOCK.settle({ cageSet: channelAt(timeline, beats[2].start + t, 'cageSet') });
+  assert.equal(settled(9.8), 0); assert.equal(settled(12.7), 1);
+});
+
 test('Every kit part stands in for a part the tour builds itself, and its file is there', async () => {
   const built = new Set(MADE_PROCEDURAL.map((part) => part.name)), { base, files, parts } = STEERING_TOUR.assets;
   for (const file of Object.values(files)) await access(new URL(`../../${base.replace('./', '')}${file.file}`, import.meta.url));
-  const whole = new Set(['mill-wide', 'millWide']); // (the whole mill: without it the beat keeps the close one)
   for (const part of parts) {
     assert(files[part.file], `${part.name}: in a file`);
-    if (whole.has(part.file)) continue;
     for (const name of [part.replaces || []].flat()) assert(built.has(name), `${part.name} stands in for ${name}`);
   }
 });
 
 // (the integration round) The renderer tells parts apart by a number of 8 bits: 253 of them, the model's own, the ones the tour
 // builds and every mesh of every loaded file, all three kits at once (a page left open has them all).
-test('Every kit loaded together fits the part slots; every file in the folder is loaded by something, 3 MB in all at most', async () => {
+test('Every kit loaded together fits the part slots; every file in their folders is loaded by something, 3 MB in all at most', async () => {
   const root = new URL('../../', import.meta.url), { base, files, parts } = STEERING_TOUR.assets, folder = new URL(base.replace('./', ''), root);
   const catalog = JSON.parse(await readFile(new URL('assets/studio-motion/index.json', root), 'utf8'));
   const manifest = JSON.parse(await readFile(new URL(`assets/studio-motion/${catalog.projects.steering.manifest}`, root), 'utf8'));
@@ -186,12 +219,19 @@ test('Every kit loaded together fits the part slots; every file in the folder is
   console.log(`# part slots: ${manifest.nodes.length} of the model + ${built} built + ${loaded} loaded = ${total} of 253`);
   assert(total <= 253, `${manifest.nodes.length} of the model, ${built} built, ${loaded} loaded: ${total} of 253`);
   // the files: each named by the tour or by a loaded module, and what a page takes of them (the phone's lathe stands in for the wide one's)
+  // (steering-process-20261222: the close mill has a folder of its own, so files are told apart by where they are, not by name alone; the mill it replaces
+  // stays published in the first folder and is loaded by nothing)
+  const RETIRED = 'steering-machines-20261221/mill.glb.gz', light = 'lathe-light.glb.gz';
+  const models = [...new Set([...Object.values(files).map(({ file }) => new URL(file, folder).href), new URL(light, folder).href, new URL(STEERING_TOUR.fine.url, root).href])];
+  assert(!models.some((href) => href.endsWith(RETIRED)), 'the retired mill is asked for');
   const names = await readdir(folder), sources = await Promise.all(['project-model-tour-steering-20261221.js', 'project-model-tour-assets-20261221.js', 'project-model-tour-render-20261221.js', `${base.replace('./', '')}shop-materials.js`].map((name) => readFile(new URL(name, root), 'utf8')));
+  assert(sources[0].includes(`'${light}'`), 'the phone\'s lathe is named');
   let sum = 0;
-  for (const name of names) {
-    const bare = name.replace(/[.][a-z]+$/, '');
-    assert(sources.some((text) => text.includes(name) || text.includes("'" + bare + "'")), `${name}: nothing loads it`);
-    sum += (await readFile(new URL(name, folder))).length;
+  for (const place of new Set(models.map((href) => new URL('./', href).href))) for (const name of await readdir(new URL(place))) {
+    const here = new URL(name, place).href, bare = name.replace(/[.][a-z]+$/, '');
+    if (here.endsWith(RETIRED)) continue;
+    assert(name.endsWith('.glb.gz') ? models.includes(here) : sources.some((text) => text.includes(name) || text.includes("'" + bare + "'")), `${here.slice(root.href.length)}: nothing loads it`);
+    sum += (await readFile(new URL(here))).length;
   }
   // (wow-20261222: the folder is served for good, so its finishes are the ones its files name, and no others)
   const finishes = new Set(), listed = [...sources[3].matchAll(/^  '(shop-[a-z-]+)':/gm)].map((row) => row[1]);
@@ -202,4 +242,5 @@ test('Every kit loaded together fits the part slots; every file in the folder is
   assert.deepEqual(listed.sort(), [...finishes].sort());
   const lathes = await Promise.all(['lathe.glb.gz', 'lathe-light.glb.gz'].map(async (name) => (await readFile(new URL(name, folder))).length));
   for (const other of lathes) assert(sum - other <= 3e6, `${sum - other} bytes`);
+  console.log(`# the files a page takes: ${lathes.map((other) => sum - other).reverse().join(' bytes, on a phone ')}`);
 });
