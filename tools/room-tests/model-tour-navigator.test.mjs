@@ -129,7 +129,7 @@ test('The look: a 2 px track, the existing greys and ink only, pan-y on the trac
   const nav = css.split(/\r?\n/).filter((line) => /tour-(nav|track|segments?|sections?|tip|step|current|list)\b/.test(line));
   assert(nav.length > 30, 'the navigator rules');
   const colours = new Set(nav.flatMap((line) => line.match(/#[0-9a-f]{3,6}\b/gi) || []));
-  assert.deepEqual([...colours].sort(), ['#15232f', '#5c6670', '#68747f', '#b9c2ca', '#d3d9de', '#dfe4e8', '#fff'], 'the navigator\'s colours');
+  assert.deepEqual([...colours].sort(), ['#15232f', '#4b535b', '#5c6670', '#68747f', '#b9c2ca', '#d3d9de', '#dfe4e8', '#fff'], 'the navigator\'s colours (#4b535b: the site\'s label grey, on the phone list\'s chapter names)');
   // Greys and the site's near-black ink (#15232f) only: no channel more than 26 levels from another (no blue, no purple).
   for (const colour of colours) {
     const hex = colour.length === 4 ? colour.slice(1).split('').map((c) => c + c).join('') : colour.slice(1);

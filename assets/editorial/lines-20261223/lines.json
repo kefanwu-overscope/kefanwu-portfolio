@@ -1,0 +1,11 @@
+{
+  "steering": {
+    "src": "assets/editorial/lines-20261223/steering.webp",
+    "w": 1200,
+    "h": 800,
+    "cover": "assets/editorial/steering-assembly-20261223/steering-wide-1200.webp",
+    "srcset": "assets/editorial/lines-20261223/steering-600.webp?v=6ae15aa37246 600w, assets/editorial/lines-20261223/steering.webp?v=f99b9ad38f3a 1200w",
+    "sha256": "f99b9ad38f3a37017334019885f4dc70ff5190942543772597364438fb3b39e3",
+    "src600": "assets/editorial/lines-20261223/steering-600.webp"
+  }
+}

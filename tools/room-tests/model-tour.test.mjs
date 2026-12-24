@@ -588,11 +588,11 @@ test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps t
     const html = await read(page);
     assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=wow-20261222/, page);
-    assert.match(html, /project-case-3d\.js\?v=wow-20261222/, page);
+    assert.match(html, /case-study\.js\?v=guides-20261222/, page);
+    assert.match(html, /project-case-3d\.js\?v=assembly-20261223/, page);
   }
-  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=steel-20261216">/);
-  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=steel-20261216'\)/);
+  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=assembly-20261223">/);
+  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=assembly-20261223'\)/);
   // The 2026-12-04 tour stays in the repository byte for byte (published, unreferenced): the oracle above.
   const css = await read('project-model-tour-20261221.css'), cssBefore = await read('project-model-tour-20261204.css'), cssPublished = await read('project-model-tour-20261216.css');
   // navigator-20261215: the rules the timeline replaced, named one by one: the numbered marks and their rows (wide, narrow,
@@ -603,23 +603,33 @@ test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps t
     /^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #245cab;/, /^\.case-tour \.tour-controls \{ height: 88px; align-items: stretch; \}$/,
     /^\.case-tour\[data-tour-steps="9"\] \.tour-(controls|markers) /, /^\.case-tour\[data-tour-chapters\] \.tour-(controls|markers) /,
   ];
+  // guides-20261222: the small labels' and links' new look (detail-labels-links.test.mjs), and the 2-4 px that keep the
+  // stage, the caption's lines and the narrow play button where the old labels had them.
+  const RELABELLED = [
+    /^\.case-tour-hero \.hero-kicker \{ grid-column: 2 \/ 4;/, /^\.case-tour-first > \.case-tour-facts dt \{/, /^\.case-tour \.tour-eyebrow \{/,
+    /^\.case-tour(\[data-tour-state=static\] \.tour-beats)? \.tour-evidence(:not\(:empty\))? \{/, /^\.tour-explore \{/, /^\.case-tour \.tour-toggle \{ position: absolute;/,
+  ];
+  const relabelled = (line) => RELABELLED.some((re) => re.test(line.trim()));
   const replaced = (line) => REPLACED.some((re) => re.test(line.trim()));
   const rules = (sheet) => sheet.split(/\r?\n/).filter((l) => /\{.*\}/.test(l));
   // Every 2026-12-04 rule, and every rule of the published 2026-12-16 sheet, is in the new sheet unchanged but for those.
   // (Except the three facts' rules: since fix2 B2 the facts are their own block after the first screen, tour-facts.test.mjs.)
   // (And since 2026-12-15, T8: the rack-travel label's two lines at 12.5 px, kept inside the stage.)
-  for (const line of rules(cssBefore).filter((l) => !/\.case-tour-hero \.case-summary|\.tour-travel-(label|rate) \{/.test(l))) assert(css.includes(line) || replaced(line), `rule kept: ${line.slice(0, 80)}`);
-  for (const line of rules(cssPublished)) assert(css.includes(line) || replaced(line), `published rule kept: ${line.slice(0, 80)}`);
+  for (const line of rules(cssBefore).filter((l) => !/\.case-tour-hero \.case-summary|\.tour-travel-(label|rate) \{/.test(l))) assert(css.includes(line) || replaced(line) || relabelled(line), `rule kept: ${line.slice(0, 80)}`);
+  for (const line of rules(cssPublished)) assert(css.includes(line) || replaced(line) || relabelled(line), `published rule kept: ${line.slice(0, 80)}`);
   assert.equal(rules(cssPublished).filter(replaced).length, 28, 'the replaced rules, counted (two of them twice, in two media blocks)');
+  assert.equal(rules(cssPublished).filter((line) => relabelled(line) && !css.includes(line)).length, 10, 'the relabelled rules, counted');
   assert.match(css, /\.tour-travel-label \{ font-size: 12\.5px; fill: #30383f; \}/); assert.match(css, /\.tour-travel-rate \{ font-size: 12\.5px; fill: #5c6670; \}/);
-  const added = rules(css).filter((l) => !cssBefore.includes(l));
+  // guides-20261222: the phones' block at the sheet's end is outside this list: it holds nothing but rules inside its width queries
+  // (model-tour-phone.test.mjs checks that, and what it sets); every rule before it is still held to the list.
+  const added = rules(css.slice(0, css.indexOf('/* ---- phones (guides-20261222'))).filter((l) => !cssBefore.includes(l));
   // data-tour-failure=motion: only a tour that needs its source motion can give up for want of it (steering never does).
   // tour-part-label, tour-load: vineRobot's exploded-view labels and FEA loads (overlay kinds steering never has);
   // tour-wait: the status line of a tour waiting for its motion (steering needs none, so it never has one).
   // 2026-12-15: a tour in chapters (steering) has its chapter buttons and a wrapping control row on narrow stages.
   // navigator-20261215: the timeline (tour-nav, tour-track, tour-segment(s), tour-section(s), tour-tip; on narrow stages
   // tour-step, tour-current, tour-list), the caption at its fixed top and the near-black focus ring.
-  for (const line of added) assert(/data-tour-steps="9"|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-wedge|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
+  for (const line of added.filter((l) => !relabelled(l))) assert(/data-tour-steps="9"|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-wedge|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
   for (const beat of STEERING_TOUR.beats) for (const overlay of beat.overlays || []) assert(!['parts', 'loads', 'support'].includes(overlay.kind), `${beat.id}: steering has no ${overlay.kind} overlay`);
   assert.equal(STEERING_TOUR.motion, undefined, 'steering never waits for a motion (no tour-wait line)');
   assert.equal(STEERING_TOUR.sourceMotion, undefined, 'steering still fetches its source motion as before');
@@ -629,5 +639,7 @@ test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps t
   // (steering-wow-20261221: and how the machining beats' machines come, hold the work and go, and their spindles' turns; and
   // what each weld is held in, on its way in and out)
   // (steering-process-20261222: and when the machines' castings are left out, and the shaft's change of ends in the picture)
-  assert.deepEqual([...STEERING_TOUR.rig.channels], ['lathe', 'mill', 'cage', 'weld', 'mount', 'fatigue', 'mountTorch', 'weldTorch', 'weldStand', 'mountStand', 'latheSet', 'latheBar', 'latheTurns', 'millSet', 'millTool', 'cageSet', 'cageTurns', 'cageChange', 'apart', 'aside', 'workOnly', 'latheChange', 'recede', 'shown']);
+  // (guides-polish-20261222: and how far off its work each of the lathes' tools is, which now come and go at a pace the eye follows)
+  // (guides-assembly-20261223: less `shown`, which stood the finished cage beside its raw slug: one workpiece in the picture)
+  assert.deepEqual([...STEERING_TOUR.rig.channels], ['lathe', 'mill', 'cage', 'weld', 'mount', 'fatigue', 'mountTorch', 'weldTorch', 'weldStand', 'mountStand', 'latheSet', 'latheBar', 'latheTurns', 'millSet', 'millTool', 'cageSet', 'cageTurns', 'cageChange', 'apart', 'aside', 'workOnly', 'latheChange', 'recede', 'toolOff', 'quillOff', 'barOff']);
 });

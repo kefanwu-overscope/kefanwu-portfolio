@@ -506,7 +506,7 @@ const EXPLODED_LABELS = [
   { label: text('Internal spool', 'projectData.vineRobot.details[2].points[2]'), part: 'mat_printed_part_35', point: [-0.0203, -0.348, 2.3394], phone: false },
   { label: text('C-shaped A36 brackets', 'caseStudyData.vineRobot.chapters[2].paragraphs[1]'), part: 'mat_printed_part_19', point: [0.95, -0.955, 1.511], phone: true },
   { label: text('6061-T6 plates', 'caseStudyData.vineRobot.chapters[2].paragraphs[1]'), part: 'mat_aero_part_3', point: [...PLATE_ANCHOR], phone: true },
-  { label: text('19 L polypropylene pail', 'caseStudyData.vineRobot.chapters[0].paragraphs[1]'), part: 'mat_glass_part_0', point: [-0.7184, -0.6464, 1.6414], phone: true },
+  { label: text('19 L polypropylene pail', 'caseStudyData.vineRobot.chapters[0].paragraphs[1]'), part: 'mat_glass_part_0', point: [-0.7184, -0.6464, 1.6414], phone: true, lean: 'right' }, // (over the pail, not across the converter to its left)
   // fix2: on the converter's funnel face (the old point was 0.055 units inside the part, behind the face the dot shows).
   { label: text('Cross-section converter', 'projectData.vineRobot.gallery[5].alt'), part: 'mat_printed_part_30', point: [-0.8494, -0.399, 2.0023], phone: false },
 ];
@@ -618,6 +618,7 @@ const tourOf = (FEA_BEAT, field) => Object.freeze({
       // The outlet: the circular converter and its body out, the partitioned converter in, its body everts.
       id: 'outlet', eyebrow: 'Decisions',
       title: text('Fixed outlet with replaceable converters', 'caseStudyData.vineRobot.engineering.checks[1][1]'),
+      phoneTitle: text('Replaceable converters', 'caseStudyData.vineRobot.engineering.checks[1][1]'), // (one line; the sentence says the outlet is fixed)
       line: text('A fixed outlet stiffens the cut wall while interchangeable converters change body geometry.', 'caseStudyData.vineRobot.chapters[1].paragraphs[1]'),
       evidence: text('Built + used', 'caseStudyData.vineRobot.engineering.checks[1][3]'),
       leader: { name: 'tour-converter-partitioned', point: [-1.15, -0.2965, 1.62] }, leaderAt: 4.8,

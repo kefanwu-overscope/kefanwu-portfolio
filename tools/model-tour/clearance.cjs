@@ -41,8 +41,9 @@ let OUT = path.resolve(TREE, '..', 'steering', 'build', 'clearance');
 { const k = process.argv.indexOf('--out'); if (k > 0 && process.argv[k + 1]) OUT = path.resolve(process.argv[k + 1]); }
 const QUICK = process.argv.includes('--quick'); // coarse grids for a smoke run only; never the gate result
 if (QUICK && process.argv.indexOf('--out') < 0) { console.error('--quick needs an explicit --out (it must not overwrite the gate result)'); process.exit(2); }
-const DIR = path.join(TREE, 'assets', 'studio-motion', 'steering');
-const MANIFEST = 'manifest.58205faed00ee856.json';
+// The live model's package (steering-assembly-20261223: with its bearings, cross screws and nuts). It was pinned to the first published one.
+const LIVE = path.join(TREE, 'assets', 'studio-motion', JSON.parse(fs.readFileSync(path.join(TREE, 'assets', 'studio-motion', 'index.json'), 'utf8')).projects.steering.manifest);
+const DIR = path.dirname(LIVE), MANIFEST = path.basename(LIVE);
 const m = JSON.parse(fs.readFileSync(path.join(DIR, MANIFEST), 'utf8'));
 const raw = zlib.gunzipSync(fs.readFileSync(path.join(DIR, m.buffers.geometry.url)));
 const buffer = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
@@ -92,7 +93,7 @@ const parts = m.nodes.map((n, i) => {
   return { i, name: n.name, group, pos, idx, nT: idx.length / 3, moving: group !== FIXED, wpos: group === FIXED ? pos : new Float64Array(pos.length) };
 });
 const totalTris = parts.reduce((s, p) => s + p.nT, 0);
-if (parts.length !== 52 || totalTris !== 158538) throw new Error(`inventory changed: ${parts.length} nodes, ${totalTris} triangles`);
+if (parts.length !== 67 || totalTris !== 175530) throw new Error(`inventory changed: ${parts.length} nodes, ${totalTris} triangles`);
 const byName = Object.fromEntries(parts.map((p) => [p.name, p]));
 
 // Mesh closedness: weld equal positions, count edges used by exactly one triangle / more than two.

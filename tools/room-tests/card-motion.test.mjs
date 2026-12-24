@@ -126,9 +126,9 @@ const sha = (b) => createHash('sha256').update(b).digest('hex');
 
 test('The homepage reads the new manifest; the detail pages keep theirs; the new frames are immutable', () => {
   const index = read('index.html');
-  // steel-20261216: both pages read the copies whose steering entry is the matte-steel set (checked below).
-  assert.ok(index.includes('<script src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-white-20261216.json"></script>'));
-  assert.ok(read('case-study.html').includes('<script defer src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-detail-white-20261216.json"></script>'));
+  // Both pages read the copies whose steering entry is the set with the bearings and cross screws (steering-assembly-20261223, checked below).
+  assert.ok(index.includes('<script src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-white-20261223.json"></script>'));
+  assert.ok(read('case-study.html').includes('<script defer src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-detail-white-20261223.json"></script>'));
   const rules = json('vercel.json').headers;
   const rule = rules.find((r) => r.source === '/assets/exploded/card-motion-20261203/:path*');
   assert.ok(rule && rule.headers.some((h) => h.key === 'Cache-Control' && h.value === 'public, max-age=31536000, immutable'));
@@ -195,9 +195,15 @@ test('Frame 0 is the published cover frame; periodic passes end on it', () => {
 // steel-20261216: the steering parts re-rendered in matte steel. The pages read copies of the two published manifests
 // in which only the steering entry moves to the new dated set: same frame count, size, mode, label and chunk layout,
 // every frame and chunk content-addressed, the poster is frame 0, and every other project is the published entry.
-test('The steel-20261216 manifests change only steering, to the matte-steel frames', () => {
-  for (const [name, base, quality] of [['assets/exploded/manifest-white-20261216.json', manifest, 'sd'],
-    ['assets/exploded/manifest-detail-white-20261216.json', json('assets/exploded/manifest-detail-white-20261024.json'), 'hd']]) {
+// steering-assembly-20261223: the same step once more, to the frames with the bearings and the lower shaft's cross screws.
+for (const [title, set, home, detail, homeBase, detailBase] of [
+  ['The steel-20261216 manifests change only steering, to the matte-steel frames', 'steering-steel-20261216',
+    'manifest-white-20261216', 'manifest-detail-white-20261216', 'manifest-white-20261203', 'manifest-detail-white-20261024'],
+  ['The 20261223 manifests change only steering, to the frames with the bearings and cross screws', 'steering-assembly-20261223',
+    'manifest-white-20261223', 'manifest-detail-white-20261223', 'manifest-white-20261216', 'manifest-detail-white-20261216'],
+]) test(title, () => {
+  for (const [name, base, quality] of [[`assets/exploded/${home}.json`, json(`assets/exploded/${homeBase}.json`), 'sd'],
+    [`assets/exploded/${detail}.json`, json(`assets/exploded/${detailBase}.json`), 'hd']]) {
     const next = json(name);
     assert.deepEqual(Object.keys(next.projects), Object.keys(base.projects), name);
     for (const key of Object.keys(base.projects)) if (key !== 'steering') assert.deepEqual(next.projects[key], base.projects[key], `${name} ${key}`);
@@ -208,7 +214,7 @@ test('The steel-20261216 manifests change only steering, to the matte-steel fram
     let total = 0;
     e.frames.forEach((url, i) => {
       const [path, v] = url.split('?v=');
-      assert.equal(path, `assets/exploded/steering-steel-20261216/${quality}/steering/${String(i).padStart(2, '0')}.webp`);
+      assert.equal(path, `assets/exploded/${set}/${quality}/steering/${String(i).padStart(2, '0')}.webp`);
       const f = bytes(path); total += f.length; assert.equal(v, sha(f).slice(0, 12));
     });
     assert.equal(e.bytes, total); assert.equal(e.chunkBytes, total);
@@ -219,7 +225,7 @@ test('The steel-20261216 manifests change only steering, to the matte-steel fram
       for (const f of chunk.frames) assert.ok(c.subarray(f.offset, f.offset + f.length).equals(bytes(e.frames[f.index].split('?')[0])));
     });
     const prov = json(e.provenance);
-    assert.equal(prov.revision, 'steering-steel-20261216'); assert.equal(prov.supersedes, b.provenance); assert.equal(prov.frameCount, 121);
+    assert.equal(prov.revision, set); assert.equal(prov.supersedes, b.provenance); assert.equal(prov.frameCount, 121);
     assert.equal(sha(bytes(`assets/studio-motion/${prov.sourceManifest}`)), prov.sourceManifestSha256);
     const ct = next.chunkTransport;
     assert.equal(ct.frameCount, Object.values(next.projects).reduce((a, p) => a + p.frames.length, 0));
@@ -228,7 +234,7 @@ test('The steel-20261216 manifests change only steering, to the matte-steel fram
   }
   const rules = json('vercel.json').headers;
   for (const dir of ['exploded', 'editorial', 'studio-motion']) {
-    const rule = rules.find((r) => r.source === `/assets/${dir}/steering-steel-20261216/:path*`);
+    const rule = rules.find((r) => r.source === `/assets/${dir}/${set}/:path*`);
     assert.ok(rule && rule.headers.some((h) => h.key === 'Cache-Control' && h.value === 'public, max-age=31536000, immutable'), dir);
   }
 });

@@ -18,7 +18,10 @@ source vertex/normal/color/UV/procedural values, permits attribute-aware seam
 collapses, locks borders and each part's extrema, and bounds its appearance
 error at 0.008. Tiny material regions stay present. This is display geometry,
 not engineering tolerancing. Carbon and the perforated sheet seat are not
-simplified. Source-space carbon/wood coordinates remain float32; the room uses
+simplified. Steering's bearings, cross screws and lock nuts
+(`tools/steering-assembly-20261223/`) keep 35 and 50 percent of their triangles
+instead of the usual 10, so that the rings stay round (`NODE_RATIOS`).
+Source-space carbon/wood coordinates remain float32; the room uses
 the same procedural shader as `studio-inspector-materials.js`.
 
 Only `models/room-current/index.json` and its referenced `.glb.gz` files belong

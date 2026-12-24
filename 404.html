@@ -11,7 +11,7 @@
     <!-- root-absolute paths: Vercel serves this page at any missing (possibly nested) URL -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/InterTight-600.woff2" crossorigin />
     <link rel="stylesheet" href="/fonts.css?v=studio-polish-20260907" />
-    <link rel="stylesheet" href="/site-tokens-20261120.css?v=refresh-20261120" />
+    <link rel="stylesheet" href="/site-tokens-20261120.css?v=guides-20261222" />
     <style>
       /* The site's running head and type (site-tokens-20261120.css); this page adds only its own layout. */
       *, *::before, *::after { box-sizing: border-box; }
@@ -42,8 +42,8 @@
         max-width: 11em;
         text-wrap: balance;
         color: var(--kw-ink);
-        font: 600 96px/92px var(--kw-f-display);
-        letter-spacing: -0.045em;
+        font: 600 96px/96px var(--kw-f-display);
+        letter-spacing: -0.02em;
       }
       .lead { margin: 32px 0 0; max-width: 36em; color: var(--kw-text); font: 400 18px/30px var(--kw-f-text); }
       .exits { margin: 56px 0 0; padding: 0; max-width: 560px; list-style: none; border-top: 1px solid var(--kw-ink); }
@@ -69,12 +69,10 @@
         .kw-rh-plain .site-nav { display: none; }
         main { width: calc(100% - 40px); padding: 56px 0 80px; }
         .kw-opener { margin-bottom: 32px; }
-        h1 { font-size: 56px; line-height: 52px; letter-spacing: -0.04em; }
+        /* two lines down to 320px */
+        h1 { font-size: min(56px, (100vw - 40px) / 6.5); line-height: 1; }
         .lead { margin-top: 24px; font-size: 17px; line-height: 28px; }
         .exits { margin-top: 40px; }
-      }
-      @media (max-width: 370px) {
-        h1 { font-size: 48px; line-height: 46px; }
       }
       @media (prefers-reduced-motion: reduce) {
         .exits a { transition: none; }

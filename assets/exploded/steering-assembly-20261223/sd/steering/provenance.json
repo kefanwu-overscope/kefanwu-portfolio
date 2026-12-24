@@ -1,0 +1,81 @@
+{
+  "project": "steering",
+  "renderer": "Three.js r185 WebGL, source geometry and sampled motion",
+  "revision": "steering-assembly-20261223",
+  "palette": "studio-photo-materials.js",
+  "background": "#ffffff",
+  "backgroundComposition": "Opaque white scene background participates in physical transmission; native WebGL antialiasing; no pixel filtering.",
+  "sourceManifest": "steering-assembly-20261223/manifest.c362f11984811a5b.json",
+  "sourceManifestSha256": "c362f11984811a5b7d19aa815d2183df68d1989758658ccf95e7b76efa02123d",
+  "addedParts": {
+    "date": "2026-12-23",
+    "nodes": [
+      "bearing_1_outer_ring",
+      "bearing_1_shields",
+      "bearing_1_inner_ring",
+      "bearing_2_outer_ring",
+      "bearing_2_shields",
+      "bearing_2_inner_ring",
+      "bearing_3_outer_ring",
+      "bearing_3_shields",
+      "bearing_3_inner_ring",
+      "cross_screw_upper",
+      "cross_screw_lower",
+      "lock_nut_upper",
+      "lock_nut_upper_insert",
+      "lock_nut_lower",
+      "lock_nut_lower_insert"
+    ],
+    "generator": "tools/steering-assembly-20261223/parts.mjs (geometry), build.mjs (package); what is measured and what is schematic: README.md there",
+    "fromCad": "The three bearings: places, axes, outside diameter, bore, width, ring thickness, corner chamfers and the two solid shields (8-CP01-P08, the three the CAD has). The balls behind the shields are not drawn.",
+    "schematic": "The cross screws and lock nuts are not in the CAD. The hardware is the one the page's fatigue estimate names (two M4 class 12.9 screws right through the shaft, a nylon lock nut on the far side); which side the heads are on, the screws' length, the head and nut sizes and every colour and finish of the added parts are schematic (the lock nuts are drawn as dark as the screws so that they show on the white page)."
+  },
+  "cache": "Every file sits at a new dated path; the superseded set stays in the repository, unchanged.",
+  "supersedes": "assets/exploded/steering-steel-20261216/sd/steering/provenance.json",
+  "motion": "Camera, sampled poses, frame count and occupancy masks are identical to the superseded set; the added bearings, cross screws and lock nuts are the only difference in the pictures (without them this renderer writes the superseded files byte for byte). The annotation anchors differ in one label only: the Upper shaft target moved in project-motion-labels.js.",
+  "camera": {
+    "position": [
+      5.688638687133791,
+      6.244581222534176,
+      9.365671157836916
+    ],
+    "target": [
+      -0.16391944885253906,
+      1.2281055450439453,
+      0.16879463195800803
+    ],
+    "up": [
+      -0.22443523578674512,
+      0.9084287710088637,
+      -0.3526839845253447
+    ],
+    "zoom": 1,
+    "frameWidth": 8.000280263699034,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverCamera": {
+    "position": [
+      5.688638687133791,
+      6.244581222534176,
+      9.365671157836916
+    ],
+    "target": [
+      -0.16391944885253906,
+      1.2281055450439453,
+      0.16879463195800803
+    ],
+    "up": [
+      -0.22443523578674512,
+      0.9084287710088637,
+      -0.3526839845253447
+    ],
+    "zoom": 1,
+    "frameWidth": 8.000280263699034,
+    "frameAspect": 1.4988290398126465
+  },
+  "coverProgress": 0,
+  "frameCount": 121,
+  "width": 640,
+  "height": 427,
+  "bytes": 726824
+}

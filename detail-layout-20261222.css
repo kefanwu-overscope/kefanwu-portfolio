@@ -4,29 +4,20 @@
    screen (.case-hero, .case-tour-first) or the scroll story (.case-motion-story), so the stage, its sizing
    and its labels are untouched. Content and its order are untouched. */
 @media screen {
-  /* ---- reading type: small text up (labels 12 px, notes and captions 15 px) ---- */
+  /* ---- reading type: small text up (notes and captions 15 px, as the labels) ---- */
   .chapter-nav a { font-size: 13px; }
-  .chapter-nav .mono { font-size: 12px; }
-  :is(.design-brief, .chapter-copy, .section-heading, .next-link) .eyebrow { font-size: 12px; }
   .chapter-figure figcaption { font-size: 15px; }
-  .evidence-type, .evidence-basis { font-size: 12px; }
-  .verification-table thead th { font-size: 12px; }
-  .verification-cell-label { font-size: 12px; }
   /* The finding is what a reader scans the review for: it takes the facts' ink, the method stays grey. */
   .verification-table td:last-child { color: #30383f; }
   .chapter-detail-link { font-size: 15px; }
   .section-heading > p { max-width: 34ch; font-size: 15px; line-height: 1.55; text-wrap: balance; }
   .gallery-item figcaption { font-size: 15px; line-height: 1.5; }
-  .gallery-item figcaption .mono { font-size: 12px; margin-top: 3px; }
+  .gallery-item figcaption .mono { margin-top: 1px; }
   :is(.evidence-section, .record-section, .studio-invitation) .text-link { font-size: 15px; }
   .tool-list li { padding: 6px 10px; font-size: 13px; line-height: 1.5; }
   .source-spec { font-size: 15px; }
-  .source-spec dt { font-size: 12px; }
-  .documented-specs dt { font-size: 13px; }
   .bom-table { font-size: 15px; }
   .bom-table caption { font-size: 14px; }
-  .bom-table thead th { font-size: 12px; }
-  .bom-table tbody th { font-size: 12px; }
   .bom-table td:last-child, .bom-table td span { font-size: 14px; }
   .studio-invitation p { font-size: 16px; line-height: 1.6; }
   .site-footer { font-size: 13px; }

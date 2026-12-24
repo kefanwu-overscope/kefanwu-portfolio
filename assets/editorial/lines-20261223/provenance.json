@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-23",
+  "purpose": "Line drawing that registers on the homepage's steering card cover (frame 0), for the \"Drawn, then built\" card arrival.",
+  "renderer": "Three.js r185 project inspector (studio-inspector.js and its modules) from commit e42a05b49b44d563fb635b4994e68834ab6982fa, loaded as tools/white-studio/export.js loads a cover: 900x600 selection canvas, source camera reset, progress 0. Tool: a copy of tools/card-lines/ with the steering cover and this folder as its paths.",
+  "method": "Two geometry passes at 4800x3200 (4x the 1200 w cover) store view normals, part ids and 24-bit view depth. Lines between neighbouring pixels: model outline and depth steps #111316; seams between parts and folds of at least crease_deg #505b66. Each line is centred on its boundary at line_px output pixels (line_px_small below 1200 w), box-averaged to each width. No cover pixel is read to draw the lines. Transparent background; lossless WebP of coverage stored in alpha_levels steps (near-lossless).",
+  "registration": "Same tool, settings, camera and pose as the drawing it replaces: fed the superseded model, the copy writes the superseded files byte for byte. The harness's own frame-0 render and the cover's (both lossless, 1800x1200) differ by one level at most, in 274 pixels.",
+  "defaults": {
+    "widths": [
+      1200,
+      600
+    ],
+    "crease_deg": 30.0,
+    "step_px": 1.0,
+    "line_px": {
+      "silhouette": 1.5,
+      "contour": 1.5,
+      "seam": 0.75,
+      "crease": 0.75,
+      "through": 0.75
+    },
+    "min_px": {
+      "silhouette": 0,
+      "contour": 6,
+      "seam": 6,
+      "crease": 8,
+      "through": 8
+    },
+    "seam_as": "seam",
+    "line_px_small": {
+      "silhouette": 1.25,
+      "contour": 1.0,
+      "seam": 0.6,
+      "crease": 0.6,
+      "through": 0.6
+    },
+    "alpha_levels": 32
+  },
+  "projects": {
+    "steering": {
+      "sourceCover": "assets/editorial/steering-assembly-20261223/steering-wide-1200.webp",
+      "sourceCover1800": "assets/editorial/steering-assembly-20261223/steering-wide-1800.webp",
+      "sourceCover1800Sha256": "7131a9900c45368a0bd703f463fe841e534202bbd286529ad2d8f803c7aa5f27",
+      "harnessCover": {
+        "webpBytesIdentical": false,
+        "pngMeanAbsDiff": 0.0726,
+        "pngMaxAbsDiff": 9,
+        "phaseCorrelationShiftPx": [
+          0,
+          0
+        ]
+      },
+      "settings": {},
+      "files": {
+        "1200": {
+          "src": "assets/editorial/lines-20261223/steering.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 12590,
+          "sha256": "f99b9ad38f3a37017334019885f4dc70ff5190942543772597364438fb3b39e3"
+        },
+        "600": {
+          "src": "assets/editorial/lines-20261223/steering-600.webp",
+          "w": 600,
+          "h": 400,
+          "bytes": 5928,
+          "sha256": "6ae15aa372469c3c49f27babbf92b1c0fb34bef5e6ec49c919cce8e71daa4377"
+        }
+      }
+    }
+  },
+  "why": "The published drawing showed the bearing cages empty and the lower shaft's cross holes open. The live steering model has had three bearings, two cross screws and two lock nuts since 2026-12-23, and its covers with them, so steering alone is drawn again. Every other project keeps its published drawing.",
+  "supersedes": "assets/editorial/lines-20261027/steering.webp and steering-600.webp (kept in the repository, unchanged)",
+  "model": {
+    "manifest": "assets/studio-motion/steering-assembly-20261223/manifest.c362f11984811a5b.json",
+    "sha256": "c362f11984811a5b7d19aa815d2183df68d1989758658ccf95e7b76efa02123d"
+  }
+}

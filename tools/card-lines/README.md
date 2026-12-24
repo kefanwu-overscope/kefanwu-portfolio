@@ -11,6 +11,10 @@ registers pixel for pixel on the card's frame-0 cover. Output goes to
 - `provenance.json`: method, renderer commit, defaults, per-project overrides,
   and the cover check.
 
+Steering's drawing was made again on 2026-12-23, over its cover with the bearings
+and cross screws: `assets/editorial/lines-20261223/`. The homepage reads that one
+(the row's last value in `card-drawing-20261027.js`).
+
 Fifteen projects are traced. `ansysCfd` is skipped because its cover is a
 scientific CFD plot. All 16 covers are renders, so no project needed the
 photo fallback, and no project used edge extraction from the cover image.

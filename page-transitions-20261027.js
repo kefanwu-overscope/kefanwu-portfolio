@@ -10,7 +10,7 @@
  *   card cover and the stage poster are the same frame-0 render (3:2), so the two snapshots are
  *   fitted to stay registered through the morph: the card's snapshot contains, the stage's covers.
  *   The morph multiplies onto the page, so the object travels, not its white box (no neighbouring
- *   card or text is covered on the way), and the card's hover controls stay out of it.
+ *   card or text is covered on the way). The card's hover controls stay out of it and fade with the page.
  * - The morph is the arrival: a detail page entered through a card morph skips its line-drawing
  *   arrival. Before the first frame this file sets html[data-vt-entry="morph"] (the page's CSS
  *   keeps the poster at full strength) and fires a "kw-vt-morph" event on window
@@ -166,7 +166,7 @@
     function name(el) {
       unname();
       el.style.viewTransitionName = NAME;
-      el.setAttribute("data-vt-named", "");   // its card controls stay out of the snapshot
+      el.setAttribute("data-vt-named", "");   // a stage's controls stay out of the snapshot
       named = el;
     }
     // How much of an element is on screen: { px: visible height, share: of its height }.
@@ -180,9 +180,11 @@
       const host = d.querySelector(".case-animation-host[data-project]");
       return host && (!key || host.dataset.project === key) ? host.querySelector(":scope > .card-media") : null;
     };
+    // A card's end is its cover, the whole 3:2 plate, not the window that cuts it: some cards enlarge the plate
+    // (home-20261120.css), and only the plate has the stage poster's framing.
     const cardOf = (key) => {
       const card = key ? d.getElementById(`project-${key}`) : null;
-      return card && card.matches(".project-card:not(.is-hidden)") ? card.querySelector(".card-media") : null;
+      return card && card.matches(".project-card:not(.is-hidden)") ? card.querySelector(".card-media > img") : null;
     };
     const pageKey = () => location.origin + location.pathname + location.search;
     const readFlag = () => {
@@ -350,7 +352,7 @@
       // the morph keeps the outgoing image at full strength as its stand-in, and only then
       // cross-fades, so it never lands on an empty frame. An image already decoded by the time the
       // transition starts changes nothing.
-      const image = el.querySelector(":scope > img");
+      const image = flag.dir === "to-card" ? el : el.querySelector(":scope > img");
       if (image) {
         let ready = false;
         const loaded = image.complete ? Promise.resolve() : new Promise((resolve) => {

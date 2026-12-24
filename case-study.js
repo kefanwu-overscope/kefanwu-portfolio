@@ -83,7 +83,7 @@
   const TOUR_PROJECTS = {
     // Two chapters (2026-12-15): Design, eight steps (twelve until machining-20261216, which drops goal, requirements, phasing and build); Fabrication, five (named How it was made until the navigator release).
     steering: { id: 'steering-20261203', steps: 13, chapters: [['Design', 8], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
-    vineRobot: { id: 'vineRobot-20261205', steps: 9, subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 } },
+    vineRobot: { id: 'vineRobot-20261205', steps: 9, subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 }, solid: true },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
   const tourInfo = tourKey ? TOUR_PROJECTS[tourKey] : null;
@@ -197,11 +197,11 @@
 
   // Render at once with the same white initial pose as the live viewer and
   // streamed animation. The catalog may refine the poster afterwards.
-  // AURA, the recoloured scanner and the matte-steel steering (steel-20261216)
+  // AURA, the recoloured scanner and the steering (steering-assembly-20261223)
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
   const coverFiles = (key) => {
-    const coverDirectory = key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-steel-20261216/' : 'assets/editorial/white-20261011/';
+    const coverDirectory = key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-assembly-20261223/' : 'assets/editorial/white-20261011/';
     return {
       src: `${coverDirectory}${key}-wide-1800.webp`,
       // The 1200w step was added later under its own dated directory.
@@ -228,7 +228,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3000);
     try {
-      const response = await fetch('assets/editorial/steering-steel-20261216/animation-covers.json', { signal: controller.signal, cache: 'force-cache' });
+      const response = await fetch('assets/editorial/steering-assembly-20261223/animation-covers.json', { signal: controller.signal, cache: 'force-cache' });
       if (!response.ok) throw new Error('Cover catalog unavailable');
       const catalog = await response.json();
       const entry = catalog.version === 1 && catalog.projects?.[key];
@@ -266,14 +266,36 @@
     return `media-${view.kind}${view.kind === 'photo' && view.width && view.width < view.height ? ' media-portrait' : ''}${view.surface === 'dark' ? ' media-dark' : view.surface === 'light' ? ' media-light' : ''}`;
   }
 
-  function imageButton(image, index) {
-    if (!image) return '';
+  function picture(image) {
     const view = presentation(image);
     const source = view.src !== image.src ? view.src : image.thumbnail || image.src;
+    return `<img src="${escape(source)}" alt="${escape(view.alt)}"${view.width && view.height ? ` width="${view.width}" height="${view.height}"` : ''} loading="lazy" decoding="async">`;
+  }
+
+  function imageButton(image, index) {
+    if (!image) return '';
     return `<button type="button" class="image-open ${mediaClass(image)}" data-image="${index}" aria-label="Open image: ${escape(image.caption || image.alt)}">
-      <img src="${escape(source)}" alt="${escape(view.alt)}"${view.width && view.height ? ` width="${view.width}" height="${view.height}"` : ''} loading="lazy" decoding="async">
+      ${picture(image)}
       <span class="image-affordance" aria-hidden="true">+</span>
     </button>`;
+  }
+
+  // Where a phone's edge cuts a sliding plot at rest, as a share of its width (.plot-strip in case-study.css): in the numbers
+  // of the temperature plot's second graph, and down the middle of the damage map's colour scale.
+  const strips = {
+    'assets/brake-dr-20261005/slide32-image3.png': { kind: 'graphs', cut: 0.536 },
+    'assets/brake-figures-20261005/fatigue-damage.png': { kind: 'map', cut: 0.8 },
+  };
+
+  // Beside its text or sliding, a plot has its "+" under the picture. There the "+" itself is the button, clear of the part
+  // that slides (.plot-strip), and the picture passes its clicks on to it: nothing hangs on how a browser treats clicks on a
+  // part drawn outside a button's box.
+  function plotFigure(image, index, slides) {
+    const strip = slides && strips[image.src];
+    return `<div class="image-open ${mediaClass(image)}">
+      ${strip ? `<div class="plot-strip plot-strip-${strip.kind}" style="--cut:${strip.cut}">${picture(image)}</div>` : picture(image)}
+      <button type="button" class="image-affordance" data-image="${index}" aria-label="Open image: ${escape(image.caption || image.alt)}">+</button>
+    </div>`;
   }
 
   function mediaStyle(image) {
@@ -281,23 +303,48 @@
     return width && height ? ` style="--media-ratio:${width / height}"` : '';
   }
 
+  // A plot stands under its text at the page's width (chapter-wide). One up to about 1.5 times as wide as high fits the
+  // figure column too, so a desktop window sets it beside the text (chapter-beside); one about twice as wide as high
+  // would shrink past reading on a phone, so it slides there (chapter-slide). A 16:9 picture does neither.
   function chapterLayout(chapter) {
     if (chapter.image === null) return ' chapter-text-only';
     const view = presentation(gallery[chapter.image]);
-    if (view.kind === 'diagram' && view.width / view.height > 3) return ' chapter-equation';
-    return ['plot', 'document'].includes(view.kind) ? ' chapter-wide' : '';
+    const ratio = view.width / view.height;
+    if (view.kind === 'diagram' && ratio > 3) return ' chapter-equation';
+    if (!['plot', 'document'].includes(view.kind)) return '';
+    return ` chapter-wide${ratio <= 1.5 ? ' chapter-beside' : ratio > 1.9 ? ' chapter-slide' : ''}`;
+  }
+
+  function chapterImage(chapter) {
+    const layout = chapterLayout(chapter), slides = layout.includes('chapter-slide');
+    return (slides || layout.includes('chapter-beside') ? plotFigure : imageButton)(gallery[chapter.image], chapter.image, slides);
   }
 
   function chapterRecords() {
     return editorial.chapters.filter(chapter => chapter.detailParagraphs?.length).map(chapter =>
       `<details class="chapter-record" id="record-chapter-${escape(chapter.id)}">
         <summary>${escape(chapter.title.replace(/\s+/g, ' ').trim())} — full account</summary>
-        <div class="source-detail-body">${chapter.detailParagraphs.map(text => `<p>${escape(text)}</p>`).join('')}<a class="chapter-detail-link chapter-return" href="#${escape(chapter.id)}">Back to chapter <span aria-hidden="true">↑</span><span class="sr-only">: ${escape(chapter.title)}</span></a></div>
+        <div class="source-detail-body">${chapter.detailParagraphs.map(text => `<p>${escape(text)}</p>`).join('')}<a class="chapter-detail-link chapter-return" href="#${escape(chapter.id)}">${linkText('Back to chapter')} <span aria-hidden="true">↑</span><span class="sr-only">: ${escape(chapter.title)}</span></a></div>
       </details>`).join('');
   }
 
+  // The underlined part of a link: its words, without the arrow.
+  const linkText = (words) => `<span class="link-text">${words}</span>`;
   // A short phone label keeps the three reading shortcuts on one row.
-  const jumpLabel = (full, short) => `<span class="jump-label-full">${full}</span><span class="jump-label-short">${short}</span>`;
+  const jumpLabel = (full, short) => linkText(`<span class="jump-label-full">${full}</span><span class="jump-label-short">${short}</span>`);
+
+  // The label breaks only after its slash.
+  const kicker = `<p class="hero-kicker eyebrow"><span class="case-number">Case ${escape(editorial.number)} / ${number(availableKeys.length)}</span><span>${escape(editorial.label).replaceAll(' ', '&nbsp;').replace('/&nbsp;', '/ ')}</span></p>`;
+  // In the three facts a number stays with its unit or noun, its pair, its range and its month ("18 s", "0.672 ± 0.063 N·m²",
+  // "350–450°C", "under-15-second"), no line starts on a dash, and the last word keeps the one before it (if the two are
+  // short enough for the narrowest column); a name ("Mk.7", "EL2") may end a line. Spans, so the text stays the stored one.
+  const VALUE = /[A-Za-z]+\.?\d+|([A-Z][a-z]+ \d{4}(?![\d–-])|\(\w+ \d+%\)|[\w-]*\d[\w°]*(?:[–-][\w°]+)+|\w+ [=—]|\d(?:[\d.,]*\d)?(?:(?: (?:±|×|to|of) \d(?:[\d.,]*\d)?)+(?: [A-Za-z][^\s—]*)?| [A-Za-z][^\s—]*))| (?=.{3,20}$)([^\s—]+ [^\s—]+)$/g;
+  const factText = (text) => escape(text).replace(VALUE, (found, value, end) => value || end ? `${end ? ' ' : ''}<span class="nowrap">${value || end}</span>` : found);
+  // The three facts. A result that opens with its figure (the row's third entry) shows it large; it stays one sentence.
+  const summaryRows = editorial.summary.map(([label, text, figure]) => {
+    const words = figure ? `<span class="result-figure">${escape(figure)} </span>${factText(text.slice(figure.length + 1))}` : factText(text);
+    return `<div><dt>${escape(label)}</dt><dd>${words}</dd></div>`;
+  }).join('');
 
   // Native chapter links and retained-room history use the same disclosure.
   // Open ancestors before scrolling, including a freshly recreated iframe.
@@ -339,13 +386,13 @@
   function downloadLinks() {
     const downloads = [...(project.downloads || []), ...(editorial.downloads || [])];
     return downloads.length ? `<div class="project-downloads"><h3>Project files</h3>${downloads.map((download) =>
-      `<a class="text-link" href="${escape(download.href)}" download>${escape(download.label)} <span aria-hidden="true">↓</span></a>`).join('')}</div>` : '';
+      `<a class="text-link" href="${escape(download.href)}" download>${linkText(escape(download.label))} <span aria-hidden="true">↓</span></a>`).join('')}</div>` : '';
   }
 
   function sourceLinks() {
     const sources = project.sources || [];
     return sources.length ? `<div class="project-downloads"><h3>Project sources</h3>${sources.map(source =>
-      `<a class="text-link" href="${escape(source.href)}" target="_blank" rel="noopener">${escape(source.label)}<span class="sr-only"> (opens in a new tab)</span></a>`).join('')}</div>` : '';
+      `<a class="text-link" href="${escape(source.href)}" target="_blank" rel="noopener">${linkText(escape(source.label))}<span class="sr-only"> (opens in a new tab)</span></a>`).join('')}</div>` : '';
   }
 
   function documentedDetails() {
@@ -402,7 +449,7 @@
     const live = tourLive;
     return `<div class="case-tour-first">
     <section class="case-hero case-tour-hero" aria-labelledby="case-title">
-      <p class="hero-kicker eyebrow"><span class="case-number">Case ${escape(editorial.number)} / ${number(availableKeys.length)}</span><span>${escape(editorial.label)}</span></p>
+      ${kicker}
       <div class="hero-heading">
         <h1 id="case-title">${escape(editorial.title)}</h1>
         <div class="hero-deck"><h2>${escape(editorial.deck)}</h2><p>${escape(editorial.description)}</p></div>
@@ -428,7 +475,7 @@
       <p id="tour-instructions" class="sr-only">${live ? `A self-running tour of the ${escape(tourInfo.subject)} model in ${tourLength}.` : `The ${tourStepsWord} steps of the ${escape(tourInfo.subject)} model${tourChapters ? ', in two chapters,' : ''} are listed below.`}</p>
       <ol class="tour-beats" aria-label="The tour, step by step"></ol>
     </section>
-    <dl class="case-summary case-tour-facts" aria-label="Case study in 30 seconds">${editorial.summary.map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>
+    <dl class="case-summary case-tour-facts" aria-label="Case study in 30 seconds">${summaryRows}</dl>
     </div>`;
   }
 
@@ -466,6 +513,14 @@
       first.style.setProperty('--tour-facts-space', `${Math.max(0, Math.round(innerHeight - end))}px`);
       const box = stage.getBoundingClientRect();
       const fit = tourHomeFit(box.width, box.height);
+      // guides-20261222: a model that fills its footprint (solid) stands clear of the words beside it. In a window nearly as high as
+      // wide the last step's words ran over it; there the whole home framing (cover, drawing, model) goes right, 8 px past their box.
+      // Where no tour runs (no WebGL) no words stand there, and the cover stays in the middle.
+      const words = narrow ? null : first.querySelector('.tour-caption')?.getBoundingClientRect();
+      if (words?.width && tourInfo.solid && tourLive) {
+        const edge = box.width / 2 - (TOUR_FOOTPRINT.x1 - TOUR_FOOTPRINT.x0) / 2 * Math.min(box.width, box.height * 1.5) * fit.s;
+        fit.tx = Math.round((fit.tx + Math.max(0, words.right + 8 - box.left - edge)) * 100) / 100;
+      }
       stage.style.setProperty('--tour-fit', `translate(${fit.tx}px, ${fit.ty}px) scale(${fit.s})`);
       stage.dataset.tourFit = `${fit.s} ${fit.tx} ${fit.ty}`;
       window.dispatchEvent(new CustomEvent('case-tour-layout'));
@@ -474,7 +529,7 @@
 
   root.innerHTML = `<article>
     ${tourKey ? tourFirstScreen() : `<section class="case-hero wrap" aria-labelledby="case-title">
-      <p class="hero-kicker eyebrow"><span class="case-number">Case ${escape(editorial.number)} / ${number(availableKeys.length)}</span><span>${escape(editorial.label)}</span></p>
+      ${kicker}
       <div class="hero-heading">
         <h1 id="case-title">${escape(editorial.title)}</h1>
         <div class="hero-deck"><h2>${escape(editorial.deck)}</h2><p>${escape(editorial.description)}</p></div>
@@ -484,11 +539,11 @@
         ${engineering?.checks?.length ? `<a href="#verification">${jumpLabel('View results', 'Results')} <span aria-hidden="true">↓</span></a>` : ''}
         <a href="#motion">${jumpLabel('Explore model', 'Model')} <span aria-hidden="true">↓</span></a>
       </nav>
-      <dl class="case-summary" aria-label="Case study in 30 seconds">${editorial.summary.map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>
+      <dl class="case-summary" aria-label="Case study in 30 seconds">${summaryRows}</dl>
     </section>
       <section class="case-motion-story" id="motion" aria-labelledby="preview-title" data-motion-project="${escape(key)}">
       <div class="case-motion-pin"><svg class="motion-leader" aria-hidden="true"><defs><marker id="motion-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L6 4 L1 7"/></marker></defs><g class="motion-leader-live"><path class="motion-leader-halo" pathLength="1"/><path class="motion-leader-line" pathLength="1" marker-end="url(#motion-arrow)"/><circle class="motion-leader-target" r="2.5"/></g></svg>
-      <div class="motion-story-heading"><p class="eyebrow">${escape(project.title)} <span aria-hidden="true"> / </span> In motion</p><a class="motion-skip" href="#brief">The design story <span aria-hidden="true">↓</span></a></div>
+      <div class="motion-story-heading"><p class="eyebrow">${escape(project.title)} <span aria-hidden="true"> / </span> In motion</p><a class="motion-skip" href="#brief">${linkText('The design story')} <span aria-hidden="true">↓</span></a></div>
       <div class="case-preview-layout">
         <figure class="case-preview-figure">
           <div class="case-animation-host" data-motion-live="${liveModel}" data-scroll-driven="true" data-project="${escape(key)}" data-preview-title="${escape(project.title)}" data-preview-instructions="preview-instructions" role="group" aria-labelledby="preview-title">
@@ -499,7 +554,7 @@
         <aside class="preview-introduction motion-notes" aria-label="Animation notes"><p class="eyebrow motion-step-count">01 / 04</p><h2 id="preview-title">Take a closer look.</h2><p class="motion-note-body">${escape(cover.caption || editorial.deck)}</p><p class="motion-evidence-note"></p></aside>
       </div>
       <p class="motion-scroll-cue" aria-hidden="true">Scroll to explore <span>↓</span></p>
-      <div class="motion-story-footer"><p id="preview-instructions" class="sr-only">${previewInstructions}</p><div class="motion-step-buttons" role="group" aria-label="Animation stages"></div><div class="motion-story-timeline"><label class="sr-only" for="motion-story-progress">Animation progress</label><input type="range" id="motion-story-progress" min="0" max="1000" step="1" value="0" aria-describedby="preview-instructions"><output for="motion-story-progress">0%</output></div><div class="preview-links">${liveModel ? '<button type="button" class="text-link motion-explore" aria-pressed="false">Explore freely</button>' : `<a class="text-link" href="${studioURL}">Explore in 3D</a>`}</div></div>
+      <div class="motion-story-footer"><p id="preview-instructions" class="sr-only">${previewInstructions}</p><div class="motion-step-buttons" role="group" aria-label="Animation stages"></div><div class="motion-story-timeline"><label class="sr-only" for="motion-story-progress">Animation progress</label><input type="range" id="motion-story-progress" min="0" max="1000" step="1" value="0" aria-describedby="preview-instructions"><output for="motion-story-progress">0%</output></div><div class="preview-links">${liveModel ? '<button type="button" class="text-link motion-explore" aria-pressed="false"><span class="link-text">Explore freely</span></button>' : `<a class="text-link" href="${studioURL}">${linkText('Explore in 3D')}</a>`}</div></div>
       </div></section>`}
     <nav class="chapter-nav" aria-label="Case study sections"><div class="chapter-nav-inner wrap">
       <a href="#motion">Motion</a>${engineering ? '<a href="#brief">Brief</a>' : ''}${editorial.chapters.map((chapter, index) => `<a href="#${escape(chapter.id)}"><span class="mono">${number(index + 1)}</span>${escape(chapter.label)}</a>`).join('')}
@@ -508,13 +563,13 @@
     </div></nav>
     ${designBrief()}
     <div class="wrap">${chapters.map((chapter, index) => `<section class="chapter${chapterLayout(chapter)}" id="${escape(chapter.id)}" aria-labelledby="${escape(chapter.id)}-title">
-      <div class="chapter-copy"><p class="eyebrow">${number(index + 1)} / ${escape(chapter.label)}</p><h2 id="${escape(chapter.id)}-title">${escape(chapter.title)}</h2>${chapter.paragraphs.map((text, paragraphIndex) => `<p${paragraphIndex === 0 ? ' class="chapter-lead"' : ''}>${escape(text)}</p>`).join('')}${chapter.detailParagraphs?.length ? `<a class="chapter-detail-link" href="#record-chapter-${escape(chapter.id)}">Full engineering detail <span aria-hidden="true">↓</span><span class="sr-only">: ${escape(chapter.title)}</span></a>` : ''}</div>
-      ${chapter.image !== null ? `<figure class="chapter-figure ${mediaClass(gallery[chapter.image])}"${mediaStyle(gallery[chapter.image])}>${imageButton(gallery[chapter.image], chapter.image)}<figcaption><span class="evidence-type">${escape(chapter.evidence)}</span>${escape(chapter.note)}</figcaption></figure>` : ''}
+      <div class="chapter-copy"><p class="eyebrow">${number(index + 1)} / ${escape(chapter.label)}</p><h2 id="${escape(chapter.id)}-title">${escape(chapter.title)}</h2>${chapter.paragraphs.map((text, paragraphIndex) => `<p${paragraphIndex === 0 ? ' class="chapter-lead"' : ''}>${escape(text)}</p>`).join('')}${chapter.detailParagraphs?.length ? `<a class="chapter-detail-link" href="#record-chapter-${escape(chapter.id)}">${linkText('Full engineering detail')} <span aria-hidden="true">↓</span><span class="sr-only">: ${escape(chapter.title)}</span></a>` : ''}</div>
+      ${chapter.image !== null ? `<figure class="chapter-figure ${mediaClass(gallery[chapter.image])}"${mediaStyle(gallery[chapter.image])}>${chapterImage(chapter)}<figcaption><span class="evidence-type">${escape(chapter.evidence)}</span>${escape(chapter.note)}</figcaption></figure>` : ''}
     </section>`).join('')}</div>
     ${requirementsReview()}
     <section class="evidence-section wrap" id="evidence" aria-labelledby="evidence-title">
       <div class="section-heading"><div><p class="eyebrow">The project images</p><h2 id="evidence-title">A closer look.</h2></div><p>${archive.length ? `${archive.length} more image${archive.length === 1 ? '. Open it' : 's. Open any'} to browse all ${gallery.length}.` : `${gallery.length === 1 ? 'The project image appears' : `All ${gallery.length} project images appear`} in the chapters above. Open any to browse the complete set.`}</p></div>
-      ${archive.length ? `<div class="gallery-grid">${archive.map(({ image, index }) => `<figure class="gallery-item ${mediaClass(image)}"${mediaStyle(image)}>${imageButton(image, index)}<figcaption><span class="mono">${number(index + 1)}</span><span>${escape(image.caption || image.alt)}</span></figcaption></figure>`).join('')}</div>` : gallery.length ? `<button type="button" class="text-link gallery-browse" data-image="0">Browse ${gallery.length === 1 ? 'the image' : `all ${imageCount(gallery.length)}`}</button>` : ''}
+      ${archive.length ? `<div class="gallery-grid">${archive.map(({ image, index }) => `<figure class="gallery-item ${mediaClass(image)}"${mediaStyle(image)}>${imageButton(image, index)}<figcaption><span class="mono">${number(index + 1)}</span><span>${escape(image.caption || image.alt)}</span></figcaption></figure>`).join('')}</div>` : gallery.length ? `<button type="button" class="text-link gallery-browse" data-image="0">${linkText(`Browse ${gallery.length === 1 ? 'the image' : `all ${imageCount(gallery.length)}`}`)}</button>` : ''}
     </section>
     ${billOfMaterials()}
     <section class="record-section wrap" id="record" aria-labelledby="record-title">
@@ -527,10 +582,10 @@
     <section class="next-section" aria-label="Continue exploring"><div class="next-inner wrap">
       <a class="next-link" href="${casePage}?project=${encodeURIComponent(nextKey)}">
         <span class="next-copy"><span class="eyebrow">Next case / ${escape(next.number)}</span><span class="next-title"><span class="next-name">${escape(next.title)}</span></span></span>
-        <span class="next-cover"${nextStyle}><img src="${escape(nextCover.src)}" srcset="${escape(nextCover.srcset)}" sizes="(max-width: 700px) calc(${nextZoom} * (100vw - 44px)), calc(${nextZoom} * min(44vw, 620px))" width="1800" height="1200" alt="" loading="lazy" decoding="async"></span>
+        <span class="next-cover"${nextStyle}><img src="${escape(nextCover.src)}" srcset="${escape(nextCover.srcset)}" sizes="(max-width: 700px) calc(${nextZoom} * (100vw - 40px)), calc(${nextZoom} * min(44vw, 620px))" width="1800" height="1200" alt="" loading="lazy" decoding="async"></span>
       </a>
-      <p class="case-contact"><a href="mailto:kwu@olin.edu">kwu@olin.edu</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kefan-wu-olin/" target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><span aria-hidden="true">·</span><a href="${escape(resumeHref)}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a></p>
-      <div class="studio-invitation"><h3>${studioMode ? 'Explore the studio.' : 'Explore the hardware.'}</h3><p>${inStudioFrame ? 'Return to the room to explore more engineering projects.' : studioMode || project.noStudio ? 'Browse more projects in the interactive engineering studio.' : 'Rotate the model and control its motion in the interactive studio.'}</p><a class="text-link" href="${studioURL}">${studioLabel} 3D Studio <span aria-hidden="true">→</span></a></div>
+      <p class="case-contact"><a href="mailto:kwu@olin.edu">${linkText('kwu@olin.edu')}</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kefan-wu-olin/" target="_blank" rel="noreferrer">${linkText('LinkedIn')}<span class="sr-only"> (opens in a new tab)</span></a><span aria-hidden="true">·</span><a href="${escape(resumeHref)}" target="_blank" rel="noopener">${linkText('Resume (PDF)')}<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <div class="studio-invitation"><h3>${studioMode ? 'Explore the studio.' : 'Explore the hardware.'}</h3><p>${inStudioFrame ? 'Return to the room to explore more engineering projects.' : studioMode || project.noStudio ? 'Browse more projects in the interactive engineering studio.' : 'Rotate the model and control its motion in the interactive studio.'}</p><a class="text-link" href="${studioURL}">${linkText(`${studioLabel} 3D Studio`)} <span aria-hidden="true">→</span></a></div>
     </div></section>
   </article>`;
   resolveCover().then(refineCover);
@@ -629,7 +684,7 @@
       poster.addEventListener('load', onDecoded, { once: true });
       poster.addEventListener('error', onDecoded, { once: true });
     }
-    import('./project-motion-arrival.js?v=cards-20261109').then(({ frameArrival }) => {
+    import('./project-motion-arrival.js?v=assembly-20261223').then(({ frameArrival }) => {
       if (done) return;
       claimed = true;
       stop();
@@ -662,6 +717,19 @@
   let imageIndex = 0;
   let opener = null;
 
+  // A figure that slides sideways is a named region in the tab order: the arrow keys move it.
+  function setPanRegion(element, label) {
+    if (label) {
+      element.tabIndex = 0;
+      element.setAttribute('role', 'region');
+      element.setAttribute('aria-label', label);
+    } else {
+      element.removeAttribute('tabindex');
+      element.removeAttribute('role');
+      element.removeAttribute('aria-label');
+    }
+  }
+
   // Portrait phones draw wide figures at stage height in a sideways-scrolling
   // stage instead of shrinking them to a strip. Image pixels stay untouched.
   function updatePan() {
@@ -673,16 +741,19 @@
       panHint.hidden = !pannable;
       if (pannable) panHint.innerHTML = `${coarsePointer?.matches ? 'Swipe' : 'Scroll sideways'} to pan <span aria-hidden="true">↔</span>`;
     }
-    if (pannable) {
-      stage.tabIndex = 0;
-      stage.setAttribute('role', 'region');
-      stage.setAttribute('aria-label', 'Enlarged image. Scroll sideways to pan.');
-    } else {
-      stage.removeAttribute('tabindex');
-      stage.removeAttribute('role');
-      stage.removeAttribute('aria-label');
-    }
+    setPanRegion(stage, pannable && 'Enlarged image. Scroll sideways to pan.');
   }
+
+  // The plots that slide in the page itself (.plot-strip in case-study.css): regions only while there is more to see.
+  let stripMoved = -Infinity;
+  const stripSizes = window.ResizeObserver && new ResizeObserver((entries) => entries.forEach(({ target }) => {
+    const { caption, alt } = images[target.parentElement.querySelector('[data-image]').dataset.image];
+    setPanRegion(target, target.scrollWidth > target.clientWidth + 1 && `${caption || alt}. Scroll sideways to pan.`);
+  }));
+  root.querySelectorAll('.plot-strip').forEach((strip) => {
+    strip.addEventListener('scroll', () => { stripMoved = performance.now(); }, { passive: true });
+    stripSizes?.observe(strip);
+  });
 
   function showImage(index) {
     imageIndex = (index + images.length) % images.length;
@@ -720,8 +791,9 @@
   }
 
   root.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-image]');
+    const trigger = event.target.closest('[data-image]') || event.target.closest('.image-open')?.querySelector('[data-image]');
     if (!trigger) return;
+    if (event.target.closest('.plot-strip') && performance.now() - stripMoved < 300) return; // the touch that stops a sliding plot is not a tap on it
     const index = Number(trigger.dataset.image);
     if (!images[index]) return;
     if (typeof dialog.showModal !== 'function') {

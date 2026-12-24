@@ -12,7 +12,7 @@ import vm from 'node:vm';
 const root = new URL('../../', import.meta.url);
 const source = fs.readFileSync(new URL('case-study.js', root), 'utf8');
 const css = fs.readFileSync(new URL('project-model-tour-20261221.css', root), 'utf8');
-const FACTS = '<dl class="case-summary" aria-label="Case study in 30 seconds">${editorial.summary.map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join(\'\')}</dl>';
+const FACTS = '<dl class="case-summary" aria-label="Case study in 30 seconds">${summaryRows}</dl>';
 const TOUR_FACTS = FACTS.replace('class="case-summary"', 'class="case-summary case-tour-facts"');
 const slice = (from, to) => { const a = source.indexOf(from), b = source.indexOf(to, a + 1); assert.ok(a >= 0 && b > a, `${from} .. ${to}`); return source.slice(a, b); };
 
@@ -38,19 +38,20 @@ test('Pages without a tour (and ?story=classic) keep the facts in their hero, un
 
 // The sizing function, run against a model of the first screen: the hero above the stage ends at `top`,
 // the tour section is the stage plus its controls (`below`).
-function layout({ width, height, top = 200, below = 44, stage = 400 }) {
+function layout({ width, height, top = 200, below = 44, stage = 400, words = null, solid = false, live = true }) {
   const fn = slice('  function layoutTour()', '  root.innerHTML');
   const vars = {}, stageStyle = {};
   const stageH = () => (vars['--tour-stage-h'] ? parseFloat(vars['--tour-stage-h']) : stage);
-  const stageEl = { getBoundingClientRect: () => ({ width, height: stageH(), top, bottom: top + stageH() }), style: { setProperty: (k, v) => { stageStyle[k] = v; } }, dataset: {} };
+  const stageEl = { getBoundingClientRect: () => ({ left: 0, width, height: stageH(), top, bottom: top + stageH() }), style: { setProperty: (k, v) => { stageStyle[k] = v; } }, dataset: {} };
   const tourEl = { getBoundingClientRect: () => ({ top, bottom: top + stageH() + below }) };
-  const first = { querySelector: (s) => (s === '.tour-stage' ? stageEl : s === '.case-tour' ? tourEl : null), style: { setProperty: (k, v) => { vars[k] = v; } } };
+  const caption = words && { getBoundingClientRect: () => ({ left: words[0], right: words[1], width: words[1] - words[0] }) };
+  const first = { querySelector: (s) => (s === '.tour-stage' ? stageEl : s === '.case-tour' ? tourEl : s === '.tour-caption' ? caption : null), style: { setProperty: (k, v) => { vars[k] = v; } } };
   const events = [];
   const context = { root: { querySelector: (s) => (s === '.case-tour-first' ? first : null) }, innerWidth: width, innerHeight: height, window: { scrollY: 0, dispatchEvent: (e) => events.push(e.type) },
-    CustomEvent: class { constructor(type) { this.type = type; } }, tourHomeFit: () => ({ s: 1, tx: 0, ty: 0 }), console, Math };
+    CustomEvent: class { constructor(type) { this.type = type; } }, tourHomeFit: () => ({ s: 1, tx: 0, ty: 0 }), tourInfo: { solid }, tourLive: live, TOUR_FOOTPRINT: { x0: .3, x1: .7 }, console, Math };
   vm.createContext(context);
   vm.runInContext(`${fn}\nlayoutTour();`, context);
-  return { stage: parseFloat(vars['--tour-stage-h']), space: parseFloat(vars['--tour-facts-space']), events };
+  return { stage: parseFloat(vars['--tour-stage-h']), space: parseFloat(vars['--tour-facts-space']), events, fit: stageEl.dataset.tourFit, cover: stageStyle['--tour-fit'] };
 }
 
 test('The stage takes the height the facts used to hold; the facts start at the fold', () => {
@@ -73,7 +74,20 @@ test('The stage takes the height the facts used to hold; the facts start at the 
   assert.ok(!slice('  function layoutTour()', '  root.innerHTML').includes('case-summary'));
 });
 
-test('The facts block is set in larger type (desktop body 18-20 px, phones 17 px; labels 13 / 12 px), from its fold space', () => {
+// guides-20261222: at frame 0 the vine robot fills its footprint, and in a window nearly as high as wide it stood under the last step's words.
+test('A model that fills its footprint goes right as far as the words need, cover and live model alike; no other window or tour changes', () => {
+  // 960x1000: stage 960 by 742 px, so the model's 40% of the 3:2 cover is 384 px wide, 288 to 672.
+  const at = (extra) => { const { fit, cover } = layout({ width: 960, height: 1000, ...extra }); assert.equal(cover, `translate(${fit.split(' ')[1]}px, 0px) scale(1)`, 'one framing for cover, drawing and model'); return Number(fit.split(' ')[1]); };
+  assert.equal(at({ words: [36, 330], solid: true }), 50, '8 px past the words');
+  assert.equal(at({ words: [36, 280], solid: true }), 0, 'words that end 8 px before the model move nothing');
+  assert.equal(at({ words: [36, 330] }), 0, 'nor a tour whose model leaves its corners empty (steering)');
+  assert.equal(at({ words: [0, 0], solid: true }), 0, 'nor words that are not shown');
+  assert.equal(at({ words: [36, 330], solid: true, live: false }), 0, 'nor a page where no tour runs (no WebGL): its cover stays in the middle');
+  assert.equal(at({ words: [0, 890], solid: true, width: 890 }), 0, 'nor words under the picture');
+  assert.match(source, /vineRobot: \{[^\n]*solid: true \}/); assert.doesNotMatch(source, /steering: \{ id:[^\n]*solid/);
+});
+
+test('The facts block is set in larger type (desktop body 18-20 px, phones 17 px; labels as everywhere on the page), from its fold space', () => {
   const rule = (selector) => { const i = css.indexOf(`${selector} {`); assert.ok(i >= 0, selector); return css.slice(i, css.indexOf('}', i)); };
   const at = css.indexOf('@media (max-width: 899px), (max-aspect-ratio: 4/5) {');
   const desk = css.slice(0, at), narrow = css.slice(at, css.indexOf('\n}', at));
@@ -81,9 +95,8 @@ test('The facts block is set in larger type (desktop body 18-20 px, phones 17 px
   const narrowRule = (s) => { const i = narrow.indexOf(`${s} {`); assert.ok(i >= 0, s); return narrow.slice(i, narrow.indexOf('}', i)); };
   assert.match(deskRule('.case-tour-first > .case-tour-facts'), /grid-row: 4;.*margin-top: var\(--tour-facts-space, 14px\)/);
   assert.match(deskRule('.case-tour-first > .case-tour-facts dd'), /font-size: clamp\(18px, 1\.35vw, 20px\)/);
-  assert.match(deskRule('.case-tour-first > .case-tour-facts dt'), /font-size: 13px/);
   assert.match(narrowRule('.case-tour-first > .case-tour-facts dd'), /font-size: 17px/);
-  assert.match(narrowRule('.case-tour-first > .case-tour-facts dt'), /font-size: 12px/);
+  for (const rules of [deskRule, narrowRule]) assert.doesNotMatch(rules('.case-tour-first > .case-tour-facts dt'), /font|color|letter-spacing/, 'the label takes the page\'s one label rule (13 and 12 px capitals until guides-20261222)');
   assert.match(narrowRule('.case-tour-first > .case-tour-facts > div'), /display: block/);
   assert.ok(!css.includes('.case-tour-hero .case-summary'), 'no rules left for facts inside the tour hero');
   assert.ok(rule('.case-tour-first').includes('--tour-stage-h: clamp(340px, calc(100svh - var(--header-height) - 280px), 960px)'));

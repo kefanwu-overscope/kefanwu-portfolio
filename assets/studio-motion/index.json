@@ -3,8 +3,8 @@
   "release": "brake-dr-20261005",
   "projects": {
     "steering": {
-      "manifest": "steering-steel-20261216/manifest.7c7af81339ed349c.json",
-      "sha256": "7c7af81339ed349c685c39eedccf8fd67f54d84d7d2922bae8e7921b6b52fc97"
+      "manifest": "steering-assembly-20261223/manifest.c362f11984811a5b.json",
+      "sha256": "c362f11984811a5b7d19aa815d2183df68d1989758658ccf95e7b76efa02123d"
     },
     "vineRobot": {
       "manifest": "vineRobot/manifest.b9a288a0d3a38c69.json",

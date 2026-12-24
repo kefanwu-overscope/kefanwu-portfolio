@@ -1,6 +1,6 @@
 import { layoutAnnotation, maskRegions } from './project-annotation-layout.js?v=dtb-20261027';
 import { renderPressureLegend } from './project-pressure-legend.js';
-import { projectMotionLabels } from './project-motion-labels.js?v=dtb-20261027';
+import { projectMotionLabels } from './project-motion-labels.js?v=assembly-20261223';
 import { projectMotionNotes } from './project-motion-notes.js?v=seat-truth-20261022';
 
 // Drawn callouts (2026-10-28): per-phase hardware occupancy of the published
@@ -13,7 +13,7 @@ const OCCUPANCY = { steering: '2685ec27b1', vineRobot: 'e04fa96249', javelin: 'd
 // further input meets a settled callout within 250 ms.
 // The published frame anchors with every point re-baked for the corrected label
 // targets (project-motion-labels.js); ?callouts=classic keeps today's file.
-const DRAWN_ANCHORS = 'assets/detail-callouts-20261028/anchors.36cd6c30cd.json';
+const DRAWN_ANCHORS = 'assets/detail-callouts-20261028/anchors.a2c7e617d0.json';
 const STROKE = 'cubic-bezier(.45,0,.2,1)', DRAW_MS = 200, DOT_DELAY = 130, DOT_MS = 80, RETRACT_MS = 120, ARRIVAL_WAIT_MS = 7000, TRACK_BELOW = .25;
 const clamp = value => Math.max(0, Math.min(1, Number(value) || 0));
 // Timers are optional so the story also runs in hosts without them (tests).
@@ -481,7 +481,7 @@ export function attachMotionStory(story) {
       window.addEventListener('pointerup', () => { dragStart = null; }, options);
       host.addEventListener('wheel', moved, options);
     }
-    if (mode) { mode.setAttribute('aria-pressed', String(free)); mode.textContent = free ? 'Back to the story ↓' : 'Explore freely'; }
+    if (mode) { mode.setAttribute('aria-pressed', String(free)); mode.innerHTML = free ? '<span class="link-text">Back to the story</span> <span aria-hidden="true">↓</span>' : '<span class="link-text">Explore freely</span>'; }
     host.dispatchEvent(new CustomEvent('case-motion-mode', { detail: { free } }));
     instructions.textContent = free
       ? 'Drag to rotate. Scroll or pinch over the model to zoom. Use the controls to play or seek; return to the scroll guide to continue the annotated sequence.'

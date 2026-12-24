@@ -342,11 +342,13 @@ test('Lightbox close replays the same target after the visible frame was reset t
 
 test('Free exploration follows displayed progress and resumes the document-driven guide explicitly', () => {
   const h = setup();
-  assert.equal(h.nodes['.motion-explore'].textContent, 'Explore freely');
+  // The words carry the underline, the arrow does not (guides-20261222).
+  const words = () => h.nodes['.motion-explore'].innerHTML;
+  assert.equal(words(), '<span class="link-text">Explore freely</span>');
   h.scrollToProgress(.22); h.drain();
   h.nodes['.motion-explore'].emit('click');
   assert.equal(h.controller.getState().free, true); assert.equal(h.modes.at(-1).free, true);
-  assert.equal(h.nodes['.motion-explore'].textContent, 'Back to the story ↓');
+  assert.equal(words(), '<span class="link-text">Back to the story</span> <span aria-hidden="true">↓</span>');
   assert.equal(h.nodes['.motion-notes'].getAttribute('aria-hidden'), 'true');
   const count = h.requests.length;
   h.scrollToProgress(.5); h.drain(); assert.equal(h.requests.length, count);
@@ -355,7 +357,7 @@ test('Free exploration follows displayed progress and resumes the document-drive
   assert.equal(h.nodes['#motion-story-progress'].value, '780');
   h.nodes['.motion-explore'].emit('click'); h.drain();
   assert.equal(h.controller.getState().free, false); assert.equal(h.modes.at(-1).free, false);
-  assert.equal(h.nodes['.motion-explore'].textContent, 'Explore freely');
+  assert.equal(words(), '<span class="link-text">Explore freely</span>');
   assertScrollBoundary(h, .78);
   assert.equal(h.requests.at(-1).progress, h.controller.getState().target);
 });

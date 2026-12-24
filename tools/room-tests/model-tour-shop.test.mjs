@@ -35,6 +35,39 @@ test('A finished part handed to the next machine is the same picture before and 
   }
 });
 
+// (guides-assembly-20261223: one workpiece in the picture. That the finished part is out of it before the stock is in, at every size, is counted in Chrome:
+// tools/hero-tests/model-tour.test.cjs. Here: a finished part is only ever over the next machine or not drawn; it never comes back to the stock's own place while the stock is there.)
+test('A finished part is not drawn beside the stock it is made from', () => {
+  const [shaft, , cage] = beats, cuts = cutsOf(timeline), channelsAt = (t) => Object.fromEntries(STEERING_RIG.channels.map((name) => [name, channelAt(timeline, t, name)]));
+  // drawn, by the beat's own clears (each of these is a cut or stands for the whole beat; a time inside a cut is drawn as after it)
+  const drawn = (beat, name, at, u = cutTime(timeline, beat.start + at) - beat.start + 1e-6) => beat.clear.every((spec) => !((spec.parts ? spec.parts.includes(name) : !spec.except.includes(name)) && u >= spec.out[1] && !(spec.in && u >= spec.in[1])));
+  const source = { position: MADE_FRAMES.shaft.point(65), quaternion: [0, 0, 0, 1] }, up = axes(HAND_OVERS[0].to)[1], place = (name, t) => {
+    const channels = channelsAt(cutTime(timeline, t)), spec = STEERING_RIG.procedural.find((item) => item.name === name);
+    return spec ? spec.place(channels, { channels, t, channelsAt }) : STEERING_RIG.transform({}, { channels, wheel: 0 }, { name, group: 'lower_shaft_and_yoke', ...source });
+  };
+  let over = 0;
+  for (let k = 0; k < shaft.duration * 120; k++) {
+    const u = k / 120; if (u < 1.001 || !drawn(shaft, 'mat_steel_part_11', u)) continue;
+    const high = dot(sub(place('mat_steel_part_11', shaft.start + u).position, source.position), up) / MM; over += 1;
+    assert(high > 500, `the finished shaft at ${u.toFixed(2)} s is ${high.toFixed(0)} mm over its bar`);
+  }
+  assert(over > 40 && over < 60, `the finished shaft goes out over ${over} pictures`);
+  assert(!drawn(shaft, 'mat_steel_part_11', 1.46) && !drawn(shaft, 'mat_steel_part_11', shaft.duration - 0.01), 'and stays out');
+  // the finished cage: from the instant its turned self goes
+  const comes = cage.clear.find((spec) => spec.parts?.includes('mat_steel_part_15')).in;
+  for (let u = 0; u < cage.duration; u += 1 / 60) assert.equal(drawn(cage, 'mat_steel_part_15', u), u > comes[0] - 1e-6, `the finished cage at ${u.toFixed(2)} s`);
+  const stock = (u) => place('made-cage-stock', cage.start + u)?.visible !== false; assert(stock(comes[0] - 0.01) && !stock(comes[1] + 0.001), 'the turned cage and the model\'s change places in one cut');
+  assert(cuts.some(([a, b]) => Math.abs(a - cage.start - comes[0]) < 1e-9 && b - a < 0.0011), 'which is drawn as one');
+  // the milled shaft over the cage's lathe, and no longer
+  const mill = (u) => place('made-mill-body', cage.start + u); let gone = null;
+  for (let k = 1; k < 120 && gone === null; k++) if (mill(k / 60)?.visible === false) gone = k / 60;
+  assert(gone > 0.3 && gone < 0.5, `the milled shaft is gone at ${gone} s`);
+  // (it only ever rises over the lathe, whose view goes down at the same time: it had dipped 40 mm first, and whipped up from there)
+  const rise = axes(HAND_OVERS[1].to)[1]; let height = -Infinity;
+  for (let k = 1; k < gone * 120; k++) { const next = dot(mill(k / 120).position, rise) / MM; assert(next >= height - 1e-6, `the milled shaft goes down at ${(k / 120).toFixed(3)} s`); height = next; }
+  for (let u = gone; u < cage.duration; u += 1 / 30) assert.equal(mill(u).visible, false, `and stays gone (${u.toFixed(2)} s)`);
+});
+
 test('A cut is drawn as a cut: no frame shows a camera or a part half way through one', () => {
   const cuts = cutsOf(timeline), own = cuts.filter(([t]) => beats.some((beat) => t >= beat.start - 1e-9 && t < beat.end));
   assert(own.length >= 8, 'the beats have cuts');
@@ -75,6 +108,66 @@ test('A turning tool leaves its cut straight out, and comes back along the bar o
       }
       assert(seen.length > 10, `${id}, pass ${k + 1}: seen leaving`);
     });
+  }
+});
+
+// (guides-polish-20261222: they crossed the picture in one to three frames, at 20 to 130 mm in a sixtieth of a second, and the cage's tool dropped 23 mm to
+// the axis between its last two passes and jumped out again. The eye follows the part of the way that is in the picture: a desktop's shows 20 to 35 mm beyond
+// the shaft's end while a tool changes; no stage up to 3440 px wide, nor a phone's, shows 100.)
+test('Tools come and go where the eye can follow them, and never appear or vanish beside the work', () => {
+  const channelsAt = (t) => Object.fromEntries(STEERING_RIG.channels.map((name) => [name, channelAt(timeline, t, name)])), STEP = 1 / 480, MOST = 22; // mm in 1/60 s
+  const lathes = [['made-lathe-shaft', 'shaft', SHAFT_TURN, ['made-lathe-tool', 'made-lathe-centre', 'made-lathe-drill', 'made-lathe-drill-2'], [1.01, 12]],
+    ['made-lathe-cage', 'cage', CAGE_TURN, ['made-cage-tool', 'made-cage-drill', 'made-cage-bar', 'made-cage-bar-2'], [0.01, 12.6]]];
+  for (const [id, frameName, part, names, [from, to]] of lathes) for (const name of names) {
+    const beat = beatOf(id), spec = MADE_PROCEDURAL.find((item) => item.name === name), frame = MADE_FRAMES[frameName]; let last = null, fastest = 0, seen = 0;
+    for (let t = beat.start + from; t < beat.start + to; t += STEP) {
+      const c = channelsAt(t), at = spec.place(c, { channels: c, t, channelsAt });
+      let now = null;
+      if (at && at.visible !== false) {
+        const off = sub(at.position, frame.point(0, 0, 0)).map((value) => value / MM), s = dot(off, frame.u), r = Math.sqrt(Math.max(0, dot(off, off) - s * s));
+        now = { near: s < part.s1 + 100 && r < part.R0 + 60, close: s < part.s1 + 35, position: at.position };
+      }
+      if (last && !now) assert(!last.near, `${name} vanishes beside the work at ${(t - beat.start).toFixed(3)} s`);
+      if (now && !last && t > beat.start + from + STEP) assert(!now.near, `${name} appears beside the work at ${(t - beat.start).toFixed(3)} s`);
+      if (now?.close && last?.close) { fastest = Math.max(fastest, Math.hypot(...sub(now.position, last.position)) / MM / STEP / 60); seen++; }
+      last = now;
+    }
+    assert(seen > 100, `${name} is seen`);
+    assert(fastest <= MOST, `${name}: ${fastest.toFixed(1)} mm in a sixtieth of a second beside the work`);
+  }
+  // the mill's, from the machine's standing still to their being up out of the picture; and the V-blocks as the table goes (28 mm in a sixtieth of a second before)
+  const mill = beats[1];
+  for (const [name, from, to] of [['made-mill-cutter', 2.7, 8.63], ['made-mill-drill', 8.65, 11.28], ['made-mill-vblock', 10.7, 11.5]]) {
+    const spec = MADE_PROCEDURAL.find((item) => item.name === name); let last = null, fastest = 0;
+    for (let t = mill.start + from; t < mill.start + to; t += STEP) {
+      const c = channelsAt(t), at = spec.place(c, { channels: c, t, channelsAt });
+      assert(at.visible, `${name} at ${(t - mill.start).toFixed(3)} s`);
+      if (last) fastest = Math.max(fastest, Math.hypot(...sub(at.position, last)) / MM / STEP / 60);
+      last = at.position;
+    }
+    assert(fastest <= (name === 'made-mill-vblock' ? 15 : 8), `${name}: ${fastest.toFixed(1)} mm in a sixtieth of a second`);
+  }
+  // and once up there the drill is gone for good: the view draws back to the whole shaft, whose picture on a tall phone (480x1040) reaches 102 mm over it as the drill
+  // goes and 122 mm at the beat's end (it hung there again, and vanished in one frame at 11.9 s)
+  const drill = MADE_PROCEDURAL.find((item) => item.name === 'made-mill-drill'), drillAt = (t) => { const c = channelsAt(mill.start + t); return drill.place(c, { channels: c, t: mill.start + t, channelsAt }); };
+  const work = drillAt(10.4).position; let up = 0, gone = false;
+  for (let t = 10.9; t < mill.duration - 0.005; t += STEP) {
+    const at = drillAt(t);
+    if (!at.visible) gone = true; else { assert(!gone, `the drill comes back at ${t.toFixed(3)} s`); up = Math.hypot(...sub(at.position, work)) / MM; }
+  }
+  assert(gone && up > 110, `the drill goes ${up.toFixed(0)} mm over the work`);
+});
+
+// (guides-polish-20261222: a torch's handle and the rod were cut off flat by the stage's end, just over a phone's caption)
+test('The torch and its rod go into the white at the foot of the stage for as long as they are in the picture', () => {
+  for (const [id, channel] of [['made-weld-inserts', 'weldTorch'], ['made-weld-mount', 'mountTorch']]) {
+    const beat = beatOf(id), edges = (beat.overlays || []).filter((item) => item.kind === 'edge');
+    assert.equal(edges.length, 1, id); assert(edges[0].foot === true && edges[0].top === false, `${id}: the stage's top stays as it is`);
+    for (let t = beat.start; t < beat.end; t += 1 / 60) {
+      const at = channelAt(timeline, t, channel);
+      // (at 1.86 of its way the torch has left the last picture that has it, a 480x1040 phone's, at 8.0 s of the rack mount's beat; a desktop's at 7.92 s)
+      if (at > 0.02 && at < 1.86) assert(t >= edges[0].draw[1] - 0.05 && t <= edges[0].out[0] + 0.03, `${id}: the torch is in the picture at ${(t - beat.start).toFixed(2)} s`);
+    }
   }
 });
 

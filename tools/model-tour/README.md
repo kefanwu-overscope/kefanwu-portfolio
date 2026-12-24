@@ -7,17 +7,18 @@ white background). The words, the numbers, the FEA fields, their colours and leg
 ones. Fabrication's five beats are documented in their own sections. The tour runs 118.3 s: Design 50.2 s (seven beats),
 then the five making beats (58.45 s) and the validation beat (9.65 s), which moved from the end of Design to the end of the tour.
 One rule for every hand-over (2026-12-22): what is finished leaves by a side of the stage, not up under the page's headline,
-and the next thing is on its way in before the stage is empty (or within a tenth of a second).
+and the next thing is on its way in before the stage is empty (or within a tenth of a second). (The two finished shafts over the
+lathes do go out by the top, at the right, as the view goes down to the machine, whose head comes in at the lower left: "Between beats", below.)
 
 | Beat | What happens | View |
 | --- | --- | --- |
 | Result, 10 s | From frame 0 the column comes apart along its own bent axis in the order it goes together (23 gaps, `apart`), hangs open for about a second and closes, last gap first; whole, the wheel turns to -45 degrees and stays there | one side all the way: `orbit(-57.5, 24.7)` (the cover's) to `orbit(-33, 14)`. Narrow stages: large, down the column from the wheel to the rack |
 | Bends, 5.9 s | The wheel's end and the rack's end slide off along their own shafts (`aside-wheel`, `aside-rack`); the two joints and the shaft between them stay, whole; the angles are drawn | side elevation, square to the joints' plane |
-| Ripple, 6.4 s | The wheel's end and the lower shaft slide back; the wheel turns -45 to 45 degrees and the plot's point with it, large beside the plots | three-quarter, slow drift |
-| Displacement and stress, 5.8 and 5.6 s | Everything above the lower shaft slides off along the shaft's axis in one move (`bare`) while the camera closes in on the shaft; the view stands still while a legend is read | leaned 33 degrees |
+| Ripple, 6.4 s | The wheel's end and the lower shaft slide back; the wheel turns -45 to 45 degrees and the plot's point with it, large beside the plots; as the plots clear, the lower shaft's two cross screws and their nuts come out beside it (`cross`) | three-quarter, slow drift |
+| Displacement and stress, 5.8 and 5.6 s | Everything above the lower shaft slides off along the shaft's axis in one move, and its cross screws and nuts off the other end (`bare`), while the camera closes in on the shaft; the view stands still while a legend is read | leaned 33 degrees |
 | Fatigue, 8.45 s | The two screws slide in along their axes, the nuts come on from the other side turning; then the field, drawn over the see-through shaft at its legend's own colours | level macro |
-| Final hardware, 8.05 s | The camera draws back from the shaft, which lies along the stage; the rack slides onto it from one side, the bearing and its arm and then the whole column, joints to wheel, from the other (`back-*`, `REBUILD`); the words and the 17.4 in after the last | from the car's side to level, from the front |
-| Validation, 9.65 s | One pull-back from the mount just welded, which never moves; the rack comes in level from the right and settles down on it, then the rest in seven whole pieces up to the wheel, each along its own shaft and from off the stage (`ARRIVALS`, `on-*`); the wheel turns once through -45 to 45 degrees; the view settles on frame 0 | `orbit(-40, -9)` to `orbit(-34, 4)` |
+| Final hardware, 8.05 s | The camera draws back from the shaft, which lies along the stage; the rack slides onto it from one side, the bearing and its arm and then the whole column, joints to wheel, from the other (`back-*`, `REBUILD`); the two cross screws and their nuts come beside the pinion and go in once it is home (`cross`); the words and the 17.4 in after the last. As the words leave, the nuts and screws come out again, so that the next beat can take the rack off | from the car's side to level, from the front |
+| Validation, 9.65 s | One pull-back from the mount just welded, which never moves; the rack comes in level from the right and settles down on it, then the rest in seven whole pieces up to the wheel, each along its own shaft and from off the stage (`ARRIVALS`, `on-*`), the two cross screws beside the pinion, and in once the lower shaft is home on it; the wheel turns once through -45 to 45 degrees; the view settles on frame 0 | `orbit(-40, -9)` to `orbit(-34, 4)` |
 
 - **What is staged, not measured.** The gaps and the slides are staging: distances chosen for the picture, along the CAD's
   own axes (`AXES`), and no claim about the order the car is put together in. The screws and nuts are the schematic ones of
@@ -46,6 +47,45 @@ and the next thing is on its way in before the stage is empty (or within a tenth
   seated at frame 0 nor a working one (screws in their holes, nuts on their screws, the mount's beads). It also lists seated
   pairs that cross in clearly more places on the way than seated (the pinion in the shaft's end as the wheel turns, as before).
 - Tests: `tools/room-tests/model-tour-choreography.test.mjs`.
+
+### The bearings and the cross screws (2026-12-23, `steering-assembly-20261223`)
+
+The live model has fifteen more parts (`tools/steering-assembly-20261223/README.md`): two bearings in the upper cage, one in the lower
+one (each an outer ring, its two shields and an inner ring), and two cross screws with their lock nuts (each nut and its nylon ring)
+through the lower shaft and the pinion's shank inside it. In the tour:
+
+- **What goes with what.** Bearing 1 travels with the upper cage, bearing 2 with the upper shaft, bearing 3 with the lower shaft, or with
+  its cage where the cage comes off or on whole. The inner rings, the screws and the nuts turn with their shafts, the outer rings and
+  shields stay with the cages. They are in the lists the beats use (`COLUMN_UP`, `COLUMN_DOWN`,
+  `ASIDE`, `OFF_STAGE`, `ARRIVALS`, `REBUILD`), the screws and nuts in `BARE` instead of `OFF_STAGE`: the ripple beat still shows them.
+- **The screws.** Each leaves along its own axis, the nut the other way, nut first; going in, the screw is home before its nut comes on.
+  One explode group, `cross`, stands them just beside the shaft: a screw 44 mm out (clear of the shaft from 31), a nut 30. They are never
+  seen alone, and never fade in the picture. Out of the shaft they go where the pinion they hold goes: in with the rack from off the stage
+  in the final hardware beat and the finale, and away with it at the start of the shaft's lathe beat; in the displacement beat, with the
+  rack long gone, off the shaft's pinion end. They are switched on and off only out there: at nine sizes from 320x568 to 2560x1080, five of
+  them on both pages, every corner of their boxes is at least 490 px outside the stage at those instants; in the lathe beat the rack has them off it by
+  0.83 s (looked at six sizes), before everything but the shaft is hidden at 0.995 s.
+  - Ripple: the lower shaft slides back with its screws in it, and they turn with it. (The pinion they hold is not drawn there.) They start out at
+    5.72 s, once the wheel is at rest, and both are out of the shaft at 6.2 s.
+  - Final hardware: the pinion is home at 1.3 s, the first screw enters the shaft at 1.47 s, all are home at 2.13 s. They start out again
+    at 7.4 s, as the 17.4 in and the words leave, and both screws are out of the shaft at 7.87 s, before the next beat's first frame.
+  - Finale: the lower shaft is home at 2.15 s, the first screw enters it at 2.32 s, all are home at 2.98 s.
+
+  They are always home while the wheel turns: the offsets are along the axes at rest.
+- **The camera is the published one.** `rig.unframed` lists the fifteen parts and the renderer's framing skips them. Compared at every
+  0.1 s of the tour at eight layouts: no difference.
+- **At the start of the shaft's lathe beat** both screws are out of the shaft, so the rack leaves at once and takes them along. The Fabrication
+  button, which plays from there, therefore starts on the whole steering with its two screws just beside the shaft; a step, and
+  every still of reduced motion, shows the beat's hold instead. The cage takes bearing 3 along; the first move along the shaft ends a little
+  sooner than it did (`APART`), so that the bearing is off the shaft's end before it goes left.
+- **The leader** (every tour, in the renderer): a played beat measured its title once, while the words were still rising, so the line could start up
+  to 8 px low and stay there; stepped to, the same beat had it right. What the words have still to rise is now taken off, and a played
+  beat's line starts where a stepped one's does.
+- **Schematic, not recorded:** the screws' heads, length and finish, the nuts, which side the heads are on, and the order everything goes together in.
+  The bearings' sizes are the CAD's; their rings, shields and edges are drawn (the model's README has both lists).
+- **Checks.** `clearance-motion.cjs --beat <id> --fps 60` for the ten beats from the opening to the cage's lathe and for the finale: no contact that is neither seated
+  at frame 0 nor a working one. A screw touches the shaft and the shank at rest, so that sweep would allow one through the other:
+  `tools/room-tests/model-tour-assembly.test.mjs` checks the order at 240 poses a second in every beat that draws them, the lathe's included, and where each of the fifteen is.
 
 ## The engine of 2026-12-21: moving views, light, explode groups, models (files dated 20261221)
 
@@ -287,7 +327,9 @@ published growth motion; `releases/model-tours-all-20261204/engine/`) is replace
   Chrome (`releases/model-tours-all-20261204/vine-v2/fix2/d/tools/anchors.cjs`): the renderer's pick at the
   anchor returns the part within 0.005 units, and 3 px either side too, at every width the leader shows on
   both pages. Chrome test: `tools/hero-tests/model-tour-vineRobot-picks.test.cjs` (every leader and part
-  label at every hold, six layouts: the named part, within 0.01 units of the anchor).
+  label at every hold, six layouts: the named part, within 0.01 units of the anchor). guides-20261222: a label
+  may have a side it prefers on stages over 700 px wide (`lean`), 12 px in the placer's cost; the pail's has the
+  right, because at 768 px a stage 2 px lower had sent it across the converter.
 - **The first vessel (Iteration):** the reinforcement (plates, brackets, connectors, feet) drops straight
   down out of the stage and is hidden once out of it; the pail is the only part at full shade. Its lid and
   converter are the reinforced build's (the first build's differed); the words name the first vessel.
@@ -396,7 +438,8 @@ None of it is badged on the page. The 2026-12-03 files (`project-model-tour-2026
 - **No pinion and no rack teeth are modelled.** The pinion and rack housings
   (`mat_steel_part_20/21/22`) stay at full shade in every beat; nothing is sectioned, made
   see-through or dimmed.
-- **The ball bearings are not in the package.** Leaders end on the cages.
+- **The ball bearings are in the package since 2026-12-23** (`steering-assembly-20261223`: the CAD's sizes, drawn rings and shields).
+  Leaders still end on the parts they name; none ends on a bearing.
 - **The wheel is a bare plate.** It is never framed close. In beat 10 it is face-on at
   whole-assembly framing.
 - **"M4" is never on a leader.** The modelled rack-clamp screws are consistent with
@@ -573,7 +616,8 @@ None of it is badged on the page. The 2026-12-03 files (`project-model-tour-2026
   (1,801 poses). The mechanism has one degree of freedom, so this covers every pose the
   tour can show.
 - **Pass condition:**
-  - no new contact against the neutral pose, with a 0.05 mm coaxial-fit tolerance;
+  - no new contact against the neutral pose, with a 0.05 mm coaxial-fit tolerance (a screw meets the pinion's shank it goes through in
+    every pose, so that pair is not judged here);
   - the joint-1 fork overlap no deeper than under the live rig.
 - **Result (2026-12-03):** pass at ±45°.
   - 0 new contacts.
@@ -581,6 +625,9 @@ None of it is badged on the page. The 2026-12-03 files (`project-model-tour-2026
   - Joint-1 depth peaks at neutral: 1.0287 mm, the same as under R0.
   - Positive controls: rack-only contact from −1.100 in; a middle-shaft-only turn makes
     contact at 4°.
+- **Result (2026-12-23), on the live package with the bearings, cross screws and nuts** (67 parts, 175,530 triangles; the gate now reads
+  the package `assets/studio-motion/index.json` names, it was pinned to the first published one): pass at ±45°, 0 new contacts, joint-1 depth
+  as before, both controls as before.
 - **Evidence:** `releases/model-story-20261203/steering/build/clearance/clearance.json`.
 
 # Steering tour, v3 (files dated 20261215, built 2026-12-15): a second chapter, "How it was made", and fixes
@@ -758,11 +805,12 @@ or states a pass or fail; the page's factor of safety 2.1 is not restated or cha
 
 ## What the beat shows, and what is schematic
 
-- **The two cross screws are not in the CAD.** They are drawn (`FATIGUE_PROCEDURAL` in
+- **The two cross screws are not in the CAD.** (Since 2026-12-23 the live model has a pair too, on the same axes and with the same
+  sizes and finish; this beat keeps its own, which its field is drawn on, and the model's are off the stage.) They are drawn (`FATIGUE_PROCEDURAL` in
   `project-model-tour-steering-20261216.js`): each a socket head cap screw (head 7 mm across, 4 mm high, 3 mm hex
   socket), a shank drawn 3.8 mm across, and a nylon-insert lock nut (7 mm across flats, 5.05 mm high with its
   collar) on the far flat, the screw's end 4.9 mm past it (an M4 x 30). Head and nut sizes, the length, the finish
-  (dark screws, light grey nuts, white nylon) and which side the heads are on are schematic; the heads are on the
+  (dark screws and nuts, white nylon; the nuts were light grey until 2026-12-23) and which side the heads are on are schematic; the heads are on the
   camera's side. Each sits on the fitted axis of its field surface (below): 0.02 to 0.03 mm from the shaft's axis,
   within 0.9 degrees of the CAD cross hole's axis. On the published shaft the shanks clear the 5.05 mm holes' walls
   by 0.5 mm (the CAD's holes; the real part's are 4.05 mm, a snug fit, per the owner on 2026-12-15, and the drawn
@@ -889,7 +937,7 @@ timing, evidence word or `detailParagraphs` changed; caption words changed only 
   the clock is held (`scrub`); on release the tour plays on if it was playing when the press began and otherwise stays
   paused where it was let go (as a video's scrubber does). A press that ends without moving is a seek to the time under
   it. Under reduced motion every seek snaps to the step's still pose.
-- **Narrow stages** (the caption under the stage): one row of previous step, the current step's name ("03 / 12
+- **Narrow stages** (the caption under the stage; since 2026-12-23 only from 701 px wide, see "Phones and the page's margins" below): one row of previous step, the current step's name ("03 / 12
   Requirements", the number within its chapter) and next step, over the timeline drawn as a line only (it takes no
   focus there; a sideways drag anywhere on the row scrubs). Tapping the name opens the list of every step (under its
   chapter's name for steering), upward over the stage, so nothing below moves; a step there seeks to its hold and closes
@@ -908,6 +956,37 @@ timing, evidence word or `detailParagraphs` changed; caption words changed only 
   on the timeline after the tour ended showed "Replay" while the pointer was still down (a seek now clears the end, so
   the button reads Play); a new press while an old scrub never got its release (a lost `pointerup`) now ends the old
   one as cancelled first, so its hold on the clock cannot outlive it.
+
+## Phones and the page's margins (2026-12-23, `guides-20261222`)
+
+What the navigator section says of narrow stages now holds for tablets (701 px and wider) only. Up to 700 px wide, in both tours
+(the last block of `project-model-tour-20261221.css`; every size and place is an agent decision):
+
+- **The step is named once**, in the control row; the label over the title is not drawn. Title 20 px on 24 px lines, sentence 15 px
+  on 22 px lines, broken evenly. The evidence word follows the sentence, in ink.
+- **The row starts on the page's margin** (20 px): Play, the step's name (it opens the list of every step), then previous and next
+  together at the right end. The chapters' names start on the same margin. Under reduced motion there is no Play and the name takes
+  its place. A sideways drag that starts on Play scrubs like the rest of the row and does not press it; a tap still plays or pauses,
+  a swipe up still scrolls.
+- **The caption's box is as high as the tour's longest caption** at that width, so the stage keeps one height from step to step:
+  96 px for steering (116 up to 367 px wide), 118 px for vineRobot (138 up to 359 px). Beside it the row is as before (88 px, 44 px without
+  chapters). Stage heights: 390x844 steering 485 px, vineRobot 507 px; 390x664 305 and 327; 361x780 403 and 445; 360x640 263 and 305;
+  412x915 554 and 576; 320x568 250 and 250.
+- **A leader starts 9 px above the title's place**, measured where the title comes to rest, not where it is when the leader first asks.
+- `phoneTitle` on a beat gives narrow stages a shorter title from the title's own words (vineRobot step 07, "Replaceable converters").
+- `tools/hero-tests/model-tour-phone.test.cjs` walks both tours at eight sizes from 320x568 to 412x915: sizes, nothing cut, each leader on
+  its part, one stage height, the row. `tools/room-tests/model-tour-phone.test.mjs` holds the stylesheet's block.
+
+**Wide stages.** The page's margin is 64 px from 1101 px and 36 px below (it was 56). The caption stands on it, or further in on
+windows wide for their height, as before. Up to 1100 px wide the views keep the 56 px of room they were framed in (`zoneFor`), so a view there is the
+one d6e58247 shows and the words stand 20 px further from it. Without that the views grew toward the words, and in a 960x1000 window the mill's
+vise touched them. White between the words and the first thing beside them (from 900 px wide; narrower stages have the words under the
+picture), on the pictures, every 0.2 s of beats 08 to 10, each line's height widened by 4 px: at least 24 px at 900x700, 910x800, 1024x768, 1024x900 and
+1100x780. In higher windows the mill's vise comes nearer: 22 px at 960x1000, 13 at 1100x900, 8 at 900x900, 1 at 1100x1000, and 2 px under the words at
+900x1100, 17 at 1100x1200 (d6e58247: 0 px, then 6, 8, 19, 21 and 37 px under them). 8 to 15 px at 1101x780 and 1180x820 (the mill's table, the cage's tool), as on d6e58247; at least 21 px from 1280x800 to 2000x1000.
+Frame 0 and a last step at home (vineRobot step 09) are framed by `tourHomeFit` in `case-study.js`. The vine robot fills its footprint (`solid` on its
+`TOUR_PROJECTS` entry), and in windows nearly as high as wide it stood under the ends of the words, so `layoutTour` moves its framing right until it is 8 px
+past the words' box; cover, arrival drawing and live model follow the one value (`data-tour-fit`). Common desktop windows, phones and tablets are as before.
 
 ## The chapter name
 
@@ -1169,7 +1248,7 @@ name no material and say nothing of who welded.
   slots, its screw with a tommy bar coming down on the shaft's top) holds it. The indexing head, collet and parallels
   of the earlier candidate are gone. For each 90 degree index (between the four flats) both screws turn up 2.5 mm
   (anticlockwise seen from above, a right-hand thread of 1.75 mm pitch), the shaft turns (by hand; the hand is not
-  drawn), and they turn down onto it again before the tool comes in: the shaft never turns under a closed clamp
+  drawn), and they turn down onto it again before the tool cuts: the shaft never turns under a closed clamp
   (`clampOpenAt`). Sizes schematic: blocks 24 x 44 x 43.5 mm with a V about 34 mm across, a relief groove at its apex
   and a slot down each side. (Review fix, so the V reads: the blocks 24 mm long, were 18; their tops 3.5 mm above the
   shaft's axis, so the V faces show beside the shaft; each clamp 8 mm wide at the block's end toward the pinion, was
@@ -1605,7 +1684,7 @@ repository with the release's other working files: no copied mesh, picture, logo
   shaft, each flat as far as the cutter has gone, each cross hole opened by the drill. The cross holes are drawn at the CAD's
   5.05 mm, as in the rest of the model; the caption's 4.05 mm is the owner's figure for the real part.
 
-## Staging (channels `apart`, `aside`, `latheSet`, `latheBar`, `latheTurns`, `latheChange`, `workOnly`, `millSet`, `millTool`, `cageSet`, `cageTurns`, `cageChange`, `recede`, `shown`)
+## Staging (channels `apart`, `aside`, `latheSet`, `latheBar`, `latheTurns`, `latheChange`, `workOnly`, `millSet`, `millTool`, `cageSet`, `cageTurns`, `cageChange`, `recede`, `toolOff`, `quillOff`, `barOff`)
 
 These channels say how far each machine has come, what holds the work and how many turns its spindle has made. Every
 place is a function of the tour's time, so a seek lands on the same picture from any side. Where a channel is not set
@@ -1614,12 +1693,26 @@ speed, `'start'` from rest and `'stop'` to rest, at the speed of the steady stre
 
 - **Between beats** one part hands over to the next machine (`handOverPlace`): the finished part is set down above the next
   machine's headstock, turned so that the view of it is the very same picture (a cut of the camera and the part in one instant); the view
-  goes down to the machine, already running, and the part leaves the picture by its top. The milled shaft follows the view down a little as it goes (`goingOn`, `APART.on.cage`, 95 mm in
-  half a second): on phones it had left up to five frames before the lathe came, and the stage stood empty. So nothing
-  dissolves or appears. (Release round, 2026-12-22: the part stood a metre to the machine's left before, and the view ran across the
+  goes down to the machine, already running, and the part goes up out of the picture. So nothing dissolves or appears. (Release round,
+  2026-12-22: the part stood a metre to the machine's left before, and the view ran across the
   headstock's charts, rows of white strokes on black, which flickered over 0.8 to 0.96 of a 341 x 256 px window.)
-  Over the shaft's lathe (`SHAFT_BY_LATHE`) and beside the cage's chuck (`SHAFT_BY_CAGE`) it stands clear of every part of them, and far
-  enough that they come in from outside the picture at every size looked at (320 to 2000 px wide). Beside the cage's chuck it is `made-mill-body`, the shaft as the mill's beat drew it.
+  Over both lathes (`SHAFT_BY_LATHE`, `SHAFT_BY_CAGE`) it stands clear of every part of them, and far
+  enough that they come in from outside the picture at every size looked at (320 to 3440 px wide). Over the cage's lathe it is `made-mill-body`, the shaft as the mill's beat drew it.
+- **One workpiece in the picture** (2026-12-23). The owner sent two pictures, the finished shaft lying over the raw bar in the chuck and the finished cage beside its raw
+  slug, and asked for the two shafts in one shot, and the cages, to be put right. How is an agent decision. (Both had stood there since 2026-12-22 to say what the stock is to become; what says it
+  now is the outline alone.) From the cut onto its lathe the finished shaft also goes on by itself (`goingOn`, `APART.on`: up, a little to the right, gathering speed), because the view alone does not leave it
+  behind in time everywhere: on a phone it was in the picture with the bar for 0.2 s, in a window higher than wide until it was hidden. `aside` says how far it has gone, 1 to 2 over the shaft's lathe, 2 to 3 over the
+  cage's; there the view alone lifts the milled shaft at first and it goes on by itself from 0.18 s, so that it leaves in one line, up and to the right (it had first gone 40 mm down with the view, to
+  fill the stage for longer: a dip of 65 px at 1486x750, then a whip up; the shop test holds that it never goes down). Then it is out of the
+  scene (1.45 s and 0.36 s into the beats). The finished cage is not drawn before it takes the turned one's place, at 12.75 s.
+  Counted 60 times a second over the three beats at 19 sizes from 320x568 to 3440x1440: never two. The finished shaft is out by 1.18 to 1.25 s and the bar in from 1.27 to 1.43; the milled one out by
+  0.22 to 0.3 s and the slug in from 0.32 to 0.42. In between there is no workpiece for 0.25 s at most, the machine already coming in, and for a few pictures the stage is quite empty: fewer than 30 of its pixels
+  darker than 245 of 255, at density 1, sixty pictures a second, the page at its top. Between the milled shaft and the cage's lathe that is three pictures (0.05 s) at 390x664 and 320x568, two at 768x1024
+  and 1920x1080, one at 390x844, 1486x750 and 2000x1000; between the finished shaft and the bar two at 390x844, one at 390x664, 320x568 and 768x1024, none at the three wide sizes. Where the page is scrolled
+  so that its header lies over the stage's top it is up to five (0.08 s, at 320x568 and 390x664 before the cage's lathe; the dip had filled one of them). It is closest in windows nearly 1.25 times as high as wide, 900 to 1000 px wide (the stage is nearly
+  square there, and the words still stand beside the model): at 900x1124 the one is out a sixtieth of a second before the other is in. The first 0.8 s of the shaft's beat are not in that count: there the whole steering draws off the shaft and goes off to the left.
+  The stock's outline (overlays of kind `outline`, `OUTLINES`: the finished part's own diameters, its shoulder and its open end) is drawn on it before the first cut (from 2.8 s, and from 1.45 s) and
+  stays there while the outside is cut to it.
 - **A cut is a cut**: an instant change is two keys a thousandth of a second apart, and a frame that fell between them (one play in
   seven at 144 a second, for each cut) showed the camera half way between two views. `cutsOf` lists every such pair and `cutTime`, in the
   renderer, never draws a time from inside one.
@@ -1644,24 +1737,23 @@ speed, `'start'` from rest and `'stop'` to rest, at the speed of the steady stre
   line, so that the toolpost lies below the cut and does not hide it.
 - **White between the words and the chuck** (2026-12-22, an agent decision). The chuck hangs out of the views' spans toward the words, and solid, it ran some tens of px in under them on
   most desktop stages. So on a wide stage both lathes' views aim nearer the chuck than the cut (a phone keeps its own aims, `phone`), and a key's `slim` moves the picture further right on a
-  stage of less than 1280 px (that many px at 1024). Measured on the pictures at ten sizes from 1024x768 to 2560x1440, every 0.2 s: 21 px of white at the least beside a chuck; at the mill 46 px or more from 1280 px on.
-  Below 1280 px the mill's soft table comes nearer (11 px at 1100x780), and on the narrowest wide stage, 910x800, the shaft's chuck stands 5 px from the words. `model-tour.test.cjs`
+  stage of less than 1280 px (that many px at 1024). Measured on the pictures at ten sizes from 1024x768 to 2560x1440, every 0.2 s: 21 px of white at the least beside a chuck; at the mill 46 px or more from 1280 px on
+  (43 px, at 1280x800, since the page's margin there is 64 px, 2026-12-23).
+  Below 1280 px the mill's soft table came nearer (11 px at 1100x780), and on the narrowest wide stage, 910x800, the shaft's chuck stood 5 px from the words; since the page's margin
+  there is 36 px (2026-12-23) they stand 31 and 24 px from them. `model-tour.test.cjs`
   measures the whole chuck (two bodies, three jaws) and holds it to 16 px at nine sizes from 1024x768 up; if a view, a chuck or a caption changes, run it.
-- **The finished part beside its stock** (2026-12-22): the finished shaft goes down to the lathe with the view and lies 41 mm over the raw bar
-  (`shaftOver`, to `aside` 2); the finished cage stands 84 mm before the raw slug's face (`cageShown`, `shown`). Its outline (overlays of kind
-  `outline`, `OUTLINES`: its own diameters, its shoulder and its open end) goes from it into the stock and stays there while the outside is cut to
-  it. The shaft then goes off to the right, and the cage up to the right, over the tool that is coming in. In a shop the finished part would not be there; it says what the stock is to become.
 - **The stage's top and bottom edges** (overlays of kind `edge`, with `foot: true` for the bottom, 2026-12-22): a machine, a cutter's shank or a jaw that reaches over
   the top of the stage fades to the page's white over its last 44 px (30 on a phone) instead of ending in a hard line under the page's title;
-  in the three machining beats the bottom does the same over the timeline, where a bed, a table or a toolpost used to be cut off flat. The splined
-  ends' beat has the bottom alone (`top: false`), for the torch and the filler rod; the rack mount's has none, because its base plate comes near the
-  stage's end. Each band is a 1 x 180 pixel picture (`edgePicture`), as the legend's ramp is: painted as an SVG gradient, they held two frames for about
+  in the three machining beats the bottom does the same over the timeline, where a bed, a table or a toolpost used to be cut off flat.
+  In the two weld beats (2026-12-23) the bottom alone does (`top: false`), while the torch and the filler rod are there: the rod's end and the torch's handle were cut
+  off flat, on a phone just over the caption's title. The rack mount's band is 22 px tall (`tall`), not 44: on wide stages its base plate's corner comes to 23 px
+  of the stage's end while the seams are laid. Each band is a 1 x 180 pixel picture (`edgePicture`), as the legend's ramp is: painted as an SVG gradient, they held two frames for about
   75 ms each as they first came in, 0.6 and 0.8 s into the shaft's lathe (4 loads of 4, at 1486x750 and at 390x844; as pictures, in none).
 - **The cage's tone at the end** (`TOUR_STOCK.settle`): the turned stock is drawn a little lighter and smoother than the plain steel; while the
   chuck leaves it goes over to the plain steel's look and takes the shadows that lie on it, so the model's own cage takes its place in the
   same tone.
-- **The shaft's lathe** (13.5 s): the steering draws off the lower shaft's two ends (90 mm, `APART`) and goes off to the left, solid; the finished
-  shaft goes down with the view to the lathe and lies over the dark raw bar in the chuck, and its outline comes down into the bar. The tailstock's centre
+- **The shaft's lathe** (13.5 s): the steering draws off the lower shaft's two ends (90 mm, `APART`) and goes off to the left, solid; the view goes down to the lathe with the dark raw bar in its chuck while the finished
+  shaft goes up out of the picture, and the shaft's outline is drawn on the bar. The tailstock's centre
   and the tool come up from the right (74 mm, `SHAFT_CHANGE.waits`; tool, saddle, tailstock and centre together, so none nears another). The
   chuck stands still until the view has settled, and is at speed before the tool reaches the bar. Seen
   from the side, from right to left, the 22 mm pass, then the 19.05 mm pass, a long chip coming off each; each size is marked once reached. The
@@ -1677,8 +1769,8 @@ speed, `'start'` from rest and `'stop'` to rest, at the speed of the steady stre
   bore. The table goes into the white and the V-blocks slide away. The milled flats are drawn a little brighter than the turned steel (`MILLED`).
   The strap clamps, step blocks and studs that hold the V-blocks to the table are not drawn (`MILL_STRAPS_OFF`): dark and larger than the
   shaft, they hid it. So the V-blocks stand on the table and nothing holds them down.
-- **The cage's lathe** (14.1 s): one move from the milled shaft down to the lathe, with the slug of 3 in bar, dark, in its chuck and the finished cage beside
-  it, and on in to the slug, its size marked. It is faced, stepped down in two passes (62 mm between them is a schematic size) to a collar 12 mm long, drilled through, and its
+- **The cage's lathe** (14.1 s): one move from the milled shaft down to the lathe, with the slug of 3 in bar, dark, in its chuck,
+  and on in to the slug, its size marked, then the cage's outline on it. It is faced, stepped down in two passes (62 mm between them is a schematic size) to a collar 12 mm long, drilled through, and its
   first seat bored, seen into its mouth, its size marked. The jaws open, it is drawn off, turned end for end in the air and put back
   (`cageChange`, 7.5 to 8.8 s, and the tool comes back to it over 0.3 s); that end is faced (1 mm), its wide rim turned off in two passes (62 mm between them, again schematic, and a
   chamfer with the second), and the second seat bored. The chuck draws back and goes down, and the finished cage stands alone. One set
@@ -1689,6 +1781,28 @@ speed, `'start'` from rest and `'stop'` to rest, at the speed of the steady stre
 - **The milled flats** end in the cutter's round run-out, where the CAD's end square: up to 0.63 mm apart there, and within 0.05 mm of the
   published shaft elsewhere (99 points in 100).
 - **Tools leave as they would**: a turning tool goes straight out from its cut to 9 mm clear of the bar, then back along it (`turnPath`).
+  **And at a pace the eye follows** (`OFF`, `toolGoes`, `passToPass`, 2026-12-23; agent decisions). The lathes' tools crossed the picture in one to three
+  frames as they came and went, at 23 to 152 mm in a sixtieth of a second. Now `toolOff` (the turning tool), `quillOff` (the live centre and the drills) and
+  `barOff` (the boring bars) say how far off its work each is, 0 at its cut to 1 out of the picture at every size: it slows onto the work and gathers speed away
+  from it, in 0.3 to 0.6 s each way. Part of that is outside the picture: in it, at 1486x750, a tool is seen for 0.22 to 0.45 s as it comes and 0.26 to 0.4 s as it
+  goes (the top end's drill comes in 0.12 s: its picture ends 20 mm beyond the shaft). The drills, the centre and the bars keep to the spindle's line and are 170 mm
+  off at most, not 420 (a stage shows 20 to 110 mm beyond the work there); the turning tool is taken straight out by the cross slide and, clear of the bar, back along the bed by the carriage (the
+  cage's by the cross slide nearly all the way, which flickers least: its castings slide along their own lines). From one pass to
+  the next it goes out, back and in as one move over the same 0.4 s (the shaft's; 0.2 s the cage's), 12 mm a sixtieth of a second at most in the
+  shaft's beat, not 53. In the picture none is faster than 22 now, most are under 12. On the mill the cutter draws back from each flat and comes on to the next over 0.3 s,
+  while the shaft is turned (the screws open a little sooner and close a little later for it), and it goes up for the drill by 60 mm, not 95; the
+  drill is drawn out of its holes over 0.23 and 0.3 s and goes across to the second hole (it was over it from one frame to the next). At the end the drill goes on
+  up out of the picture on its own line (it was carried off with the table), 110 mm in half a second, and is not drawn once it is up there: the view draws back to the whole
+  shaft meanwhile, and a tall phone's picture then reaches 122 mm over it. The V-blocks take 0.57 s to slide away, not 0.23. The captions and the
+  length of every beat are as they were and no cut is shorter; the cage's two seats are each bored 0.07 s later, and the first one's size begins to be drawn 0.14 s later, stands 0.06 s later and
+  goes 0.05 s later, so that the bar is out from behind it; the shaft's 19.05 mm is drawn 0.18 s later, for as long as before, once the cross slide is out from under it.
+  A tool leaves as its cut ends and has come as the next one bites. The cage's second bar waits until the cross slide has left a wide stage (on a phone they share the picture
+  for 0.05 s at most); its drill still comes in over the last 0.18 s of the slide's leaving (0.22 to 0.25 s on a phone): held back until the slide had gone, its whole visit fell
+  into one second, and the share of a window that flashes there went from 0.38 to 0.39 to 0.42 in nine timings tried, over what it was before this round
+  (0.385). None crosses another or the work (checked at 60 poses a second, the loaded parts and the built ones).
+  `model-tour-shop.test.mjs` holds the pace, and that no tool appears or vanishes beside the work.
+  (The cage's last pass starts 1.5 mm off its face, where its profile has no radius: the tool dropped 23 mm to the axis there and jumped out again as the cut
+  began. It keeps to the profile's first radius now, `passTip`.)
   A whole cut ends exactly at its end (`frontOf`): the sum once came out a rounding step short of the shaft's profile, and the insert
   dropped to the axis and left through the finished shaft.
 - The order of operations, the feeds, the number of passes and the tools are assumed. Spindles turn slower than real
@@ -1704,15 +1818,24 @@ speed, `'start'` from rest and `'stop'` to rest, at the speed of the steady stre
 - **Measured again for this staging** (2026-12-22, its third round; the same two measures, one machine, 60 frames a second, beats 07 to 13). A quarter of a
   window gets lighter or darker at most five times in any second at 1486x750, six at 2000x1000 and four at 390x844; six is three flashes, and the sixes
   are in the cage's beat. To keep to that the first lathe's spindle stands still until the view has settled (turning, its jaws made a seventh), the
-  cage's tool takes 0.3 s to come back, not 0.13, and the mill's spindle turns 0.9 times a second, not 2 (its four flutes flickered eight times a second).
+  cage's tool takes 0.6 s to come back, not 0.13 (0.3 s until 2026-12-23), and the mill's spindle turns 0.9 times a second, not 2 (its four flutes flickered eight times a second).
   The share of a window whose points flash more than three times a second, not all together, is at most (1486x750, 2000x1000, 390x844): shaft's lathe 0.39,
   0.76, 0.18, as its castings go and the view closes in; mill 0.49, 0.73, 0.28, the same moment; cage's lathe 0.39, 0.72, 0.26, at its change of ends on
   wide windows and as the view closes in on phones; splined ends 0.42, 0.84, 0.08; rack mount 0.16, 0.23, 0.07; finale 0.41,
   0.65, 0.08. Against the round before, the worst window of the three machining beats is lower at every size (it was 0.64, 0.82 and 0.52), but the
   cage's beat on phones is up from 0.13, because its lathe is in view now and its toolpost keeps its dark colour. With the second end faced and turned in 1.64 s that
   post, going to and fro, took it to 0.30; in 2.04 s it is 0.25 there. What flashes in the same frames is at most 0.34 of a window.
+  Measured once more on 2026-12-23 with the tools' slower ways in and out, beats 08 to 12: every share is what it was, to within 0.003, or
+  lower, at the three sizes (the cage's 0.385 at 1486x750, and 0.258 for 0.256 at 390x844); the changes in any second are at most five and six as before on the wide windows and two, not four, at 390x844.
+  What flashes in one and the same frame went up in the cage's beat on wide windows (0.18 for 0.14 at 1486x750, 0.31 for 0.28 at 2000x1000) and down on the phone (0.10 for 0.14). The drill's bright flutes
+  sliding past count for most of the second in which it comes and goes: with the turning tool's return closer to the next cut, or both of them in the same half
+  second, the cage's beat went to 0.42 and 0.30.
   This is a measurement of drawn frames, not a certified photosensitivity test.
-- Before the shaft is indexed in the V-blocks the cutter has backed off and both clamp screws are up.
+- While the shaft is indexed in the V-blocks the cutter is clear of it and both clamp screws are up.
+- **The V-blocks' slot** (`VBLOCK_LOOK`, 2026-12-23): the shade baked into the published file is 0 in the relief slot at the foot of the V, which took
+  all the light the ground steel reflects there and left a flat black notch under the shaft. The deepest of a V-block's baked shade gets a faint even light now, in the
+  tour's own shader; the notch is dark grey (51 of 255 at 10.9 s and 1486x750, it was 1 to 3), and so are the slots under the clamps' feet and beside the shaft; the open
+  faces and their shade at the table are as they were (0.3 % of the picture changes by more than 6 of 255). The file is untouched.
 
 ## Words (`captionAgain`, `phoneCaption`)
 
@@ -1749,7 +1872,7 @@ The owner asked for less of the equipment and more of the process, and allowed t
 that, they asked for the lathe and the mill to be shown a little more, and for the black edges at the welds to be put right. What came
 of it here is the agents' choice: how long each machine is seen, from where, and that it goes into the page's white and does not leave; `workOnly`, the smaller chuck and tool, both changes of ends in the picture
 where they were out of it, the marked sizes, the words beside the cut throughout, the raw bar's darker tone against the cut metal
-(`TOUR_STOCK`), and the finished part and its outline beside the stock. The captions, the numbers and the order of the beats are as they were.
+(`TOUR_STOCK`), and the finished part and its outline beside the stock (the outline alone since 2026-12-23). The captions, the numbers and the order of the beats are as they were.
 
 - If a machine's file does not arrive the beat still plays with the older built parts; its built headstocks go
   as the words come up, as the kit's do (`headGoes`), and its V-blocks stand without their straps, as the kit's.
@@ -1774,7 +1897,7 @@ where they were out of it, the marked sizes, the words beside the cut throughout
   `model-tour-made.test.mjs` (the turned cage is compared with its mesh as it stands at the hand-over, turned round, one
   operation later than before: the extra pass), `model-tour-engine.test.mjs` (a light that no beat gives back must be refused:
   `room`, since these beats now give `softbox` back). New: `model-tour-shop.test.mjs` (hand-overs, cuts, the tools' way out, the words,
-  the spindles, the sets of files that go live together, the finishes the files name; the part slots with every kit loaded, of 253; every
+  the spindles, no finished part beside its stock (2026-12-23; `model-tour.test.cjs` counts the workpieces in the picture at nine sizes), the sets of files that go live together, the finishes the files name; the part slots with every kit loaded, of 253; every
   file loaded by something, 3 MB at most). In Chrome: `tools/hero-tests/model-tour-loading.test.cjs` (a file late, very late or missing, a
   missing tile, reduced motion: never a frame with a loaded part and a built one of the same machine).
 

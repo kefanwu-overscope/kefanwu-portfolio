@@ -5,7 +5,8 @@
 // Run: node --test tools/room-tests/home-catalogue.test.mjs (no browser).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 const ORDER = ['steering', 'vineRobot', 'brakeSim', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat', 'seat', 'ansysCfd', 'pool', 'lineFollower', 'formlabs', 'telecaster', 'education', 'ftc'];
@@ -47,6 +48,8 @@ test('Inked figures are only the allowlisted real results; no target is inked', 
 test('Javelin carries its In progress tag; the CFD workflow download is a text link in the meta line', () => {
   const jav = cards.find((c) => c.key === 'javelin').body;
   assert.match(jav, /<p class="project-status"><span class="kw-tag">In progress<\/span><\/p>/);
+  // guides-20261222: in the sentence's own grid row, or a neighbour's longer sentence pushes the two apart
+  assert.match(jav, /<div class="project-result">\s*<p class="project-sub">[\s\S]*?<\/p>\s*<p class="project-status">[\s\S]*?<\/p>\s*<\/div>/);
   assert.match(strip(jav.match(/<p class="project-sub">([\s\S]*?)<\/p>/)[1]), /300 km\/h target/, 'the target stays in the body text');
   const cfd = cards.find((c) => c.key === 'ansysCfd').body;
   assert.match(cfd, /<p class="project-meta">[\s\S]*?<a class="project-download-text" href="assets\/claude_ansys_cfd\.zip" download>Workflow \(\.zip\)<\/a><\/span><\/p>/);
@@ -90,16 +93,100 @@ test('Phone rows: every card has its own crop, and its cover asks for the size i
   assert.match(readFileSync(new URL('../../page-transitions-20261027.js', import.meta.url), 'utf8'), /const ROWS = 600;\r?\n\s+const landscape = \(\) => innerWidth > ROWS && /);
 });
 
+test('Card pictures: five models are drawn larger from 601px up, on one plate that the cover, the drawing and the frames share (guides-20261222)', () => {
+  const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const block = css.slice(css.indexOf('card pictures (guides-20261222)'), css.indexOf('============ leadership'));
+  const wide = Object.fromEntries([...block.matchAll(/^\.white-home \.project-card\[data-project="(\w+)"\] \{ --zoom: ([\d.]+);/gm)].map(([, key, zoom]) => [key, zoom]));
+  // Vine keeps its size: the owner once undid an enlargement of its cover.
+  assert.deepEqual(wide, { steering: '1.21', javelin: '1.35', carbonSeat: '1.16', seat: '1.18', ftc: '1.36' });
+  assert.equal((css.match(/\.card-media > img\.card-draw-lines,\n\s*\.white-home \.project-card \.card-explode-stage \{/g) || []).length, 1, 'one plate rule at every width, phones too');
+  // Each cover (and its line drawing, which copies the attribute) asks for the size its plate is drawn at.
+  for (const { key, body } of cards) {
+    const z = wide[key] ? ` * ${wide[key]}` : '';
+    const sizes = '(max-width: 600px) min(64vw, 308px), '
+      + [[720, 60, 2], [1000, 96, 2], [1100, 128, 3], [1568, 184, 3]].map(([to, gaps, columns]) => `(max-width: ${to}px) calc((100vw - ${gaps}px)${z} / ${columns})`).join(', ')
+      + `, ${Math.round(462 * (wide[key] || 1))}px`;
+    assert.ok(body.includes(` sizes="${sizes}"`), `${key} cover sizes: ${sizes}`);
+  }
+  // The card-to-stage morph takes the plate, which has the stage poster's framing, not the window that cuts it.
+  const transitions = readFileSync(new URL('../../page-transitions-20261027.js', import.meta.url), 'utf8');
+  assert.match(transitions, /const cardOf = [\s\S]*?card\.querySelector\("\.card-media > img"\) : null;/);
+});
+
 test('Section openers, no notes under headings, and the leadership spread after the grid', () => {
-  for (const [num, label] of [['01', 'Projects'], ['02', 'Leadership'], ['03', 'How I work'], ['04', 'Let’s build something']]) {
+  // guides-20261222: the labels are the menu's own words (they were "How I work" and "Let’s build something")
+  const menu = html.slice(html.indexOf('<nav id="site-nav"'), html.indexOf('</nav>'));
+  for (const [num, label] of [['01', 'Projects'], ['02', 'Leadership'], ['03', 'Approach'], ['04', 'Contact']]) {
     assert.match(html, new RegExp(`<p class="kw-opener"><span class="kw-num">${num}</span><span class="kw-label">${label}</span>`), `${num} ${label}`);
+    if (label !== 'Leadership') assert.ok(menu.includes(`>${label}</a>`), `${label} is the menu's word`);
   }
   assert.doesNotMatch(html, /class="section-note|class="cover-note|class="studio-entry-note|data-reveal/);
   const grid = html.indexOf('id="project-cards"'), lead = html.indexOf('<section id="leadership"'), studio = html.indexOf('<section id="studio"');
   assert.ok(grid > 0 && lead > grid && studio > lead, 'leadership is its own section between the grid and the studio teaser');
   assert.ok(html.indexOf('class="leadership"', grid) > html.indexOf('</section>', grid), 'never inside the grid section');
-  assert.match(html, /<img src="assets\/fsae-mk7-shop\.webp" alt="[^"]+" width="1467" height="1100"/, 'the already-public Mk.7 photo, not the hero car or the team photo');
+  // guides-20261222: the same photo in steps, since tablets now show it at full width (srcset and sizes stand before alt)
+  assert.match(html, /<img src="assets\/fsae-mk7-shop\.webp"(?: srcset="[^"]+" sizes="[^"]+")? alt="[^"]+" width="1467" height="1100"/, 'the already-public Mk.7 photo, not the hero car or the team photo');
   assert.equal((html.match(/Summer 2027/g) || []).length, 1, 'no new availability text');
+});
+
+test('The live count has the size of the label line it stands on, and the 404 header the margins of the pages (guides-20261222)', () => {
+  const read = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+  assert.match(read('home-20261120.css'), /\.project-count\.is-idle \{[^}]*font: 500 15px\/20px var\(--kw-f-text\);/);
+  const tokens = read('site-tokens-20261120.css');
+  assert.match(tokens, /\n\.kw-rh-plain \{[^}]*padding: 0 max\(64px, calc\(\(100% - 1440px\) \/ 2\)\);/);
+  assert.match(tokens, /@media \(max-width: 1100px\) \{\s*\.kw-rh-plain \{ padding-inline: 36px; \}/);
+  assert.match(tokens, /@media \(max-width: 720px\) \{\s*\.kw-rh-plain \{ min-height: 60px; padding-inline: 20px; \}/);
+});
+
+test('Leadership opens like the other sections, with one caption line under its photo (guides-20261222)', () => {
+  const lead = html.slice(html.indexOf('<section id="leadership"'), html.indexOf('<section id="studio"'));
+  for (const id of ['work-title', 'leadership-title', 'approach-title']) {
+    assert.match(html, new RegExp(`<div [^>]*class="section-head kw-section-head"><p class="kw-opener">.*</p><h2 id="${id}">`), `${id} sits under its label`);
+  }
+  assert.ok(lead.indexOf('id="leadership-title"') < lead.indexOf('class="leadership"'), 'the title comes before the photo and the text');
+  assert.doesNotMatch(lead, /kw-aside|One race car/, 'no aside: the sentence and the figure already say 30');
+  assert.match(strip(lead.match(/<figcaption>([\s\S]*?)<\/figcaption>/)[1]), /^Olin Electric Motorsports · Mk\.7$/);
+  assert.deepEqual([...lead.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]), ['https://olinelectricmotorsports.com/'], 'the team link, once');
+});
+
+test('Approach is three units: a picture, a title, a sentence, the tools and one link to the pictured project (guides-20261222)', () => {
+  const approach = html.slice(html.indexOf('<section id="approach"'), html.indexOf('<section id="contact"'));
+  const units = [...approach.matchAll(/<article>([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+  const pictured = [['brakeSim', 'assets/home-20261222/brake-rotor-960.webp'], ['steering', 'assets/linkedin-u-joint.webp'], ['materialTest', 'assets/material-bending-fixture.webp']];
+  assert.equal(units.length, 3);
+  units.forEach((u, i) => {
+    assert.deepEqual([...u.matchAll(/<(figure|h3|p|a)[ >]/g)].map((m) => m[1]), ['figure', 'h3', 'p', 'p', 'a'], `unit ${i + 1}`);
+    const [key, src] = pictured[i];
+    assert.ok(u.includes(`<img src="${src}`), `${key}: its picture`);
+    assert.match(u, /<img [^>]*alt="[^"]{12,}"[^>]* width="\d+" height="\d+" loading="lazy"/, `${key}: described, sized and not loaded early`);
+    assert.match(u, new RegExp(`<a class="text-link" href="case-study\\.html\\?project=${key}">`), `${key}: the link leads to the pictured project`);
+  });
+  assert.doesNotMatch(approach, /kw-tag|method-number|method-evidence/, 'no tags, no second row of pictures, no 01 to 03');
+});
+
+test('The homepage pictures of 2026-12-22 are the files their record describes, cached for good (guides-20261222)', () => {
+  const dir = new URL('../../assets/home-20261222/', import.meta.url);
+  const record = JSON.parse(readFileSync(new URL('provenance.json', dir), 'utf8'));
+  const variants = Object.values(record.files).flatMap((f) => f.variants);
+  assert.deepEqual(readdirSync(dir).sort(), [...variants.map((v) => v.src.split('/').pop()), 'provenance.json'].sort(), 'nothing unrecorded');
+  for (const v of variants) {
+    const bytes = readFileSync(new URL(`../../${v.src}`, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), v.sha256, v.src);
+    assert.doesNotMatch(bytes.toString('latin1'), /EXIF|XMP |ICCP/, `${v.src}: no metadata`);
+    assert.ok(html.includes(`${v.src} ${v.width}w`), `${v.src} is offered at its true width`);
+  }
+  assert.ok(html.includes('assets/fsae-mk7-shop.webp 1467w'), 'the published photo is one of the steps');
+  const rules = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')).headers;
+  const rule = rules.find((r) => r.source === '/assets/home-20261222/:path*');
+  assert.match(rule?.headers.find((h) => h.key.toLowerCase() === 'cache-control')?.value ?? '', /immutable/);
+});
+
+test('A tag is a few words in the text face, not mono capitals (guides-20261222)', () => {
+  const tokens = readFileSync(new URL('../../site-tokens-20261120.css', import.meta.url), 'utf8');
+  const tag = tokens.match(/\.kw-tag \{([^}]*)\}/)[1];
+  assert.match(tag, /color: var\(--kw-muted\); font: 500 15px\/20px var\(--kw-f-text\);/);
+  assert.doesNotMatch(tag, /uppercase|letter-spacing|--kw-f-index/);
+  assert.equal(html.match(/class="kw-tag"/g).length, 1, 'Javelin\'s status is the only one');
 });
 
 test('First screen: imprint under the name, projects first, no bottom row', () => {
@@ -120,9 +207,11 @@ test('Cache labels: the homepage requests each changed file with its release lab
   // refresh-20261120 (B1/B2/B4); hover-20261203: the cards play on a rest or a press-and-hold (exploded.js, home-20261120.css);
   // hold-20261203: a hold that plays survives a drifting finger (exploded.js); motion-20261203: 60 fps card sets
   // with even cadence (exploded.js, manifest-white-20261203.json); tour4-20261206: the photo moves up with the copy once the
-  // skills strip is gone (home-20261120.css); polish-20261222: phone rows, studio tile and hero fade (home-20261120.css, script.js).
-  for (const ref of ['site-tokens-20261120.css?v=refresh-20261120', 'home-20261120.css?v=polish-20261222', 'script.js?v=polish-20261222',
-    'card-drawing-20261027.js?v=refresh-20261120', 'exploded.js?v=motion-20261203']) {
+  // skills strip is gone (home-20261120.css); polish-20261222: phone rows, studio tile and hero fade (home-20261120.css, script.js);
+  // guides-20261222: section openings, methods, card text, larger models (both sheets), the card end of a page transition;
+  // assembly-20261223: steering's line drawing with its bearings and cross screws (card-drawing-20261027.js).
+  for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=guides-20261222', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=polish-20261222',
+    'card-drawing-20261027.js?v=assembly-20261223', 'exploded.js?v=motion-20261203']) {
     assert.ok(html.includes(ref), ref);
   }
   // exploded.js is shared with the case page, which must request the same build.
@@ -133,13 +222,29 @@ test('Cache labels: the homepage requests each changed file with its release lab
   assert.match(cardDrawing, /const PENCIL = 0\.45;/, 'B4: the waiting pencil drawing at 45 %');
 });
 
-test('Phone rows: one 1px line is the row\'s rule and its slider\'s track; a figure in a sentence keeps a plain hyphen', () => {
+test('Every page asks for each file this release changed by the one new label (guides-20261222)', () => {
+  const changed = {
+    'home-20261120.css': ['index.html'], 'site-tokens-20261120.css': ['index.html', '404.html'], 'experience.css': ['experience.html'],
+    'page-transitions-20261027.js': ['index.html', 'case-study.html', 'project-3d.html'],
+    ...Object.fromEntries(['case-study.css', 'white-case-20261011.css', 'project-motion-story.css', 'project-motion-story.js', 'case-study.js', 'case-study-data.js']
+      .map((f) => [f, ['case-study.html', 'project-3d.html']])),
+  };
+  const pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html'].map((f) => [f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')]));
+  for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+    const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
+    assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=guides-20261222`] : [], `${page}: ${file}`);
+  }
+});
+
+test('One 1px line is the rule under a picture and its slider\'s track; a figure in a sentence keeps a plain hyphen', () => {
   const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const phone = css.slice(css.indexOf('phones: the projects as compact rows')).match(/@media \(max-width: 600px\) \{\n([\s\S]*?)\n\}/)[1];
   assert.match(phone, /\.project-card:not\(\.project-card--studio\)::before \{ position: absolute; inset: auto 0 0;/, 'the rule runs across the whole row');
   // the track adds no line of its own at rest: only what the card has played is inked over the rule
-  assert.match(phone, /::-webkit-slider-runnable-track \{\n    height: 1px; border-radius: 0; background: linear-gradient\(to right, #6b7782 0 var\(--explode-progress, 0%\), #0000 var\(--explode-progress, 0%\) 100%\);/);
-  assert.match(phone, /::-moz-range-track \{ height: 1px; background: none; \}/);
+  // (guides-20261222: the cards above 600px have it too, so the rule left the phones' block; still one of each)
+  assert.match(css, /\n\.white-home \.card-explode-controls input::-webkit-slider-runnable-track \{\n  position: relative; top: var\(--drop\); height: 1px; border-radius: 0;\n  background: linear-gradient\(to right, #6b7782 0 var\(--explode-progress, 0%\), #0000 var\(--explode-progress, 0%\) 100%\);/);
+  assert.match(css, /\n\.white-home \.card-explode-controls input::-moz-range-track \{ height: 1px; background: none; \}/);
+  assert.equal((css.match(/slider-runnable-track|moz-range-track/g) || []).length, 2, 'no other rule for the track');
   // Inter's tabular figures widen the hyphen: "2,206 - point"
   assert.match(css, /\.project-body \.fig \{ white-space: nowrap; font-variant-numeric: normal; \}/);
 });
@@ -155,7 +260,7 @@ test('No north-east arrow marks anywhere on the site (owner, 2026-11-25)', () =>
   }
   assert.doesNotMatch(read('case-study.js'), /next-arrow/, 'the next-case link has no arrow');
   // the same-tab studio invitation keeps its plain right arrow (case-study.css draws it)
-  assert.match(read('case-study.js'), /3D Studio <span aria-hidden="true">→<\/span><\/a>/);
+  assert.match(read('case-study.js'), /3D Studio`\)\} <span aria-hidden="true">→<\/span><\/a>/);
   // the new-tab hints stay for screen readers
   for (const f of ['case-study.html', 'project-3d.html']) assert.match(read(f), /Resume<span class="sr-only"> \(PDF, opens in a new tab\)<\/span>/, f);
   assert.match(read('experience-resume.js'), /aria-label="Open résumé PDF in a new tab"/);

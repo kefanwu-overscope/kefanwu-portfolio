@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-22",
+  "purpose": "Pictures for the homepage: steps of the leadership photograph, and the brake rotor model for \"Define & model\".",
+  "files": {
+    "fsae-mk7-shop": {
+      "use": "srcset steps: smaller files for phones and ordinary screens. The published file stays the largest step.",
+      "method": "Lanczos downscale of the original photograph that the published file was made from; WebP method 6. Never upscaled; no retouching, cropping or generated pixels. The colour values are carried over unchanged, as in the published file, so every step looks the same. No metadata.",
+      "published": "assets/fsae-mk7-shop.webp",
+      "publishedSize": [
+        1467,
+        1100
+      ],
+      "publishedSha256": "de657abb8615d1d2dae226f6793ab63f201205f01ab546243e4ca9d86bcb744c",
+      "original": "the full-size photograph, not in this repository",
+      "originalSize": [
+        3256,
+        2442
+      ],
+      "originalSha256": "dbbb38d0b43293203a1a28708059df36e8d85f9668923b24da2f0452532f22b4",
+      "variants": [
+        {
+          "src": "assets/home-20261222/fsae-mk7-shop-800.webp",
+          "width": 800,
+          "height": 600,
+          "quality": 80,
+          "bytes": 112748,
+          "sha256": "d6a1ebbc962cd35cd8edb9a7679dc9ca7536bf8d78b686a36968ebfd9541b9eb"
+        },
+        {
+          "src": "assets/home-20261222/fsae-mk7-shop-1200.webp",
+          "width": 1200,
+          "height": 900,
+          "quality": 75,
+          "bytes": 221628,
+          "sha256": "6e7cdab4fc3add1831435546eaf480c0fd42818602bf5c1e1adfcf7bcbff84ab"
+        }
+      ]
+    },
+    "brake-rotor": {
+      "use": "First picture of the Approach section.",
+      "method": "Render of the published brakeSim exhibit (the project page's and card's own model, materials and lights) with studio-inspector.js at its rest state, from another direction than the cover so that thickness and holes show. Nothing added to or left out of the model. Drawn 2200x1650, Lanczos downscale, WebP method 6.",
+      "model": "assets/studio-motion/brake-dr-20261005/manifest.e56b939e20fccf16.json",
+      "background": "#f5f6f7",
+      "camera": {
+        "type": "orthographic",
+        "position": [
+          8.2902,
+          2.6793,
+          8.5848
+        ],
+        "target": [
+          0.0,
+          1.425,
+          0.0
+        ],
+        "up": [
+          0.5221,
+          0.6123,
+          -0.5937
+        ],
+        "zoom": 1.3,
+        "aspect": "4:3"
+      },
+      "variants": [
+        {
+          "src": "assets/home-20261222/brake-rotor-480.webp",
+          "width": 480,
+          "height": 360,
+          "quality": 85,
+          "bytes": 12348,
+          "sha256": "65e4cdf222c54a9581da42f1f9b9f937cd3f6ecb836a0af99fffb3ec05e1a7ed"
+        },
+        {
+          "src": "assets/home-20261222/brake-rotor-960.webp",
+          "width": 960,
+          "height": 720,
+          "quality": 85,
+          "bytes": 24622,
+          "sha256": "cbdfe27d4432d4efed2bd67bc20e093a5624abf227bfe86794ec14078ebb21db"
+        },
+        {
+          "src": "assets/home-20261222/brake-rotor-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "quality": 85,
+          "bytes": 36276,
+          "sha256": "3e591d582330ab608f4a40689e22caa8e1cdac3c2a5c520da5a1746161b8b22b"
+        }
+      ]
+    }
+  }
+}

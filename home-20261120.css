@@ -161,16 +161,19 @@
 
 /* ============ section openers and titles ============ */
 .white-home .kw-section-head { display: block; width: 100%; margin: 0 0 40px; }
-.white-home .kw-section-head .kw-opener { margin-bottom: 40px; }
+/* Every section opens with the same label: the older sheets give p other sizes in .section-head and .contact. */
+.white-home .kw-section-head .kw-opener,
+.white-home .studio-entry .kw-opener,
+.white-home .contact p.kw-opener { margin: 0 0 40px; font: 500 15px/20px var(--kw-f-text); }
 .white-home .kw-section-head h2,
-.white-home .section-head.kw-section-head h2 { margin: 0; color: var(--kw-ink); font: 600 72px/72px var(--kw-f-display); letter-spacing: -.035em; }
+.white-home .section-head.kw-section-head h2 { margin: 0; color: var(--kw-ink); font: 600 72px/72px var(--kw-f-display); letter-spacing: -.02em; }
 
 /* ============ projects ============ */
 .white-home .work-archive { padding-block: 112px 64px; }
 /* The live count is the opener's aside (always shown; still announced). */
 .white-home .kw-opener .project-count,
 .white-home .kw-opener .project-count.is-idle {
-  margin: 0 0 0 auto; opacity: 1; color: var(--kw-muted); font: 500 14px/20px var(--kw-f-text);
+  margin: 0 0 0 auto; opacity: 1; color: var(--kw-muted); font: 500 15px/20px var(--kw-f-text);
   letter-spacing: 0; font-variant-numeric: tabular-nums; transition: none;
 }
 .white-home .archive-tools {
@@ -200,12 +203,13 @@
 .white-home .project-search input::placeholder { color: var(--kw-quiet); opacity: 1; }
 .white-home .search-empty { margin-top: 24px; color: var(--kw-muted); font: 400 16px/24px var(--kw-f-text); }
 
-/* Catalogue: today's 3 / 2 / 1 columns and today's media boxes. Each card spans five rows of the
-   grid (media, title, meta, result, status) through subgrid, so a row's titles, meta and results
-   line up; the case number hangs in a 32px gutter. */
+/* Catalogue: today's 3 / 2 / 1 columns and today's media boxes. Each card spans four rows of the
+   grid (media, title, meta, result) through subgrid, so a row's titles, meta and results line up; the
+   case number hangs in a 32px gutter. A status shares its sentence's row (.project-result), or a
+   neighbour's longer sentence would push the two apart. */
 .white-home .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; row-gap: 0; }
 .white-home .project-card:not(.project-card--studio) {
-  display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-row: span 5; grid-template-rows: subgrid;
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-row: span 4; grid-template-rows: subgrid;
   row-gap: 0; padding-bottom: 48px; border-bottom: 0; background: transparent;
 }
 /* A card the filter or the search leaves out leaves the grid. The rule above (0,3,0) would beat
@@ -223,17 +227,20 @@
 }
 .white-home .project-card .project-body,
 .white-home .project-card:not(.project-card--studio) .project-body {
-  display: grid; grid-column: 2; grid-row: 2 / span 4; grid-template-rows: subgrid; row-gap: 0;
+  display: grid; grid-column: 2; grid-row: 2 / span 3; grid-template-rows: subgrid; row-gap: 0;
   padding: 20px 0 0; gap: 0;
 }
 .white-home .project-body h3 { grid-row: 1; margin: 0; padding: 0; color: var(--kw-ink); font: 600 24px/32px var(--kw-f-display); letter-spacing: -.012em; }
-.white-home .project-body .project-meta { grid-row: 2; margin: 8px 0 0; color: var(--kw-muted); font: 500 14px/20px var(--kw-f-text); letter-spacing: 0; text-transform: none; text-wrap: wrap; }
+.white-home .project-body .project-meta { grid-row: 2; margin: 8px 0 0; color: var(--kw-muted); font: 500 15px/22px var(--kw-f-text); letter-spacing: 0; text-transform: none; text-wrap: wrap; }
 .white-home .project-meta > span { display: block; }
 .white-home .project-meta > .meta-sep { display: none; }
-.white-home .project-body p.project-sub { grid-row: 3; margin: 12px 0 0; max-width: 40ch; color: var(--kw-text); font: 400 16px/24px var(--kw-f-text); }
-.white-home .project-status { grid-row: 4; margin: 12px 0 0; }
+.white-home .project-body p.project-sub { grid-row: 3; align-self: start; margin: 14px 0 0; max-width: 40ch; color: var(--kw-text); font: 400 18px/26px var(--kw-f-text); }
+.white-home .project-result { grid-row: 3; }
+.white-home .project-body p.project-status { min-height: 0; margin: 12px 0 0; }
 /* In a sentence: Inter's tabular figures also widen the hyphen ("2,206-point"). */
 .white-home .project-body .fig { white-space: nowrap; font-variant-numeric: normal; }
+/* The larger text would leave "less inertia" without its figure on common laptops; smaller widths break as they did. */
+@media (min-width: 1101px) { .white-home .project-body .keep { white-space: nowrap; } }
 .white-home .project-card .card-open {
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: transparent;
   transition: text-decoration-color var(--kw-t-micro) var(--kw-ease-fade);
@@ -246,11 +253,6 @@
   color: var(--kw-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--kw-control);
 }
 .white-home .project-download-text:hover { color: var(--kw-accent); text-decoration-color: var(--kw-accent); }
-/* Card overlay text (hover label) reaches the 13px floor. */
-.white-home .card-explode-label { font: 500 13px/18px var(--kw-f-text); letter-spacing: 0; border-radius: 0; }
-/* hover-20261203 (exploded.js): a card plays on a rest or a press-and-hold, so its slider row carries no
-   "Scroll to ..." hint (nor a loading line: the cover simply stays until the frames decode). */
-.white-home .card-explode-controls::before { display: none; }
 /* While a finger is down on a card's picture: no link callout, selection, drag or tap highlight, so a hold can
    play it (without the last, Chrome's phone emulation flashed a blue box over the card when a hold was released). */
 .white-home .project-card.is-explode-pressing,
@@ -258,32 +260,91 @@
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent;
 }
 
+/* ============ card pictures (guides-20261222) ============ */
+/* A picture is a window (.card-media) onto one 640:427 plate. The cover, the line drawing and the moving frames
+   all lie on that plate, so they stay registered whatever its size, and the drawing's wipe keeps its geometry.
+   --zoom is the plate's width in window widths, --cx and --cy the point of the plate at the window's centre, --tall
+   the window's height in heights of a plate as wide as the window. Percentages, so one rule serves every width.
+   The window runs --under past its picture, over the 1px rule: room for the foot of the slider. */
+.white-home .project-card { --zoom: 1; --cx: .5; --cy: .5; --tall: 1; --under: 10px; --drop: 13px; }
+/* Five models that stood small beside their neighbours, tablets and up (phones have their own crops, below). At
+   these sizes no pose of their passes is cut. The seats stop short of the others' height: any larger and they dwarf
+   AURA beside them, whose own travel leaves no room to enlarge it. */
+.white-home .project-card[data-project="steering"] { --zoom: 1.21; }
+.white-home .project-card[data-project="javelin"] { --zoom: 1.35; --cy: .49; }   /* a propeller passes under the preview's name */
+.white-home .project-card[data-project="carbonSeat"] { --zoom: 1.16; }
+.white-home .project-card[data-project="seat"] { --zoom: 1.18; }
+.white-home .project-card[data-project="ftc"] { --zoom: 1.36; }
+.white-home .project-card .card-media { box-sizing: content-box; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under)); background: none; }
+.white-home .project-card .card-media > img,
+.white-home .project-card .card-media > img.card-draw-lines,
+.white-home .project-card .card-explode-stage {
+  position: absolute; inset: 0 auto auto 0; width: calc(100% * var(--zoom)); height: auto; max-width: none; aspect-ratio: 640 / 427;
+  margin: calc(100% * 427 / 640 * (var(--tall) / 2 - var(--zoom) * var(--cy))) 0 0 calc(100% * (.5 - var(--zoom) * var(--cx)));
+  /* the plate's white foot ends at the rule: nothing of it over the rule or the focus ring */
+  clip-path: inset(0 0 max(0%, 100% * (1 - var(--cy) - var(--tall) / 2 / var(--zoom))) 0);
+}
+.white-home .project-card .card-media > .card-draw-veil { inset: 0 0 var(--under); height: auto; }
+/* The rule under the picture is the slider's track: one 1px line, inked behind the dot while the card plays. The
+   45px target stands mostly over the picture and ends --under below the rule, half way to the title: a click or tap
+   just above a title opens the project. So the track lies --drop below the target's middle, on the rule's own row of
+   pixels. (The track itself moves in Chrome and Safari, which take a touch only where its container is; Firefox
+   places it by the input's content box, so there padding moves it.) The preview's name hangs in the picture's
+   corner, clear of the models. The row carries no hint and no loading line (hover-20261203, exploded.js): the cover
+   simply stays until the frames decode. */
+.white-home .card-explode-label { top: 0; left: 0; padding: 0; background: none; font: 500 13px/1 var(--kw-f-text); letter-spacing: 0; }
+.white-home .project-card .card-explode-controls,
+.white-home .project-card:is([data-explode-mode="assembling"], [data-explode-mode="flow"]) .card-explode-controls { right: 0; left: 0; width: auto; min-width: 0; min-height: 45px; }
+.white-home .card-explode-controls::before { display: none; }
+.white-home .card-explode-controls input { height: 45px; }
+.white-home .card-explode-controls input::-webkit-slider-runnable-track {
+  position: relative; top: var(--drop); height: 1px; border-radius: 0;
+  background: linear-gradient(to right, #6b7782 0 var(--explode-progress, 0%), #0000 var(--explode-progress, 0%) 100%);
+}
+.white-home .card-explode-controls input::-webkit-slider-thumb { margin-top: -3.5px; }
+.white-home .card-explode-controls input::-moz-range-track { height: 1px; background: none; }
+.white-home .card-explode-controls input::-moz-range-progress { height: 1px; border-radius: 0; }
+@supports (-moz-appearance: none) { .white-home .card-explode-controls input { box-sizing: border-box; padding-top: calc(2 * var(--drop)); } }
+/* Keyboard focus rings the dot; a box as large as the target would cross the models. Part of the dot's own box, the
+   ring stays whole at both ends of the rule. */
+.white-home .card-explode-controls input:focus-visible { outline: 0; }
+.white-home .card-explode-controls input:focus-visible::-webkit-slider-thumb {
+  box-sizing: border-box; width: 18px; height: 18px; margin-top: -8.5px; padding: 3px; border: 2px solid var(--kw-accent);
+  background: linear-gradient(var(--kw-accent), var(--kw-accent)) content-box, #fff;
+}
+.white-home .card-explode-controls input:focus-visible::-moz-range-thumb {
+  box-sizing: border-box; width: 18px; height: 18px; padding: 3px; border: 2px solid var(--kw-accent);
+  background: linear-gradient(var(--kw-accent), var(--kw-accent)) content-box, #fff;
+}
+
 /* ============ leadership ============ */
 .white-home .leadership-section { padding-block: 64px 112px; }
-.white-home .leadership-section > .kw-opener { margin-bottom: 48px; }
+/* Photo and text end on one line: the text column is as tall as the photo (its caption has a row of its own)
+   and spreads its three parts over that height; the first line's capitals start on the photo's top edge.
+   The years' rows get shorter with the photo, so the text never outgrows it (1280px and up). */
 .white-home .leadership,
 .white-home .leadership-section .leadership {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; margin: 0;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 24px; align-items: stretch; margin: 0;
 }
-.white-home .leadership-plate { grid-column: 1 / span 6; margin: 0; }
+.white-home .leadership-plate { display: grid; grid-area: 1 / 1 / span 2 / span 6; grid-template-rows: subgrid; margin: 0; }
 .white-home .leadership-plate img,
 .white-home .leadership .leadership-plate img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: none; transform: none; }
 .white-home .leadership-plate figcaption,
-.white-home .leadership figcaption { margin: 12px 0 0; color: var(--kw-muted); font: 400 15px/24px var(--kw-f-text); letter-spacing: 0; text-transform: none; }
-.white-home .leadership-copy { grid-column: 8 / -1; }
-.white-home .leadership-copy h2 { margin: 0; color: var(--kw-ink); font: 600 56px/56px var(--kw-f-display); letter-spacing: -.035em; }
+.white-home .leadership figcaption { display: flex; align-items: center; margin: 2px 0 0; color: var(--kw-muted); font: 400 15px/20px var(--kw-f-text); letter-spacing: 0; text-transform: none; }
+.white-home .leadership figcaption .text-link { font-size: 15px; }
+.white-home .leadership-copy { display: flex; grid-area: 1 / 8 / auto / -1; flex-direction: column; justify-content: space-between; }
 .white-home .leadership-copy > p,
-.white-home .leadership .leadership-copy > p:not(.section-kicker) { margin: 32px 0 0; max-width: 34em; color: var(--kw-text); font: 400 18px/30px var(--kw-f-text); }
-.white-home .leadership-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding-top: 24px; border-top: 1px solid var(--kw-ink); }
+.white-home .leadership .leadership-copy > p:not(.section-kicker) { margin: -8px 0 0; max-width: 34em; color: var(--kw-text); font: 400 18px/30px var(--kw-f-text); text-wrap: pretty; }
+.white-home .leadership-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; padding-top: 24px; border-top: 1px solid var(--kw-ink); }
 .white-home .leadership-figures p,
 .white-home .leadership .leadership-figures p:not(.section-kicker) { display: grid; gap: 8px; margin: 0; max-width: none; color: var(--kw-muted); font: 500 14px/20px var(--kw-f-text); }
 .white-home .fig-xl { color: var(--kw-ink); font: 600 56px/56px var(--kw-f-text); letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; }
 .white-home .role-path,
 .white-home .leadership .role-path {
-  display: block; margin: 40px 0 24px; padding: 0; list-style: none; border: 0; border-top: 1px solid var(--kw-hair);
+  display: block; margin: 0; padding: 0; list-style: none; border: 0; border-top: 1px solid var(--kw-hair);
   color: var(--kw-text); font: 400 16px/24px var(--kw-f-text); letter-spacing: 0;
 }
-.white-home .role-path li { display: grid; grid-template-columns: 72px 1fr; align-items: center; min-height: 52px; border-bottom: 1px solid var(--kw-hair); }
+.white-home .role-path li { display: grid; grid-template-columns: 72px 1fr; align-items: center; min-height: clamp(46px, 5.6vw - 26px, 56px); border-bottom: 1px solid var(--kw-hair); }
 .white-home .role-path .kw-num { color: var(--kw-muted); }
 .white-home .role-path .is-current .kw-num { color: var(--kw-ink); }
 .white-home .role-path strong { display: inline-flex; align-items: center; gap: 10px; color: var(--kw-ink); font-weight: 600; }
@@ -291,14 +352,13 @@
 
 /* ============ studio teaser ============ */
 .white-home .studio-entry { padding-block: 0 112px; }
-.white-home .studio-entry .kw-opener { margin-bottom: 48px; }
 .white-home .studio-entry-link,
 .white-home .studio-entry-link:hover {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center;
   min-height: 0; overflow: visible; border: 0; background: #fff;
 }
 .white-home .studio-entry-copy { grid-column: 1 / span 5; padding: 0; }
-.white-home .studio-entry h2 { margin: 0; color: var(--kw-ink); font: 600 48px/52px var(--kw-f-display); letter-spacing: -.025em; }
+.white-home .studio-entry h2 { margin: 0; color: var(--kw-ink); font: 600 48px/52px var(--kw-f-display); letter-spacing: -.02em; }
 .white-home .studio-entry-copy > p:not(.section-kicker) { max-width: 30em; margin: 24px 0 32px; color: var(--kw-text); font: 400 18px/30px var(--kw-f-text); }
 .white-home .studio-entry-cta {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; padding: 0 20px;
@@ -321,7 +381,7 @@
 @media (min-width: 1001px) {
   .white-home .studio-entry:not(.is-shown) { display: none; }
   .white-home .studio-tile {
-    display: grid; grid-column: 2 / -1; grid-row: span 5; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; align-items: center; gap: 20px 28px;
+    display: grid; grid-column: 2 / -1; grid-row: span 4; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; align-items: center; gap: 20px 28px;
     position: relative; padding-bottom: 48px; color: var(--kw-ink);
   }
   .white-home .studio-tile.is-hidden { display: none; }
@@ -333,39 +393,31 @@
 
 /* ============ How I work ============ */
 .white-home .approach { padding-block: 0 112px; }
-.white-home .method-evidence {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; align-items: start; margin: 0 0 64px;
-}
-.white-home .method-evidence figure { margin: 0; }
-.white-home .method-evidence img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--kw-tint); }
-/* The caption keeps to its photo's column: on phones under about 384px the two-column photos are
-   narrower than "PHYSICAL PROTOTYPE", so the tag wraps there (its dot stays on the first line). */
-.white-home .method-evidence figcaption { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 12px; color: var(--kw-ink); font: 400 15px/24px var(--kw-f-text); }
-.white-home .method-evidence figcaption > span.kw-tag:first-child { display: inline-flex; align-items: flex-start; margin: 0; color: var(--kw-muted); font: 500 13px/20px var(--kw-f-index); letter-spacing: .04em; white-space: normal; }
-.white-home .method-evidence figcaption > span.kw-tag:first-child::before { margin-top: 7px; }
-.white-home .method-caption { display: inline-flex; align-items: center; gap: 8px; }
-.white-home .method-evidence a:hover figcaption { color: var(--kw-accent); }
-.white-home .method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; }
-.white-home .method-grid article { padding-top: 16px; border-top: 1px solid var(--kw-hair); opacity: 1; transform: none; }
-.white-home .method-number { color: var(--kw-ink); font: 500 13px/20px var(--kw-f-index); letter-spacing: .02em; }
-.white-home .method-grid h3 { margin: 24px 0 12px; color: var(--kw-ink); font: 600 28px/32px var(--kw-f-display); letter-spacing: -.02em; }
-.white-home .method-grid p { max-width: 36ch; color: var(--kw-text); font: 400 17px/28px var(--kw-f-text); }
+/* Three units of picture, title, sentence, tools and one link; the link's target also covers the picture. They share
+   five rows through subgrid, like the cards, so titles, tools and links line up whatever the sentences' lengths. */
+.white-home .method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; }
+.white-home .method-grid article { display: grid; grid-row: span 5; grid-template-rows: subgrid; justify-items: start; position: relative; padding-top: 0; border-top: 0; opacity: 1; transform: none; }
+.white-home .method-grid figure { width: 100%; margin: 0; }
+.white-home .method-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--kw-tint); }
+.white-home .method-grid h3 { margin: 28px 0 12px; color: var(--kw-ink); font: 600 28px/32px var(--kw-f-display); letter-spacing: -.02em; }
+.white-home .method-grid p { max-width: 36ch; margin: 0; color: var(--kw-text); font: 400 17px/28px var(--kw-f-text); }
 .white-home .method-grid p.method-tools { margin: 16px 0 8px; color: var(--kw-muted); font: 400 14px/20px var(--kw-f-text); letter-spacing: 0; }
-.white-home .method-grid .text-link { margin-top: auto; font-size: 16px; }
+.white-home .method-grid .text-link { display: block; margin-top: 0; padding-block: 10px; font-size: 16px; line-height: 24px; text-wrap: balance; }
+.white-home .method-grid .text-link::before { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 4 / 3; }
 
 /* ============ contact ============ */
-.white-home .contact { padding-block: 0 112px; background: #fff; border-top: 0; }
-.white-home .contact .kw-opener { margin-bottom: 48px; }
+/* The page's last section: the deeper foot lets a #contact link bring its opening near the top of the window. */
+.white-home .contact { padding-block: 0 144px; background: #fff; border-top: 0; }
 .white-home .contact-grid,
 .white-home .contact .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
 .white-home .contact-copy { grid-column: 1 / span 6; }
-.white-home .contact h2 { margin: 0; color: var(--kw-ink); font: 600 96px/92px var(--kw-f-display); letter-spacing: -.045em; }
+.white-home .contact h2 { margin: 0; color: var(--kw-ink); font: 600 96px/96px var(--kw-f-display); letter-spacing: -.02em; }
 .white-home .contact .contact-copy p,
 .white-home .contact p:not(.section-kicker):not(.kw-opener) { max-width: 26em; margin: 32px 0 0; color: var(--kw-text); font: 500 24px/32px var(--kw-f-text); }
 .white-home .contact-rows { grid-column: 8 / -1; margin: 8px 0 0; border-top: 1px solid var(--kw-ink); }
 .white-home .contact-rows > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; min-height: 80px; padding-block: 12px; border-bottom: 1px solid var(--kw-hair); }
 .white-home .contact-rows dt { color: var(--kw-muted); font: 500 14px/20px var(--kw-f-text); }
-.white-home .contact-rows dd { margin: 0; min-width: 0; }
+.white-home .contact-rows dd { margin: 0; min-width: 0; white-space: nowrap; }
 /* The address is the page's main contact action: an inline-flex box at least 44px tall, with the
    words centred in it, so the underline stays on the words and the tap target meets 44px. */
 .white-home .contact-email,
@@ -402,9 +454,23 @@
 .white-home .hero-skill-track span:focus-visible { outline: 2px solid var(--kw-accent); outline-offset: -2px; }
 
 /* ============ widths ============ */
+@media (min-width: 1280px) and (max-width: 1399px) {
+  /* Four lines here: evened out, or "driver fit." stands alone on the last. */
+  .white-home .leadership .leadership-copy > p:not(.section-kicker) { text-wrap: balance; }
+}
 @media (max-width: 1279px) {
-  .white-home .leadership-copy h2 { font-size: 48px; line-height: 52px; }
-  .white-home .contact h2 { font-size: 80px; line-height: 80px; }
+  /* The photo above the text (beside it, the text is taller); the figures and the years share a line. */
+  .white-home .leadership-plate,
+  .white-home .leadership-copy { grid-column: 1 / -1; }
+  .white-home .leadership-plate img,
+  .white-home .leadership .leadership-plate img { aspect-ratio: 2 / 1; object-position: 50% 45%; }
+  .white-home .leadership-copy { display: grid; grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-top: 20px; }
+  .white-home .leadership-copy > p,
+  .white-home .leadership .leadership-copy > p:not(.section-kicker) { grid-column: 1 / -1; margin: 0; max-width: none; text-wrap: balance; }
+  .white-home .role-path,
+  .white-home .leadership .role-path { border-top-color: var(--kw-ink); }
+  .white-home .role-path li { min-height: 52px; }
+  .white-home .contact h2 { font-size: 80px; line-height: 82px; }
 }
 @media (max-width: 1100px) {
   .white-home .site-header.kw-rh,
@@ -412,19 +478,13 @@
   .white-home .site-header.kw-rh:not(.is-scrolled) { padding-inline: 36px; }
   .white-home .kw-rh .site-nav { gap: 22px; }
   .white-home .kw-rh .site-nav .nav-experience::before { margin-right: 18px; }
-  .white-home .method-evidence,
-  .white-home .method-grid { gap: 32px; }
-  .white-home .leadership-plate { grid-column: 1 / span 5; }
-  .white-home .leadership-copy { grid-column: 7 / -1; }
-  .white-home .leadership-copy h2 { font-size: 40px; line-height: 44px; letter-spacing: -.03em; }
-  .white-home .leadership-copy > p,
-  .white-home .leadership .leadership-copy > p:not(.section-kicker) { margin-top: 24px; font-size: 17px; line-height: 28px; }
-  .white-home .leadership-figures { margin-top: 32px; }
+  .white-home .project-body .project-meta { font-size: 14px; line-height: 20px; }
+  .white-home .project-body p.project-sub { margin-top: 12px; font-size: 16px; line-height: 24px; }
+  .white-home .method-grid { column-gap: 32px; }
   .white-home .fig-xl { font-size: 44px; line-height: 44px; }
-  .white-home .role-path { margin-top: 32px; }
   .white-home .studio-entry h2 { font-size: 40px; line-height: 44px; }
   .white-home .studio-entry-copy > p:not(.section-kicker) { margin: 16px 0 24px; font-size: 17px; line-height: 28px; }
-  .white-home .contact h2 { font-size: 64px; line-height: 64px; letter-spacing: -.04em; }
+  .white-home .contact h2 { font-size: 64px; line-height: 66px; }
   .white-home .contact .contact-copy p,
   .white-home .contact p:not(.section-kicker):not(.kw-opener) { font-size: 20px; line-height: 28px; }
   .white-home .contact-rows > div { grid-template-columns: 96px minmax(0, 1fr); min-height: 72px; }
@@ -446,30 +506,27 @@
 @media (max-width: 900px) {
   .white-home .kw-section-head h2,
   .white-home .section-head.kw-section-head h2 { font-size: 56px; line-height: 56px; }
-  .white-home .leadership-copy h2 { font-size: 36px; line-height: 40px; }
-  .white-home .method-evidence,
-  .white-home .method-grid { gap: 24px; }
+  .white-home .leadership-plate img,
+  .white-home .leadership .leadership-plate img { aspect-ratio: 16 / 9; }
+  .white-home .method-grid { column-gap: 24px; }
   .white-home .method-grid h3 { font-size: 24px; line-height: 28px; }
   .white-home .method-grid p { font-size: 16px; line-height: 26px; }
-  .white-home .contact h2 { font-size: 56px; line-height: 56px; }
-  .white-home .contact-copy { grid-column: 1 / span 5; }
-  .white-home .contact-rows { grid-column: 6 / -1; }
-  .white-home .contact-rows > div { grid-template-columns: 84px minmax(0, 1fr); }
+  .white-home .contact h2 { font-size: 56px; line-height: 58px; }
+  .white-home .contact-rows { grid-column: 7 / -1; }
+  /* The label column gives way before the LinkedIn address (230 px) would break. */
+  .white-home .contact-rows > div { grid-template-columns: min(88px, calc(100% - 230px)) minmax(0, 1fr); }
   .white-home .contact-email,
   .white-home .contact .contact-email { font-size: 26px; line-height: 32px; }
 }
-/* Phones: one column for the spreads, two for the method photos (the first spans both). */
+/* Phones: one column for the spreads and the methods. */
 @media (max-width: 720px) {
-  .white-home .leadership-plate,
-  .white-home .leadership-copy,
   .white-home .studio-entry-copy,
   .white-home .studio-entry-preview,
   .white-home .contact-copy,
   .white-home .contact-rows { grid-column: 1 / -1; }
   .white-home .studio-entry-preview { grid-row: 1; }
-  .white-home .method-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .white-home .method-evidence figure:first-child { grid-column: 1 / -1; }
-  .white-home .method-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .white-home .method-grid { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
+  .white-home .method-grid article { grid-row: auto; grid-template-rows: none; }
 }
 
 /* ============ phones ============ */
@@ -508,9 +565,11 @@
 
   .white-home .work-archive { padding-block: 72px 48px; }
   .white-home .kw-section-head { margin-bottom: 32px; }
-  .white-home .kw-section-head .kw-opener { margin-bottom: 32px; }
+  .white-home .kw-section-head .kw-opener,
+  .white-home .studio-entry .kw-opener,
+  .white-home .contact p.kw-opener { margin-bottom: 32px; }
   .white-home .kw-section-head h2,
-  .white-home .section-head.kw-section-head h2 { font-size: 44px; line-height: 44px; letter-spacing: -.03em; }
+  .white-home .section-head.kw-section-head h2 { font-size: 44px; line-height: 44px; }
   .white-home .archive-tools { display: block; margin-bottom: 32px; border-bottom: 0; }
   .white-home .filter-bar {
     flex-wrap: nowrap; gap: 0 22px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--kw-hair);
@@ -527,17 +586,15 @@
   .white-home .project-card .card-no { padding-top: 26px; }
 
   .white-home .leadership-section { padding-block: 48px 72px; }
-  .white-home .leadership-section > .kw-opener,
-  .white-home .studio-entry .kw-opener,
-  .white-home .contact .kw-opener { margin-bottom: 32px; }
-  .white-home .leadership-plate img { aspect-ratio: 4 / 3; }
-  .white-home .leadership-copy { display: block; margin-top: 32px; }
-  .white-home .leadership-copy h2 { font-size: 36px; line-height: 40px; letter-spacing: -.03em; }
+  /* Its two sentences keep two lines down to 320px. */
+  .white-home .section-head.kw-section-head #leadership-title { font-size: min(36px, (100vw - 40px) / 9.5); line-height: 1.11; }
+  .white-home .leadership-plate img,
+  .white-home .leadership .leadership-plate img { aspect-ratio: 4 / 3; }
+  .white-home .leadership-copy { grid-template-columns: minmax(0, 1fr); }
   .white-home .leadership-copy > p,
-  .white-home .leadership .leadership-copy > p:not(.section-kicker) { margin-top: 24px; font-size: 17px; line-height: 28px; }
-  .white-home .fig-xl { font-size: 44px; line-height: 44px; }
-  .white-home .leadership-figures { margin-top: 32px; }
-  .white-home .role-path { margin-top: 32px; }
+  .white-home .leadership .leadership-copy > p:not(.section-kicker) { font-size: 17px; line-height: 28px; text-wrap: pretty; }
+  .white-home .role-path,
+  .white-home .leadership .role-path { border-top-color: var(--kw-hair); }
 
   .white-home .studio-entry { padding-bottom: 72px; }
   .white-home .studio-entry-preview { margin-bottom: 24px; }
@@ -545,15 +602,14 @@
   .white-home .studio-entry-copy > p:not(.section-kicker) { margin: 16px 0 24px; font-size: 17px; line-height: 28px; }
 
   .white-home .approach { padding-bottom: 72px; }
-  .white-home .method-evidence { gap: 24px 16px; margin-bottom: 48px; }
-  .white-home .method-grid h3 { font-size: 26px; line-height: 32px; margin-top: 16px; }
+  .white-home .method-grid h3 { margin: 20px 0 8px; font-size: 26px; line-height: 32px; }
 
   .white-home .contact { padding-bottom: 72px; }
-  .white-home .contact h2 { font-size: 56px; line-height: 52px; letter-spacing: -.04em; }
+  .white-home .contact h2 { font-size: 56px; line-height: 56px; }
   .white-home .contact .contact-copy p,
   .white-home .contact p:not(.section-kicker):not(.kw-opener) { margin-top: 24px; font-size: 20px; line-height: 28px; }
   .white-home .contact-rows { margin-top: 40px; }
-  .white-home .contact-rows > div { grid-template-columns: 84px minmax(0, 1fr); gap: 0 8px; min-height: 64px; padding-block: 10px; }
+  .white-home .contact-rows > div { grid-template-columns: min(84px, calc(100% - 238px)) minmax(0, 1fr); gap: 0 8px; min-height: 64px; padding-block: 10px; }
   .white-home .contact-email,
   .white-home .contact .contact-email { font-size: 30px; line-height: 36px; }
 
@@ -579,7 +635,7 @@
   .white-home .hero-actions .text-link { font-size: 15px; }
   .white-home .kw-section-head h2,
   .white-home .section-head.kw-section-head h2 { font-size: 40px; line-height: 40px; }
-  .white-home .contact h2 { font-size: 48px; line-height: 46px; }
+  .white-home .contact h2 { font-size: 48px; line-height: 48px; }
   .white-home .contact-rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 14px; }
   .white-home .contact-email,
   .white-home .contact .contact-email { font-size: 26px; line-height: 32px; }
@@ -588,8 +644,8 @@
 /* ============ phones: the projects as compact rows (polish-20261222) ============ */
 /* One column of full-width cards showed about two projects a screen; here a row is a square picture at the
    left (its number in the corner, on the title's line) and the words at the right, about four a screen at
-   390x844. The picture stands on the row's rule, and that stretch of the rule is the card's slider: a 44px
-   target across the rule, 22px of it over the picture's foot and 22px over the next row's empty top.
+   390x844. The picture stands on the row's rule, and that stretch of the rule is the card's slider: its
+   target reaches 22px over the picture's foot and 22px over the next row's empty top.
    One crop: a model fills a fifth to a half of its 3:2 cover, too little for a square this size, so each card
    enlarges the whole 3:2 plate (--zoom, in picture widths) about its model's centre (--cx, --cy) and
    .card-media cuts it square. The cover, the line drawing and the moving frames are all laid on that same
@@ -604,33 +660,15 @@
   }
   .white-home .project-card:not(.project-card--studio)::before { position: absolute; inset: auto 0 0; grid-area: auto; }
   .white-home .project-card .card-no { position: absolute; top: 24px; left: 0; z-index: 3; grid-area: auto; padding: 0; line-height: 26px; }
-  .white-home .project-card .card-media { grid-area: 1 / 1; width: var(--pic); height: calc(var(--pic) + 22px); margin-bottom: -22px; aspect-ratio: auto; background: none; }
-  .white-home .project-card .card-media > img,
-  .white-home .project-card .card-media > img.card-draw-lines,
-  .white-home .project-card .card-explode-stage {
-    position: absolute; inset: calc(var(--pic) * (.5 - var(--zoom) * var(--cy) * 427 / 640)) auto auto calc(var(--pic) * (.5 - var(--zoom) * var(--cx)));
-    width: calc(var(--pic) * var(--zoom)); height: auto; max-width: none; aspect-ratio: 640 / 427;
-    /* the plate's white foot ends at the rule: nothing of it over the rule or the focus ring */
-    clip-path: inset(0 0 max(0px, calc(var(--pic) * (var(--zoom) * (1 - var(--cy)) * 427 / 640 - .5))) 0);
-  }
-  .white-home .project-card .card-media > .card-draw-veil { inset: 0 0 22px; height: auto; }
+  .white-home .project-card { --tall: calc(640 / 427); --under: 22px; --drop: 0px; }   /* a square window; here the rule is the picture's last row, with the next row's empty top under it */
+  .white-home .project-card .card-media { grid-area: 1 / 1; width: var(--pic); aspect-ratio: 1; }
   /* The preview's name stays the slider's accessible name; there is no room for it over the model. */
   .white-home .card-explode-label { display: none; }
-  .white-home .project-card .card-explode-controls,
-  .white-home .project-card:is([data-explode-mode="assembling"], [data-explode-mode="flow"]) .card-explode-controls { right: 0; left: 0; width: auto; min-width: 0; min-height: 44px; }
-  .white-home .card-explode-controls input { min-height: 44px; transform: translateY(-.5px); }
-  /* The row's rule is the slider's track: one 1px line across the row, inked behind the dot while the card plays. */
-  .white-home .card-explode-controls input::-webkit-slider-runnable-track {
-    height: 1px; border-radius: 0; background: linear-gradient(to right, #6b7782 0 var(--explode-progress, 0%), #0000 var(--explode-progress, 0%) 100%);
-  }
-  .white-home .card-explode-controls input::-webkit-slider-thumb { margin-top: -3.5px; }
-  .white-home .card-explode-controls input::-moz-range-track { height: 1px; background: none; }
-  .white-home .card-explode-controls input::-moz-range-progress { height: 1px; border-radius: 0; }
   .white-home .project-card:not(.project-card--studio) .project-body { display: block; grid-area: 1 / 2; align-self: start; padding: 0 0 16px; }
   .white-home .project-body h3 { font-size: 20px; line-height: 26px; }
   .white-home .project-body .project-meta { margin-top: 2px; line-height: 19px; }
   .white-home .project-body p.project-sub { display: block; min-height: 0; margin-top: 8px; line-height: 22px; }
-  .white-home .project-status { margin-top: 8px; }
+  .white-home .project-body p.project-status { margin-top: 8px; }
   .white-home .project-download-text { padding-block: 13px; margin-block: -13px; }
   .white-home .project-card[data-project="ansysCfd"] :is(.card-explode-poster, .card-media > img, .card-explode-stage) {
     -webkit-mask-image: linear-gradient(90deg, #0000 11.7%, #000 17.7%, #000 71.1%, #0000 77.1%); mask-image: linear-gradient(90deg, #0000 11.7%, #000 17.7%, #000 71.1%, #0000 77.1%);
@@ -652,7 +690,7 @@
   .white-home .project-card[data-project="education"] { --zoom: 1.59; --cx: 0.500; --cy: 0.506; }
   .white-home .project-card[data-project="ftc"] { --zoom: 1.91; --cx: 0.500; --cy: 0.515; }
 }
-@media (max-width: 480px) {
+@media (max-width: 480px), (min-width: 1101px) and (max-width: 1160px) {
   /* A role in two parts takes two lines without leaving its dot at the end of the first. */
   .white-home .project-meta .meta-turn { display: block; height: 0; overflow: hidden; }
 }
@@ -675,6 +713,7 @@
   .white-home .hero-actions .button, .white-home .studio-entry-cta, .white-home .contact-rows .button { border: 1px solid ButtonText; }
   .white-home .role-path strong::after, .white-home .kw-tag::before { background: CanvasText; forced-color-adjust: none; }
   .white-home .card-explode-controls input::-webkit-slider-thumb { background: CanvasText; forced-color-adjust: none; }
+  .white-home .card-explode-controls input:focus-visible::-webkit-slider-thumb { border-color: Highlight; background: linear-gradient(CanvasText, CanvasText) content-box, Canvas; }
 }
 /* Forced colours from 721px up: the name paints above the copy (white-home-20261011.css), and its
    backplate covers the font's full ascent and descent, which reaches the imprint 8-12px under the h1.
@@ -725,21 +764,6 @@
   .white-home .hero-tagline { font-size: 16px; }
 }
 
-/* Leadership spread on tablets and small laptops: photo and copy share the width. */
-@media (min-width: 721px) and (max-width: 1100px) {
-  .white-home .leadership-plate { grid-column: 1 / span 6; }
-  .white-home .leadership-copy { grid-column: 7 / -1; padding-left: 24px; }
-}
-@media (min-width: 721px) and (max-width: 900px) {
-  .white-home .leadership-copy { padding-left: 8px; }
-  .white-home .leadership-copy h2 { font-size: 32px; line-height: 36px; letter-spacing: -.025em; }
-}
-/* Links whose words can wrap keep the arrow on the last line, right after the words. */
-.white-home .method-grid .text-link,
-.white-home .method-caption { display: inline; line-height: 24px; }
-.white-home .method-grid .text-link { padding-block: 10px; }
-.white-home .method-grid .text-link .kw-arrow,
-.white-home .method-caption .kw-arrow { margin-left: 2px; vertical-align: 0; }
 .white-home .skip-link { font: 500 15px/20px var(--kw-f-text); letter-spacing: 0; text-transform: none; }
 /* Tall tablets: the photo ends above the CTA row, so the résumé link joins the buttons' row (less
    white under the first screen's actions). */

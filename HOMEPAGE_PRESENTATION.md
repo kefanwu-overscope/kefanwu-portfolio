@@ -1,5 +1,54 @@
 # Homepage presentation
 
+## The steering card with its bearing and cross screws; section openings, Approach in three units, larger card text and models, one page margin · 2026-12-23
+
+Commit: this entry's own commit, parent d6e58247. The owner has not seen either part. Every specific below is an agent decision
+the owner can change; the owner's words are in AGENT_HANDOFF.md (2026-12-23, parts A and C). Where an older section says otherwise,
+this one holds.
+
+### The steering card
+
+The owner asked for the two screws missing from the lower steering shaft and the bearings missing from the bearing cages. The
+screws and nuts are schematic.
+
+- **Cover:** `assets/editorial/steering-assembly-20261223/steering-wide-{480,960,1200,1800}.webp`. Same view, same frame 0.
+  It shows one of the three bearings, at the upper cage's joint end, and both screws at the pinion.
+- **Moving frames:** `assets/exploded/steering-assembly-20261223/`, 121 poses as before, read through
+  `assets/exploded/manifest-white-20261223.json`. The other fifteen cards' entries are unchanged.
+- **Line drawing:** `assets/editorial/lines-20261223/`, traced again over the new cover, so that the ink still gives way to the
+  same picture. The other drawn cards keep `assets/editorial/lines-20261027/`.
+- **Label:** `card-drawing-20261027.js?v=assembly-20261223`.
+- Where an older section names steering's 20261216 cover, frames or manifest, these hold. The studio's exhibit has the
+  parts too; the studio preview picture on the homepage is an earlier one and was not made again.
+
+### Sections, cards and margins
+
+The owner answered "全部都做" to twelve numbered suggestions (AGENT_HANDOFF.md has all twelve). What was approved is the items
+themselves.
+
+- **Section openings.** Projects, Leadership, 3D Studio, Approach and Contact open the same way: a label at 15/20 px
+  over the title, both at the left. The labels are the menu's words: "02 Leadership", "03 Approach", "04 Contact". Only
+  two keep a note at the right: the project count and "The interactive portfolio". "30 engineers. One race car." is gone.
+- **Leadership.** Title, then photo and text. From 1280 px both end on one line; below that the photo stands above the
+  text (2:1 on tablets). The caption and the team link are one line under the photo. The photo has 800 and 1200 px steps
+  (`assets/home-20261222/`) beside the published 1467 px file; no larger copy.
+- **Approach.** Three units of picture (4:3), title, sentence, tools and one link, lined up through subgrid. A picture
+  and its link open the same project: the brake rotor render, the steering hardware, the bending test. No capital
+  labels, no second rule, no 01 to 03.
+- **Cards.** From 1101 px up the result is 18/26 px and the details 15/22 px; smaller widths keep their sizes. "In
+  progress" is sentence case in the text face and shares its sentence's row. From 601 px up five models are drawn
+  larger inside their windows: steering 1.21x, Javelin 1.35x, FTC 1.36x, Mk.7 seat 1.18x, carbon fiber seat 1.16x.
+  `--zoom`, `--cx`, `--cy` and `--tall` in `home-20261120.css` place one plate that holds the cover, the line drawing
+  and the frames, so frame 0 is still the cover.
+- **Slider.** It lies on the 1 px rule under the picture at every width. Its target is 45 px high and ends 10 px below
+  the rule; the space just above a title belongs to the title's link. Keyboard focus rings the dot.
+- **Letter spacing.** Section titles, contact and 404 titles at -.02em. The contact title takes two lines. The name on
+  the first screen is untouched, and so are the hero's inline block and the pen drawing.
+- **Margins.** 64 px, 36 px up to 1100 px wide and 20 px on phones, now also on the 404 page's header and on the
+  project pages.
+- **Labels.** `home-20261120.css`, `site-tokens-20261120.css` and `page-transitions-20261027.js` at `?v=guides-20261222`.
+- **Not tested.** Real phones, Safari, Firefox, screen readers, slow networks. Known limits are in the handoff entry.
+
 ## Hero fade, compact phone rows, the studio beside project 16, smaller phone headings, one mark and icon · 2026-12-22
 
 The owner answered "做2到10" (do 2 to 10) to ten numbered suggestions. Commit: this entry's own commit, parent
@@ -19,7 +68,7 @@ themselves; every specific below is an agent decision the owner can change; the 
   The row's 1 px rule is the slider's track (44 px target). 601-720 px keeps two columns. A press-and-hold on the picture still
   plays the model, and a swipe still scrolls the page.
 - **Headings.** "Built to work." and "Own the whole loop." are 72 px from 1001 px wide, then 64, 56, 44 and 40 px.
-- **Mark and icon.** The square KW mark is also the detail pages' mark (there on the page's own 56 px column) and the tab icon (`icon-kw-20261222.*`,
+- **Mark and icon.** The square KW mark is also the detail pages' mark (there on the page's own column) and the tab icon (`icon-kw-20261222.*`,
   `apple-touch-icon-20261222.png`), linked on every page.
 - **Labels.** `home-20261120.css`, `script.js` and `page-transitions-20261027.js` at `?v=polish-20261222`.
 - **Not tested.** Real phones, Safari, Firefox, screen readers, slow networks. Known limits are in the handoff entry.

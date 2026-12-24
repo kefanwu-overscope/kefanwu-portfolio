@@ -1,7 +1,8 @@
 // The project pages' header, tab icon and layout sheet (case-study.html, project-3d.html):
 // - on wide windows the header is the homepage's: 72 px, 16 px name, 32 px square ink mark; it stands on this
 //   page's own column (.wrap), so the mark is over the titles' left edge and Resume over the figures' right edge.
-//   Phones keep their one 57 px row. Every offset that is a sum with the header's height follows it.
+//   Phones keep one row, 60 px as on the homepage. Every offset that is a sum with the header's height follows it.
+// - the page margins are the homepage's: 64 px, 36 px to 1100 px, 20 px on phones (guides-20261222; 56 and 22 px before).
 // - one tab icon, drawn from that mark, on all five pages.
 // - detail-layout-20261222.css is linked last and names nothing of a first screen or the scroll story
 //   (what it matches in the rendered pages is checked in tools/hero-tests/detail-header-layout.test.cjs).
@@ -14,7 +15,8 @@ const text = (file) => fs.readFileSync(new URL(file, root), 'utf8').replace(/\r\
 const bytes = (file) => fs.readFileSync(new URL(file, root));
 const css = text('case-study.css'), story = text('project-motion-story.css'), home = text('home-20261120.css'), tokens = text('site-tokens-20261120.css');
 const one = (source, pattern) => { const found = [...source.matchAll(new RegExp(pattern, 'g'))]; assert.equal(found.length, 1, String(pattern)); return found[0][1]; };
-const HEADER = Number(one(css, /:root \{[^}]*--gutter: 56px;[^}]*--header-height: (\d+)px/));
+const PHONE = css.slice(css.indexOf('@media (max-width: 700px) {'));
+const HEADER = Number(one(css, /:root \{[^}]*--gutter: 64px;[^}]*--header-height: (\d+)px/));
 
 test('The wide header takes the homepage\'s height, name and mark on this page\'s column; the phone keeps its one row', () => {
   assert.equal(HEADER, 72);
@@ -31,10 +33,17 @@ test('The wide header takes the homepage\'s height, name and mark on this page\'
   // The two buttons: the header's link type, square like the mark.
   assert.match(css, /@media \(min-width: 701px\) \{\n  \.nav-links \{[^}]*font: 500 15px\/20px[^}]*\}\n  \.nav-back, \.nav-studio \{ font-size: 14px; font-weight: 500; \}/);
   assert.doesNotMatch(css.match(/\n\.nav-back, \.nav-studio \{[^}]*\}/)[0], /radius/, 'square');
-  const phone = css.slice(css.indexOf('@media (max-width: 700px) {'));
-  assert.match(phone, /:root \{ --gutter: 22px; --header-height: 57px; \}/);
-  assert.match(phone, /\.site-nav \{ gap: 12px; min-height: 56px; padding-block: 6px; \}/);
-  assert.match(phone, /\.brand-name \{ display: none; \}/);
+  assert.match(PHONE, /\.site-nav \{ gap: 12px; padding-block: 6px; \}/, 'the row\'s height stays the header\'s less its rule');
+  assert.match(PHONE, /\.brand-name \{ display: none; \}/);
+});
+
+test('The page margins and the phone header are the homepage\'s', () => {
+  const bar = String.raw`\.site-header\.kw-rh:not\(\.is-scrolled\) \{`;
+  const wide = one(home, `${bar}\\n  min-height: 72px;[^}]*padding: 0 max\\((\\d+)px`), tablet = one(home, `${bar} padding-inline: (\\d+)px; \\}`);
+  const phone = one(home, `${bar} min-height: 60px; padding: 0 (\\d+)px; \\}`);
+  assert.deepEqual([wide, tablet, phone], ['64', '36', '20']);
+  assert.ok(css.includes(`  --gutter: ${wide}px;`) && css.includes(`\n@media (max-width: 1100px) { :root { --gutter: ${tablet}px; } }\n`));
+  assert.ok(PHONE.includes(`:root { --gutter: ${phone}px; --header-height: 60px; }`));
 });
 
 test('Every offset that contains the header\'s height follows it', () => {
@@ -45,6 +54,11 @@ test('Every offset that contains the header\'s height follows it', () => {
   assert.match(css, /\.case-loading \{[^}]*calc\(100vh - var\(--header-height\)\)/);
   assert.equal(Number(one(story, /\.case-motion-story \{ --story-top:(\d+)px;/)), HEADER, 'the story\'s default before its script measures the header');
   assert.equal(Number(one(story, /\.case-motion-story \{ --story-top[^}]*scroll-margin-top:calc\(var\(--story-top\) - (\d+)px\)/)), padding, '#motion lands with the stage under the header');
+  // Phones: the same two sums with their own header, bar (no top rule on its 48px links) and room. #motion was 44px off there until guides-20261222.
+  const phoneHeader = Number(one(PHONE, /--header-height: (\d+)px/)), phonePadding = Number(one(PHONE, /html \{ scroll-padding-top: (\d+)px/));
+  assert.equal(phonePadding, phoneHeader + 49 + 10);
+  const narrow = story.slice(story.indexOf('@media(max-width:700px)'));
+  assert.equal(Number(one(narrow, /\.case-motion-story \{ scroll-margin-top:calc\(var\(--story-top\) - (\d+)px\)/)), phonePadding);
   assert.match(text('project-motion-story.js'), new RegExp(`getBoundingClientRect\\(\\)\\.height \\|\\| ${HEADER};`));
   // The story cover's sizes: the pin is the window less the header (470px at least), its figure 36 + 42px less, 3:2.
   const pin = Number(one(story, /\n\.case-motion-pin \{[^}]*min-height:(\d+)px/)), inset = 36 + 42;

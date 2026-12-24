@@ -59,7 +59,8 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "Wheel 3.5 in closer to the driver; bearing cages 0.9 kg lighter than Mk.7."
+        "0.9 kg less bearing-cage mass than Mk.7. Wheel 3.5 in closer to the driver.",
+        "0.9 kg"
       ],
       [
         "Status",
@@ -447,7 +448,8 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "2,206 readings over 140 × 165 mm. Below roughly 3% calibrated distance error in the stable sensor range."
+        "2,206 readings over 140 × 165 mm. Below roughly 3% calibrated distance error in the stable sensor range.",
+        "2,206"
       ],
       [
         "Status",
@@ -585,7 +587,8 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "23% less mass and 19% less inertia than Mk.7; front rotor predicted at 350–450°C for 90.75% of the time after three warm-up laps (target 80%)."
+        "23% less rotor mass and 19% less inertia than Mk.7; front rotor predicted at 350–450°C for 90.75% of the time after three warm-up laps (target 80%).",
+        "23%"
       ],
       [
         "Status",
@@ -721,7 +724,8 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "Carried 300 lb in testing, against a 200 lb initial payload target."
+        "300 lb carried in testing, against a 200 lb initial payload target.",
+        "300 lb"
       ],
       [
         "Status",
@@ -1514,7 +1518,8 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "Best recorded lap: 18 s, after widening sensor pitch from 4 to 8 mm and cutting mass from 428 g to 284 g."
+        "33.6% lighter, from 428 g to 284 g, with sensor pitch widened from 4 to 8 mm. Best recorded lap: 18 s, after both changes.",
+        "33.6%"
       ],
       [
         "Status",

@@ -9,25 +9,26 @@ const arrival = text('project-motion-arrival.js');
 const table = /const FRAME_DRAWINGS = (\{[\s\S]*?\});/.exec(arrival)?.[1];
 const drawings = Function(`return ${table}`)();
 const projects = Object.keys(Function(`return ${/const OCCUPANCY = (\{[\s\S]*?\});/.exec(text('project-motion-story.js'))[1]}`)());
-const provenance = JSON.parse(text('assets/detail-drawing-20261027/provenance.json'));
+// One dated folder and record for all projects; steering has its own since it was drawn again (2026-12-23).
+const folder = (date = '20261027') => `assets/detail-drawing-${date}/`;
+const provenance = (date) => JSON.parse(text(`${folder(date)}provenance.json`)).projects;
 
 test('Every project has line layers for each story step, in both published widths', () => {
   assert.equal(projects.length, 16);
   assert.deepEqual(Object.keys(drawings).sort(), [...projects].sort());
-  for (const [key, [tag, steps]] of Object.entries(drawings)) {
+  for (const [key, [tag, steps, date]] of Object.entries(drawings)) {
     for (let step = 0; step < steps; step++) for (const width of [900, 1800]) {
-      const file = `assets/detail-drawing-20261027/${key}.${tag}/${step}-${width}.webp`;
+      const file = `${folder(date)}${key}.${tag}/${step}-${width}.webp`;
       assert(existsSync(new URL(`../../${file}`, import.meta.url)), `${file} exists`);
     }
   }
 });
 
 test('The provenance record matches the published layers byte for byte', () => {
-  const records = provenance.projects ?? provenance;
-  for (const [key, [tag, steps]] of Object.entries(drawings)) {
-    const record = records[key];
+  for (const [key, [tag, steps, date]] of Object.entries(drawings)) {
+    const record = provenance(date)[key];
     assert(record, `${key} has a provenance record`);
-    assert.equal(record.dir, `assets/detail-drawing-20261027/${key}.${tag}/`);
+    assert.equal(record.dir, `${folder(date)}${key}.${tag}/`);
     assert.equal(record.steps, steps);
     for (const [name, digest] of Object.entries(record.files)) {
       assert.equal(createHash('sha256').update(read(`${record.dir}${name}`)).digest('hex'), digest, `${key}/${name}`);
@@ -41,7 +42,7 @@ test('The drawing stays off the path to the stage and its cover', () => {
   }
   const renderer = text('case-study.js');
   assert.match(renderer, /import\('\.\/project-motion-arrival\.js\?v=/, 'case-study.js asks for the drawing on demand');
-  assert.doesNotMatch(renderer, /detail-drawing-20261027/, 'No layer path in the critical script');
+  assert.doesNotMatch(renderer, /detail-drawing-2026/, 'No layer path in the critical script');
   for (const file of ['case-study.js', 'project-case-3d.js', 'project-motion-story.js']) {
     assert.doesNotMatch(text(file), /drafting-arrival/, `${file} does not load the retired live pass`);
   }

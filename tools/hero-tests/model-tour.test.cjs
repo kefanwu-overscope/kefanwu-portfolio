@@ -339,6 +339,48 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       await ctx.close();
     });
 
+    // guides-assembly-20261223: one workpiece in the picture in the three machining beats, at every size. The finished shaft is out before the raw bar is in, the milled
+    // one before the slug, and no finished cage stands by it. Counted where it was wrong, sixty times a second, and five times a second over the rest. (The shaft's beat from
+    // its cut at 1.0 s on: before it, the steering the shaft has just come out of is still going off to the left. 900x1124 is the closest: the narrowest and highest window with the
+    // words beside the model, its stage nearly square; the one is out there about a sixtieth of a second before the other is in.)
+    await t.test("the machining beats: one workpiece on the stage, and never an empty stage for long", async () => {
+      const works = ["mat_steel_part_11", "mat_steel_part_15", "made-shaft-stock", "made-mill-stock", "made-mill-body", "made-cage-stock"];
+      for (const [options, sizes] of [[DESKTOP, [[1486, 750], [2000, 1000], [1280, 800], [1024, 768]]], [{ viewport: { width: 900, height: 1124 } }, [[900, 1124]]], [{ ...PHONE, deviceScaleFactor: 1 }, [[390, 844], [390, 664], [320, 568], [768, 1024]]]]) {
+        const { ctx, page, errors } = await open(options, "case-study.html?project=steering");
+        await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred);
+        await until(page, () => { const files = Object.values(window.__caseTourRender.assetState()?.files || {}); return files.length > 0 && files.every((state) => state === "ready"); });
+        for (const [width, height] of sizes) {
+          await page.setViewportSize({ width, height }); await sleep(500);
+          for (const [id, first, busy] of [["made-lathe-shaft", 1.0167, 2], ["made-mill-shaft", 0, 0.5], ["made-lathe-cage", 0, 1.3]]) {
+            const rows = await page.evaluate(async ({ id, first, busy, works }) => {
+              const tour = window.__caseTour, R = window.__caseTourRender, beat = tour.timeline.beats.find((item) => item.id === id), rows = [], raf = () => new Promise((done) => requestAnimationFrame(done));
+              const on = (l, t, r, b, w, h) => r > 0 && l < w && b > 0 && t < h;
+              tour.pause?.();
+              for (let u = first; u < beat.duration - 0.002; u += u < busy ? 1 / 60 : 0.2) {
+                const { renders } = R.getState().frames;
+                tour.seekTime(beat.start + u + 1e-4);
+                for (let k = 0; k < 600 && (R.getState().frames.renders === renders || R.assetState().waiting); k++) await raf();
+                const seen = works.filter((name) => { const box = R.partVisible(name) && R.partBox(name); return box && on(box.x0, box.y0, box.x1, box.y1, box.stage.width, box.stage.height); });
+                rows.push({ u, seen, drawn: R.getState().frames.renders > renders, bare: !seen.length && !R.tourPartBoxes().some((box) => on(box.left, box.top, box.right, box.bottom, box.width, box.height)) });
+              }
+              return rows;
+            }, { id, first, busy, works });
+            const at = `${width}x${height}, ${id}`;
+            for (const { u, seen, drawn } of rows) {
+              assert.ok(drawn, `${at} at ${u.toFixed(3)} s: drawn`);
+              assert.ok(seen.length <= 1, `${at} at ${u.toFixed(3)} s: ${seen.join(" and ")}`);
+              if (u >= busy) assert.equal(seen.length, 1, `${at} at ${u.toFixed(3)} s: the workpiece is there`);
+            }
+            // between the one going out and the next coming in
+            let run = 0; for (const { u, bare } of rows) { run = bare ? run + 1 : 0; assert.ok(run <= 6, `${at} at ${u.toFixed(3)} s: nothing on the stage for ${run} pictures`); }
+            const none = rows.filter(({ u, seen }) => u < busy && !seen.length).length; assert.ok(none <= 18, `${at}: no workpiece for ${none} pictures`);
+          }
+        }
+        assert.deepEqual(errors, []);
+        await ctx.close();
+      }
+    });
+
     await t.test("the ripple beat: the script's surface and trace inside the stage, crisp, the trace following the wheel", async () => {
       for (const [options, size, density] of [[DESKTOP, 1440, 2], [PHONE, 390, 3]]) {
         const { ctx, page, errors } = await open(options, "case-study.html?project=steering");

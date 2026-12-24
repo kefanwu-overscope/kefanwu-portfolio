@@ -147,6 +147,47 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
       }
     });
 
+    // guides-20261222: the pail's label has a side of its own (`lean`) from 701 px wide: both sides cost nearly the same on a tablet, and a
+    // stage 2 px lower had sent the words to the left, across the converter (768x950, 768x1024). On a phone the placer is as it was.
+    await t.test("tablets and desktops: the pail's label stands at the right of its dot, over the pail and not across the converter", async () => {
+      for (const [width, height] of [[701, 1000], [768, 900], [768, 950], [768, 1024], [820, 1180], [1024, 768], [1440, 900]]) {
+        const { ctx, page, errors } = await open({ viewport: { width, height }, ...(width < 900 ? { deviceScaleFactor: 2, isMobile: true, hasTouch: true } : {}) }, URL_CS); // (a tablet has no scroll bar beside the page)
+        await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred, 40000);
+        await page.evaluate(() => window.__caseTour.seekBeat(3)); await sleep(500);
+        const at = `${width}x${height}`, label = (await labels(page)).find((item) => /pail/.test(item.text));
+        assert.ok(label && label.inside, `${at}: the label is drawn, inside the stage`);
+        const converter = await page.evaluate(() => window.__caseTourRender.partBox("mat_printed_part_30").x1 + document.querySelector(".tour-stage").getBoundingClientRect().left);
+        assert.ok(label.box[0] > converter, `${at}: clear of the converter (${label.box[0]}, which ends at ${converter})`);
+        assert.deepEqual(errors, []);
+        await ctx.close();
+      }
+    });
+
+    // guides-20261222: the last step stands at frame 0's framing. In a window nearly as high as wide "max working" and "at 5" lay on the blue
+    // converter plate; case-study.js now moves that framing right there, for the cover, the arrival drawing and the live model together.
+    await t.test("the last step's words stand on white in every window that has them beside the picture, and the cover is still frame 0", async () => {
+      const ink = (page, clip) => page.screenshot({ clip }).then((png) => page.evaluate(async (data) => { const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob()), c = new OffscreenCanvas(image.width, image.height), g = c.getContext("2d"); g.drawImage(image, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data; let left = Infinity, right = -1; for (let i = 0; i < d.length; i += 4) if (Math.min(d[i], d[i + 1], d[i + 2]) < 200) { const x = i / 4 % c.width; left = Math.min(left, x); right = Math.max(right, x); } return right < 0 ? null : [left, right]; }, png.toString("base64")));
+      for (const [width, height] of [[900, 1100], [960, 1000], [1024, 768], [1024, 1000], [1280, 1000], [1280, 1200], [1440, 900]]) {
+        const { ctx, page, errors } = await open({ viewport: { width, height } }, URL_CS), at = `${width}x${height}`;
+        await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred, 40000);
+        await page.evaluate(() => window.__caseTour.seekBeat(8)); await sleep(500);
+        const words = await page.evaluate(() => [".tour-title", ".tour-line"].flatMap((name) => { const range = document.createRange(); range.selectNodeContents(document.querySelector(name)); return [...range.getClientRects()].filter((r) => r.width > 2).map((r) => ({ x: r.left, y: r.top, width: r.width, height: r.height })); }));
+        assert.ok(words.length >= 3, `${at}: the title's and the sentence's lines`);
+        await page.addStyleTag({ content: ".tour-caption, .tour-overlay { visibility: hidden !important; }" }); await sleep(100);
+        for (const line of words) assert.equal(await ink(page, line), null, `${at}: nothing under the words (${JSON.stringify(line)})`);
+        await page.evaluate(() => window.__caseTour.seekTime(0)); await sleep(400);
+        const stage = await page.evaluate(() => { const r = document.querySelector(".tour-stage").getBoundingClientRect(); return { x: 0, y: r.top, width: r.width, height: r.height }; });
+        const model = await ink(page, stage);
+        await page.addStyleTag({ content: ".case-tour canvas { visibility: hidden !important; } .case-tour .card-media > img { opacity: 1 !important; visibility: visible !important; transition: none !important; }" }); await sleep(400);
+        const cover = await ink(page, stage);
+        assert.ok(model && cover && Math.abs(model[0] - cover[0]) <= 2 && Math.abs(model[1] - cover[1]) <= 2, `${at}: the cover is frame 0 (${cover}, the model ${model})`);
+        assert.ok(cover[1] < stage.width - 36, `${at}: inside the page's margin`);
+        assert.deepEqual(errors, []);
+        await ctx.close();
+      }
+    });
+
     await t.test("swapped converters and the reinforcement are off the stage before they are hidden; the swap is seek-exact", async () => {
       for (const [options, size] of [[DESKTOP, 1440], [PHONE, 390]]) {
         const { ctx, page, errors } = await open(options, URL_CS);
@@ -230,6 +271,10 @@ test("vine robot model tour v2", { skip: chromium ? false : "Playwright is not a
         shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length }));
       assert.deepEqual(s, { mode: "static", instructions: "The nine steps of the vine robot model are listed below.", shown: 9 });
       assert.equal(requests.filter((url) => /studio-motion\/vineRobot/.test(url)).length, 0, "no model requests");
+      // (guides-20261222: no words stand beside the cover here, so in a high window it stays in the middle)
+      await page.setViewportSize({ width: 960, height: 1000 }); await sleep(500);
+      const off = await page.evaluate(() => { const stage = document.querySelector(".tour-stage"), [scale, x] = stage.dataset.tourFit.split(" ").map(Number), half = stage.getBoundingClientRect().width / 2; return x + scale * half - half; });
+      assert.ok(Math.abs(off) < 0.1, `the cover is ${off} px off the middle`);
       assert.deepEqual(errors, []);
       await ctx.close(); await bare.close();
     });

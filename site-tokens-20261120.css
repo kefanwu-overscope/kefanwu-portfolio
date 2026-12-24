@@ -2,8 +2,8 @@
    One sheet for the white pages: the homepage and the 404 in this release; the detail pages join
    in a later batch. Loaded as a plain <link> after each page's own sheets, never inside the shared
    head bootstrap. No new font files or requests: Inter (text, UI, figures), Inter Tight 600
-   (display) and IBM Plex Mono 500 (numbering only: case and section numbers, evidence tags) are
-   the faces fonts.css already declares. Colours on #fff: ink 18.61:1, text 11.91:1, muted 7.81:1,
+   (display) and IBM Plex Mono 500 (numbering only: case and section numbers) are the faces
+   fonts.css already declares. Colours on #fff: ink 18.61:1, text 11.91:1, muted 7.81:1,
    quiet 5.18:1 (counts and placeholders only), accent 6.57:1 (focus, link hover, the one current
    marker), hair #d9dde1 (non-text lines only), control #8a9299 3.16:1 (input and control edges). */
 :root {
@@ -19,7 +19,6 @@
   --kw-f-text: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --kw-f-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --kw-f-index: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --kw-margin: clamp(20px, 4.4vw, 64px);
   --kw-ease-move: cubic-bezier(.65, 0, .35, 1);
   --kw-ease-fade: cubic-bezier(.2, .6, .2, 1);
   --kw-t-micro: 120ms;
@@ -37,17 +36,17 @@
 .kw-opener {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
   margin: 0; padding-top: 16px; border-top: 1px solid var(--kw-ink);
-  color: var(--kw-ink); font: 500 14px/20px var(--kw-f-text); letter-spacing: 0; text-transform: none;
+  color: var(--kw-ink); font: 500 15px/20px var(--kw-f-text); letter-spacing: 0; text-transform: none;
 }
 .kw-opener .kw-num { min-width: 24px; }
 .kw-opener .kw-label { color: var(--kw-ink); }
-.kw-opener .kw-aside { margin-left: auto; color: var(--kw-muted); font: 500 14px/20px var(--kw-f-text); }
+.kw-opener .kw-aside { margin-left: auto; color: var(--kw-muted); font: 500 15px/20px var(--kw-f-text); }
 .kw-opener--plain { border-top-color: var(--kw-hair); }
 
-/* Evidence tag: a 6px ink dot and the basis in mono capitals. */
+/* Tag: a 6px ink dot and a few words. */
 .kw-tag {
   display: inline-flex; align-items: center; gap: 8px;
-  color: var(--kw-muted); font: 500 13px/20px var(--kw-f-index); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  color: var(--kw-muted); font: 500 15px/20px var(--kw-f-text); white-space: nowrap;
 }
 .kw-tag::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--kw-ink); }
 
@@ -82,7 +81,7 @@
 /* Running head on pages without the homepage cascade (the 404): opaque, one hairline, no blur. */
 .kw-rh-plain {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  min-height: 72px; padding: 0 var(--kw-margin);
+  min-height: 72px; padding: 0 max(64px, calc((100% - 1440px) / 2)); /* the page's own margins: 64, 36, 20 */
   background: #fff; border-bottom: 1px solid var(--kw-hair);
 }
 .kw-rh-plain .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--kw-ink); font: 600 16px/20px var(--kw-f-text); letter-spacing: 0; text-transform: none; text-decoration: none; }
@@ -93,8 +92,11 @@
 /* The studio entry sits after a 20px hairline divider, drawn by ::before so the link keeps the 44px
    target of every nav link (1px + 22px + the 6px gap = the 28px the border and padding gave). */
 .kw-rh-plain .site-nav .nav-studio::before { content: ""; flex: none; width: 1px; height: 20px; margin-right: 22px; background: var(--kw-hair); }
+@media (max-width: 1100px) {
+  .kw-rh-plain { padding-inline: 36px; }
+}
 @media (max-width: 720px) {
-  .kw-rh-plain { min-height: 60px; }
+  .kw-rh-plain { min-height: 60px; padding-inline: 20px; }
 }
 
 /* Focus: one ring everywhere. */

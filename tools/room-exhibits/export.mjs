@@ -22,6 +22,10 @@ const SEMANTICS = { position: 'POSITION', normal: 'NORMAL', uv: 'TEXCOORD_0', co
 // Attribute-aware simplification never changes a retained vertex or its source
 // shader coordinates. Carbon and the 44-hole sheet seat remain unsimplified.
 const RATIOS = { carbonSeat: 1, seat: 1, ansysCfd: 0.12, brakeSim: 0.12, education: 0.035, telecaster: 0.035, formlabs: 0.065 };
+// steering-assembly-20261223: rings and small screws lose their shape at the default ratio, so these parts keep more of
+// their triangles. The first pattern that matches a source node's name gives its ratio; every other node keeps the project's.
+const NODE_RATIOS = { steering: [[/^bearing_\d_/, 0.35], [/^(cross_screw|lock_nut)_/, 0.5]] };
+const ratioFor = (project, name) => NODE_RATIOS[project]?.find(([pattern]) => pattern.test(name))?.[1] ?? RATIOS[project] ?? 0.1;
 // steel-20261216: the room places and scales an exhibit by the union of its meshes' bounding boxes
 // (experience.js placeRoot, non-precise Box3). When a finish splits one material bucket in two, the two
 // buckets are written as primitives of one mesh over one shared vertex buffer, so every mesh keeps the
@@ -170,7 +174,7 @@ function geometry(manifest, geometryBuffer, motion, materials) {
       const material = (node.materialIndices || [0])[group.materialIndex];
       assert.notEqual(material, undefined);
       const sourceIndex = indices.slice(group.start, group.start + group.count);
-      const part = reduce(streams, sourceIndex, RATIOS[manifest.project] ?? 0.1, material);
+      const part = reduce(streams, sourceIndex, ratioFor(manifest.project, node.name), material);
       part.sourceNode = node.name;
       parts.push(part);
       report.push({ name: node.name, material: materials[material].name, sourceTriangles: sourceIndex.length / 3, triangles: part.indices.length / 3, appearanceError: part.error });
@@ -258,7 +262,7 @@ function makeGLB(key, parts, materials, source) {
 await simplify.ready;
 fs.mkdirSync(OUTPUT, { recursive: true });
 fs.mkdirSync(EVIDENCE, { recursive: true });
-const summary = { schema: 'room-exhibits-v1', sourceRelease: INDEX.release, sourceIndexSha256: sha(fs.readFileSync(path.join(ROOT, 'assets/studio-motion/index.json'))), sample: 0, simplification: { maximumAppearanceError: MAX_ERROR, keepSourceVertices: true, lockBordersAndExtrema: true, seamPolicy: 'Permissive attribute-aware collapses retain source normal/color samples', normalWeight: 0.025, colorWeight: 1, minimumPrimitiveTriangles: SMALL_TRIANGLES, defaultTargetRatio: 0.1, ratios: RATIOS }, projects: {} };
+const summary = { schema: 'room-exhibits-v1', sourceRelease: INDEX.release, sourceIndexSha256: sha(fs.readFileSync(path.join(ROOT, 'assets/studio-motion/index.json'))), sample: 0, simplification: { maximumAppearanceError: MAX_ERROR, keepSourceVertices: true, lockBordersAndExtrema: true, seamPolicy: 'Permissive attribute-aware collapses retain source normal/color samples', normalWeight: 0.025, colorWeight: 1, minimumPrimitiveTriangles: SMALL_TRIANGLES, defaultTargetRatio: 0.1, ratios: RATIOS, nodeRatios: Object.fromEntries(Object.entries(NODE_RATIOS).map(([key, rules]) => [key, Object.fromEntries(rules.map(([pattern, ratio]) => [pattern.source, ratio]))])) }, projects: {} };
 const filter = process.argv.find(a => a.startsWith('--only='))?.slice(7);
 for (const [key, entry] of Object.entries(INDEX.projects)) {
   if (filter && key !== filter) continue;

@@ -16,6 +16,7 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 const { gzipSync } = require("node:zlib");
+const { isDeepStrictEqual } = require("node:util");
 
 const SITE = path.resolve(__dirname, "../..");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2" };
@@ -49,6 +50,22 @@ const VARIANT = `export const TOUR = (() => {
       { name: 'engine-test-lost', file: 'lost', replaces: ['made-lathe-chuck-2'], place: MADE_PROCEDURAL.find((spec) => spec.name === 'made-lathe-chuck-2').place } ] } });
 })();`;
 
+// (guides-20261222) What the graphics card is given for a frame: every draw to the page's canvas with its program and all of
+// its uniforms (the camera, the parts' places, the lights, the weld's times), of the last frame drawn: window.__drawn.
+const RECORD = () => {
+  const P = WebGL2RenderingContext.prototype, ids = new WeakMap(), names = new WeakMap(), values = new Map();
+  let count = 0, program = null, screen = true, frame = [];
+  const id = (item) => { if (!item || typeof item !== "object") return String(item); if (!ids.has(item)) ids.set(item, `#${++count}`); return ids.get(item); };
+  const wrap = (name, before) => { const own = P[name]; P[name] = function (...args) { before(args); return own.apply(this, args); }; };
+  const locate = P.getUniformLocation; P.getUniformLocation = function (owner, name) { const at = locate.call(this, owner, name); if (at) names.set(at, name); return at; };
+  wrap("useProgram", ([next]) => { program = next; if (next && !values.has(next)) values.set(next, new Map()); });
+  wrap("bindFramebuffer", ([, target]) => { screen = !target; });
+  for (const name of Object.getOwnPropertyNames(P).filter((item) => /^uniform(\d|Matrix)/.test(item))) wrap(name, ([at, ...rest]) => { if (at) values.get(program).set(names.get(at), rest.map((v) => (ArrayBuffer.isView(v) || Array.isArray(v) ? [...v].join() : id(v))).join("|")); });
+  for (const name of ["drawArrays", "drawElements", "drawArraysInstanced", "drawElementsInstanced"]) wrap(name, (args) => { if (screen) frame.push(`${name} ${id(program)} ${args.join()} ${[...values.get(program)].map((item) => item.join("=")).sort().join(";")}`); });
+  const raf = window.requestAnimationFrame;
+  window.requestAnimationFrame = (run) => raf.call(window, (now) => { run(now); if (frame.length) { window.__drawn = frame; frame = []; } });
+};
+
 function startServer() {
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -68,6 +85,7 @@ test("model tour engine: camera paths, light, explode groups and a tour's own mo
   const browser = await chromium.launch({ channel: "chrome", headless: true, args: ARGS });
   const open = async (options, { hold = null } = {}) => {
     const ctx = await browser.newContext(options), asked = [];
+    await ctx.addInitScript(RECORD);
     await ctx.route(MODULE, async (route) => {
       const response = await route.fetch(), text = await response.text();
       if (text.split(SHIPPED).length !== 2) throw new Error("the variant does not apply: the steering module no longer ends with its TOUR line");
@@ -98,7 +116,7 @@ test("model tour engine: camera paths, light, explode groups and a tour's own mo
     await sleep(60);
     const box = await (await page.$(".tour-stage")).boundingBox(), png = (await page.screenshot({ scale: "device", clip: box })).toString("base64");
     await page.evaluate(() => { document.querySelector(".tour-overlay").style.opacity = ""; });
-    return { png, lines };
+    return { png, lines, drawn: await page.evaluate(() => window.__drawn) };
   };
   const differ = (page, { png: a }, { png: b }) => page.evaluate(async ([one, two]) => {
     const read = async (data) => { const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob()), c = new OffscreenCanvas(image.width, image.height), g = c.getContext("2d"); g.drawImage(image, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
@@ -118,7 +136,12 @@ test("model tour engine: camera paths, light, explode groups and a tour's own mo
       for (const [name, time] of times) one.set(name, await shot(page, time));
       for (const k of [7, 2, 10, 0, 4, 9, 1, 11, 6, 3, 8, 5]) {
         const [name, time] = times[k], again = await shot(page, time), d = await differ(page, one.get(name), again);
-        assert(d.changed <= 12 && d.max <= 12, `${name}: ${JSON.stringify(d)}`); assert.deepEqual(again.lines, one.get(name).lines, `${name}: the lines over it`); if (process.env.MODEL_TOUR_VERBOSE) console.log(size, name, JSON.stringify(d));
+        // (guides-20261222: one picture may be further off, the weld's pool on a phone, and only where the card was given the same draws to
+        // the last digit: from those this machine's still gives the few pixels on the pool's bright edge one of two values, how many by
+        // where that edge falls on them: 5 by 10 levels at 390px on d6e58247, and 16 by 21 with the phone's stage 5 px taller)
+        assert(again.drawn.length > 0, `${name}: its draws were recorded`);
+        const limit = size === 390 && name === "made-weld-mount+7" && isDeepStrictEqual(again.drawn, one.get(name).drawn) ? 32 : 12;
+        assert(d.changed <= limit && d.max <= limit, `${name}: ${JSON.stringify(d)}, at most ${limit}`); assert.deepEqual(again.lines, one.get(name).lines, `${name}: the lines over it`); if (process.env.MODEL_TOUR_VERBOSE) console.log(size, name, JSON.stringify(d));
         // (the background is #fff itself, not a near white: the pixels just under it are only the drawing's own edges and glow)
         assert(d.white > 0.15 && d.near < 0.05, `${name}: on white (${JSON.stringify(d)})`);
       }

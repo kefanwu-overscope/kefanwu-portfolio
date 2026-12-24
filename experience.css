@@ -1409,12 +1409,16 @@ html[data-loader="drawing"]:not(.exp-no-webgl) .exp-loader:not([data-state="fail
 .exp-sheet__text ul { margin: .4em 0 1em; padding-left: 1.3em; }
 .exp-sheet__text li { margin: .35em 0; }
 @media (max-width: 639px) {
-  .exp-sheet.is-expanded .exp-sheet__toolbar { height: 104px; padding: 6px 10px; flex-wrap: wrap; gap: 4px; }
-  .exp-sheet.is-expanded .exp-sheet__close { margin-left: auto; order: 3; }
-  .exp-sheet.is-expanded .exp-sheet__views { order: 4; flex: 1 0 calc(100% - 140px); }
-  .exp-sheet.is-expanded .exp-sheet__zoom { order: 5; margin-left: auto; }
-  .exp-sheet.is-expanded .exp-sheet__viewport { top: 104px; padding: 12px 12px 32px; }
+  .exp-sheet.is-expanded .exp-sheet__viewport { padding: 12px 12px 32px; }
   .exp-sheet.is-text .exp-sheet__viewport { padding: 0; }
+}
+/* Upright phones: two rows, the file and Close above the view and its zoom. */
+@media (max-width: 479px) {
+  .exp-sheet.is-expanded .exp-sheet__toolbar { display: grid; grid-template: 44px 44px / auto auto 1fr; height: 104px; padding: 6px 10px 5px; }
+  .exp-sheet.is-expanded .exp-sheet__close { grid-area: 1 / 3; justify-self: end; }
+  .exp-sheet.is-expanded .exp-sheet__views { grid-area: 2 / 1 / auto / span 2; }
+  .exp-sheet.is-expanded .exp-sheet__zoom { grid-area: 2 / 3; }
+  .exp-sheet.is-expanded .exp-sheet__viewport { top: 104px; }
 }
 @media (max-width: 360px) {
   .exp-sheet__open-label { display: none; }

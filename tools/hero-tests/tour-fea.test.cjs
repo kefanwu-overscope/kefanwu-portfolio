@@ -313,7 +313,8 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
             }
           }
           const caption = await page.evaluate(() => { const c = document.querySelector(".tour-caption"); return { text: c.querySelector(".tour-line-text").textContent, overflow: c.scrollHeight - c.clientHeight }; });
-          assert.match(caption.text, /it does not establish physical 5 psi containment\.$/, `${pageName} ${size}`);
+          // (guides-20261222: on phones a no-break space keeps the 5 with its psi)
+          assert.match(caption.text, /it does not establish physical 5[ \u00a0]psi containment\.$/, `${pageName} ${size}`);
           assert.ok(caption.overflow <= 0, `${pageName} ${size}: the caption fits (${caption.overflow})`);
           assert.deepEqual(errors, []);
           await ctx.close();

@@ -2279,7 +2279,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
         const pose = poseOf(wheelAt(timeline, beat.start + time), beat.start + time);
         // (wow-20261221: a loaded part is framed by the points its spec gives, spec.frame, whether its file is in or not)
         for (const part of assets ? [...model.parts.filter((part) => !part.kit), ...[...assets.frames.values()].filter((stub) => names?.has(stub.name) || names?.has(stub.group))] : model.parts) {
-          if (names && !names.has(part.group) && !names.has(part.name)) continue;
+          if (data.rig.unframed?.includes(part.name) || (names && !names.has(part.group) && !names.has(part.name))) continue;
           if (data.rig.transform(model.rig, pose, part)?.visible === false) continue;
           for (const sample of samplesAt(part, pose)) points.push(toWorld(carry(pose, part.group, sample, part.name)));
         }
@@ -2290,7 +2290,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
         const pose = poseOf(degrees);
         for (const part of model.parts) {
           // (a tour part is framed only where a beat lists its times: steering's chapter parts are hidden here)
-          if (part.spec || (names && !names.has(part.group) && !names.has(part.name))) continue;
+          if (part.spec || data.rig.unframed?.includes(part.name) || (names && !names.has(part.group) && !names.has(part.name))) continue;
           for (const sample of part.samples) points.push(toWorld(carry(pose, part.group, sample)));
         }
       }
@@ -2487,7 +2487,10 @@ export async function createTourDirector({ host, viewport, canvas }) {
     const box = tour.caption.getBoundingClientRect(), caption = box.width || 340;
     // The stylesheet places the words (its gutter, or further in on a very wide stage); the model follows them.
     const captionX = box.width ? Math.max(gutter, Math.round(box.left - canvas.getBoundingClientRect().left)) : gutter;
-    return { x: gutter, y: pad, width: width - 2 * gutter, height: height - 2 * pad, caption, gap: Math.round(Math.max(40, Math.min(72, width * .04))), gutter, captionX };
+    // (guides-20261222: up to 1100 px wide the words stand on the page's 36 px margin; the views keep the room they were framed in,
+    // 56 px at each side, so none grows toward the words.)
+    const room = Math.max(56, gutter);
+    return { x: room, y: pad, width: width - 2 * room, height: height - 2 * pad, caption: caption + Math.max(0, room - captionX), gap: Math.round(Math.max(40, Math.min(72, width * .04))), gutter: room, captionX };
   }
   function ensureLayout(sourceView) {
     const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -2697,6 +2700,10 @@ export async function createTourDirector({ host, viewport, canvas }) {
       else if (item.kind === 'support') paintSupport(camera, item, f, pose);
     }
     pool.forEach((node) => { if (!node.dataset.used) { if (node.getAttribute('d')) node.setAttribute('d', ''); if (node.tagName === 'text' || node.tagName === 'rect' || node.tagName === 'circle' || node.tagName === 'image') node.style.opacity = '0'; } });
+    // guides-polish-20261222: an edge with top: false has its bottom band alone (a weld beat's torch and rod), and tall, px, makes that band a lower one,
+    // where a part that is not cut off comes near the stage's end.
+    const low = beat?.overlays?.find((item) => item.kind === 'edge')?.tall, foot = pool.get('edge-foot');
+    if (low && foot) { foot.setAttribute('y', layout.height - low); foot.setAttribute('height', low + 1); }
     // Out of its beat the surface's canvas leaves the layer tree (display none, not only opacity 0), so the
     // page composites exactly as it did before the beat: frame 0 at the end is frame 0 at the start.
     if (plot.canvas && !plot.used) { plot.canvas.style.opacity = '0'; plot.canvas.style.display = 'none'; }
@@ -2732,11 +2739,11 @@ export async function createTourDirector({ host, viewport, canvas }) {
   }
 
   // steering-process-20261222 (second round): a round part's outline drawn in the raw stock it will be cut from, a fine white line on a thin
-  // dark casing: its two sides along its axis and its rings, geometry.outline(item.at, pose) = { e1, e2, front, from, profile, rings };
-  // it comes down from the finished part (`from`) as it is drawn on, and stays. A cut surface is as light as the line: it goes as it is reached.
+  // dark casing: its two sides along its axis and its rings, geometry.outline(item.at, pose) = { e1, e2, front, profile, rings };
+  // it is drawn on, in its place, and stays. A cut surface is as light as the line: it goes as it is reached.
   function paintOutline(camera, item, f, pose) {
-    const { e1, e2, front, from, stays, profile, rings } = data.geometry.outline(item.at, pose), fall = stays ? 1 : Math.max(0, (f - .35) / .65), down = 1 - fall * fall * (3 - 2 * fall);
-    const at = (centre, a, b) => project(camera, centre.map((v, k) => v + a[k] * b + from[k] * down));
+    const { e1, e2, front, stays, profile, rings } = data.geometry.outline(item.at, pose);
+    const at = (centre, a, b) => project(camera, centre.map((v, k) => v + a[k] * b));
     // (across the part on the screen: the long way of a ring there, as paintSize has it; `near`: across it toward the viewer)
     const across = ({ centre, radius }) => {
       const o = at(centre, e1, 0), [p, q] = [e1, e2].map((e) => { const x = at(centre, e, radius); return { x: x.x - o.x, y: x.y - o.y }; });
@@ -2746,7 +2753,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
     };
     const sides = [1, -1].map((side) => profile.map((station) => at(station.centre, across(station)[0], side * station.radius)));
     const paths = [...sides, ...rings.map((ring) => { const [n, near] = across(ring), whole = ring.whole * 2 * Math.PI; return Array.from({ length: 41 }, (unused, k) => { const a = whole * k / 40; return at(ring.centre, n.map((v, i) => v * Math.cos(a) + near[i] * Math.sin(a)), ring.radius); }); })];
-    const d = paths.map((points) => pathOf(partial(points, stays ? 1 : Math.min(1, f / .35)))).join('');
+    const d = paths.map((points) => pathOf(partial(points, stays ? 1 : f))).join('');
     const casing = element(`outline-${item.at}-casing`, 'path', 'tour-dimension'), line = element(`outline-${item.at}`, 'path', 'tour-dimension');
     casing.setAttribute('d', d); casing.style.cssText = `stroke:#3a4046;stroke-width:3.4px;opacity:${stays ? .55 * f : .55}`;
     line.setAttribute('d', d); line.style.cssText = `stroke:#fff;stroke-width:1.6px;opacity:${stays ? f : 1}`;
@@ -2979,7 +2986,9 @@ export async function createTourDirector({ host, viewport, canvas }) {
         const box = right ? { x0: ex + 3, x1: ex + 3 + w, y0: ey - h / 2, y1: ey + h / 2 } : { x0: ex - 3 - w, x1: ex - 3, y0: ey - h / 2, y1: ey + h / 2 };
         if (box.x0 < pad || box.y0 < pad || box.x1 > width - pad || box.y1 > height - pad) continue;
         if (obstacles.some((o) => overlap(o, box) > 0) || placed.some((o) => overlap(o.box, { x0: box.x0 - 3, x1: box.x1 + 3, y0: box.y0 - 4, y1: box.y1 + 4 }) > 0)) continue;
-        const cost = distance + 2.2 * overlap(model2d, box) / h;
+        // (guides-20261222: entry.lean, the side a label takes where both cost nearly the same, as a tablet's stage 2 px lower had sent
+        // one across; on a phone's stage the labels stand too close for a side of their own.)
+        const cost = distance + 2.2 * overlap(model2d, box) / h + (entry.lean && width > 700 && entry.lean !== (right ? 'right' : 'left') ? 12 : 0);
         if (!best || cost < best.cost) best = { cost, box, end: { x: ex, y: ey }, right };
       }
       if (!best) return;
@@ -3352,19 +3361,24 @@ export async function createTourDirector({ host, viewport, canvas }) {
     const frameBox = section.querySelector('.tour-frame').getBoundingClientRect();
     const title = tour.caption.querySelector('.tour-title'), line = tour.caption.querySelector('.tour-line');
     const box = tour.caption.getBoundingClientRect();
+    // (steering-assembly-20261223: the words are still rising when a played beat's leader first asks, and this is measured once a beat:
+    // what they have still to rise is taken off, or the line kept starting up to 8 px low, as it did beside the opening's title)
+    const rise = (node) => parseFloat(/translateY\((.+?)px\)/.exec(node?.style.transform)?.[1]) || 0;
     let right = box.left, top = Infinity, bottom = -Infinity;
     if (typeof document.createRange === 'function') {
       const range = document.createRange();
       for (const node of [title, line]) {
         if (!node?.firstChild) continue;
         range.selectNodeContents(node);
-        for (const rect of range.getClientRects()) { right = Math.max(right, rect.right); top = Math.min(top, rect.top); bottom = Math.max(bottom, rect.bottom); }
+        for (const rect of range.getClientRects()) { right = Math.max(right, rect.right); top = Math.min(top, rect.top - rise(node)); bottom = Math.max(bottom, rect.bottom); }
       }
     }
     const titleBox = title.getBoundingClientRect();
-    const eyebrow = tour.caption.querySelector('.tour-eyebrow')?.getBoundingClientRect();
-    return { left: box.left - frameBox.left, top: box.top - frameBox.top, right: right - frameBox.left, boxRight: box.right - frameBox.left, titleMid: (titleBox.top + Math.min(titleBox.height, 30) / 2) - frameBox.top,
-      textTop: Math.min(Number.isFinite(top) ? top : box.top, eyebrow?.top ?? Infinity) - frameBox.top };
+    // (guides-20261222: phones do not draw the label over the title, so a leader starts from the title there: from where it comes to
+    // rest, for the words are still rising when the leader first asks)
+    const label = tour.caption.querySelector('.tour-eyebrow'), eyebrow = label?.getBoundingClientRect(), labelled = !eyebrow || eyebrow.height > 0;
+    return { left: box.left - frameBox.left, top: box.top - frameBox.top, right: right - frameBox.left, boxRight: box.right - frameBox.left, titleMid: (titleBox.top - rise(title) + Math.min(titleBox.height, 30) / 2) - frameBox.top,
+      textTop: (labelled ? Math.min(Number.isFinite(top) ? top : box.top, eyebrow ? eyebrow.top - rise(label) : Infinity) : box.top + title.offsetTop) - frameBox.top };
   }
   function paintLeader(camera, state, pose, captionState) {
     const beat = timeline.beats[captionState.index];

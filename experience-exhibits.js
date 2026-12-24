@@ -7,9 +7,9 @@ import { installSourceMaterial } from './studio-inspector-materials.js?v=refined
 // GENERATED CATALOG START
 export const ROOM_EXHIBITS = Object.freeze({
   "steering": {
-    "url": "models/room-current/steering.b065bc84d245ad8a.glb.gz",
-    "bytes": 362305,
-    "triangles": 19144,
+    "url": "models/room-current/steering.f96a09aaf3c75d73.glb.gz",
+    "bytes": 444600,
+    "triangles": 25552,
     "bounds": {
       "min": [
         -1.3999998569488525,

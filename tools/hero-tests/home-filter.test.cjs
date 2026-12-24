@@ -214,8 +214,10 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
               result.frames += 1;
               live.forEach((c) => {
                 rel(c).forEach((v, k) => { result.shift = Math.max(result.shift, Math.abs(v - before.get(c)[k])); });
-                const title = c.querySelector(".project-body h3").getBoundingClientRect(), image = c.querySelector(".card-media").getBoundingClientRect();
-                if (title.top < image.bottom - 1 && title.left < image.right - 1) result.titleOverMedia += 1;
+                const title = c.querySelector(".project-body h3").getBoundingClientRect(), media = c.querySelector(".card-media"), image = media.getBoundingClientRect();
+                // The picture ends at the rule; .card-media runs on past it by its padding, for the slider (guides-20261222).
+                const foot = image.bottom - parseFloat(getComputedStyle(media).paddingBottom);
+                if (title.top < foot - 1 && title.left < image.right - 1) result.titleOverMedia += 1;
               });
               await new Promise((r) => requestAnimationFrame(r));
             }

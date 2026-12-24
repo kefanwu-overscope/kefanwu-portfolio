@@ -103,15 +103,16 @@
   try { navType = (performance.getEntriesByType("navigation")[0] || {}).type || ""; } catch (e) { navType = ""; }
   if (!replay && navType === "back_forward") { QA.reason = "back-forward"; return; }
 
-  // Line drawings by card-lines (tools/card-lines): [600 w hash, 1200 w hash, left, right, q10, q90].
+  // Line drawings by card-lines (tools/card-lines): [600 w hash, 1200 w hash, left, right, q10, q90, folder].
   // Hashes are sha256[:12] from assets/editorial/lines-20261027/lines.json; left/right are the
   // drawing's horizontal extent as a share of the card width (alpha > 12 in either file), so the
   // wipe spends its time crossing the object instead of the empty margins; q10/q90 are where 10 %
   // and 90 % of its ink lies along the wipe (tools/card-lines/wipe_ink.py prints all four values).
-  // Regenerating a drawing means a new dated folder and new values here.
+  // Regenerating a drawing means a new dated folder and new values here: steering names its own folder,
+  // drawn again on 2026-12-23 with the bearings and the lower shaft's cross screws.
   const DIR = "assets/editorial/lines-20261027/";
   const LINES = {
-    steering: ["a37ac4e7d10c", "1b7fbe5b1b77", 0.298, 0.702, 0.383, 0.626],
+    steering: ["6ae15aa37246", "f99b9ad38f3a", 0.298, 0.702, 0.384, 0.626, "assets/editorial/lines-20261223/"],
     vineRobot: ["d189d8871eb5", "a25b835fdcd0", 0.332, 0.668, 0.369, 0.619],
     brakeSim: ["c2db83750a22", "9c8324c308a2", 0.223, 0.777, 0.292, 0.7],
     scanner: ["3321b1109767", "2ed1a61b35b8", 0.228, 0.772, 0.296, 0.704],
@@ -308,8 +309,8 @@
     img.style[MASK_IMAGE] = PENCIL_MASK;
     if ("fetchPriority" in img) img.fetchPriority = "low";
     img.sizes = rec.cover.getAttribute("sizes") || "100vw";
-    const [h600, h1200] = LINES[rec.key];
-    img.srcset = `${DIR}${rec.key}-600.webp?v=${h600} 600w, ${DIR}${rec.key}.webp?v=${h1200} 1200w`;
+    const [h600, h1200, , , , , dir = DIR] = LINES[rec.key];
+    img.srcset = `${dir}${rec.key}-600.webp?v=${h600} 600w, ${dir}${rec.key}.webp?v=${h1200} 1200w`;
     rec.lines = img;
     rec.qa.requestedAt = Math.round(now());
     img.decode().then(guard(() => {

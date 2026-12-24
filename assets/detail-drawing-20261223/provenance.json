@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-23",
+ "purpose": "Line layers for steering's \"drawn, then built\" arrival on the project pages (project-motion-arrival.js): one transparent layer per story step, registered on the frame-0 cover.",
+ "why": "The published drawing showed the bearing cages empty and the lower shaft's cross holes open. The live steering model has had three bearings, two cross screws and two lock nuts since 2026-12-23, and its covers with them, so steering alone is drawn again. Every other project keeps its published drawing.",
+ "supersedes": "assets/detail-drawing-20261027/steering.f2d5be168b/ (kept in the repository, unchanged)",
+ "model": {
+  "manifest": "assets/studio-motion/steering-assembly-20261223/manifest.c362f11984811a5b.json",
+  "sha256": "c362f11984811a5b7d19aa815d2183df68d1989758658ccf95e7b76efa02123d"
+ },
+ "cover": "assets/editorial/steering-assembly-20261223/steering-wide-1800.webp",
+ "renderer": "Three.js r185 with the page's own studio-inspector.js, loaded as tools/white-studio/export.js loads a cover; then the cover camera renders the prepass and line pass of drafting-arrival-20261027.js at 3600x2400 with paper and ghost removed.",
+ "method": "Outlines at part or depth changes #111316, folds #505b66. Premultiplied box-filtered to 1800 and 900 px wide, lossless WebP, transparent background. No pixel of a cover is read to draw the lines; the cover is only used to check registration.",
+ "steps": "The added parts are drawn with the parts they sit on: outer rings and shields with the bearing cages, inner rings with their shaft, the cross screws and lock nuts with the lower shaft. The six steps and their start times are unchanged.",
+ "check": "Same tool, settings, camera and pose as the layers it replaces: fed the superseded model, it writes the superseded layers byte for byte (tag f2d5be168b).",
+ "layout": "<key>.<tag>/<step>-<width>.webp; tag = first 10 hex of the SHA256 over all layers. Immutable.",
+ "projects": {
+  "steering": {
+   "dir": "assets/detail-drawing-20261223/steering.ff8132b861/",
+   "steps": 6,
+   "stepStartsMs": [
+    0,
+    106,
+    212,
+    318,
+    424,
+    530
+   ],
+   "topDownSweep": false,
+   "story": "Torque path: wheel, upper shaft, U-joints, bearing cage, lower shaft, rack.",
+   "bytes": {
+    "900": 14630,
+    "1800": 23328
+   },
+   "registration": {
+    "meanAbs": 0.0825,
+    "p99": 2,
+    "max": 12
+   },
+   "files": {
+    "0-1800.webp": "230d4f435312b9f2ca40cc7950589e15fcca9ed2b08174e1ea28e898c62f6e5f",
+    "0-900.webp": "3c8403f15333ae5bc371c5f9ffd8bd446226c3be50a54aa91030ca6a9843caf1",
+    "1-1800.webp": "aa7a4bf1d14fe84fcc3bdb474365f9c33034a09318f1ef7063017e1dfd900022",
+    "1-900.webp": "f67d225e355f6574f82edbcdf9765b10e28cda57d4b4cada208afa13890bfc3a",
+    "2-1800.webp": "a20bf9c71a54c6234a63a9f848b7c057f6b31664d98d222638ab55e9f3a3c91c",
+    "2-900.webp": "0c50943e6dfcbdcffbbce0e71f456165046b6e171f0728a2eb38d308f0956fa9",
+    "3-1800.webp": "8799e794df25aa9e181f50a73718b8e6f08f9d098e4b8401f8ad4cf4ea99e206",
+    "3-900.webp": "720c0af06fee6ead51f0bc498875a1ffeee2b2473948499bb6c48ad0a97284fc",
+    "4-1800.webp": "b241ad59cfd4bf27056bc2925290fe0e7681899c82b1affe03da36b5795aae01",
+    "4-900.webp": "1a59419572f4e818e0910a2af0d266ab5a6f415869223fe7c4cb6e0b4948eb21",
+    "5-1800.webp": "1d5f5c1baff96fe96567c9d5ab2335787b23c6b4ebda55be1a9f73e7cc42bbf1",
+    "5-900.webp": "a6e446edb026522e71ff078d59e1927e58d1ab92c3af60cc7789ae5df517a6f2"
+   }
+  }
+ }
+}

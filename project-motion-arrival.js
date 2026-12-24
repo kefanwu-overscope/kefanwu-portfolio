@@ -42,7 +42,8 @@
 // the main thread is busy with the model behind them. Sheets are decoded and resized
 // in a worker: createImageBitmap on an <img> does both on the main thread (at 390
 // with CPU x4, one task of 72-98 ms per sheet, traced 2026-11-04).
-const FRAME_DRAWINGS = { steering: ['f2d5be168b', 6], vineRobot: ['8fd5ac9d15', 7], brakeSim: ['e8fa6f12c9', 1], scanner: ['48418729f7', 4], javelin: ['6036787324', 5],
+// [tag, steps, folder date]: steering was drawn again with its bearings and cross screws.
+const FRAME_DRAWINGS = { steering: ['ff8132b861', 6, '20261223'], vineRobot: ['8fd5ac9d15', 7], brakeSim: ['e8fa6f12c9', 1], scanner: ['48418729f7', 4], javelin: ['6036787324', 5],
   materialTest: ['82efd4a7cd', 5], aura: ['6c1e3e121c', 6], carbonSeat: ['122c1ef380', 1], seat: ['fa1519437f', 1], ansysCfd: ['2cf8fb66af', 2],
   pool: ['064fc7d99e', 5], lineFollower: ['8f886e0df1', 6], formlabs: ['c33039fed1', 4], telecaster: ['36fcebd99a', 5], education: ['f5cf9a51be', 6],
   ftc: ['068383db8a', 4] };
@@ -77,7 +78,7 @@ function startPainter() {
 }
 
 export function frameArrival({ key, host, media, poster, holdLeft: budget, reducedMotion }) {
-  const [tag, steps] = FRAME_DRAWINGS[key];
+  const [tag, steps, date = '20261027'] = FRAME_DRAWINGS[key];
   const PENCIL = .35, GHOST = .18, GREY = 'grayscale(1)', COLOUR = 'grayscale(0)', LINES_IN = 240, RUSH = 200, STAGED = .001, DRIFT = .0002;
   const [INK, SPREAD, DEVELOP, RETIRE, RETIRE_SPREAD] = innerWidth < 768 ? [380, 400, 520, 450, 80] : [420, 530, 600, 550, 114];
   const DEVELOP_AT = SPREAD + INK, RETIRE_AT = DEVELOP_AT + Math.round(DEVELOP * .56);
@@ -91,7 +92,7 @@ export function frameArrival({ key, host, media, poster, holdLeft: budget, reduc
   const TOTAL = RETIRE_AT + RETIRE_SPREAD + RETIRE; // 1950 ms (1601 ms below 768 px): the last lines retire
   const slots = Array.from({ length: steps }, (unused, index) => steps > 1 ? index * SPREAD / (steps - 1) : 0);
   const sweep = steps === 1;
-  const base = `assets/detail-drawing-20261027/${key}.${tag}/`;
+  const base = `assets/detail-drawing-${date}/${key}.${tag}/`;
   const events = new AbortController();
   const on = (node, type, listener) => node.addEventListener(type, listener, { signal: events.signal });
   let phase = 'held', reason = '', triggeredAt = null, coverAt = null, readyAt = null, startedAt = null, settledAt = null, rushed = false, layerWidth = null;

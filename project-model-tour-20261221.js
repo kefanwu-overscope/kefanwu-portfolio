@@ -666,8 +666,8 @@ const tours = new WeakMap();
 const reducedQuery = () => (typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false, addEventListener() {} });
 const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const two = (value) => String(value).padStart(2, '0');
-// A number keeps its unit, and a short parenthesis stays whole, when a caption wraps.
-export const keepTogether = (value) => String(value).replace(/(\d) (in|kg|mm|N·m)\b/g, '$1 $2').replace(/\(([^)]{1,16})\)/g, (match) => match.replace(/ /g, ' '));
+// A number keeps its unit, and a short parenthesis stays whole, when a caption wraps. On phones a pressure keeps its unit too (guides-20261222: their larger words wrap in more places).
+export const keepTogether = (value, onPhone = false) => String(value).replace(onPhone ? /(\d) (in|kg|mm|N·m|MPa|psi)\b/g : /(\d) (in|kg|mm|N·m)\b/g, '$1 $2').replace(/\(([^)]{1,16})\)/g, (match) => match.replace(/ /g, ' '));
 const ICONS = {
   pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg>',
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.2 12.3 8l-6.8 4.8z"/></svg>',
@@ -768,6 +768,7 @@ export function mountTour(section, tour) {
     if (stacked === null) stacked = !caption || typeof getComputedStyle !== 'function' || getComputedStyle(caption).position !== 'absolute';
     return stacked;
   };
+  const onPhone = () => phone() && window.innerWidth <= 700; // (the stylesheet's phone width: Play stands in the row)
 
   // The beats as a list: the accessible text of the tour, and the whole story without it.
   // A tour in chapters numbers its steps within each chapter and names the chapter on each step.
@@ -1108,10 +1109,10 @@ export function mountTour(section, tour) {
     const now = captionAt(timeline, state.ended ? -1 : state.t, { still: state.still, narrow });
     if (now.index !== painted.caption || narrow !== painted.phone) {
       painted.caption = now.index; painted.phone = narrow;
-      const beat = timeline.beats[now.index];
+      const beat = timeline.beats[now.index], small = onPhone();
       captionParts[0].textContent = beat ? `${number(beat)} / ${beat.eyebrow}` : '';
-      captionParts[1].textContent = beat ? keepTogether((narrow && beat.phoneTitle ? beat.phoneTitle : beat.title).text) : '';
-      caption.querySelector('.tour-line-text').textContent = beat ? keepTogether((narrow && beat.phoneLine ? beat.phoneLine : beat.line).text) : '';
+      captionParts[1].textContent = beat ? keepTogether((narrow && beat.phoneTitle ? beat.phoneTitle : beat.title).text, small) : '';
+      caption.querySelector('.tour-line-text').textContent = beat ? keepTogether((narrow && beat.phoneLine ? beat.phoneLine : beat.line).text, small) : '';
       caption.querySelector('.tour-evidence').textContent = beat?.evidence ? beat.evidence.text : '';
       caption.dataset.beat = beat ? beat.id : '';
     }
@@ -1195,7 +1196,7 @@ export function mountTour(section, tour) {
   // vertical swipe that starts on the timeline scrolls the page (touch-action: pan-y). While it scrubs the clock is
   // held; on release the tour plays on if it was playing when the press began, and otherwise stays paused there
   // (as a video's scrubber does).
-  let scrub = null, swallowClick = 0;
+  let scrub = null, scrubbed = { surface: null, at: 0 };
   function scrubStart(event) {
     scrub.active = true;
     holds.add('scrub'); run();
@@ -1204,12 +1205,12 @@ export function mountTour(section, tour) {
   }
   function scrubEnd(cancelled) {
     if (!scrub) return;
-    const { active, wasPlaying } = scrub;
+    const { active, wasPlaying, surface } = scrub;
     scrub = null;
     hideTip();
     if (!active) return;
     delete section.dataset.tourScrub;
-    swallowClick = performance.now();
+    scrubbed = { surface, at: performance.now() };
     holds.delete('scrub');
     if (wasPlaying && !cancelled && !ended) holds.delete('user'); else holds.add('user');
     run(); invalidate();
@@ -1217,8 +1218,8 @@ export function mountTour(section, tour) {
   function scrubbable(surface, event) {
     if (!ready || failed || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return false;
     if (listPanel?.contains(event.target)) return false;
-    // The narrow row scrubs anywhere on it; the wide timeline only on the timeline itself.
-    return surface === nav ? phone() : !phone();
+    // The narrow row scrubs anywhere on it, on a phone from Play at its left end too; the wide timeline only on the timeline itself.
+    return surface === track ? !phone() : surface === toggle ? onPhone() : phone();
   }
   function scrubDown(surface, event) {
     // (verifier: a scrub whose release never came, ended as cancelled before a new press replaces it, so its hold on
@@ -1247,7 +1248,7 @@ export function mountTour(section, tour) {
     pointerAt = performance.now();
     scrubEnd(false);
   }
-  for (const surface of [track, nav]) {
+  for (const surface of [track, nav, toggle]) {
     if (!surface) continue;
     listen(surface, 'pointerdown', (event) => scrubDown(surface, event));
     listen(surface, 'pointermove', scrubMove);
@@ -1256,9 +1257,9 @@ export function mountTour(section, tour) {
     // (only the capture the scrub set: a touch's implicit capture on the button under it is released, and that
     // release bubbles here, when the scrub takes the pointer)
     listen(surface, 'lostpointercapture', (event) => { if (event.target === surface && scrub?.id === event.pointerId && scrub.active) scrubEnd(false); });
+    // A scrub ends without the click its release would make on a button (Play among them).
+    listen(surface, 'click', (event) => { if (surface === scrubbed.surface && performance.now() - scrubbed.at < 400) { event.stopImmediatePropagation(); event.preventDefault(); } }, { capture: true });
   }
-  // A scrub on the narrow row ends without the click its release would make on a button.
-  nav && listen(nav, 'click', (event) => { if (performance.now() - swallowClick < 400) { event.stopPropagation(); event.preventDefault(); } }, { capture: true });
   // The tip (a mouse over the wide timeline, or a focused step): the step's number, section and full title.
   function showTip(clientX, index = beatIndexAt(timeline, timeAt(clientX))) {
     if (!tip || !track || phone()) return;

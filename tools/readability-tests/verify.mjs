@@ -123,6 +123,18 @@ for (const { path, from, value, add, remove } of cfdEdits.edits) {
   else if (Array.isArray(parent)) { assert.equal(key, parent.length - 1, 'Only the last picture leaves a gallery, so no index moves'); parent.pop(); }
   else delete parent[key];
 }
+// guides-20261222, result figures: five results open with their figure, which the page sets large (the row's third
+// entry names it). Result rows only; each edit names the exact baseline row it replaces.
+const resultEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261222-results.json'));
+assert(/^owner approval/.test(resultEdits.status), 'The result edits cite the owner approval');
+assert.deepEqual(resultEdits.edits.map(({ path }) => path[1]).sort(), ['aura', 'brakeSim', 'lineFollower', 'scanner', 'steering'], 'Five projects lead with a number');
+for (const { path, from, value } of resultEdits.edits) {
+  assert(path.length === 4 && path[0] === 'caseStudyData' && path[2] === 'summary' && path[3] === 1 && from[0] === 'Result', `Result edit stays with a Result row: ${path.join('.')}`);
+  const rows = original.caseStudyData[path[1]].summary;
+  assert.equal(JSON.stringify(rows[1]), JSON.stringify(from), `Result edit replaces the exact baseline row: ${path.join('.')}`);
+  assert(value.length === 3 && value[0] === 'Result' && value[1].startsWith(`${value[2]} `), `The figure opens its sentence: ${path.join('.')}`);
+  rows[1] = plain(value);
+}
 const expandedChapters = new Set(refreshEdits.expandedChapters);
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
@@ -355,6 +367,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     name.startsWith('assets/model-tour/steering-process-20261222/') ||
     // polish-20261222: the CFD chapter 01 picture, a lossless crop of a screenshot already published (new dated folder).
     name === 'assets/ansys-cfd-20261222/task-list.webp' ||
+    // guides-20261222: steps of the published leadership photograph and a render of the published rotor model (new dated folder).
+    name.startsWith('assets/home-20261222/') ||
     name.startsWith('assets/editorial/white-20261011/') ||
     ['assets/hero-fsae-20261013/subject-mask.svg', 'assets/hero-fsae-20261013/provenance.json'].includes(name) ||
     ['assets/hero-fsae-context-20261013/context-mask.svg', 'assets/hero-fsae-context-20261013/provenance.json'].includes(name) ||
@@ -385,7 +399,16 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     ['assets/exploded/manifest-white-20261216.json', 'assets/exploded/manifest-detail-white-20261216.json',
       'models/room-current/steering.b065bc84d245ad8a.glb.gz'].includes(name) ||
     ['assets/exploded/steering-steel-20261216/', 'assets/editorial/steering-steel-20261216/',
-      'assets/studio-motion/steering-steel-20261216/'].some(prefix => name.startsWith(prefix));
+      'assets/studio-motion/steering-steel-20261216/'].some(prefix => name.startsWith(prefix)) ||
+    // 2026-12-23 (steering-assembly-20261223): the live steering model's package with the three bearings and the lower shaft's
+    // two cross screws and lock nuts added (new dated folder; tools/steering-assembly-20261223/README.md).
+    name.startsWith('assets/studio-motion/steering-assembly-20261223/') ||
+    // ... and the frames and covers rendered from it, with the two manifests that read them.
+    ['assets/exploded/manifest-white-20261223.json', 'assets/exploded/manifest-detail-white-20261223.json'].includes(name) ||
+    ['assets/exploded/steering-assembly-20261223/', 'assets/editorial/steering-assembly-20261223/'].some(prefix => name.startsWith(prefix)) ||
+    // ... its line drawings (card and project pages) drawn again, and the studio's exhibit exported again with the same parts.
+    ['assets/editorial/lines-20261223/', 'assets/detail-drawing-20261223/'].some(prefix => name.startsWith(prefix)) ||
+    name === 'models/room-current/steering.f96a09aaf3c75d73.glb.gz';
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 
@@ -448,7 +471,12 @@ for (const key of keys) {
 }
 
 await check('Scientific figures receive wide chapters; photo / CAD pairs and the original formula stay distinct', () => {
-  let wideCount = 0, pairedCount = 0;
+  // guides-20261222: every plot and document keeps chapter-wide (phones and tablets stack them all), and the shape adds
+  // one more class. Up to 1.5 times as wide as high stands beside its text on desktop; about twice as wide slides on
+  // phones; the two 16:9 CFD plots do neither. The list is exact, so a new figure has to be placed on purpose.
+  const beside = ['steering/decisions', 'steering/validation', 'scanner/decisions', 'scanner/validation', 'seat/validation', 'materialTest/constraint', 'materialTest/direction', 'materialTest/bending', 'ansysCfd/constraint', 'ansysCfd/setup', 'education/testing'];
+  const slide = ['brakeSim/hardware', 'brakeSim/validation'], fixed = ['ansysCfd/mesh', 'ansysCfd/credibility'];
+  let pairedCount = 0; const seen = new Set();
   for (const key of keys) for (const h of Object.values(rendered.get(key))) {
     const gallery = galleryFor(key); const supplement = current.caseStudySupplements[key] || {};
     for (const chapter of current.caseStudyData[key].chapters) {
@@ -462,11 +490,18 @@ await check('Scientific figures receive wide chapters; photo / CAD pairs and the
       assert.equal(displayed.getAttribute('src'), metadata.src || image.thumbnail || image.src, 'Uses the same existing image');
       assert.equal(displayed.getAttribute('alt'), metadata.alt || image.alt, 'Preserves source description');
       containsText(figure, replacement?.evidence || chapter.evidence); containsText(figure, replacement?.note || chapter.note);
-      if (metadata.kind === 'plot' || metadata.kind === 'document') { wideCount++; assert(section.classList.contains('chapter-wide'), `${key}/${chapter.id}: readable scientific/document figure`); }
+      if (metadata.kind === 'plot' || metadata.kind === 'document') {
+        const place = `${key}/${chapter.id}`; seen.add(place);
+        assert(section.classList.contains('chapter-wide'), `${place}: readable scientific/document figure`);
+        assert.equal(section.classList.contains('chapter-beside'), beside.includes(place), `${place}: beside its text on desktop`);
+        assert.equal(section.classList.contains('chapter-slide'), slide.includes(place), `${place}: slides on phones`);
+        assert.equal(button.tagName, 'BUTTON'); assert.equal(button.classList.contains('image-affordance'), !fixed.includes(place), `${place}: a "+" that leaves the picture is itself the button`);
+        assert.equal(!!figure.querySelector('.plot-strip'), slide.includes(place), `${place}: only a sliding plot has a strip`);
+      }
       if (metadata.kind === 'photo' || metadata.kind === 'cad') { pairedCount++; assert(!section.classList.contains('chapter-wide') && !section.classList.contains('chapter-equation'), `${key}/${chapter.id}: original paired presentation`); }
     }
   }
-  assert(wideCount > 0 && pairedCount > 0);
+  assert(pairedCount > 0); assert.deepEqual([...seen].sort(), [...beside, ...slide, ...fixed].sort());
   for (const h of Object.values(rendered.get('brakeSim'))) assert(h.document.getElementById('decisions').classList.contains('chapter-equation'), 'Wide, short thermal equation uses compact figure treatment');
 });
 

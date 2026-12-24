@@ -31,12 +31,17 @@ parent-owned history protocol remain unchanged.
   Chapter headings are approximately 36–42px on desktop/tablet and 30px on mobile.
   Summary text is 16px. Original small model labels remain governed by the
   unchanged motion stylesheet.
+  (Since 2026-12-23: every small label is Inter 500, 15/20px, sentence case, and the
+  monospaced face is for numbers only; five projects open their Result with its figure
+  set large.)
 - Hero links offer “Read case study”, “View results” and “Explore model” before
   the summary. The existing chapter navigation stays after the motion section,
   avoiding a second sticky bar covering the full-page model.
-- Photos and CAD retain paired columns on large screens. Plots and documents
-  use a wider, stacked chapter; very wide diagrams/formulas use a compact
-  equation treatment. Below 1000px, reading pairs become a single column.
+- Photos and CAD retain paired columns on large screens. Since 2026-12-23 the eleven
+  plots up to about 1.5 times as wide as high stand in the same columns from 1280px up;
+  wider plots and documents use a wider, stacked chapter, and very wide
+  diagrams/formulas a compact equation treatment. On upright phones the two brake plots
+  keep a readable size and slide sideways. Below 1000px, reading pairs become a single column.
   Original pictures, scientific legends, units and full-image containment remain.
 - Below 900px, each evidence row stacks criterion, method and finding vertically.
   One semantic table supplies both layouts; visible mobile cell labels are

@@ -1,5 +1,31 @@
 # Portfolio Website Project Documentation
 
+## Steering: bearings, cross screws, and one workpiece at a time in the tour · 2026-12-23
+
+The live steering model has the three bearings of its two cages and the two cross screws, with lock nuts, of its lower shaft;
+the owner had found them missing. The bearings' places and sizes are the CAD's. The screws and nuts are not in the CAD: they are
+the hardware the page's fatigue estimate names, drawn schematically. The homepage card, cover,
+line drawings, frames, callout points, studio exhibit and guided tour were all made again from that one package (the two
+pictures taken of the studio room were not). The published parts are unchanged. Sources, reliefs and checks: `tools/steering-assembly-20261223/README.md`.
+
+In the tour's machining beats there is now one workpiece in the picture: the finished shaft leaves before the raw bar comes
+in, and the finished cage no longer stands beside its slug; the owner had asked for that too. What the stock is to become is
+drawn on it as an outline. Camera, words and the length (118.3 s) are unchanged. Details: `tools/model-tour/README.md`, "The
+bearings and the cross screws" and "One workpiece in the picture". How both are done is an agent decision. Same commit as the
+next section; its totals, checks and limits are in `AGENT_HANDOFF.md` (2026-12-23).
+
+## Twelve visual improvements: labels, margins, results, plots and the phone tour · 2026-12-23
+
+The project pages now use the homepage's small labels (Inter 500, 15/20 px, sentence case; the monospaced face for
+numbers only) and its margins (64, 36 and 20 px). Five results open with their figure set large (steering, brake,
+scanner, AURA, LineFollower); plots up to about 1.5 times as wide as high stand beside their text from 1280 px up; the
+two brake plots slide sideways on upright phones; links carry one underline. On phones both model tours name their step
+once, in the control row, and give the room to a 20 px title and a 15 px sentence. The homepage's sections open alike,
+"Approach" is three units of picture, words and one link, five card models are larger from tablet width up and the card
+text is a step larger on desktops. The studio's resume reader keeps every button in its bar on phones. The owner approved
+the twelve items ("全部都做"); every specific is an agent decision. Details, checks and limits: `AGENT_HANDOFF.md`
+(2026-12-23), `HOMEPAGE_PRESENTATION.md` (homepage) and `tools/model-tour/README.md` (tours).
+
 ## Steering: the model tour as one product film on white · 2026-12-22
 
 The steering tour was re-staged on the white page: 13 beats, 118.3 s, with the same captions, numbers and FEA fields. It
@@ -220,7 +246,8 @@ Do not overwrite old immutable assets or remove backup-chain dependencies.
 
 See CASE_READING.md for the current main-site/3D detail presentation: compact
 technical chapter titles, conclusion-first short copy, verbatim full accounts,
-18px/17px body text, content-aware image layouts, early reading links and stacked
+18px/17px body text, content-aware image layouts (since 2026-12-23 plots up to about
+1.5 times as wide as high stand beside their text), early reading links and stacked
 mobile evidence rows. Chapter IDs, model guides, source records and all engineering
 assets remain shared. The original chapter narrative is retained in detailParagraphs;
 do not treat the shorter visible copy as the only preserved technical account.

@@ -23,7 +23,8 @@
 export const projectMotionLabels = {
   steering: [
     { title: 'Carbon steering wheel', body: 'Driver input travels through column to rack.', target: { name: 'mat_printed_part_10', point: [0.211, 1.2429, 2.2308] } },
-    { title: 'Upper shaft', body: 'Wheel and upper shaft share rotational input.', target: { name: 'mat_steel_part_13', point: [0.0652, 0.6387, 2.1753] } },
+    // The splined end of the upper shaft on the wheel side of its cage: the shaft's own end is inside the cage's bearing.
+    { title: 'Upper shaft', body: 'Wheel and upper shaft share rotational input.', target: { name: 'mat_steel_part_2', point: [0.0799, 0.9020, 2.1960] } },
     { title: 'Angled column', body: 'Two 27.5° bends transmit column rotation.', target: { group: 'middle_shaft_and_yokes' } },
     { title: 'Column bearing cage', body: 'Fixed cage locates the rotating lower shaft.', target: { name: 'mat_printed_part_2' } },
     { title: 'Lower shaft', body: 'Column rotation couples to the rack mechanism.', target: { name: 'mat_steel_part_11' } },

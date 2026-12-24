@@ -1,5 +1,5 @@
 import { renderPressureLegend } from './project-pressure-legend.js';
-import { projectMotionLabels } from './project-motion-labels.js?v=dtb-20261027';
+import { projectMotionLabels } from './project-motion-labels.js?v=assembly-20261223';
 import { projectMotionNotes } from './project-motion-notes.js?v=seat-truth-20261022';
 import { getStudioProject } from './studio-catalog.js?v=owner-facts-20261023';
 import { stagePixelRatio, lowMemoryDevice, createSlowFrameWatch } from './project-stage-density-20261214.js';
@@ -355,7 +355,7 @@ function mount() {
     receiveStatus({ state: 'loading' });
     const current = () => ticket === generation && !disposed && !suspended;
     try {
-      const { createStudioInspector } = await import('./studio-inspector.js?v=steel-20261216');
+      const { createStudioInspector } = await import('./studio-inspector.js?v=assembly-20261223');
       if (!current() || signal.aborted) return;
       let pixelRatio = null;
       if (tourMode) {

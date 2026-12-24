@@ -1,0 +1,92 @@
+{
+ "status": "owner approval of 2026-12-22 (relayed by the coordinating agent; in English \"do all of them\", said about a numbered list of suggestions). The suggestion: the result as a large number at the top of five project pages, each number with a few words saying what it is. The words, their order and the look are agent choices.",
+ "date": "2026-12-22",
+ "why": "Five results now open with their figure, so the page can set it large and let the sentence run on from it. The third entry of a row names that figure and is always the start of its text. The facts, figures and limits are the ones each row already stated; added are \"rotor\" (the homepage card's word) on the brake and \"33.6%\", which the LineFollower page and card already give for 428 g to 284 g.",
+ "edits": [
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "summary",
+    1
+   ],
+   "from": [
+    "Result",
+    "Wheel 3.5 in closer to the driver; bearing cages 0.9 kg lighter than Mk.7."
+   ],
+   "value": [
+    "Result",
+    "0.9 kg less bearing-cage mass than Mk.7. Wheel 3.5 in closer to the driver.",
+    "0.9 kg"
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "summary",
+    1
+   ],
+   "from": [
+    "Result",
+    "2,206 readings over 140 × 165 mm. Below roughly 3% calibrated distance error in the stable sensor range."
+   ],
+   "value": [
+    "Result",
+    "2,206 readings over 140 × 165 mm. Below roughly 3% calibrated distance error in the stable sensor range.",
+    "2,206"
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "summary",
+    1
+   ],
+   "from": [
+    "Result",
+    "23% less mass and 19% less inertia than Mk.7; front rotor predicted at 350–450°C for 90.75% of the time after three warm-up laps (target 80%)."
+   ],
+   "value": [
+    "Result",
+    "23% less rotor mass and 19% less inertia than Mk.7; front rotor predicted at 350–450°C for 90.75% of the time after three warm-up laps (target 80%).",
+    "23%"
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "aura",
+    "summary",
+    1
+   ],
+   "from": [
+    "Result",
+    "Carried 300 lb in testing, against a 200 lb initial payload target."
+   ],
+   "value": [
+    "Result",
+    "300 lb carried in testing, against a 200 lb initial payload target.",
+    "300 lb"
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "summary",
+    1
+   ],
+   "from": [
+    "Result",
+    "Best recorded lap: 18 s, after widening sensor pitch from 4 to 8 mm and cutting mass from 428 g to 284 g."
+   ],
+   "value": [
+    "Result",
+    "33.6% lighter, from 428 g to 284 g, with sensor pitch widened from 4 to 8 mm. Best recorded lap: 18 s, after both changes.",
+    "33.6%"
+   ]
+  }
+ ]
+}
