@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-24",
+ "purpose": "Line layers for the AURA module's \"drawn, then built\" arrival on the project pages where its tour runs (project-motion-arrival.js, TOUR_DRAWINGS): one transparent layer per step, registered on the tour's own frame-0 cover.",
+ "why": "The tour's model is the front swerve module in its final layout (assets/studio-motion/aura-20261223/). The pinned story, ?story=classic, keeps its older model, cover and drawing (assets/detail-drawing-20261027/).",
+ "model": {
+  "manifest": "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json",
+  "sha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5"
+ },
+ "cover": "assets/editorial/aura-20261223/aura-wide-1800.webp",
+ "method": "The published drawing pipeline of 2026-10-27, unchanged: visible outlines and folds of the live model at frame 0, 3600 x 2400, box filtered to 1800 and 900 px, lossless WebP.",
+ "projects": {
+  "aura": {
+   "dir": "assets/detail-drawing-20261224-aura/aura.83dfb8c97b/",
+   "steps": 5,
+   "why": "From the ground up: the wheel on its axle, the housing over it, the motor with its chain, then the steering: the 80-tooth sprocket with its bearing, the chain, the stepper and the idlers.",
+   "bytes": {
+    "1800": 70258,
+    "900": 51826
+   },
+   "registration": {
+    "meanAbs": 0.2475,
+    "p99": 3,
+    "max": 113
+   },
+   "files": {
+    "0-1800.webp": "6629da265a8b60cdd2fce58a174da99d235310991b7d3151d566f87dee1f8975",
+    "0-900.webp": "008e300799374fe2c9ce55f6cdbbe23a02fa135a24fc38906a82ed0deb2351e1",
+    "1-1800.webp": "b70d350fe58eb6479c763832c9215713440c726421e39a82fe08c6fc2913b905",
+    "1-900.webp": "40bef2c92a7d00a0ec8cc2bdc0e8027f7250ac046e1c811617cedce4acd37362",
+    "2-1800.webp": "a1ec891a7ef1c8ab086ee01658f500c8f98ef82004e98067cebf24bb5b1da7cd",
+    "2-900.webp": "d88589c7f0cf888a6cf6573c7f81005d1343595f2d5e28b04e28e5e399f0b3d2",
+    "3-1800.webp": "4b379e43cc358fa430531137719257d60d3ce28da6553f543dcdea7e8353fb92",
+    "3-900.webp": "fdd5dc7616bea6404363272f4ff04eb568f7e475927de51eba414fa3204613dc",
+    "4-1800.webp": "747960fced1fb5fb5fccc1395e6d84ea4f6c00db2484eb2fa0c55308c2c90d52",
+    "4-900.webp": "84e4bcbbbc8e2bb276069ab2fae20b2058feec055f43da71d828701de3930299"
+   }
+  }
+ }
+}

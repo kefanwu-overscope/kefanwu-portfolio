@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-24",
+  "purpose": "Line drawing that registers on the homepage's jA/Cket card cover (frame 0), for the \"Drawn, then built\" card arrival.",
+  "renderer": "Three.js r185 project inspector (studio-inspector.js and its modules) from commit e42a05b49b44d563fb635b4994e68834ab6982fa, loaded as tools/white-studio/export.js loads a cover: 900x600 selection canvas, source camera reset, progress 0. Tool: tools/card-lines/, with this folder as CARD_LINES_OUT.",
+  "method": "Two geometry passes at 4800x3200 (4x the 1200 w cover) store view normals, part ids and 24-bit view depth. Lines between neighbouring pixels: model outline and depth steps #111316; seams between parts and folds of at least crease_deg #505b66. Each line is centred on its boundary at line_px output pixels (line_px_small below 1200 w), box-averaged to each width. No cover pixel is read to draw the lines. Transparent background; lossless WebP of coverage stored in alpha_levels steps (near-lossless).",
+  "registration": "The outline drawn here covers the cover's own, 99.5 % of the area in common, with no shift between the two pictures. The harness's frame-0 render is not the cover byte for byte: the cover was drawn at twice its size and halved (tools/jacket-model-20261223/pictures.mjs), the harness's at its size; they differ by 0.2 levels on average and 69 at most, at edges.",
+  "model": {
+    "manifest": "assets/studio-motion/jacket-20261223/manifest.664ed1690b242e1b.json",
+    "sha256": "664ed1690b242e1bf97e9129623fc4a260c90f8dec188de66d570b64bb6ae352"
+  },
+  "defaults": {
+    "widths": [
+      1200,
+      600
+    ],
+    "crease_deg": 30,
+    "step_px": 1,
+    "line_px": {
+      "silhouette": 1.5,
+      "contour": 1.5,
+      "seam": 0.75,
+      "crease": 0.75,
+      "through": 0.75
+    },
+    "min_px": {
+      "silhouette": 0,
+      "contour": 6,
+      "seam": 6,
+      "crease": 8,
+      "through": 8
+    },
+    "seam_as": "seam",
+    "line_px_small": {
+      "silhouette": 1.25,
+      "contour": 1,
+      "seam": 0.6,
+      "crease": 0.6,
+      "through": 0.6
+    },
+    "alpha_levels": 32
+  },
+  "projects": {
+    "jacket": {
+      "sourceCover": "assets/editorial/jacket-20261223/jacket-wide-1200.webp",
+      "sourceCover1800": "assets/editorial/jacket-20261223/jacket-wide-1800.webp",
+      "sourceCover1800Sha256": "3c5cbf70e0219d10cb9dafdcc12e6f97ab74a7ec9c6a55bef4688a0dc73f890f",
+      "harnessCover": {
+        "webpBytesIdentical": false,
+        "pngMeanAbsDiff": 0.2043,
+        "pngMaxAbsDiff": 69,
+        "phaseCorrelationShiftPx": [
+          0,
+          0
+        ]
+      },
+      "settings": {
+        "quiet": [
+          "^Radiator fins$"
+        ]
+      },
+      "note": "Radiator: the strips between the flat tubes are folds shorter than any drawn, so the core shows its tubes and not a black bar on small cards.",
+      "files": {
+        "600": {
+          "src": "assets/editorial/lines-20261224/jacket-600.webp",
+          "w": 600,
+          "h": 400,
+          "bytes": 7204,
+          "sha256": "d2660e74a7d0adae334534333d7e51192975748e4db36fb6d56ddb131cd74b0e"
+        },
+        "1200": {
+          "src": "assets/editorial/lines-20261224/jacket.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 13926,
+          "sha256": "e01dc4fc6b7b87ad7050da8a987af4599efd95eec227a9e0c0d92d0c043888d7"
+        }
+      }
+    }
+  }
+}

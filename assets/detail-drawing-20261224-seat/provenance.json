@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-24",
+ "purpose": "Line layer for the Mk.7 driver seat's \"drawn, then built\" arrival on the project pages where its tour runs (project-motion-arrival.js, TOUR_DRAWINGS): one transparent layer, registered on the tour's own frame-0 cover.",
+ "why": "The tour's model is the seat with its edging, strips, screws and the frame under it (assets/studio-motion/seat-mk7-20261224/). The pinned story, ?story=classic, keeps its own model, cover and drawing in assets/detail-drawing-20261027/.",
+ "model": {
+  "manifest": "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json",
+  "sha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb"
+ },
+ "cover": "assets/editorial/seat-mk7-20261224/seat-wide-1800.webp",
+ "method": "The published drawing pipeline of 2026-10-27, with room for more parts (255 rather than 127) and nothing else changed: visible outlines and folds of the live model at frame 0, 3600 x 2400, box filtered to 1800 and 900 px, lossless WebP.",
+ "projects": {
+  "seat": {
+   "dir": "assets/detail-drawing-20261224-seat/seat.21a124c17a/",
+   "steps": 1,
+   "why": "One folded sheet: drawn top to bottom, then built.",
+   "bytes": {
+    "900": 17060,
+    "1800": 23370
+   },
+   "registration": {
+    "meanAbs": 0.1241,
+    "p99": 2,
+    "max": 10
+   },
+   "files": {
+    "0-1800.webp": "47f79b1d63c029620081775ae95a83641ba06fa6310a1ddd8c5e154cb5d42386",
+    "0-900.webp": "0da5253ae18d7d5a4b2b266f7ffaf71820161b128107bed94303a502c0f5afa6"
+   }
+  }
+ }
+}

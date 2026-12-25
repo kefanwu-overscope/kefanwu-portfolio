@@ -42,11 +42,13 @@
 // the main thread is busy with the model behind them. Sheets are decoded and resized
 // in a worker: createImageBitmap on an <img> does both on the main thread (at 390
 // with CPU x4, one task of 72-98 ms per sheet, traced 2026-11-04).
-// [tag, steps, folder date]: steering was drawn again with its bearings and cross screws.
-const FRAME_DRAWINGS = { steering: ['ff8132b861', 6, '20261223'], vineRobot: ['8fd5ac9d15', 7], brakeSim: ['e8fa6f12c9', 1], scanner: ['48418729f7', 4], javelin: ['6036787324', 5],
+// [tag, steps, folder date]: steering was drawn again with its bearings and cross screws; jacket came later.
+const FRAME_DRAWINGS = { steering: ['ff8132b861', 6, '20261223'], vineRobot: ['8fd5ac9d15', 7], brakeSim: ['e8fa6f12c9', 1], jacket: ['f928ac9c36', 6, '20261224'], scanner: ['48418729f7', 4], javelin: ['6036787324', 5],
   materialTest: ['82efd4a7cd', 5], aura: ['6c1e3e121c', 6], carbonSeat: ['122c1ef380', 1], seat: ['fa1519437f', 1], ansysCfd: ['2cf8fb66af', 2],
   pool: ['064fc7d99e', 5], lineFollower: ['8f886e0df1', 6], formlabs: ['c33039fed1', 4], telecaster: ['36fcebd99a', 5], education: ['f5cf9a51be', 6],
   ftc: ['068383db8a', 4] };
+// A tour whose cover is its own (case-study.js, TOUR_COVERS) has its own drawing.
+const TOUR_DRAWINGS = { aura: ['83dfb8c97b', 5, '20261224-aura'], seat: ['21a124c17a', 1, '20261224-seat'] };
 
 // The worker that decodes and resizes sheets. No request of its own: its source is
 // here, and its bitmaps come back without a copy.
@@ -78,7 +80,7 @@ function startPainter() {
 }
 
 export function frameArrival({ key, host, media, poster, holdLeft: budget, reducedMotion }) {
-  const [tag, steps, date = '20261027'] = FRAME_DRAWINGS[key];
+  const [tag, steps, date = '20261027'] = (host.dataset.tour && TOUR_DRAWINGS[key]) || FRAME_DRAWINGS[key];
   const PENCIL = .35, GHOST = .18, GREY = 'grayscale(1)', COLOUR = 'grayscale(0)', LINES_IN = 240, RUSH = 200, STAGED = .001, DRIFT = .0002;
   const [INK, SPREAD, DEVELOP, RETIRE, RETIRE_SPREAD] = innerWidth < 768 ? [380, 400, 520, 450, 80] : [420, 530, 600, 550, 114];
   const DEVELOP_AT = SPREAD + INK, RETIRE_AT = DEVELOP_AT + Math.round(DEVELOP * .56);

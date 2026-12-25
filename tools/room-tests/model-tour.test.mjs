@@ -563,12 +563,12 @@ test('The Design beats say and measure what the 2026-12-04 tour did: words, fiel
   assert.deepEqual(feaGeometry().far, FEA_ANCHORS.rackEndCentre);
 });
 
-test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps the pinned story; every changed runtime file is new or re-labelled', async () => {
+test('Tours are opt-in per project (steering, vineRobot, aura, jacket, seat); ?story=classic keeps the pinned story; every changed runtime file is new or re-labelled', async () => {
   const source = await read('case-study.js');
   assert.match(source, /const tourKey = has\(TOUR_PROJECTS, key\) && new URLSearchParams\(location\.search\)\.get\('story'\) !== 'classic' \? key : null;/);
   assert.match(source, /const liveModel = studioMode \|\| key === 'steering' \|\| Boolean\(tourKey\);/, 'live where a tour runs, and for steering as before');
   assert.match(source, /\$\{tourKey \? tourFirstScreen\(\) : `<section class="case-hero wrap"/);
-  assert.match(source, /import\('\.\/project-model-tour-20261221\.js'\), import\(`\.\/project-model-tour-\$\{tourKey\}-20261221\.js`\)/);
+  assert.match(source, /import\('\.\/project-model-tour-20261221\.js'\), import\(`\.\/project-model-tour-\$\{tourKey\}-\$\{tourInfo\.module \|\| '20261221'\}\.js`\)/, 'a tour added later names its own date');
   const table = source.slice(source.indexOf('  const TOUR_PROJECTS = {'), source.indexOf('  const tourKey = '));
   const context = vm.createContext({}); vm.runInContext(`${table}\nglobalThis.projects = TOUR_PROJECTS;`, context);
   assert.deepEqual(Object.keys(context.projects), Object.keys(TOUR_MODULES), 'case-study.js and the engine list the same tours');
@@ -586,13 +586,13 @@ test('Tours are opt-in per project (steering, vineRobot); ?story=classic keeps t
   }
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = await read(page);
-    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css">/, page);
+    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=tours-20261224">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=guides-20261222/, page);
-    assert.match(html, /project-case-3d\.js\?v=assembly-20261223/, page);
+    assert.match(html, /case-study\.js\?v=tours-20261224/, page);
+    assert.match(html, /project-case-3d\.js\?v=tours-20261224/, page);
   }
-  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=assembly-20261223">/);
-  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=assembly-20261223'\)/);
+  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261224">/);
+  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tours-20261224'\)/);
   // The 2026-12-04 tour stays in the repository byte for byte (published, unreferenced): the oracle above.
   const css = await read('project-model-tour-20261221.css'), cssBefore = await read('project-model-tour-20261204.css'), cssPublished = await read('project-model-tour-20261216.css');
   // navigator-20261215: the rules the timeline replaced, named one by one: the numbered marks and their rows (wide, narrow,

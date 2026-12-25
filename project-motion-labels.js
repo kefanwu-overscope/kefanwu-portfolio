@@ -44,6 +44,13 @@ export const projectMotionLabels = {
     { title: 'Nosecone', body: 'Ogive shell with forward sensor openings.', target: { name: 'JavelinSTL Javelin_V1 - Nosecone-3' } },
     { title: 'Tailcone', body: 'Tapered shell around the aft interfaces.', target: { name: 'JavelinSTL Javelin_V1 - Tailcone-1', point: [1.0966, -0.0106, 0.9659] } }
   ],
+  // The steps' words are the page's own (its Cooling module section), shortened.
+  jacket: [
+    { title: 'Water loop', body: 'Radiator to pump, through the waterblock and back.', target: { name: 'Pump: black plastic', point: [0.3317, 0.2677, 2.2566] } },
+    { title: 'Heat path', body: 'Cold fins, four Peltier modules, waterblock, then the water.', target: { name: 'Peltier module 3', point: [-0.5515, -0.2362, 1.8609] } },
+    { title: 'Air path', body: 'The lower fan feeds the fins through a printed duct.', target: { name: 'Printed air duct', point: [-0.3303, -0.4146, 1.6760] } },
+    { title: 'Module width', body: '310 mm wide in the CAD, down from 371 mm.', target: { name: 'Backboard', point: [-0.1980, 0.5891, 0.1836] } }
+  ],
   scanner: [
     { title: 'Vertical guide', body: 'Fixed guide defines gantry travel direction.', target: { name: 'mat_steel_part_0' } },
     { title: 'Horizontal rail', body: 'Rising rail supports horizontal carriage travel.', target: { name: 'mat_steel_part_10', point: [0.55, -0.1875, 1.2277] } },

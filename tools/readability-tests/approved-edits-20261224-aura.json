@@ -1,0 +1,37 @@
+{
+ "status": "owner request of 2026-12-23: a guided tour of the AURA module like the steering's, with how it was made (the cutting, the welding and the paint are in the team's reports and photographs). The request is the owner's; the three sentences are agent wording.",
+ "date": "2026-12-24",
+ "why": "The tour's second chapter, Fabrication, captions its first three beats with page text; these three plain sentences are that text, a new supplement section at the end of the page's sections (never detailParagraphs or chapters). They say what was done, not by whom.",
+ "edits": [
+  {
+   "path": [
+    "caseStudySupplements",
+    "aura",
+    "sections",
+    4
+   ],
+   "add": true,
+   "value": {
+    "id": "aura-fabrication-sequence",
+    "title": "Fabrication",
+    "items": [
+     {
+      "id": "aura-made-cut",
+      "label": "Cutting",
+      "value": "The wheel housings and motor mounts were cut from 0.25 in A36 plate on a waterjet."
+     },
+     {
+      "id": "aura-made-weld",
+      "label": "Welding",
+      "value": "Tabs locate the housing plates; short TIG beads join them along the tabs."
+     },
+     {
+      "id": "aura-made-paint",
+      "label": "Paint",
+      "value": "The welded parts were spray-painted for corrosion protection."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -27,7 +27,7 @@ import { AdaptiveQuality, GpuFrameTimer } from "./experience-quality.js?v=game-p
 import { createAdvancedRenderer } from "./experience-advanced.js?v=game-performance-20261009";
 import { createAdaptiveShadows } from "./experience-shadow-budget.js?v=advanced-render-20260930";
 import { buildDetailedPrinter, buildDetailedPegboardTools, refineWorkbenchInstruments } from "./experience-workbench-details.js?v=room-detail-20260926";
-import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=assembly-20261223";
+import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=tours-20261224";
 import { addStudioRealism } from "./experience-realism.js?v=studio-realism-20260907";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -3377,7 +3377,8 @@ async function initScene(canvas) {
     "lineFollower", "education"];
   // Case order for the exhibit list: the homepage order and case numbers
   // (case-study-data.js "number"). Keep the two orders in sync with the site.
-  const CASE_ORDER = ["steering", "vineRobot", "brakeSim", "scanner", "javelin", "materialTest",
+  // jacket has no exhibit in the room yet: the list leaves it out and the others keep their case numbers.
+  const CASE_ORDER = ["steering", "vineRobot", "brakeSim", "jacket", "scanner", "javelin", "materialTest",
     "aura", "carbonSeat", "seat", "ansysCfd", "pool", "lineFollower", "formlabs", "telecaster",
     "education", "ftc"];
   let currentProjectKey = null;

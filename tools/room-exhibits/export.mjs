@@ -25,13 +25,16 @@ const RATIOS = { carbonSeat: 1, seat: 1, ansysCfd: 0.12, brakeSim: 0.12, educati
 // steering-assembly-20261223: rings and small screws lose their shape at the default ratio, so these parts keep more of
 // their triangles. The first pattern that matches a source node's name gives its ratio; every other node keeps the project's.
 const NODE_RATIOS = { steering: [[/^bearing_\d_/, 0.35], [/^(cross_screw|lock_nut)_/, 0.5]] };
-const ratioFor = (project, name) => NODE_RATIOS[project]?.find(([pattern]) => pattern.test(name))?.[1] ?? RATIOS[project] ?? 0.1;
+// home-models-20261224: one new model's own numbers, handed over by tools/home-models-20261224/exhibit.cjs: { ratio, nodes: { name: ratio },
+// maxError, source, round: { position, normal } }. Nothing is handed over in an ordinary run.
+const OWN = JSON.parse(process.env.ROOM_EXHIBIT_OWN || '{}');
+const ratioFor = (project, name) => OWN.nodes?.[name] ?? OWN.ratio ?? NODE_RATIOS[project]?.find(([pattern]) => pattern.test(name))?.[1] ?? RATIOS[project] ?? 0.1;
 // steel-20261216: the room places and scales an exhibit by the union of its meshes' bounding boxes
 // (experience.js placeRoot, non-precise Box3). When a finish splits one material bucket in two, the two
 // buckets are written as primitives of one mesh over one shared vertex buffer, so every mesh keeps the
 // published bucket's bounds and the exhibit keeps its published size and place in the room.
 const SHARED_VERTEX_BUFFERS = { steering: [['Satin machined steel', 'Matte machined steel']] };
-const MAX_ERROR = 0.008;
+const MAX_ERROR = OWN.maxError ?? 0.008;
 const SMALL_TRIANGLES = 32;
 
 function buffer(file, definition) {
@@ -290,8 +293,12 @@ for (const [key, entry] of Object.entries(INDEX.projects)) {
     finish.dispose(); probe.dispose();
   }
   const generated = geometry(manifest, geometryBuffer, motion, materials);
+  // Numbers with fewer digits pack much smaller: the format and the triangles stay the same.
+  for (const part of generated.parts) for (const [name, per] of Object.entries(OWN.round || {})) {
+    const values = part.streams[name]?.values; if (values) for (let i = 0; i < values.length; i++) values[i] = Math.round(values[i] * per) / per;
+  }
   const parts = shareVertexBuffers(key, mergeParts(generated.parts, materials), materials);
-  const source = { manifest: `assets/studio-motion/${entry.manifest}`, manifestSha256: entry.sha256, geometrySha256: manifest.buffers.geometry.sha256, initialMotionSha256: manifest.buffers.initialMotion.sha256 };
+  const source = { manifest: `assets/studio-motion/${entry.manifest}`, manifestSha256: entry.sha256, geometrySha256: manifest.buffers.geometry.sha256, initialMotionSha256: manifest.buffers.initialMotion.sha256, ...OWN.source };
   const output = makeGLB(key, parts, materials, source);
   const compressed = gzipSync(output.bytes, { level: 9 }), hash = sha(compressed), filename = `${key}.${hash.slice(0, 16)}.glb.gz`, destination = path.join(OUTPUT, filename);
   if (fs.existsSync(destination)) assert.equal(sha(fs.readFileSync(destination)), hash); else fs.writeFileSync(destination, compressed, { flag: 'wx' });

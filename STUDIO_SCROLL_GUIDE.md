@@ -4,7 +4,7 @@
 
 Supersedes the callout statements below where they differ.
 
-All 16 projects on `case-study.html` and `project-3d.html` open with a frame arrival
+All projects (17 since 2026-12-24; the jacket's layers are in `assets/detail-drawing-20261224/`) on `case-study.html` and `project-3d.html` open with a frame arrival
 (`project-motion-arrival.js`, `assets/detail-drawing-20261027/`): the cover waits as a
 grey print, story steps ink once 15% of the stage is in view, the cover develops and the
 lines retire. It takes 1.95 s, or 1.6 s below 768 px. A live model's first draw waits for

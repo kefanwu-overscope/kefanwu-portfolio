@@ -1,4 +1,4 @@
-/* Editorial summaries for all sixteen standalone project pages.
+/* Editorial summaries for all seventeen standalone project pages.
    Full galleries and technical records continue to come from project-data.js.
    Runtime animation covers override these fallback renders when available.
    Photographs and engineering plots remain unchanged in the shared galleries. */
@@ -268,7 +268,7 @@ window.caseStudyData = {
     next: 'brakeSim'
   },
   javelin: {
-    "number": "05",
+    "number": "06",
     "title": "Javelin VTOL.",
     "label": "Aerospace / Airframe & integration",
     deck: "Translate a speed target into an integrated airframe.",
@@ -399,7 +399,7 @@ window.caseStudyData = {
     "next": "materialTest"
   },
   scanner: {
-    number: '04',
+    number: '05',
     title: 'LiDAR scanner.',
     label: 'Olin PIE / Motion & measurement',
     deck: "Make sensor readings correspond to repeatable coordinates.",
@@ -665,10 +665,151 @@ window.caseStudyData = {
       }
     ],
     "recordNote": "Results follow the current brake design review. Mass and inertia are design comparisons; temperature, strength and fatigue figures are analytical predictions. Model-version and verification limits are recorded below.",
+    "next": "jacket"
+  },
+  jacket: {
+    "number": "04",
+    "title": "jA/Cket cooling module.",
+    "label": "Olin Mechanical Design / Wearable cooling",
+    "deck": "Cool the air for a jacket from a module on the wearer’s back.",
+    "description": "A backpack module built to cool the air blown into a jacket: four Peltier modules (flat electric heat pumps) and a water loop that carries their heat away. The heatsink on their cold side cooled by 17°C in about 6 minutes on a measured 96 W.",
+    "engineering": {
+      "goal": "Cool the air blown into a jacket from 30 to 20°C within 20 minutes.",
+      "constraints": [
+        "At least 100 W of heat removed from the air, at most 120 W of electrical power, and at least 30 minutes at full power.",
+        "No leakage, inside 350 × 350 × 200 mm, with a waterblock the school shop can make."
+      ],
+      "checks": [
+        [
+          "Cold heatsink temperature",
+          "Infrared thermometer aimed at the heatsink through the outlet, full loop, one reading every 30 seconds.",
+          "23°C at the start, below 7°C from minute 4 to the end at 6.5 minutes.",
+          "Measured"
+        ],
+        [
+          "Electrical power, at most 120 W",
+          "Programmable power supply, with the Peltier modules, pump and three fans running.",
+          "96 W.",
+          "Measured"
+        ],
+        [
+          "Leakage, none",
+          "Filled loop, turned through different orientations.",
+          "No leak was seen in any orientation tried.",
+          "Observed"
+        ],
+        [
+          "Run time, at least 30 minutes",
+          "Full power on a full charge.",
+          "About 40 minutes, as the team reported it.",
+          "Team report"
+        ],
+        [
+          "Air from 30 to 20°C, at least 100 W removed",
+          "Needs the temperature and the flow of the air.",
+          "Open.",
+          "Target"
+        ]
+      ],
+      "iteration": "The first test ran before the water loop was connected, and the hot side reached about 125°C. The module could not keep running that way; the second test ran with the loop connected."
+    },
+    "cover": {
+      "src": "assets/editorial/jacket-20261223/jacket-wide-1800.webp",
+      "alt": "The cooling module: a waterblock on top, clear water hoses, a small pump, a metal divider and a black radiator with two white fans, all on a wood board.",
+      "kind": "Project CAD render",
+      "srcset": "assets/editorial/jacket-20261223/jacket-wide-480.webp 480w, assets/editorial/jacket-20261223/jacket-wide-960.webp 960w, assets/editorial/jacket-20261223/jacket-wide-1200.webp 1200w, assets/editorial/jacket-20261223/jacket-wide-1800.webp 1800w",
+      "width": 1800,
+      "height": 1200
+    },
+    "summary": [
+      [
+        "My role",
+        "Cooling lead in a team of four — I designed the cooling CAD, machined the waterblock, assembled the module, ran its tests, and led the electrical and control design."
+      ],
+      [
+        "Result",
+        "17°C drop at the cold heatsink in about 6 minutes, on a measured 96 W. No leak was seen.",
+        "17°C"
+      ],
+      [
+        "Status",
+        "Built and bench tested for the course’s runway demonstration. The goal for the air is still open, because neither its temperature nor its flow was measured."
+      ]
+    ],
+    "chapters": [
+      {
+        "id": "requirements",
+        "label": "Goal & requirements",
+        "title": "A backpack to cool a jacket’s air",
+        "paragraphs": [
+          "jA/Cket is a backpack and a jacket: the backpack is built to blow cooled or heated air into the jacket. Four students built it in a Mechanical Design course, and I led the cooling module.",
+          "The cooling module had to take air from 30 to 20°C within 20 minutes and remove at least 100 W of heat. The limits were 120 W of electrical power, no leakage and a 350 × 350 × 200 mm envelope."
+        ],
+        "detailParagraphs": [
+          "The backpack carries the cooling module, a heating module, one 12 V battery and the controls. Two flexible hoses carry the air to the jacket, one from the cold side and one from the hot side. The resistive heating module is the work of teammates.",
+          "The team compared Peltier cooling with two refrigeration-cycle concepts. Peltier cooling scored highest of the three for safety and feasibility, and its estimated time to temperature was 2 to 3 minutes against 11 and 21 minutes. It was not the lowest-power choice: my first estimate was 54 W, against 15 and 17 W for the two refrigeration concepts when cooling. All of these were estimates or scores made before any test.",
+          "The temperature target was 21°C in the design review and 20°C in the final review. The module had to run for at least 30 minutes at full power. The complete system also had limits of 20 lb and $225."
+        ],
+        "image": 1,
+        "evidence": "Module CAD",
+        "note": "The assembled cooling module, as designed."
+      },
+      {
+        "id": "cooling",
+        "label": "Design decisions",
+        "title": "The hot side sets the design",
+        "paragraphs": [
+          "Four Peltier modules move heat from a finned heatsink on the cold side to a machined waterblock on the hot side. They add their own electrical power as heat, so the cooling is limited by how well the hot side sheds all of it.",
+          "Water runs through 16 channels in the waterblock, then to a radiator with two 120 mm fans. A third fan blows air along the cold fins to the outlet for the jacket."
+        ],
+        "detailParagraphs": [
+          "The modules are TEC1-12706 parts, 40 × 40 × 3.6 mm each, set two by two. The waterblock has a base and a cover, each 120 × 120 × 10 mm. The base has 16 channels, 3 mm wide and 6 mm deep, and a groove for the O-ring that seals it to the cover. Twelve M3 screws close the cover, and two G1/4 ports in it carry the water.",
+          "The loop runs from the radiator to the pump, through the waterblock and back to the radiator. The pump chosen at the design review is rated at 3.6 L/min, and each radiator fan at 77 CFM. Those are catalogue figures; the flow in the finished loop was not measured.",
+          "A sheet metal divider separates the warm radiator side from the cold side. The cold-side fan first stood upright and blew straight at the fins. Laying it flat below them cut the module’s width from 371 to 310 mm in the CAD, so that it fits the backpack better, at the cost of some air speed. The wood backboard went from 330 × 330 to 270 × 330 mm."
+        ],
+        "image": 2,
+        "evidence": "Assembly CAD",
+        "note": "Cover, O-ring, base and four Peltier modules, in order. The groove gives the round O-ring its square shape."
+      },
+      {
+        "id": "model",
+        "label": "Thermal model",
+        "title": "A thermal model validated on a PC cooler",
+        "paragraphs": [
+          "I had built a thermal model of a PC liquid cooler and validated it on real hardware: one Core Ultra 9 285K at four power settings, drawing 76 to about 265 W. It has two energy balances, one for the heat source and one for the coolant and radiator, solved in MATLAB.",
+          "I tuned the model to match: I adjusted its thermal resistance and set an offset by hand for each run. With the offsets, it ended within 3.2°C of the measured maximum; without them it came out 1.5 to 27°C too hot. It was then used beside energy balances to size the jacket’s water loop. There I assumed a different thermal resistance, so its figures for the jacket are estimates that the validation does not cover. The model describes only how the hot side sheds heat, not the Peltier modules."
+        ],
+        "detailParagraphs": [
+          "The model comes from my final project in a thermodynamics course in December 2025, on a 240 mm liquid cooler and a Core Ultra 9 285K. One temperature stands for the processor and one for the coolant and radiator together. Two thermal resistances link them to each other and to the room air. Their total was tuned against the three lower-power runs; the fourth was meant as the prediction, and it was given an offset too.",
+          "Each run held a processor stress test at a fixed power limit in a 21°C room. The highest average core temperatures were 44, 52, 75 and 94°C. Before the offsets the model gave 45.5, 60.1, 101.7 and 117.8°C; after them, 43.5, 51.1, 73.7 and 90.8°C. The model was run at 76, 121, 250 and 300 W; the logs show about 242 and 265 W in the last two runs. In the last run the logged average updated only three times, each time higher, so it does not show a steady temperature.",
+          "For the jacket, energy balances beside the model set the minimum flows: 0.74 L/min of water and 37.3 CFM of radiator air for 103 W, letting the water warm by 2°C and the air by 5°C. That load was assumed before the build, with about 46 W going into the Peltier modules. The team’s slides give 82 W for the finished ones, so the real load may be higher. Three more figures rest on the thermal resistances I assumed: 32.3°C water, 34.4°C at the modules’ hot face and a minimum of 83.4 CFM of radiator air. The equations hold no link between flow and heat transfer, so these minimums do not show that a pump or fan is enough. A teammate ran the module’s thermal simulation, based on this model."
+        ],
+        "image": 5,
+        "evidence": "Model against logged data",
+        "note": "One processor at four power settings; each dot is the highest average core temperature of a run, and the model is drawn with and without its offset."
+      },
+      {
+        "id": "build-test",
+        "label": "Build & test",
+        "title": "Machined, sealed and tested",
+        "paragraphs": [
+          "I machined the waterblock on the waterjet and the CNC mill, assembled the module, filled the loop with water and ran the tests. An infrared thermometer aimed at the cold heatsink read 23°C at the start and below 7°C from minute four until the test ended at 6.5 minutes.",
+          "The module drew 96 W, measured with a programmable power supply, and no leak was seen in any orientation tried. What is left to measure is the temperature and the flow of the air."
+        ],
+        "detailParagraphs": [
+          "The cover was cut on the waterjet, and its two ports are threaded for the hose fittings. The base took about two hours on the CNC mill, because the channels are deep. The loop did not leak on its first assembly. What mattered was the O-ring groove, a fill point at the highest position and patience in getting the air out.",
+          "The first test, for the review on November 19, ran the Peltier modules before the water loop was connected: the cold side read about 9°C within 3 minutes and the hot side about 125°C. The second, for the review on December 3, ran the full loop. An infrared thermometer pointed through the outlet at the cold heatsink, and its reading was noted every 30 seconds. The lowest reading was 5.2°C, at 5 minutes. The test started at 23°C, so cooling from 30°C was not shown. No emissivity setting is given for this test, so the true surface temperatures may differ from the readings.",
+          "The team’s slides split the 96 W into 82 W for the Peltier modules and 14 W for the pump and fans. The team reported about 40 minutes at full power on a full charge, and 9.59 lb for the whole system. I also designed, soldered and wired the circuit that runs the Peltier modules, pump and fans from the 12 V battery."
+        ],
+        "image": 7,
+        "evidence": "Measured result",
+        "note": "Infrared readings of the cold heatsink. Drawn again from the team’s plot; the values were read off it."
+      }
+    ],
     "next": "scanner"
   },
   aura: {
-    "number": "07",
+    "number": "08",
     "title": "AURA swerve drive.",
     "label": "Autonomous luggage robot / Mechanical Engineer",
     deck: "Carry the payload and preserve steering authority.",
@@ -801,7 +942,7 @@ window.caseStudyData = {
     "next": "carbonSeat"
   },
   carbonSeat: {
-    "number": "08",
+    "number": "09",
     "title": "Carbon seat shell.",
     "label": "Formula SAE / Composites & serviceability",
     deck: "Turn cockpit support needs into a manufacturable composite shell.",
@@ -927,7 +1068,7 @@ window.caseStudyData = {
     "next": "seat"
   },
   seat: {
-    "number": "09",
+    "number": "10",
     "title": "Mk.7 driver seat.",
     "label": "Formula SAE / Mk.7 seat design & fabrication",
     deck: "Design the Mk.7 seat geometry and make it a cockpit component.",
@@ -960,7 +1101,7 @@ window.caseStudyData = {
           "Supporting analysis"
         ]
       ],
-      "iteration": "This case covers both designing the seat and making it. The useful review compares the finished geometry and cockpit interfaces with the design intent, with process choices, inspection, and any rework attributed only when confirmed."
+      "iteration": "This case covers both designing the seat and making it: cut out with a plasma cutter, then bent on a sheet metal bender. The useful review compares the finished geometry and cockpit interfaces with the design intent; inspection and any rework are attributed only when confirmed."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/seat-wide-1800.webp?v=ad9330bcc20e",
@@ -1054,7 +1195,7 @@ window.caseStudyData = {
     "next": "ansysCfd"
   },
   materialTest: {
-    "number": "06",
+    "number": "07",
     "title": "Material measurements.",
     "label": "Olin Vine Robotics Lab / Instron testing",
     deck: "Replace assumed stiffness with measured model inputs.",
@@ -1186,7 +1327,7 @@ window.caseStudyData = {
     "next": "aura"
   },
   ansysCfd: {
-    "number": "10",
+    "number": "11",
     "title": "Agent-based CFD.",
     "label": "Ansys Fluent / PyFluent automation",
     deck: "Make an automated CFD run inspectable and repeatable.",
@@ -1324,7 +1465,7 @@ window.caseStudyData = {
     ]
   },
   pool: {
-    "number": "11",
+    "number": "12",
     "title": "Pool Sniper.",
     "label": "Assistive mechanism / Powertrain",
     deck: "Let the user choose the aim and the shot strength.",
@@ -1463,7 +1604,7 @@ window.caseStudyData = {
     "next": "lineFollower"
   },
   lineFollower: {
-    "number": "12",
+    "number": "13",
     "title": "LineFollower robot.",
     "label": "Olin PIE / Embedded hardware",
     deck: "Use track behavior to revise sensing, mass, and control.",
@@ -1595,7 +1736,7 @@ window.caseStudyData = {
     "next": "formlabs"
   },
   formlabs: {
-    "number": "13",
+    "number": "14",
     "title": "Smelly.",
     "label": "Formlabs hackathon / Mechanical hardware",
     deck: "Build the dispensing motion, then test its duty cycle.",
@@ -1720,7 +1861,7 @@ window.caseStudyData = {
     "next": "telecaster"
   },
   telecaster: {
-    "number": "14",
+    "number": "15",
     "title": "Telecaster guitar.",
     "label": "CNC / Woodworking & electronics",
     deck: "Carry a raw walnut blank through a playable instrument.",
@@ -1845,7 +1986,7 @@ window.caseStudyData = {
     "next": "education"
   },
   education: {
-    "number": "15",
+    "number": "16",
     "title": "Guitar education kit.",
     "label": "STEAM hardware / User testing",
     deck: "Use student assembly to test the product requirements.",
@@ -1977,7 +2118,7 @@ window.caseStudyData = {
     "next": "ftc"
   },
   ftc: {
-    "number": "16",
+    "number": "17",
     "title": "FTC competition robot.",
     "label": "Pioneer Robotics / Team 12589",
     deck: "Make the scoring sequence work as one mechanism system.",

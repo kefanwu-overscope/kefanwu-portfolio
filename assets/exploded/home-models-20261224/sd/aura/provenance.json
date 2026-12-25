@@ -1,0 +1,39 @@
+{
+  "project": "aura",
+  "revision": "home-models-20261224",
+  "what": "The module comes apart round its housing: the drive chain is taken off, the axle slides out, the motor leaves on its mount and the wheel drops; above, the steering drive lifts off with its chain and the turntable bearing opens over it.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/aura/card.mjs",
+  "motionSha256": "06610e338f792d8d0c2deca1ce0a5232de2573b7fd3615db9394b58b0f9a74b1",
+  "sourceManifest": "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json",
+  "sourceManifestSha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5",
+  "camera": {
+    "position": [
+      -7.935520773244449,
+      5.082681256199015,
+      7.231323907789773
+    ],
+    "target": [
+      0.7026349514710007,
+      0.9784395362909922,
+      -0.016949374870873113
+    ],
+    "up": [
+      0.26200263022938497,
+      0.9396926207859086,
+      -0.21984631039295405
+    ],
+    "zoom": 1,
+    "frameWidth": 5.323415753632373,
+    "frameAspect": 1.4988290398126465
+  },
+  "cover": "assets/editorial/aura-20261223/aura-wide-1800.webp?v=7b9ee4bdf607",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 2393456,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

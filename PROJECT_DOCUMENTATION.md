@@ -1,5 +1,33 @@
 # Portfolio Website Project Documentation
 
+## The seventeenth project: jA/Cket, a Peltier cooling module · 2026-12-24
+
+The owner asked for the project; it is the cooling module of a team's course project and stands at place 04, after the brake.
+Its key is `jacket`. Its page has the same parts as every other: brief, four chapters, evidence review, figures, technical
+record, live model, drawing-in, card with a 60-frame-a-second pass. Its first screen is a guided tour (thirteen beats, 114.2 s, Design and Fabrication), the fourth project with one; the pinned
+story with its callouts is at `?story=classic`. What the tour draws without a record: `tools/model-tour/README.md`, "The cooling module's tour". There is no photograph: renders and two charts drawn from
+the numbers. The studio has no exhibit of it yet. Every count of projects in the pages, the filters and the tests is 17; the
+next links run brakeSim, jacket, scanner. Sources of the model: `tools/jacket-model-20261223/README.md`; of the page, its
+charts and its frames, with the kinds of its numbers: `tools/jacket-page-20261224/README.md`. Release notes: `AGENT_HANDOFF.md`
+(2026-12-24).
+
+## Mk.7 driver seat: a guided tour of how it is made up and made · 2026-12-24
+
+The seat's two detail pages open on a self-running model tour, on the engine steering, vineRobot and AURA use: 8 beats, 78.5 s, a
+Design and a Fabrication chapter. It is drawn from a new model of the seat, `assets/studio-motion/seat-mk7-20261224/`: the folded sheet
+after the CAD, what was put on it after photographs (sources: `tools/seat-mk7-20261224/README.md`). The same sheet lies flat on the cutting
+table, is bent, and stands as the seat. The plasma cutter and the bender are schematic, and the sheet's thickness, which the owner has
+not given, is stated nowhere. The homepage card and the studio exhibit show the same model; `?story=classic` keeps the earlier one. How it is done is an
+agent decision. Details: `tools/model-tour/README.md`, "The Mk.7 driver seat's tour".
+
+## AURA: a guided tour of the drive module · 2026-12-24
+
+AURA's two detail pages open on a self-running model tour, on the engine steering and vineRobot use: 12 beats, 112 s, a Design
+and a Fabrication chapter. It is drawn from a new model of the front module, `assets/studio-motion/aura-20261223/`, made from the
+project's CAD and corrected to its photographs (sources, part by part: `tools/aura-20261223/README.md`). The homepage card and the
+studio exhibit show it too (`tools/home-models-20261224/`); `?story=classic` keeps the earlier model. The owner watched a film of the tour and was satisfied with it; how
+it is done is an agent decision. Details: `tools/model-tour/README.md`, "The AURA module's tour".
+
 ## Steering: bearings, cross screws, and one workpiece at a time in the tour · 2026-12-23
 
 The live steering model has the three bearings of its two cages and the two cross screws, with lock nuts, of its lower shaft;
@@ -432,7 +460,7 @@ pending. The planned backup is
 `C:/Users/oc/Desktop/kefanwu-portfolio-backup-2026-09-13-media-polish`;
 its release metadata and deployment verification establish the final commit and online status.
 
-The homepage order is hero → all 16 projects → 3D Studio portal → approach →
+The homepage order is hero → all projects (17 since 2026-12-24) → 3D Studio portal → approach →
 contact. The first hero action and highlighted navigation still open the studio.
 “Make & integrate” uses the fabricated steering assembly as its example.
 
@@ -612,14 +640,14 @@ Before deployment, verify:
 - All referenced `assets/...` files exist.
 - There are no deployable movie files in `assets/`.
 - The homepage text is English.
-- All 16 project cards open the correct native case page, including keyboard and modified-click navigation.
+- All 17 project cards open the correct native case page, including keyboard and modified-click navigation.
 - Case-page chapters use distinct images; the remaining gallery excludes those images, and zoom still reaches all original sources. Records and downloads work.
 - Photographs fit their media area; CAD and chart labels remain fully visible, including the complete Seat CAD view and its Original link.
 - Initial covers match the animation's progress-zero pose, camera and projection.
 - Detail previews stay within 640 CSS pixels and support forward/reverse wheel, touch and keyboard input.
 - Filters work for each category.
 - Mobile layout has no horizontal overflow.
-- Case numbers and next links follow all 16 projects in homepage order.
+- Case numbers and next links follow all 17 projects in homepage order.
 - The hero action, highlighted navigation and workshop preview open the 3D Studio; the large preview follows all projects and precedes approach.
 - Animation startup retains an opaque source poster until a decoded frame is drawn; the stage keeps its 160 ms fade.
 - Contact links are correct.
@@ -629,7 +657,7 @@ Before deployment, verify:
 > Source facts and galleries live in **`project-data.js`**. Editorial structure
 > lives in **`case-study-data.js`**; media types and dimensions live in
 > **`case-study-media.js`**. Native pages combine these without replacing
-> the original records. The studio has 16 project exhibits (Education included since 2026-09-26).
+> the original records. The studio has 16 project exhibits (Education included since 2026-09-26; the jacket, project 04 since 2026-12-24, has none yet).
 > See `AGENT_HANDOFF.md` for integration details.
 
 Most content updates should happen in `project-data.js` inside the `projectData` object.

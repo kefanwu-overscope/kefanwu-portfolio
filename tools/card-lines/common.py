@@ -4,16 +4,18 @@ The homepage (index.html) shows each card's frame-0 cover through a srcset of
 480/960/1200/1800 w files; the 1200 w file is the reference for the line art.
 Paths are relative to the repository root (portfolio-site/).
 """
+import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 WEBSITE = REPO.parent
-EVIDENCE = WEBSITE / 'releases' / 'drawn-then-built-20261027' / 'card-lines'
-OUT_DIR_REL = 'assets/editorial/lines-20261027'
+EVIDENCE = Path(os.environ.get('CARD_LINES_EVIDENCE') or WEBSITE / 'releases' / 'drawn-then-built-20261027' / 'card-lines')
+# A drawing made later goes to a folder of its own (CARD_LINES_OUT): published files are never rewritten.
+OUT_DIR_REL = os.environ.get('CARD_LINES_OUT') or 'assets/editorial/lines-20261027'
 OUT_DIR = REPO / OUT_DIR_REL
 
 # Homepage order (index.html = case-study numbering = next links).
-KEYS = ['steering', 'vineRobot', 'brakeSim', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat',
+KEYS = ['steering', 'vineRobot', 'brakeSim', 'jacket', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat',
         'seat', 'ansysCfd', 'pool', 'lineFollower', 'formlabs', 'telecaster', 'education', 'ftc']
 
 # The 1200 w cover each card shows (index.html srcset) and the 1800 w render
@@ -24,6 +26,8 @@ COVER_1200['scanner'] = 'assets/editorial/scanner-color-20261024/scanner-wide-12
 COVER_1800['scanner'] = 'assets/editorial/scanner-color-20261024/scanner-wide-1800.webp'
 COVER_1200['aura'] = 'assets/editorial/aura-reframe-20261022/aura-wide-1200.webp'
 COVER_1800['aura'] = 'assets/editorial/aura-reframe-20261022/aura-wide-1800.webp'
+COVER_1200['jacket'] = 'assets/editorial/jacket-20261223/jacket-wide-1200.webp'
+COVER_1800['jacket'] = 'assets/editorial/jacket-20261223/jacket-wide-1800.webp'
 
 # Scientific results are never traced (CLAUDE.md: CFD results are qualitative,
 # scientific images stay untouched).

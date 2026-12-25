@@ -34,6 +34,9 @@ const STALL_NOTE_MS = 300;
 export const TOUR_MODULES = Object.freeze({
   steering: './project-model-tour-steering-20261221.js',
   vineRobot: './project-model-tour-vineRobot-20261221.js',
+  aura: './project-model-tour-aura-20261223.js',
+  jacket: './project-model-tour-jacket-20261224.js',
+  seat: './project-model-tour-seat-20261223.js',
 });
 
 export const clamp01 = (value) => Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
@@ -121,7 +124,7 @@ export function buildTimeline(tour) {
       channels,
       field,
       ...screwField,
-      overlays: (beat.overlays || []).map((overlay) => ({ ...overlay, draw: overlay.draw && overlay.draw.map(at), out: overlay.out && overlay.out.map(at) })) };
+      overlays: (beat.overlays || []).map((overlay) => ({ ...overlay, draw: overlay.draw && overlay.draw.map(at), out: overlay.out && overlay.out.map(at), ...(overlay.hold > 0 ? { hold: at(overlay.hold) } : {}) })) };
     start += beat.duration;
     return result;
   });
@@ -476,6 +479,7 @@ export function tourConflicts(timeline) {
     if (base(0).length || base(duration - 1e-6).length) found.push('the light is not the page\'s own at the tour\'s start or end');
   }
   for (const [name, keys] of Object.entries(timeline.explode?.tracks || {})) if (levelAt(keys, 0) || levelAt(keys, duration)) found.push(`explode group ${name} is not together at the tour's start or end`);
+  if (timeline.tour?.toolkit) found.push(...timeline.tour.toolkit.conflicts(timeline, { cameraMoves, lightOff: (from, to) => { if (timeline.light) for (let t = from; t <= to; t += 1 / 30) if (base(t).length) return true; return false; } }));
   return found;
 }
 
@@ -571,6 +575,8 @@ export function lineWeight(timeline, t, name, group) {
 
 // When a beat's words stand: its caption's window; then captionAgain's, if it has one; on a narrow stage phoneCaption's instead.
 export const captionWindows = (beat, narrow = false) => (narrow && beat.phoneCaption ? [beat.phoneCaption] : beat.captionAgain ? [beat.caption, beat.captionAgain] : [beat.caption]);
+// (jacket-20261224: the second window may hold words of its own, beat.again: { title, line, phoneTitle, phoneLine, evidence })
+export const wordsOf = (beat, second = false) => (second && beat.again ? { ...beat, evidence: null, phoneTitle: null, phoneLine: null, ...beat.again } : beat);
 // The caption on stage at t: which beat, each line's opacity and rise, the leader's draw.
 export function captionAt(timeline, t, { still = false, narrow = false } = {}) {
   for (const beat of timeline.beats) {
@@ -588,7 +594,10 @@ export function captionAt(timeline, t, { still = false, narrow = false } = {}) {
     if (!beat.leader) leader = 0;
     else if (still) leader = t >= beat.leaderIn ? 1 : 0;
     else if (t >= beat.leaderIn) leader = t < beat.leaderOut ? smoothstep((t - beat.leaderIn) / LEADER_IN) : 1 - smoothstep((t - beat.leaderOut) / LEADER_OUT);
-    return { index: beat.index, parts, leader };
+    // (a beat may say something else in its second window: `then`, a line in place of its own, aura's chain that skipped and what was changed;
+    // or `again`, words of its own, wordsOf)
+    const again = shown === beat.captionAgain;
+    return { index: beat.index, parts, leader, ...(beat.then && again ? { then: true } : {}), ...(beat.again && again ? { second: true } : {}) };
   }
   return { index: -1, parts: [], leader: 0 };
 }
@@ -633,6 +642,8 @@ export function stageStrings(tour) {
   const list = [];
   for (const beat of tour.beats) {
     for (const name of ['title', 'phoneTitle', 'line', 'phoneLine', 'evidence']) if (beat[name]) list.push({ beat: beat.id, field: name, ...beat[name] });
+    if (beat.then) for (const [name, field] of [['line', 'then'], ['phoneLine', 'thenPhone']]) if (beat.then[name]) list.push({ beat: beat.id, field, ...beat.then[name] });
+    for (const [name, words] of Object.entries(beat.again || {})) if (words) list.push({ beat: beat.id, field: `again:${name}`, ...words });
     for (const overlay of beat.overlays || []) {
       if (overlay.label) list.push({ beat: beat.id, field: `overlay:${overlay.kind}`, ...overlay.label });
       for (const tick of overlay.ticks || []) list.push({ beat: beat.id, field: `overlay:${overlay.kind}:tick`, ...tick });
@@ -642,6 +653,8 @@ export function stageStrings(tour) {
       // A part-label overlay's labels (vineRobot's exploded view).
       for (const [k, item] of (overlay.items || []).entries()) if (item.label) list.push({ beat: beat.id, field: `overlay:${overlay.kind}:item${k}`, ...item.label });
     }
+    // (toolkit-20261223: and what the tour's further tools show or say, tour.toolkit: project-model-tour-toolkit-20261223.js)
+    for (const entry of tour.toolkit?.strings(beat) || []) list.push({ beat: beat.id, ...entry });
   }
   return list;
 }
@@ -775,7 +788,11 @@ export function mountTour(section, tour) {
   const chapters = timeline.chapters || null;
   const number = (beat) => two((chapters ? beat.local : beat.index) + 1);
   if (list) list.innerHTML = timeline.beats.map((beat) => `<li${chapters ? ` data-chapter="${beat.chapter}"` : ''}><p class="eyebrow">${chapters ? `${escapeHTML(chapters[beat.chapter].label)} · ` : ''}${number(beat)} <span aria-hidden="true">/</span> ${escapeHTML(beat.eyebrow)}</p>` +
-    `<h3>${escapeHTML(beat.title.text)}</h3><p>${escapeHTML(beat.line.text)}${beat.evidence ? ` <span class="tour-evidence">${escapeHTML(beat.evidence.text)}</span>` : ''}</p></li>`).join('');
+    `<h3>${escapeHTML(beat.title.text)}</h3><p>${escapeHTML(beat.line.text)}${beat.then ? ` ${escapeHTML(beat.then.line.text)}` : ''}${beat.evidence ? ` <span class="tour-evidence">${escapeHTML(beat.evidence.text)}</span>` : ''}</p>` +
+    // (jacket-20261224: and the words that follow them in the same step)
+    `${beat.again ? `<h3>${escapeHTML(beat.again.title.text)}</h3><p>${escapeHTML(beat.again.line.text)}${beat.again.evidence ? ` <span class="tour-evidence">${escapeHTML(beat.again.evidence.text)}</span>` : ''}</p>` : ''}` +
+    // (toolkit-20261223: a figure or chart the step shows, in words)
+    `${(tour.toolkit?.say(beat) || []).map((note) => `<p class="tour-step-note">${escapeHTML(note)}</p>`).join('')}</li>`).join('');
   if (caption) caption.innerHTML = '<p class="tour-eyebrow eyebrow"></p><p class="tour-title"></p><p class="tour-line"><span class="tour-line-text"></span><span class="tour-evidence"></span></p>';
   const captionParts = caption ? [caption.querySelector('.tour-eyebrow'), caption.querySelector('.tour-title'), caption.querySelector('.tour-line')] : [];
   // The navigator (2026-12-15, navigator-20261215; it replaces the numbered step marks): the shown chapter's timeline,
@@ -855,7 +872,7 @@ export function mountTour(section, tour) {
   // the tour static for good (fail('motion')).
   const needsMotion = Boolean(tour.motion?.required);
   let shown = false, motionIn = !needsMotion, motionFailed = false, capLeft = MOTION_CAP, capTimer = 0, capFrom = 0;
-  let director = null, startTimer = 0, visible = false, marked = -1, painted = { caption: -2, phone: null };
+  let director = null, startTimer = 0, visible = false, marked = -1, painted = { caption: -2, phone: null, then: false, second: false };
   section.dataset.tour = tour.id;
   section.dataset.tourState = failed ? 'static' : 'waiting';
   const subject = tour.subject;
@@ -1107,12 +1124,12 @@ export function mountTour(section, tour) {
     if (!caption) return null;
     const narrow = phone();
     const now = captionAt(timeline, state.ended ? -1 : state.t, { still: state.still, narrow });
-    if (now.index !== painted.caption || narrow !== painted.phone) {
-      painted.caption = now.index; painted.phone = narrow;
-      const beat = timeline.beats[now.index], small = onPhone();
+    if (now.index !== painted.caption || narrow !== painted.phone || Boolean(now.then) !== painted.then || Boolean(now.second) !== painted.second) {
+      painted.caption = now.index; painted.phone = narrow; painted.then = Boolean(now.then); painted.second = Boolean(now.second);
+      const beat = now.index < 0 ? null : wordsOf(timeline.beats[now.index], now.second), small = onPhone();
       captionParts[0].textContent = beat ? `${number(beat)} / ${beat.eyebrow}` : '';
       captionParts[1].textContent = beat ? keepTogether((narrow && beat.phoneTitle ? beat.phoneTitle : beat.title).text, small) : '';
-      caption.querySelector('.tour-line-text').textContent = beat ? keepTogether((narrow && beat.phoneLine ? beat.phoneLine : beat.line).text, small) : '';
+      caption.querySelector('.tour-line-text').textContent = beat ? keepTogether((now.then ? (narrow && beat.then.phoneLine) || beat.then.line : narrow && beat.phoneLine ? beat.phoneLine : beat.line).text, small) : '';
       caption.querySelector('.tour-evidence').textContent = beat?.evidence ? beat.evidence.text : '';
       caption.dataset.beat = beat ? beat.id : '';
     }

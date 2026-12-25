@@ -1,0 +1,1420 @@
+{
+  "key": "aura",
+  "package": {
+    "branch": "aura-tour",
+    "commit": "8489243fcf01d42ab67d617e06e3f6c38114a4b5",
+    "manifest": "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json",
+    "sha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/aura-20261223/aura-wide-480.webp?v=639712ad80fa"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/aura-20261223/aura-wide-960.webp?v=a493fb1cc8aa"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/aura-20261223/aura-wide-1200.webp?v=5785eec0bde6"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/aura-20261223/aura-wide-1800.webp?v=7b9ee4bdf607"
+      }
+    ],
+    "of": "already in the commit",
+    "ink": [
+      0.2188,
+      0.178,
+      0.7812,
+      0.822
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -7.935520773244449,
+        5.082681256199015,
+        7.231323907789773
+      ],
+      "target": [
+        0.7026349514710007,
+        0.9784395362909922,
+        -0.016949374870873113
+      ],
+      "up": [
+        0.26200263022938497,
+        0.9396926207859086,
+        -0.21984631039295405
+      ],
+      "zoom": 1,
+      "frameWidth": 5.323415753632374,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/aura-20261223/geometry.948e562b65905bf4.bin.gz": "37904ede6551",
+      "assets/studio-motion/aura-20261223/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json": "7609bcf81a26",
+      "assets/studio-motion/aura-20261223/motion.175a3d4bf3372a24.bin.gz": "9f1ae7edbb3d",
+      "studio-finishes-20261223.js": "44d46a93b446",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "eb923cf3f6a9",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5",
+    "placed": []
+  },
+  "frames": {
+    "entry": {
+      "mode": "assembly",
+      "label": "Assembly view",
+      "width": 640,
+      "height": 427,
+      "poster": "assets/exploded/home-models-20261224/sd/aura/000.webp?v=d7e325ab8789",
+      "frames": [
+        "assets/exploded/home-models-20261224/sd/aura/000.webp?v=d7e325ab8789",
+        "assets/exploded/home-models-20261224/sd/aura/001.webp?v=d7e325ab8789",
+        "assets/exploded/home-models-20261224/sd/aura/002.webp?v=d7e325ab8789",
+        "assets/exploded/home-models-20261224/sd/aura/003.webp?v=d7e325ab8789",
+        "assets/exploded/home-models-20261224/sd/aura/004.webp?v=8180e45496c5",
+        "assets/exploded/home-models-20261224/sd/aura/005.webp?v=503082767ebe",
+        "assets/exploded/home-models-20261224/sd/aura/006.webp?v=e2bb7ab5cb20",
+        "assets/exploded/home-models-20261224/sd/aura/007.webp?v=6e9cc253d6ff",
+        "assets/exploded/home-models-20261224/sd/aura/008.webp?v=75ed63dd8749",
+        "assets/exploded/home-models-20261224/sd/aura/009.webp?v=02013be6e143",
+        "assets/exploded/home-models-20261224/sd/aura/010.webp?v=c23d6903d30f",
+        "assets/exploded/home-models-20261224/sd/aura/011.webp?v=8cd44fb54ca6",
+        "assets/exploded/home-models-20261224/sd/aura/012.webp?v=a9b6e6850936",
+        "assets/exploded/home-models-20261224/sd/aura/013.webp?v=5869ef2d1658",
+        "assets/exploded/home-models-20261224/sd/aura/014.webp?v=56d30615f41f",
+        "assets/exploded/home-models-20261224/sd/aura/015.webp?v=5f248db1465f",
+        "assets/exploded/home-models-20261224/sd/aura/016.webp?v=ca123bbd3206",
+        "assets/exploded/home-models-20261224/sd/aura/017.webp?v=3967a4891c3b",
+        "assets/exploded/home-models-20261224/sd/aura/018.webp?v=1132b3c3c549",
+        "assets/exploded/home-models-20261224/sd/aura/019.webp?v=0f9fca489a64",
+        "assets/exploded/home-models-20261224/sd/aura/020.webp?v=05b25a8701db",
+        "assets/exploded/home-models-20261224/sd/aura/021.webp?v=481b657ee581",
+        "assets/exploded/home-models-20261224/sd/aura/022.webp?v=754354182b99",
+        "assets/exploded/home-models-20261224/sd/aura/023.webp?v=09f51cab31ea",
+        "assets/exploded/home-models-20261224/sd/aura/024.webp?v=2d603a16134d",
+        "assets/exploded/home-models-20261224/sd/aura/025.webp?v=d171a56dc772",
+        "assets/exploded/home-models-20261224/sd/aura/026.webp?v=a52056576d44",
+        "assets/exploded/home-models-20261224/sd/aura/027.webp?v=2f6dba85ee9a",
+        "assets/exploded/home-models-20261224/sd/aura/028.webp?v=5160bb699148",
+        "assets/exploded/home-models-20261224/sd/aura/029.webp?v=f685e5fbeb76",
+        "assets/exploded/home-models-20261224/sd/aura/030.webp?v=8c065950d114",
+        "assets/exploded/home-models-20261224/sd/aura/031.webp?v=ef47d9dccb20",
+        "assets/exploded/home-models-20261224/sd/aura/032.webp?v=626db66b7364",
+        "assets/exploded/home-models-20261224/sd/aura/033.webp?v=e322c85c002c",
+        "assets/exploded/home-models-20261224/sd/aura/034.webp?v=01f233b47dc4",
+        "assets/exploded/home-models-20261224/sd/aura/035.webp?v=7549d7a6f0b4",
+        "assets/exploded/home-models-20261224/sd/aura/036.webp?v=98ebc282255e",
+        "assets/exploded/home-models-20261224/sd/aura/037.webp?v=fb2e7b433502",
+        "assets/exploded/home-models-20261224/sd/aura/038.webp?v=344930d8cb60",
+        "assets/exploded/home-models-20261224/sd/aura/039.webp?v=a3f9c4d1a722",
+        "assets/exploded/home-models-20261224/sd/aura/040.webp?v=416492c151e2",
+        "assets/exploded/home-models-20261224/sd/aura/041.webp?v=9d07f8775afa",
+        "assets/exploded/home-models-20261224/sd/aura/042.webp?v=c5e3779cc46c",
+        "assets/exploded/home-models-20261224/sd/aura/043.webp?v=d153e5c591e8",
+        "assets/exploded/home-models-20261224/sd/aura/044.webp?v=5a748ebc2527",
+        "assets/exploded/home-models-20261224/sd/aura/045.webp?v=50b50b098fb7",
+        "assets/exploded/home-models-20261224/sd/aura/046.webp?v=95aa8a2b5adb",
+        "assets/exploded/home-models-20261224/sd/aura/047.webp?v=58356594685f",
+        "assets/exploded/home-models-20261224/sd/aura/048.webp?v=695fcc105d62",
+        "assets/exploded/home-models-20261224/sd/aura/049.webp?v=aee5118ad8e7",
+        "assets/exploded/home-models-20261224/sd/aura/050.webp?v=4c973a5cbaac",
+        "assets/exploded/home-models-20261224/sd/aura/051.webp?v=23405b37c235",
+        "assets/exploded/home-models-20261224/sd/aura/052.webp?v=957c6422bc8f",
+        "assets/exploded/home-models-20261224/sd/aura/053.webp?v=09dc03eb792f",
+        "assets/exploded/home-models-20261224/sd/aura/054.webp?v=6f9dc9091e48",
+        "assets/exploded/home-models-20261224/sd/aura/055.webp?v=577ddb9f10c9",
+        "assets/exploded/home-models-20261224/sd/aura/056.webp?v=8a833eac61b9",
+        "assets/exploded/home-models-20261224/sd/aura/057.webp?v=4ce2708ff1d1",
+        "assets/exploded/home-models-20261224/sd/aura/058.webp?v=3bc62ead89cd",
+        "assets/exploded/home-models-20261224/sd/aura/059.webp?v=084e37af9e18",
+        "assets/exploded/home-models-20261224/sd/aura/060.webp?v=fd7ee630e18d",
+        "assets/exploded/home-models-20261224/sd/aura/061.webp?v=4795f6154115",
+        "assets/exploded/home-models-20261224/sd/aura/062.webp?v=18742fed2184",
+        "assets/exploded/home-models-20261224/sd/aura/063.webp?v=53f74a94496a",
+        "assets/exploded/home-models-20261224/sd/aura/064.webp?v=e454e762b80c",
+        "assets/exploded/home-models-20261224/sd/aura/065.webp?v=4b6306840d50",
+        "assets/exploded/home-models-20261224/sd/aura/066.webp?v=9b8458e8f27b",
+        "assets/exploded/home-models-20261224/sd/aura/067.webp?v=9e7cd83ae503",
+        "assets/exploded/home-models-20261224/sd/aura/068.webp?v=1cf8d18c3af7",
+        "assets/exploded/home-models-20261224/sd/aura/069.webp?v=ce881ae083c6",
+        "assets/exploded/home-models-20261224/sd/aura/070.webp?v=8e3e56a4bf5a",
+        "assets/exploded/home-models-20261224/sd/aura/071.webp?v=062702e2d034",
+        "assets/exploded/home-models-20261224/sd/aura/072.webp?v=86464ef4092a",
+        "assets/exploded/home-models-20261224/sd/aura/073.webp?v=e545c8bf8a86",
+        "assets/exploded/home-models-20261224/sd/aura/074.webp?v=9b3562c0846f",
+        "assets/exploded/home-models-20261224/sd/aura/075.webp?v=f4234ec6a123",
+        "assets/exploded/home-models-20261224/sd/aura/076.webp?v=b45ac2c8180a",
+        "assets/exploded/home-models-20261224/sd/aura/077.webp?v=b241bebd4838",
+        "assets/exploded/home-models-20261224/sd/aura/078.webp?v=54155b82b68f",
+        "assets/exploded/home-models-20261224/sd/aura/079.webp?v=0ae73b780b82",
+        "assets/exploded/home-models-20261224/sd/aura/080.webp?v=293b39f9f6fb",
+        "assets/exploded/home-models-20261224/sd/aura/081.webp?v=3a58780e7b26",
+        "assets/exploded/home-models-20261224/sd/aura/082.webp?v=0b38fbaadacf",
+        "assets/exploded/home-models-20261224/sd/aura/083.webp?v=8966c01d5884",
+        "assets/exploded/home-models-20261224/sd/aura/084.webp?v=f0ec67fdf27b",
+        "assets/exploded/home-models-20261224/sd/aura/085.webp?v=bf89c1214b7b",
+        "assets/exploded/home-models-20261224/sd/aura/086.webp?v=d7383e7ceb98",
+        "assets/exploded/home-models-20261224/sd/aura/087.webp?v=d2fd0564742e",
+        "assets/exploded/home-models-20261224/sd/aura/088.webp?v=f35d70e0c442",
+        "assets/exploded/home-models-20261224/sd/aura/089.webp?v=b46b25fa4961",
+        "assets/exploded/home-models-20261224/sd/aura/090.webp?v=7e2c0ed0edf1",
+        "assets/exploded/home-models-20261224/sd/aura/091.webp?v=684807653687",
+        "assets/exploded/home-models-20261224/sd/aura/092.webp?v=7bc77c7604d7",
+        "assets/exploded/home-models-20261224/sd/aura/093.webp?v=0333b4e2a358",
+        "assets/exploded/home-models-20261224/sd/aura/094.webp?v=37f38dc9e1e8",
+        "assets/exploded/home-models-20261224/sd/aura/095.webp?v=1b091ca87249",
+        "assets/exploded/home-models-20261224/sd/aura/096.webp?v=86552bbc3002",
+        "assets/exploded/home-models-20261224/sd/aura/097.webp?v=ba19a401aa83",
+        "assets/exploded/home-models-20261224/sd/aura/098.webp?v=efa39187a75b",
+        "assets/exploded/home-models-20261224/sd/aura/099.webp?v=0e13ea51b5ea",
+        "assets/exploded/home-models-20261224/sd/aura/100.webp?v=12534b412e0a",
+        "assets/exploded/home-models-20261224/sd/aura/101.webp?v=f24841d0b58d",
+        "assets/exploded/home-models-20261224/sd/aura/102.webp?v=0b2c21d6fe01",
+        "assets/exploded/home-models-20261224/sd/aura/103.webp?v=7bce6bc9d7a9",
+        "assets/exploded/home-models-20261224/sd/aura/104.webp?v=102541e073e6",
+        "assets/exploded/home-models-20261224/sd/aura/105.webp?v=1cd41476eda0",
+        "assets/exploded/home-models-20261224/sd/aura/106.webp?v=245ab8de3d63",
+        "assets/exploded/home-models-20261224/sd/aura/107.webp?v=6d4d0fb7d5bd",
+        "assets/exploded/home-models-20261224/sd/aura/108.webp?v=4cd91109db02",
+        "assets/exploded/home-models-20261224/sd/aura/109.webp?v=cc8c767e3951",
+        "assets/exploded/home-models-20261224/sd/aura/110.webp?v=27fc57e14d95",
+        "assets/exploded/home-models-20261224/sd/aura/111.webp?v=465115c2b7ee",
+        "assets/exploded/home-models-20261224/sd/aura/112.webp?v=533306e7a1ec",
+        "assets/exploded/home-models-20261224/sd/aura/113.webp?v=794b625baecb",
+        "assets/exploded/home-models-20261224/sd/aura/114.webp?v=325228d7ee65",
+        "assets/exploded/home-models-20261224/sd/aura/115.webp?v=bb579ced0ccb",
+        "assets/exploded/home-models-20261224/sd/aura/116.webp?v=aff0fb5dc043",
+        "assets/exploded/home-models-20261224/sd/aura/117.webp?v=2e6ce2184542",
+        "assets/exploded/home-models-20261224/sd/aura/118.webp?v=a1a734085ed0",
+        "assets/exploded/home-models-20261224/sd/aura/119.webp?v=a6e42bcfe44f",
+        "assets/exploded/home-models-20261224/sd/aura/120.webp?v=08c093fc9b07",
+        "assets/exploded/home-models-20261224/sd/aura/121.webp?v=03461476256f",
+        "assets/exploded/home-models-20261224/sd/aura/122.webp?v=1b8e284f3821",
+        "assets/exploded/home-models-20261224/sd/aura/123.webp?v=a7afef78264c",
+        "assets/exploded/home-models-20261224/sd/aura/124.webp?v=be9ea47413a8",
+        "assets/exploded/home-models-20261224/sd/aura/125.webp?v=57b8316f4e60",
+        "assets/exploded/home-models-20261224/sd/aura/126.webp?v=793a0033ff96",
+        "assets/exploded/home-models-20261224/sd/aura/127.webp?v=b94c1dc0f787",
+        "assets/exploded/home-models-20261224/sd/aura/128.webp?v=0849f496f95c",
+        "assets/exploded/home-models-20261224/sd/aura/129.webp?v=5d10051d548c",
+        "assets/exploded/home-models-20261224/sd/aura/130.webp?v=e6a245e43ff8",
+        "assets/exploded/home-models-20261224/sd/aura/131.webp?v=1a2d1dfdda77",
+        "assets/exploded/home-models-20261224/sd/aura/132.webp?v=dfa2bd3fd374",
+        "assets/exploded/home-models-20261224/sd/aura/133.webp?v=17607cd9342a",
+        "assets/exploded/home-models-20261224/sd/aura/134.webp?v=f18a7a9b0b42",
+        "assets/exploded/home-models-20261224/sd/aura/135.webp?v=7ad5c5a1c10a",
+        "assets/exploded/home-models-20261224/sd/aura/136.webp?v=f6ce3bcbcdfb",
+        "assets/exploded/home-models-20261224/sd/aura/137.webp?v=98b6b1003f64",
+        "assets/exploded/home-models-20261224/sd/aura/138.webp?v=58fc027ab3c6",
+        "assets/exploded/home-models-20261224/sd/aura/139.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/140.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/141.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/142.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/143.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/144.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/145.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/146.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/147.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/148.webp?v=cb065bd3e4a3",
+        "assets/exploded/home-models-20261224/sd/aura/149.webp?v=cb065bd3e4a3"
+      ],
+      "provenance": "assets/exploded/home-models-20261224/sd/aura/provenance.json",
+      "bytes": 2393456,
+      "chunks": [
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/000.bin?v=047dcbe5663c",
+          "bytes": 57752,
+          "frames": [
+            {
+              "index": 0,
+              "offset": 0,
+              "length": 14438
+            },
+            {
+              "index": 1,
+              "offset": 14438,
+              "length": 14438
+            },
+            {
+              "index": 2,
+              "offset": 28876,
+              "length": 14438
+            },
+            {
+              "index": 3,
+              "offset": 43314,
+              "length": 14438
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/001.bin?v=2256a591e4a9",
+          "bytes": 227608,
+          "frames": [
+            {
+              "index": 4,
+              "offset": 0,
+              "length": 14450
+            },
+            {
+              "index": 5,
+              "offset": 14450,
+              "length": 14434
+            },
+            {
+              "index": 6,
+              "offset": 28884,
+              "length": 14440
+            },
+            {
+              "index": 7,
+              "offset": 43324,
+              "length": 14404
+            },
+            {
+              "index": 8,
+              "offset": 57728,
+              "length": 14392
+            },
+            {
+              "index": 9,
+              "offset": 72120,
+              "length": 14408
+            },
+            {
+              "index": 10,
+              "offset": 86528,
+              "length": 14282
+            },
+            {
+              "index": 11,
+              "offset": 100810,
+              "length": 14274
+            },
+            {
+              "index": 12,
+              "offset": 115084,
+              "length": 14174
+            },
+            {
+              "index": 13,
+              "offset": 129258,
+              "length": 14092
+            },
+            {
+              "index": 14,
+              "offset": 143350,
+              "length": 14068
+            },
+            {
+              "index": 15,
+              "offset": 157418,
+              "length": 14034
+            },
+            {
+              "index": 16,
+              "offset": 171452,
+              "length": 14046
+            },
+            {
+              "index": 17,
+              "offset": 185498,
+              "length": 14036
+            },
+            {
+              "index": 18,
+              "offset": 199534,
+              "length": 14038
+            },
+            {
+              "index": 19,
+              "offset": 213572,
+              "length": 14036
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/002.bin?v=bd77dfb267ae",
+          "bytes": 225780,
+          "frames": [
+            {
+              "index": 20,
+              "offset": 0,
+              "length": 14042
+            },
+            {
+              "index": 21,
+              "offset": 14042,
+              "length": 14042
+            },
+            {
+              "index": 22,
+              "offset": 28084,
+              "length": 14056
+            },
+            {
+              "index": 23,
+              "offset": 42140,
+              "length": 14074
+            },
+            {
+              "index": 24,
+              "offset": 56214,
+              "length": 14026
+            },
+            {
+              "index": 25,
+              "offset": 70240,
+              "length": 14076
+            },
+            {
+              "index": 26,
+              "offset": 84316,
+              "length": 14128
+            },
+            {
+              "index": 27,
+              "offset": 98444,
+              "length": 14106
+            },
+            {
+              "index": 28,
+              "offset": 112550,
+              "length": 14116
+            },
+            {
+              "index": 29,
+              "offset": 126666,
+              "length": 14136
+            },
+            {
+              "index": 30,
+              "offset": 140802,
+              "length": 14118
+            },
+            {
+              "index": 31,
+              "offset": 154920,
+              "length": 14204
+            },
+            {
+              "index": 32,
+              "offset": 169124,
+              "length": 14140
+            },
+            {
+              "index": 33,
+              "offset": 183264,
+              "length": 14098
+            },
+            {
+              "index": 34,
+              "offset": 197362,
+              "length": 14230
+            },
+            {
+              "index": 35,
+              "offset": 211592,
+              "length": 14188
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/003.bin?v=88e581391098",
+          "bytes": 232238,
+          "frames": [
+            {
+              "index": 36,
+              "offset": 0,
+              "length": 14210
+            },
+            {
+              "index": 37,
+              "offset": 14210,
+              "length": 14322
+            },
+            {
+              "index": 38,
+              "offset": 28532,
+              "length": 14346
+            },
+            {
+              "index": 39,
+              "offset": 42878,
+              "length": 14270
+            },
+            {
+              "index": 40,
+              "offset": 57148,
+              "length": 14502
+            },
+            {
+              "index": 41,
+              "offset": 71650,
+              "length": 14500
+            },
+            {
+              "index": 42,
+              "offset": 86150,
+              "length": 14458
+            },
+            {
+              "index": 43,
+              "offset": 100608,
+              "length": 14568
+            },
+            {
+              "index": 44,
+              "offset": 115176,
+              "length": 14494
+            },
+            {
+              "index": 45,
+              "offset": 129670,
+              "length": 14584
+            },
+            {
+              "index": 46,
+              "offset": 144254,
+              "length": 14654
+            },
+            {
+              "index": 47,
+              "offset": 158908,
+              "length": 14604
+            },
+            {
+              "index": 48,
+              "offset": 173512,
+              "length": 14676
+            },
+            {
+              "index": 49,
+              "offset": 188188,
+              "length": 14700
+            },
+            {
+              "index": 50,
+              "offset": 202888,
+              "length": 14630
+            },
+            {
+              "index": 51,
+              "offset": 217518,
+              "length": 14720
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/004.bin?v=8c6f6a519824",
+          "bytes": 241682,
+          "frames": [
+            {
+              "index": 52,
+              "offset": 0,
+              "length": 14754
+            },
+            {
+              "index": 53,
+              "offset": 14754,
+              "length": 14790
+            },
+            {
+              "index": 54,
+              "offset": 29544,
+              "length": 14834
+            },
+            {
+              "index": 55,
+              "offset": 44378,
+              "length": 14966
+            },
+            {
+              "index": 56,
+              "offset": 59344,
+              "length": 14906
+            },
+            {
+              "index": 57,
+              "offset": 74250,
+              "length": 14898
+            },
+            {
+              "index": 58,
+              "offset": 89148,
+              "length": 15020
+            },
+            {
+              "index": 59,
+              "offset": 104168,
+              "length": 15040
+            },
+            {
+              "index": 60,
+              "offset": 119208,
+              "length": 15174
+            },
+            {
+              "index": 61,
+              "offset": 134382,
+              "length": 15156
+            },
+            {
+              "index": 62,
+              "offset": 149538,
+              "length": 15182
+            },
+            {
+              "index": 63,
+              "offset": 164720,
+              "length": 15260
+            },
+            {
+              "index": 64,
+              "offset": 179980,
+              "length": 15236
+            },
+            {
+              "index": 65,
+              "offset": 195216,
+              "length": 15486
+            },
+            {
+              "index": 66,
+              "offset": 210702,
+              "length": 15438
+            },
+            {
+              "index": 67,
+              "offset": 226140,
+              "length": 15542
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/005.bin?v=618f0bba7ef7",
+          "bytes": 258674,
+          "frames": [
+            {
+              "index": 68,
+              "offset": 0,
+              "length": 15652
+            },
+            {
+              "index": 69,
+              "offset": 15652,
+              "length": 15660
+            },
+            {
+              "index": 70,
+              "offset": 31312,
+              "length": 15812
+            },
+            {
+              "index": 71,
+              "offset": 47124,
+              "length": 15894
+            },
+            {
+              "index": 72,
+              "offset": 63018,
+              "length": 15852
+            },
+            {
+              "index": 73,
+              "offset": 78870,
+              "length": 15880
+            },
+            {
+              "index": 74,
+              "offset": 94750,
+              "length": 16008
+            },
+            {
+              "index": 75,
+              "offset": 110758,
+              "length": 16148
+            },
+            {
+              "index": 76,
+              "offset": 126906,
+              "length": 16212
+            },
+            {
+              "index": 77,
+              "offset": 143118,
+              "length": 16358
+            },
+            {
+              "index": 78,
+              "offset": 159476,
+              "length": 16254
+            },
+            {
+              "index": 79,
+              "offset": 175730,
+              "length": 16492
+            },
+            {
+              "index": 80,
+              "offset": 192222,
+              "length": 16548
+            },
+            {
+              "index": 81,
+              "offset": 208770,
+              "length": 16610
+            },
+            {
+              "index": 82,
+              "offset": 225380,
+              "length": 16612
+            },
+            {
+              "index": 83,
+              "offset": 241992,
+              "length": 16682
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/006.bin?v=becc0a1cbe9a",
+          "bytes": 253420,
+          "frames": [
+            {
+              "index": 84,
+              "offset": 0,
+              "length": 16640
+            },
+            {
+              "index": 85,
+              "offset": 16640,
+              "length": 16668
+            },
+            {
+              "index": 86,
+              "offset": 33308,
+              "length": 16790
+            },
+            {
+              "index": 87,
+              "offset": 50098,
+              "length": 16818
+            },
+            {
+              "index": 88,
+              "offset": 66916,
+              "length": 16676
+            },
+            {
+              "index": 89,
+              "offset": 83592,
+              "length": 16828
+            },
+            {
+              "index": 90,
+              "offset": 100420,
+              "length": 16822
+            },
+            {
+              "index": 91,
+              "offset": 117242,
+              "length": 16966
+            },
+            {
+              "index": 92,
+              "offset": 134208,
+              "length": 16988
+            },
+            {
+              "index": 93,
+              "offset": 151196,
+              "length": 16960
+            },
+            {
+              "index": 94,
+              "offset": 168156,
+              "length": 16894
+            },
+            {
+              "index": 95,
+              "offset": 185050,
+              "length": 17216
+            },
+            {
+              "index": 96,
+              "offset": 202266,
+              "length": 17090
+            },
+            {
+              "index": 97,
+              "offset": 219356,
+              "length": 16990
+            },
+            {
+              "index": 98,
+              "offset": 236346,
+              "length": 17074
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/007.bin?v=4c97644b750d",
+          "bytes": 259960,
+          "frames": [
+            {
+              "index": 99,
+              "offset": 0,
+              "length": 17090
+            },
+            {
+              "index": 100,
+              "offset": 17090,
+              "length": 17206
+            },
+            {
+              "index": 101,
+              "offset": 34296,
+              "length": 17150
+            },
+            {
+              "index": 102,
+              "offset": 51446,
+              "length": 17226
+            },
+            {
+              "index": 103,
+              "offset": 68672,
+              "length": 17408
+            },
+            {
+              "index": 104,
+              "offset": 86080,
+              "length": 17292
+            },
+            {
+              "index": 105,
+              "offset": 103372,
+              "length": 17282
+            },
+            {
+              "index": 106,
+              "offset": 120654,
+              "length": 17428
+            },
+            {
+              "index": 107,
+              "offset": 138082,
+              "length": 17438
+            },
+            {
+              "index": 108,
+              "offset": 155520,
+              "length": 17448
+            },
+            {
+              "index": 109,
+              "offset": 172968,
+              "length": 17348
+            },
+            {
+              "index": 110,
+              "offset": 190316,
+              "length": 17354
+            },
+            {
+              "index": 111,
+              "offset": 207670,
+              "length": 17328
+            },
+            {
+              "index": 112,
+              "offset": 224998,
+              "length": 17516
+            },
+            {
+              "index": 113,
+              "offset": 242514,
+              "length": 17446
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/008.bin?v=9766d21c9319",
+          "bytes": 247078,
+          "frames": [
+            {
+              "index": 114,
+              "offset": 0,
+              "length": 17468
+            },
+            {
+              "index": 115,
+              "offset": 17468,
+              "length": 17504
+            },
+            {
+              "index": 116,
+              "offset": 34972,
+              "length": 17668
+            },
+            {
+              "index": 117,
+              "offset": 52640,
+              "length": 17730
+            },
+            {
+              "index": 118,
+              "offset": 70370,
+              "length": 17546
+            },
+            {
+              "index": 119,
+              "offset": 87916,
+              "length": 17518
+            },
+            {
+              "index": 120,
+              "offset": 105434,
+              "length": 17722
+            },
+            {
+              "index": 121,
+              "offset": 123156,
+              "length": 17750
+            },
+            {
+              "index": 122,
+              "offset": 140906,
+              "length": 17732
+            },
+            {
+              "index": 123,
+              "offset": 158638,
+              "length": 17666
+            },
+            {
+              "index": 124,
+              "offset": 176304,
+              "length": 17772
+            },
+            {
+              "index": 125,
+              "offset": 194076,
+              "length": 17672
+            },
+            {
+              "index": 126,
+              "offset": 211748,
+              "length": 17658
+            },
+            {
+              "index": 127,
+              "offset": 229406,
+              "length": 17672
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/009.bin?v=e9a4c3f893f1",
+          "bytes": 247696,
+          "frames": [
+            {
+              "index": 128,
+              "offset": 0,
+              "length": 17796
+            },
+            {
+              "index": 129,
+              "offset": 17796,
+              "length": 17650
+            },
+            {
+              "index": 130,
+              "offset": 35446,
+              "length": 17668
+            },
+            {
+              "index": 131,
+              "offset": 53114,
+              "length": 17656
+            },
+            {
+              "index": 132,
+              "offset": 70770,
+              "length": 17712
+            },
+            {
+              "index": 133,
+              "offset": 88482,
+              "length": 17654
+            },
+            {
+              "index": 134,
+              "offset": 106136,
+              "length": 17688
+            },
+            {
+              "index": 135,
+              "offset": 123824,
+              "length": 17736
+            },
+            {
+              "index": 136,
+              "offset": 141560,
+              "length": 17686
+            },
+            {
+              "index": 137,
+              "offset": 159246,
+              "length": 17672
+            },
+            {
+              "index": 138,
+              "offset": 176918,
+              "length": 17690
+            },
+            {
+              "index": 139,
+              "offset": 194608,
+              "length": 17696
+            },
+            {
+              "index": 140,
+              "offset": 212304,
+              "length": 17696
+            },
+            {
+              "index": 141,
+              "offset": 230000,
+              "length": 17696
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/aura/010.bin?v=91ea428e3d2b",
+          "bytes": 141568,
+          "frames": [
+            {
+              "index": 142,
+              "offset": 0,
+              "length": 17696
+            },
+            {
+              "index": 143,
+              "offset": 17696,
+              "length": 17696
+            },
+            {
+              "index": 144,
+              "offset": 35392,
+              "length": 17696
+            },
+            {
+              "index": 145,
+              "offset": 53088,
+              "length": 17696
+            },
+            {
+              "index": 146,
+              "offset": 70784,
+              "length": 17696
+            },
+            {
+              "index": 147,
+              "offset": 88480,
+              "length": 17696
+            },
+            {
+              "index": 148,
+              "offset": 106176,
+              "length": 17696
+            },
+            {
+              "index": 149,
+              "offset": 123872,
+              "length": 17696
+            }
+          ]
+        }
+      ],
+      "chunkVersion": 1,
+      "chunkBytes": 2393456,
+      "fps": 60
+    },
+    "what": "The module comes apart round its housing: the drive chain is taken off, the axle slides out, the motor leaves on its mount and the wheel drops; above, the steering drive lifts off with its chain and the turntable bearing opens over it.",
+    "motionSha256": "06610e338f792d8d0c2deca1ce0a5232de2573b7fd3615db9394b58b0f9a74b1",
+    "union": [
+      0.1688,
+      0.0562,
+      0.8625,
+      0.9555
+    ],
+    "zero": "the cover, byte for byte",
+    "motion": {
+      "largestChange": 2.071,
+      "atFrame": 72,
+      "first": 0,
+      "last": 0,
+      "jumps": []
+    },
+    "windows": {
+      "wide": {
+        "published": {
+          "zoom": 1,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 1,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "gapWithPublished": 0.0297,
+        "gap": 0.0297,
+        "size": {
+          "publishedCover": 0.284,
+          "newCover": 0.492,
+          "newWholePass": 0.645
+        }
+      },
+      "phone": {
+        "published": {
+          "zoom": 1.69,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": {
+          "zoom": 1.34,
+          "cx": 0.517,
+          "cy": 0.5
+        },
+        "largestThatFits": {
+          "zoom": 1.31,
+          "cx": 0.516,
+          "cy": 0.506
+        },
+        "gapWithPublished": -0.1126,
+        "gap": 0.0334,
+        "size": {
+          "publishedCover": 0.481,
+          "newCover": 0.659,
+          "newWholePass": 0.865
+        }
+      }
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -7.935520773244449,
+        5.082681256199015,
+        7.231323907789773
+      ],
+      "target": [
+        0.7026349514710007,
+        0.9784395362909922,
+        -0.016949374870873113
+      ],
+      "up": [
+        0.26200263022938497,
+        0.9396926207859086,
+        -0.21984631039295405
+      ],
+      "zoom": 1,
+      "frameWidth": 5.323415753632373,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/aura-20261223/geometry.948e562b65905bf4.bin.gz": "37904ede6551",
+      "assets/studio-motion/aura-20261223/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json": "7609bcf81a26",
+      "studio-finishes-20261223.js": "44d46a93b446",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "eb923cf3f6a9",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5",
+    "placed": [
+      "assets/exploded/home-models-20261224/sd/aura/",
+      "assets/exploded/home-models-20261224/sd/chunks/aura/"
+    ]
+  },
+  "lines": {
+    "row": [
+      "ab68791d2a62",
+      "b1ed4f7bb2a3",
+      0.218,
+      0.782,
+      0.284,
+      0.674,
+      "assets/editorial/lines-20261224/"
+    ],
+    "fit": {
+      "linePixels": 35155,
+      "meanDistanceToCoverEdgePx": 0.767,
+      "medianDistanceToCoverEdgePx": 0,
+      "p90DistanceToCoverEdgePx": 2.23606797749979,
+      "shareWithin1PxOfCoverEdge": 0.849,
+      "shareWithin2PxOfCoverEdge": 0.8939,
+      "silhouetteLinePixels": 5728,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.571,
+      "maskIoUWithCoverNonWhite": 0.9942,
+      "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
+    },
+    "bytes": [
+      41882,
+      17700
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -7.935520773244449,
+        5.082681256199015,
+        7.231323907789773
+      ],
+      "target": [
+        0.7026349514710007,
+        0.9784395362909922,
+        -0.016949374870873113
+      ],
+      "up": [
+        0.26200263022938497,
+        0.9396926207859086,
+        -0.21984631039295405
+      ],
+      "zoom": 1,
+      "frameWidth": 5.323415753632374,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/aura-20261223/geometry.948e562b65905bf4.bin.gz": "37904ede6551",
+      "assets/studio-motion/aura-20261223/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json": "7609bcf81a26",
+      "assets/studio-motion/aura-20261223/motion.175a3d4bf3372a24.bin.gz": "9f1ae7edbb3d",
+      "studio-finishes-20261223.js": "44d46a93b446",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "eb923cf3f6a9",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5",
+    "placed": [
+      "assets/editorial/lines-20261224/aura.webp",
+      "assets/editorial/lines-20261224/aura-600.webp"
+    ]
+  },
+  "arrival": {
+    "row": [
+      "83dfb8c97b",
+      5,
+      "20261224-aura"
+    ],
+    "why": "From the ground up: the wheel on its axle, the housing over it, the motor with its chain, then the steering: the 80-tooth sprocket with its bearing, the chain, the stepper and the idlers.",
+    "loose": [],
+    "bytes": {
+      "900": 51826,
+      "1800": 70258
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -7.935520773244449,
+        5.082681256199015,
+        7.231323907789773
+      ],
+      "target": [
+        0.7026349514710007,
+        0.9784395362909922,
+        -0.016949374870873113
+      ],
+      "up": [
+        0.26200263022938497,
+        0.9396926207859086,
+        -0.21984631039295405
+      ],
+      "zoom": 1,
+      "frameWidth": 5.323415753632374,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/aura-20261223/geometry.948e562b65905bf4.bin.gz": "37904ede6551",
+      "assets/studio-motion/aura-20261223/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json": "7609bcf81a26",
+      "assets/studio-motion/aura-20261223/motion.175a3d4bf3372a24.bin.gz": "9f1ae7edbb3d",
+      "studio-finishes-20261223.js": "44d46a93b446",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "eb923cf3f6a9",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5",
+    "placed": []
+  },
+  "exhibit": {
+    "entry": {
+      "url": "models/room-current/aura.e85c650cb61022f2.glb.gz",
+      "sha256": "e85c650cb61022f2f76b9375b49f2fb2e3d61eb49713c0fc9713603958f9fdd0",
+      "bytes": 140557,
+      "glbBytes": 351208,
+      "compression": "gzip",
+      "triangles": 13072,
+      "bounds": {
+        "min": [
+          -1.303466796875,
+          0,
+          -1.3262939453125
+        ],
+        "max": [
+          1.303466796875,
+          1.6707763671875,
+          1.3262939453125
+        ]
+      },
+      "frontYaw": 0.8726646259971647,
+      "source": {
+        "manifest": "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json",
+        "manifestSha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5",
+        "geometrySha256": "948e562b65905bf4a8d249eb2066270986abddf47c7cdb77fbbe2df23b841b30",
+        "initialMotionSha256": "d77850f2a898c5c1ba223cc21ebdec3d623d0082a7da75e42a32981d0cc34fee"
+      }
+    },
+    "published": {
+      "bytes": 188337,
+      "triangles": 13118
+    },
+    "meshes": 19,
+    "sourceTriangles": 98914,
+    "plainFinishes": [
+      "Silver-grey paint",
+      "Bare steel, sides",
+      "Bare steel, base",
+      "Bare steel, bar",
+      "Zinc-plated steel, turned",
+      "Dark chain",
+      "Gloss black motor can",
+      "Tyre rubber",
+      "Black print",
+      "Black print, flat",
+      "Blue print",
+      "Green print",
+      "Black laminations",
+      "Black painted metal",
+      "Maple"
+    ],
+    "leftOut": 33,
+    "together": [
+      {
+        "parts": [
+          "Axle collar"
+        ],
+        "triangles": 2490,
+        "kept": 239,
+        "error": 0.01989
+      },
+      {
+        "parts": [
+          "Dish hub"
+        ],
+        "triangles": 35776,
+        "kept": 617,
+        "error": 0.00737
+      },
+      {
+        "parts": [
+          "Drive chain links"
+        ],
+        "triangles": 26112,
+        "kept": 1147,
+        "error": 0.00669
+      },
+      {
+        "parts": [
+          "Steering chain links"
+        ],
+        "triangles": 55680,
+        "kept": 1897,
+        "error": 0.00507
+      }
+    ],
+    "heaviest": [
+      [
+        "Steering chain links",
+        1897
+      ],
+      [
+        "Drive chain links",
+        1147
+      ],
+      [
+        "Gear case",
+        1082
+      ],
+      [
+        "Tyre",
+        1050
+      ],
+      [
+        "Dish hub",
+        617
+      ],
+      [
+        "Blue stepper bracket",
+        600
+      ],
+      [
+        "80-tooth steering sprocket",
+        440
+      ],
+      [
+        "Motor end cap",
+        418
+      ],
+      [
+        "Turntable bearing, outer ring",
+        340
+      ],
+      [
+        "Turntable bearing, inner ring",
+        300
+      ],
+      [
+        "9-tooth motor sprocket",
+        298
+      ],
+      [
+        "Motor can",
+        288
+      ]
+    ],
+    "manifestSha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5",
+    "placed": [
+      "models/room-current/aura.e85c650cb61022f2.glb.gz"
+    ]
+  }
+}

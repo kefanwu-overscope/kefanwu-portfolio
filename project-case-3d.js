@@ -1,7 +1,7 @@
 import { renderPressureLegend } from './project-pressure-legend.js';
-import { projectMotionLabels } from './project-motion-labels.js?v=assembly-20261223';
-import { projectMotionNotes } from './project-motion-notes.js?v=seat-truth-20261022';
-import { getStudioProject } from './studio-catalog.js?v=owner-facts-20261023';
+import { projectMotionLabels } from './project-motion-labels.js?v=tours-20261224';
+import { projectMotionNotes } from './project-motion-notes.js?v=tours-20261224';
+import { getStudioProject } from './studio-catalog.js?v=tours-20261224';
 import { stagePixelRatio, lowMemoryDevice, createSlowFrameWatch } from './project-stage-density-20261214.js';
 
 const clamp = (value) => Math.max(0, Math.min(1, Number(value) || 0));
@@ -32,6 +32,13 @@ function mount() {
   // A self-running model tour (project-model-tour-20261205.js: steering, vineRobot) owns the pose,
   // the camera, the notes and the leaders; this file keeps loading, status and reveal.
   const tourMode = Boolean(host.dataset.tour);
+  // (seven-tours-20261223) A project whose tour has a newer model than the pinned story and the room (assets/studio-motion/index.json): its own listing,
+  // with the parts only its scenes need.
+  const TOUR_MODELS = {
+    aura: 'assets/studio-motion/aura-20261223/sets-manifest.6d119418da212eaa.json',
+    seat: 'assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json',
+  };
+  const ownModel = tourMode ? TOUR_MODELS[key] : undefined;
   const tourSteps = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen'][Number(host.dataset.tourSteps)] || host.dataset.tourSteps;
   let freeExploration = !scrollDriven && !tourMode, guidedProgress = 0, director = null;
   // Every other stage draws at the screen's density (project-stage-density-20261214.js), stepping back
@@ -355,7 +362,7 @@ function mount() {
     receiveStatus({ state: 'loading' });
     const current = () => ticket === generation && !disposed && !suspended;
     try {
-      const { createStudioInspector } = await import('./studio-inspector.js?v=assembly-20261223');
+      const { createStudioInspector } = await import('./studio-inspector.js?v=tours-20261224');
       if (!current() || signal.aborted) return;
       let pixelRatio = null;
       if (tourMode) {
@@ -389,8 +396,9 @@ function mount() {
         canvas,
         transparentBackground: false,
         backgroundColor: 0xffffff,
-        // Match the re-framed AURA frames and covers shown on this page.
-        derivativeFrames: true,
+        manifestUrl: ownModel ? () => ownModel : undefined,
+        // Match the re-framed AURA frames and covers shown on this page (its tour's model has a camera of its own).
+        derivativeFrames: !ownModel,
         // Shader links must not stop what is on screen while the model loads (?warm=off: linked inside the first draw).
         warmPrograms: !/[?&]warm=off(&|$)/.test(window.location?.search || ''),
         holdDraw: () => Boolean(viewport.dataset.arrival),

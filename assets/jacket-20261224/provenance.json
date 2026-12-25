@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-24",
+  "note": "Pictures of the jA/Cket cooling module's page beside those in assets/jacket-20261223: tools/jacket-page-20261224/README.md.",
+  "pictures": [
+    {
+      "name": "module-close.webp",
+      "width": 960,
+      "height": 800,
+      "bytes": 41874,
+      "sha256": "fe4c553179d9b60a2702e3e8209361defb4fdc7dd95e41fc67d0b98ab780e051",
+      "generator": "tools/jacket-page-20261224/crop.py",
+      "about": "The page's cover, a render of the module as drawn in its CAD, cut close round the module. Nothing in it is drawn again."
+    },
+    {
+      "name": "model-before-after-tuning.svg",
+      "width": 1280,
+      "height": 940,
+      "bytes": 78933,
+      "sha256": "d9b6c48ac6c649b72996ae9e87595d03f5de74c513b16759f264b28e562ce08e",
+      "generator": "tools/jacket-page-20261224/charts.mjs",
+      "about": "Drawn from tools/jacket-page-20261224/data.mjs. Measured: the highest average core temperature in the log of each of four runs of one processor. Model: its own maximum, without and with the offset set by hand for each run. The runs stand side by side and not on a power axis: in the last two the model was given 250 and 300 W, while the logs show about 242 and 265 W."
+    },
+    {
+      "name": "cold-heatsink-temperature.svg",
+      "width": 1280,
+      "height": 940,
+      "bytes": 82560,
+      "sha256": "abd903e7c42076c16a9a99cbb33864856dba548255390c1bca8374e98e9b2346",
+      "generator": "tools/jacket-page-20261224/charts.mjs",
+      "about": "Drawn again from the team's own plot of the full-loop test; the 14 values were read off it to about 0.1 degrees. An infrared thermometer aimed at the cold heatsink through the outlet, one reading every 30 seconds: the surface of the heatsink, not the air. No emissivity setting is given for this test, so the true temperatures may differ."
+    },
+    {
+      "name": "thermometer-at-the-outlet.webp",
+      "width": 1600,
+      "height": 1126,
+      "bytes": 73868,
+      "sha256": "28659a9114c0a72a479701f5a7c5e3524c5b5746b16906fb6e82514655112b03",
+      "generator": "tools/jacket-page-20261224/thermometer.mjs",
+      "about": "A render, not a photograph. The module is the page's own model. The thermometer is a plain, schematic one of no make, and its distance is for the picture only; the outlet is drawn clear so that the line can be followed to the fins."
+    }
+  ]
+}

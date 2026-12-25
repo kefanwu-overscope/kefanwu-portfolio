@@ -1,5 +1,13 @@
 # Project animations, starting covers and progressive loading · 2026-09-13
 
+## The jA/Cket module's frames · 2026-12-24
+
+`assets/exploded/jacket-20261224/`: 150 card frames (640x427, `sd`, 60 a second) and 121 story frames (1280x854, `hd`), drawn from the published
+model with the cover's fixed camera by `tools/jacket-page-20261224/frames.mjs` and packed by `pack.py`. The homepage reads
+`assets/exploded/manifest-white-20261224.json`, the project pages `manifest-detail-white-20261224.json`: the 2026-12-23 manifests with this
+project added. In the homepage's, AURA's entry is new too: 150 frames of the tour's model in `assets/exploded/home-models-20261224/`, made by
+`tools/home-models-20261224/`. Every other entry is unchanged.
+
 ## Steering model tour v2 and homepage card passes at 60 frames a second · 2026-12-04
 
 Commit: this entry's own commit, parent 39fae861 (one release with both parts).

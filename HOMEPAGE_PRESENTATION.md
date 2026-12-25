@@ -1,5 +1,23 @@
 # Homepage presentation
 
+## Seventeen projects: a new card at place 04, the studio tile one cell wide, AURA's and the seat's cards with their new models · 2026-12-24
+
+Commit: this entry's own commit, parent e9f07ada. The owner asked for the project, and on 2026-12-24 for new models on the homepage ("首页的模型也替换成你新建的"); every
+specific below is an agent decision the owner can change, and the owner has not yet seen these three cards. Where an older section says otherwise, this one holds.
+
+- **Order.** 04 is the jA/Cket cooling module (`#project-jacket`). The later cards moved up one, to 17. The first screen's button reads "See the 17 projects".
+- **Filters.** All 17, Motorsport 4, Robotics 8, Product 10, Analysis 7, Fabrication 13.
+- **Its card.** Cover `assets/editorial/jacket-20261223/jacket-wide-{480,960,1200,1800}.webp`, 150 frames at 60 a second with the camera held, line drawing
+  `assets/editorial/lines-20261224/`. From 601 px up it is drawn 1.2x inside its window (the sixth enlarged card). The phone row's crop is `--zoom: 1.80`, centred at (.500, .455): no pose is cut. Its result reads "17°C drop at the cold heatsink …": always the heatsink, never the air.
+- **AURA's card.** The tour's model: cover `assets/editorial/aura-20261223/`, 150 frames at 60 a second with the camera held (`assets/exploded/home-models-20261224/`),
+  line drawing `assets/editorial/lines-20261224/aura*.webp`, phone crop `--zoom: 1.34`, centred at (.517, .500). The next-project picture on materialTest's page is the same cover. The studio's exhibit has the
+  same model. Cards are made with `tools/home-models-20261224/`.
+- **The Mk.7 seat's card.** The tour's model: cover `assets/editorial/seat-mk7-20261224/`, 150 frames at 60 a second with the camera held (the seat opens into its flat sheet),
+  line drawing `assets/editorial/lines-20261224/seat*.webp`; the wide and phone crops are unchanged. The next-project picture on carbonSeat's page is the same cover, and the studio's exhibit has the same model.
+- **Last row.** 17 cards leave one free cell in three columns and in two. The studio tile fills it from 601 px up: a picture of the cards' size (640:427),
+  the title on the titles' line, the button below it. With a filter, a search or a phone, the tile is hidden and `#studio` shows, as before.
+- **Label.** `home-20261120.css`, `script.js` and `card-drawing-20261027.js` at `?v=tours-20261224`; manifest `manifest-white-20261224.json`.
+
 ## The steering card with its bearing and cross screws; section openings, Approach in three units, larger card text and models, one page margin · 2026-12-23
 
 Commit: this entry's own commit, parent d6e58247. The owner has not seen either part. Every specific below is an agent decision

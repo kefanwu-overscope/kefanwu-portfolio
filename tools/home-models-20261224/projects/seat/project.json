@@ -1,0 +1,43 @@
+{
+  "package": {"branch": "seat-tour", "commit": "58b93ee0", "manifest": "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json"},
+  "published": {"cover": "assets/editorial/seat-mk7-20261224/seat-wide-", "arrival": "assets/detail-drawing-20261224-seat/seat.21a124c17a/"},
+  "arrival": {"why": "One folded sheet: drawn top to bottom, then built.", "steps": [["*"]]},
+  "exhibit": {
+    "maxError": 0.05,
+    "leaveOut": ["group:screws-pan", "group:screws-head", "name:Tube ends, under", "name:Tube ends, upper", "name:Slanting tube, left", "name:Slanting tube, right"],
+    "parts": [
+      [["name:Round plate"], 0.1],
+      [["name:Cross tube, under", "name:Cross tube, upper"], 0.2],
+      [["name:Upper tab, left", "name:Upper tab, right"], 0.3]
+    ],
+    "together": [
+      [["group:seat"], 0.081, 0.02, "reshade"],
+      [["name:Hip bead, left"], 0.0105, 0.02],
+      [["name:Hip bead, right"], 0.0105, 0.02],
+      [["name:Edging, head tab"], 0.022, 0.02],
+      [["name:Edging, arch outside, left"], 0.045, 0.02],
+      [["name:Edging, arch outside, right"], 0.045, 0.02],
+      [["name:Edging, hip curve, left"], 0.045, 0.02],
+      [["name:Edging, hip curve, right"], 0.045, 0.02],
+      [["name:Edging, ear lower edge, left"], 0.04, 0.02],
+      [["name:Edging, ear lower edge, right"], 0.04, 0.02],
+      [["name:Edging, ear outside, left"], 0.045, 0.02],
+      [["name:Edging, ear outside, right"], 0.045, 0.02],
+      [["name:Edging, hip and arch lip, left"], 0.09, 0.02],
+      [["name:Edging, hip and arch lip, right"], 0.09, 0.02],
+      [["name:Edging, hip and arch lip, over the joint, left"], 0.09, 0.02],
+      [["name:Edging, hip and arch lip, over the joint, right"], 0.09, 0.02],
+      [["name:Edging, arch inside, over the joint, left"], 0.028, 0.02],
+      [["name:Edging, arch inside, over the joint, right"], 0.028, 0.02],
+      [["name:Edging, belt opening left 1"], 0.024, 0.02],
+      [["name:Edging, belt opening left 2"], 0.024, 0.02],
+      [["name:Edging, belt opening left 3"], 0.024, 0.02],
+      [["name:Edging, belt opening left 4"], 0.024, 0.02],
+      [["name:Edging, belt opening right 1"], 0.024, 0.02],
+      [["name:Edging, belt opening right 2"], 0.024, 0.02],
+      [["name:Edging, belt opening right 3"], 0.024, 0.02],
+      [["name:Edging, belt opening right 4"], 0.024, 0.02],
+      [["name^:Hook-and-loop"], 0.2, 0.02]
+    ]
+  }
+}

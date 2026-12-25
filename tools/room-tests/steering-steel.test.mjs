@@ -54,18 +54,19 @@ test('Every importer of a changed module carries its release label, and the inde
   assert.match(inspector, /from '\.\/studio-photo-materials\.js\?v=steel-20261216'/);
   // 2026-12-23: the index names another steering package (steering-assembly-20261223), so it is asked for by a new label, and so
   // are the inspector that asks and the module that imports it. One specifier each: a second one would be a second download.
-  assert.match(inspector, /const RELEASE = 'assembly-20261223';/);
+  // 2026-12-24: the index has one more project (jacket-20261224), so all of these moved on together once more.
+  assert.match(inspector, /const RELEASE = 'tours-20261224';/);
   const page = read('project-3d.html'), controller = read('project-case-3d.js');
-  assert.match(page, /href="assets\/studio-motion\/index\.json\?v=assembly-20261223"/);
-  assert.match(page, /<link rel="modulepreload" href="studio-inspector\.js\?v=assembly-20261223">/);
-  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=assembly-20261223'\)/);
-  for (const file of ['project-case-3d.js', 'project-motion-story.js']) assert.match(read(file), /from '\.\/project-motion-labels\.js\?v=assembly-20261223'/, file);
+  assert.match(page, /href="assets\/studio-motion\/index\.json\?v=tours-20261224"/);
+  assert.match(page, /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261224">/);
+  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tours-20261224'\)/);
+  for (const file of ['project-case-3d.js', 'project-motion-story.js']) assert.match(read(file), /from '\.\/project-motion-labels\.js\?v=tours-20261224'/, file);
   assert.match(read('experience-exhibits.js'), /from '\.\/studio-photo-materials\.js\?v=steel-20261216'/);
   // 2026-12-23: the exhibit's catalogue changed (steering-assembly-20261223), so the chain that imports it has a newer label.
-  assert.match(read('experience.js'), /from "\.\/experience-exhibits\.js\?v=assembly-20261223"/);
-  assert.match(read('experience-entry.js'), /import\('\.\/experience\.js\?v=assembly-20261223'\)/);
+  assert.match(read('experience.js'), /from "\.\/experience-exhibits\.js\?v=tours-20261224"/);
+  assert.match(read('experience-entry.js'), /import\('\.\/experience\.js\?v=tours-20261224'\)/);
   const studio = read('experience.html');
-  for (const [ref, tag] of [['experience.js', 'assembly-20261223'], ['experience-exhibits.js', 'assembly-20261223'], ['studio-photo-materials.js', 'steel-20261216'], ['experience-entry.js', 'assembly-20261223']]) {
+  for (const [ref, tag] of [['experience.js', 'tours-20261224'], ['experience-exhibits.js', 'tours-20261224'], ['studio-photo-materials.js', 'steel-20261216'], ['experience-entry.js', 'tours-20261224']]) {
     assert.ok(studio.includes(`${ref}?v=${tag}`), ref);
     assert.ok(!new RegExp(`${ref.replace('.', '\\.')}\\?v=(?!${tag})`).test(studio), `${ref}: one tag only`);
   }
@@ -130,7 +131,9 @@ for (const [set, before] of [['steering-steel-20261216', 'scanner-color-20261024
   assert.match(entry.sourceFrame, new RegExp(`^assets/exploded/${set}/sd/steering/00\\.webp\\?v=`));
   assert.equal(sha(bytes(entry.sourceFrame.split('?')[0])), entry.sourceFrameSha256);
   if (set !== 'steering-assembly-20261223') return;
-  assert.ok(read('case-study.js').includes(`fetch('assets/editorial/${set}/animation-covers.json'`));
+  // 2026-12-24: the page reads a copy of this list with one project more (jacket-20261224); every other entry is this one's.
+  const list = /fetch\('(assets\/editorial\/[^']+\/animation-covers\.json)'/.exec(read('case-study.js'))[1]; assert.equal(list, 'assets/editorial/jacket-20261224/animation-covers.json');
+  const { jacket, ...others } = json(list).projects; assert.ok(jacket); assert.deepEqual(others, next.projects);
   for (const page of ['case-study.html', 'project-3d.html']) assert.ok(read(page).includes(`k==="steering"?"${set}/"`), `${page}: cover preload`);
   const home = read('index.html');
   for (const v of entry.variants) assert.ok(home.includes(`${v.src}?v=${v.sha256.slice(0, 12)} ${v.width}w`), `homepage card ${v.width}w`);

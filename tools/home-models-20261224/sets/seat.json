@@ -1,0 +1,1625 @@
+{
+  "key": "seat",
+  "package": {
+    "branch": "seat-tour",
+    "commit": "58b93ee040bde341473f458edda492fb8fd877bd",
+    "manifest": "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json",
+    "sha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/seat-mk7-20261224/seat-wide-480.webp?v=eed393d44f1e"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/seat-mk7-20261224/seat-wide-960.webp?v=69bd23b4a6e0"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/seat-mk7-20261224/seat-wide-1200.webp?v=a72b50cae019"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/seat-mk7-20261224/seat-wide-1800.webp?v=49216d6bad48"
+      }
+    ],
+    "of": "already in the commit",
+    "ink": [
+      0.3031,
+      0.1827,
+      0.6969,
+      0.808
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -8.406200408935545,
+        7.022267341613769,
+        6.0778002738952654
+      ],
+      "target": [
+        -0.01738739013671875,
+        0.9636826515197754,
+        0.01921510696411155
+      ],
+      "up": [
+        0.4096032329563161,
+        0.8629675995101193,
+        -0.29582446441678195
+      ],
+      "zoom": 1,
+      "frameWidth": 7.339161852261411,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/seat-mk7-20261224/geometry.1133c02b88627ef2.bin.gz": "4198e2966d88",
+      "assets/studio-motion/seat-mk7-20261224/initial-motion.04f8c20e12f2fe89.bin.gz": "81ba53dbc3d5",
+      "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json": "dddf7f8aa4e1",
+      "assets/studio-motion/seat-mk7-20261224/motion.c5aacb0ad8b40039.bin.gz": "93b326989c39",
+      "studio-finishes-20261223.js": "73087f1d15c5",
+      "studio-finishes-seat-20261224.js": "5b05477c4a78",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "13567af037bc",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb",
+    "placed": []
+  },
+  "frames": {
+    "entry": {
+      "mode": "unfold",
+      "label": "Seat unfold",
+      "width": 640,
+      "height": 427,
+      "poster": "assets/exploded/home-models-20261224/sd/seat/000.webp?v=b87686fd4ff0",
+      "frames": [
+        "assets/exploded/home-models-20261224/sd/seat/000.webp?v=b87686fd4ff0",
+        "assets/exploded/home-models-20261224/sd/seat/001.webp?v=8cc7cd9b48c0",
+        "assets/exploded/home-models-20261224/sd/seat/002.webp?v=14f30e8a64e7",
+        "assets/exploded/home-models-20261224/sd/seat/003.webp?v=49fa8032dd52",
+        "assets/exploded/home-models-20261224/sd/seat/004.webp?v=315cdb1fc759",
+        "assets/exploded/home-models-20261224/sd/seat/005.webp?v=9aac74c3cc44",
+        "assets/exploded/home-models-20261224/sd/seat/006.webp?v=8692455f81f1",
+        "assets/exploded/home-models-20261224/sd/seat/007.webp?v=8cf0fddb5900",
+        "assets/exploded/home-models-20261224/sd/seat/008.webp?v=0997ef3fa7b4",
+        "assets/exploded/home-models-20261224/sd/seat/009.webp?v=c847f3a1e45d",
+        "assets/exploded/home-models-20261224/sd/seat/010.webp?v=b9bc6706dc23",
+        "assets/exploded/home-models-20261224/sd/seat/011.webp?v=010db7421e4e",
+        "assets/exploded/home-models-20261224/sd/seat/012.webp?v=7d401e701f93",
+        "assets/exploded/home-models-20261224/sd/seat/013.webp?v=eb8973006fb9",
+        "assets/exploded/home-models-20261224/sd/seat/014.webp?v=ef2b449aadcb",
+        "assets/exploded/home-models-20261224/sd/seat/015.webp?v=b3ef8c87c240",
+        "assets/exploded/home-models-20261224/sd/seat/016.webp?v=45e2e9cfa544",
+        "assets/exploded/home-models-20261224/sd/seat/017.webp?v=71cb9906b283",
+        "assets/exploded/home-models-20261224/sd/seat/018.webp?v=1dc3edd80c43",
+        "assets/exploded/home-models-20261224/sd/seat/019.webp?v=4318ac7cb005",
+        "assets/exploded/home-models-20261224/sd/seat/020.webp?v=32842b5a8d72",
+        "assets/exploded/home-models-20261224/sd/seat/021.webp?v=fdf4250c419e",
+        "assets/exploded/home-models-20261224/sd/seat/022.webp?v=67d880f65865",
+        "assets/exploded/home-models-20261224/sd/seat/023.webp?v=c9dd49d8455e",
+        "assets/exploded/home-models-20261224/sd/seat/024.webp?v=705091ff6f2c",
+        "assets/exploded/home-models-20261224/sd/seat/025.webp?v=5a5a02f523f7",
+        "assets/exploded/home-models-20261224/sd/seat/026.webp?v=604bb3de9daf",
+        "assets/exploded/home-models-20261224/sd/seat/027.webp?v=0e846db8154c",
+        "assets/exploded/home-models-20261224/sd/seat/028.webp?v=a4daba74e227",
+        "assets/exploded/home-models-20261224/sd/seat/029.webp?v=01b3d636873d",
+        "assets/exploded/home-models-20261224/sd/seat/030.webp?v=f26a75a82cad",
+        "assets/exploded/home-models-20261224/sd/seat/031.webp?v=61e6e7ef90e7",
+        "assets/exploded/home-models-20261224/sd/seat/032.webp?v=ddd93e28ff87",
+        "assets/exploded/home-models-20261224/sd/seat/033.webp?v=619a52020aa9",
+        "assets/exploded/home-models-20261224/sd/seat/034.webp?v=6d53aa7893e4",
+        "assets/exploded/home-models-20261224/sd/seat/035.webp?v=75869ff6f330",
+        "assets/exploded/home-models-20261224/sd/seat/036.webp?v=aeabd05ed7f9",
+        "assets/exploded/home-models-20261224/sd/seat/037.webp?v=47255dd3b16a",
+        "assets/exploded/home-models-20261224/sd/seat/038.webp?v=f74054ea6c76",
+        "assets/exploded/home-models-20261224/sd/seat/039.webp?v=650f35f77186",
+        "assets/exploded/home-models-20261224/sd/seat/040.webp?v=8a3c7e9cb81c",
+        "assets/exploded/home-models-20261224/sd/seat/041.webp?v=ffdf845c3c96",
+        "assets/exploded/home-models-20261224/sd/seat/042.webp?v=146a86add266",
+        "assets/exploded/home-models-20261224/sd/seat/043.webp?v=6244bc39c118",
+        "assets/exploded/home-models-20261224/sd/seat/044.webp?v=2000144e5a67",
+        "assets/exploded/home-models-20261224/sd/seat/045.webp?v=dbfd88cf0d80",
+        "assets/exploded/home-models-20261224/sd/seat/046.webp?v=ec116030f191",
+        "assets/exploded/home-models-20261224/sd/seat/047.webp?v=01c36156778f",
+        "assets/exploded/home-models-20261224/sd/seat/048.webp?v=888e41135239",
+        "assets/exploded/home-models-20261224/sd/seat/049.webp?v=1fb5fd80b029",
+        "assets/exploded/home-models-20261224/sd/seat/050.webp?v=00d4dd20e0b8",
+        "assets/exploded/home-models-20261224/sd/seat/051.webp?v=e99b7241a105",
+        "assets/exploded/home-models-20261224/sd/seat/052.webp?v=5a24d0377b91",
+        "assets/exploded/home-models-20261224/sd/seat/053.webp?v=880a02ea4c9f",
+        "assets/exploded/home-models-20261224/sd/seat/054.webp?v=fcabfb4e0ebf",
+        "assets/exploded/home-models-20261224/sd/seat/055.webp?v=e45956e0a858",
+        "assets/exploded/home-models-20261224/sd/seat/056.webp?v=b95f5d63c020",
+        "assets/exploded/home-models-20261224/sd/seat/057.webp?v=3f80895811e6",
+        "assets/exploded/home-models-20261224/sd/seat/058.webp?v=581a762e0fbd",
+        "assets/exploded/home-models-20261224/sd/seat/059.webp?v=952315e6c353",
+        "assets/exploded/home-models-20261224/sd/seat/060.webp?v=eaf2062b565c",
+        "assets/exploded/home-models-20261224/sd/seat/061.webp?v=61c624f9668d",
+        "assets/exploded/home-models-20261224/sd/seat/062.webp?v=41f5bef5d631",
+        "assets/exploded/home-models-20261224/sd/seat/063.webp?v=aa3e850170f0",
+        "assets/exploded/home-models-20261224/sd/seat/064.webp?v=6a30f5601b2b",
+        "assets/exploded/home-models-20261224/sd/seat/065.webp?v=33e1c741dd38",
+        "assets/exploded/home-models-20261224/sd/seat/066.webp?v=baf36243b5dc",
+        "assets/exploded/home-models-20261224/sd/seat/067.webp?v=cc12697d2437",
+        "assets/exploded/home-models-20261224/sd/seat/068.webp?v=1c631c0a8c74",
+        "assets/exploded/home-models-20261224/sd/seat/069.webp?v=dd30f20569a1",
+        "assets/exploded/home-models-20261224/sd/seat/070.webp?v=72fa8c8fad26",
+        "assets/exploded/home-models-20261224/sd/seat/071.webp?v=d5b86049ccf6",
+        "assets/exploded/home-models-20261224/sd/seat/072.webp?v=7d810a094f63",
+        "assets/exploded/home-models-20261224/sd/seat/073.webp?v=ef1f55af18ca",
+        "assets/exploded/home-models-20261224/sd/seat/074.webp?v=cc725257e75a",
+        "assets/exploded/home-models-20261224/sd/seat/075.webp?v=3699e27ed241",
+        "assets/exploded/home-models-20261224/sd/seat/076.webp?v=ab1e84ea61dc",
+        "assets/exploded/home-models-20261224/sd/seat/077.webp?v=585e041f634a",
+        "assets/exploded/home-models-20261224/sd/seat/078.webp?v=7f912334ef0f",
+        "assets/exploded/home-models-20261224/sd/seat/079.webp?v=80a148cd9c74",
+        "assets/exploded/home-models-20261224/sd/seat/080.webp?v=d97f3b2da961",
+        "assets/exploded/home-models-20261224/sd/seat/081.webp?v=145e080a6acb",
+        "assets/exploded/home-models-20261224/sd/seat/082.webp?v=d13b67cd0932",
+        "assets/exploded/home-models-20261224/sd/seat/083.webp?v=a190b22ef4e1",
+        "assets/exploded/home-models-20261224/sd/seat/084.webp?v=1fba19219582",
+        "assets/exploded/home-models-20261224/sd/seat/085.webp?v=afa76615739b",
+        "assets/exploded/home-models-20261224/sd/seat/086.webp?v=76bc42f81c6b",
+        "assets/exploded/home-models-20261224/sd/seat/087.webp?v=8c3d5b38c7dc",
+        "assets/exploded/home-models-20261224/sd/seat/088.webp?v=d1269cc7c2aa",
+        "assets/exploded/home-models-20261224/sd/seat/089.webp?v=abca85b5c1a3",
+        "assets/exploded/home-models-20261224/sd/seat/090.webp?v=6ec604c5c127",
+        "assets/exploded/home-models-20261224/sd/seat/091.webp?v=2aca73f162a1",
+        "assets/exploded/home-models-20261224/sd/seat/092.webp?v=13ff6e8925ab",
+        "assets/exploded/home-models-20261224/sd/seat/093.webp?v=e56e3f687896",
+        "assets/exploded/home-models-20261224/sd/seat/094.webp?v=804a6ade47a4",
+        "assets/exploded/home-models-20261224/sd/seat/095.webp?v=7d9013742e90",
+        "assets/exploded/home-models-20261224/sd/seat/096.webp?v=d9375101926e",
+        "assets/exploded/home-models-20261224/sd/seat/097.webp?v=0de033be54a8",
+        "assets/exploded/home-models-20261224/sd/seat/098.webp?v=ad8496911cc2",
+        "assets/exploded/home-models-20261224/sd/seat/099.webp?v=77736cfeef39",
+        "assets/exploded/home-models-20261224/sd/seat/100.webp?v=2472aaee6af9",
+        "assets/exploded/home-models-20261224/sd/seat/101.webp?v=7b934df09c14",
+        "assets/exploded/home-models-20261224/sd/seat/102.webp?v=192fd0536622",
+        "assets/exploded/home-models-20261224/sd/seat/103.webp?v=0ecb15fcb6b7",
+        "assets/exploded/home-models-20261224/sd/seat/104.webp?v=defe1d581a9d",
+        "assets/exploded/home-models-20261224/sd/seat/105.webp?v=01a384208fc6",
+        "assets/exploded/home-models-20261224/sd/seat/106.webp?v=6476fda13558",
+        "assets/exploded/home-models-20261224/sd/seat/107.webp?v=84590f8d2851",
+        "assets/exploded/home-models-20261224/sd/seat/108.webp?v=4e908c843d26",
+        "assets/exploded/home-models-20261224/sd/seat/109.webp?v=7d9ef363cf08",
+        "assets/exploded/home-models-20261224/sd/seat/110.webp?v=39a0dc29a873",
+        "assets/exploded/home-models-20261224/sd/seat/111.webp?v=c8ba545f6198",
+        "assets/exploded/home-models-20261224/sd/seat/112.webp?v=0059fb6bc529",
+        "assets/exploded/home-models-20261224/sd/seat/113.webp?v=a0be47a6eb09",
+        "assets/exploded/home-models-20261224/sd/seat/114.webp?v=7518fad46a4c",
+        "assets/exploded/home-models-20261224/sd/seat/115.webp?v=11030c539484",
+        "assets/exploded/home-models-20261224/sd/seat/116.webp?v=034bcd0fc935",
+        "assets/exploded/home-models-20261224/sd/seat/117.webp?v=0d4eaab9c81b",
+        "assets/exploded/home-models-20261224/sd/seat/118.webp?v=e1660db5ecb4",
+        "assets/exploded/home-models-20261224/sd/seat/119.webp?v=69665b289597",
+        "assets/exploded/home-models-20261224/sd/seat/120.webp?v=c915484bc727",
+        "assets/exploded/home-models-20261224/sd/seat/121.webp?v=9e4bc5825144",
+        "assets/exploded/home-models-20261224/sd/seat/122.webp?v=32e33d11cd5f",
+        "assets/exploded/home-models-20261224/sd/seat/123.webp?v=51e3c9f38648",
+        "assets/exploded/home-models-20261224/sd/seat/124.webp?v=bd379f6d9e47",
+        "assets/exploded/home-models-20261224/sd/seat/125.webp?v=7c3b08c63ca1",
+        "assets/exploded/home-models-20261224/sd/seat/126.webp?v=a963b19b6da3",
+        "assets/exploded/home-models-20261224/sd/seat/127.webp?v=7dfd32ee6e58",
+        "assets/exploded/home-models-20261224/sd/seat/128.webp?v=07adc3fa2329",
+        "assets/exploded/home-models-20261224/sd/seat/129.webp?v=090ac0278a1b",
+        "assets/exploded/home-models-20261224/sd/seat/130.webp?v=67a27a84916a",
+        "assets/exploded/home-models-20261224/sd/seat/131.webp?v=b1b92cae3657",
+        "assets/exploded/home-models-20261224/sd/seat/132.webp?v=bab732a61486",
+        "assets/exploded/home-models-20261224/sd/seat/133.webp?v=50b9b8cb2bfd",
+        "assets/exploded/home-models-20261224/sd/seat/134.webp?v=b28d996150de",
+        "assets/exploded/home-models-20261224/sd/seat/135.webp?v=d1ee63416ab1",
+        "assets/exploded/home-models-20261224/sd/seat/136.webp?v=868cd1ef6ea2",
+        "assets/exploded/home-models-20261224/sd/seat/137.webp?v=c2bc4bb123bf",
+        "assets/exploded/home-models-20261224/sd/seat/138.webp?v=197a69ac5375",
+        "assets/exploded/home-models-20261224/sd/seat/139.webp?v=bfbfa43c0b79",
+        "assets/exploded/home-models-20261224/sd/seat/140.webp?v=1805f4574385",
+        "assets/exploded/home-models-20261224/sd/seat/141.webp?v=f5b53908289a",
+        "assets/exploded/home-models-20261224/sd/seat/142.webp?v=db6245147cf7",
+        "assets/exploded/home-models-20261224/sd/seat/143.webp?v=27bd46f43a6f",
+        "assets/exploded/home-models-20261224/sd/seat/144.webp?v=7fdda618c231",
+        "assets/exploded/home-models-20261224/sd/seat/145.webp?v=96d817a26b81",
+        "assets/exploded/home-models-20261224/sd/seat/146.webp?v=fa737f2770e5",
+        "assets/exploded/home-models-20261224/sd/seat/147.webp?v=37dab9293ed4",
+        "assets/exploded/home-models-20261224/sd/seat/148.webp?v=37dab9293ed4",
+        "assets/exploded/home-models-20261224/sd/seat/149.webp?v=37dab9293ed4"
+      ],
+      "provenance": "assets/exploded/home-models-20261224/sd/seat/provenance.json",
+      "bytes": 983184,
+      "chunks": [
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/000.bin?v=a3638d35b7b4",
+          "bytes": 43996,
+          "frames": [
+            {
+              "index": 0,
+              "offset": 0,
+              "length": 10992
+            },
+            {
+              "index": 1,
+              "offset": 10992,
+              "length": 10996
+            },
+            {
+              "index": 2,
+              "offset": 21988,
+              "length": 11014
+            },
+            {
+              "index": 3,
+              "offset": 33002,
+              "length": 10994
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/001.bin?v=bfda506582e2",
+          "bytes": 162538,
+          "frames": [
+            {
+              "index": 4,
+              "offset": 0,
+              "length": 10884
+            },
+            {
+              "index": 5,
+              "offset": 10884,
+              "length": 10942
+            },
+            {
+              "index": 6,
+              "offset": 21826,
+              "length": 10984
+            },
+            {
+              "index": 7,
+              "offset": 32810,
+              "length": 11002
+            },
+            {
+              "index": 8,
+              "offset": 43812,
+              "length": 10932
+            },
+            {
+              "index": 9,
+              "offset": 54744,
+              "length": 10844
+            },
+            {
+              "index": 10,
+              "offset": 65588,
+              "length": 10686
+            },
+            {
+              "index": 11,
+              "offset": 76274,
+              "length": 10654
+            },
+            {
+              "index": 12,
+              "offset": 86928,
+              "length": 10384
+            },
+            {
+              "index": 13,
+              "offset": 97312,
+              "length": 10256
+            },
+            {
+              "index": 14,
+              "offset": 107568,
+              "length": 10038
+            },
+            {
+              "index": 15,
+              "offset": 117606,
+              "length": 9766
+            },
+            {
+              "index": 16,
+              "offset": 127372,
+              "length": 9378
+            },
+            {
+              "index": 17,
+              "offset": 136750,
+              "length": 9066
+            },
+            {
+              "index": 18,
+              "offset": 145816,
+              "length": 8588
+            },
+            {
+              "index": 19,
+              "offset": 154404,
+              "length": 8134
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/002.bin?v=552442526afa",
+          "bytes": 115188,
+          "frames": [
+            {
+              "index": 20,
+              "offset": 0,
+              "length": 7760
+            },
+            {
+              "index": 21,
+              "offset": 7760,
+              "length": 7492
+            },
+            {
+              "index": 22,
+              "offset": 15252,
+              "length": 7370
+            },
+            {
+              "index": 23,
+              "offset": 22622,
+              "length": 7298
+            },
+            {
+              "index": 24,
+              "offset": 29920,
+              "length": 7206
+            },
+            {
+              "index": 25,
+              "offset": 37126,
+              "length": 7142
+            },
+            {
+              "index": 26,
+              "offset": 44268,
+              "length": 7138
+            },
+            {
+              "index": 27,
+              "offset": 51406,
+              "length": 7076
+            },
+            {
+              "index": 28,
+              "offset": 58482,
+              "length": 7058
+            },
+            {
+              "index": 29,
+              "offset": 65540,
+              "length": 7020
+            },
+            {
+              "index": 30,
+              "offset": 72560,
+              "length": 7024
+            },
+            {
+              "index": 31,
+              "offset": 79584,
+              "length": 7126
+            },
+            {
+              "index": 32,
+              "offset": 86710,
+              "length": 7104
+            },
+            {
+              "index": 33,
+              "offset": 93814,
+              "length": 7154
+            },
+            {
+              "index": 34,
+              "offset": 100968,
+              "length": 6976
+            },
+            {
+              "index": 35,
+              "offset": 107944,
+              "length": 7244
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/003.bin?v=ea27153a7476",
+          "bytes": 109624,
+          "frames": [
+            {
+              "index": 36,
+              "offset": 0,
+              "length": 6846
+            },
+            {
+              "index": 37,
+              "offset": 6846,
+              "length": 7056
+            },
+            {
+              "index": 38,
+              "offset": 13902,
+              "length": 6796
+            },
+            {
+              "index": 39,
+              "offset": 20698,
+              "length": 6754
+            },
+            {
+              "index": 40,
+              "offset": 27452,
+              "length": 6884
+            },
+            {
+              "index": 41,
+              "offset": 34336,
+              "length": 6890
+            },
+            {
+              "index": 42,
+              "offset": 41226,
+              "length": 6894
+            },
+            {
+              "index": 43,
+              "offset": 48120,
+              "length": 7028
+            },
+            {
+              "index": 44,
+              "offset": 55148,
+              "length": 6822
+            },
+            {
+              "index": 45,
+              "offset": 61970,
+              "length": 6788
+            },
+            {
+              "index": 46,
+              "offset": 68758,
+              "length": 6768
+            },
+            {
+              "index": 47,
+              "offset": 75526,
+              "length": 6764
+            },
+            {
+              "index": 48,
+              "offset": 82290,
+              "length": 6774
+            },
+            {
+              "index": 49,
+              "offset": 89064,
+              "length": 6816
+            },
+            {
+              "index": 50,
+              "offset": 95880,
+              "length": 6868
+            },
+            {
+              "index": 51,
+              "offset": 102748,
+              "length": 6876
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/004.bin?v=99aa2e5f1407",
+          "bytes": 111198,
+          "frames": [
+            {
+              "index": 52,
+              "offset": 0,
+              "length": 6890
+            },
+            {
+              "index": 53,
+              "offset": 6890,
+              "length": 6988
+            },
+            {
+              "index": 54,
+              "offset": 13878,
+              "length": 6974
+            },
+            {
+              "index": 55,
+              "offset": 20852,
+              "length": 6984
+            },
+            {
+              "index": 56,
+              "offset": 27836,
+              "length": 7142
+            },
+            {
+              "index": 57,
+              "offset": 34978,
+              "length": 6978
+            },
+            {
+              "index": 58,
+              "offset": 41956,
+              "length": 6906
+            },
+            {
+              "index": 59,
+              "offset": 48862,
+              "length": 6880
+            },
+            {
+              "index": 60,
+              "offset": 55742,
+              "length": 6894
+            },
+            {
+              "index": 61,
+              "offset": 62636,
+              "length": 6866
+            },
+            {
+              "index": 62,
+              "offset": 69502,
+              "length": 6892
+            },
+            {
+              "index": 63,
+              "offset": 76394,
+              "length": 6906
+            },
+            {
+              "index": 64,
+              "offset": 83300,
+              "length": 6926
+            },
+            {
+              "index": 65,
+              "offset": 90226,
+              "length": 6940
+            },
+            {
+              "index": 66,
+              "offset": 97166,
+              "length": 6966
+            },
+            {
+              "index": 67,
+              "offset": 104132,
+              "length": 7066
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/005.bin?v=9fc69d09d499",
+          "bytes": 108024,
+          "frames": [
+            {
+              "index": 68,
+              "offset": 0,
+              "length": 7146
+            },
+            {
+              "index": 69,
+              "offset": 7146,
+              "length": 7132
+            },
+            {
+              "index": 70,
+              "offset": 14278,
+              "length": 7048
+            },
+            {
+              "index": 71,
+              "offset": 21326,
+              "length": 6808
+            },
+            {
+              "index": 72,
+              "offset": 28134,
+              "length": 6762
+            },
+            {
+              "index": 73,
+              "offset": 34896,
+              "length": 6634
+            },
+            {
+              "index": 74,
+              "offset": 41530,
+              "length": 6686
+            },
+            {
+              "index": 75,
+              "offset": 48216,
+              "length": 6730
+            },
+            {
+              "index": 76,
+              "offset": 54946,
+              "length": 6748
+            },
+            {
+              "index": 77,
+              "offset": 61694,
+              "length": 6692
+            },
+            {
+              "index": 78,
+              "offset": 68386,
+              "length": 6702
+            },
+            {
+              "index": 79,
+              "offset": 75088,
+              "length": 6608
+            },
+            {
+              "index": 80,
+              "offset": 81696,
+              "length": 6668
+            },
+            {
+              "index": 81,
+              "offset": 88364,
+              "length": 6574
+            },
+            {
+              "index": 82,
+              "offset": 94938,
+              "length": 6576
+            },
+            {
+              "index": 83,
+              "offset": 101514,
+              "length": 6510
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/006.bin?v=f804cbb8cccb",
+          "bytes": 97302,
+          "frames": [
+            {
+              "index": 84,
+              "offset": 0,
+              "length": 6460
+            },
+            {
+              "index": 85,
+              "offset": 6460,
+              "length": 6282
+            },
+            {
+              "index": 86,
+              "offset": 12742,
+              "length": 6318
+            },
+            {
+              "index": 87,
+              "offset": 19060,
+              "length": 6314
+            },
+            {
+              "index": 88,
+              "offset": 25374,
+              "length": 6186
+            },
+            {
+              "index": 89,
+              "offset": 31560,
+              "length": 6126
+            },
+            {
+              "index": 90,
+              "offset": 37686,
+              "length": 6176
+            },
+            {
+              "index": 91,
+              "offset": 43862,
+              "length": 6124
+            },
+            {
+              "index": 92,
+              "offset": 49986,
+              "length": 6130
+            },
+            {
+              "index": 93,
+              "offset": 56116,
+              "length": 6112
+            },
+            {
+              "index": 94,
+              "offset": 62228,
+              "length": 6038
+            },
+            {
+              "index": 95,
+              "offset": 68266,
+              "length": 5898
+            },
+            {
+              "index": 96,
+              "offset": 74164,
+              "length": 5918
+            },
+            {
+              "index": 97,
+              "offset": 80082,
+              "length": 5766
+            },
+            {
+              "index": 98,
+              "offset": 85848,
+              "length": 5702
+            },
+            {
+              "index": 99,
+              "offset": 91550,
+              "length": 5752
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/007.bin?v=2a26ea3f8792",
+          "bytes": 81494,
+          "frames": [
+            {
+              "index": 100,
+              "offset": 0,
+              "length": 5666
+            },
+            {
+              "index": 101,
+              "offset": 5666,
+              "length": 5506
+            },
+            {
+              "index": 102,
+              "offset": 11172,
+              "length": 5466
+            },
+            {
+              "index": 103,
+              "offset": 16638,
+              "length": 5294
+            },
+            {
+              "index": 104,
+              "offset": 21932,
+              "length": 5180
+            },
+            {
+              "index": 105,
+              "offset": 27112,
+              "length": 5138
+            },
+            {
+              "index": 106,
+              "offset": 32250,
+              "length": 5112
+            },
+            {
+              "index": 107,
+              "offset": 37362,
+              "length": 5078
+            },
+            {
+              "index": 108,
+              "offset": 42440,
+              "length": 5028
+            },
+            {
+              "index": 109,
+              "offset": 47468,
+              "length": 4980
+            },
+            {
+              "index": 110,
+              "offset": 52448,
+              "length": 4890
+            },
+            {
+              "index": 111,
+              "offset": 57338,
+              "length": 4876
+            },
+            {
+              "index": 112,
+              "offset": 62214,
+              "length": 4870
+            },
+            {
+              "index": 113,
+              "offset": 67084,
+              "length": 4822
+            },
+            {
+              "index": 114,
+              "offset": 71906,
+              "length": 4808
+            },
+            {
+              "index": 115,
+              "offset": 76714,
+              "length": 4780
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/008.bin?v=015cf40beec4",
+          "bytes": 74200,
+          "frames": [
+            {
+              "index": 116,
+              "offset": 0,
+              "length": 4760
+            },
+            {
+              "index": 117,
+              "offset": 4760,
+              "length": 4752
+            },
+            {
+              "index": 118,
+              "offset": 9512,
+              "length": 4740
+            },
+            {
+              "index": 119,
+              "offset": 14252,
+              "length": 4746
+            },
+            {
+              "index": 120,
+              "offset": 18998,
+              "length": 4682
+            },
+            {
+              "index": 121,
+              "offset": 23680,
+              "length": 4680
+            },
+            {
+              "index": 122,
+              "offset": 28360,
+              "length": 4664
+            },
+            {
+              "index": 123,
+              "offset": 33024,
+              "length": 4642
+            },
+            {
+              "index": 124,
+              "offset": 37666,
+              "length": 4624
+            },
+            {
+              "index": 125,
+              "offset": 42290,
+              "length": 4614
+            },
+            {
+              "index": 126,
+              "offset": 46904,
+              "length": 4600
+            },
+            {
+              "index": 127,
+              "offset": 51504,
+              "length": 4574
+            },
+            {
+              "index": 128,
+              "offset": 56078,
+              "length": 4566
+            },
+            {
+              "index": 129,
+              "offset": 60644,
+              "length": 4548
+            },
+            {
+              "index": 130,
+              "offset": 65192,
+              "length": 4526
+            },
+            {
+              "index": 131,
+              "offset": 69718,
+              "length": 4482
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/009.bin?v=ecce35316cd4",
+          "bytes": 70832,
+          "frames": [
+            {
+              "index": 132,
+              "offset": 0,
+              "length": 4482
+            },
+            {
+              "index": 133,
+              "offset": 4482,
+              "length": 4470
+            },
+            {
+              "index": 134,
+              "offset": 8952,
+              "length": 4436
+            },
+            {
+              "index": 135,
+              "offset": 13388,
+              "length": 4436
+            },
+            {
+              "index": 136,
+              "offset": 17824,
+              "length": 4448
+            },
+            {
+              "index": 137,
+              "offset": 22272,
+              "length": 4444
+            },
+            {
+              "index": 138,
+              "offset": 26716,
+              "length": 4418
+            },
+            {
+              "index": 139,
+              "offset": 31134,
+              "length": 4422
+            },
+            {
+              "index": 140,
+              "offset": 35556,
+              "length": 4398
+            },
+            {
+              "index": 141,
+              "offset": 39954,
+              "length": 4436
+            },
+            {
+              "index": 142,
+              "offset": 44390,
+              "length": 4438
+            },
+            {
+              "index": 143,
+              "offset": 48828,
+              "length": 4414
+            },
+            {
+              "index": 144,
+              "offset": 53242,
+              "length": 4414
+            },
+            {
+              "index": 145,
+              "offset": 57656,
+              "length": 4388
+            },
+            {
+              "index": 146,
+              "offset": 62044,
+              "length": 4394
+            },
+            {
+              "index": 147,
+              "offset": 66438,
+              "length": 4394
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/seat/010.bin?v=a80a4e34f1cd",
+          "bytes": 8788,
+          "frames": [
+            {
+              "index": 148,
+              "offset": 0,
+              "length": 4394
+            },
+            {
+              "index": 149,
+              "offset": 4394,
+              "length": 4394
+            }
+          ]
+        }
+      ],
+      "chunkVersion": 1,
+      "chunkBytes": 983184,
+      "fps": 60
+    },
+    "what": "Edging, strips, screws and the frame’s pieces come off the seat; then its sides open and its back lies down, and it is the flat sheet it was folded from. The pan stays where it is.",
+    "motionSha256": "4c774e951565ca294b0421042191c0e93439f94c09926da7a09e8e73fde98547",
+    "union": [
+      0.2687,
+      0.1593,
+      0.8,
+      0.8431
+    ],
+    "zero": "the cover, byte for byte",
+    "motion": {
+      "largestChange": 0.995,
+      "atFrame": 95,
+      "first": 0.1266,
+      "last": 0,
+      "jumps": []
+    },
+    "windows": {
+      "wide": {
+        "published": {
+          "zoom": 1.18,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 1.26,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "gapWithPublished": 0.0635,
+        "gap": 0.0635,
+        "size": {
+          "publishedCover": 0.479,
+          "newCover": 0.478,
+          "newWholePass": 0.581
+        }
+      },
+      "phone": {
+        "published": {
+          "zoom": 1.69,
+          "cx": 0.534,
+          "cy": 0.515
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 1.71,
+          "cx": 0.534,
+          "cy": 0.501
+        },
+        "gapWithPublished": 0.0505,
+        "gap": 0.0505,
+        "size": {
+          "publishedCover": 0.686,
+          "newCover": 0.685,
+          "newWholePass": 0.832
+        }
+      }
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -8.406200408935545,
+        7.022267341613769,
+        6.0778002738952654
+      ],
+      "target": [
+        -0.01738739013671875,
+        0.9636826515197754,
+        0.01921510696411155
+      ],
+      "up": [
+        0.4096032329563161,
+        0.8629675995101193,
+        -0.29582446441678195
+      ],
+      "zoom": 1,
+      "frameWidth": 7.339161852261411,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/seat-mk7-20261224/geometry.1133c02b88627ef2.bin.gz": "4198e2966d88",
+      "assets/studio-motion/seat-mk7-20261224/initial-motion.04f8c20e12f2fe89.bin.gz": "81ba53dbc3d5",
+      "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json": "dddf7f8aa4e1",
+      "project-model-tour-seat-fold-20261224.js": "ae179eb63bb2",
+      "seat-sheet-20261224.js": "7c835924385f",
+      "studio-finishes-20261223.js": "73087f1d15c5",
+      "studio-finishes-seat-20261224.js": "5b05477c4a78",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "13567af037bc",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0",
+      "tools/seat-mk7-20261224/harness.mjs": "c011648cf293",
+      "tools/seat-mk7-20261224/parts.mjs": "db26d701fd21",
+      "tools/seat-mk7-20261224/soft.mjs": "17d2588e7961",
+      "tools/seat-mk7-20261224/solids.mjs": "66dd89f3aa66"
+    },
+    "manifestSha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb",
+    "placed": [
+      "assets/exploded/home-models-20261224/sd/seat/",
+      "assets/exploded/home-models-20261224/sd/chunks/seat/"
+    ]
+  },
+  "lines": {
+    "row": [
+      "ced28d00403e",
+      "0e58725366c0",
+      0.302,
+      0.698,
+      0.381,
+      0.63,
+      "assets/editorial/lines-20261224/"
+    ],
+    "fit": {
+      "linePixels": 14633,
+      "meanDistanceToCoverEdgePx": 0.075,
+      "medianDistanceToCoverEdgePx": 0,
+      "p90DistanceToCoverEdgePx": 0,
+      "shareWithin1PxOfCoverEdge": 0.9776,
+      "shareWithin2PxOfCoverEdge": 0.9893,
+      "silhouetteLinePixels": 6467,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.503,
+      "maskIoUWithCoverNonWhite": 0.9877,
+      "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
+    },
+    "bytes": [
+      20012,
+      10390
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -8.406200408935545,
+        7.022267341613769,
+        6.0778002738952654
+      ],
+      "target": [
+        -0.01738739013671875,
+        0.9636826515197754,
+        0.01921510696411155
+      ],
+      "up": [
+        0.4096032329563161,
+        0.8629675995101193,
+        -0.29582446441678195
+      ],
+      "zoom": 1,
+      "frameWidth": 7.339161852261411,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/seat-mk7-20261224/geometry.1133c02b88627ef2.bin.gz": "4198e2966d88",
+      "assets/studio-motion/seat-mk7-20261224/initial-motion.04f8c20e12f2fe89.bin.gz": "81ba53dbc3d5",
+      "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json": "dddf7f8aa4e1",
+      "assets/studio-motion/seat-mk7-20261224/motion.c5aacb0ad8b40039.bin.gz": "93b326989c39",
+      "studio-finishes-20261223.js": "73087f1d15c5",
+      "studio-finishes-seat-20261224.js": "5b05477c4a78",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "13567af037bc",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb",
+    "placed": [
+      "assets/editorial/lines-20261224/seat.webp",
+      "assets/editorial/lines-20261224/seat-600.webp"
+    ]
+  },
+  "arrival": {
+    "row": [
+      "21a124c17a",
+      1,
+      "20261224-seat"
+    ],
+    "why": "One folded sheet: drawn top to bottom, then built.",
+    "loose": [],
+    "bytes": {
+      "900": 17060,
+      "1800": 23370
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -8.406200408935545,
+        7.022267341613769,
+        6.0778002738952654
+      ],
+      "target": [
+        -0.01738739013671875,
+        0.9636826515197754,
+        0.01921510696411155
+      ],
+      "up": [
+        0.4096032329563161,
+        0.8629675995101193,
+        -0.29582446441678195
+      ],
+      "zoom": 1,
+      "frameWidth": 7.339161852261411,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/seat-mk7-20261224/geometry.1133c02b88627ef2.bin.gz": "4198e2966d88",
+      "assets/studio-motion/seat-mk7-20261224/initial-motion.04f8c20e12f2fe89.bin.gz": "81ba53dbc3d5",
+      "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json": "dddf7f8aa4e1",
+      "assets/studio-motion/seat-mk7-20261224/motion.c5aacb0ad8b40039.bin.gz": "93b326989c39",
+      "studio-finishes-20261223.js": "73087f1d15c5",
+      "studio-finishes-seat-20261224.js": "5b05477c4a78",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "13567af037bc",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb",
+    "placed": []
+  },
+  "exhibit": {
+    "entry": {
+      "url": "models/room-current/seat.ad2622552b67c021.glb.gz",
+      "sha256": "ad2622552b67c0211a2bd90549dd16cda5b1cf298748555b3d1640e0451563ed",
+      "bytes": 122501,
+      "glbBytes": 289172,
+      "compression": "gzip",
+      "triangles": 9328,
+      "bounds": {
+        "min": [
+          -1.45465087890625,
+          0,
+          -1.0745849609375
+        ],
+        "max": [
+          1.45465087890625,
+          2.026611328125,
+          1.0745849609375
+        ]
+      },
+      "frontYaw": 0.9453114442836704,
+      "source": {
+        "manifest": "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json",
+        "manifestSha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb",
+        "geometrySha256": "1133c02b88627ef28e745f805e65084b9748d47e197a30cf0c11ade82fe34325",
+        "initialMotionSha256": "04f8c20e12f2fe89165b2c12b44b533a0a3ed1a15cd055b7be1650a3cf8f7c40"
+      }
+    },
+    "published": {
+      "bytes": 124020,
+      "triangles": 9432
+    },
+    "meshes": 6,
+    "sourceTriangles": 11554,
+    "plainFinishes": [
+      "Aluminium sheet",
+      "Aluminium cut edge",
+      "Aluminium bead",
+      "Edging, black rubber",
+      "Hook-and-loop tape",
+      "Pad, black leather-like cloth",
+      "Belt, blue webbing",
+      "Belt patch, black",
+      "Belt pad, black webbing",
+      "Latch plate, bright steel",
+      "Buckle, black",
+      "Adjuster, black steel",
+      "Screw, inside its socket",
+      "Washer, worn zinc",
+      "Frame, black paint",
+      "Zinc-plated steel"
+    ],
+    "leftOut": 18,
+    "together": [
+      {
+        "parts": [
+          "Seat sheet",
+          "Seat cut edges"
+        ],
+        "triangles": 59584,
+        "kept": 4826,
+        "error": 0.00062
+      },
+      {
+        "parts": [
+          "Hip bead, left"
+        ],
+        "triangles": 11228,
+        "kept": 116,
+        "error": 0.00938
+      },
+      {
+        "parts": [
+          "Hip bead, right"
+        ],
+        "triangles": 11228,
+        "kept": 116,
+        "error": 0.00892
+      },
+      {
+        "parts": [
+          "Edging, head tab"
+        ],
+        "triangles": 5296,
+        "kept": 116,
+        "error": 0.00802
+      },
+      {
+        "parts": [
+          "Edging, arch outside, left"
+        ],
+        "triangles": 2396,
+        "kept": 106,
+        "error": 0.00727
+      },
+      {
+        "parts": [
+          "Edging, arch outside, right"
+        ],
+        "triangles": 2396,
+        "kept": 106,
+        "error": 0.00698
+      },
+      {
+        "parts": [
+          "Edging, hip curve, left"
+        ],
+        "triangles": 2196,
+        "kept": 98,
+        "error": 0.01173
+      },
+      {
+        "parts": [
+          "Edging, hip curve, right"
+        ],
+        "triangles": 2196,
+        "kept": 98,
+        "error": 0.01094
+      },
+      {
+        "parts": [
+          "Edging, ear lower edge, left"
+        ],
+        "triangles": 2746,
+        "kept": 108,
+        "error": 0.00839
+      },
+      {
+        "parts": [
+          "Edging, ear lower edge, right"
+        ],
+        "triangles": 2746,
+        "kept": 108,
+        "error": 0.00816
+      },
+      {
+        "parts": [
+          "Edging, ear outside, left"
+        ],
+        "triangles": 2396,
+        "kept": 106,
+        "error": 0.00611
+      },
+      {
+        "parts": [
+          "Edging, ear outside, right"
+        ],
+        "triangles": 2396,
+        "kept": 106,
+        "error": 0.00584
+      },
+      {
+        "parts": [
+          "Edging, hip and arch lip, left"
+        ],
+        "triangles": 1096,
+        "kept": 98,
+        "error": 0.00918
+      },
+      {
+        "parts": [
+          "Edging, hip and arch lip, right"
+        ],
+        "triangles": 1096,
+        "kept": 98,
+        "error": 0.00867
+      },
+      {
+        "parts": [
+          "Edging, hip and arch lip, over the joint, left"
+        ],
+        "triangles": 946,
+        "kept": 84,
+        "error": 0.00204
+      },
+      {
+        "parts": [
+          "Edging, hip and arch lip, over the joint, right"
+        ],
+        "triangles": 946,
+        "kept": 84,
+        "error": 0.00226
+      },
+      {
+        "parts": [
+          "Edging, arch inside, over the joint, left"
+        ],
+        "triangles": 3646,
+        "kept": 102,
+        "error": 0.00915
+      },
+      {
+        "parts": [
+          "Edging, arch inside, over the joint, right"
+        ],
+        "triangles": 3646,
+        "kept": 102,
+        "error": 0.0102
+      },
+      {
+        "parts": [
+          "Edging, belt opening left 1"
+        ],
+        "triangles": 4396,
+        "kept": 104,
+        "error": 0.01576
+      },
+      {
+        "parts": [
+          "Edging, belt opening left 2"
+        ],
+        "triangles": 3296,
+        "kept": 78,
+        "error": 0.01443
+      },
+      {
+        "parts": [
+          "Edging, belt opening left 3"
+        ],
+        "triangles": 3224,
+        "kept": 114,
+        "error": 0.01754
+      },
+      {
+        "parts": [
+          "Edging, belt opening left 4"
+        ],
+        "triangles": 2850,
+        "kept": 78,
+        "error": 0.01945
+      },
+      {
+        "parts": [
+          "Edging, belt opening right 1"
+        ],
+        "triangles": 3224,
+        "kept": 104,
+        "error": 0.01919
+      },
+      {
+        "parts": [
+          "Edging, belt opening right 2"
+        ],
+        "triangles": 3296,
+        "kept": 78,
+        "error": 0.01261
+      },
+      {
+        "parts": [
+          "Edging, belt opening right 3"
+        ],
+        "triangles": 4396,
+        "kept": 104,
+        "error": 0.01429
+      },
+      {
+        "parts": [
+          "Edging, belt opening right 4"
+        ],
+        "triangles": 2850,
+        "kept": 78,
+        "error": 0.0198
+      },
+      {
+        "parts": [
+          "Hook-and-loop, back, across",
+          "Hook-and-loop, pan, front",
+          "Hook-and-loop, back, long, left",
+          "Hook-and-loop, back, long, right",
+          "Hook-and-loop, back, low, left",
+          "Hook-and-loop, back, low, right",
+          "Hook-and-loop, pan, slanting, left",
+          "Hook-and-loop, pan, slanting, right",
+          "Hook-and-loop, wing, long, left",
+          "Hook-and-loop, wing, long, right",
+          "Hook-and-loop, wing, short, left",
+          "Hook-and-loop, wing, short, right",
+          "Hook-and-loop, ear, left",
+          "Hook-and-loop, ear, right"
+        ],
+        "triangles": 1456,
+        "kept": 290,
+        "error": 0.00032
+      }
+    ],
+    "heaviest": [
+      [
+        "Seat sheet",
+        3145
+      ],
+      [
+        "Seat cut edges",
+        1681
+      ],
+      [
+        "Round plate",
+        122
+      ],
+      [
+        "Hip bead, left",
+        116
+      ],
+      [
+        "Hip bead, right",
+        116
+      ],
+      [
+        "Edging, head tab",
+        116
+      ],
+      [
+        "Edging, belt opening left 3",
+        114
+      ],
+      [
+        "Edging, ear lower edge, left",
+        108
+      ],
+      [
+        "Edging, ear lower edge, right",
+        108
+      ],
+      [
+        "Edging, arch outside, left",
+        106
+      ],
+      [
+        "Edging, arch outside, right",
+        106
+      ],
+      [
+        "Edging, ear outside, left",
+        106
+      ]
+    ],
+    "manifestSha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb",
+    "placed": [
+      "models/room-current/seat.ad2622552b67c021.glb.gz"
+    ]
+  }
+}

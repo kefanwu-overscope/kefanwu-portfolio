@@ -1,0 +1,62 @@
+{
+  "package": {"branch": "aura-tour", "commit": "8489243f", "manifest": "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json"},
+  "published": {"cover": "assets/editorial/aura-20261223/aura-wide-", "arrival": "assets/detail-drawing-20261224-aura/aura.83dfb8c97b/"},
+  "arrival": {
+    "why": "From the ground up: the wheel on its axle, the housing over it, the motor with its chain, then the steering: the 80-tooth sprocket with its bearing, the chain, the stepper and the idlers.",
+    "steps": [["group:wheel", "group:wheel_studs", "group:wheel_nuts", "group:axle", "group:axle_bearings", "group:drive_sprocket"], ["group:housing", "group:encoder", "group:encoder_coupling"], ["group:motor_mount", "group:drive_motor", "group:motor_sprocket", "group:slot_bolts", "group:drive_chain"], ["group:steering_sprocket", "group:turntable", "group:top_mount"], ["group:steering_chain", "group:idlers", "group:stepper_sprocket", "group:stepper"]]
+  },
+  "windows": {"phone": {"zoom": 1.34, "cx": 0.517, "cy": 0.5}},
+  "exhibit": {
+    "maxError": 0.05,
+    "leaveOut": ["name:Housing beads, motor side", "name:Housing beads, outer side", "name:Housing beads, cross bar", "name:Base screws", "name:Turntable screw nuts", "name:Collar set screw", "name:Sprocket spacer", "name:Sprocket bolts", "name:Hub disc", "name:Hub set screw", "name:Hub bearing shields", "name:Wheel studs", "name:Wheel nuts", "name:Axle bearing seal, outer", "name:Axle bearing, motor side", "name:Axle bearing seal, motor side", "name:Printed sleeve", "name:Sleeve screw", "name:Flange coupling", "name:Flange coupling screws", "name:Encoder shaft", "name:Encoder face", "name:Encoder face, hole floors", "name:Encoder cradle", "name:Cradle screws", "name:Motor mount beads", "name:Mount bolts", "name:Drive chain pin ends", "name:Steering chain pin ends", "name:Stepper cover screws", "name:Stepper cover screw recesses", "name:Stepper screws", "name:Idler bearing seals"],
+    "parts": [
+      [["name:Housing side, motor side"], 0.094],
+      [["name:Housing side, outer"], 0.226],
+      [["name:Housing base with its ear"], 0.155],
+      [["name:Housing cross bar"], 0.652],
+      [["name:80-tooth steering sprocket"], 0.05],
+      [["name:Lower spacer"], 0.082],
+      [["name:Upper spacer"], 0.091],
+      [["name:Turntable screws"], 0.045],
+      [["name:Turntable bearing, outer ring"], 0.182],
+      [["name:Turntable bearing, inner ring"], 0.186],
+      [["name:Top mount"], 0.236],
+      [["name:Axle"], 0.294],
+      [["name:16-tooth wheel sprocket"], 0.064],
+      [["name:Tyre"], 0.072],
+      [["name:Axle bearing, outer"], 0.051],
+      [["name:Encoder body"], 0.152],
+      [["name:Slotted motor plate"], 0.246],
+      [["name:Motor mount side plate"], 0.158],
+      [["name:Motor mount gusset"], 0.385],
+      [["name:Mount bolt nuts"], 0.06],
+      [["name:Motor can"], 1],
+      [["name:Motor end cap"], 0.117],
+      [["name:Gear case"], 0.104],
+      [["name:Gear case screws"], 0.057],
+      [["name:Motor foot"], 0.103],
+      [["name:Motor shaft"], 0.167],
+      [["name:9-tooth motor sprocket"], 0.156],
+      [["name:Slot bolts"], 0.032],
+      [["name:Slot bolt nuts"], 0.045],
+      [["name:Stepper laminations"], 0.105],
+      [["name:Stepper end plates"], 0.077],
+      [["name:Stepper cover"], 0.319],
+      [["name:Stepper shaft"], 0.375],
+      [["name:18-tooth stepper sprocket"], 0.112],
+      [["name:Blue stepper bracket"], 0.179],
+      [["name:Bracket inserts"], 0.045],
+      [["name:Idler rollers"], 0.089],
+      [["name:Idler bearing races"], 0.043],
+      [["name:Near idler post"], 0.188],
+      [["name:Far idler spacer"], 0.223],
+      [["name:Far idler foot"], 0.156]
+    ],
+    "together": [
+      [["name:Axle collar"], 0.0964, 0.02],
+      [["name:Dish hub"], 0.0173, 0.02],
+      [["name:Drive chain links"], 0.044, 0.02],
+      [["name:Steering chain links"], 0.0341, 0.02]
+    ]
+  }
+}

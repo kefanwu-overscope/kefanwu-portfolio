@@ -93,7 +93,7 @@ async function ready(page) {
   await page.waitForFunction(() => window.__heroDraw && window.__heroDraw.state === "done", null, { timeout: 15000 });
   await page.waitForFunction(() => {
     const qa = window.__cardDraw;
-    return qa && qa.enabled && Object.values(qa.cards).filter((c) => c.phase === "primed").length === 15;
+    return qa && qa.enabled && Object.values(qa.cards).filter((c) => c.phase === "primed").length === 16;
   }, null, { timeout: 15000 });
 }
 const stopKeyTop = (page, key, at = 0.3) => page.evaluate(([k, f]) => {
@@ -184,7 +184,7 @@ test("a fast scroll no longer loses a card's drawing", { skip: !chromium && "Pla
       const { readable, s } = await assertStopDraws(page, "wheel 3000");
       assert.ok(readable.length >= 3, `a row at the stop (${readable})`);
       // The rows the scroll went past waited in pencil: none of them drew while it was fast.
-      const passed = ["steering", "vineRobot", "brakeSim", "scanner", "javelin", "materialTest"];
+      const passed = ["steering", "vineRobot", "brakeSim", "jacket", "scanner", "javelin"];
       for (const k of passed) {
         assert.ok(s.cards[k].frames["primed>pencil"] > 0, `${k} showed its pencil on the way (${JSON.stringify(s.cards[k].frames)})`);
         assert.equal(s.cards[k].phase, "primed", `${k} still waits for its turn (${s.cards[k].phase}:${s.cards[k].why})`);
@@ -299,7 +299,7 @@ test("a fast scroll no longer loses a card's drawing", { skip: !chromium && "Pla
       await sleep(2000);
       const s = await state(page);
       const done = Object.entries(s.cards).filter(([, c]) => drew(c));
-      assert.equal(done.length, 15, line(s));
+      assert.equal(done.length, 16, line(s));
       for (const [k, c] of done) { assert.equal(c.plays, 1, `${k} drew once`); assert.equal(c.restarts, 0, `${k} never restarted`); }
       assert.deepEqual(errors, []);
       await ctx.close();

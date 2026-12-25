@@ -1,0 +1,39 @@
+{
+  "project": "seat",
+  "revision": "home-models-20261224",
+  "what": "Edging, strips, screws and the frame’s pieces come off the seat; then its sides open and its back lies down, and it is the flat sheet it was folded from. The pan stays where it is.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/seat/card.mjs",
+  "motionSha256": "4c774e951565ca294b0421042191c0e93439f94c09926da7a09e8e73fde98547",
+  "sourceManifest": "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json",
+  "sourceManifestSha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb",
+  "camera": {
+    "position": [
+      -8.406200408935545,
+      7.022267341613769,
+      6.0778002738952654
+    ],
+    "target": [
+      -0.01738739013671875,
+      0.9636826515197754,
+      0.01921510696411155
+    ],
+    "up": [
+      0.4096032329563161,
+      0.8629675995101193,
+      -0.29582446441678195
+    ],
+    "zoom": 1,
+    "frameWidth": 7.339161852261411,
+    "frameAspect": 1.4988290398126465
+  },
+  "cover": "assets/editorial/seat-mk7-20261224/seat-wide-1800.webp?v=49216d6bad48",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 983184,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

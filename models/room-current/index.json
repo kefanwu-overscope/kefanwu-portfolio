@@ -140,29 +140,29 @@
       }
     },
     "aura": {
-      "url": "models/room-current/aura.45e33a70c105e6e6.glb.gz",
-      "sha256": "45e33a70c105e6e6559e55149a8bc80338419167403b8486dc3c0629ef1b421f",
-      "bytes": 188337,
-      "glbBytes": 357840,
+      "url": "models/room-current/aura.e85c650cb61022f2.glb.gz",
+      "sha256": "e85c650cb61022f2f76b9375b49f2fb2e3d61eb49713c0fc9713603958f9fdd0",
+      "bytes": 140557,
+      "glbBytes": 351208,
       "compression": "gzip",
-      "triangles": 13118,
+      "triangles": 13072,
       "bounds": {
         "min": [
-          -1.2408723831176758,
+          -1.303466796875,
           0,
-          -1.4000000953674316
+          -1.3262939453125
         ],
         "max": [
-          1.2408723831176758,
-          1.6724275350570679,
-          1.4000000953674316
+          1.303466796875,
+          1.6707763671875,
+          1.3262939453125
         ]
       },
-      "frontYaw": -0.5317239968962136,
+      "frontYaw": 0.8726646259971647,
       "source": {
-        "manifest": "assets/studio-motion/aura/manifest.04a5825a491acd77.json",
-        "manifestSha256": "04a5825a491acd77d00ae0caa78caf677b381ec310eab9881eada95d78203f3d",
-        "geometrySha256": "861cdd94e2823d8507ea8487074595631405d8aaf1c063e43464e470323cb41e",
+        "manifest": "assets/studio-motion/aura-20261223/manifest.e708de0bc746e3b1.json",
+        "manifestSha256": "e708de0bc746e3b15a89e3296ce7749b2ac14fc8804836d575b1722b66efeff5",
+        "geometrySha256": "948e562b65905bf4a8d249eb2066270986abddf47c7cdb77fbbe2df23b841b30",
         "initialMotionSha256": "d77850f2a898c5c1ba223cc21ebdec3d623d0082a7da75e42a32981d0cc34fee"
       }
     },
@@ -194,30 +194,30 @@
       }
     },
     "seat": {
-      "url": "models/room-current/seat.a1b62d9f5e3cd135.glb.gz",
-      "sha256": "a1b62d9f5e3cd13564a86d22451239d60f1f57150a97b27833167b0bc9c9d913",
-      "bytes": 124020,
-      "glbBytes": 279052,
+      "url": "models/room-current/seat.ad2622552b67c021.glb.gz",
+      "sha256": "ad2622552b67c0211a2bd90549dd16cda5b1cf298748555b3d1640e0451563ed",
+      "bytes": 122501,
+      "glbBytes": 289172,
       "compression": "gzip",
-      "triangles": 9432,
+      "triangles": 9328,
       "bounds": {
         "min": [
-          -1.3962090015411377,
+          -1.45465087890625,
           0,
-          -1.0749118328094482
+          -1.0745849609375
         ],
         "max": [
-          1.3962090015411377,
-          1.9534788131713867,
-          1.0749118328094482
+          1.45465087890625,
+          2.026611328125,
+          1.0745849609375
         ]
       },
       "frontYaw": 0.9453114442836704,
       "source": {
-        "manifest": "assets/studio-motion/seat/manifest.23366eabc26a4356.json",
-        "manifestSha256": "23366eabc26a43567dbab95f1f4c3bc0ce1b86049b7708ebcbb6c1d3693ceb6a",
-        "geometrySha256": "d47910c643896b70481c33c31a246f1a6a6cd8b50c98f470af1268dac7d6292a",
-        "initialMotionSha256": "babd055aed8589ee535d53e3611bdd6dd8d62ee4c9c6d1f17f6d4fe27d25233c"
+        "manifest": "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json",
+        "manifestSha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb",
+        "geometrySha256": "1133c02b88627ef28e745f805e65084b9748d47e197a30cf0c11ade82fe34325",
+        "initialMotionSha256": "04f8c20e12f2fe89165b2c12b44b533a0a3ed1a15cd055b7be1650a3cf8f7c40"
       }
     },
     "materialTest": {

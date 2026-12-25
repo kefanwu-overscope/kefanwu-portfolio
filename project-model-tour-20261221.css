@@ -303,3 +303,10 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
   .case-tour .tour-title { letter-spacing: -.028em; }
   .case-tour .tour-current { font-size: 14px !important; }
 }
+
+/* ---- the AURA module's tour (seven-tours-20261223): its longest phone captions take three lines, or two under a title of two. ---- */
+@media (max-width: 700px) { .case-tour[data-tour^="aura"] .tour-caption { height: 116px; } }
+@media (max-width: 367px) { .case-tour[data-tour^="aura"] .tour-caption { height: 136px; } }
+/* The cooling module's captions (jacket-20261224) are three lines on most phones, four on the narrower ones. */
+@media (max-width: 700px) { .case-tour[data-tour^="jacket"] .tour-caption { height: 110px; } }
+@media (max-width: 404px) { .case-tour[data-tour^="jacket"] .tour-caption { height: 130px; } }

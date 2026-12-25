@@ -70,9 +70,9 @@ const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<',
 const source = /\n  const VALUE = [\s\S]*?\n  const summaryRows = editorial\.summary\.map\([\s\S]*?\n  \}\)\.join\(''\);/.exec(renderer)[0];
 const summary = (editorial) => vm.runInNewContext(`${source}\nsummaryRows`, { editorial, escape });
 
-test('Five results open with their figure; the other eleven keep their sentence', () => {
-  const FIGURES = { steering: '0.9 kg', brakeSim: '23%', scanner: '2,206', aura: '300 lb', lineFollower: '33.6%' };
-  assert.equal(Object.keys(pages).length, 16);
+test('Six results open with their figure; the other eleven keep their sentence', () => {
+  const FIGURES = { steering: '0.9 kg', brakeSim: '23%', jacket: '17°C', scanner: '2,206', aura: '300 lb', lineFollower: '33.6%' };
+  assert.equal(Object.keys(pages).length, 17);
   for (const [key, editorial] of Object.entries(pages)) {
     assert.deepEqual([...editorial.summary].map(([label]) => label), ['My role', 'Result', 'Status'], key);
     assert.deepEqual([...editorial.summary].map((row) => row[2]), [undefined, FIGURES[key], undefined], key);
@@ -98,6 +98,7 @@ test('In the three facts a number stays with its unit, pair and range, a dash wi
     // (its role ends in a name: read from the page's data, not written out here)
     scanner: [pages.scanner.summary[0][1].split(' ').slice(-2).join(' '), '140 × 165 mm.', 'sensor range.'],
     brakeSim: ['project —', 'fatigue analysis.', '350–450°C', '(target 80%).', 'vehicle data.'],
+    jacket: ['four —', 'control design.', '6 minutes,', '96 W.', 'was seen.', 'was measured.'],
     aura: ['Engineer —', 'fabricated mounts.', '200 lb', 'payload target.', 'identified redesign.'],
     carbonSeat: ['project —', 'service access.', '20 main', '5–10', 'patch plies.', 'not reported.'],
     seat: ['driver seat.', '5052-H32', 'car’s seat.', 'is claimed.'],

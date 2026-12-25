@@ -1,5 +1,5 @@
 // Homepage catalogue pins (site refresh batch 1, refresh-20261120; plan B2):
-// card order, hanging case numbers 01-16, the inked-figure allowlist (real measured, built,
+// card order, hanging case numbers 01-17 (jA/Cket joined as 04 on 2026-12-24), the inked-figure allowlist (real measured, built,
 // calculated or design-review results only; targets stay in body weight), Javelin's status tag,
 // the filter counts, and the first-screen and catalogue apparatus that replaced the old notes.
 // Run: node --test tools/room-tests/home-catalogue.test.mjs (no browser).
@@ -9,17 +9,18 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
-const ORDER = ['steering', 'vineRobot', 'brakeSim', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat', 'seat', 'ansysCfd', 'pool', 'lineFollower', 'formlabs', 'telecaster', 'education', 'ftc'];
+const ORDER = ['steering', 'vineRobot', 'brakeSim', 'jacket', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat', 'seat', 'ansysCfd', 'pool', 'lineFollower', 'formlabs', 'telecaster', 'education', 'ftc'];
 // Each inked figure is checked against the project's verification basis (case-study-data.js):
 // steering 0.9 kg bearing-cage mass (built revision), brakeSim -23 % mass and -19 % inertia (design
-// review), scanner 2,206 readings (measured scan), aura 300 lb carried (measured), lineFollower
-// 428 g -> 284 g, -33.6 % (measured).
-const ALLOW = { steering: ['0.9 kg'], brakeSim: ['23%', '19%'], scanner: ['2,206-point'], aura: ['300 lb'], lineFollower: ['33.6%'] };
+// review), jacket 17 °C drop at the cold heatsink (measured: an infrared thermometer on its surface, not the air),
+// scanner 2,206 readings (measured scan), aura 300 lb carried (measured), lineFollower 428 g -> 284 g, -33.6 %
+// (measured).
+const ALLOW = { steering: ['0.9 kg'], brakeSim: ['23%', '19%'], jacket: ['17°C'], scanner: ['2,206-point'], aura: ['300 lb'], lineFollower: ['33.6%'] };
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const cards = [...html.matchAll(/<article class="project-card"[^>]*data-category="([^"]+)"[^>]*data-project="([^"]+)">([\s\S]*?)<\/article>/g)]
   .map(([, cat, key, body]) => ({ key, cat: cat.split(/\s+/), body }));
 
-test('16 cards in the project order, each with its hanging case number', () => {
+test('17 cards in the project order, each with its hanging case number', () => {
   assert.deepEqual(cards.map((c) => c.key), ORDER);
   cards.forEach((c, i) => {
     const no = c.body.match(/<span class="card-no" aria-hidden="true">(\d+)<\/span>/);
@@ -64,21 +65,23 @@ test('Filter tabs show the number of cards carrying each tag', () => {
   for (const [, f, , n] of tabs) assert.equal(+n, f === 'all' ? cards.length : tally[f], `${f} count`);
 });
 
-test('The studio closes the grid after project 16 without being a project (polish-20261222)', () => {
+test('The studio closes the grid after project 17 without being a project (polish-20261222; one cell wide since jacket-20261224)', () => {
   const from = html.indexOf('id="project-cards"'), end = html.indexOf('</section>', from);
   const at = html.indexOf('<a class="studio-tile" href="experience.html">');
-  assert.ok(at > html.indexOf('data-project="ftc"') && at < end, 'after the 16th card, inside the grid');
+  assert.ok(at > html.indexOf('data-project="ftc"') && at < end, 'after the 17th card, inside the grid');
   assert.equal(html.match(/class="studio-tile"/g).length, 1);
   const tile = html.slice(at, html.indexOf('</a>', at));
   assert.doesNotMatch(tile, /project-card|data-project|data-category|card-no|project-body|<p[ >]/, 'no number, no count, no search text, no note');
   assert.match(tile, /<h2 id="studio-tile-title">Step inside my workshop\.<\/h2>\s*<span class="studio-entry-cta">Enter the 3D Studio<\/span>/);
   assert.match(tile, /<img src="assets\/studio-teaser-20261022\/studio-1600\.webp"[^>]* loading="lazy"/, 'the picture already on the site, not loaded early');
-  // its own section stays in the page for a filter, a search and fewer columns; the style sheet and script.js show one of the two
+  // its own section stays in the page for a filter, a search and the phones' rows; the style sheet and script.js show one of the two
   assert.match(html, /<section id="studio" class="studio-entry section-shell" aria-labelledby="studio-entry-title">/);
   const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8'), js = readFileSync(new URL('../../script.js', import.meta.url), 'utf8');
-  assert.match(css, /\.white-home \.studio-tile \{ display: none; \}\r?\n@media \(min-width: 1001px\) \{\r?\n  \.white-home \.studio-entry:not\(\.is-shown\) \{ display: none; \}/);
+  assert.match(css, /\.white-home \.studio-tile \{ display: none; \}\r?\n@media \(min-width: 601px\) \{\r?\n  \.white-home \.studio-entry:not\(\.is-shown\) \{ display: none; \}/);
+  // 17 cards leave one cell in three columns and in two; the tile takes the last column and lines up with the card beside it
+  assert.match(css, /\n  \.white-home \.studio-tile \{\r?\n    display: grid; grid-column: -2 \/ -1; grid-row: span 4; grid-template-rows: subgrid;/);
   assert.match(js, /studioTile\?\.classList\.toggle\("is-hidden", narrowed\);\s+studioSection\?\.classList\.toggle\("is-shown", narrowed\);/);
-  assert.match(js, /const threeColumns = window\.matchMedia\("\(min-width: 1001px\)"\);/, 'the same width as the style sheet');
+  assert.match(js, /const besideCards = window\.matchMedia\("\(min-width: 601px\)"\);/, 'the same width as the style sheet');
 });
 
 test('Phone rows: every card has its own crop, and its cover asks for the size it is drawn at (polish-20261222)', () => {
@@ -93,12 +96,12 @@ test('Phone rows: every card has its own crop, and its cover asks for the size i
   assert.match(readFileSync(new URL('../../page-transitions-20261027.js', import.meta.url), 'utf8'), /const ROWS = 600;\r?\n\s+const landscape = \(\) => innerWidth > ROWS && /);
 });
 
-test('Card pictures: five models are drawn larger from 601px up, on one plate that the cover, the drawing and the frames share (guides-20261222)', () => {
+test('Card pictures: six models are drawn larger from 601px up, on one plate that the cover, the drawing and the frames share (guides-20261222)', () => {
   const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const block = css.slice(css.indexOf('card pictures (guides-20261222)'), css.indexOf('============ leadership'));
   const wide = Object.fromEntries([...block.matchAll(/^\.white-home \.project-card\[data-project="(\w+)"\] \{ --zoom: ([\d.]+);/gm)].map(([, key, zoom]) => [key, zoom]));
   // Vine keeps its size: the owner once undid an enlargement of its cover.
-  assert.deepEqual(wide, { steering: '1.21', javelin: '1.35', carbonSeat: '1.16', seat: '1.18', ftc: '1.36' });
+  assert.deepEqual(wide, { steering: '1.21', jacket: '1.2', javelin: '1.35', carbonSeat: '1.16', seat: '1.18', ftc: '1.36' });
   assert.equal((css.match(/\.card-media > img\.card-draw-lines,\n\s*\.white-home \.project-card \.card-explode-stage \{/g) || []).length, 1, 'one plate rule at every width, phones too');
   // Each cover (and its line drawing, which copies the attribute) asks for the size its plate is drawn at.
   for (const { key, body } of cards) {
@@ -193,7 +196,7 @@ test('First screen: imprint under the name, projects first, no bottom row', () =
   const hero = html.slice(html.indexOf('<section class="hero cinematic-hero"'), html.indexOf('<section id="work"'));
   assert.ok(hero.indexOf('id="hero-title"') < hero.indexOf('class="hero-imprint"'), 'imprint after the name');
   assert.match(hero, /<strong>Leading 30<br class="imprint-turn"> mechanical engineers<\/strong><span><span class="nowrap">Mechanical Lead<\/span>&nbsp;· <span class="nowrap">Olin Electric Motorsports<\/span><\/span>/);
-  assert.match(hero, /<a class="button primary hero-projects" href="#project-directory">See the 16 projects/);
+  assert.match(hero, /<a class="button primary hero-projects" href="#project-directory">See the 17 projects/);
   assert.match(hero, /<a class="button secondary studio-secondary" href="experience\.html">Enter the 3D Studio/);
   assert.doesNotMatch(hero, /hero-baseline|hero-scroll|hero-location|FROM THE WORKSHOP|Explore the work/);
   assert.doesNotMatch(html, /↗|class="kw-arrow[ "]|M3\.5 8\.5 8\.5 3\.5/, 'no north-east arrow mark, glyph or drawn (owner, 2026-11-25)');
@@ -209,9 +212,10 @@ test('Cache labels: the homepage requests each changed file with its release lab
   // with even cadence (exploded.js, manifest-white-20261203.json); tour4-20261206: the photo moves up with the copy once the
   // skills strip is gone (home-20261120.css); polish-20261222: phone rows, studio tile and hero fade (home-20261120.css, script.js);
   // guides-20261222: section openings, methods, card text, larger models (both sheets), the card end of a page transition;
-  // assembly-20261223: steering's line drawing with its bearings and cross screws (card-drawing-20261027.js).
-  for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=guides-20261222', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=polish-20261222',
-    'card-drawing-20261027.js?v=assembly-20261223', 'exploded.js?v=motion-20261203']) {
+  // assembly-20261223: steering's line drawing with its bearings and cross screws (card-drawing-20261027.js);
+  // jacket-20261224: the seventeenth card, its drawing and the studio's one cell (home-20261120.css, script.js, card-drawing-20261027.js).
+  for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=tours-20261224', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=tours-20261224',
+    'card-drawing-20261027.js?v=tours-20261224', 'exploded.js?v=motion-20261203']) {
     assert.ok(html.includes(ref), ref);
   }
   // exploded.js is shared with the case page, which must request the same build.
@@ -222,17 +226,21 @@ test('Cache labels: the homepage requests each changed file with its release lab
   assert.match(cardDrawing, /const PENCIL = 0\.45;/, 'B4: the waiting pencil drawing at 45 %');
 });
 
-test('Every page asks for each file this release changed by the one new label (guides-20261222)', () => {
-  const changed = {
+// A file changed again by a later release asks by that release's label.
+test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224)', () => {
+  const pair = ['case-study.html', 'project-3d.html'], guides = {
     'home-20261120.css': ['index.html'], 'site-tokens-20261120.css': ['index.html', '404.html'], 'experience.css': ['experience.html'],
     'page-transitions-20261027.js': ['index.html', 'case-study.html', 'project-3d.html'],
-    ...Object.fromEntries(['case-study.css', 'white-case-20261011.css', 'project-motion-story.css', 'project-motion-story.js', 'case-study.js', 'case-study-data.js']
-      .map((f) => [f, ['case-study.html', 'project-3d.html']])),
+    ...Object.fromEntries(['case-study.css', 'white-case-20261011.css', 'project-motion-story.css', 'project-motion-story.js'].map((f) => [f, pair])),
   };
+  // 2026-12-24, three tours, the seventeenth project and AURA's new card in one release (tours-20261224): one label for every file it changed.
+  const tours = { ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'case-study-media.js', 'case-study-supplements.js', 'project-case-3d.js', 'project-motion-story.js', 'project-model-tour-20261221.css'].map((f) => [f, pair])),
+    'studio-inspector.js': ['project-3d.html'], 'home-20261120.css': ['index.html'], 'script.js': ['index.html'], 'card-drawing-20261027.js': ['index.html'],
+    'project-data.js': [...pair, 'experience.html'], 'experience-entry.js': ['experience.html'], 'experience.js': ['experience.html'] };
   const pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html'].map((f) => [f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')]));
-  for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
     const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
-    assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=guides-20261222`] : [], `${page}: ${file}`);
+    assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=${file in tours ? 'tours-20261224' : label}`] : [], `${page}: ${file}`);
   }
 });
 

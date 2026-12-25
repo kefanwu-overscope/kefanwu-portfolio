@@ -1,0 +1,11 @@
+{
+  "jacket": {
+    "src": "assets/editorial/lines-20261224/jacket.webp",
+    "w": 1200,
+    "h": 800,
+    "cover": "assets/editorial/jacket-20261223/jacket-wide-1200.webp",
+    "srcset": "assets/editorial/lines-20261224/jacket-600.webp?v=d2660e74a7d0 600w, assets/editorial/lines-20261224/jacket.webp?v=e01dc4fc6b7b 1200w",
+    "sha256": "e01dc4fc6b7b87ad7050da8a987af4599efd95eec227a9e0c0d92d0c043888d7",
+    "src600": "assets/editorial/lines-20261224/jacket-600.webp"
+  }
+}

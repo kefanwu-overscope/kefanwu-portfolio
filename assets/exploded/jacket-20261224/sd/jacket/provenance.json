@@ -1,0 +1,41 @@
+{
+  "project": "jacket",
+  "date": "2026-12-24",
+  "generator": "tools/jacket-page-20261224/frames.mjs and pack.py",
+  "shows": "the homepage card's animation, 60 frames a second",
+  "renderer": "Three.js r185 WebGL, the page's own inspector (studio-inspector.js); drawn at twice the size and halved",
+  "model": {
+    "manifest": "assets/studio-motion/jacket-20261223/manifest.664ed1690b242e1b.json",
+    "sha256": "664ed1690b242e1bf97e9129623fc4a260c90f8dec188de66d570b64bb6ae352",
+    "note": "Redrawn from the numbers of the module's CAD, not a photograph; what is from the CAD, simplified or schematic: tools/jacket-model-20261223/README.md. The fans turn slowly, not at their real speed."
+  },
+  "motion": "The published motion, frame i at progress i / 149: the module opens, rests and closes again; the last pose is the first. The camera stands still.",
+  "camera": {
+    "position": [
+      4.437429817782532,
+      6.21753044887714,
+      10.22696290815924
+    ],
+    "target": [
+      0.10702434305355356,
+      1.405968810289389,
+      0.12268346712495859
+    ],
+    "up": [
+      -0.15794724881190988,
+      0.9160940431090772,
+      -0.3685435805611229
+    ],
+    "zoom": 1,
+    "frameWidth": 7.825658030238826,
+    "frameAspect": 1.4988290398126465
+  },
+  "background": "#ffffff",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1411056,
+  "chrome": "159.0.8154.58",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

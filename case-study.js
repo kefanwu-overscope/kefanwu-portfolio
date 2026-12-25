@@ -84,6 +84,12 @@
     // Two chapters (2026-12-15): Design, eight steps (twelve until machining-20261216, which drops goal, requirements, phasing and build); Fabrication, five (named How it was made until the navigator release).
     steering: { id: 'steering-20261203', steps: 13, chapters: [['Design', 8], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
     vineRobot: { id: 'vineRobot-20261205', steps: 9, subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 }, solid: true },
+    // Two chapters: Design (eight steps) and Fabrication (four).
+    aura: { id: 'aura-20261223', module: '20261223', steps: 12, chapters: [['Design', 8], ['Fabrication', 4]], subject: 'swerve module', footprint: { x0: 0.220, x1: 0.780, y0: 0.178, y1: 0.821 } },
+    // Two chapters: Design (seven steps) and Fabrication (six).
+    jacket: { id: 'jacket-20261224', module: '20261224', steps: 13, chapters: [['Design', 7], ['Fabrication', 6]], subject: 'cooling module', footprint: { x0: 0.328, x1: 0.672, y0: 0.193, y1: 0.807 } },
+    // Two chapters: Design (four steps) and Fabrication (four).
+    seat: { id: 'seat-20261223', module: '20261223', steps: 8, chapters: [['Design', 4], ['Fabrication', 4]], subject: 'driver seat', footprint: { x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
   const tourInfo = tourKey ? TOUR_PROJECTS[tourKey] : null;
@@ -197,22 +203,27 @@
 
   // Render at once with the same white initial pose as the live viewer and
   // streamed animation. The catalog may refine the poster afterwards.
-  // AURA, the recoloured scanner and the steering (steering-assembly-20261223)
+  // AURA, the recoloured scanner, the steering (steering-assembly-20261223) and the jacket's module
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
+  // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
+  const TOUR_COVERS = { aura: 'assets/editorial/aura-20261223/', seat: 'assets/editorial/seat-mk7-20261224/' };
+  // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
+  const NEW_CARDS = ['aura', 'seat'];
+  const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
   const coverFiles = (key) => {
-    const coverDirectory = key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-assembly-20261223/' : 'assets/editorial/white-20261011/';
+    const coverDirectory = tourCover(key) ? TOUR_COVERS[key] : key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-assembly-20261223/' : key === 'jacket' ? 'assets/editorial/jacket-20261223/' : 'assets/editorial/white-20261011/';
     return {
       src: `${coverDirectory}${key}-wide-1800.webp`,
       // The 1200w step was added later under its own dated directory.
-      srcset: [480, 960, 1200, 1800].map(width => `${width === 1200 && key !== 'aura' && key !== 'scanner' && key !== 'steering' ? 'assets/editorial/white-20261022/' : coverDirectory}${key}-wide-${width}.webp ${width}w`).join(', '),
+      srcset: [480, 960, 1200, 1800].map(width => `${width === 1200 && key !== 'aura' && key !== 'scanner' && key !== 'steering' && key !== 'jacket' && !tourCover(key) ? 'assets/editorial/white-20261022/' : coverDirectory}${key}-wide-${width}.webp ${width}w`).join(', '),
     };
   };
   const cover = { ...editorial.cover, ...coverFiles(key) };
   const nextCover = coverFiles(nextKey);
   // Two covers hold their model small and low in the frame. Beside the next project's name they are drawn larger
   // and centred, to stand among the others: [zoom, centre x, centre y] of the picture, measured from the files.
-  const nextFrame = { aura: [1.45, .5, .592], education: [1.7, .513, .724] }[nextKey];
+  const nextFrame = { education: [1.7, .513, .724] }[nextKey];
   const nextZoom = nextFrame ? nextFrame[0] : 1;
   const nextStyle = nextFrame ? ` style="--next-zoom:${nextZoom};--next-x:${(50 - nextFrame[1] * 100).toFixed(1)}%;--next-y:${(50 - nextFrame[2] * 100).toFixed(1)}%"` : '';
   // The cover's sizes are the width it is drawn at (sharp-20261214), so srcset picks a file at least as
@@ -228,7 +239,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3000);
     try {
-      const response = await fetch('assets/editorial/steering-assembly-20261223/animation-covers.json', { signal: controller.signal, cache: 'force-cache' });
+      const response = await fetch('assets/editorial/jacket-20261224/animation-covers.json', { signal: controller.signal, cache: 'force-cache' });
       if (!response.ok) throw new Error('Cover catalog unavailable');
       const catalog = await response.json();
       const entry = catalog.version === 1 && catalog.projects?.[key];
@@ -588,7 +599,7 @@
       <div class="studio-invitation"><h3>${studioMode ? 'Explore the studio.' : 'Explore the hardware.'}</h3><p>${inStudioFrame ? 'Return to the room to explore more engineering projects.' : studioMode || project.noStudio ? 'Browse more projects in the interactive engineering studio.' : 'Rotate the model and control its motion in the interactive studio.'}</p><a class="text-link" href="${studioURL}">${linkText(`${studioLabel} 3D Studio`)} <span aria-hidden="true">→</span></a></div>
     </div></section>
   </article>`;
-  resolveCover().then(refineCover);
+  if (!tourCover(key)) resolveCover().then(refineCover);
   if (tourKey) {
     layoutTour();
     let frame = 0, width = innerWidth, height = innerHeight;
@@ -600,8 +611,10 @@
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(layoutTour);
     });
+    // (a tour made after the first release names its own day: TOUR_PROJECTS' module)
     // The engine and the project's tour data together (the engine mounts the section once both are in).
-    Promise.all([import('./project-model-tour-20261221.js'), import(`./project-model-tour-${tourKey}-20261221.js`)])
+    // (a tour made after the first release names its own day: TOUR_PROJECTS' module)
+    Promise.all([import('./project-model-tour-20261221.js'), import(`./project-model-tour-${tourKey}-${tourInfo.module || '20261221'}.js`)])
       .catch((error) => { if (typeof navigator !== 'undefined') console.warn('[case-tour] The tour module did not load; the cover stays.', error); });
   }
   if (drawArrival) {
@@ -684,7 +697,7 @@
       poster.addEventListener('load', onDecoded, { once: true });
       poster.addEventListener('error', onDecoded, { once: true });
     }
-    import('./project-motion-arrival.js?v=assembly-20261223').then(({ frameArrival }) => {
+    import('./project-motion-arrival.js?v=tours-20261224').then(({ frameArrival }) => {
       if (done) return;
       claimed = true;
       stop();

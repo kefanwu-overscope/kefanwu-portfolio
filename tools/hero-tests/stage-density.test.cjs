@@ -67,8 +67,8 @@ test("live detail stages: screen density, tours unchanged, one step down, cover 
   // Scroll through the first part of the story: every step poses the model and draws a frame.
   const scrub = async (page, steps = 70) => { for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, 24); await page.waitForTimeout(40); } };
   try {
-    await t.test("aura project-3d.html at 390 DPR 3: 2 device px per CSS px, the 1800w cover", async () => {
-      const { ctx, page, errors, covers } = await open(390, "project-3d.html?project=aura");
+    await t.test("aura project-3d.html ?story=classic (its page has a tour) at 390 DPR 3: 2 device px per CSS px, the 1800w cover", async () => {
+      const { ctx, page, errors, covers } = await open(390, "project-3d.html?project=aura&story=classic");
       const s = await stage(page);
       assert.ok(Math.abs(s.ratio - 2) < 0.01, JSON.stringify(s));
       assert.equal(s.density, "screen");
@@ -77,8 +77,8 @@ test("live detail stages: screen density, tours unchanged, one step down, cover 
       assert.deepEqual(errors, []);
       await ctx.close();
     });
-    await t.test("aura project-3d.html at 1440 DPR 1: 2x supersampling, the 1200w cover, no step down on this GPU", async () => {
-      const { ctx, page, errors, covers } = await open(1440, "project-3d.html?project=aura");
+    await t.test("aura project-3d.html ?story=classic (its page has a tour) at 1440 DPR 1: 2x supersampling, the 1200w cover, no step down on this GPU", async () => {
+      const { ctx, page, errors, covers } = await open(1440, "project-3d.html?project=aura&story=classic");
       await page.mouse.move(700, 450);
       await scrub(page);
       const s = await stage(page);
@@ -91,7 +91,7 @@ test("live detail stages: screen density, tours unchanged, one step down, cover 
       await ctx.close();
     });
     await t.test("frames 70 ms late: the stage steps back once to the old caps (1x at DPR 1)", async () => {
-      const { ctx, page, errors } = await open(1440, "project-3d.html?project=aura", LATE_FRAMES);
+      const { ctx, page, errors } = await open(1440, "project-3d.html?project=aura&story=classic", LATE_FRAMES);
       await page.mouse.move(700, 450);
       for (let round = 0; round < 6; round++) {
         if ((await stage(page)).density === "stepped") break;

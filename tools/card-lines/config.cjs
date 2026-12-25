@@ -10,8 +10,8 @@ const WORK = path.join(EVIDENCE, 'work');
 // The commit whose inspector rendered (or reproduces byte for byte) today's covers.
 const COMMIT = process.env.CARD_LINES_COMMIT || 'e42a05b49b44d563fb635b4994e68834ab6982fa';
 const PORT = Number(process.env.CARD_LINES_PORT || 4641);
-const PLAYWRIGHT = process.env.CARD_LINES_PLAYWRIGHT || 'C:/Users/oc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright';
-const KEYS = ['steering', 'vineRobot', 'brakeSim', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat',
+const PLAYWRIGHT = process.env.CARD_LINES_PLAYWRIGHT || process.env.PLAYWRIGHT_MODULE || 'playwright';
+const KEYS = ['steering', 'vineRobot', 'brakeSim', 'jacket', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat',
   'seat', 'ansysCfd', 'pool', 'lineFollower', 'formlabs', 'telecaster', 'education', 'ftc'];
 // Scientific results are never traced.
 const SKIP = new Set(['ansysCfd']);

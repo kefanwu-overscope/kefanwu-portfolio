@@ -135,6 +135,42 @@ for (const { path, from, value } of resultEdits.edits) {
   assert(value.length === 3 && value[0] === 'Result' && value[1].startsWith(`${value[2]} `), `The figure opens its sentence: ${path.join('.')}`);
   rows[1] = plain(value);
 }
+// 2026-12-24 the AURA module's tour: its second chapter's captions, a new supplement section after the existing ones (never detailParagraphs or chapters;
+// the owner asked for the tour, the wording is agent judgement). Additions only.
+const auraEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261224-aura.json'));
+assert(/^owner request/.test(auraEdits.status), 'The AURA edits cite the owner request');
+for (const { path, value, add } of auraEdits.edits) {
+  assert(add && path[0] === 'caseStudySupplements' && path[1] === 'aura' && !path.includes('detailParagraphs'), `AURA edit is an addition to its supplement: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  assert(Array.isArray(parent) && key === parent.length, `AURA addition is new: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
+// 2026-12-24 the Mk.7 seat's tour: two sentences that now name the two making steps, and one new supplement section, "Fabrication" (never the chapters).
+const seatEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261224-seat.json'));
+assert(/^owner request/.test(seatEdits.status), 'The seat edits cite the owner request');
+for (const { path, from, value, add } of seatEdits.edits) {
+  assert(path[1] === 'seat' && !path.includes('chapters') && !path.includes('detailParagraphs'), `Seat edit stays with the seat and out of the chapter archives: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  if (add) { assert(Array.isArray(parent) && path.at(-2) === 'sections' && key === parent.length, `Seat addition is a new last section: ${path.join('.')}`); parent.push(plain(value)); continue; }
+  assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Seat edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
+// 2026-12-24 the seventeenth project, jA/Cket (jacket-20261224): the baseline has no record of it, so the whole project joins
+// it here, after the brake: project record, case study, supplement and media sizes. Its archive and its reading copy are pinned by
+// the file from this date on, as the other sixteen are by the baseline commit. Nothing of another project may stand in it.
+const addition = JSON.parse(await read('tools/readability-tests/approved-additions-20261224-jacket.json'));
+assert(/^owner request/.test(addition.status), 'The new project cites the owner request');
+for (const name of ['projectData', 'caseStudyData', 'caseStudySupplements']) {
+  assert(!Object.hasOwn(original[name], addition.key), `${name}: the project is new`);
+  const { [addition.key]: unused, ...others } = original[name];
+  original[name] = Object.fromEntries(Object.entries(others).flatMap(entry => (entry[0] === addition.after ? [entry, [addition.key, plain(addition[name])]] : [entry])));
+  if (!Object.hasOwn(original[name], addition.key)) original[name][addition.key] = plain(addition[name]); // (a project may have no supplement)
+}
+for (const [name, value] of Object.entries(addition.caseStudyMedia)) {
+  assert(/^assets\/(editorial\/)?jacket-20261\d{3}\//.test(name) && !Object.hasOwn(original.caseStudyMedia, name), `Media entry is the new project's own: ${name}`);
+  original.caseStudyMedia[name] = plain(value);
+}
+const newReading = new Map(original.caseStudyData[addition.key].chapters.map(chapter => { const reading = chapter.reading; delete chapter.reading; return [chapter.id, reading]; }));
 const expandedChapters = new Set(refreshEdits.expandedChapters);
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
@@ -317,10 +353,10 @@ function content(node) { assert(node, 'Required content node exists'); return no
 function containsText(node, text, label = text) { assert(content(node).includes(normalize(text)), `Missing ${label}`); }
 function galleryFor(key) { return [...(current.projectData[key].gallery || []), ...(current.caseStudySupplements[key]?.gallery || [])]; }
 
-await check('16 projects / 64 chapter archives preserve the exact baseline paragraphs and all other data', () => {
-  assert.equal(keys.length, 16); let chapterCount = 0; let paragraphCount = 0;
+await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
+  assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
   assert.deepEqual(Object.keys(current.caseStudyData), keys);
-  assert.equal(homepageOrder.length, 16);
+  assert.equal(homepageOrder.length, 17);
   assert.deepEqual([...homepageOrder].sort(), [...keys].sort());
   for (const key of keys) {
     const before = original.caseStudyData[key]; const after = plain(current.caseStudyData[key]);
@@ -336,14 +372,15 @@ await check('16 projects / 64 chapter archives preserve the exact baseline parag
       assert.deepEqual(chapter.detailParagraphs, old.paragraphs, `${key}/${old.id}: verbatim engineering archive`);
       assert(chapter.paragraphs.length >= 1 && chapter.paragraphs.length <= 2, `${key}/${old.id}: one or two compact paragraphs`);
       assert(chapter.paragraphs.every(text => typeof text === 'string' && text.trim()), `${key}/${old.id}: no empty reading copy`);
+      if (key === addition.key) { assert.deepEqual(chapter.paragraphs, newReading.get(old.id), `${key}/${old.id}: reading copy as added`); assert.equal(chapter.title, old.title, `${key}/${old.id}: title as added`); }
       const reading = chapter.paragraphs.join(' ').length;
       assert(reading < old.paragraphs.join(' ').length || (expandedChapters.has(`${key}/${old.id}`) && reading <= refreshEdits.readingCap), `${key}/${old.id}: first reading is shorter (or a listed 2026-11-20 expansion within the cap)`);
       chapter.title = old.title; chapter.paragraphs = old.paragraphs; delete chapter.detailParagraphs;
     }
     assert.deepEqual(after, before, `${key}: identities, labels, summaries, engineering checks, notes, images, covers, downloads and next route`);
   }
-  assert.equal(chapterCount, 64);
-  assert.equal(paragraphCount, 131);
+  assert.equal(chapterCount, 68);
+  assert.equal(paragraphCount, 143);
   for (const name of ['projectData', 'caseStudySupplements', 'caseStudyMedia']) assert.deepEqual(current[name], original[name], `${name} preserved in full`);
 });
 
@@ -365,10 +402,23 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     name.startsWith('assets/model-tour/steering-machines-20261221/') ||
     // 2026-12-22 steering tour, the making shown closer: the close mill with its shade worked out again (new dated folder).
     name.startsWith('assets/model-tour/steering-process-20261222/') ||
+    // 2026-12-24 the AURA module's tour (new dated folders; tools/aura-20261223/README.md): the front swerve module, its cover and its line drawing.
+    ['assets/studio-motion/aura-20261223/', 'assets/editorial/aura-20261223/', 'assets/detail-drawing-20261224-aura/'].some(prefix => name.startsWith(prefix)) ||
+    // 2026-12-24 the Mk.7 seat's tour (new dated folders; tools/seat-mk7-20261224/README.md): its model, the two machines, cover and line drawing.
+    ['assets/studio-motion/seat-mk7-20261224/', 'assets/model-tour/seat-mk7-20261224/', 'assets/editorial/seat-mk7-20261224/', 'assets/detail-drawing-20261224-seat/'].some(prefix => name.startsWith(prefix)) ||
+    // 2026-12-23 the sheet-cutting kit's machine: a plain abrasive waterjet (new dated folder).
+    name.startsWith('assets/model-tour/waterjet-20261223/') ||
     // polish-20261222: the CFD chapter 01 picture, a lossless crop of a screenshot already published (new dated folder).
     name === 'assets/ansys-cfd-20261222/task-list.webp' ||
     // guides-20261222: steps of the published leadership photograph and a render of the published rotor model (new dated folder).
     name.startsWith('assets/home-20261222/') ||
+    // 2026-12-23 jA/Cket cooling module: its live package, covers and figures (new dated folders).
+    ['assets/studio-motion/jacket-20261223/', 'assets/editorial/jacket-20261223/', 'assets/jacket-20261223/'].some(prefix => name.startsWith(prefix)) ||
+    // 2026-12-24 the same project's page: charts and the thermometer figure, homepage and detail frames with the two manifests that
+    // read them, the cover list, and the line drawings of the card and of the page (new dated folders).
+    ['assets/jacket-20261224/', 'assets/exploded/jacket-20261224/', 'assets/editorial/jacket-20261224/',
+      'assets/editorial/lines-20261224/', 'assets/detail-drawing-20261224/'].some(prefix => name.startsWith(prefix)) ||
+    ['assets/exploded/manifest-white-20261224.json', 'assets/exploded/manifest-detail-white-20261224.json'].includes(name) ||
     name.startsWith('assets/editorial/white-20261011/') ||
     ['assets/hero-fsae-20261013/subject-mask.svg', 'assets/hero-fsae-20261013/provenance.json'].includes(name) ||
     ['assets/hero-fsae-context-20261013/context-mask.svg', 'assets/hero-fsae-context-20261013/provenance.json'].includes(name) ||
@@ -408,7 +458,9 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     ['assets/exploded/steering-assembly-20261223/', 'assets/editorial/steering-assembly-20261223/'].some(prefix => name.startsWith(prefix)) ||
     // ... its line drawings (card and project pages) drawn again, and the studio's exhibit exported again with the same parts.
     ['assets/editorial/lines-20261223/', 'assets/detail-drawing-20261223/'].some(prefix => name.startsWith(prefix)) ||
-    name === 'models/room-current/steering.f96a09aaf3c75d73.glb.gz';
+    name === 'models/room-current/steering.f96a09aaf3c75d73.glb.gz' ||
+    // home-models-20261224: new models on the homepage and in the studio.
+    ['assets/editorial/home-models-20261224/', 'assets/exploded/home-models-20261224/', 'assets/editorial/lines-20261224/', 'assets/detail-drawing-home-20261224/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261224.json', 'models/room-current/aura.e85c650cb61022f2.glb.gz', 'models/room-current/seat.ad2622552b67c021.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 
@@ -474,7 +526,7 @@ await check('Scientific figures receive wide chapters; photo / CAD pairs and the
   // guides-20261222: every plot and document keeps chapter-wide (phones and tablets stack them all), and the shape adds
   // one more class. Up to 1.5 times as wide as high stands beside its text on desktop; about twice as wide slides on
   // phones; the two 16:9 CFD plots do neither. The list is exact, so a new figure has to be placed on purpose.
-  const beside = ['steering/decisions', 'steering/validation', 'scanner/decisions', 'scanner/validation', 'seat/validation', 'materialTest/constraint', 'materialTest/direction', 'materialTest/bending', 'ansysCfd/constraint', 'ansysCfd/setup', 'education/testing'];
+  const beside = ['steering/decisions', 'steering/validation', 'scanner/decisions', 'scanner/validation', 'seat/validation', 'materialTest/constraint', 'materialTest/direction', 'materialTest/bending', 'ansysCfd/constraint', 'ansysCfd/setup', 'education/testing', 'jacket/model', 'jacket/build-test'];
   const slide = ['brakeSim/hardware', 'brakeSim/validation'], fixed = ['ansysCfd/mesh', 'ansysCfd/credibility'];
   let pairedCount = 0; const seen = new Set();
   for (const key of keys) for (const h of Object.values(rendered.get(key))) {
@@ -523,7 +575,7 @@ await check('All original gallery items remain accessible through lightbox navig
     }
   }
   // 100 until polish-20261222, when one CFD screenshot left (approved-edits-20261222-cfd.json).
-  assert.equal(references, 99);
+  assert.equal(references, 107); // 99 until the seventeenth project, which has eight
   for (const key of keys) for (const h of Object.values(rendered.get(key))) assert.doesNotMatch(h.root.innerHTML, /ansys-cfd-(agent-orchestration|smooth-cp-validation)/, `${key}: the replaced chat screenshots stay out`);
 });
 
@@ -617,4 +669,4 @@ await check('The page continuity bootstrap is identical on all three pages, filt
   }
 });
 
-console.log(`Passed ${checks} readability groups: 16 projects, 64 verbatim chapter archives, both page modes, 99 gallery references, and native / retained navigation. CSS geometry requires the separate browser checks.`);
+console.log(`Passed ${checks} readability groups: 17 projects, 68 verbatim chapter archives, both page modes, 107 gallery references, and native / retained navigation. CSS geometry requires the separate browser checks.`);

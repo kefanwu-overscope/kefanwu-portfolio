@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-23; water-and-air.webp and width-before-after.webp drawn again with larger words on 2026-12-24",
+  "generator": "tools/jacket-model-20261223/pictures.mjs",
+  "model": {
+    "manifest": "assets/studio-motion/jacket-20261223/manifest.664ed1690b242e1b.json",
+    "sha256": "664ed1690b242e1bf97e9129623fc4a260c90f8dec188de66d570b64bb6ae352"
+  },
+  "note": "Renders of the module as drawn in its CAD, not photographs; the built one does not match the CAD in every part. What is from the CAD, simplified or schematic: tools/jacket-model-20261223/README.md.",
+  "pictures": [
+    {
+      "name": "module-on-its-board.webp",
+      "width": 1600,
+      "height": 1126,
+      "bytes": 95604,
+      "sha256": "22543af2a90053da43b4b0c4b360efa7b7ddec393ef1d98c0e920286e9f7d271",
+      "about": "The closed module lying on its board, seen from the outlet's side. Lights and exposure are the cover's; the surroundings that the metal mirrors are turned round the model for this view."
+    },
+    {
+      "name": "waterblock-apart.webp",
+      "width": 1200,
+      "height": 1703,
+      "bytes": 70826,
+      "sha256": "63ef8fe5c6ff40f2c3c9fec89cac307bba22e3e367f3f6011bf18cdeeab51b4d",
+      "about": "Waterblock cover with its twelve screws, O-ring, base and the four Peltier modules, moved apart along their common axis. The O-ring is drawn round, as it is before it is pressed into the groove; the groove gives it the rounded square it has in the closed module and in the page's animation. The ports show the ridges of a G1/4 thread as plain rings, without its slope. The Peltier modules' leads and the shadows that the parts would cast on each other are left out. The distances are for the picture only."
+    },
+    {
+      "name": "water-and-air.webp",
+      "width": 1600,
+      "height": 1233,
+      "bytes": 108818,
+      "sha256": "00032da4c5cb5f2e98ec5d5cc0ca98fdfe5cc722fd552dff0ed6bba0a12e7a91",
+      "about": "Direction only, not a computed flow. Water: the centre lines of the hoses; in the waterblock one line stands for the 16 channels, and the line stops just inside the pump and the radiator. Air: one line from below the lower fan, through the duct and along the cold fins to the outlet. Warm air: two arrows for what the radiator's fans push out through the radiator. No temperature is meant. Dashed where the path runs inside a part or behind one."
+    },
+    {
+      "name": "width-before-after.webp",
+      "width": 1600,
+      "height": 907,
+      "bytes": 50902,
+      "measuredMm": [
+        370.7,
+        309.7
+      ],
+      "sha256": "900baa4ed6357c418f648c1b3e4527c84ce17782d297cc29f6117a49398453dd",
+      "about": "Front views of the earlier and the final layout at one scale. The widths are those of the CAD (371 and 310 mm); measuredMm is what the pictures themselves measure. The earlier layout's own duct and fan bracket are plain shapes read from its CAD. Lights and exposure are the cover's; the surroundings that the metal mirrors are turned round the model for this view."
+    }
+  ]
+}

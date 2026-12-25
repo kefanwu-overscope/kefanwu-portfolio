@@ -45,6 +45,17 @@ export const projectMotionNotes = {
       { at: 0.8, title: 'Returning to the start pose', body: 'The airframe rolls back toward its initial attitude while the rotors keep turning. Flight tuning and measured performance remain separate milestones from this completed CAD package.' }
     ]
   },
+  jacket: {
+    title: 'Heat out, air through',
+    summary: 'Open the cooling module, from the water loop down to the cold fan, and close it again.',
+    note: 'The order in which the parts move apart is for the picture. The fans are shown turning slowly, not at their real speed.',
+    steps: [
+      { at: 0, title: 'Water loop', body: 'From the radiator to the pump, through the waterblock and back to the radiator.' },
+      { at: 0.28, title: 'Heat path', body: 'From the air through the cold fins, the four Peltier modules and the waterblock into the water, then through the radiator to the room.' },
+      { at: 0.58, title: 'Air path', body: 'A fan under the cold heatsink blows up into a printed duct, which leads the air along the fins to the round outlet.' },
+      { at: 0.82, title: 'Size', body: '310 mm wide in the CAD, down from 371 mm, after the cold-side fan moved below the fins.' }
+    ]
+  },
   scanner: {
     title: 'Position before measurement',
     summary: 'Trace the two coordinated motions that place the LiDAR carriage within the scanning frame.',

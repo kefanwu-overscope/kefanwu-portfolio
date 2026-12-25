@@ -5,11 +5,11 @@
   <script id="kw-vt-filter">addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was aborted/.test(r.message||""))e.preventDefault();});</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Explore sixteen engineering projects by Kefan Wu, with interactive model animations, project photographs, and technical records.">
+  <meta name="description" content="Explore seventeen engineering projects by Kefan Wu, with interactive model animations, project photographs, and technical records.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kefan Wu">
   <meta property="og:title" content="Engineering case studies — Kefan Wu">
-  <meta property="og:description" content="Sixteen engineering projects by Kefan Wu, each with an interactive model, project photographs, and a technical record.">
+  <meta property="og:description" content="Seventeen engineering projects by Kefan Wu, each with an interactive model, project photographs, and a technical record.">
   <meta property="og:image" content="https://www.kefanwu.com/assets/og/home-20261022.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -44,18 +44,18 @@
   <link rel="stylesheet" href="project-case-3d.css?v=dtb-20261027">
   <link rel="stylesheet" href="project-motion-story.css?v=guides-20261222">
   <link rel="stylesheet" href="white-case-20261011.css?v=guides-20261222">
-  <link rel="stylesheet" href="project-model-tour-20261221.css">
+  <link rel="stylesheet" href="project-model-tour-20261221.css?v=tours-20261224">
   <link rel="stylesheet" href="detail-layout-20261222.css">
   <script id="kw-vt-hold" defer blocking="render" src="data:text/javascript,"></script>
   <!-- The cover is this page's largest paint: fetch it as soon as the stylesheets are in (this script waits for them, so it never competes with first paint), not once case-study.js has arrived and built the stage. The same candidates and sizes as the stage's own <img> (case-study.js: a tour's or a story's), so it is one request. -->
-  <script>(function(){var k=new URLSearchParams(location.search).get("project");if(!/^(steering|vineRobot|brakeSim|scanner|javelin|materialTest|aura|carbonSeat|seat|ansysCfd|pool|lineFollower|formlabs|telecaster|education|ftc)$/.test(k||""))return;var d="assets/editorial/"+(k==="aura"?"aura-reframe-20261022/":k==="scanner"?"scanner-color-20261024/":k==="steering"?"steering-assembly-20261223/":"white-20261011/"),l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSizes=(k==="steering"||k==="vineRobot")&&new URLSearchParams(location.search).get("story")!=="classic"?"(max-aspect-ratio: 4/5) 160vw, min(100vw, 1440px)":"(max-aspect-ratio: 4/5) 150vw, (max-height: 542px) min(100vw, 588px), min(100vw, calc(150vh - 225px))";l.imageSrcset=[480,960,1200,1800].map(function(w){return(w===1200&&k!=="aura"&&k!=="scanner"&&k!=="steering"?"assets/editorial/white-20261022/":d)+k+"-wide-"+w+".webp "+w+"w"}).join(", ");document.head.appendChild(l)})()</script>
+  <script>(function(){var k=new URLSearchParams(location.search).get("project");if(!/^(steering|vineRobot|brakeSim|jacket|scanner|javelin|materialTest|aura|carbonSeat|seat|ansysCfd|pool|lineFollower|formlabs|telecaster|education|ftc)$/.test(k||""))return;var c=new URLSearchParams(location.search).get("story")==="classic",a=k==="aura"&&!c,b=k==="seat"&&!c,d="assets/editorial/"+(a?"aura-20261223/":b?"seat-mk7-20261224/":k==="aura"?"aura-reframe-20261022/":k==="scanner"?"scanner-color-20261024/":k==="steering"?"steering-assembly-20261223/":k==="jacket"?"jacket-20261223/":"white-20261011/"),l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSizes=(/^(steering|vineRobot|jacket)$/.test(k)||a||b)&&!c?"(max-aspect-ratio: 4/5) 160vw, min(100vw, 1440px)":"(max-aspect-ratio: 4/5) 150vw, (max-height: 542px) min(100vw, 588px), min(100vw, calc(150vh - 225px))";l.imageSrcset=[480,960,1200,1800].map(function(w){return(w===1200&&k!=="aura"&&k!=="scanner"&&k!=="steering"&&k!=="jacket"&&!b?"assets/editorial/white-20261022/":d)+k+"-wide-"+w+".webp "+w+"w"}).join(", ");document.head.appendChild(l)})()</script>
   <noscript><style>.case-skeleton { display: none; }</style></noscript>
   <!-- These five build the stage: ahead of the modules, which only wake it. -->
-  <script defer fetchpriority="high" src="project-data.js?v=polish-20261222"></script>
-  <script defer fetchpriority="high" src="case-study-data.js?v=guides-20261222"></script>
-  <script defer fetchpriority="high" src="case-study-media.js?v=polish-20261222"></script>
-  <script defer fetchpriority="high" src="case-study-supplements.js?v=navigator-20261215"></script>
-  <script defer fetchpriority="high" src="case-study.js?v=guides-20261222"></script>
+  <script defer fetchpriority="high" src="project-data.js?v=tours-20261224"></script>
+  <script defer fetchpriority="high" src="case-study-data.js?v=tours-20261224"></script>
+  <script defer fetchpriority="high" src="case-study-media.js?v=tours-20261224"></script>
+  <script defer fetchpriority="high" src="case-study-supplements.js?v=tours-20261224"></script>
+  <script defer fetchpriority="high" src="case-study.js?v=tours-20261224"></script>
   <script defer src="studio-project-bridge.js?v=case-reading-20261022"></script>
   <link rel="icon" href="icon-kw-20261222.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="icon-kw-20261222.svg" type="image/svg+xml">
@@ -63,10 +63,11 @@
   <script type="importmap">{"imports":{"three":"./vendor/three/0.185.0/build/three.module.js","three/addons/":"./vendor/three/0.185.0/examples/jsm/"}}</script>
   <link rel="modulepreload" fetchpriority="low" href="vendor/three/0.185.0/build/three.core.js">
   <link rel="modulepreload" fetchpriority="low" href="vendor/three/0.185.0/build/three.module.js">
-  <link rel="modulepreload" href="studio-inspector.js?v=assembly-20261223">
-  <link rel="preload" as="fetch" href="assets/studio-motion/index.json?v=assembly-20261223" crossorigin>
-  <script type="module" src="project-case-3d.js?v=assembly-20261223"></script>
-  <script type="module" src="project-motion-story.js?v=guides-20261222"></script>
+  <link rel="modulepreload" href="studio-inspector.js?v=tours-20261224">
+  <link rel="modulepreload" href="studio-finishes-20261223.js">
+  <link rel="preload" as="fetch" href="assets/studio-motion/index.json?v=tours-20261224" crossorigin>
+  <script type="module" src="project-case-3d.js?v=tours-20261224"></script>
+  <script type="module" src="project-motion-story.js?v=tours-20261224"></script>
 </head>
 <body class="case-mode-studio" data-case-mode="studio">
   <a class="skip-link" href="#case-main">Skip to case study</a>
@@ -95,6 +96,7 @@
           <a href="project-3d.html?project=steering">Mk.8 steering system →</a>
           <a href="project-3d.html?project=vineRobot">Vine everting robot →</a>
           <a href="project-3d.html?project=brakeSim">FSAE Racecar Brake →</a>
+          <a href="project-3d.html?project=jacket">jA/Cket cooling module →</a>
           <a href="project-3d.html?project=scanner">LiDAR scanner →</a>
           <a href="project-3d.html?project=javelin">Javelin VTOL drone →</a>
           <a href="project-3d.html?project=materialTest">Material property testing →</a>

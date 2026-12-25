@@ -15,6 +15,10 @@ Steering's drawing was made again on 2026-12-23, over its cover with the bearing
 and cross screws: `assets/editorial/lines-20261223/`. The homepage reads that one
 (the row's last value in `card-drawing-20261027.js`).
 
+The jA/Cket module's drawing was added on 2026-12-24: `assets/editorial/lines-20261224/`, made with this tool
+(`CARD_LINES_OUT` names the folder) from the pinned inspector. The head of its `provenance.json` was then written by hand,
+because `lines.py` writes the 2026-10-27 set's own date and purpose.
+
 Fifteen projects are traced. `ansysCfd` is skipped because its cover is a
 scientific CFD plot. All 16 covers are renders, so no project needed the
 photo fallback, and no project used edge extraction from the cover image.

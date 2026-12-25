@@ -49,7 +49,7 @@ test("plots beside their text, plots that slide, and the resume bar", { skip: ch
     }) });
   try {
     await t.test("desktop: a plot stands beside its text, with its \"+\" on the caption's line; below 1280 px and when wider it stays under it", async () => {
-      for (const key of ["scanner", "materialTest", "ansysCfd", "education", "brakeSim"]) {
+      for (const key of ["scanner", "materialTest", "ansysCfd", "education", "brakeSim", "jacket"]) {
         const { ctx, page, errors } = await open(desktop(1440, 900), `case-study.html?project=${key}&arrival=off&draw=off`);
         for (const [width, height] of [[1440, 900], [1366, 657], [1280, 800], [1279, 800], [1024, 768]]) {
           await page.setViewportSize({ width, height });

@@ -314,13 +314,13 @@ const realProjectCards = cards.filter((card) => !card.classList.contains("projec
 const filterStatus = document.getElementById("filter-status");
 const projectSearch = document.getElementById("project-search");
 const searchEmpty = document.querySelector(".search-empty");
-// The studio fills the two cells beside project 16 at three-column widths, only while every project is listed
+// The studio fills the cell beside project 17 in three columns and in two, only while every project is listed
 // and the search is empty; its own section takes over otherwise (home-20261120.css). It is not a card: it is
 // not counted or searched, it only fades with the cards that leave and enter.
 const studioTile = document.querySelector(".studio-tile");
 const studioSection = document.getElementById("studio");
-const threeColumns = window.matchMedia("(min-width: 1001px)");
-const gridItems = () => (studioTile && threeColumns.matches ? [...cards, studioTile] : cards);
+const besideCards = window.matchMedia("(min-width: 601px)");
+const gridItems = () => (studioTile && besideCards.matches ? [...cards, studioTile] : cards);
 
 // Filter motion (FLIP): cards that stay glide from where they were to their new places (a card
 // that would travel more than 0.8 of a screen fades in at its new place instead of whooshing
@@ -499,7 +499,8 @@ function applyProjectFilter(button) {
     const categoryMatch = filter === "all"
       || card.classList.contains("project-card--studio")
       || (card.dataset.category || "").split(/\s+/).includes(filter);
-    const searchText = `${card.querySelector(".project-body")?.textContent || card.textContent} ${card.dataset.category || ""}`.toLowerCase();
+    // (the project's key too: a name written with a mark inside, jA/Cket, is found by its plain word)
+    const searchText = `${card.querySelector(".project-body")?.textContent || card.textContent} ${card.dataset.category || ""} ${card.dataset.project || ""}`.toLowerCase();
     const show = categoryMatch && (!query || searchText.includes(query));
     card.classList.toggle("is-hidden", !show);
     if (!show) window.cardExplosions?.reset(card, true);

@@ -19,7 +19,8 @@ test('The phone block stands alone: every rule in it is inside a query of the pa
     rest = rest.slice(0, at) + rest.slice(end);
   }
   assert.equal(rest.trim(), '');
-  assert.deepEqual(widths, [700, 367, 359, 330]);
+  // (and after them the heights of two tours' own caption boxes: the AURA module's, seven-tours-20261223; the cooling module's, jacket-20261224)
+  assert.deepEqual(widths, [700, 367, 359, 330, 700, 367, 700, 404]);
   assert.match(await read('case-study.css'), /@media \(max-width: 700px\) \{\s*(?:\/\*[^*]*\*\/\s*)?:root \{ --gutter: 20px;/, 'the page\'s own phone width');
   assert.match(await read('project-model-tour-20261221.js'), /const onPhone = \(\) => phone\(\) && window\.innerWidth <= 700;/, 'and the engine\'s');
 });

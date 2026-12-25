@@ -1,11 +1,11 @@
 import { layoutAnnotation, maskRegions } from './project-annotation-layout.js?v=dtb-20261027';
 import { renderPressureLegend } from './project-pressure-legend.js';
-import { projectMotionLabels } from './project-motion-labels.js?v=assembly-20261223';
-import { projectMotionNotes } from './project-motion-notes.js?v=seat-truth-20261022';
+import { projectMotionLabels } from './project-motion-labels.js?v=tours-20261224';
+import { projectMotionNotes } from './project-motion-notes.js?v=tours-20261224';
 
 // Drawn callouts (2026-10-28): per-phase hardware occupancy of the published
 // detail frames (assets/detail-callouts-20261028/provenance.json), by content tag.
-const OCCUPANCY = { steering: '2685ec27b1', vineRobot: 'e04fa96249', javelin: 'd7952fe832', brakeSim: '9b6b82c455', aura: '79ac4f779d',
+const OCCUPANCY = { steering: '2685ec27b1', vineRobot: 'e04fa96249', javelin: 'd7952fe832', brakeSim: '9b6b82c455', jacket: '9dfcac47f6', aura: '79ac4f779d',
   scanner: 'fa6aace024', seat: '0e1b157fc6', materialTest: '83a08788e4', ansysCfd: 'a96c9743f2', pool: '1986d008d3', lineFollower: '1e62cf803e',
   formlabs: '87d1485484', education: '9dcda4fbaf', ftc: '5f999702c3', telecaster: 'a2128bc07e', carbonSeat: 'd8b74d7d1a' };
 // A leader draws from its note to its part on the stroke ease and its dot lands;
@@ -13,7 +13,7 @@ const OCCUPANCY = { steering: '2685ec27b1', vineRobot: 'e04fa96249', javelin: 'd
 // further input meets a settled callout within 250 ms.
 // The published frame anchors with every point re-baked for the corrected label
 // targets (project-motion-labels.js); ?callouts=classic keeps today's file.
-const DRAWN_ANCHORS = 'assets/detail-callouts-20261028/anchors.a2c7e617d0.json';
+const DRAWN_ANCHORS = 'assets/detail-callouts-20261028/anchors.3f65eba628.json';
 const STROKE = 'cubic-bezier(.45,0,.2,1)', DRAW_MS = 200, DOT_DELAY = 130, DOT_MS = 80, RETRACT_MS = 120, ARRIVAL_WAIT_MS = 7000, TRACK_BELOW = .25;
 const clamp = value => Math.max(0, Math.min(1, Number(value) || 0));
 // Timers are optional so the story also runs in hosts without them (tests).

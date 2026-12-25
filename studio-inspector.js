@@ -5,9 +5,10 @@ import { createProjectResourceCache, fetchProjectBuffer, abortError } from './st
 import { clampProgress, readBufferView, createSampledMotion } from './studio-motion-runtime.js?v=page-integrated-20260930';
 import { applyPhotoFinish, applyPhotoPart } from './studio-photo-materials.js?v=steel-20261216';
 import { installSourceMaterial } from './studio-inspector-materials.js?v=refined-20260930';
+import { FILM_RENDER_ORDER, finishesFor, installStudioFinish } from './studio-finishes-20261223.js';
 import { fitCameraEnvelope } from './studio-inspector-camera.js';
 
-const RELEASE = 'assembly-20261223';
+const RELEASE = 'tours-20261224';
 const ASSET_ROOT = new URL('./assets/studio-motion/', import.meta.url);
 const WORLD_ROTATION = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 const toWorld = (point) => new THREE.Vector3().fromArray(point).applyQuaternion(WORLD_ROTATION);
@@ -56,6 +57,7 @@ function createMaterial(source, key) {
   material.userData.source = source;
   material.userData.motionUniforms = {};
   installSourceMaterial(material, source);
+  if (source.finish) installStudioFinish(material, source);
   return material;
 }
 
@@ -176,7 +178,10 @@ function buildResource(key, manifest, geometryBuffer, motionBuffer, { initial = 
       object.name = source.name;
       const opaqueSurface = assigned.every(material => !material.transparent && !material.userData.source.unlit && material.transmission < .02);
       object.castShadow = opaqueSurface;
-      object.receiveShadow = assigned.some(material => !material.userData.source.unlit);
+      // A see-through wall (a slot's film finish) takes no hard shadow, and is drawn at its own fixed place in the order.
+      const film = assigned.some(material => material.userData.source.finish?.film);
+      object.receiveShadow = !film && assigned.some(material => !material.userData.source.unlit);
+      if (film) object.renderOrder = FILM_RENDER_ORDER;
       object.userData.group = source.group;
       object.userData.sourceName = source.name;
       const transform = source.transform || {};
@@ -213,17 +218,20 @@ function buildResource(key, manifest, geometryBuffer, motionBuffer, { initial = 
     // needed to frame a complete assembly/explosion without clipping.
     const bounds = new THREE.Box3();
     for (const node of new Set(nodes)) if (!node.userData.presentationHidden) bounds.expandByObject(node);
+    // (seven-tours-20261223: but for parts that say so, `framed: false`: a tour's hidden sets are lit with the rest and leave the frame as it is)
+    const framed = manifest.nodes.some((source) => source.framed === false) ? new THREE.Box3() : null;
+    if (framed) manifest.nodes.forEach((source, i) => { if (source.framed !== false && nodes[i]) framed.expandByObject(nodes[i]); });
     // Analytic mechanisms can extend beyond the archived one-sided samples.
     // Their initial controller exposes the same envelope as full motion, so
     // camera fitting is complete before the first visible source pose.
     const motionBounds = motion.bounds || manifest.bounds?.motion;
     if (motionBounds && key !== 'ansysCfd') {
       const { min, max } = motionBounds;
-      for (const x of [min[0], max[0]]) for (const y of [min[1], max[1]]) for (const z of [min[2], max[2]]) bounds.expandByPoint(toWorld([x, y, z]));
+      for (const x of [min[0], max[0]]) for (const y of [min[1], max[1]]) for (const z of [min[2], max[2]]) { bounds.expandByPoint(toWorld([x, y, z])); framed?.expandByPoint(toWorld([x, y, z])); }
     }
     let motionController = null, motionRequest = null, closed = false;
     const entry = {
-      key, root, manifest, motion, nodes, anchors, bounds, motionReady: !initial,
+      key, root, manifest, motion, nodes, anchors, bounds, framed, motionReady: !initial,
       get byteLength() {
         let gpuBytes = 0;
         const buffers = new Set(entry.motion.buffers);
@@ -510,6 +518,7 @@ export function createStudioInspector({
       const [geometryBuffer, motionBuffer] = await Promise.all([
         fetchProjectBuffer(new URL(geometryFile || 'geometry.bin.gz', url), { signal }),
         fetchProjectBuffer(new URL(initialFile || motionFile || 'motion.bin.gz', url), { signal }),
+        finishesFor(manifest),
       ]);
       if (signal.aborted) throw abortError();
       return buildResource(key, manifest, geometryBuffer, motionBuffer, { initial: !!initialFile, batch: batchParts,
@@ -817,7 +826,7 @@ export function createStudioInspector({
     // Fit once to the entire source motion envelope using the original camera
     // axes. This keeps distant exploded components visible without moving the
     // camera as progress changes or altering the initial viewing direction.
-    const fitted = fitCameraEnvelope({ bounds, position: sourcePosition, target, up, sourceAspect, aspect, fov: camera.fov || 38, orthoScale: frameWidth });
+    const fitted = fitCameraEnvelope({ bounds: entry.framed || bounds, position: sourcePosition, target, up, sourceAspect, aspect, fov: camera.fov || 38, orthoScale: frameWidth });
     if (orthographic) frameWidth = fitted.frameWidth;
     else sourcePosition.copy(target).addScaledVector(fitted.forward, -fitted.distance);
     // A dated frame derivative may re-frame one small project. Its centre (x, y,

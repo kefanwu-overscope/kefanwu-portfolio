@@ -12,7 +12,9 @@ const index = JSON.parse(await readFile(new URL('../../assets/studio-motion/inde
 const manifests = Object.fromEntries(await Promise.all(Object.entries(index.projects).map(async ([key, value]) => [
   key, JSON.parse(await readFile(new URL(`../../assets/studio-motion/${value.manifest}`, import.meta.url), 'utf8')),
 ])));
-const frameAnchors = JSON.parse(await readFile(new URL('../../assets/exploded/scanner-color-20261024/anchors.json', import.meta.url), 'utf8'));
+// Where the points were in the frames: the first published record, and for a project that joined later the callouts' own.
+const drawn = /const DRAWN_ANCHORS = '([^']+)';/.exec(await readFile(new URL('../../project-motion-story.js', import.meta.url), 'utf8'))[1];
+const frameAnchors = { ...JSON.parse(await readFile(new URL(`../../${drawn}`, import.meta.url), 'utf8')), ...JSON.parse(await readFile(new URL('../../assets/exploded/scanner-color-20261024/anchors.json', import.meta.url), 'utf8')) };
 
 test('Every concise reading retains its source step and resolves an exact component target', () => {
   assert.deepEqual(Object.keys(projectMotionLabels).sort(), Object.keys(projectMotionNotes).sort());
@@ -31,7 +33,7 @@ test('Every concise reading retains its source step and resolves an exact compon
       total++;
     }
   }
-  assert.equal(total, 72);
+  assert.equal(total, 76);
 });
 
 test('Every photo finish matches an indexed source material rather than a broad inferred category', () => {

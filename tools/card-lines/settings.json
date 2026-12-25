@@ -25,6 +25,12 @@
     "brakeSim": {
       "alpha_levels": 16,
       "_why": "80 drilled holes, each with a far wall and a near edge: 16 coverage steps keep the file near 30 KB."
+    },
+    "jacket": {
+      "quiet": [
+        "^Radiator fins$"
+      ],
+      "_why": "Radiator: the strips between the flat tubes are folds shorter than any drawn, so the core shows its tubes and not a black bar on small cards."
     }
   },
   "_clearParts": "Clear parts (pool side panels, Smelly acrylic) are drawn as solid panels. A glass layer (settings \"glass\") was tried: the cover refracts and softens what is behind them (transmission pass), so lines of the hidden rack, pinion and rods missed the cover by several pixels. Their own edges register exactly."

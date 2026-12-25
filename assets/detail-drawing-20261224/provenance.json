@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-24",
+ "purpose": "Line layers for the jA/Cket page's \"drawn, then built\" arrival (project-motion-arrival.js): one transparent layer per story step, registered on the frame-0 cover.",
+ "model": {
+  "manifest": "assets/studio-motion/jacket-20261223/manifest.664ed1690b242e1b.json",
+  "sha256": "664ed1690b242e1bf97e9129623fc4a260c90f8dec188de66d570b64bb6ae352"
+ },
+ "cover": "assets/editorial/jacket-20261223/jacket-wide-1800.webp",
+ "renderer": "Three.js r185 with the page's own studio-inspector.js, loaded as tools/white-studio/export.js loads a cover; then the cover camera renders the prepass and line pass of drafting-arrival-20261027.js at 3600x2400 with paper and ghost removed: the same tool as the other projects' layers (assets/detail-drawing-20261027/provenance.json), kept outside this repository, with this project's story order added.",
+ "method": "Outlines at part or depth changes #111316, folds #505b66. Premultiplied box-filtered to 1800 and 900 px wide, lossless WebP, transparent background. No pixel of a cover is read to draw the lines; the cover is only used to check registration.",
+ "registrationNote": "The cover was drawn at twice its size and halved and the check picture was not, so they differ most in the radiator's fine fins; camera and pose are the same.",
+ "layout": "<key>.<tag>/<step>-<width>.webp; tag = first 10 hex of the SHA256 over all layers. Immutable.",
+ "projects": {
+  "jacket": {
+   "dir": "assets/detail-drawing-20261224/jacket.f928ac9c36/",
+   "steps": 6,
+   "stepStartsMs": [
+    0,
+    106,
+    212,
+    318,
+    424,
+    530
+   ],
+   "topDownSweep": false,
+   "story": "Heat path, from the air to the room: the cold fan, duct and outlet; the cold heatsink; the Peltier modules and the waterblock; the water loop; the radiator with its fans; the divider and the board last.",
+   "bytes": {
+    "900": 23418,
+    "1800": 30652
+   },
+   "registration": {
+    "meanAbs": 0.2527,
+    "p99": 5,
+    "max": 69
+   },
+   "files": {
+    "0-1800.webp": "68b229335df831726fa7d2825193dc18efa53f689ff16163376ef9a89ff4c355",
+    "0-900.webp": "2ba9b7541ccde33e0cb9276b2b4a5d115468c9e090531902226642cdb9454320",
+    "1-1800.webp": "d9413eb3c9eff2e008a293aa32e717ba255fd428e06511e2b726e681d5dc0220",
+    "1-900.webp": "6b8468c3b9b59431022c886b63a91010b21556170aadc016bec7cfd4e4237007",
+    "2-1800.webp": "d54f62ba5979f88301bf5a9fe1b5431c5ed0988588f71cc7e6a8c1cf86a71237",
+    "2-900.webp": "6f9c255e3876fedaf7d1775d47ed5d26c43f547071404c0d3640d9f9267f19c9",
+    "3-1800.webp": "0fce710eab194189da2ae28c1430f12c36a33a06bc9be5909ea21ed19498da7d",
+    "3-900.webp": "3aaeaa80e32b0e7ef649b5eae7e027808e5a686ff5b58dece8607052a8caac06",
+    "4-1800.webp": "fdc1fe85adec9501a01900b22bce75e68d25041eef928d3214739b9185221f65",
+    "4-900.webp": "ff59cba44c8ffe8999f668054b232a0feb3b400b031a2f6407a7c900e5f92f64",
+    "5-1800.webp": "d33a70967a8f9a8da60e7694416b8fdde8cbcffcf421d70559b5bbbc26a82186",
+    "5-900.webp": "41800c4bb2c84af512fabfd164fce2aee79209af18b4e56f25de04581885ba21"
+   }
+  }
+ }
+}

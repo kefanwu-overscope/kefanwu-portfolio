@@ -88,7 +88,7 @@ test("project pages: the homepage's header, and the layout sheet below the model
     });
     for (const [width, height] of [[1440, 900], [390, 844]]) {
       await t.test(`the chapter bar, the story and a chapter link follow the header at ${width}`, async () => {
-        const { ctx, page } = await open({ width, height }, "case-study.html?project=aura", { reducedMotion: "no-preference" });
+        const { ctx, page } = await open({ width, height }, "case-study.html?project=aura&story=classic", { reducedMotion: "no-preference" });
         const at = await page.evaluate(async () => {
           document.documentElement.style.scrollBehavior = "auto";
           const box = (s) => document.querySelector(s).getBoundingClientRect(), frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -160,7 +160,7 @@ test("project pages: the homepage's header, and the layout sheet below the model
       });
     }
     await t.test("in the three facts no number leaves its unit, no line starts on a dash and the last word is not alone", async () => {
-      const KEYS = ["steering", "vineRobot", "brakeSim", "scanner", "javelin", "materialTest", "aura", "carbonSeat", "seat", "ansysCfd", "pool", "lineFollower", "formlabs", "telecaster", "education", "ftc"];
+      const KEYS = ["steering", "vineRobot", "brakeSim", "jacket", "scanner", "javelin", "materialTest", "aura", "carbonSeat", "seat", "ansysCfd", "pool", "lineFollower", "formlabs", "telecaster", "education", "ftc"];
       const { ctx, page } = await open({ width: 320, height: 844 }, "index.html");
       for (const key of KEYS) {
         await page.goto(`${server.base}/case-study.html?project=${key}`); await page.waitForSelector(".case-summary");
@@ -197,7 +197,7 @@ test("project pages: the homepage's header, and the layout sheet below the model
       const { ctx, page } = await open({ width: 1024, height: 768 }, "index.html");
       const keys = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href*="case-study.html?project="]')].map((a) => new URL(a.href).searchParams.get("project")))]);
       await ctx.close();
-      assert.equal(keys.length, 16);
+      assert.equal(keys.length, 17);
       for (const query of [...keys, "steering&story=classic"]) for (const width of [1024, 390]) {
         const opened = await open({ width, height: 844 }, `case-study.html?project=${query}`);
         const found = await opened.page.evaluate((file) => {

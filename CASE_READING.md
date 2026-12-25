@@ -1,5 +1,9 @@
 # Shared case-study readability · 2026-10-09
 
+> Since 2026-12-24 there are 17 projects and 68 chapters: the jA/Cket cooling module (`jacket`, place 04) was added with the same reading
+> structure. Its text is held by `tools/readability-tests/approved-additions-20261224-jacket.json`. The counts below are those of the
+> dated revision.
+
 This revision builds on 5fa2eb78 and applies the same reading structure to
 `case-study.html` and `project-3d.html`. It does not change project models,
 motion, annotation coordinates, room rendering, scientific image bytes or

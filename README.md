@@ -1,5 +1,13 @@
 # Kefan Wu Portfolio Site
 
+## Seventeen projects · 2026-12-24
+
+The gallery has 17 projects since the jA/Cket cooling module took place 04: steering, vineRobot, brakeSim, **jacket**, scanner,
+javelin, materialTest, aura, carbonSeat, seat, ansysCfd, pool, lineFollower, formlabs, telecaster, education, ftc. The studio
+still shows 16 exhibits: the jacket has none yet. How its page, pictures and card were made:
+[tools/jacket-page-20261224/README.md](tools/jacket-page-20261224/README.md) and
+[tools/jacket-model-20261223/README.md](tools/jacket-model-20261223/README.md).
+
 ## Current state · 2026-10-13 (c71e1b8b)
 
 White homepage with the real race-car hero blended into white (assets/hero-fsae-context-20261013/),
@@ -75,18 +83,18 @@ a framework or build step. GitHub `main` deploys to Vercel.
 
 - **`index.html`** introduces the work through the race-car hero, a primary
   3D Studio action, highlighted studio navigation, and a large workshop preview
-  after the searchable 16-project grid and before the approach section.
+  beside the last project of the searchable 17-project grid.
 - **`case-study.html?project=<key>`** opens a native page for every project.
-  All 16 stories have four chapters, a gallery of remaining source images, technical
+  All 17 stories have four chapters, a gallery of remaining source images, technical
   records, and a next-project link. Homepage cards use ordinary links; they no
   longer open a project modal. Image zoom remains available in each case page.
 - **`experience.html`** is the existing interactive 3D studio. It shows 16 project
   exhibits; returning from a project keeps the room loaded.
 
-`project-data.js` preserves the shared source records and 93 gallery images.
-`case-study-data.js` adds editorial structure for the 16 pages. The original
+`project-data.js` preserves the shared source records and their gallery images.
+`case-study-data.js` adds editorial structure for the 17 pages. The original
 Steering, Vine and Scanner stories retain their text; navigation now covers all
-16 projects in homepage order.
+17 projects in homepage order.
 
 ## Historical case-page delivery · 2026-09-13
 

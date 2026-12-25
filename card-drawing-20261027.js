@@ -18,7 +18,7 @@
  *   network with real content: only after the window load event (or 4 s), and only once both hero
  *   photo layers and every cover within about one screen (at most 1000 px) of the viewport have
  *   finished loading. Then every card's drawing is requested, nearest first, at most 4 at a time
- *   (4-29 KB each; all 15 are 117 KiB at 600 w, 247 KiB at 1200 w): a drawing requested only when
+ *   (4-29 KB each; all 16 are 125 KiB at 600 w, 261 KiB at 1200 w): a drawing requested only when
  *   its card came near was not there yet when a fast scroll brought the card on screen.
  * - Waiting (phase "primed"): a card whose drawing has decoded is armed while it is off screen:
  *   page-white paper over the cover with its own drawing at PENCIL. On screen that is a quiet pencil
@@ -109,18 +109,19 @@
   // wipe spends its time crossing the object instead of the empty margins; q10/q90 are where 10 %
   // and 90 % of its ink lies along the wipe (tools/card-lines/wipe_ink.py prints all four values).
   // Regenerating a drawing means a new dated folder and new values here: steering names its own folder,
-  // drawn again on 2026-12-23 with the bearings and the lower shaft's cross screws.
+  // drawn again on 2026-12-23 with the bearings and the lower shaft's cross screws, and so does the jacket, new on 2026-12-24.
   const DIR = "assets/editorial/lines-20261027/";
   const LINES = {
     steering: ["6ae15aa37246", "f99b9ad38f3a", 0.298, 0.702, 0.384, 0.626, "assets/editorial/lines-20261223/"],
     vineRobot: ["d189d8871eb5", "a25b835fdcd0", 0.332, 0.668, 0.369, 0.619],
     brakeSim: ["c2db83750a22", "9c8324c308a2", 0.223, 0.777, 0.292, 0.7],
+    jacket: ["d2660e74a7d0", "e01dc4fc6b7b", 0.327, 0.673, 0.401, 0.653, "assets/editorial/lines-20261224/"],
     scanner: ["3321b1109767", "2ed1a61b35b8", 0.228, 0.772, 0.296, 0.704],
     javelin: ["0b28f45f849d", "c9e824e05a24", 0.323, 0.677, 0.357, 0.636],
     materialTest: ["c795fc816ef7", "162f0a0419bd", 0.36, 0.64, 0.452, 0.56],
-    aura: ["19d8c1d6b56e", "d075460189ed", 0.387, 0.613, 0.42, 0.6],
+    aura: ["ab68791d2a62", "b1ed4f7bb2a3", 0.218, 0.782, 0.284, 0.674, "assets/editorial/lines-20261224/"],
     carbonSeat: ["fcbf6bdd12cd", "06852f3e1e86", 0.332, 0.668, 0.376, 0.626],
-    seat: ["ceaaf3ab2376", "415565adf8bd", 0.302, 0.698, 0.375, 0.632],
+    seat: ["ced28d00403e", "0e58725366c0", 0.302, 0.698, 0.381, 0.63, "assets/editorial/lines-20261224/"],
     pool: ["bb6df18c0ed7", "265b6c3ab57c", 0.24, 0.76, 0.357, 0.693],
     lineFollower: ["9a02cf6cca95", "3c8c82bdaf04", 0.132, 0.868, 0.371, 0.786],
     formlabs: ["6c3b232ab44b", "9b08a092188e", 0.182, 0.818, 0.331, 0.701],

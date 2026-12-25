@@ -73,5 +73,7 @@ test('The cover, both line drawings and the callout points are made from this pa
   const now = JSON.parse(read(/const DRAWN_ANCHORS = '([^']+)';/.exec(read('project-motion-story.js'))[1])), was = JSON.parse(read('assets/detail-callouts-20261028/anchors.36cd6c30cd.json'));
   const moved = now.steering.points.flatMap((p, i) => (p.x === was.steering.points[i].x && p.y === was.steering.points[i].y ? [] : [i]));
   assert.deepEqual(moved, Array.from({ length: 17 }, (u, i) => i + 10));
-  assert.deepEqual({ ...now, steering: { ...now.steering, points: was.steering.points } }, was);
+  // (and a project that joined later has its own points beside them: jacket, 2026-12-24)
+  const { jacket, ...others } = now; assert.ok(jacket);
+  assert.deepEqual({ ...others, steering: { ...others.steering, points: was.steering.points } }, was);
 });

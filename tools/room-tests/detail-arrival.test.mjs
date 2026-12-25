@@ -8,15 +8,18 @@ const text = (path) => read(path).toString('utf8');
 const arrival = text('project-motion-arrival.js');
 const table = /const FRAME_DRAWINGS = (\{[\s\S]*?\});/.exec(arrival)?.[1];
 const drawings = Function(`return ${table}`)();
+// 2026-12-24: a tour with a cover of its own has its own drawing.
+const tourDrawings = Function(`return ${/const TOUR_DRAWINGS = (\{[\s\S]*?\});/.exec(arrival)[1]}`)();
+const allDrawings = [...Object.entries(drawings), ...Object.entries(tourDrawings)];
 const projects = Object.keys(Function(`return ${/const OCCUPANCY = (\{[\s\S]*?\});/.exec(text('project-motion-story.js'))[1]}`)());
-// One dated folder and record for all projects; steering has its own since it was drawn again (2026-12-23).
+// One dated folder and record for all projects; steering has its own since it was drawn again (2026-12-23), and jacket came with one (2026-12-24).
 const folder = (date = '20261027') => `assets/detail-drawing-${date}/`;
 const provenance = (date) => JSON.parse(text(`${folder(date)}provenance.json`)).projects;
 
 test('Every project has line layers for each story step, in both published widths', () => {
-  assert.equal(projects.length, 16);
+  assert.equal(projects.length, 17);
   assert.deepEqual(Object.keys(drawings).sort(), [...projects].sort());
-  for (const [key, [tag, steps, date]] of Object.entries(drawings)) {
+  for (const [key, [tag, steps, date]] of allDrawings) {
     for (let step = 0; step < steps; step++) for (const width of [900, 1800]) {
       const file = `${folder(date)}${key}.${tag}/${step}-${width}.webp`;
       assert(existsSync(new URL(`../../${file}`, import.meta.url)), `${file} exists`);
@@ -25,7 +28,7 @@ test('Every project has line layers for each story step, in both published width
 });
 
 test('The provenance record matches the published layers byte for byte', () => {
-  for (const [key, [tag, steps, date]] of Object.entries(drawings)) {
+  for (const [key, [tag, steps, date]] of allDrawings) {
     const record = provenance(date)[key];
     assert(record, `${key} has a provenance record`);
     assert.equal(record.dir, `${folder(date)}${key}.${tag}/`);
@@ -61,11 +64,16 @@ test('Both pages fetch the cover from the head: the same candidates and sizes as
   const renderer = text('case-study.js');
   const directory = /const coverDirectory = (.*?);\r?\n/.exec(renderer)[1];
   const srcset = /srcset: (\[480, 960, 1200, 1800\]\.map\(.*?\.join\(', '\)),\r?\n/.exec(renderer)[1];
-  const written = Function('key', `const coverDirectory = ${directory}; return ${srcset};`);
+  // 2026-12-24: a project whose tour has a cover of its own shows the story's under ?story=classic.
+  const own = /const TOUR_COVERS = (\{.*?\});/.exec(renderer)[1], owned = Object.keys(Function(`return ${own}`)());
+  const written = Function('key', 'classic', `const TOUR_COVERS = ${own}, tourCover = (name) => name in TOUR_COVERS && !classic, coverDirectory = ${directory}; return ${srcset};`);
   // sharp-20261214: a tour's cover and a story's have their own sizes (the width each is drawn at).
   const [, tourSizes, storySizes] = /const coverSizes = tourKey \? '([^']+)'\r?\n\s*: '([^']+)';/.exec(renderer);
   assert.equal((renderer.match(/ sizes="\$\{escape\(coverSizes\)\}"/g) || []).length, 2, 'both stage markups write coverSizes');
-  const sizesFor = (key, search = '') => ['steering', 'vineRobot'].includes(key) && new URLSearchParams(search).get('story') !== 'classic' ? tourSizes : storySizes;
+  // (the tours are the ones case-study.js lists)
+  const tours = Object.keys(Function(`return (${/const TOUR_PROJECTS = (\{[\s\S]*?\n  \});/.exec(renderer)[1]})`)());
+  assert(tours.length >= 3 && tours.every((key) => projects.includes(key)), `${tours}`);
+  const sizesFor = (key, search = '') => tours.includes(key) && new URLSearchParams(search).get('story') !== 'classic' ? tourSizes : storySizes;
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = text(page);
     const snippet = /<script>(\(function\(\)\{var k=new URLSearchParams[\s\S]*?)<\/script>/.exec(html)[1];
@@ -83,7 +91,8 @@ test('Both pages fetch the cover from the head: the same candidates and sizes as
       assert.equal(link.imageSrcset, written(key), `${page} ${key}`);
       for (const candidate of link.imageSrcset.split(', ')) assert(existsSync(new URL(`../../${candidate.split(' ')[0]}`, import.meta.url)), candidate);
     }
-    for (const key of ['steering', 'vineRobot']) assert.equal(run(`?project=${key}&story=classic`)[0].imageSizes, storySizes, `${page} ${key} classic story`);
+    for (const key of tours) assert.equal(run(`?project=${key}&story=classic`)[0].imageSizes, storySizes, `${page} ${key} classic story`);
+    for (const key of owned) assert.equal(run(`?project=${key}&story=classic`)[0].imageSrcset, written(key, true), `${page} ${key} classic cover`);
     assert.equal(run('?project=nothing').length, 0, 'An unknown project fetches nothing');
     assert.equal(run('').length, 0);
   }

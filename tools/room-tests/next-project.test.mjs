@@ -12,13 +12,15 @@ const renderer = text('case-study.js'), css = text('case-study.css');
 const context = vm.createContext({ window: {} });
 vm.runInContext(text('case-study-data.js'), context);
 const cases = context.window.caseStudyData, keys = Object.keys(cases);
-const files = vm.runInNewContext(`(${/const coverFiles = (\(key\) => \{[\s\S]*?\n  \});/.exec(renderer)[1]})`);
+// (a project whose tour has a cover of its own, TOUR_COVERS, shows it here from the day its homepage card does, NEW_CARDS)
+assert.match(renderer, /const tourCover = \(name\) => \(name === key \? Boolean\(tourKey\) : NEW_CARDS\.includes\(name\)\) && has\(TOUR_COVERS, name\);/);
+const files = vm.runInNewContext(`${renderer.match(/const (?:TOUR_COVERS|NEW_CARDS) = .*?;/g).join(' ')} const tourCover = (name) => NEW_CARDS.includes(name) && name in TOUR_COVERS; (${/const coverFiles = (\(key\) => \{[\s\S]*?\n  \});/.exec(renderer)[1]})`);
 const block = /<section class="next-section"[\s\S]*?<\/section>/.exec(renderer)[0];
 
-test('The sixteen next links make one loop, and every next cover is on disk at all four widths', () => {
+test('The seventeen next links make one loop, and every next cover is on disk at all four widths', () => {
   const seen = [];
   for (let key = keys[0]; !seen.includes(key); key = cases[key].next) seen.push(key);
-  assert.equal(seen.length, 16);
+  assert.equal(seen.length, 17);
   assert.equal(cases[seen.at(-1)].next, seen[0], 'The last project leads back to the first');
   for (const key of keys) {
     const { src, srcset } = files(key);
@@ -44,7 +46,7 @@ test('The block is one link around the name and the cover; contact links and the
 
 test('Two covers with a small, low model are drawn larger and centred, and the file asked for follows the zoom', () => {
   const frames = vm.runInNewContext(`(${/const nextFrame = (\{[^;]*\})\[nextKey\];/.exec(renderer)[1]})`);
-  assert.deepEqual(Object.keys(frames), ['aura', 'education']);
+  assert.deepEqual(Object.keys(frames), ['education']);
   for (const [zoom, x, y] of Object.values(frames)) assert(zoom > 1 && zoom < 2 && Math.abs(x - .5) < .05 && y > .55 && y < .75);
   assert.match(block, /sizes="\(max-width: 700px\) calc\(\$\{nextZoom\} \* \(100vw - 40px\)\), calc\(\$\{nextZoom\} \* min\(44vw, 620px\)\)"/);
   assert.match(css, /\.next-cover img \{[^}]*transform: scale\(var\(--next-zoom, 1\)\) translate\(var\(--next-x, 0%\), var\(--next-y, 0%\)\); \}/);

@@ -13,6 +13,7 @@ const presentation = {
       "brakeSim-temperature-result"
     ]
   ],
+  jacket: ['product analysis fabrication', 'Water and air flow', ['jacket-size', 'jacket-model-check', 'jacket-seal']],
   aura: ['robotics product fabrication', 'Assembly sequence', ['aura-initial-payload', 'aura-tested-payload', 'aura-drive-model']],
   carbonSeat: ['motorsport product fabrication', 'Illustrative layup stages', ['carbonSeat-resin', 'carbonSeat-main-layup', 'carbonSeat-local-reinforcement']],
   seat: ['motorsport product fabrication', 'Seat unfold', ['seat-vehicle', 'seat-responsibility', 'seat-material']],

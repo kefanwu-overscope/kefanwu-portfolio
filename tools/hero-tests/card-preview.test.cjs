@@ -89,7 +89,7 @@ async function open(browser, base, opts = DESKTOP, query = "?draw=off", init = n
   page.on("requestfailed", settled);
   await page.goto(`${base}/index.html${query}`, { waitUntil: "load" });
   await page.waitForFunction(() => window.cardExplosions && window.cardExplosions.inspect
-    && document.querySelectorAll(".project-card.has-explode").length === 16, null, { timeout: 15000 });
+    && document.querySelectorAll(".project-card.has-explode").length === 17, null, { timeout: 15000 });
   return { ctx, page, errors, frames };
 }
 const resetLog = (page) => page.evaluate(() => { const l = window.__pv; l.wheels = 0; l.wheelsPrevented = 0; l.cards = {}; l.blank = 0; l.coverGone = 0; l.poseOverInk = 0; });
@@ -386,17 +386,17 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
         const parkedOn = await page.evaluate(() => document.elementFromPoint(700, 870)?.closest(".project-card")?.dataset.project || null);
         assert.ok(parkedOn, "the cursor is parked on a card");
         await playingNow(page, parkedOn);
-        // Keyboard focus moves on from seat's link to the next card, which the browser scrolls into view.
-        await page.evaluate(() => document.querySelector('.project-card[data-project="seat"] .card-open').focus({ preventScroll: true }));
+        // Keyboard focus moves on from carbonSeat's link (the last of its row) to the next card, which the browser scrolls into view.
+        await page.evaluate(() => document.querySelector('.project-card[data-project="carbonSeat"] .card-open').focus({ preventScroll: true }));
         for (let i = 0; i < 6; i += 1) {
           await page.keyboard.press("Tab");
           const at = await page.evaluate(() => { const e = document.activeElement; return { card: e.closest(".project-card")?.dataset.project, link: e.classList.contains("card-open"), range: e.type === "range" }; });
-          if (at.card && at.card !== "seat" && (target === "link" ? at.link : at.range)) break;
+          if (at.card && at.card !== "carbonSeat" && (target === "link" ? at.link : at.range)) break;
         }
         await settleScroll(page, 150);   // the page's smooth scroll into view has ended
         const focus = await page.evaluate(() => { const e = document.activeElement; return { card: e.closest(".project-card")?.dataset.project, visible: e.matches(":focus-visible"), y: scrollY }; });
         const under = await page.evaluate(() => document.elementFromPoint(700, 870)?.closest(".project-card")?.dataset.project || null);
-        assert.ok(focus.card && focus.card !== "seat" && focus.visible, `${target}: keyboard focus on the next card (${JSON.stringify(focus)})`);
+        assert.ok(focus.card && focus.card !== "carbonSeat" && focus.visible, `${target}: keyboard focus on the next card (${JSON.stringify(focus)})`);
         assert.ok(under && under !== focus.card && under !== parkedOn, `${target}: the focus scroll brought another card (${under}) under the parked cursor (focus on ${focus.card})`);
         await sleep(1600);   // well past the post-scroll pause
         const f = await card(page, focus.card), u = await card(page, under);
@@ -450,7 +450,7 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
         page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
         page.on("request", (r) => { if (FRAME_URL.test(r.url())) frames.push(r.url()); });
         await page.goto(`${base}/index.html?draw=off`, { waitUntil: "load" });
-        await page.waitForFunction(() => window.cardExplosions && document.querySelectorAll(".project-card.has-explode").length === 16, null, { timeout: 15000 });
+        await page.waitForFunction(() => window.cardExplosions && document.querySelectorAll(".project-card.has-explode").length === 17, null, { timeout: 15000 });
         await centre(page, "steering");
         const c = await card(page, "steering");
         await page.mouse.move(c.x - 30, c.y);

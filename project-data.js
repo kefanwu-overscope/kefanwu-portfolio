@@ -296,7 +296,7 @@ const projectData = {
         "title": "Geometry and fabrication",
         "points": [
           "The CAD shows a perforated 5052-H32 aluminum seat with folded side panels.",
-          "Making the seat connects that geometry to the physical component in the cockpit."
+          "The seat was cut out with a plasma cutter, then bent on a sheet metal bender."
         ]
       },
       {
@@ -529,6 +529,78 @@ const projectData = {
       {
         "label": "Brake design review · slides 23–35",
         "href": "https://docs.google.com/presentation/d/1orhUsJPe5ssAuhbjYn1FMEqdGCs8-4Xmxa8L9I7TWK0/edit#slide=id.h1c191cab97b816b8_0_0"
+      }
+    ]
+  },
+  jacket: {
+    "kicker": "Olin Mechanical Design / Wearable cooling",
+    "title": "jA/Cket cooling module",
+    "image": "assets/editorial/jacket-20261223/jacket-wide-1800.webp",
+    "summary": "A backpack module built to cool the air blown into a jacket: four Peltier modules (flat electric heat pumps) and a water loop that carries their heat away. The heatsink on their cold side cooled by 17°C in about 6 minutes on a measured 96 W.",
+    "highlights": [
+      "Led the cooling module in a team of four, from concept to test.",
+      "Built a thermal model of a PC liquid cooler and validated it on a real one; with assumed values, it then helped to size the jacket’s water loop.",
+      "Machined the waterblock and sealed it with an O-ring; no leak was seen.",
+      "Measured 96 W in the full-loop test, against a limit of 120 W."
+    ],
+    "tools": [
+      "SolidWorks",
+      "MATLAB",
+      "CNC milling",
+      "Waterjet cutting",
+      "Soldering"
+    ],
+    "details": [
+      {
+        "title": "Tests",
+        "points": [
+          "Cold heatsink: 23°C at the start, below 7°C from minute 4 to the end at 6.5 minutes.",
+          "Electrical power: 96 W, measured, against a limit of 120 W.",
+          "Leakage: none was seen in any orientation tried.",
+          "Run time: about 40 minutes, as the team reported it.",
+          "Air from 30 to 20°C: open."
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "src": "assets/jacket-20261224/module-close.webp",
+        "alt": "The cooling module: a waterblock on top, clear water hoses, a small pump, a metal divider and a black radiator with two white fans, all on a wood board."
+      },
+      {
+        "src": "assets/jacket-20261223/module-on-its-board.webp",
+        "alt": "Render of the cooling module lying on a wood board, seen from the outlet side: the round red outlet in front, the aluminum waterblock with two clear hoses, a small pump, and the radiator with two white fans behind a metal divider.",
+        "caption": "The assembled cooling module, as designed."
+      },
+      {
+        "src": "assets/jacket-20261223/waterblock-apart.webp",
+        "alt": "Exploded waterblock: a plate with two ports, a round seal, a base with 16 straight channels, and four square Peltier modules below it.",
+        "caption": "Cover, O-ring, base and four Peltier modules, in order. The groove gives the round O-ring its square shape."
+      },
+      {
+        "src": "assets/jacket-20261223/water-and-air.webp",
+        "alt": "The module with one line, labeled Water, from radiator to pump to waterblock and back, and one line, labeled Air, up from the lower fan, along the cold fins and out to the left. Two arrows, labeled Warm air, leave the radiator on the right.",
+        "caption": "Water carries the heat to the radiator; a separate fan blows air along the cold fins to the outlet."
+      },
+      {
+        "src": "assets/jacket-20261223/width-before-after.webp",
+        "alt": "Two views of the module at the same scale; in the second the cold-side fan sits below the fins and the module is narrower.",
+        "caption": "371 mm wide before, 310 mm after, in the CAD."
+      },
+      {
+        "src": "assets/jacket-20261224/model-before-after-tuning.svg",
+        "alt": "Chart of one processor at four power settings, logged at 76, 121, about 242 and about 265 W: measured 44, 52, 75 and 94°C; model without offset 45.5, 60.1, 101.7 and 117.8°C; with offset 43.5, 51.1, 73.7 and 90.8°C.",
+        "caption": "One processor at four power settings: highest average core temperature, with the model before and after its offset."
+      },
+      {
+        "src": "assets/jacket-20261224/thermometer-at-the-outlet.webp",
+        "alt": "Render of an infrared thermometer pointing into the module’s round outlet; a thin line runs from it to a small ring on the cold heatsink inside.",
+        "caption": "How the temperature was read: an infrared thermometer aimed through the outlet at the cold heatsink. Schematic."
+      },
+      {
+        "src": "assets/jacket-20261224/cold-heatsink-temperature.svg",
+        "alt": "Line falling from 23.0°C at the start to 6.6°C at 4 minutes, a low of 5.2°C at 5 minutes and 5.5°C at 6.5 minutes.",
+        "caption": "Cold heatsink temperature, read by infrared thermometer in the full-loop test."
       }
     ]
   },

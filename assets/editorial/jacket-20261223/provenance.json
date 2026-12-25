@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-23",
+  "generator": "tools/jacket-model-20261223/pictures.mjs",
+  "model": {
+    "manifest": "assets/studio-motion/jacket-20261223/manifest.664ed1690b242e1b.json",
+    "sha256": "664ed1690b242e1bf97e9129623fc4a260c90f8dec188de66d570b64bb6ae352"
+  },
+  "note": "Renders of the module as drawn in its CAD, not photographs; the built one does not match the CAD in every part. What is from the CAD, simplified or schematic: tools/jacket-model-20261223/README.md. The published model at progress 0, the first frame of the page's animation.",
+  "pictures": [
+    {
+      "name": "jacket-wide-480.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 5994,
+      "sha256": "dcda837b32bd6e6cce198e4019203c9c0fac9220c05d9b4015f3f711ddf577e1"
+    },
+    {
+      "name": "jacket-wide-960.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 16076,
+      "sha256": "e7a96d17c824273ff504a65ad11a0846f5d20a3ea5c85c11acd5f154d149d4ff"
+    },
+    {
+      "name": "jacket-wide-1200.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 22146,
+      "sha256": "2648511f36542a0172ac9da4f2cb1d4a5a73b14f371d13794573bb0cbdba9e5e"
+    },
+    {
+      "name": "jacket-wide-1800.webp",
+      "width": 1800,
+      "height": 1200,
+      "bytes": 51508,
+      "sha256": "3c5cbf70e0219d10cb9dafdcc12e6f97ab74a7ec9c6a55bef4688a0dc73f890f"
+    }
+  ]
+}

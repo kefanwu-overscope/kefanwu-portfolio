@@ -1,0 +1,54 @@
+{
+ "status": "owner request of 2026-12-23: a guided tour for the Mk.7 driver seat. The owner said the seat was cut out completely with a plasma cutter first and then bent on a sheet metal bender; the wording is agent judgement.",
+ "date": "2026-12-24",
+ "why": "Two sentences spoke of process choices still to be confirmed, or said nothing of how the seat was made; both now name the two steps. A new supplement section, \"Fabrication\", carries the two sentences the tour quotes. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "engineering",
+    "iteration"
+   ],
+   "from": "This case covers both designing the seat and making it. The useful review compares the finished geometry and cockpit interfaces with the design intent, with process choices, inspection, and any rework attributed only when confirmed.",
+   "value": "This case covers both designing the seat and making it: cut out with a plasma cutter, then bent on a sheet metal bender. The useful review compares the finished geometry and cockpit interfaces with the design intent; inspection and any rework are attributed only when confirmed."
+  },
+  {
+   "path": [
+    "projectData",
+    "seat",
+    "details",
+    1,
+    "points",
+    1
+   ],
+   "from": "Making the seat connects that geometry to the physical component in the cockpit.",
+   "value": "The seat was cut out with a plasma cutter, then bent on a sheet metal bender."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "seat",
+    "sections",
+    1
+   ],
+   "add": true,
+   "value": {
+    "id": "seat-fabrication-sequence",
+    "title": "Fabrication",
+    "items": [
+     {
+      "id": "seat-made-cut",
+      "label": "Cutting",
+      "value": "Cut out of 5052-H32 aluminum sheet with a plasma cutter."
+     },
+     {
+      "id": "seat-made-bent",
+      "label": "Bending",
+      "value": "Then bent on a sheet metal bender."
+     }
+    ]
+   }
+  }
+ ]
+}

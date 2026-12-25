@@ -46,7 +46,7 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
   };
   const toEnd = (page) => page.evaluate(() => { const box = document.querySelector(".next-section").getBoundingClientRect(); scrollTo({ top: box.top + scrollY - 130, behavior: "instant" }); });
   try {
-    for (const [size, url, next] of [[1486, "case-study.html?project=ftc", "steering"], [390, "project-3d.html?project=ansysCfd", "pool"], [1486, "case-study.html?project=materialTest", "aura"], [390, "case-study.html?project=telecaster", "education"]]) {
+    for (const [size, url, next] of [[1486, "case-study.html?project=ftc", "steering"], [390, "project-3d.html?project=ansysCfd", "pool"], [1486, "case-study.html?project=materialTest", "aura"], [390, "case-study.html?project=telecaster", "education"], [1486, "case-study.html?project=brakeSim", "jacket"]]) {
       await t.test(`${url} at ${size}: the ${next} cover arrives late, at its drawn size, and is part of the link`, async () => {
         const { ctx, page, errors, requests } = await open(size, url);
         await page.waitForTimeout(800);
@@ -107,10 +107,10 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
       const { ctx, page } = await open(1486, "case-study.html?project=ansysCfd");
       await ctx.route(/pool-wide-/, (route) => route.abort());
       await toEnd(page); await page.waitForFunction(() => !document.querySelector(".next-cover"), null, { timeout: 15000 });
-      assert.equal(await page.evaluate(() => document.querySelector(".next-link").innerText.replace(/\s+/g, " ").trim().toLowerCase()), "next case / 11 pool sniper.");
+      assert.equal(await page.evaluate(() => document.querySelector(".next-link").innerText.replace(/\s+/g, " ").trim().toLowerCase()), "next case / 12 pool sniper.");
       await ctx.close();
     });
-    for (const [size, url] of [[1486, "case-study.html?project=brakeSim"], [390, "project-3d.html?project=aura"], [1486, "case-study.html?project=steering&story=classic"]]) {
+    for (const [size, url] of [[1486, "case-study.html?project=brakeSim"], [390, "project-3d.html?project=aura&story=classic"], [1486, "case-study.html?project=steering&story=classic"]]) {
       await t.test(`${url} at ${size}: the hint is there before the first stage only`, async () => {
         const { ctx, page, errors } = await open(size, url);
         await page.waitForSelector(".case-motion-story.is-enhanced", { timeout: 30000 });

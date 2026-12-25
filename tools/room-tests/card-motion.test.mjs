@@ -126,9 +126,10 @@ const sha = (b) => createHash('sha256').update(b).digest('hex');
 
 test('The homepage reads the new manifest; the detail pages keep theirs; the new frames are immutable', () => {
   const index = read('index.html');
-  // Both pages read the copies whose steering entry is the set with the bearings and cross screws (steering-assembly-20261223, checked below).
-  assert.ok(index.includes('<script src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-white-20261223.json"></script>'));
-  assert.ok(read('case-study.html').includes('<script defer src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-detail-white-20261223.json"></script>'));
+  // Both pages read the newest copies: steering's set with the bearings and cross screws (steering-assembly-20261223) and
+  // the seventeenth project's frames (jacket-20261224); both are checked below.
+  assert.ok(index.includes('<script src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-white-20261224.json"></script>'));
+  assert.ok(read('case-study.html').includes('<script defer src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-detail-white-20261224.json"></script>'));
   const rules = json('vercel.json').headers;
   const rule = rules.find((r) => r.source === '/assets/exploded/card-motion-20261203/:path*');
   assert.ok(rule && rule.headers.some((h) => h.key === 'Cache-Control' && h.value === 'public, max-age=31536000, immutable'));
@@ -235,6 +236,38 @@ for (const [title, set, home, detail, homeBase, detailBase] of [
   const rules = json('vercel.json').headers;
   for (const dir of ['exploded', 'editorial', 'studio-motion']) {
     const rule = rules.find((r) => r.source === `/assets/${dir}/${set}/:path*`);
+    assert.ok(rule && rule.headers.some((h) => h.key === 'Cache-Control' && h.value === 'public, max-age=31536000, immutable'), dir);
+  }
+});
+
+// jacket-20261224: the seventeenth project. The pages read copies of the two 20261223 manifests with one entry more, after the
+// brake; on the homepage AURA's and the seat's cards have their tours' models as well (home-models-20261224, checked by home-models.test.mjs). Every other entry is the published one.
+test('The 20261224 manifests add the jA/Cket module and, on the homepage, the new cards of AURA and the seat: 150 card frames at 60 a second, 121 on the project page', () => {
+  const live = json('assets/studio-motion/index.json').projects.jacket;
+  for (const [name, base, quality, count, size, fps] of [['manifest-white-20261224', 'manifest-white-20261223', 'sd', 150, [640, 427], 60],
+    ['manifest-detail-white-20261224', 'manifest-detail-white-20261223', 'hd', 121, [1280, 854], undefined]]) {
+    const next = json(`assets/exploded/${name}.json`), before = json(`assets/exploded/${base}.json`), { jacket: e, ...others } = next.projects;
+    if (quality === 'sd') for (const key of ['aura', 'seat']) { assert.ok(others[key].poster.startsWith(`assets/exploded/home-models-20261224/sd/${key}/`)); delete others[key]; delete before.projects[key]; }
+    assert.deepEqual(others, before.projects, name);
+    const keys = Object.keys(next.projects); assert.equal(keys.length, 17); assert.equal(keys[keys.indexOf('brakeSim') + 1], 'jacket', name);
+    assert.deepEqual([e.frames.length, e.width, e.height, e.fps, e.streaming], [count, ...size, fps, quality === 'hd' ? true : undefined], name);
+    if (quality === 'sd') assert.ok(e.width * e.height * 4 * count <= 160 * 1024 * 1024, 'decoded set within 160 MiB');
+    const modes = new Set([...between('  const MODES = {', '  const clamp =').matchAll(/^    (\w+): \{/gm)].map((m) => m[1])); assert.ok(modes.has(e.mode), e.mode);
+    assert.equal(e.poster, e.frames[0]); let total = 0;
+    e.frames.forEach((url, i) => { const [path, v] = url.split('?v='); assert.equal(path, `assets/exploded/jacket-20261224/${quality}/jacket/${String(i).padStart(3, '0')}.webp`); const b = bytes(path); total += b.length; assert.equal(v, sha(b).slice(0, 12), `${name} ${i}`); });
+    assert.equal(e.bytes, total); assert.equal(e.chunkBytes, total);
+    const seen = new Set();
+    for (const chunk of e.chunks) { const [path, v] = chunk.url.split('?v='), c = bytes(path); assert.equal(v, sha(c).slice(0, 12)); assert.equal(c.length, chunk.bytes);
+      for (const f of chunk.frames) { assert.ok(!seen.has(f.index)); seen.add(f.index); assert.ok(c.subarray(f.offset, f.offset + f.length).equals(bytes(e.frames[f.index].split('?')[0]))); } }
+    assert.equal(seen.size, count);
+    const ct = next.chunkTransport, all = Object.values(next.projects), sum = (of) => all.reduce((a, p) => a + of(p), 0);
+    assert.deepEqual([ct.frameCount, ct.chunkCount, ct.bytes], [sum((p) => p.frames.length), sum((p) => p.chunks.length), sum((p) => p.chunkBytes)]);
+    // made from the model the page shows
+    const prov = json(e.provenance); assert.deepEqual([prov.model.manifest, prov.model.sha256], [`assets/studio-motion/${live.manifest}`, live.sha256]); assert.equal(sha(bytes(prov.model.manifest)), live.sha256);
+  }
+  const rules = json('vercel.json').headers;
+  for (const dir of ['exploded/jacket-20261224', 'editorial/jacket-20261224', 'jacket-20261224', 'editorial/lines-20261224', 'detail-drawing-20261224', 'editorial/jacket-20261223', 'jacket-20261223', 'studio-motion/jacket-20261223']) {
+    const rule = rules.find((r) => r.source === `/assets/${dir}/:path*`);
     assert.ok(rule && rule.headers.some((h) => h.key === 'Cache-Control' && h.value === 'public, max-age=31536000, immutable'), dir);
   }
 });

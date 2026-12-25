@@ -22,6 +22,10 @@
       "manifest": "brake-dr-20261005/manifest.e56b939e20fccf16.json",
       "sha256": "e56b939e20fccf168bd7bd75f8d9613ac695ec08f3add2444d227c6084d8d5ea"
     },
+    "jacket": {
+      "manifest": "jacket-20261223/manifest.664ed1690b242e1b.json",
+      "sha256": "664ed1690b242e1bf97e9129623fc4a260c90f8dec188de66d570b64bb6ae352"
+    },
     "aura": {
       "manifest": "aura/manifest.04a5825a491acd77.json",
       "sha256": "04a5825a491acd77d00ae0caa78caf677b381ec310eab9881eada95d78203f3d"

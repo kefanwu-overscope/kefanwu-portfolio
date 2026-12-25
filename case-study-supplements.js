@@ -863,6 +863,139 @@ window.caseStudySupplements = {
       }
     ]
   },
+  "jacket": {
+    "sections": [
+      {
+        "id": "jacket-module",
+        "title": "Cooling module",
+        "items": [
+          {
+            "id": "jacket-heat-path",
+            "label": "Heat path",
+            "value": "From the air through the cold fins, the four Peltier modules and the waterblock into the water, then through the radiator to the room."
+          },
+          {
+            "id": "jacket-water-loop",
+            "label": "Water loop",
+            "value": "From the radiator to the pump, through the waterblock and back to the radiator."
+          },
+          {
+            "id": "jacket-cold-air",
+            "label": "Air path",
+            "value": "A fan under the cold heatsink blows up into a printed duct, which leads the air along the fins to the round outlet."
+          },
+          {
+            "id": "jacket-size",
+            "label": "Size",
+            "value": "310 mm wide in the CAD, down from 371 mm, after the cold-side fan moved below the fins."
+          },
+          {
+            "id": "jacket-fan-tradeoff",
+            "label": "Fan trade-off",
+            "value": "The cold-side fan first blew straight at the fins. Laid flat below them, it gives up some air speed for a smaller module that fits the backpack better."
+          }
+        ]
+      },
+      {
+        "id": "jacket-model",
+        "title": "The thermal model",
+        "items": [
+          {
+            "id": "jacket-model-what",
+            "label": "What it is",
+            "value": "Two energy balances: one for the heat source, one for the coolant and radiator."
+          },
+          {
+            "id": "jacket-model-check",
+            "label": "Validated on a PC cooler",
+            "value": "One Core Ultra 9 285K at four power settings, drawing 76 to about 265 W. The model was tuned to these runs."
+          },
+          {
+            "id": "jacket-model-tuned",
+            "label": "Before and after tuning",
+            "value": "Within 3.2°C of the measured maximum with an offset set by hand for each run; 1.5 to 27°C too hot without it."
+          },
+          {
+            "id": "jacket-model-floors",
+            "label": "Minimum flows",
+            "value": "Estimated before the build, for an assumed 103 W of heat: at least 0.74 L/min of water and at least 37.3 CFM of radiator air."
+          },
+          {
+            "id": "jacket-model-loop",
+            "label": "Estimates for the jacket",
+            "value": "With thermal resistances I assumed: 32.3°C water and 34.4°C at the modules’ hot face, with 100 W leaving it in a 30°C room, and at least 83.4 CFM of radiator air. The validation on the PC cooler does not cover these figures, and no measurement was compared with them."
+          },
+          {
+            "id": "jacket-model-limits",
+            "label": "Where it stops",
+            "value": "The model describes only how the hot side sheds heat. It says nothing about the Peltier modules or the cold side."
+          }
+        ]
+      },
+      {
+        "id": "jacket-fabrication",
+        "title": "Fabrication and test",
+        "items": [
+          {
+            "id": "jacket-cover",
+            "label": "Waterblock cover",
+            "value": "Cut on the waterjet, with two threaded ports for the hoses."
+          },
+          {
+            "id": "jacket-base",
+            "label": "Waterblock base",
+            "value": "Milled on the CNC mill in about two hours: 16 channels, 6 mm deep, and an O-ring groove."
+          },
+          {
+            "id": "jacket-seal",
+            "label": "Seal",
+            "value": "An O-ring lies in the groove, and 12 screws close the cover on it."
+          },
+          {
+            "id": "jacket-assembly",
+            "label": "Assembly",
+            "value": "Filled with water and cleared of air, with no leak on the first assembly."
+          },
+          {
+            "id": "jacket-test-temperature",
+            "label": "Reading the temperature",
+            "value": "An infrared thermometer, aimed through the outlet at the cold heatsink, read its surface every 30 seconds."
+          },
+          {
+            "id": "jacket-test-power",
+            "label": "Measuring the power",
+            "value": "A programmable power supply measured 96 W with the Peltier modules, pump and fans running."
+          }
+        ]
+      },
+      {
+        "id": "jacket-system",
+        "title": "The complete system",
+        "items": [
+          {
+            "id": "jacket-electrical",
+            "label": "Electrical and control",
+            "value": "I led the design: battery, fuses, emergency stop, thermal cutoffs, knobs and indicator lights."
+          },
+          {
+            "id": "jacket-lights",
+            "label": "Indicator lights",
+            "value": "A strip on the jacket turns blue for cooling and red for heating, with a manual button as a backup."
+          },
+          {
+            "id": "jacket-heating",
+            "label": "Heating",
+            "value": "A resistive heater, the work of teammates."
+          },
+          {
+            "id": "jacket-weight",
+            "label": "Weight and cost",
+            "value": "9.59 lb, as the team reported it, against a limit of 20 lb; $223.89 of bought parts against a budget of $225."
+          }
+        ]
+      }
+    ]
+  },
   "seat": {
     "sections": [
       {
@@ -883,6 +1016,22 @@ window.caseStudySupplements = {
             "id": "seat-material",
             "label": "Material",
             "value": "5052-H32 aluminum."
+          }
+        ]
+      },
+      {
+        "id": "seat-fabrication-sequence",
+        "title": "Fabrication",
+        "items": [
+          {
+            "id": "seat-made-cut",
+            "label": "Cutting",
+            "value": "Cut out of 5052-H32 aluminum sheet with a plasma cutter."
+          },
+          {
+            "id": "seat-made-bent",
+            "label": "Bending",
+            "value": "Then bent on a sheet metal bender."
           }
         ]
       }
@@ -1048,6 +1197,27 @@ window.caseStudySupplements = {
             "id": "aura-drive-model",
             "label": "Drive motor",
             "value": "MY1016Z geared DC motor, purchased as a 24 V, 250 W unit."
+          }
+        ]
+      },
+      {
+        "id": "aura-fabrication-sequence",
+        "title": "Fabrication",
+        "items": [
+          {
+            "id": "aura-made-cut",
+            "label": "Cutting",
+            "value": "The wheel housings and motor mounts were cut from 0.25 in A36 plate on a waterjet."
+          },
+          {
+            "id": "aura-made-weld",
+            "label": "Welding",
+            "value": "Tabs locate the housing plates; short TIG beads join them along the tabs."
+          },
+          {
+            "id": "aura-made-paint",
+            "label": "Paint",
+            "value": "The welded parts were spray-painted for corrosion protection."
           }
         ]
       }

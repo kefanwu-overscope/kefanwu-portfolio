@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import { tourReady, bodyOf, cameraAt, wheelAt, channelAt, lineWeight, overlayDraw, beatIndexAt, homeFit, fieldAt, rainbow, travelEase,
   viewState, stateView, blendState, trackAt, driftState, smoothSamples, sampleAt, explodeAt, explodeOffset, lightAt, LIGHT_BASE, cutTime } from './project-model-tour-20261221.js';
+import { FILM_RENDER_ORDER, filmOf, finishOf } from './studio-finishes-20261223.js';
 
 const WORLD_ROTATION = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 const toWorld = (point) => new THREE.Vector3().fromArray(point).applyQuaternion(WORLD_ROTATION);
@@ -55,14 +56,19 @@ function addHook(material, key, hook) {
   const hooks = material.userData.tourHooks || (material.userData.tourHooks = []);
   hooks.push(hook);
   material.userData.tourHookKey = material.userData.tourHookKey ? `${material.userData.tourHookKey}+${key}` : key;
-  material.onBeforeCompile = (shader) => { for (const each of material.userData.tourHooks) each(shader); };
+  // (toolkit-20261223: with the renderer, which a photo finish asks for its density: studio-finishes-20261223.js, print)
+  material.onBeforeCompile = (shader, renderer) => { for (const each of material.userData.tourHooks) each(shader, renderer); };
   material.customProgramCacheKey = () => material.userData.tourHookKey;
   return material;
 }
 // A material's copy with its shader's hooks (a copy's user data is a JSON copy: no hook functions survive it; the source's
 // own shader, its photo finish, is carried over as a hook, or its tour hooks if it has any).
+// (toolkit-20261223: what a copy was made from, so a copied film wall is still known for one)
+const COPIED = new WeakMap();
+const filmIn = (material) => (material ? filmOf(material) || filmIn(COPIED.get(material)) : null);
 function hookedCopy(source) {
   const material = source.clone();
+  COPIED.set(material, source);
   delete material.userData.tourHooks; delete material.userData.tourHookKey;
   const own = source.userData.tourHooks;
   if (own?.length) own.forEach((hook, k) => addHook(material, k ? `own${k}` : source.userData.tourHookKey, hook));
@@ -985,7 +991,9 @@ function readModel(nodes, manifest, tour, arcUniforms = null, { defer = false } 
       // (process-20261222: one closed body of one of the model's own parts, its surface as it is there (bodyOf): steering's bracket plates)
       const whole = nodes[manifest.nodes.findIndex((node) => node.name === spec.body.of)].geometry, at = whole.attributes.position, corners = new Float32Array(at.count * 3);
       for (let i = 0; i < at.count; i++) { corners[3 * i] = at.getX(i); corners[3 * i + 1] = at.getY(i); corners[3 * i + 2] = at.getZ(i); }
-      const body = bodyOf(corners, whole.index ? whole.index.array : Uint32Array.from({ length: at.count }, (unused, i) => i), spec.body.near);
+      const order = whole.index ? whole.index.array : Uint32Array.from({ length: at.count }, (unused, i) => i);
+      // (without a place the whole mesh: aura's chains, one link of the model many times over)
+      const body = spec.body.near ? bodyOf(corners, order, spec.body.near) : { vertices: Array.from({ length: at.count }, (unused, i) => i), index: order };
       for (const [name, from] of Object.entries(whole.attributes)) {
         const array = new from.array.constructor(body.vertices.length * from.itemSize);
         body.vertices.forEach((v, i) => { for (let c = 0; c < from.itemSize; c++) array[i * from.itemSize + c] = from.array[from.isInterleavedBufferAttribute ? v * from.data.stride + from.offset + c : v * from.itemSize + c]; });
@@ -1019,7 +1027,8 @@ function readModel(nodes, manifest, tour, arcUniforms = null, { defer = false } 
     if (spec.beadCoords) { const size = spec.beadCoords === true ? 3 : spec.beadCoords; geometry.setAttribute('tourBead', new THREE.BufferAttribute(new Float32Array(geometry.getAttribute('position').count * size), size).setUsage(THREE.DynamicDrawUsage)); }
     const like = spec.material?.like ? nodes[manifest.nodes.findIndex((node) => node.name === spec.material.like)] : null;
     // (the material from the rig's description: proceduralMaterial above; the arc's light uniforms shared by them all)
-    const material = like ? ownMaterial(like) : proceduralMaterial(spec.material, arcUniforms);
+    // (seat-20261224: `like` with `machine: true`: a copy of that finish which whitens with its distance, as a machine's part does)
+    const copied = Boolean(like && spec.material.machine), material = copied ? dressedCopy(ownMaterial(like), { machine: true }, arcUniforms) : like ? ownMaterial(like) : proceduralMaterial(spec.material, arcUniforms);
     // machining-20261216: many copies of one small mesh, each placed by the pose (steering's chips).
     const object = spec.instances ? new THREE.InstancedMesh(geometry, material, spec.instances) : new THREE.Mesh(geometry, material);
     if (spec.instances) { object.instanceMatrix.setUsage(THREE.DynamicDrawUsage); object.count = 0; }
@@ -1037,7 +1046,7 @@ function readModel(nodes, manifest, tour, arcUniforms = null, { defer = false } 
     object.matrixAutoUpdate = false; object.frustumCulled = !spec.positions && !spec.instances;
     object.userData.tourPart = true;
     nodes[0].parent.add(object);
-    created.push({ object, owned: like ? null : material });
+    created.push({ object, owned: like && !copied ? null : material });
     // A tour part rides with its rig group when it names one (steering's machining and welding parts), else it is its own.
     // (merge round: a part built between frames is hidden and kept out of the model's parts until every deferred part
     // is built and has its look (finish), so no pose, fade or draw sees it before it is as it would have been)
@@ -1114,7 +1123,9 @@ function readModel(nodes, manifest, tour, arcUniforms = null, { defer = false } 
   // (realism-20261217: the parts' deferred bakes, done in slices between frames or at once when a part is first shown,
   // each writing into its own attributes: bakeParts and applyPose below)
   for (const entry of bakes) byName.get(entry.name).bake = entry;
-  const model = { rig, parts, byName, groupOf, created, unlined: unlinedOf(), bakes, pending, weldSwaps, stockLooks,
+  // (vine-robot-20261223) the published model's see-through walls (a slot's film finish)
+  const films = parts.flatMap(({ object, index }) => (filmIn(object.material) ? [{ object, index, film: filmIn(object.material) }] : []));
+  const model = { rig, parts, byName, groupOf, created, films, unlined: unlinedOf(), bakes, pending, weldSwaps, stockLooks,
     // (merge round) the welded looks given to their parts (once compiled: runDeferred)
     swapWelds() { for (const [part, interim, welded] of weldSwaps.splice(0)) if (part.object.material === interim) part.object.material = welded; },
     // (merge round) the deferred parts, for about ms (Infinity: all): true when every one is built, its looks given
@@ -1375,7 +1386,8 @@ function createLinePass() {
     }
     return material;
   }
-  function draw({ renderer, scene, camera, parts, weights, hide = [] }) {
+  // (mask, toolkit-20261223: a tour's lines in the model's space, drawn into the last channel so that the veil leaves them alone)
+  function draw({ renderer, scene, camera, parts, weights, hide = [], mask = null }) {
     const ratio = renderer.getPixelRatio();
     const ss = ratio < 1.5 ? 2 : 1;
     renderer.getDrawingBufferSize(size);
@@ -1397,11 +1409,13 @@ function createLinePass() {
         swapped.push([part.object, part.object.material]);
         part.object.material = material;
       }
+      mask?.(true);
       renderer.setRenderTarget(target);
       renderer.setClearColor(0x000000, 0);
       renderer.clear(true, true, false);
       renderer.render(scene, camera);
     } finally {
+      mask?.(false);
       for (const [object, material] of swapped) object.material = material;
       for (const object of hidden) object.visible = true;
       scene.background = previous.background;
@@ -2046,9 +2060,12 @@ export async function createTourDirector({ host, viewport, canvas }) {
     const object = part.object;
     if (!part.baseMaterial) part.baseMaterial = object.material;
     if (!(opacity < 1)) {
-      if (object.material !== part.baseMaterial) { object.material = part.baseMaterial; object.renderOrder = 0; }
+      if (object.material !== part.baseMaterial) { object.material = part.baseMaterial; object.renderOrder = filmIn(part.baseMaterial) ? FILM_RENDER_ORDER : 0; }
       return;
     }
+    // (seat-tour-20261224: a part of the model itself fades with the copy that was compiled ahead for its clear windows; it hides
+    // what lies behind it as its own part does, so a belt does not come through the pad on it)
+    if (!part.fadeMaterial && !part.spec && part.clearFade?.material === part.baseMaterial && !Array.isArray(part.baseMaterial)) { part.fadeMaterial = part.clearFade.fade[0]; part.fadeMaterial.depthWrite = true; }
     if (!part.fadeMaterial) part.fadeMaterial = (part.spec?.dissolve ? ditherMaterial : fadeMaterial)(part.baseMaterial);
     // (realism-20261217: a part that asks comes and goes as a dither of itself, opaque, in its own place in the draw)
     if (part.spec?.dissolve) { part.fadeMaterial.userData.tourDither.value = Math.max(0, opacity); object.material = part.fadeMaterial; return; }
@@ -2124,10 +2141,12 @@ export async function createTourDirector({ host, viewport, canvas }) {
           if (!part.shown) object.visible = false;
         } else if (part.spec && assets.live.has(assets.hidden.get(part.name))) object.visible = false;
       }
+      part.posed = next.visible === undefined ? undefined : object.visible; // (aura-20261223: what the pose says, for a part that stops being cleared)
       if (part.bake && object.visible && !bakePart(part, Math.max(0, firstBakeEnd - performance.now())) && part.bake) {
         model.bakes.splice(model.bakes.indexOf(part.bake), 1); model.bakes.unshift(part.bake);
       }
-      if (part.spec && (next.opacity !== undefined || part.fadeMaterial)) fadePart(part, object.visible ? next.opacity ?? 1 : 1);
+      // (seat-tour-20261224: and the model's own parts, for a rig that says so, `fades`: the seat's pads, trim and belts)
+      if ((part.spec || data.rig.fades) && (next.opacity !== undefined || part.fadeMaterial)) fadePart(part, object.visible ? next.opacity ?? 1 : 1);
       // machining-20261216: a machine part's fade (its focus and range in source units, its presence).
       const fade = part.baseMaterial?.userData.tourFade || object.material?.userData?.tourFade;
       if (fade && next.fade && object.visible) {
@@ -2330,6 +2349,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
     // (realism-20261217: a beat may frame tighter on a narrow stage, camera.phoneMargin: steering's rack-mount weld)
     const margin = (spec.phoneMargin && !zone.caption ? spec.phoneMargin : spec.margin) || 1.08, eu = box.u1 - box.u0, ev = box.v1 - box.v0;
     let k, cx, zy = zone.y + zone.height / 2, captionX = null, panel = null;
+    // (toolkit-20261223: a figure or a chart of the tour's further tools takes its own room: { w, panel, rest })
+    const given = (spec.panel && tools?.room(beat, zone, width, height)) || null;
     if (spec.full) {
       // (wow-20261221: a view no words stand in front of may use the whole stage: camera.full)
       const side = zone.caption ? zone.gutter : zone.x;
@@ -2337,13 +2358,14 @@ export async function createTourDirector({ host, viewport, canvas }) {
       cx = width / 2;
       if (zone.caption) captionX = zone.captionX;
     } else if (zone.caption) {
-      const P = spec.panel ? panelWidth(width, spec.panel) : 0, G = spec.panel ? zone.gap : 0;
+      const P = given ? given.w : spec.panel ? panelWidth(width, spec.panel) : 0, G = P ? zone.gap : 0;
       const available = width - zone.captionX - zone.gutter - zone.caption - zone.gap - P - G;
       // (slim, slimSpan: how much further right in px, and how much more across as a share, a stage of 1024 px shows a view; none at 1280)
       const slim = Math.max(0, Math.min(1, (1280 - width) / 256));
       k = Math.min(zone.height / (ev * margin), available / (eu * margin)) / (1 + (spec.slimSpan || 0) * slim);
       captionX = zone.captionX;
-      if (spec.panel) {
+      if (given) panel = given.panel;
+      else if (spec.panel) {
         // One column: the surface above, the trace below (figures: stacked in the column).
         const x = Math.round(captionX + zone.caption + zone.gap), y = Math.round(zone.y), h = Math.round(zone.height), top = Math.round(h * 0.56);
         panel = { kind: spec.panel, x, y, w: P, h, surface: { x, y, w: P, h: top }, trace: { x, y: y + top + 6, w: P, h: h - top - 6 } };
@@ -2356,7 +2378,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
       if (spec.slim) cx += spec.slim * slim;
     } else {
       let mz = zone;
-      if (spec.panel === 'figures') {
+      if (given) { panel = given.panel; mz = given.rest; }
+      else if (spec.panel === 'figures') {
         // The figures stacked at the left, the model at the right, the stage's whole height.
         const P = Math.round(zone.width * 0.55);
         panel = { kind: spec.panel, x: Math.round(zone.x), y: Math.round(zone.y), w: P, h: Math.round(zone.height) };
@@ -2465,10 +2488,10 @@ export async function createTourDirector({ host, viewport, canvas }) {
   // beat whose camera moves places them from its dwell's, whatever frame shows them first, and they ride with it.
   const placing = new THREE.OrthographicCamera();
   const movesIn = (beat) => Boolean(timeline.cameraTracks?.[timeline.keyOf[beat.index]]);
-  function placingCamera(camera, beat) {
+  function placingCamera(camera, beat, time = beat.holdTime) {
     if (!movesIn(beat)) return camera;
     placing.near = camera.near; placing.far = camera.far;
-    applyCamera(placing, null, cameraState(beat.holdTime));
+    applyCamera(placing, null, cameraState(time));
     return placing;
   }
   // Frame 0's caption (the last beat's, at home): the one place every caption holds (navigator-20261215; it was
@@ -2482,8 +2505,9 @@ export async function createTourDirector({ host, viewport, canvas }) {
   }
   function zoneFor(width, height) {
     const pad = Math.max(14, Math.min(28, height * .04));
-    if (tour.phone()) return { x: pad, y: pad, width: width - 2 * pad, height: height - 2 * pad, caption: 0 };
-    const gutter = parseFloat(getComputedStyle(section).getPropertyValue('--gutter')) || 56;
+    const margin = parseFloat(getComputedStyle(section).getPropertyValue('--gutter')), gutter = margin || 56;
+    // (left, toolkit-20261223: where the words under a narrow stage start)
+    if (tour.phone()) return { x: pad, y: pad, width: width - 2 * pad, height: height - 2 * pad, caption: 0, left: margin || 20 };
     const box = tour.caption.getBoundingClientRect(), caption = box.width || 340;
     // The stylesheet places the words (its gutter, or further in on a very wide stage); the model follows them.
     const captionX = box.width ? Math.max(gutter, Math.round(box.left - canvas.getBoundingClientRect().left)) : gutter;
@@ -2497,7 +2521,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
     if (!(width > 0) || !(height > 0) || !sourceView) return false;
     const key = `${width}x${height}:${stage?.dataset.tourFit || ''}:${tour.phone()}:${sourceView.frameWidth}`;
     if (key === layoutKey && keys.length) return true;
-    layoutKey = key;
+    layoutKey = key; captionTop = null;
     const fit = readFit(width, height);
     const home = homeKey(sourceView, width, height, fit);
     const zone = zoneFor(width, height);
@@ -2704,6 +2728,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
     // where a part that is not cut off comes near the stage's end.
     const low = beat?.overlays?.find((item) => item.kind === 'edge')?.tall, foot = pool.get('edge-foot');
     if (low && foot) { foot.setAttribute('y', layout.height - low); foot.setAttribute('height', low + 1); }
+    tools?.paint(state, camera, pose);
     // Out of its beat the surface's canvas leaves the layer tree (display none, not only opacity 0), so the
     // page composites exactly as it did before the beat: frame 0 at the end is frame 0 at the start.
     if (plot.canvas && !plot.used) { plot.canvas.style.opacity = '0'; plot.canvas.style.display = 'none'; }
@@ -2977,10 +3002,12 @@ export async function createTourDirector({ host, viewport, canvas }) {
       const node = element(`pl-text-${k}`, 'text', 'tour-part-label');
       node.textContent = entry.label.text;
       const w = textWidth(node), h = 13;
+      // (seven-tours-20261223: entry.way, the one way a label may take, degrees from the right anticlockwise, on a wide stage and on a phone's)
+      const way = entry.way?.[tour.phone() ? 1 : 0];
       let best = null;
-      for (const distance of [22, 38, 58, 84, 116]) for (const angle of directions) {
+      for (const distance of [22, 38, 58, 84, 116]) for (const angle of way === undefined ? directions : [way * Math.PI / 180]) {
         // Outward first: a point left of the model's middle looks left.
-        const a = dot.x < cx ? Math.PI - angle : angle;
+        const a = way === undefined && dot.x < cx ? Math.PI - angle : angle;
         const ex = dot.x + Math.cos(a) * distance, ey = dot.y - Math.sin(a) * distance;
         const right = Math.cos(a) >= -1e-6;
         const box = right ? { x0: ex + 3, x1: ex + 3 + w, y0: ey - h / 2, y1: ey + h / 2 } : { x0: ex - 3 - w, x1: ex - 3, y0: ey - h / 2, y1: ey + h / 2 };
@@ -2999,9 +3026,10 @@ export async function createTourDirector({ host, viewport, canvas }) {
   function paintParts(camera, item, f, beat, pose) {
     const phone = tour.phone();
     const items = item.items.filter((entry) => !phone || entry.phone);
-    const key = `${layoutKey}:${beat.index}:${phone}`;
+    // (seven-tours-20261223: a beat may show one set of labels after another, never two at once, each placed for a moment of its own: overlay.hold)
+    const read = item.hold ?? beat.holdTime, key = `${layoutKey}:${beat.index}:${phone}${item.hold === undefined ? '' : `:${item.hold}`}`;
     const rides = movesIn(beat);
-    if (key !== partLabels.key) { partLabels.key = key; partLabels.placed = placeParts(placingCamera(camera, beat), item, rides ? poseOf(wheelAt(timeline, beat.holdTime), beat.holdTime) : pose, items); }
+    if (key !== partLabels.key) { partLabels.key = key; partLabels.placed = placeParts(placingCamera(camera, beat, read), item, rides ? poseOf(wheelAt(timeline, read), read) : pose, items); }
     for (const label of partLabels.placed) {
       const { k, right } = label;
       let { dot, end, box } = label;
@@ -3386,11 +3414,27 @@ export async function createTourDirector({ host, viewport, canvas }) {
     if (!beat || !beat.leader || f <= 0.001) { leaderGroup.style.visibility = 'hidden'; return; }
     const key = `${captionState.index}:${layoutKey}`;
     if (key !== captionGeometryKey) { captionGeometry = measureCaption(); captionGeometryKey = key; }
+    const dot = leaderDotAt(beat, camera, pose), points = leaderPoints(beat, dot, captionGeometry);
+    const shown = partial(points, f);
+    const d = pathOf(shown);
+    leaderHalo.setAttribute('d', d); leaderLine.setAttribute('d', d);
+    leaderDot.setAttribute('cx', dot.x.toFixed(1)); leaderDot.setAttribute('cy', dot.y.toFixed(1));
+    leaderDot.style.opacity = f >= .9 ? '1' : '0';
+    leaderGroup.style.visibility = 'visible';
+    // (toolkit-20261223: under the white of a panel that takes the whole stage, as the part it points at is)
+    if (tools) leaderGroup.style.opacity = (1 - tools.covered()).toFixed(3);
+    leaderGroup.dataset.beat = beat.id;
+    leaderGroup.dataset.x = dot.x.toFixed(1); leaderGroup.dataset.y = dot.y.toFixed(1);
+  }
+  function leaderDotAt(beat, camera, pose) {
     const part = model.byName.get(beat.leader.name);
     // (legend-fix, 2026-12-22: leader.phonePoint, another point on the same part for narrow stages, where the line comes in from
     // the other side)
     const anchor = carry(pose, part?.group || 'fixed_frame', (tour.phone() && beat.leader.phonePoint) || beat.leader.point, beat.leader.name);
-    const dot = project(camera, anchor);
+    return project(camera, anchor);
+  }
+  // The leader's line from the words (captionGeometry: measureCaption) to its part.
+  function leaderPoints(beat, dot, captionGeometry) {
     let points;
     const route = qaRoute || beat.leader.phone || 'up';
     if (tour.phone() && route.startsWith('elbow')) {
@@ -3418,14 +3462,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
       const elbow = { x: start.x + 22, y: start.y };
       points = [start, elbow, dot];
     }
-    const shown = partial(points, f);
-    const d = pathOf(shown);
-    leaderHalo.setAttribute('d', d); leaderLine.setAttribute('d', d);
-    leaderDot.setAttribute('cx', dot.x.toFixed(1)); leaderDot.setAttribute('cy', dot.y.toFixed(1));
-    leaderDot.style.opacity = f >= .9 ? '1' : '0';
-    leaderGroup.style.visibility = 'visible';
-    leaderGroup.dataset.beat = beat.id;
-    leaderGroup.dataset.x = dot.x.toFixed(1); leaderGroup.dataset.y = dot.y.toFixed(1);
+    return points;
   }
 
   // The field over its part: the same transform as the part (it carries the part's source
@@ -3466,13 +3503,15 @@ export async function createTourDirector({ host, viewport, canvas }) {
     if (!specs || !model || t < beat.start || t > beat.end) return null;
     const local = t - beat.start, ramp = ([a, b]) => (still ? (local >= a ? 1 : 0) : ease((local - a) / (b - a)));
     const shown = new Map();
+    // (aura-20261223: `front`, see depthFirst)
+    shown.front = new Set();
     for (const spec of specs) {
       let value = spec.out ? 1 - ramp(spec.out) : 0;
       // (floor, 2026-12-15: a part kept see-through rather than gone: steering's shaft round its cross screws)
       if (spec.floor) value = Math.max(value, spec.floor);
       if (spec.in) value = Math.max(value, ramp(spec.in));
       const names = spec.parts || model.parts.filter((part) => !part.spec && !spec.except.includes(part.name) && !spec.except.includes(part.group)).map((part) => part.name);
-      for (const name of names) shown.set(name, Math.min(shown.get(name) ?? 1, value));
+      for (const name of names) { shown.set(name, Math.min(shown.get(name) ?? 1, value)); if (spec.front) shown.front.add(name); }
     }
     return shown;
   }
@@ -3484,13 +3523,16 @@ export async function createTourDirector({ host, viewport, canvas }) {
     clone.userData.tourVeil = { value: 0 };
     // (machining-20261216: a machine part's fade comes along, its uniforms shared)
     const hooks = material.userData.tourHooks || [];
-    clone.onBeforeCompile = (shader) => {
-      for (const hook of hooks) hook(shader);
+    // (vine-robot-20261223: and a slot's own finish, studio-finishes-20261223.js: a see-through wall fades as the wall it is)
+    const finish = finishOf(material);
+    clone.onBeforeCompile = (shader, renderer) => {
+      for (const hook of hooks) hook(shader, renderer);
+      finish?.patch(shader, renderer);
       shader.uniforms.uTourVeil = clone.userData.tourVeil;
       shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform float uTourVeil;\nvoid main() {')
         .replace(/\}\s*$/, '\tgl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0), uTourVeil);\n}\n');
     };
-    clone.customProgramCacheKey = () => (hooks.length ? `tour-fade-veil|${material.userData.tourHookKey}` : 'tour-fade-veil');
+    clone.customProgramCacheKey = () => (hooks.length ? `tour-fade-veil|${material.userData.tourHookKey}` : 'tour-fade-veil') + (finish ? `|${finish.key}` : '');
     return clone;
   }
   // realism-20261217 (machines): a tour part that asks (its spec's `dissolve`: steering's shaft bar, which comes in with
@@ -3501,8 +3543,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
     const clone = material.clone();
     clone.userData.tourDither = { value: 1 };
     const hooks = material.userData.tourHooks || [];
-    clone.onBeforeCompile = (shader) => {
-      for (const hook of hooks) hook(shader);
+    clone.onBeforeCompile = (shader, renderer) => {
+      for (const hook of hooks) hook(shader, renderer);
       shader.uniforms.uTourDither = clone.userData.tourDither;
       shader.fragmentShader = shader.fragmentShader
         .replace('void main() {', 'uniform float uTourDither;\nvoid main() {\n\tif (fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) >= uTourDither) discard;')
@@ -3511,14 +3553,26 @@ export async function createTourDirector({ host, viewport, canvas }) {
     clone.customProgramCacheKey = () => (hooks.length ? `tour-dither|${material.userData.tourHookKey}` : 'tour-dither');
     return clone;
   }
+  // aura-20261223: parts cleared with `front: true` fade as one body: the depth of them all goes in first, so each pixel shows the
+  // nearest of their surfaces alone, and no wall or part of theirs behind it. (Copies placed per instance fade as before.)
+  function depthFirst(part, entry) {
+    if (part.object.isInstancedMesh) return;
+    if (!entry.front) {
+      const { side } = Array.isArray(entry.material) ? entry.material[0] : entry.material;
+      entry.front = Object.assign(new THREE.Mesh(part.object.geometry, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 })), { name: 'tour-depth', renderOrder: 2.5, matrixAutoUpdate: false, raycast() {} });
+      part.object.add(entry.front);
+    }
+    entry.front.geometry = part.object.geometry; entry.front.visible = true;
+  }
   function applyClear(state) {
     const clear = state.free || state.ended ? null : clearAt(state.t, state.still);
     field.fading = [];
     let digest = '';
     for (const [part, entry] of field.cleared) {
+      if (entry.front) entry.front.visible = false;
       if (clear && (clear.get(part.name) ?? 1) < 1) continue;
       part.object.material = entry.material; part.object.renderOrder = entry.renderOrder;
-      if (entry.hidden) { part.object.visible = true; entry.hidden = false; }
+      if (entry.hidden) { part.object.visible = part.posed ?? true; entry.hidden = false; }
     }
     field.clearShown = 1;
     if (!clear || !model) return;
@@ -3536,7 +3590,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
         part.object.visible = false; entry.hidden = true;
         continue;
       }
-      if (entry.hidden) { part.object.visible = true; entry.hidden = false; }
+      if (entry.hidden) { part.object.visible = part.posed ?? true; entry.hidden = false; }
+      if (clear.front.has(name) && part.object.visible) depthFirst(part, entry);
       // Fading: drawn after the field (over it, as it stands in front of it), see-through by `shown`.
       if (!entry.fade) entry.fade = part.clearFade?.material === entry.material ? part.clearFade.fade : (Array.isArray(entry.material) ? entry.material : [entry.material]).map(fadeMaterial);
       const own = Array.isArray(entry.material) ? entry.material : [entry.material];
@@ -3688,6 +3743,34 @@ export async function createTourDirector({ host, viewport, canvas }) {
   }
   const unsteady = () => { for (const [material, own] of steadied) { material.specularIntensity = own.mirror; material.emissiveIntensity = own.glow; } steadied.clear(); };
 
+  // ---- a tour's further tools (toolkit-20261223: marks, a figure or chart panel, an even tint, pale copies; tour.toolkit, set
+  // by its own data module: project-model-tour-toolkit-20261223.js). Null for every other tour. ----
+  let captionTop = null;
+  const captionTopOf = () => (captionTop ??= tour.caption.getBoundingClientRect().top - section.querySelector('.tour-frame').getBoundingClientRect().top);
+  const holdTools = new THREE.OrthographicCamera();
+  const tools = data.toolkit?.director({ THREE, timeline, overlay, before: leaderGroup, toWorld, aimPoint, dressed: (material, key, hook) => addHook(hookedCopy(material), key, hook),
+    layout: () => layout, layoutKey: () => layoutKey, narrow: () => tour.phone(), invalidate: () => director.invalidate(), legendPlace, panelOf: (beat) => keys[timeline.keyOf[beat.index]]?.panel || null,
+    beatAt: (t) => timeline.beats[beatIndexAt(timeline, t)] || null, channel: (name, t) => channelAt(timeline, t, name),
+    poseAt: (t) => poseOf(wheelAt(timeline, t), t, true), poseWith: (channels, t) => (model.rig ? data.rig.pose(model.rig, { wheel: wheelAt(timeline, t), channels: { ...(rigChannels ? channelsAt(t) : {}), ...channels }, t, still: true, channelsAt, ...(assets ? { assets: assets.live } : {}) }) : { wheel: 0 }),
+    captionTop: captionTopOf,
+    holdCamera(beat) { holdTools.near = lastCamera?.near ?? 0.1; holdTools.far = lastCamera?.far ?? 100; applyCamera(holdTools, null, cameraState(beat.holdTime)); return holdTools; },
+    // Where the beat's own leader runs, near enough for a name to keep off it: from where the stylesheet puts the words, whatever they are.
+    leaderAt(beat, camera, pose) {
+      if (!beat.leader) return null;
+      const { zone, width, height } = layout, from = zone.caption ? { right: zone.captionX + zone.caption, titleMid: captionTopOf() + 35 } : { left: zone.left, right: width - zone.left, boxRight: width, textTop: height + 40 };
+      return leaderPoints(beat, leaderDotAt(beat, camera, pose), from).map(({ x, y }) => [x, y]);
+    },
+    // Where a part stands in a pose (null: it is not there), as applyPose puts it.
+    placeOf(part, pose) {
+      const next = (model.rig && data.rig.transform(model.rig, pose, part)) || { position: part.position, quaternion: part.quaternion }, moved = explodeOffset(pose.exploded, part.name, part.group);
+      if (next.visible === false) return null;
+      const place = new THREE.Matrix4().compose(new THREE.Vector3().fromArray(next.position), new THREE.Quaternion().fromArray(next.quaternion), new THREE.Vector3().fromArray(next.scale || part.scale));
+      if (moved) { place.elements[12] += moved[0]; place.elements[13] += moved[1]; place.elements[14] += moved[2]; }
+      if (!part.kit) return place;
+      if (part.spec.nodes) { part.kit.posed = null; part.kit.set(part.spec.nodes(pose.channels || {}, pose)); }
+      return part.shown ? place.multiply(part.local) : null;
+    } }) || null;
+
   let lastState = null, lastPose = null, lastCamera = null;
   // What the last WebGL frame showed (camera, pose, drawing weights). While a beat holds, the
   // captions, leader and drafting still move but the model and camera do not: those frames
@@ -3702,7 +3785,9 @@ export async function createTourDirector({ host, viewport, canvas }) {
     let text = `${layoutKey}|${lastWheel}|${lastPoseKey}|${lastMotionKey}|${motion.progress}|${state.free ? 1 : 0}|${lines ? 1 : 0}|${field.mesh?.visible ? `${field.state.sweep},${field.state.stress},${field.state.mix}` : '-'}|${field.clearShown ?? 1}|${screws.mesh?.visible ? `${screws.state.sweep},${screws.state.mix}` : '-'}|`;
     for (let i = 0; i < 16; i++) text += `${view[i]},${projection[i]},`;
     if (lines) for (const part of model.parts) text += `${weights[part.index]},`;
+    for (const { film } of model.films) text += `${film.veil.value},`;
     if (light?.state) text += `|${Object.values(light.state)}`;
+    if (tools) text += `|${tools.signature()}`;
     return text;
   }
   // Captions, drafting and the leader: page layers over the canvas, from the current camera.
@@ -3736,6 +3821,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
       if (disposed || !nodes?.length) return false;
       firstDrawn(); // (left over from a frame that was not drawn after all)
       ensureModel(nodes, manifest);
+      tools?.dress(model);
       deferredContext = { renderer, scene, camera };
       if (data.rig?.precompile && !model.compiled && !data.rig.deferParts) precompileParts(renderer, scene, camera);
       // (merge round, the start: a deferring rig's first frame asks for every program the scene has then at once, so the
@@ -3786,12 +3872,15 @@ export async function createTourDirector({ host, viewport, canvas }) {
       if (shadowSet !== lastShadowSet) { lastShadowSet = shadowSet; if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true; }
       // A fading tour part carries its veil in its own shader (as a cleared part does).
       for (const part of partFading) { part.fadeMaterial.userData.tourVeil.value = VEIL * weights[part.index]; weights[part.index] = 0; }
+      // (vine-robot-20261223: a see-through wall takes its veil in its own shader and stays out of the veil's G-buffer, so what stands inside it keeps its own)
+      for (const { film, index } of model.films) { film.veil.value = VEIL * weights[index]; weights[index] = 0; }
       lines = any ? weights : null;
       applyField(state);
       applyScrews(state);
       if (!state.free) applyCamera(camera, controls, state.ended ? keys[0] : cameraState(state.t));
       else if (camera.userData.tourLens) applyCamera(camera, controls, { ...cameraState(state.t), lens: 0 });
       if (unwarmed.length) warmLayers(renderer, scene, camera);
+      tools?.stage(state, scene);
       if (light?.ready) { light.apply(renderer, scene, light.state = state.ended ? null : lightAt(timeline, state.t), camera); steadyTones(light.state?.softbox || 0); }
       if (assets?.live.size && assets.kit.library()?.frame) {
         const shown = model.parts.filter((part) => part.kit && part.object.visible);
@@ -3819,10 +3908,11 @@ export async function createTourDirector({ host, viewport, canvas }) {
       firstDrawn();
       if (lines) {
         if (!director.pass) director.pass = createLinePass();
-        director.pass.draw({ renderer, scene, camera, parts: model.parts, weights: lines, hide: [...(field.mesh ? [field.mesh, ...field.skins.map((skin) => skin.mesh)] : []), ...(screws.mesh ? [screws.mesh] : []), ...field.fading, ...partFading.map((part) => part.object),
+        director.pass.draw({ renderer, scene, camera, parts: model.parts, weights: lines, hide: [...(field.mesh ? [field.mesh, ...field.skins.map((skin) => skin.mesh)] : []), ...(screws.mesh ? [screws.mesh] : []), ...field.fading, ...partFading.map((part) => part.object), ...model.films.map((wall) => wall.object),
           // (machining-20261216: the chips are copies placed per instance, which the line pass's shader does not read)
-          ...model.parts.filter((part) => part.spec?.instances).map((part) => part.object), ...model.unlined] });
+          ...model.parts.filter((part) => part.spec?.instances).map((part) => part.object), ...model.unlined], mask: tools?.masked });
       }
+      tools?.after({ renderer, camera });
       drawnSignature = frameSignature;
       counts.renders += 1;
       if (deferredHandle === null && deferredLeft()) deferredHandle = idleCall(deferredWork);
@@ -3992,10 +4082,13 @@ export async function createTourDirector({ host, viewport, canvas }) {
       for (const [part, entry] of field.cleared) {
         part.object.material = entry.material; part.object.renderOrder = entry.renderOrder;
         if (entry.hidden) part.object.visible = true;
+        if (entry.front) { entry.front.removeFromParent(); entry.front.material.dispose(); }
         for (const material of entry.fade || []) material.dispose();
       }
       fine?.abort?.abort(); fine?.sender?.dispose();
       if (fine) for (const part of model?.parts || []) { const kept = part.object.userData?.steering; if (kept) { part.object.geometry = kept.published; kept.fine.dispose(); delete part.object.userData.steering; } }
+      for (const { film } of model?.films || []) film.veil.value = 0;
+      tools?.dispose();
       unsteady(); model?.dispose?.();
       field.geometry?.dispose();
       overlay.replaceChildren();
@@ -4006,6 +4099,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
   window.addEventListener('case-tour-layout', () => { layoutKey = ''; captionGeometryKey = ''; director.invalidate(); }, { signal: events.signal });
   window.__caseTourRender = { getState: () => director.getState(), leaderHit: () => director.leaderHit(), partBox: (name, exact) => director.partBox(name, exact),
     fieldState: () => director.fieldState(), screwFieldState: () => director.screwFieldState(), tourPartBoxes: () => director.tourPartBoxes(), partPose: (name) => director.partPose(name), pick: (x, y) => director.pick(x, y), rippleState: () => director.rippleState(),
+    toolState: () => tools?.report() || null, // QA (toolkit-20261223): the tour's further tools as last drawn
     figureState: () => director.figureState(), motionState: () => director.motionState(), partSums: (name) => director.partSums(name),
     fieldCoverage: (step, names) => director.fieldCoverage(step, names),
     // QA: whether a part is drawn now (a tour that hides parts: vineRobot's swapped converters and bodies).
