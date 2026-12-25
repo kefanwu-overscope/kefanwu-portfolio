@@ -1,7 +1,7 @@
 // Homepage catalogue pins (site refresh batch 1, refresh-20261120; plan B2):
 // card order, hanging case numbers 01-15 (on 2026-12-24 jA/Cket joined as 04, the CFD project left and LineFollower went before Pool Sniper; on 2026-12-25 Smelly left), the inked-figure allowlist (real measured, built,
 // calculated or design-review results only; targets stay in body weight), Javelin's status tag,
-// the filter counts, and the first-screen and catalogue apparatus that replaced the old notes.
+// and the first-screen and catalogue apparatus that replaced the old notes.
 // Run: node --test tools/room-tests/home-catalogue.test.mjs (no browser).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,10 +15,10 @@ const ORDER = ['steering', 'vineRobot', 'brakeSim', 'jacket', 'scanner', 'javeli
 // review), jacket 17 °C drop at the cold heatsink (measured: an infrared thermometer on its surface, not the air),
 // scanner 2,206 readings (measured scan), aura 300 lb carried (measured), lineFollower 428 g -> 284 g, -33.6 %
 // (measured).
-const ALLOW = { steering: ['0.9 kg'], brakeSim: ['23%', '19%'], jacket: ['17°C'], scanner: ['2,206-point'], aura: ['300 lb'], lineFollower: ['33.6%'] };
+const ALLOW = { vineRobot: ['45 test runs'], javelin: ['23 of 26'], seat: ['two years'], telecaster: ['seventeen'], ftc: ['269-point'], steering: ['0.9 kg'], brakeSim: ['23%', '19%'], jacket: ['17°C'], scanner: ['2,206-point'], aura: ['300 lb'], lineFollower: ['33.6%'] };
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-const cards = [...html.matchAll(/<article class="project-card"[^>]*data-category="([^"]+)"[^>]*data-project="([^"]+)">([\s\S]*?)<\/article>/g)]
-  .map(([, cat, key, body]) => ({ key, cat: cat.split(/\s+/), body }));
+const cards = [...html.matchAll(/<article class="project-card"[^>]*data-project="([^"]+)">([\s\S]*?)<\/article>/g)]
+  .map(([, key, body]) => ({ key, body }));
 
 // The owner's years, 2026-12-25; ftc was not in their list and has its season's, as its own page says.
 const YEARS = { steering: '2026', vineRobot: '2026', brakeSim: '2026–2027', jacket: '2026', scanner: '2025', javelin: '2026–2027', materialTest: '2026', aura: '2025',
@@ -41,7 +41,6 @@ test('15 cards in the project order, each with its hanging case number', () => {
     const no = c.body.match(/<span class="card-no" aria-hidden="true">(\d+)<\/span>/);
     assert.ok(no, `${c.key} has a case number`);
     assert.equal(no[1], String(i + 1).padStart(2, '0'), `${c.key} is ${i + 1}`);
-    // number outside .project-body, so the search (script.js reads .project-body) never matches it
     assert.ok(c.body.indexOf('class="card-no"') < c.body.indexOf('class="project-body"'), `${c.key}: number before the body`);
   });
 });
@@ -66,17 +65,9 @@ test('Javelin carries its In progress tag; the CFD project and Smelly are nowher
   assert.match(jav, /<p class="project-status"><span class="kw-tag">In progress<\/span><\/p>/);
   // guides-20261222: in the sentence's own grid row, or a neighbour's longer sentence pushes the two apart
   assert.match(jav, /<div class="project-result">\s*<p class="project-sub">[\s\S]*?<\/p>\s*<p class="project-status">[\s\S]*?<\/p>\s*<\/div>/);
-  assert.match(strip(jav.match(/<p class="project-sub">([\s\S]*?)<\/p>/)[1]), /300 km\/h target/, 'the target stays in the body text');
+  assert.match(strip(jav.match(/<p class="project-sub">([\s\S]*?)<\/p>/)[1]), /23 of 26 requirements met at review; flight testing pending/, 'the review and pending test stay distinct');
   assert.doesNotMatch(html, /ansysCfd|Agent-based|claude_ansys_cfd|PyFluent|formlabs-|project=formlabs|Smelly/);
   assert.doesNotMatch(readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8'), /ansysCfd|formlabs/);
-});
-
-test('Filter tabs show the number of cards carrying each tag', () => {
-  const tally = {};
-  for (const c of cards) for (const t of c.cat) tally[t] = (tally[t] || 0) + 1;
-  const tabs = [...html.matchAll(/data-filter="(\w+)" aria-pressed="(?:true|false)">(\w+)<span class="filter-count"><span class="sr-only">, <\/span>(\d+)<span class="sr-only"> projects<\/span><\/span><\/button>/g)];
-  assert.equal(tabs.length, 6);
-  for (const [, f, , n] of tabs) assert.equal(+n, f === 'all' ? cards.length : tally[f], `${f} count`);
 });
 
 test('The studio closes the grid after project 15 without being a project (polish-20261222; one cell wide, in two columns only, since years-20261228)', () => {
@@ -88,14 +79,12 @@ test('The studio closes the grid after project 15 without being a project (polis
   assert.doesNotMatch(tile, /project-card|data-project|data-category|card-no|project-body|<p[ >]/, 'no number, no count, no search text, no note');
   assert.match(tile, /<h2 id="studio-tile-title">Step inside my workshop\.<\/h2>\s*<span class="studio-entry-cta">Enter the 3D Studio<\/span>/);
   assert.match(tile, /<img src="assets\/studio-teaser-20261022\/studio-1600\.webp"[^>]* loading="lazy"/, 'the picture already on the site, not loaded early');
-  // its own section stays in the page for a filter, a search and the phones' rows; the style sheet and script.js show one of the two
+  // The studio section takes over outside the two-column grid.
   assert.match(html, /<section id="studio" class="studio-entry section-shell" aria-labelledby="studio-entry-title">/);
-  const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8'), js = readFileSync(new URL('../../script.js', import.meta.url), 'utf8');
-  assert.match(css, /\.white-home \.studio-tile \{ display: none; \}\r?\n@media \(min-width: 601px\) and \(max-width: 1000px\) \{\r?\n  \.white-home \.studio-entry:not\(\.is-shown\) \{ display: none; \}/);
+  const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8');
+  assert.match(css, /\.white-home \.studio-tile \{ display: none; \}\r?\n@media \(min-width: 601px\) and \(max-width: 1000px\) \{\r?\n  \.white-home \.studio-entry \{ display: none; \}/);
   // 15 cards leave one cell in two columns and none in three; the tile takes the last column and lines up with the card beside it
   assert.match(css, /\n  \.white-home \.studio-tile \{\r?\n    display: grid; grid-column: -2 \/ -1; grid-row: span 4; grid-template-rows: subgrid;/);
-  assert.match(js, /studioTile\?\.classList\.toggle\("is-hidden", narrowed\);\s+studioSection\?\.classList\.toggle\("is-shown", narrowed\);/);
-  assert.match(js, /const besideCards = window\.matchMedia\("\(min-width: 601px\) and \(max-width: 1000px\)"\);/, 'the same width as the style sheet');
 });
 
 test('Phone rows: every card has its own crop, and its cover asks for the size it is drawn at (polish-20261222)', () => {
@@ -148,9 +137,8 @@ test('Section openers, no notes under headings, and the leadership spread after 
   const contact = html.replaceAll('Summer&nbsp;2028', 'Summer 2028'); assert.ok(contact.includes('<p>Seeking a full-time position in mechanical engineering, vehicle systems, robotics, or manufacturing, starting Summer 2028.</p>')); assert.equal((contact.match(/Summer 2028/g) || []).length, 1, 'the one line of availability'); assert.doesNotMatch(html, /Summer 2027|internship/i);
 });
 
-test('The live count has the size of the label line it stands on, and the 404 header the margins of the pages (guides-20261222)', () => {
+test('The 404 header has the margins of the pages (guides-20261222)', () => {
   const read = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
-  assert.match(read('home-20261120.css'), /\.project-count\.is-idle \{[^}]*font: 500 15px\/20px var\(--kw-f-text\);/);
   const tokens = read('site-tokens-20261120.css');
   assert.match(tokens, /\n\.kw-rh-plain \{[^}]*padding: 0 max\(64px, calc\(\(100% - 1440px\) \/ 2\)\);/);
   assert.match(tokens, /@media \(max-width: 1100px\) \{\s*\.kw-rh-plain \{ padding-inline: 36px; \}/);
@@ -230,8 +218,8 @@ test('Cache labels: the homepage requests each changed file with its release lab
   // guides-20261222: section openings, methods, card text, larger models (both sheets), the card end of a page transition;
   // assembly-20261223: steering's line drawing with its bearings and cross screws (card-drawing-20261027.js);
   // jacket-20261224: the seventeenth card, its drawing and the studio's one cell (home-20261120.css, script.js, card-drawing-20261027.js).
-  for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=tours-20261229', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=years-20261228',
-    'card-drawing-20261027.js?v=tours-20261229', 'exploded.js?v=motion-20261203']) {
+  for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=design-20261231', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=design-20261231',
+    'card-drawing-20261027.js?v=design-20261231', 'exploded.js?v=motion-20261203']) {
     assert.ok(html.includes(ref), ref);
   }
   // exploded.js is shared with the case page, which must request the same build.
@@ -270,9 +258,11 @@ test('Every page asks for each file a release changed by one label, the newest (
     'project-data.js': [...pair, 'experience.html'], 'home-20261120.css': ['index.html'], 'card-drawing-20261027.js': ['index.html'], 'experience-entry.js': ['experience.html'], 'experience.js': ['experience.html'], 'experience-exhibits.js': ['experience.html'] };
   // The owner's corrections of those two tours (tours-20261230).
   const fixes = { ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'case-study-supplements.js', 'project-case-3d.js', 'project-model-tour-20261221.css'].map((f) => [f, pair])), 'project-data.js': [...pair, 'experience.html'] };
-  const newest = (file, label) => (file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
+  const design = { 'experience.css': ['experience.html'], ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'case-study-supplements.js', 'case-study.css'].map(f => [f, pair])),
+    'project-data.js': [...pair, 'experience.html'], ...Object.fromEntries(['styles.css', 'editorial.css', 'white-home-20261011.css', 'home-20261120.css', 'script.js', 'card-drawing-20261027.js'].map(f => [f, ['index.html']])) };
+  const newest = (file, label) => (file in design ? 'design-20261231' : file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
   const pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html'].map((f) => [f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')]));
-  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes], ['design-20261231', design]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
     const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
     assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=${newest(file, label)}`] : [], `${page}: ${file}`);
   }

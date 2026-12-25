@@ -1,0 +1,490 @@
+{
+  "status": "Owner-approved design and copy corrections, 2026-12-25. Only the two incorrect kit price statements may change in archived paragraphs.",
+  "edits": [
+    {
+      "path": ["projectData","seat","gallery",1,"caption"],
+      "from": "Seat analysis: simulated displacement with 890 N on the back, 15.67 mm at most",
+      "value": "Original saved study: 890 N on the back, 15.67 mm at most. The re-run at 778 N, about 1 g, gives 14.3 mm."
+    },
+    {
+      "path": ["projectData","brakeSim","gallery",0,"caption"],
+      "from": "Mk.8 rotor design · DR 32",
+      "value": "Mk.8 rotor design"
+    },
+    {
+      "path": ["projectData","brakeSim","gallery",1,"caption"],
+      "from": "Rotor energy balance · DR 29",
+      "value": "Rotor energy balance"
+    },
+    {
+      "path": ["projectData","brakeSim","gallery",2,"caption"],
+      "from": "Thermal prediction · full figure from DR 32",
+      "value": "Thermal prediction · full figure"
+    },
+    {
+      "path": ["projectData","brakeSim","gallery",3,"caption"],
+      "from": "Reference fatigue damage · DR 34",
+      "value": "Reference fatigue damage"
+    },
+    {
+      "path": ["projectData","brakeSim","gallery",4,"caption"],
+      "from": "Mk.7 baseline geometry · DR 32",
+      "value": "Mk.7 baseline geometry"
+    },
+    {
+      "path": ["projectData","brakeSim","gallery",5,"caption"],
+      "from": "MIT cooling-curve reference · DR 31",
+      "value": "MIT cooling-curve reference"
+    },
+    {
+      "path": ["projectData","brakeSim","gallery",6,"caption"],
+      "from": "Von Mises stress · DR 33",
+      "value": "Von Mises stress"
+    },
+    {
+      "path": ["projectData","brakeSim","gallery",7,"caption"],
+      "from": "Resultant displacement · DR 33",
+      "value": "Resultant displacement"
+    },
+    {
+      "path": ["projectData","brakeSim","gallery",8,"caption"],
+      "from": "Reference equivalent life · DR 34",
+      "value": "Reference equivalent life"
+    },
+    {
+      "path": ["projectData","education","summary"],
+      "from": "Designed and fabricated an affordable guitar-building kit in a team project, around a roughly $100 cost goal and student assembly. A documented prototype cost about $80 to prepare; two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience.",
+      "value": "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience."
+    },
+    {
+      "path": ["projectData","education","highlights",0],
+      "from": "Targeted roughly $100 per kit to broaden access to hands-on engineering education.",
+      "value": "Set a target price of $100 per kit to broaden access to hands-on engineering education."
+    },
+    {
+      "path": ["projectData","education","details",0,"points",1],
+      "from": "Targeted under-resourced programs with a roughly $100 cost goal.",
+      "value": "Targeted under-resourced programs with a $100 target price."
+    },
+    {
+      "path": ["projectData","education","gallery",3,"caption"],
+      "from": "Market test poster",
+      "value": "Poster used to test interest with parents and children."
+    },
+    {
+      "path": ["projectData","ftc","gallery",2,"caption"],
+      "from": "Massachusetts State Record: 269",
+      "value": "269-point alliance score, Qualification 5, Massachusetts State Championship."
+    },
+    {
+      "path": ["projectData","ftc","gallery",3,"caption"],
+      "from": "Awards",
+      "value": "Team trophies and awards."
+    },
+    {
+      "path": ["projectData","ftc","gallery",4,"caption"],
+      "from": "Team photo",
+      "value": "Pioneer Robotics, FTC Team 12589"
+    },
+    {
+      "path": ["caseStudyData","steering","title"],
+      "from": "Mk.8 steering.",
+      "value": "Mk.8 steering system."
+    },
+    {
+      "path": ["caseStudyData","vineRobot","title"],
+      "from": "Vine robotics.",
+      "value": "Vine everting robot."
+    },
+    {
+      "path": ["caseStudyData","vineRobot","deck"],
+      "from": "Make a test platform that can change with the experiment.",
+      "value": "A pressurized rig for testing soft vine robots with interchangeable bodies."
+    },
+    {
+      "path": ["caseStudyData","javelin","title"],
+      "from": "Javelin VTOL.",
+      "value": "Javelin VTOL drone."
+    },
+    {
+      "path": ["caseStudyData","scanner","deck"],
+      "from": "Make sensor readings correspond to repeatable coordinates.",
+      "value": "A Cartesian gantry that scans an object with a calibrated LiDAR sensor."
+    },
+    {
+      "path": ["caseStudyData","brakeSim","title"],
+      "from": "FSAE Racecar Brake",
+      "value": "FSAE Racecar Brake."
+    },
+    {
+      "path": ["caseStudyData","brakeSim","engineering","checks",3,3],
+      "from": "DR-reported FEA",
+      "value": "Design-review FEA"
+    },
+    {
+      "path": ["caseStudyData","brakeSim","engineering","checks",4,2],
+      "from": "DR-reported reference life: 5.561 equivalent 22 km endurances; damage: 53.95%. The separate target is more than three endurances (66 laps); physical life is not demonstrated.",
+      "value": "Design-review reference life: 5.561 equivalent 22 km endurances; damage: 53.95%. The separate target is more than three endurances (66 laps); physical life is not demonstrated."
+    },
+    {
+      "path": ["caseStudyData","brakeSim","chapters",0,"evidence"],
+      "from": "Mk.8 rotor geometry · DR 32",
+      "value": "Mk.8 rotor geometry"
+    },
+    {
+      "path": ["caseStudyData","brakeSim","chapters",1,"evidence"],
+      "from": "Rotor energy balance · DR 29",
+      "value": "Rotor energy balance"
+    },
+    {
+      "path": ["caseStudyData","brakeSim","chapters",1,"note"],
+      "from": "The original equation relates net heat flow to thermal storage; convection, radiation and conduction provide the cooling terms.",
+      "value": "Heat in, minus convection, radiation and conduction, sets the rotor temperature."
+    },
+    {
+      "path": ["caseStudyData","brakeSim","chapters",2,"evidence"],
+      "from": "Thermal result · DR 32",
+      "value": "Thermal result"
+    },
+    {
+      "path": ["caseStudyData","brakeSim","chapters",2,"note"],
+      "from": "The review reports 90.75%; the plot title displays 90.7%. Both refer to the front rotor after lap three.",
+      "value": "Front rotor at 350–450°C for 90.75% of the time after lap three (simulated)."
+    },
+    {
+      "path": ["caseStudyData","brakeSim","chapters",3,"evidence"],
+      "from": "Reference fatigue damage · DR 34",
+      "value": "Reference fatigue damage"
+    },
+    {
+      "path": ["caseStudyData","aura","deck"],
+      "from": "Carry the payload and preserve steering authority.",
+      "value": "Front-wheel swerve modules for a luggage robot with a 200 lb payload target."
+    },
+    {
+      "path": ["caseStudyData","carbonSeat","title"],
+      "from": "Carbon seat shell.",
+      "value": "Carbon fiber seat."
+    },
+    {
+      "path": ["caseStudyData","carbonSeat","deck"],
+      "from": "Turn cockpit support needs into a manufacturable composite shell.",
+      "value": "A carbon fiber seat shell with shoulder and hip support for Mk.8."
+    },
+    {
+      "path": ["caseStudyData","seat","deck"],
+      "from": "Design the Mk.7 seat geometry and make it a cockpit component.",
+      "value": "An aluminum driver seat for the team's Formula SAE car, designed and made by me."
+    },
+    {
+      "path": ["caseStudyData","seat","chapters",3,"note"],
+      "from": "Simulated displacement with 890 N on the back: 15.67 mm at most.",
+      "value": "Original saved study: 890 N on the back, 15.67 mm at most. The re-run at 778 N, about 1 g, gives 14.3 mm."
+    },
+    {
+      "path": ["caseStudyData","materialTest","deck"],
+      "from": "Replace assumed stiffness with measured model inputs.",
+      "value": "Tensile and bending tests that give the vine model measured stiffness."
+    },
+    {
+      "path": ["caseStudyData","pool","deck"],
+      "from": "Let the user choose the aim and the shot strength.",
+      "value": "A compact pool cue launcher with laser aiming and adjustable shot strength."
+    },
+    {
+      "path": ["caseStudyData","lineFollower","deck"],
+      "from": "Use track behavior to revise sensing, mass, and control.",
+      "value": "A small robot car that follows a track, built twice in two weeks."
+    },
+    {
+      "path": ["caseStudyData","telecaster","deck"],
+      "from": "Carry a raw walnut blank through a playable instrument.",
+      "value": "A playable electric guitar with a body I built from raw walnut."
+    },
+    {
+      "path": ["caseStudyData","education","deck"],
+      "from": "Use student assembly to test the product requirements.",
+      "value": "An electric guitar kit that students assemble, with a target price of $100."
+    },
+    {
+      "path": ["caseStudyData","education","description"],
+      "from": "An affordable guitar kit revised through cost checks, age-specific build trials, and feedback on wiring, instructions, and classroom use.",
+      "value": "A guitar kit with a $100 target price, revised through age-specific build trials and feedback on wiring, instructions, and classroom use."
+    },
+    {
+      "path": ["caseStudyData","education","engineering","goal"],
+      "from": "Offer a roughly $100 hands-on guitar kit that students can assemble into a working instrument while learning engineering concepts.",
+      "value": "Offer a hands-on guitar kit at a target price of $100 that students can assemble into a working instrument while learning engineering concepts."
+    },
+    {
+      "path": ["caseStudyData","education","engineering","checks",0,0],
+      "from": "Prototype affordability",
+      "value": "Price and preparation"
+    },
+    {
+      "path": ["caseStudyData","education","engineering","checks",0,1],
+      "from": "Documented preparation and cost test",
+      "value": "Target price and documented preparation"
+    },
+    {
+      "path": ["caseStudyData","education","engineering","checks",0,2],
+      "from": "Approximately $80 and 3–5 hours to prepare a functional kit against the roughly $100 goal.",
+      "value": "$100 target price; 3–5 hours to prepare a functional kit."
+    },
+    {
+      "path": ["caseStudyData","education","engineering","checks",0,3],
+      "from": "Prototype estimate",
+      "value": "Target + prototype estimate"
+    },
+    {
+      "path": ["caseStudyData","education","summary",1,1],
+      "from": "About $80 prototype build cost against a roughly $100 goal; two 15-year-olds assembled the body in about 45 minutes.",
+      "value": "$100 target price; two 15-year-olds assembled the body in about 45 minutes."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",0,"detailParagraphs",0],
+      "from": "The kit targets middle and high school students assembling working hardware while learning engineering concepts. A roughly $100 cost goal was intended to broaden access, with sound, durability, and class-session feasibility shaping the product.",
+      "value": "The kit targets middle and high school students assembling working hardware while learning engineering concepts. A $100 target price was intended to broaden access, with sound, durability, and class-session feasibility shaping the product."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",0,"detailParagraphs",1],
+      "from": "The documented prototype cost about $80 and took 3–5 hours to prepare. That result supports an early affordability check while making preparation labor an explicit part of the delivery model.",
+      "value": "The documented prototype took 3–5 hours to prepare. That result supports an early affordability check while making preparation labor an explicit part of the delivery model."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",0,"image"],
+      "from": 0,
+      "value": 1
+    },
+    {
+      "path": ["caseStudyData","education","chapters",0,"evidence"],
+      "from": "Kit documentation",
+      "value": "Product CAD"
+    },
+    {
+      "path": ["caseStudyData","education","chapters",0,"note"],
+      "from": "The component layout supplied to the learner.",
+      "value": "The guitar concept developed alongside the assembly and teaching experience."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",2,"image"],
+      "from": 3,
+      "value": 0
+    },
+    {
+      "path": ["caseStudyData","education","chapters",2,"evidence"],
+      "from": "Market-test material",
+      "value": "Kit documentation"
+    },
+    {
+      "path": ["caseStudyData","education","chapters",2,"note"],
+      "from": "The project poster accompanies the customer-experiment notes.",
+      "value": "The component layout supplied to the learner."
+    },
+    {
+      "path": ["caseStudyData","ftc","title"],
+      "from": "FTC competition robot.",
+      "value": "FTC robot."
+    },
+    {
+      "path": ["caseStudyData","ftc","deck"],
+      "from": "Make the scoring sequence work as one mechanism system.",
+      "value": "A competition robot that collects, lifts and places cones."
+    },
+    {
+      "path": ["caseStudyData","ftc","chapters",2,"image"],
+      "from": 4,
+      "value": 5
+    },
+    {
+      "path": ["caseStudyData","ftc","chapters",2,"evidence"],
+      "from": "Team context",
+      "value": "Robot render"
+    },
+    {
+      "path": ["caseStudyData","ftc","chapters",2,"note"],
+      "from": "Pioneer Robotics team documentation.",
+      "value": "The FTC robot's drivetrain and cone-handling mechanism."
+    },
+    {
+      "path": ["caseStudyData","ftc","chapters",3,"image"],
+      "from": 3,
+      "value": 2
+    },
+    {
+      "path": ["caseStudyData","ftc","chapters",3,"evidence"],
+      "from": "Competition awards",
+      "value": "Competition scoreboard"
+    },
+    {
+      "path": ["caseStudyData","ftc","chapters",3,"note"],
+      "from": "The original trophies-and-awards photograph.",
+      "value": "269-point alliance score, Qualification 5, Massachusetts State Championship."
+    },
+    {
+      "path": ["caseStudySupplements","brakeSim","sections",0,"items",3,"value"],
+      "from": "The DR 32 chart identifies 295 kg including driver and aero, no regenerative braking, 72/28 front/rear brake heat, rotor emissivity 0.32, 72 holes of 0.400 in and a 2.99 mm shallow wave. These are the labels of the published result.",
+      "value": "The design review chart identifies 295 kg including driver and aero, no regenerative braking, 72/28 front/rear brake heat, rotor emissivity 0.32, 72 holes of 0.400 in and a 2.99 mm shallow wave. These are the labels of the published result."
+    },
+    {
+      "path": ["caseStudySupplements","brakeSim","sections",0,"items",5,"value"],
+      "from": "The DR method slide states 25 track segments; the saved MATLAB implementation contains 26: 10 straights and 16 corners, 1,260 m a lap, simplified from the map of the Michigan 2024 endurance course. The course drawn in the model tour is a new line along that map, 1,218 m, with the segments laid on it by order and turn direction. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of the rotor as made and as drawn here; the DR text specifies 0.2 in. The review’s temperature and mass results have not been recalculated from the displayed CAD. The DR text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated.",
+      "value": "The design review method slide states 25 track segments; the saved MATLAB implementation contains 26: 10 straights and 16 corners, 1,260 m a lap, simplified from the map of the Michigan 2024 endurance course. The course drawn in the model tour is a new line along that map, 1,218 m, with the segments laid on it by order and turn direction. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of the rotor as made and as drawn here; the design review text specifies 0.2 in. The review’s temperature and mass results have not been recalculated from the displayed CAD. The design review text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
+    },
+    {
+      "path": ["caseStudySupplements","brakeSim","sections",3,"items",0,"value"],
+      "from": "DR design comparison: mass 1.39 → 1.07 lb (−23%); rotational inertia 11.55 → 9.35 lb·in² (−19%).",
+      "value": "Design comparison: mass 1.39 → 1.07 lb (−23%); rotational inertia 11.55 → 9.35 lb·in² (−19%)."
+    },
+    {
+      "path": ["caseStudySupplements","brakeSim","sections",3,"items",1,"value"],
+      "from": "DR prediction: 90.75% of time at 350–450°C after three warm-up laps, against an 80% target.",
+      "value": "Design review prediction: 90.75% of time at 350–450°C after three warm-up laps, against an 80% target."
+    },
+    {
+      "path": ["caseStudySupplements","education","sections",1,"title"],
+      "from": "Prototype cost and preparation",
+      "value": "Target price and preparation"
+    },
+    {
+      "path": ["caseStudySupplements","education","sections",1,"items",0,"label"],
+      "from": "Reported build cost",
+      "value": "Target price and preparation time"
+    },
+    {
+      "path": ["caseStudySupplements","education","sections",1,"items",0,"value"],
+      "from": "Approximately $80 and 3–5 hours to prepare a functional guitar assembly kit in the documented cost test.",
+      "value": "$100 target price; 3–5 hours to prepare a functional guitar assembly kit."
+    },
+    {
+      "path": ["caseStudyData","pool","chapters",3,"image"],
+      "from": 0,
+      "value": 3
+    },
+    {
+      "path": ["caseStudyData","pool","chapters",3,"evidence"],
+      "from": "Integrated mechanism design",
+      "value": "The working launcher."
+    },
+    {
+      "path": ["caseStudyData","pool","chapters",3,"note"],
+      "from": "The CAD package documents layout rather than measured shot performance.",
+      "value": ""
+    },
+    {
+      "path": ["caseStudyData","pool","chapters",3,"pair"],
+      "value": [
+        4,
+        5
+      ],
+      "add": true
+    },
+    {
+      "path": ["caseStudyData","pool","chapters",3,"pairCaption"],
+      "value": "Before the shot, and just after.",
+      "add": true
+    },
+    {
+      "path": ["caseStudyData","ftc","chapters",3,"label"],
+      "from": "Result",
+      "value": "Season"
+    },
+    {
+      "path": ["caseStudySupplements","pool","gallery"],
+      "value": [
+        {
+          "src": "assets/pool-stills-20261231/launcher-1280.webp",
+          "small": "assets/pool-stills-20261231/launcher-640.webp",
+          "alt": "Blue launcher held over the pool table with the cue pointing left.",
+          "caption": "The working launcher."
+        },
+        {
+          "src": "assets/pool-stills-20261231/before-1280.webp",
+          "small": "assets/pool-stills-20261231/before-640.webp",
+          "alt": "The cue tip lines up with the cue ball on the blue felt.",
+          "caption": "Before the shot."
+        },
+        {
+          "src": "assets/pool-stills-20261231/after-1280.webp",
+          "small": "assets/pool-stills-20261231/after-640.webp",
+          "alt": "The cue extends and the cue ball has moved toward the center of the table.",
+          "caption": "Just after the shot."
+        }
+      ],
+      "add": true
+    },
+    {
+      "path": ["caseStudySupplements","pool","media"],
+      "value": {
+        "assets/pool-stills-20261231/launcher-1280.webp": {
+          "kind": "photo",
+          "width": 1280,
+          "height": 448
+        },
+        "assets/pool-stills-20261231/before-1280.webp": {
+          "kind": "photo",
+          "width": 1280,
+          "height": 800
+        },
+        "assets/pool-stills-20261231/after-1280.webp": {
+          "kind": "photo",
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "add": true
+    },
+    {
+      "path": ["caseStudySupplements","ftc"],
+      "value": {
+        "gallery": [
+          {
+            "src": "assets/editorial/white-20261011/ftc-wide-1800.webp?v=b3b02785c4f6",
+            "alt": "Assembled FTC robot with an aluminum lift, red panels and mecanum wheels.",
+            "caption": "The FTC robot's drivetrain and cone-handling mechanism."
+          }
+        ],
+        "media": {
+          "assets/editorial/white-20261011/ftc-wide-1800.webp?v=b3b02785c4f6": {
+            "kind": "cad",
+            "width": 1800,
+            "height": 1200
+          }
+        }
+      },
+      "add": true
+    }
+  ],
+  "reading": [
+    {
+      "path": ["caseStudyData","steering","chapters",2,"paragraphs",0],
+      "from": "I fabricated every steering part, waterjet-cutting rack mounts, lathe-turning shafts, and TIG-welding the chassis integration. The bearing support was chosen by weighing two layouts: V2 pairs the upper cage with a lower cage that holds a single bearing, which keeps the tolerance to imperfection and unexpected load and the sensor mounting, with lower mass and center of mass than V1.",
+      "value": "I fabricated every steering part, waterjet-cutting rack mounts, lathe-turning shafts, and TIG-welding the chassis integration. V2 uses an upper cage and a single-bearing lower cage. It retains the sensor mount and tolerance for misalignment and unexpected loads, while reducing mass and lowering the center of mass relative to V1."
+    },
+    {
+      "path": ["caseStudyData","brakeSim","chapters",2,"paragraphs",1],
+      "from": "The colder rear rotor leaves airflow integration open. The rotor as made is 0.187 in (4.75 mm) thick, the thickness of the saved thermal-study geometry; the model shown here has it too. The DR results have not been recomputed from the display CAD.",
+      "value": "The colder rear rotor leaves airflow integration open. The rotor as made is 0.187 in (4.75 mm) thick, the thickness of the saved thermal-study geometry; the model shown here has it too. The design review results have not been recomputed from the display CAD."
+    },
+    {
+      "path": ["caseStudyData","brakeSim","chapters",3,"paragraphs",0],
+      "from": "The DR reports a 2.455 factor of safety and 0.52 mm maximum deformation for its structural case. Fatigue outputs—5.561 equivalent 22 km endurances and 53.95% reference damage—remain reference predictions, not physical life or a demonstrated 66-lap pass.",
+      "value": "The design review reports a 2.455 factor of safety and 0.52 mm maximum deformation for its structural case. Fatigue outputs—5.561 equivalent 22 km endurances and 53.95% reference damage—remain reference predictions, not physical life or a demonstrated 66-lap pass."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",0,"title"],
+      "from": "Kit cost and preparation time",
+      "value": "Kit target price and preparation time"
+    },
+    {
+      "path": ["caseStudyData","education","chapters",0,"paragraphs",0],
+      "from": "The documented prototype cost about $80 against a roughly $100 goal, with 3–5 hours of preparation. This established an early affordability check while exposing the labor needed to deliver each kit.",
+      "value": "The kit's target price is $100. Preparing a functional kit took 3–5 hours, making preparation labor part of the delivery model."
+    },
+    {
+      "path": ["caseStudyData","ftc","chapters",3,"paragraphs",0],
+      "from": "The team earned Massachusetts Championship Tournament Winning Alliance, plus Motivate and Gracious Professionalism awards, and during the 2022–2023 season the team’s robot also set a Massachusetts state record. Like the awards, it reflects the combined robot, controls, drivers and team effort rather than any single mechanism.",
+      "value": "The team earned Massachusetts Championship Tournament Winning Alliance, plus Motivate and Gracious Professionalism awards. The scoreboard records a 269-point alliance score shared by two teams in Qualification 5 at the Massachusetts State Championship. Like the awards, it reflects the combined robot, controls, drivers and team effort rather than any single mechanism."
+    }
+  ]
+}

@@ -122,7 +122,7 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
         });
         assert.equal(s.words, smelly ? "formlabs hackathon / mechanical hardware" : "ansys fluent / pyfluent automation"); assert.ok(Math.abs(s.indent) < 3, `no gap where the number was: ${s.indent}`);
         assert.doesNotMatch(s.body, /case \d+ \/|undefined/i); assert.match(s.title, smelly ? /^Smelly/ : /^Agent-based CFD/); assert.ok(s.chapters >= 3);
-        assert.equal(s.next, "next case / 01 mk.8 steering."); assert.equal(s.back, "index.html#work"); assert.ok(s.over <= 0, `${url} ${size}: ${s.over}`);
+        assert.equal(s.next, "next case / 01 mk.8 steering system."); assert.equal(s.back, "index.html#work"); assert.ok(s.over <= 0, `${url} ${size}: ${s.over}`);
         await page.click(".nav-back"); await page.waitForURL("**/index.html#work", { timeout: 15000 });
         assert.equal(await page.evaluate((k) => document.querySelectorAll(`a[href*="${k}"], #project-${k}`).length, key), 0, "nothing on the homepage leads to it");
         assert.deepEqual(errors, []); await ctx.close();

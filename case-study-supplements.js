@@ -820,7 +820,7 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-result-configuration",
             "label": "Published plot inputs",
-            "value": "The DR 32 chart identifies 295 kg including driver and aero, no regenerative braking, 72/28 front/rear brake heat, rotor emissivity 0.32, 72 holes of 0.400 in and a 2.99 mm shallow wave. These are the labels of the published result."
+            "value": "The design review chart identifies 295 kg including driver and aero, no regenerative braking, 72/28 front/rear brake heat, rotor emissivity 0.32, 72 holes of 0.400 in and a 2.99 mm shallow wave. These are the labels of the published result."
           },
           {
             "id": "brakeSim-validation-scope",
@@ -830,7 +830,7 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-model-version",
             "label": "Track and geometry versions",
-            "value": "The DR method slide states 25 track segments; the saved MATLAB implementation contains 26: 10 straights and 16 corners, 1,260 m a lap, simplified from the map of the Michigan 2024 endurance course. The course drawn in the model tour is a new line along that map, 1,218 m, with the segments laid on it by order and turn direction. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of the rotor as made and as drawn here; the DR text specifies 0.2 in. The review’s temperature and mass results have not been recalculated from the displayed CAD. The DR text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
+            "value": "The design review method slide states 25 track segments; the saved MATLAB implementation contains 26: 10 straights and 16 corners, 1,260 m a lap, simplified from the map of the Michigan 2024 endurance course. The course drawn in the model tour is a new line along that map, 1,218 m, with the segments laid on it by order and turn direction. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of the rotor as made and as drawn here; the design review text specifies 0.2 in. The review’s temperature and mass results have not been recalculated from the displayed CAD. The design review text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
           }
         ]
       },
@@ -883,12 +883,12 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-design-comparison",
             "label": "Mk.7 → Mk.8",
-            "value": "DR design comparison: mass 1.39 → 1.07 lb (−23%); rotational inertia 11.55 → 9.35 lb·in² (−19%)."
+            "value": "Design comparison: mass 1.39 → 1.07 lb (−23%); rotational inertia 11.55 → 9.35 lb·in² (−19%)."
           },
           {
             "id": "brakeSim-temperature-result",
             "label": "Front-rotor working range",
-            "value": "DR prediction: 90.75% of time at 350–450°C after three warm-up laps, against an 80% target."
+            "value": "Design review prediction: 90.75% of time at 350–450°C after three warm-up laps, against an 80% target."
           }
         ]
       },
@@ -1434,6 +1434,31 @@ window.caseStudySupplements = {
     ]
   },
   "pool": {
+    "gallery": [
+      {
+        "src": "assets/pool-stills-20261231/launcher-1280.webp",
+        "small": "assets/pool-stills-20261231/launcher-640.webp",
+        "alt": "Blue launcher held over the pool table with the cue pointing left.",
+        "caption": "The working launcher."
+      },
+      {
+        "src": "assets/pool-stills-20261231/before-1280.webp",
+        "small": "assets/pool-stills-20261231/before-640.webp",
+        "alt": "The cue tip lines up with the cue ball on the blue felt.",
+        "caption": "Before the shot."
+      },
+      {
+        "src": "assets/pool-stills-20261231/after-1280.webp",
+        "small": "assets/pool-stills-20261231/after-640.webp",
+        "alt": "The cue extends and the cue ball has moved toward the center of the table.",
+        "caption": "Just after the shot."
+      }
+    ],
+    "media": {
+      "assets/pool-stills-20261231/launcher-1280.webp": { "kind": "photo", "width": 1280, "height": 448 },
+      "assets/pool-stills-20261231/before-1280.webp": { "kind": "photo", "width": 1280, "height": 800 },
+      "assets/pool-stills-20261231/after-1280.webp": { "kind": "photo", "width": 1280, "height": 800 }
+    },
     "sections": [
       {
         "id": "pool-cue-fabrication",
@@ -1581,12 +1606,12 @@ window.caseStudySupplements = {
       },
       {
         "id": "education-prototype-cost",
-        "title": "Prototype cost and preparation",
+        "title": "Target price and preparation",
         "items": [
           {
             "id": "education-reported-build-cost",
-            "label": "Reported build cost",
-            "value": "Approximately $80 and 3–5 hours to prepare a functional guitar assembly kit in the documented cost test."
+            "label": "Target price and preparation time",
+            "value": "$100 target price; 3–5 hours to prepare a functional guitar assembly kit."
           }
         ]
       },
@@ -1618,6 +1643,22 @@ window.caseStudySupplements = {
         ]
       }
     ]
+  },
+  "ftc": {
+    "gallery": [
+      {
+        "src": "assets/editorial/white-20261011/ftc-wide-1800.webp?v=b3b02785c4f6",
+        "alt": "Assembled FTC robot with an aluminum lift, red panels and mecanum wheels.",
+        "caption": "The FTC robot's drivetrain and cone-handling mechanism."
+      }
+    ],
+    "media": {
+      "assets/editorial/white-20261011/ftc-wide-1800.webp?v=b3b02785c4f6": {
+        "kind": "cad",
+        "width": 1800,
+        "height": 1200
+      }
+    }
   },
   "carbonSeat": {
     "sections": [

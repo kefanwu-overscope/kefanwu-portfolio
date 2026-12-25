@@ -1,5 +1,9 @@
 # Homepage presentation
 
+## Project grid without filters or search · 2026-12-25
+
+`design-20261231`, parent `27a223c2`. “Built to work.” leads straight to all 15 projects, with no category tabs, search, count, URL state or filter animation. The order, years, drawings, previews and frame-zero covers stay. The studio tile fills the spare cell only at 601–1000 px; otherwise the studio has its own section. No result is line-clamped. This supersedes earlier directory descriptions. The six revised card lines highlight the vine trials, scanner calibration, Javelin review, seat service history, Telecaster build and FTC alliance score. The education kit lists its target price.
+
 ## The contact line asks for a full-time position · 2026-12-25
 
 Commit: this entry's own commit, parent 58c8eb79. The one line under "What's next starts here." is the owner's own sentence of 2026-12-25: "Seeking a full-time position in mechanical engineering, vehicle systems, robotics, or manufacturing, starting Summer 2028." It replaces the Summer 2027 internship; no other place on the homepage names a date of availability. A no-break space keeps "Summer 2028" on one line.
@@ -8,7 +12,7 @@ Commit: this entry's own commit, parent 58c8eb79. The one line under "What's nex
 
 ## Pool Sniper's and the Telecaster's cards with their tours' models · 2026-12-25
 
-Commit: this entry's own commit, parent 114daa28. Order, numbers, years and filters are as in the entry below. Both cards keep the camera held, play 150 frames at 60 a second and have frame 0 as their cover.
+Commit: this entry's own commit, parent 114daa28. Order, numbers and years are as in the entry below. Both cards keep the camera held, play 150 frames at 60 a second and have frame 0 as their cover.
 
 - **Pool Sniper:** the launcher from the team's CAD, its drive, rack and cue seen through the clear side (`tools/home-models-20261224/projects/pool/card.mjs`).
 - **Telecaster:** the finished guitar lies still; neck, pickguard, pickups, bridge and controls lift off in turn, show the routed body, and go back (`tools/home-models-20261224/projects/telecaster/card.mjs`). It was a turntable of a downloaded guitar.
@@ -18,18 +22,17 @@ Commit: this entry's own commit, parent 114daa28. Order, numbers, years and filt
 
 Commit: this entry's own commit, parent e9c25e3b. The owner, 2026-12-25: "主页去掉smelly" (take Smelly off the homepage) and "主页项目要标年份" (the homepage's projects need their year), with a year for each. The rest is agent decisions they can change. Where an older section says otherwise, this one holds.
 
-- **Order.** steering, vineRobot, brakeSim, jacket, scanner, javelin, materialTest, aura, carbonSeat, seat, lineFollower, pool (12), telecaster (13), education (14), ftc (15). "See the 15 projects", "Showing 15 of 15".
-- **Filters.** All 15, Motorsport 4, Robotics 7, Product 9, Analysis 6, Fabrication 13.
-- **Years.** 2026, 2026, 2026–2027, 2026, 2025, 2026–2027, 2026, 2025, 2025, 2024, 2025, 2025, 2023, 2025 in that order, and FTC 2022–2023 (its season; not in the owner's list). Kept in `index.html` only, read after the title and before the meta, and found by the search.
+- **Order.** steering, vineRobot, brakeSim, jacket, scanner, javelin, materialTest, aura, carbonSeat, seat, lineFollower, pool (12), telecaster (13), education (14), ftc (15). "See the 15 projects".
+- **Years.** 2026, 2026, 2026–2027, 2026, 2025, 2026–2027, 2026, 2025, 2025, 2024, 2025, 2025, 2023, 2025 in that order, and FTC 2022–2023 (its season; not in the owner's list). Kept in `index.html` only, read after the title and before the meta.
 - **Their place.** From 1181 px: the meta's own type, at the right end of its first line. The title's line has no room for a year at 1024 or 1100 px (it would run into three titles), and stands louder; below 1181 px the meta's line has none either beside "Pioneer Robotics FTC 12589", so there the year stands in the picture's empty top right corner, 13px, and on phones (to 600 px) on the number's line over the picture's right edge. One place for all cards at each width, tabular figures, no title or meta breaks for it. No pose of a card's pass reaches it from 601 px up, nor on phones at the row heights they have.
 - **Smelly** has no card or phone crop. Its page and studio exhibit stay without a number; an old `#project-formlabs` link opens the homepage at the top.
-- **Last row.** 15 cards leave no free cell in three columns, one in two: the studio tile is one cell wide from 601 to 1000 px, and `#studio` shows as its own section at every other width, and with a filter or a search.
+- **Last row.** 15 cards leave no free cell in three columns, one in two: the studio tile is one cell wide from 601 to 1000 px, and `#studio` shows as its own section at every other width.
 - **Education's meta** reads "Team project / Kit design & fabrication".
 - **Label.** `home-20261120.css` and `script.js` at `?v=years-20261228`; manifest unchanged, `manifest-white-20261227.json`.
 
 ## Two cards with their tours' models: LineFollower and material property testing · 2026-12-25
 
-Commit: this entry's own commit, parent fbc8bf4c. The owner's standing wish of 2026-12-24: "首页的模型也替换成你新建的" (replace the homepage's models with the ones you made too). The movements are agent decisions they can change. Each is 150 frames at 60 a second with the camera held; frame 0 is the cover (`tools/home-models-20261224/projects/<key>/card.mjs`). Order, filters and counts are as below.
+Commit: this entry's own commit, parent fbc8bf4c. The owner's standing wish of 2026-12-24: "首页的模型也替换成你新建的" (replace the homepage's models with the ones you made too). The movements are agent decisions they can change. Each is 150 frames at 60 a second with the camera held; frame 0 is the cover (`tools/home-models-20261224/projects/<key>/card.mjs`). Order and counts are as below.
 
 - **LineFollower.** The finished second car. Its ballast wing lifts off and the rear wheels race; it comes back down and they roll to rest (how much they slipped was never measured). The result line reads "33.6% lighter before the tail ballast; 18 s lap against an under-15 s target."
 - **Material property testing.** The whole single-column machine with a clear film in its grips. The crosshead rises 200 mm, the film stretches to three times its length and necks, and the stress-strain curve measured on it is drawn beside the machine. The old card showed a fabric that tore; none of the 22 did.
@@ -39,10 +42,9 @@ Commit: this entry's own commit, parent fbc8bf4c. The owner's standing wish of 2
 
 Commit: this entry's own commit, parent b9538b97. The owner, 2026-12-24: "主页把agent-based cfd撤下，把Linefolloer放到pool sniper之前" (take the agent-based CFD off the homepage, put LineFollower before Pool Sniper) and "wilwood gp200卡钳是黑色的" (the GP200 caliper is black). The rest is agent decisions they can change. Where an older section says otherwise, this one holds.
 
-- **Order.** steering, vineRobot, brakeSim, jacket, scanner, javelin, materialTest, aura, carbonSeat, seat, lineFollower (11), pool (12), formlabs, telecaster, education, ftc (16). The first screen's button reads "See the 16 projects", the count "Showing 16 of 16".
-- **Filters.** All 16, Motorsport 4, Robotics 8, Product 10, Analysis 6, Fabrication 13.
+- **Order.** steering, vineRobot, brakeSim, jacket, scanner, javelin, materialTest, aura, carbonSeat, seat, lineFollower (11), pool (12), formlabs, telecaster, education, ftc (16). The first screen's button reads "See the 16 projects".
 - **The CFD project** has no card, phone crop or .zip link here. Its page stays at both addresses without a number, its studio exhibit stays last in the studio's list; an old `#project-ansysCfd` link opens the homepage at the top.
-- **Last row.** 16 cards leave two free cells in three columns: from 1001 px up the studio tile is two cells wide, its title and button on one line under the picture. In two columns (601 to 1000 px) nothing is free, so `#studio` shows as its own section; also on a phone, and with a filter or a search, as before.
+- **Last row.** 16 cards leave two free cells in three columns: from 1001 px up the studio tile is two cells wide, its title and button on one line under the picture. In two columns (601 to 1000 px) nothing is free, so `#studio` shows as its own section; also on a phone.
 - **The brake's card.** Same view and movement, new cover `assets/editorial/home-models-20261226/` and 150 frames `assets/exploded/home-models-20261226/` with the black caliper.
 - **Label.** `home-20261120.css` and `script.js` at `?v=notes-20261225`; manifest `manifest-white-20261226.json`.
 
@@ -63,7 +65,6 @@ Commit: this entry's own commit, parent e9f07ada. The owner asked for the projec
 specific below is an agent decision the owner can change, and the owner has not yet seen these three cards. Where an older section says otherwise, this one holds.
 
 - **Order.** 04 is the jA/Cket cooling module (`#project-jacket`). The later cards moved up one, to 17. The first screen's button reads "See the 17 projects".
-- **Filters.** All 17, Motorsport 4, Robotics 8, Product 10, Analysis 7, Fabrication 13.
 - **Its card.** Cover `assets/editorial/jacket-20261223/jacket-wide-{480,960,1200,1800}.webp`, 150 frames at 60 a second with the camera held, line drawing
   `assets/editorial/lines-20261224/`. From 601 px up it is drawn 1.2x inside its window (the sixth enlarged card). The phone row's crop is `--zoom: 1.80`, centred at (.500, .455): no pose is cut. Its result reads "17°C drop at the cold heatsink …": always the heatsink, never the air.
 - **AURA's card.** The tour's model: cover `assets/editorial/aura-20261223/`, 150 frames at 60 a second with the camera held (`assets/exploded/home-models-20261224/`),
@@ -72,7 +73,7 @@ specific below is an agent decision the owner can change, and the owner has not 
 - **The Mk.7 seat's card.** The tour's model: cover `assets/editorial/seat-mk7-20261224/`, 150 frames at 60 a second with the camera held (the seat opens into its flat sheet),
   line drawing `assets/editorial/lines-20261224/seat*.webp`; the wide and phone crops are unchanged. The next-project picture on carbonSeat's page is the same cover, and the studio's exhibit has the same model.
 - **Last row.** 17 cards leave one free cell in three columns and in two. The studio tile fills it from 601 px up: a picture of the cards' size (640:427),
-  the title on the titles' line, the button below it. With a filter, a search or a phone, the tile is hidden and `#studio` shows, as before.
+  the title on the titles' line, the button below it. On a phone, the tile is hidden and `#studio` shows, as before.
 - **Label.** `home-20261120.css`, `script.js` and `card-drawing-20261027.js` at `?v=tours-20261224`; manifest `manifest-white-20261224.json`.
 
 ## The steering card with its bearing and cross screws; section openings, Approach in three units, larger card text and models, one page margin · 2026-12-23
@@ -135,9 +136,8 @@ themselves; every specific below is an agent decision the owner can change; the 
   more; nothing is painted over the photo. Upright tablets (721-1100 px) bring the sky in on a second slant beside the
   name; the smallest phones (up to 370 px) end the car's mask at the hoop's top. The car, the name, the copy and the pen drawing are where they were. Rules:
   "hero fade (start)" to "(end)" in `home-20261120.css`; `tools/hero-tests/hero-halo-20261024.cjs` measures it.
-- **Last row.** From 1001 px wide, with all 16 projects listed and an empty search, the studio picture, heading and
-  button fill the two cells beside project 16 (`.studio-tile`) and `#studio` is hidden. A filter or a search hides the
-  tile and shows the section; narrower windows always show the section. The tile is not a card and is not counted.
+- **Last row.** From 1001 px wide, the studio picture, heading and
+  button fill the two cells beside project 16 (`.studio-tile`) and `#studio` is hidden. Narrower windows always show the section. The tile is not a card and is not counted.
 - **Phone list, 600 px and narrower.** One row a project: square picture left, words right, about four a screen at
   390x844. Cover, line drawing and frames share one enlarged plate and crop per project, so frame 0 is still the cover.
   The row's 1 px rule is the slider's track (44 px target). 601-720 px keeps two columns. A press-and-hold on the picture still
@@ -445,14 +445,10 @@ not cropped). He has not seen the stills yet; this is an agent decision he can c
   (`hero-halo-20261024.cjs` passes 496/496 sizes); in forced colours from 721px the copy paints
   above the name with no halo.
 - Skills strip: same box and motion; Inter 500 14px, sentence case.
-- Openers: "01 Projects" (aside: the live "Showing n of 16 projects"), "02 Leadership" (aside
+- Openers: "01 Projects", "02 Leadership" (aside
   "30 engineers. One race car."), unnumbered "3D Studio" (aside "The interactive portfolio"),
   "03 How I work", "04 Let’s build something". Titles at 72/72 (44/44 on phones). No note between
   a heading and its content.
-- Filters: text tabs with counts (All 16, Motorsport 4, Robotics 8, Product 9, Analysis 6,
-  Fabrication 12; written in the HTML, pinned to the tags by `home-catalogue.test.mjs`), 1px ink
-  underline on the active tab, search on a 1px rule; phones scroll the tabs with a right-edge
-  fade. The FLIP stays; a leaving card keeps its rows while it fades, also mid-glide.
 - Cards: 3 / 2 / 1 columns, media boxes unchanged. Hairline, hanging case number 01-16, title
   (Inter Tight 600 24/32), two-line meta (context, role), result; rows aligned by subgrid. Only
   real results are inked: 0.9 kg, 23%, 19%, 2,206-point, 300 lb, 33.6%. Javelin has an
@@ -569,8 +565,8 @@ owner can change them. Details: `AGENT_HANDOFF.md`, 2026-11-09.
   smooth scroll and phone flings.
 - What settles a card to its cover (about 160 ms): a mouse or pen press on that card, a real
   pointer move over it (hover), focus or a key inside it, a touch on its control that ends as a
-  tap or a sideways slider drag (a touch the browser turns into a scroll does not count), the
-  filter or search, a cover that fails to load, or a 6 s failsafe for a readable card that
+  tap or a sideways slider drag (a touch the browser turns into a scroll does not count), a
+  cover that fails to load, or a 6 s failsafe for a readable card that
   never gets a calm moment. Reduced motion, forced colors, data saver and a `back_forward` load
   show no drawing at all, and a line image that fails to load keeps that card's cover. A press
   or key elsewhere on the page does not.
@@ -664,16 +660,13 @@ judgement under that approval; the owner has not reviewed them and can change th
   3g or slower keep today's cards, as do reduced motion and forced colors. No card draws
   alongside a slow hero. Hover, focus, click, key or a fast scroll settles a card in
   about 160ms; reading-pace scrolling does not.
-- Filters still apply on click, now with FLIP motion (`script.js`): staying cards glide
-  320ms, leaving cards fade 160ms, entering cards fade in, and a jump over .8 screens
-  fades in place. Using a filter or search ends the card drawings for that page.
 - Leaving through a card: the page crossfades (old out 0–160ms, new in 80–240ms). The
   cover morphs into the detail stage (400ms) only when at least 50% of the stage lands
   on screen in a landscape window, so at common desktop sizes the forward path is a
   crossfade. Back restores the scroll position and morphs the stage into its card.
   Hard cut on a connection reporting 3g or slower, or a downlink under .7 Mbps.
 - Per-URL QA switches, for viewing one page without the motion: `?draw=off`,
-  `?hero=photo`, `?cards=static` (also turns off filter FLIP), `?vt=off`, `?prefetch=off`.
+  `?hero=photo`, `?cards=static`, `?vt=off`, `?prefetch=off`.
   `?hero=draw` and `?cards=draw` replay, for review. They apply only to the URL that
   carries them: no link on the page keeps them, and a visitor without them gets the full
   release. They are not a rollback; the live-site rollback is in `AGENT_HANDOFF.md`,
@@ -713,7 +706,6 @@ Owner-approved; these rules supersede the matching items below.
   Text and image swap together after the image decodes. The 14 images preload
   on the first fine-pointer entry or keyboard focus. An open card still follows
   to the next chip over 500ms.
-- Filters apply on click (no 150ms delay).
 - Scanner card: cover `assets/editorial/scanner-color-20261024/`; homepage
   frames come from `assets/exploded/manifest-white-20261024.json` and case
   pages from `manifest-detail-white-20261024.json`.
@@ -766,8 +758,6 @@ Owner-approved audit changes; these rules supersede older entries below.
   exploded.css); both read two lines. Section heads share one layout (title
   left, note right; stacked at ≤1100px); display heads track at -.035em, the
   contact head at -.01em so no glyph pairs touch.
-- The "Showing N of 16" count shows only while a filter or search is active
-  (it stays in the live region).
 - The leadership block moved from How I work to right after the project grid.
   Page order: Work → Leadership → Studio → How I work → Contact.
 - Nav CTA reads "Enter the 3D Studio ↗" in Inter 13px; on tablets and coarse
@@ -865,7 +855,7 @@ The user's later feedback supersedes the featured-three presentation below.
 The homepage again opens directly into the original16-project grid with its
 original metadata/summary sizes. No extra featured section or featured script
 is loaded. The original Vine framing is restored. Title-side decorative arrows
-are removed; full-card links, downloads, search and filtering remain usable.
+are removed; full-card links and downloads remain usable.
 Gallery range controls retain native keyboard/scroll/touch semantics with a
 2px neutral track,8px thumb and44px transparent input target. Focus is visible
 inside the media boundary. Cover pixels, model poses, scientific figures and
@@ -904,8 +894,7 @@ roles, scientific figures or engineering records have been rewritten.
 
 ## Motion and maintenance
 
-Featured hosts use `.featured-project.case-animation-host`, outside directory
-filtering. The directory remains16 entries. The existing offline preview loader
+Featured hosts used `.featured-project.case-animation-host`. The existing offline preview loader
 now registers by host element so two presentations of one project have their
 own controls. It retains one manifest, original asset URLs, interaction-only
 loading, three concurrent requests and the160MiB decoded-memory limit.

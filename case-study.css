@@ -203,12 +203,24 @@ button.image-affordance::after { content: ""; position: absolute; inset: -12px; 
   .chapter-beside .evidence-type { padding-right: 32px; text-wrap: balance; }
   .chapter-beside .image-open .image-affordance { top: calc(100% + 17px); right: 0; bottom: auto; }
 }
-/* On an upright phone a plot about twice as wide as high keeps a size its small print can be read at and slides sideways,
-   from the text's edge to the screen's. At rest the edge falls on what comes next (--cut, a share of the picture's width), so
-   the first part stands whole and is seen to go on: the temperature plot's second graph, after the first; the damage map's
-   scale, after the rotor. Two graphs need more width than a small phone gives them that way: under 369px the edge cuts the
-   first. From 561px the whole map fits at a readable size. On its side a phone is too low for either. The page's own
-   scrolling and pinch zoom stay the browser's. */
+/* The two-panel graph needs the full reading width below its text, even on short laptops. */
+@media screen and (min-width: 701px) {
+  body[data-project="brakeSim"] #hardware .chapter-figure { max-width: none; --media-padding: 16px; }
+}
+/* The brake equation and damage map use the same columns as photos. Keep the zoom control off the scientific figures. */
+@media screen and (min-width: 1001px) {
+  .chapter.brake-figure { grid-template-columns: var(--columns); gap: var(--column-gap); }
+}
+.brake-figure .chapter-figure { --media-padding: 0px; }
+.brake-figure .chapter-figure figcaption { margin-top: 18px; }
+.brake-figure .evidence-type { padding-right: 32px; }
+.brake-figure .image-open .image-affordance { top: calc(100% + 17px); right: 0; bottom: auto; }
+.chapter-sequence { display: grid; gap: 22px; min-width: 0; }
+.chapter-sequence .chapter-figure { max-width: none; }
+.chapter-sequence figcaption { margin-top: 10px; }
+.chapter-sequence .image-affordance { width: 26px; height: 26px; right: 8px; bottom: 8px; font-size: 18px; }
+.shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+/* On upright phones the thermal plot pans to its second graph. */
 @media screen and (max-width: 700px) and (orientation: portrait) {
   .chapter-slide .chapter-figure { --media-padding: 0px; }
   .chapter-slide .chapter-figure figcaption { margin-top: 18px; }
@@ -218,7 +230,6 @@ button.image-affordance::after { content: ""; position: absolute; inset: -12px; 
   .plot-strip img { width: calc((100vw - var(--gutter)) / var(--cut)); max-width: 740px; }
   .plot-strip:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   @media (max-width: 368px) { .plot-strip-graphs img { width: 740px; } }
-  @media (min-width: 561px) { .plot-strip-map img { width: 100%; } }
 }
 .chapter-figure figcaption { margin-top: 14px; font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 72ch; }
 .evidence-section { padding-top: clamp(70px, 8vw, 116px); padding-bottom: 70px; }
@@ -228,7 +239,6 @@ button.image-affordance::after { content: ""; position: absolute; inset: -12px; 
 .gallery-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 22px; row-gap: 32px; align-items: start; }
 .gallery-item { min-width: 0; grid-column: span 2; }
 .gallery-item:is(.media-cad, .media-plot, .media-diagram, .media-document) { grid-column: span 3; }
-.gallery-browse { padding: 0; border: 0; background: transparent; }
 .gallery-item figcaption { display: flex; gap: 12px; margin-top: 12px; font-size: 14px; line-height: 1.6; }
 .record-section { padding-top: 42px; padding-bottom: clamp(72px, 8vw, 116px); }
 .record-intro { color: var(--muted); max-width: 68ch; font-size: 16px; margin-bottom: 28px; }
@@ -416,8 +426,7 @@ button.image-affordance::after { content: ""; position: absolute; inset: -12px; 
   .section-heading { display: block; margin-bottom: 27px; }
   .section-heading > p { margin-top: 18px; max-width: none; }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
-  .gallery-item { grid-column: span 1; }
-  .gallery-item:is(.media-cad, .media-plot, .media-diagram, .media-document) { grid-column: span 2; }
+  .gallery-grid .gallery-item { grid-column: 1 / -1; max-width: none; }
   .gallery-item figcaption { gap: 7px; font-size: 13px; }
   .gallery-item .image-affordance { width: 28px; height: 28px; bottom: 8px; right: 8px; font-size: 18px; }
   .record-layout { grid-template-columns: 1fr; gap: 34px; }
@@ -459,11 +468,12 @@ button.image-affordance::after { content: ""; position: absolute; inset: -12px; 
   .verification-table { display: block; min-width: 0; width: 100%; font-size: 16px; }
   .verification-table thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .verification-table tbody, .verification-table tbody tr { display: block; width: 100%; }
-  .verification-table tbody tr { padding-block: 24px; }
+  .verification-table tbody tr { display: flex; flex-direction: column; padding-block: 24px; }
   .verification-table tbody th, .verification-table tbody td, .verification-table tbody td:last-child { display: block; width: 100%; padding: 0; overflow-wrap: anywhere; }
   .verification-table tbody th { font-size: 18px; color: var(--ink); font-weight: 600; }
-  .verification-table tbody td { margin-top: 18px; }
-  .verification-cell-label { display: block; margin-bottom: 4px; }
+  .verification-table tbody td { margin-top: 12px; }
+  .verification-table tbody td:first-of-type { order: 1; }
+  .verification-table td:first-of-type .verification-cell-label { display: block; margin-bottom: 4px; }
   .evidence-basis { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -496,5 +506,5 @@ button.image-affordance::after { content: ""; position: absolute; inset: -12px; 
   .image-open { background: white; }
   .chapter-figure, .gallery-item { max-width: 100%; }
   .gallery-grid { grid-template-columns: repeat(3, 1fr); }
-  .gallery-item, .gallery-item:is(.media-cad, .media-plot, .media-diagram, .media-document) { grid-column: span 1; }
+  .gallery-grid .gallery-item, .gallery-item:is(.media-cad, .media-plot, .media-diagram, .media-document) { grid-column: span 1; }
 }

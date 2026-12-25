@@ -170,39 +170,6 @@
 
 /* ============ projects ============ */
 .white-home .work-archive { padding-block: 112px 64px; }
-/* The live count is the opener's aside (always shown; still announced). */
-.white-home .kw-opener .project-count,
-.white-home .kw-opener .project-count.is-idle {
-  margin: 0 0 0 auto; opacity: 1; color: var(--kw-muted); font: 500 15px/20px var(--kw-f-text);
-  letter-spacing: 0; font-variant-numeric: tabular-nums; transition: none;
-}
-.white-home .archive-tools {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px;
-  margin: 0 0 40px; padding: 0; border-bottom: 1px solid var(--kw-hair);
-}
-.white-home .filter-bar { flex-wrap: wrap; gap: 0 24px; }
-.white-home .filter,
-.white-home .filter.active,
-.white-home .filter:hover:not(.active) {
-  position: relative; overflow: visible; min-height: 44px; padding: 12px 0; margin-bottom: -1px;
-  border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: none; box-shadow: none;
-  color: var(--kw-muted); font: 500 15px/20px var(--kw-f-text); letter-spacing: 0; text-transform: none;
-}
-.white-home .filter:hover:not(.active) { color: var(--kw-ink); }
-.white-home .filter.active { color: var(--kw-ink); border-bottom-color: var(--kw-ink); }
-.white-home .filter,
-.white-home .filter.active { backdrop-filter: none; -webkit-backdrop-filter: none; }
-.white-home .filter::after { content: none; }
-.white-home .filter:active { transform: none; }
-.white-home .filter-count { margin-left: 6px; color: var(--kw-quiet); font-variant-numeric: tabular-nums; }
-.white-home .project-search { flex: none; }
-.white-home .project-search input {
-  width: 220px; min-height: 44px; margin-bottom: -1px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--kw-control);
-  border-radius: 0; background: transparent; color: var(--kw-ink); font: 400 16px/24px var(--kw-f-text);
-}
-.white-home .project-search input::placeholder { color: var(--kw-quiet); opacity: 1; }
-.white-home .search-empty { margin-top: 24px; color: var(--kw-muted); font: 400 16px/24px var(--kw-f-text); }
-
 /* Catalogue: today's 3 / 2 / 1 columns and today's media boxes. Each card spans four rows of the
    grid (media, title, meta, result) through subgrid, so a row's titles, meta and results line up; the
    case number hangs in a 32px gutter. A status shares its sentence's row (.project-result), or a
@@ -212,10 +179,6 @@
   display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-row: span 4; grid-template-rows: subgrid;
   row-gap: 0; padding-bottom: 48px; border-bottom: 0; background: transparent;
 }
-/* A card the filter or the search leaves out leaves the grid. The rule above (0,3,0) would beat
-   styles.css's `.project-card.is-hidden` (0,2,0); this one has the same weight and comes later.
-   No !important: the FLIP keeps a leaving card on screen with an inline display while it fades. */
-.white-home .project-card.is-hidden { display: none; }
 .white-home .project-card .card-media { grid-column: 1 / -1; grid-row: 1; }
 .white-home .project-card:not(.project-card--studio)::before {
   content: ""; position: static; grid-column: 1 / -1; grid-row: 2; align-self: start;
@@ -238,7 +201,7 @@
    beside the longest names, so there it stands in the picture's empty top right corner, on phones level with the
    number: one place for every card at every width, and no line of text ever breaks for it. */
 .white-home .project-body p.project-year { grid-row: 2; grid-column: 1; justify-self: end; align-self: start; min-height: 0; margin: 8px 0 0; color: var(--kw-muted); font: 500 15px/22px var(--kw-f-text); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
-.white-home .project-body p.project-sub { grid-row: 3; align-self: start; margin: 14px 0 0; max-width: 40ch; color: var(--kw-text); font: 400 18px/26px var(--kw-f-text); }
+.white-home .project-body p.project-sub { grid-row: 3; display: block; align-self: start; margin: 14px 0 0; max-width: 40ch; color: var(--kw-text); font: 400 18px/26px var(--kw-f-text); }
 .white-home .project-result { grid-row: 3; }
 .white-home .project-body p.project-status { min-height: 0; margin: 12px 0 0; }
 /* In a sentence: Inter's tabular figures also widen the hyphen ("2,206-point"). */
@@ -380,17 +343,14 @@
 /* The studio at the end of the catalogue (index.html .studio-tile, polish-20261222): in two columns the 15 cards
    leave one cell empty beside the last one, and the studio fills it instead of a section of its own: its picture where
    the cards have theirs, its heading on the line of their titles, its button below. In three columns they leave none,
-   so there the section stays. Only while all 15 projects are listed and the search is empty: script.js gives the tile
-   .is-hidden and the section .is-shown otherwise, so one of the two is always on the page. It is not a card (no
-   number, not counted, not searched); it fades with the cards when a filter changes. */
+   so there the section stays. */
 .white-home .studio-tile { display: none; }
 @media (min-width: 601px) and (max-width: 1000px) {
-  .white-home .studio-entry:not(.is-shown) { display: none; }
+  .white-home .studio-entry { display: none; }
   .white-home .studio-tile {
     display: grid; grid-column: -2 / -1; grid-row: span 4; grid-template-rows: subgrid; justify-items: start; row-gap: 0;
     position: relative; padding-bottom: 48px; color: var(--kw-ink);
   }
-  .white-home .studio-tile.is-hidden { display: none; }
   .white-home .studio-tile-preview { position: relative; width: 100%; aspect-ratio: 640 / 427; overflow: hidden; background: #15171c; }
   .white-home .studio-tile-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
   .white-home .studio-tile h2 { margin: 0; padding-top: 20px; color: var(--kw-ink); font: 600 24px/32px var(--kw-f-display); letter-spacing: -.012em; }
@@ -507,9 +467,6 @@
 }
 @media (max-width: 1000px) {
   .white-home .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-  .white-home .archive-tools { flex-wrap: wrap; }
-  .white-home .project-search { flex: 1 1 100%; }
-  .white-home .project-search input { width: 100%; }
   .white-home .kw-section-head h2,
   .white-home .section-head.kw-section-head h2 { font-size: 64px; line-height: 64px; }
 }
@@ -580,16 +537,6 @@
   .white-home .contact p.kw-opener { margin-bottom: 32px; }
   .white-home .kw-section-head h2,
   .white-home .section-head.kw-section-head h2 { font-size: 44px; line-height: 44px; }
-  .white-home .archive-tools { display: block; margin-bottom: 32px; border-bottom: 0; }
-  .white-home .filter-bar {
-    flex-wrap: nowrap; gap: 0 22px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--kw-hair);
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), #0000); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), #0000);
-  }
-  .white-home .filter-bar::-webkit-scrollbar { display: none; }
-  .white-home .filter,
-  .white-home .filter.active,
-  .white-home .filter:hover:not(.active) { flex: none; white-space: nowrap; margin-bottom: 0; }
-  .white-home .project-search input { width: 100%; margin: 16px 0 0; }
   .white-home .project-grid { column-gap: 20px; }
   .white-home .project-card:not(.project-card--studio) { padding-bottom: 40px; }
   .white-home .project-body h3 { font-size: 22px; line-height: 28px; }
@@ -675,11 +622,11 @@
   .white-home .project-card .card-media { grid-area: 1 / 1; width: var(--pic); aspect-ratio: 1; }
   /* The preview's name stays the slider's accessible name; there is no room for it over the model. */
   .white-home .card-explode-label { display: none; }
-  .white-home .project-card:not(.project-card--studio) .project-body { display: block; grid-area: 1 / 2; align-self: start; padding: 0 0 16px; }
+  .white-home .project-card:not(.project-card--studio) .project-body { display: block; grid-area: 1 / 2; align-self: start; padding: 0 0 12px; }
   .white-home .project-body h3 { font-size: 20px; line-height: 26px; }
   .white-home .project-body .project-meta { margin-top: 2px; line-height: 19px; }
   .white-home .project-body p.project-year { top: 24px; right: auto; left: 0; width: var(--pic); line-height: 26px; text-align: right; }
-  .white-home .project-body p.project-sub { display: block; min-height: 0; margin-top: 8px; line-height: 22px; }
+  .white-home .project-body p.project-sub { min-height: 0; margin-top: 8px; line-height: 22px; }
   .white-home .project-body p.project-status { margin-top: 8px; }
   .white-home .project-download-text { padding-block: 13px; margin-block: -13px; }
   .white-home .project-card[data-project="steering"] { --zoom: 1.85; --cx: 0.495; --cy: 0.473; }

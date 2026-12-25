@@ -175,6 +175,7 @@
     const identity = image && sourceIdentity(image);
     const imageIndex = image && !usedSources.has(identity) ? chapter.image : null;
     if (imageIndex !== null) usedSources.add(identity);
+    for (const index of chapter.pair || []) usedSources.add(sourceIdentity(gallery[index]));
     return { ...chapter, image: imageIndex };
   });
   const archive = gallery.map((image, index) => ({ image, index })).filter(({ image }) => {
@@ -184,10 +185,11 @@
     return true;
   });
   const number = (value) => String(value).padStart(2, '0');
-  const imageCount = (count) => `${count} image${count === 1 ? '' : 's'}`;
   const nextKey = has(editorials, editorial.next) && has(projects, editorial.next) ? editorial.next
     : availableKeys[(availableKeys.indexOf(key) + 1) % availableKeys.length];
   const next = editorials[nextKey];
+  // The shared project title is the card name. A tour may still quote the editorial title as its source.
+  const pageTitle = name => projects[name].title.replace(/\.?$/, '.');
   const studioURL = inStudioFrame ? 'experience.html?return=project'
     : studioMode || project.noStudio ? 'experience.html' : `project-3d.html?project=${encodeURIComponent(key)}`;
   const studioLabel = inStudioFrame ? 'Return to' : studioMode ? 'Enter the' : project.noStudio ? 'Explore the' : 'View in';
@@ -298,7 +300,8 @@
   function picture(image) {
     const view = presentation(image);
     const source = view.src !== image.src ? view.src : image.thumbnail || image.src;
-    return `<img src="${escape(source)}" alt="${escape(view.alt)}"${view.width && view.height ? ` width="${view.width}" height="${view.height}"` : ''} loading="lazy" decoding="async">`;
+    const candidates = image.small ? ` srcset="${escape(image.small)} 640w, ${escape(source)} 1280w" sizes="auto, 100vw"` : '';
+    return `<img src="${escape(source)}" alt="${escape(view.alt)}"${candidates}${view.width && view.height ? ` width="${view.width}" height="${view.height}"` : ''} loading="lazy" decoding="async">`;
   }
 
   function imageButton(image, index) {
@@ -309,11 +312,9 @@
     </button>`;
   }
 
-  // Where a phone's edge cuts a sliding plot at rest, as a share of its width (.plot-strip in case-study.css): in the numbers
-  // of the temperature plot's second graph, and down the middle of the damage map's colour scale.
+  // Keep the two-panel thermal plot pannable on phones; the damage map fits in full.
   const strips = {
     'assets/brake-dr-20261005/slide32-image3.png': { kind: 'graphs', cut: 0.536 },
-    'assets/brake-figures-20261005/fatigue-damage.png': { kind: 'map', cut: 0.8 },
   };
 
   // Beside its text or sliding, a plot has its "+" under the picture. There the "+" itself is the button, clear of the part
@@ -339,9 +340,22 @@
     if (chapter.image === null) return ' chapter-text-only';
     const view = presentation(gallery[chapter.image]);
     const ratio = view.width / view.height;
+    if (key === 'brakeSim' && ['decisions', 'validation'].includes(chapter.id)) {
+      const type = chapter.id === 'decisions' ? 'chapter-equation' : 'chapter-wide';
+      return ` ${type} chapter-beside brake-figure`;
+    }
     if (view.kind === 'diagram' && ratio > 3) return ' chapter-equation';
     if (!['plot', 'document'].includes(view.kind)) return '';
     return ` chapter-wide${ratio <= 1.5 ? ' chapter-beside' : ratio > 1.9 ? ' chapter-slide' : ''}`;
+  }
+  function chapterFigures(chapter) {
+    if (chapter.image === null) return '';
+    const image = gallery[chapter.image];
+    const primary = `<figure class="chapter-figure ${mediaClass(image)}"${mediaStyle(image)}>${chapterImage(chapter)}<figcaption><span class="evidence-type">${escape(chapter.evidence)}</span>${escape(chapter.note)}</figcaption></figure>`;
+    if (!chapter.pair) return primary;
+    return `<div class="chapter-sequence">${primary}
+      <figure class="chapter-figure"><div class="shot-pair">${chapter.pair.map(i => imageButton(gallery[i], i)).join('')}</div>
+        <figcaption>${escape(chapter.pairCaption)}</figcaption></figure></div>`;
   }
 
   function chapterImage(chapter) {
@@ -468,11 +482,11 @@
   function requirementsReview() {
     if (!engineering?.checks?.length) return '';
     return `<section class="requirements-review wrap" id="verification" aria-labelledby="verification-title">
-      <div class="section-heading"><div><p class="eyebrow">Close the design loop</p><h2 id="verification-title">Requirements &amp; evidence.</h2></div></div>
+      <div class="section-heading"><h2 id="verification-title">Results.</h2></div>
       <div class="verification-table-wrap" role="region" aria-labelledby="verification-title"><table class="verification-table" role="table">
         <caption class="sr-only">Each project criterion, how it was checked, and the resulting evidence.</caption>
         <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Criterion</th><th scope="col" role="columnheader">Method / evidence</th><th scope="col" role="columnheader">Finding</th></tr></thead>
-        <tbody role="rowgroup">${engineering.checks.map(([criterion, method, result, basis]) => `<tr role="row"><th scope="row" role="rowheader"><span class="verification-cell-label" aria-hidden="true">Criterion</span>${escape(criterion)}</th><td role="cell"><span class="verification-cell-label" aria-hidden="true">Method / evidence</span>${escape(method)}</td><td role="cell"><span class="verification-cell-label" aria-hidden="true">Finding</span><span class="evidence-basis">${escape(basis)}</span>${escape(result)}</td></tr>`).join('')}</tbody>
+        <tbody role="rowgroup">${engineering.checks.map(([criterion, method, result, basis]) => `<tr role="row"><th scope="row" role="rowheader"><span class="verification-cell-label" aria-hidden="true">Criterion</span>${escape(criterion)}</th><td role="cell"><span class="verification-cell-label" aria-hidden="true">Method / evidence</span>${escape(method)}</td><td role="cell"><span class="verification-cell-label" aria-hidden="true">Finding</span><span class="evidence-basis">${escape(basis === 'DR design comparison' ? 'Design comparison' : basis)}</span>${escape(result)}</td></tr>`).join('')}</tbody>
       </table></div>
       <div class="iteration-takeaway"><h3>What the review changes</h3><p>${escape(engineering.iteration)}</p></div>
     </section>`;
@@ -490,12 +504,12 @@
     <section class="case-hero case-tour-hero" aria-labelledby="case-title">
       ${kicker}
       <div class="hero-heading">
-        <h1 id="case-title">${escape(editorial.title)}</h1>
+        <h1 id="case-title">${escape(pageTitle(key))}</h1>
         <div class="hero-deck"><h2>${escape(editorial.deck)}</h2><p>${escape(editorial.description)}</p></div>
       </div>
       <nav class="case-reading-actions" aria-label="Choose how to explore this project">
         <a class="reading-primary" href="${engineering ? '#brief' : `#${escape(chapters[0].id)}`}">${jumpLabel('Read case study', 'Case study')} <span aria-hidden="true">↓</span></a>
-        ${engineering?.checks?.length ? `<a href="#verification">${jumpLabel('View results', 'Results')} <span aria-hidden="true">↓</span></a>` : ''}
+        ${engineering?.checks?.length ? `<a href="#verification">${linkText('Results')} <span aria-hidden="true">↓</span></a>` : ''}
         <a href="#motion">${jumpLabel('Explore model', 'Model')} <span aria-hidden="true">↓</span></a>
       </nav>
     </section>
@@ -570,12 +584,12 @@
     ${tourKey ? tourFirstScreen() : `<section class="case-hero wrap" aria-labelledby="case-title">
       ${kicker}
       <div class="hero-heading">
-        <h1 id="case-title">${escape(editorial.title)}</h1>
+        <h1 id="case-title">${escape(pageTitle(key))}</h1>
         <div class="hero-deck"><h2>${escape(editorial.deck)}</h2><p>${escape(editorial.description)}</p></div>
       </div>
       <nav class="case-reading-actions" aria-label="Choose how to explore this project">
         <a class="reading-primary" href="${engineering ? '#brief' : `#${escape(chapters[0].id)}`}">${jumpLabel('Read case study', 'Case study')} <span aria-hidden="true">↓</span></a>
-        ${engineering?.checks?.length ? `<a href="#verification">${jumpLabel('View results', 'Results')} <span aria-hidden="true">↓</span></a>` : ''}
+        ${engineering?.checks?.length ? `<a href="#verification">${linkText('Results')} <span aria-hidden="true">↓</span></a>` : ''}
         <a href="#motion">${jumpLabel('Explore model', 'Model')} <span aria-hidden="true">↓</span></a>
       </nav>
       <dl class="case-summary" aria-label="Case study in 30 seconds">${summaryRows}</dl>
@@ -597,30 +611,30 @@
       </div></section>`}
     <nav class="chapter-nav" aria-label="Case study sections"><div class="chapter-nav-inner wrap">
       <a href="#motion">Motion</a>${engineering ? '<a href="#brief">Brief</a>' : ''}${editorial.chapters.map((chapter, index) => `<a href="#${escape(chapter.id)}"><span class="mono">${number(index + 1)}</span>${escape(chapter.label)}</a>`).join('')}
-      ${engineering?.checks?.length ? '<a href="#verification">Evidence review</a>' : ''}
-      <a href="#evidence">Image archive</a>${supplement.bom ? '<a href="#bom">BOM</a>' : ''}<a href="#record">Technical record</a>
+      ${engineering?.checks?.length ? '<a href="#verification">Results</a>' : ''}
+      ${archive.length ? '<a href="#evidence">Image archive</a>' : ''}${supplement.bom ? '<a href="#bom">BOM</a>' : ''}<a href="#record">Technical record</a>
     </div></nav>
     ${designBrief()}
     <div class="wrap">${chapters.map((chapter, index) => `<section class="chapter${chapterLayout(chapter)}" id="${escape(chapter.id)}" aria-labelledby="${escape(chapter.id)}-title">
       <div class="chapter-copy"><p class="eyebrow">${number(index + 1)} / ${escape(chapter.label)}</p><h2 id="${escape(chapter.id)}-title">${escape(chapter.title)}</h2>${chapter.paragraphs.map((text, paragraphIndex) => `<p${paragraphIndex === 0 ? ' class="chapter-lead"' : ''}>${escape(text)}</p>`).join('')}${chapter.detailParagraphs?.length ? `<a class="chapter-detail-link" href="#record-chapter-${escape(chapter.id)}">${linkText('Full engineering detail')} <span aria-hidden="true">↓</span><span class="sr-only">: ${escape(chapter.title)}</span></a>` : ''}</div>
-      ${chapter.image !== null ? `<figure class="chapter-figure ${mediaClass(gallery[chapter.image])}"${mediaStyle(gallery[chapter.image])}>${chapterImage(chapter)}<figcaption><span class="evidence-type">${escape(chapter.evidence)}</span>${escape(chapter.note)}</figcaption></figure>` : ''}
+      ${chapterFigures(chapter)}
     </section>`).join('')}</div>
     ${requirementsReview()}
-    <section class="evidence-section wrap" id="evidence" aria-labelledby="evidence-title">
-      <div class="section-heading"><div><p class="eyebrow">The project images</p><h2 id="evidence-title">A closer look.</h2></div><p>${archive.length ? `${archive.length} more image${archive.length === 1 ? '. Open it' : 's. Open any'} to browse all ${gallery.length}.` : `${gallery.length === 1 ? 'The project image appears' : `All ${gallery.length} project images appear`} in the chapters above. Open any to browse the complete set.`}</p></div>
-      ${archive.length ? `<div class="gallery-grid">${archive.map(({ image, index }) => `<figure class="gallery-item ${mediaClass(image)}"${mediaStyle(image)}>${imageButton(image, index)}<figcaption><span class="mono">${number(index + 1)}</span><span>${escape(image.caption || image.alt)}</span></figcaption></figure>`).join('')}</div>` : gallery.length ? `<button type="button" class="text-link gallery-browse" data-image="0">${linkText(`Browse ${gallery.length === 1 ? 'the image' : `all ${imageCount(gallery.length)}`}`)}</button>` : ''}
-    </section>
+    ${archive.length ? `<section class="evidence-section wrap" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-heading"><div><p class="eyebrow">The project images</p><h2 id="evidence-title">A closer look.</h2></div><p>${archive.length} more image${archive.length === 1 ? '. Open it' : 's. Open any'} to browse all ${gallery.length}.</p></div>
+      <div class="gallery-grid">${archive.map(({ image, index }) => `<figure class="gallery-item ${mediaClass(image)}"${mediaStyle(image)}>${imageButton(image, index)}<figcaption><span class="mono">${number(index + 1)}</span><span>${escape(image.caption || image.alt)}</span></figcaption></figure>`).join('')}</div>
+    </section>` : ''}
     ${billOfMaterials()}
     <section class="record-section wrap" id="record" aria-labelledby="record-title">
       <div class="section-heading"><div><p class="eyebrow">For the technical conversation</p><h2 id="record-title">The engineering record.</h2></div></div>
       <p class="record-intro">Original project notes, methods, and results.${editorial.recordNote ? ` ${escape(editorial.recordNote)}` : ''}</p>
       <div class="record-layout"><aside aria-label="Project tools and context"><h3>Tools & methods</h3><ul class="tool-list">${(project.tools || []).map((tool) => `<li>${escape(tool)}</li>`).join('')}</ul>${sourceSpec()}${downloadLinks()}${sourceLinks()}</aside>
-        <div class="source-details">${chapterRecords()}${documentedDetails()}<details><summary>Project overview & highlights</summary><div class="source-detail-body"><p>${escape(project.summary)}</p><ul>${(project.highlights || []).map((item) => `<li>${escape(item)}</li>`).join('')}</ul></div></details>${originalDetails()}</div>
+        <div class="source-details">${key === 'brakeSim' ? '<p class="record-intro">The full accounts below were written before the rotor was cut and ground.</p>' : ''}${chapterRecords()}${documentedDetails()}<details><summary>Project overview & highlights</summary><div class="source-detail-body"><p>${escape(project.summary)}</p><ul>${(project.highlights || []).map((item) => `<li>${escape(item)}</li>`).join('')}</ul></div></details>${originalDetails()}</div>
       </div>
     </section>
     <section class="next-section" aria-label="Continue exploring"><div class="next-inner wrap">
       <a class="next-link" href="${casePage}?project=${encodeURIComponent(nextKey)}">
-        <span class="next-copy"><span class="eyebrow">Next case / ${escape(next.number)}</span><span class="next-title"><span class="next-name">${escape(next.title)}</span></span></span>
+        <span class="next-copy"><span class="eyebrow">Next case / ${escape(next.number)}</span><span class="next-title"><span class="next-name">${escape(pageTitle(nextKey))}</span></span></span>
         <span class="next-cover"${nextStyle}><img src="${escape(nextCover.src)}" srcset="${escape(nextCover.srcset)}" sizes="(max-width: 700px) calc(${nextZoom} * (100vw - 40px)), calc(${nextZoom} * min(44vw, 620px))" width="1800" height="1200" alt="" loading="lazy" decoding="async"></span>
       </a>
       <p class="case-contact"><a href="mailto:kwu@olin.edu">${linkText('kwu@olin.edu')}</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kefan-wu-olin/" target="_blank" rel="noreferrer">${linkText('LinkedIn')}<span class="sr-only"> (opens in a new tab)</span></a><span aria-hidden="true">·</span><a href="${escape(resumeHref)}" target="_blank" rel="noopener">${linkText('Resume (PDF)')}<span class="sr-only"> (opens in a new tab)</span></a></p>

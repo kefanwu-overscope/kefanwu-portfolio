@@ -324,7 +324,7 @@ const projectData = {
       {
         "src": "assets/seat-fea.webp",
         "alt": "Seat support finite element analysis result",
-        "caption": "Seat analysis: simulated displacement with 890 N on the back, 15.67 mm at most"
+        "caption": "Original saved study: 890 N on the back, 15.67 mm at most. The re-run at 778 N, about 1 g, gives 14.3 mm."
       },
       {
         "src": "assets/fsae-mk7-cockpit.webp",
@@ -482,47 +482,47 @@ const projectData = {
       {
         "src": "assets/brake-dr-20261005/slide32-image1.png",
         "alt": "Mk.8 rotor with a scalloped outer edge, inner mounting profile and perforations",
-        "caption": "Mk.8 rotor design · DR 32"
+        "caption": "Mk.8 rotor design"
       },
       {
         "src": "assets/brake-figures-20261005/energy-balance.png",
         "alt": "Original energy-balance equation relating heat input, convection, radiation and conduction to temperature change",
-        "caption": "Rotor energy balance · DR 29"
+        "caption": "Rotor energy balance"
       },
       {
         "src": "assets/brake-dr-20261005/slide32-image3.png",
         "alt": "Full thermal figure embedded in the review, with front and rear rotor histories and final-lap comparison",
-        "caption": "Thermal prediction · full figure from DR 32"
+        "caption": "Thermal prediction · full figure"
       },
       {
         "src": "assets/brake-figures-20261005/fatigue-damage.png",
         "alt": "Original rotor fatigue-damage map with complete percentage legend and a maximum of 53.95 percent",
-        "caption": "Reference fatigue damage · DR 34"
+        "caption": "Reference fatigue damage"
       },
       {
         "src": "assets/brake-dr-20261005/slide32-image2.png",
         "alt": "Mk.7 baseline rotor with a circular perimeter and earlier perforation pattern",
-        "caption": "Mk.7 baseline geometry · DR 32"
+        "caption": "Mk.7 baseline geometry"
       },
       {
         "src": "assets/brake-dr-20261005/slide31-image1.png",
         "alt": "Published MIT rotor cooling curves and exponential fits reproduced in the design review",
-        "caption": "MIT cooling-curve reference · DR 31"
+        "caption": "MIT cooling-curve reference"
       },
       {
         "src": "assets/brake-figures-20261005/stress-von-mises.png",
         "alt": "Original von Mises stress map with full N/m² legend, applied loads and constraints",
-        "caption": "Von Mises stress · DR 33"
+        "caption": "Von Mises stress"
       },
       {
         "src": "assets/brake-figures-20261005/displacement.png",
         "alt": "Original resultant-displacement map with full millimeter legend and a maximum of 0.52 mm",
-        "caption": "Resultant displacement · DR 33"
+        "caption": "Resultant displacement"
       },
       {
         "src": "assets/brake-figures-20261005/fatigue-life.png",
         "alt": "Original reference-life map with full legend in equivalent 22 km endurances and a minimum of 5.561",
-        "caption": "Reference equivalent life · DR 34"
+        "caption": "Reference equivalent life"
       }
     ],
     "sources": [
@@ -1204,9 +1204,9 @@ const projectData = {
     kicker: "Product design / education / user testing",
     title: "Guitar education kit",
     image: "assets/education-kit.webp",
-    summary: "Designed and fabricated an affordable guitar-building kit in a team project, around a roughly $100 cost goal and student assembly. A documented prototype cost about $80 to prepare; two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience.",
+    summary: "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience.",
     highlights: [
-      "Targeted roughly $100 per kit to broaden access to hands-on engineering education.",
+      "Set a target price of $100 per kit to broaden access to hands-on engineering education.",
       "Used letter-coded screws, color-coded solderless wiring, preassembled shielding, and written instructions.",
       "The team tested with younger students, 8th/9th graders, parents, teachers, and community educators.",
       "Older students assembled the kit in about 45 minutes and remained engaged.",
@@ -1218,7 +1218,7 @@ const projectData = {
         title: "Product objective",
         points: [
           "Designed for students to assemble working hardware while learning engineering concepts.",
-          "Targeted under-resourced programs with a roughly $100 cost goal.",
+          "Targeted under-resourced programs with a $100 target price.",
           "Required good sound and durability for classroom handling."
         ]
       },
@@ -1251,7 +1251,7 @@ const projectData = {
       { src: "assets/education-kit.webp", alt: "Guitar education kit laid out as components", caption: "Kit layout" },
       { src: "assets/education-kit-render.webp", alt: "Blue guitar kit render", caption: "Guitar CAD" },
       { src: "assets/education-kit-experiment.webp", alt: "Exploded CAD view of the guitar kit parts on white", caption: "Exploded view" },
-      { src: "assets/education-kit-parts.webp", alt: "STEAM hardware kit market test poster", caption: "Market test poster" }
+      { src: "assets/education-kit-parts.webp", alt: "STEAM hardware kit market test poster", caption: "Poster used to test interest with parents and children." }
     ],
     // The original room has no kit exhibit; its separate 3D workbench remains available.
     noStudio: false,
@@ -1396,9 +1396,9 @@ const projectData = {
     gallery: [
       { src: "assets/cover-ftc-robot.webp", alt: "FTC robot competing on a field with cone scoring elements", caption: "Robot in competition" },
       { src: "assets/ftc-mechanism.webp", alt: "FTC robot slide mechanism close-up", caption: "Slide mechanism prototype" },
-      { src: "assets/ftc-action.webp", alt: "FTC competition scoreboard", caption: "Massachusetts State Record: 269" },
-      { src: "assets/ftc-cad.webp", alt: "FTC trophies and awards", caption: "Awards" },
-      { src: "assets/ftc-robot.webp", alt: "FTC team photo", caption: "Team photo" }
+      { src: "assets/ftc-action.webp", alt: "FTC competition scoreboard", caption: "269-point alliance score, Qualification 5, Massachusetts State Championship." },
+      { src: "assets/ftc-cad.webp", alt: "FTC trophies and awards", caption: "Team trophies and awards." },
+      { src: "assets/ftc-robot.webp", alt: "FTC team photo", caption: "Pioneer Robotics, FTC Team 12589" }
     ]
   }
 };

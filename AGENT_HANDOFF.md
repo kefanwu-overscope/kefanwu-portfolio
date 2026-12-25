@@ -2,6 +2,17 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Project directory, case study results and Pool Sniper stills · 2026-12-25
+
+Parent `27a223c2`. Local design pass; no deployment. The parent's tour corrections, icon, header and Summer 2028 Contact line stand. The classic loader now repeats the header hexagon in the reticle at 34 px.
+
+- The 15 cards follow “Built to work.” directly. No project categories, search, live count or filter animation. Six card results and eleven decks now identify the work and its evidence. The card name comes from the shared project title on both detail pages and next links; the material test tour still quotes its original editorial title.
+- Results links and tabs lead to “Results.” Phones put the finding before the method and show one gallery photo per row. No extra images means no gallery section or tab. FTC uses the white cover in 03, the 269-point alliance scoreboard in 04 (Season), and the trophies and team photo in its gallery.
+- Brake 02 and 04 use the figure column; the two-panel thermal plot in 03 spans the page below the text and pans on narrow phones. The complete damage scale fits on phones. The note dates the full accounts to before cutting and grinding. No scientific pixels or strength figures changed. The seat caption distinguishes the original 890 N study from the 778 N re-run; the original file already clips its legend.
+- The kit's $100 is a target price. Only two education chapter 01 archive passages changed, to correct the price and remove the incorrect cost. See `tools/readability-tests/approved-edits-20261231-design.json`. The poster is in the gallery. Steering's reading copy clarifies the V2 bearing support.
+- Owner-approved Pool Sniper stills in chapter 04: 7.2 s (launcher), 16.8 and 17.2 s (same crop before and after). Source crops in 1920×1080 coordinates: (160,464) 1760×616 and (0,48) 1408×880. Only the six 640/1280 WebPs in `assets/pool-stills-20261231/` are published assets; their cache rule is immutable. No video, external link or performance claim.
+- Runtime label `design-20261231` on changed files; tour-only dependencies keep `tours-20261230`. On Windows use LF checkout bytes for the room suite's package hashes.
+
 ## Corrections to the tours of Pool Sniper and the Telecaster · 2026-12-25
 
 Commit: this entry's own commit, parent 58c8eb79 (the entry below); written before the push, so it holds no live result. The owner's words after looking at both tours, dictated in Chinese, in short: the two test-fit prototypes go, "we have no such thing"; the lathe needs a support at the other end, it looks too odd without; the support under the rack is a drawer slide; the guitar's inner wire holes, between the two pickups' slot and from the control cavity to the pickup, were pre-drilled in the strips without the template, because a drill cannot reach them once the board is glued; the outlet's hole in the side was drilled later, with the template. Everything else is agent decisions they can change; they have not seen the result.

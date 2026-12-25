@@ -6,7 +6,7 @@
 window.caseStudyData = {
   steering: {
     number: '01',
-    title: 'Mk.8 steering.',
+    title: 'Mk.8 steering system.',
     label: 'Formula SAE / Design & fabrication',
     deck: "Improve driver reach without compromising the steering path.",
     description: "A Mk.7-to-Mk.8 redesign connecting cockpit packaging, U-joint kinematics, shaft sizing, and personally fabricated hardware.",
@@ -106,7 +106,7 @@ window.caseStudyData = {
         "label": "Build",
         "title": "Fabricated column and rack interfaces",
         "paragraphs": [
-          "I fabricated every steering part, waterjet-cutting rack mounts, lathe-turning shafts, and TIG-welding the chassis integration. The bearing support was chosen by weighing two layouts: V2 pairs the upper cage with a lower cage that holds a single bearing, which keeps the tolerance to imperfection and unexpected load and the sensor mounting, with lower mass and center of mass than V1.",
+          "I fabricated every steering part, waterjet-cutting rack mounts, lathe-turning shafts, and TIG-welding the chassis integration. V2 uses an upper cage and a single-bearing lower cage. It retains the sensor mount and tolerance for misalignment and unexpected loads, while reducing mass and lowering the center of mass relative to V1.",
           "Because the bearing cages are welded to the chassis, the welding plan called for steel-shielded bearings, skip and short stitch welds, and pauses between welds to limit warping. The built assembly uses M4 fasteners and a NARRco rack: 17.4 inches between heim-joint attachment bolts and 4.0 inches of travel per pinion revolution."
         ],
         "detailParagraphs": [
@@ -139,9 +139,9 @@ window.caseStudyData = {
   },
   vineRobot: {
     number: '02',
-    title: 'Vine robotics.',
+    title: 'Vine everting robot.',
     label: 'Olin Vine Robotics Lab / Summer 2026',
-    deck: "Make a test platform that can change with the experiment.",
+    deck: "A pressurized rig for testing soft vine robots with interchangeable bodies.",
     description: "A soft-robot pressure vessel revised after deformation and drivetrain failures, then used for a 45-run cross-section study.",
     engineering: {
       "goal": "Evert interchangeable vine bodies and measure how cross-section, pressure, and contact load change their shape.",
@@ -270,7 +270,7 @@ window.caseStudyData = {
   },
   javelin: {
     "number": "06",
-    "title": "Javelin VTOL.",
+    "title": "Javelin VTOL drone.",
     "label": "Aerospace / Airframe & integration",
     deck: "Translate a speed target into an integrated airframe.",
     description: "A built tail-sitter concept whose 26-item requirements review separates packaging progress from flight performance still to be demonstrated.",
@@ -403,7 +403,7 @@ window.caseStudyData = {
     number: '05',
     title: 'LiDAR scanner.',
     label: 'Olin PIE / Motion & measurement',
-    deck: "Make sensor readings correspond to repeatable coordinates.",
+    deck: "A Cartesian gantry that scans an object with a calibrated LiDAR sensor.",
     description: "A two-week scanner build revised from servo scanning to a Cartesian gantry, then checked through calibration and a 2,206-point scan.",
     engineering: {
       "goal": "Reconstruct an object’s geometry by pairing each LiDAR distance reading with a known scanner position.",
@@ -527,7 +527,7 @@ window.caseStudyData = {
   },
   brakeSim: {
     "number": "03",
-    "title": "FSAE Racecar Brake",
+    "title": "FSAE Racecar Brake.",
     "label": "Formula SAE / Thermal & structural design",
     "deck": "Reduce rotor mass while keeping the brakes in their working temperature range.",
     "description": "A Mk.7-to-Mk.8 rotor redesign connects an endurance thermal model to lighter geometry, structural analysis, reference fatigue life and brake-system integration.",
@@ -561,12 +561,12 @@ window.caseStudyData = {
           "Structural response",
           "14.93 kN pad force, 1,517.96 N·m torque and 450°C load case",
           "The design review reports a factor of safety of 2.455 and maximum deformation of 0.52 mm.",
-          "DR-reported FEA"
+          "Design-review FEA"
         ],
         [
           "Repeated-load life",
           "Thermal histories and calculated brake forces used for fatigue analysis",
-          "DR-reported reference life: 5.561 equivalent 22 km endurances; damage: 53.95%. The separate target is more than three endurances (66 laps); physical life is not demonstrated.",
+          "Design-review reference life: 5.561 equivalent 22 km endurances; damage: 53.95%. The separate target is more than three endurances (66 laps); physical life is not demonstrated.",
           "Reference prediction"
         ]
       ],
@@ -610,7 +610,7 @@ window.caseStudyData = {
           "The brake system also needs two independent hydraulic circuits, simultaneous wheel lock and clearance above the lower chassis surface. Reusing serviceable Mk.6 parts keeps the rotor redesign connected to the existing car."
         ],
         "image": 0,
-        "evidence": "Mk.8 rotor geometry · DR 32",
+        "evidence": "Mk.8 rotor geometry",
         "note": "A perforated, scalloped cast-iron rotor developed around the thermal and manufacturing requirements."
       },
       {
@@ -627,8 +627,8 @@ window.caseStudyData = {
           "Cooling curves from a published MIT FSAE brake study provide the comparison for radiation and conduction. The review explicitly leaves convection outside that validation, so this comparison does not establish measured endurance performance."
         ],
         "image": 1,
-        "evidence": "Rotor energy balance · DR 29",
-        "note": "The original equation relates net heat flow to thermal storage; convection, radiation and conduction provide the cooling terms."
+        "evidence": "Rotor energy balance",
+        "note": "Heat in, minus convection, radiation and conduction, sets the rotor temperature."
       },
       {
         "id": "hardware",
@@ -636,7 +636,7 @@ window.caseStudyData = {
         "title": "Rotor mass and predicted temperature",
         "paragraphs": [
           "The design review reports 23% less mass and 19% less inertia than Mk.7. It predicts 90.75% front-rotor time at 350–450°C after three warm-up laps, above the 80% target.",
-          "The colder rear rotor leaves airflow integration open. The rotor as made is 0.187 in (4.75 mm) thick, the thickness of the saved thermal-study geometry; the model shown here has it too. The DR results have not been recomputed from the display CAD."
+          "The colder rear rotor leaves airflow integration open. The rotor as made is 0.187 in (4.75 mm) thick, the thickness of the saved thermal-study geometry; the model shown here has it too. The design review results have not been recomputed from the display CAD."
         ],
         "detailParagraphs": [
           "The Mk.8 design moves from 1.39 to 1.07 lb and from 11.55 to 9.35 lb·in² of rotational inertia: reductions of 23% and 19% relative to Mk.7. The review pairs ASTM A48 Class 40 cast iron with Wilwood GP200 calipers and BP28 pads.",
@@ -644,15 +644,15 @@ window.caseStudyData = {
           "The rear rotor remains much colder in the same plot. Rear airflow and brake-system integration remain open design work."
         ],
         "image": 2,
-        "evidence": "Thermal result · DR 32",
-        "note": "The review reports 90.75%; the plot title displays 90.7%. Both refer to the front rotor after lap three."
+        "evidence": "Thermal result",
+        "note": "Front rotor at 350–450°C for 90.75% of the time after lap three (simulated)."
       },
       {
         "id": "validation",
         "label": "Checks & next steps",
         "title": "Strength and reference fatigue",
         "paragraphs": [
-          "The DR reports a 2.455 factor of safety and 0.52 mm maximum deformation for its structural case. Fatigue outputs—5.561 equivalent 22 km endurances and 53.95% reference damage—remain reference predictions, not physical life or a demonstrated 66-lap pass.",
+          "The design review reports a 2.455 factor of safety and 0.52 mm maximum deformation for its structural case. Fatigue outputs—5.561 equivalent 22 km endurances and 53.95% reference damage—remain reference predictions, not physical life or a demonstrated 66-lap pass.",
           "The rotor has been waterjet-cut and then surface-ground. Caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps."
         ],
         "detailParagraphs": [
@@ -661,7 +661,7 @@ window.caseStudyData = {
           "The next steps are waterjet cutting, surface grinding, caliper rebuilding and inspection of the brake lines for reuse. Resolving rear-rotor cooling and comparing vehicle temperatures with the model would complete the remaining design loop."
         ],
         "image": 3,
-        "evidence": "Reference fatigue damage · DR 34",
+        "evidence": "Reference fatigue damage",
         "note": "The original damage map reports a 53.95% maximum. The separate equivalent-life map is available in the image archive; both are reference predictions."
       }
     ],
@@ -813,7 +813,7 @@ window.caseStudyData = {
     "number": "08",
     "title": "AURA swerve drive.",
     "label": "Autonomous luggage robot / Mechanical Engineer",
-    deck: "Carry the payload and preserve steering authority.",
+    deck: "Front-wheel swerve modules for a luggage robot with a 200 lb payload target.",
     description: "Front-wheel swerve modules developed through chain, clearance, and steering revisions; the robot carried 300 lb against a 200 lb target.",
     engineering: {
       "goal": "Drive and steer a luggage robot under a 200 lb payload using two compact front modules.",
@@ -944,9 +944,9 @@ window.caseStudyData = {
   },
   carbonSeat: {
     "number": "09",
-    "title": "Carbon seat shell.",
+    "title": "Carbon fiber seat.",
     "label": "Formula SAE / Composites & serviceability",
-    deck: "Turn cockpit support needs into a manufacturable composite shell.",
+    deck: "A carbon fiber seat shell with shoulder and hip support for Mk.8.",
     description: "Mk.7 build lessons informed a Mk.8 shell with local reinforcement, practical layup geometry, and planned access for repairs.",
     engineering: {
       "goal": "Add shoulder and hip support above the seat pan while preserving cockpit access and practical composite fabrication.",
@@ -1072,7 +1072,7 @@ window.caseStudyData = {
     "number": "10",
     "title": "Mk.7 driver seat.",
     "label": "Formula SAE / Mk.7 seat design & fabrication",
-    deck: "Design the Mk.7 seat geometry and make it a cockpit component.",
+    deck: "An aluminum driver seat for the team's Formula SAE car, designed and made by me.",
     description: "A design-and-fabrication project connecting the Mk.7 seat’s folded-panel geometry to the surrounding vehicle package.",
     engineering: {
       "goal": "Design and produce the Mk.7 driver seat for the vehicle build.",
@@ -1190,7 +1190,7 @@ window.caseStudyData = {
         ],
         "image": 1,
         "evidence": "Support FEA",
-        "note": "Simulated displacement with 890 N on the back: 15.67 mm at most."
+        "note": "Original saved study: 890 N on the back, 15.67 mm at most. The re-run at 778 N, about 1 g, gives 14.3 mm."
       }
     ],
     "next": "lineFollower"
@@ -1199,7 +1199,7 @@ window.caseStudyData = {
     "number": "07",
     "title": "Material measurements.",
     "label": "Olin Vine Robotics Lab / Instron testing",
-    deck: "Replace assumed stiffness with measured model inputs.",
+    deck: "Tensile and bending tests that give the vine model measured stiffness.",
     description: "Membrane tension and rod bending tests connect specimen preparation, fixture limits, data fitting, and uncertainty to the vine model.",
     engineering: {
       "goal": "Measure the membrane and rod stiffness used by the cross-section model instead of assuming literature values.",
@@ -1468,7 +1468,7 @@ window.caseStudyData = {
     "number": "12",
     "title": "Pool Sniper.",
     "label": "Assistive mechanism / Powertrain",
-    deck: "Let the user choose the aim and the shot strength.",
+    deck: "A compact pool cue launcher with laser aiming and adjustable shot strength.",
     description: "A compact cue launcher whose working mechanism required changes to plate fabrication, cue machining, and crowded interfaces.",
     engineering: {
       "goal": "Reduce the need for a traditional pool stance and striking motion while keeping aim and shot strength under user control.",
@@ -1589,9 +1589,11 @@ window.caseStudyData = {
           "Shop iteration brought the launcher to working condition. That result establishes the cue-loading and release mechanism as a physical prototype, with laser aiming and adjustable shot strength built into the interaction.",
           "The next checks are repeatable shot behavior and operation by the intended users. Those would evaluate the original accessibility and aiming objectives beyond the fabrication and integration evidence shown here."
         ],
-        "image": 0,
-        "evidence": "Integrated mechanism design",
-        "note": "The CAD package documents layout rather than measured shot performance."
+        "image": 3,
+        "evidence": "The working launcher.",
+        "note": "",
+        "pair": [4, 5],
+        "pairCaption": "Before the shot, and just after."
       }
     ],
     "recordNote": "The animation follows the launcher’s CAD and illustrates pullback and release. It does not establish exact tooth contact, measured launch force, or user-test performance.",
@@ -1601,7 +1603,7 @@ window.caseStudyData = {
     "number": "11",
     "title": "LineFollower robot.",
     "label": "Olin PIE / Embedded hardware",
-    deck: "Use track behavior to revise sensing, mass, and control.",
+    deck: "A small robot car that follows a track, built twice in two weeks.",
     description: "Two robot generations in two weeks: wider sensor spacing, a second car 33.6% lighter before its tail ballast, and an 18-second lap against an under-15-second target.",
     engineering: {
       "goal": "Complete a Spa-Francorchamps-inspired line course in under 15 seconds.",
@@ -1857,7 +1859,7 @@ window.caseStudyData = {
     "number": "13",
     "title": "Telecaster guitar.",
     "label": "CNC / Woodworking & electronics",
-    deck: "Carry a raw walnut blank through a playable instrument.",
+    deck: "A playable electric guitar with a body I built from raw walnut.",
     description: "Material cost, CNC setup, drilling templates, and finish sequencing connected the body geometry to working guitar hardware.",
     engineering: {
       "goal": "Make a playable electric guitar by fabricating the body and integrating the purchased hardware and electronics.",
@@ -1982,20 +1984,20 @@ window.caseStudyData = {
     "number": "14",
     "title": "Guitar education kit.",
     "label": "STEAM hardware / User testing",
-    deck: "Use student assembly to test the product requirements.",
-    description: "An affordable guitar kit revised through cost checks, age-specific build trials, and feedback on wiring, instructions, and classroom use.",
+    deck: "An electric guitar kit that students assemble, with a target price of $100.",
+    description: "A guitar kit with a $100 target price, revised through age-specific build trials and feedback on wiring, instructions, and classroom use.",
     engineering: {
-      "goal": "Offer a roughly $100 hands-on guitar kit that students can assemble into a working instrument while learning engineering concepts.",
+      "goal": "Offer a hands-on guitar kit at a target price of $100 that students can assemble into a working instrument while learning engineering concepts.",
       "constraints": [
         "Class-session feasibility, first-time builders, sound and playability, durability, and affordable preparation.",
         "Age-dependent confidence, unfamiliar wiring, and the work intentionally completed before students receive the kit."
       ],
       "checks": [
         [
-          "Prototype affordability",
-          "Documented preparation and cost test",
-          "Approximately $80 and 3–5 hours to prepare a functional kit against the roughly $100 goal.",
-          "Prototype estimate"
+          "Price and preparation",
+          "Target price and documented preparation",
+          "$100 target price; 3–5 hours to prepare a functional kit.",
+          "Target + prototype estimate"
         ],
         [
           "Student assembly time",
@@ -2034,7 +2036,7 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "About $80 prototype build cost against a roughly $100 goal; two 15-year-olds assembled the body in about 45 minutes."
+        "$100 target price; two 15-year-olds assembled the body in about 45 minutes."
       ],
       [
         "Status",
@@ -2045,18 +2047,18 @@ window.caseStudyData = {
       {
         "id": "constraint",
         "label": "Requirements",
-        "title": "Kit cost and preparation time",
+        "title": "Kit target price and preparation time",
         "paragraphs": [
-          "The documented prototype cost about $80 against a roughly $100 goal, with 3–5 hours of preparation. This established an early affordability check while exposing the labor needed to deliver each kit.",
+          "The kit's target price is $100. Preparing a functional kit took 3–5 hours, making preparation labor part of the delivery model.",
           "The intended students are in middle and high school. Sound, durability, engineering learning, and classroom feasibility shape the assembly experience."
         ],
         "detailParagraphs": [
-          "The kit targets middle and high school students assembling working hardware while learning engineering concepts. A roughly $100 cost goal was intended to broaden access, with sound, durability, and class-session feasibility shaping the product.",
-          "The documented prototype cost about $80 and took 3–5 hours to prepare. That result supports an early affordability check while making preparation labor an explicit part of the delivery model."
+          "The kit targets middle and high school students assembling working hardware while learning engineering concepts. A $100 target price was intended to broaden access, with sound, durability, and class-session feasibility shaping the product.",
+          "The documented prototype took 3–5 hours to prepare. That result supports an early affordability check while making preparation labor an explicit part of the delivery model."
         ],
-        "image": 0,
-        "evidence": "Kit documentation",
-        "note": "The component layout supplied to the learner."
+        "image": 1,
+        "evidence": "Product CAD",
+        "note": "The guitar concept developed alongside the assembly and teaching experience."
       },
       {
         "id": "assembly",
@@ -2086,9 +2088,9 @@ window.caseStudyData = {
           "Two 8-year-olds enjoyed customization but found some wiring intimidating and wanted clearer tool and setup guidance. Two 15-year-olds found the challenge appropriate and assembled the body in about 45 minutes.",
           "A later school test needed approximately 30 additional minutes for guided stringing. Separating body assembly from final setup gives a more useful classroom-time estimate than treating the first 45 minutes as the complete experience."
         ],
-        "image": 3,
-        "evidence": "Market-test material",
-        "note": "The project poster accompanies the customer-experiment notes."
+        "image": 0,
+        "evidence": "Kit documentation",
+        "note": "The component layout supplied to the learner."
       },
       {
         "id": "iteration",
@@ -2112,9 +2114,9 @@ window.caseStudyData = {
   },
   ftc: {
     "number": "15",
-    "title": "FTC competition robot.",
+    "title": "FTC robot.",
     "label": "Pioneer Robotics / Team 12589",
-    deck: "Make the scoring sequence work as one mechanism system.",
+    deck: "A competition robot that collects, lifts and places cones.",
     description: "Competition robotics connecting intake, transfer, lift, deposit, and autonomous feedback through a championship-winning team season.",
     engineering: {
       "goal": "Collect, transfer, lift, and deposit cones reliably through repeated driver-controlled and autonomous scoring cycles.",
@@ -2212,25 +2214,25 @@ window.caseStudyData = {
           "Belt-driven mecanum wheels provided field maneuverability, while odometry and encoders supplied autonomous position feedback beyond dead reckoning alone.",
           "Driver practice, repeated competition cycles, and access for quick repairs shaped the assembly. The integration problem included both moving the robot and maintaining the mechanisms that completed a scoring sequence."
         ],
-        "image": 4,
-        "evidence": "Team context",
-        "note": "Pioneer Robotics team documentation."
+        "image": 5,
+        "evidence": "Robot render",
+        "note": "The FTC robot's drivetrain and cone-handling mechanism."
       },
       {
         "id": "result",
-        "label": "Result",
+        "label": "Season",
         "title": "Team season results",
         "paragraphs": [
-          "The team earned Massachusetts Championship Tournament Winning Alliance, plus Motivate and Gracious Professionalism awards, and during the 2022–2023 season the team’s robot also set a Massachusetts state record. Like the awards, it reflects the combined robot, controls, drivers and team effort rather than any single mechanism.",
+          "The team earned Massachusetts Championship Tournament Winning Alliance, plus Motivate and Gracious Professionalism awards. The scoreboard records a 269-point alliance score shared by two teams in Qualification 5 at the Massachusetts State Championship. Like the awards, it reflects the combined robot, controls, drivers and team effort rather than any single mechanism.",
           "The season developed mechanism iteration and integration skills later used in Formula SAE. Mechanism-specific reliability or cycle-time claims would require measurements separate from the championship result."
         ],
         "detailParagraphs": [
           "The team earned Massachusetts Championship Tournament Winning Alliance, along with Motivate and Gracious Professionalism awards. Those are the documented season outcomes of the combined robot, controls, drivers, and team effort.",
           "The experience developed mechanism iteration and subsystem integration skills used later in Formula SAE. A mechanism-specific reliability or cycle-time claim would require measurements separate from the championship result."
         ],
-        "image": 3,
-        "evidence": "Competition awards",
-        "note": "The original trophies-and-awards photograph."
+        "image": 2,
+        "evidence": "Competition scoreboard",
+        "note": "269-point alliance score, Qualification 5, Massachusetts State Championship."
       }
     ],
     "next": "steering"

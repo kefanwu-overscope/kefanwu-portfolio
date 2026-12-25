@@ -353,6 +353,29 @@ for (const { path, from, value } of teamEdits.edits) {
   assert(parent && parent[path.at(-1)] === from, `Education edit replaces the exact baseline value: ${path.join('.')}`);
   parent[path.at(-1)] = value;
 }
+// Only the owner's kit price correction may change the archive (stored as paragraphs in the baseline).
+const design = JSON.parse(await read('tools/readability-tests/approved-edits-20261231-design.json'));
+for (const { path, from, value, add } of design.edits) {
+  const archive = path.includes('detailParagraphs');
+  if (archive) {
+    assert.deepEqual(path.slice(0, 5), ['caseStudyData', 'education', 'chapters', 0, 'detailParagraphs']);
+    assert.equal(value, from.replace('A roughly $100 cost goal', 'A $100 target price').replace('cost about $80 and took', 'took'));
+  }
+  const at = archive ? path.with(4, 'paragraphs') : path;
+  const parent = at.slice(0, -1).reduce((node, key) => node[key], original);
+  if (add) assert(['caseStudySupplements.ftc', 'caseStudySupplements.pool.gallery', 'caseStudySupplements.pool.media',
+    'caseStudyData.pool.chapters.3.pair', 'caseStudyData.pool.chapters.3.pairCaption'].includes(path.join('.')));
+  assert.deepEqual(parent[at.at(-1)], from, `Design edit replaces the exact prior value: ${path.join('.')}`);
+  parent[at.at(-1)] = value;
+}
+for (const { path, from, value } of design.reading) {
+  assert(path[2] === 'chapters' && ['paragraphs', 'title'].includes(path[4]));
+  const prior = brakeEdits.reading.find(item => item.path.join('.') === path.join('.'));
+  if (prior) {
+    assert.equal(prior.value, from);
+    prior.value = value;
+  }
+}
 const expandedChapters = new Set([...refreshEdits.expandedChapters, ...lineEdits.expandedChapters, ...guitarEdits.expandedChapters]); // (the line follower's two, 2026-12-25: what its tour quotes; the same cap)
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
@@ -562,7 +585,7 @@ await check('17 projects / 68 chapter archives preserve the exact baseline parag
     }
     assert.deepEqual(after, before, `${key}: identities, labels, summaries, engineering checks, notes, images, covers, downloads and next route`);
   }
-  for (const { path, value } of brakeEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Brake reading copy: ${path.join('.')}`);
+  for (const { path, value } of [...brakeEdits.reading, ...design.reading]) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Approved reading copy: ${path.join('.')}`);
   for (const { path, value } of javelinEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Javelin reading copy: ${path.join('.')}`);
   for (const { path, value } of carbonEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Carbon seat reading copy: ${path.join('.')}`);
   assert.equal(chapterCount, 68);
@@ -676,6 +699,7 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // 2026-12-29 the guitar's tour (a new dated folder; tools/telecaster-20261229/README.md).
     name.startsWith('assets/studio-motion/telecaster-20261229/') ||
     // 2026-12-30 both packages again (new dated folders), and the owner's corrections.
+    /^assets\/pool-stills-20261231\/(launcher|before|after)-(640|1280)\.webp$/.test(name) ||
     ['assets/studio-motion/pool-20261230/', 'assets/studio-motion/telecaster-20261230/'].some(prefix => name.startsWith(prefix)) || name === 'tools/readability-tests/approved-edits-20261230-tour-fixes.json' ||
     // home-models-20261229: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20261229/', 'assets/exploded/home-models-20261229/', 'assets/editorial/lines-20261229/', 'assets/detail-drawing-home-20261229/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261229.json', 'models/room-current/pool.8c500da3ffe0e1c1.glb.gz', 'models/room-current/telecaster.4a8519306e676ab6.glb.gz'].includes(name);
@@ -690,6 +714,13 @@ for (const key of keys) {
     for (const h of [main, studio]) {
       const ids = h.root.querySelectorAll('[id]').map(node => node.id);
       assert.equal(new Set(ids).size, ids.length, 'No duplicate content IDs');
+      assert.equal(content(h.document.getElementById('case-title')), project.title + '.');
+      assert.equal(content(h.root.querySelector('.next-name')), current.projectData[editorial.next].title + '.');
+      const extras = h.root.querySelectorAll('.gallery-item').length > 0;
+      assert.equal(!!h.document.getElementById('evidence'), extras, 'No empty picture section');
+      assert.equal(!!h.root.querySelector('a[href="#evidence"]'), extras, 'No dangling gallery tab');
+      assert.equal(content(h.document.getElementById('verification-title')), 'Results.');
+      assert.equal(content(h.root.querySelector('.chapter-nav a[href="#verification"]')), 'Results');
       for (const chapter of editorial.chapters) {
         const section = h.document.getElementById(chapter.id);
         assert.equal(content(section.querySelector('h2')), normalize(chapter.title));
@@ -711,7 +742,7 @@ for (const key of keys) {
       for (const [index, row] of rows.entries()) {
         const cells = row.children; assert.equal(cells.length, 3); assert.equal(cells[0].getAttribute('scope'), 'row');
         const [criterion, method, finding, basis] = editorial.engineering.checks[index];
-        containsText(cells[0], criterion); containsText(cells[1], method); containsText(cells[2], finding); containsText(cells[2], basis);
+        containsText(cells[0], criterion); containsText(cells[1], method); containsText(cells[2], finding); containsText(cells[2], basis === 'DR design comparison' ? 'Design comparison' : basis);
         assert(cells[1].getAttribute('data-label') || cells[1].querySelector('.verification-cell-label'), 'Mobile method label');
         assert(cells[2].getAttribute('data-label') || cells[2].querySelector('.verification-cell-label'), 'Mobile finding label');
       }
@@ -744,8 +775,8 @@ await check('Scientific figures receive wide chapters; photo / CAD pairs and the
   // guides-20261222: every plot and document keeps chapter-wide (phones and tablets stack them all), and the shape adds
   // one more class. Up to 1.5 times as wide as high stands beside its text on desktop; about twice as wide slides on
   // phones; the two 16:9 CFD plots do neither. The list is exact, so a new figure has to be placed on purpose.
-  const beside = ['steering/decisions', 'steering/validation', 'scanner/decisions', 'scanner/validation', 'seat/validation', 'materialTest/constraint', 'materialTest/direction', 'materialTest/bending', 'ansysCfd/constraint', 'ansysCfd/setup', 'education/testing', 'jacket/model', 'jacket/build-test'];
-  const slide = ['brakeSim/hardware', 'brakeSim/validation'], fixed = ['ansysCfd/mesh', 'ansysCfd/credibility'];
+  const beside = ['steering/decisions', 'steering/validation', 'scanner/decisions', 'scanner/validation', 'seat/validation', 'materialTest/constraint', 'materialTest/direction', 'materialTest/bending', 'ansysCfd/constraint', 'ansysCfd/setup', 'brakeSim/validation', 'jacket/model', 'jacket/build-test'];
+  const slide = ['brakeSim/hardware'], fixed = ['ansysCfd/mesh', 'ansysCfd/credibility'];
   let pairedCount = 0; const seen = new Set();
   for (const key of keys) for (const h of Object.values(rendered.get(key))) {
     const gallery = galleryFor(key); const supplement = current.caseStudySupplements[key] || {};
@@ -760,6 +791,10 @@ await check('Scientific figures receive wide chapters; photo / CAD pairs and the
       assert.equal(displayed.getAttribute('src'), metadata.src || image.thumbnail || image.src, 'Uses the same existing image');
       assert.equal(displayed.getAttribute('alt'), metadata.alt || image.alt, 'Preserves source description');
       containsText(figure, replacement?.evidence || chapter.evidence); containsText(figure, replacement?.note || chapter.note);
+      if (key === 'pool' && chapter.id === 'iteration') {
+        assert.deepEqual(section.querySelectorAll('[data-image]').map(button => Number(button.dataset.image)), [3, 4, 5]);
+        containsText(section, chapter.pairCaption);
+      }
       if (metadata.kind === 'plot' || metadata.kind === 'document') {
         const place = `${key}/${chapter.id}`; seen.add(place);
         assert(section.classList.contains('chapter-wide'), `${place}: readable scientific/document figure`);
@@ -793,7 +828,7 @@ await check('All original gallery items remain accessible through lightbox navig
     }
   }
   // 100 until polish-20261222, when one CFD screenshot left (approved-edits-20261222-cfd.json).
-  assert.equal(references, 107); // 99 until the seventeenth project, which has eight
+  assert.equal(references, 111); // FTC render and three Pool Sniper stills.
   for (const key of keys) for (const h of Object.values(rendered.get(key))) assert.doesNotMatch(h.root.innerHTML, /ansys-cfd-(agent-orchestration|smooth-cp-validation)/, `${key}: the replaced chat screenshots stay out`);
 });
 
@@ -887,4 +922,4 @@ await check('The page continuity bootstrap is identical on all three pages, filt
   }
 });
 
-console.log(`Passed ${checks} readability groups: 17 projects, 68 verbatim chapter archives, both page modes, 107 gallery references, and native / retained navigation. CSS geometry requires the separate browser checks.`);
+console.log(`Passed ${checks} readability groups: 17 projects, 68 verbatim chapter archives, both page modes, 111 gallery references, and native / retained navigation. CSS geometry requires the separate browser checks.`);

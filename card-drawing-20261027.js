@@ -51,16 +51,14 @@
  *   scroll, pointercancel, is not intent); or the failsafe: a card on screen enough to draw that has
  *   waited FAILSAFE_MS (calm never came). A press, key or scroll elsewhere is not intent for a card.
  *   A hidden tab, pagehide and leaving the page finish the cards drawing or waiting on screen at
- *   once. Using the project filter or search ends the feature for this page (entering cards then just
- *   fade in, script.js FLIP). A drawing or a cover that fails to load keeps today's card.
+ *   once. A drawing or a cover that fails to load keeps today's card.
  * - Leaving for another page finishes every card that is drawing or waiting on screen; after a
  *   back/forward-cache return, drawn cards never replay, and cards not yet drawn still draw.
  *   Back/Forward without that cache (navigation type back_forward) draws nothing.
  * - Text, layout and the cover element are never touched; overlays are absolutely positioned
  *   inside .card-media with pointer-events: none (no layout shift).
- * - Kill switches: ?draw=off (every drawing sequence) and ?cards=static (this one, and the
- *   filter motion). Reduced motion and forced colors (high contrast) keep today's cards, as does
- *   data saver, and a filter or search already in use when this file starts. There is no session
+ * - Kill switches: ?draw=off (every drawing sequence) and ?cards=static (this one).
+ *   Reduced motion, forced colors and data saver keep today's cards. There is no session
  *   memory: every plain load and reload draws again. ?cards=draw also draws on Back/Forward (review
  *   only). ansysCfd (a CFD plot) has no drawing and keeps today's cover.
  * - QA: window.__cardDraw = { enabled, reason, heroWait, calmLimit, cards: { key: { phase, why,
@@ -80,10 +78,6 @@
   if (/[?&](draw=off|cards=static)(&|$)/.test(query)) { QA.reason = "kill-switch"; return; }
   if (reduce.matches) { QA.reason = "reduced-motion"; return; }
   if (window.matchMedia("(forced-colors: active)").matches) { QA.reason = "forced-colors"; return; }
-  // Loaded after the load event: a filter or search used before that already ended the feature.
-  const activeFilter = document.querySelector(".filter-bar .filter.active");
-  const search = document.getElementById("project-search");
-  if ((activeFilter && activeFilter.dataset.filter !== "all") || (search && search.value.trim())) { QA.reason = "filter"; return; }
   const supports = (prop, value) => Boolean(window.CSS && CSS.supports && CSS.supports(prop, value));
   const MASK_POS = supports("mask-image", "linear-gradient(#000,#000)") && supports("mask-position", "0% 0%")
     ? "maskPosition"
@@ -766,13 +760,6 @@
     const rec = recOf(e.target);
     if (live(rec)) settle(rec, "focus");
   });
-  // The filter and search re-flow the grid (script.js FLIP): no drawing from then on.
-  on(window, "click", (e) => {
-    if (e.target instanceof Element && e.target.closest(".filter-bar .filter")) disable("filter");
-  }, { capture: true });
-  on(window, "input", (e) => {
-    if (e.target instanceof Element && e.target.id === "project-search") disable("filter");
-  }, { capture: true });
   on(document, "visibilitychange", () => { if (document.hidden) finishAll("hidden"); });
   on(window, "pagehide", () => finishAll("pagehide"));
   // Leaving for another page: finish now, so a back/forward-cache restore shows today's cards.

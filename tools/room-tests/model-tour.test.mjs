@@ -588,7 +588,7 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
     const html = await read(page);
     assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=tours-20261230">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=tours-20261230/, page);
+    assert.match(html, /case-study\.js\?v=design-20261231/, page);
     assert.match(html, /project-case-3d\.js\?v=tours-20261230/, page);
   }
   assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261227">/);

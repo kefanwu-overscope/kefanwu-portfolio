@@ -10,7 +10,7 @@
 //    drawing and the moving frames, a 44px slider on the row's rule that the next row does not cover, no number
 //    parted from its unit, nothing cut off or past the page's margins;
 //  - above 600px six cards enlarge the same kind of plate (guides-20261222), the others draw it at the picture's
-//    size: the cover, the drawing and the frames stay together while a card draws, plays, returns and is filtered, no
+//    size: the cover, the drawing and the frames stay together while a card draws, plays and returns, no
 //    pose of the six passes reaches the picture's edge; the slider's track is the rule under the picture, its target
 //    ends half way to the title (a click or tap just above a title opens the project), and keyboard focus rings its dot;
 //  - Back from a project crossfades onto a row (its crop is not the stage's), and morphs onto a card's plate above 600px;
@@ -405,7 +405,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
       await ctx.close();
     });
 
-    await t.test("1440x900: the cover, the drawing and the frames stay on one plate while a card draws, plays, returns and is filtered", async () => {
+    await t.test("1440x900: the cover, the drawing and the frames stay on one plate while a card draws, plays and returns", async () => {
       const { ctx, page, errors } = await open({ viewport: { width: 1440, height: 900 } }, "?hero=photo");
       await page.evaluate(() => {
         const log = window.__plates = { apart: 0, drift: 0, frames: 0, seen: {} };
@@ -418,7 +418,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
             first = first || place[0];
             place.forEach((v) => v.forEach((n, i) => { log.apart = Math.max(log.apart, Math.abs(n - place[0][i])); log.drift = Math.max(log.drift, Math.abs(n - first[i])); }));
             log.frames += 1;
-            const state = media.querySelector("img.card-draw-lines") ? "drawing" : card.classList.contains("is-explode-playing") ? "playing" : card.getAnimations().length ? "filtering" : "cover";
+            const state = media.querySelector("img.card-draw-lines") ? "drawing" : card.classList.contains("is-explode-playing") ? "playing" : "cover";
             log.seen[state] = (log.seen[state] || 0) + 1;
           }
           requestAnimationFrame(tick);
@@ -434,10 +434,8 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
       await page.mouse.move(2, 450);
       await page.waitForFunction(() => !document.getElementById("project-javelin").classList.contains("is-explode-playing"));
       await sleep(400);
-      await page.evaluate(() => document.querySelector("button.filter[data-filter=robotics]").click());
-      await sleep(700);
       const log = await page.evaluate(() => window.__plates), info = JSON.stringify(log);
-      for (const state of ["drawing", "playing", "filtering", "cover"]) assert.ok(log.seen[state] > 2, `${state} was seen ${info}`);
+      for (const state of ["drawing", "playing", "cover"]) assert.ok(log.seen[state] > 2, `${state} was seen ${info}`);
       assert.ok(log.apart < 0.1, `the layers never part ${info}`);
       assert.ok(log.drift < 0.6, `the plate never moves in its picture ${info}`);
       assert.deepEqual(errors, []);
