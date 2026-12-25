@@ -209,6 +209,29 @@ for (const { path, from, value, add } of lineEdits.edits) {
   assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Line follower edit replaces the exact baseline value: ${path.join('.')}`);
   parent[key] = plain(value);
 }
+// 2026-12-25 Pool Sniper (owner's words): both plates, the bent top, the cue and its base as they were made, what the rack does after a shot, and what its tour quotes.
+// Each names the exact value it replaces, or is a new last item; the archive keeps its words.
+const poolEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261229-pool.json'));
+assert(/^owner request/.test(poolEdits.status), 'The Pool Sniper edits cite the owner request');
+for (const { path, from, value, add } of poolEdits.edits) {
+  assert(path[1] === 'pool' && !path.includes('detailParagraphs') && !path.includes('chapters'), `Pool Sniper edit stays with the project and out of the archive: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  if (add) { assert(Array.isArray(parent) && key === parent.length, `Pool Sniper addition is a new last item: ${path.join('.')}`); parent.push(plain(value)); continue; }
+  assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Pool Sniper edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
+// 2026-12-25 the guitar's tour (owner's answers): the ways for the wires in the order they were cut and drilled, sealer and spray cans, their own templates, and what the tour
+// quotes, two new supplement sections. Each names the exact value it replaces, or is a new last item; the archive keeps its words.
+const guitarEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261229-telecaster.json'));
+assert(/^owner request/.test(guitarEdits.status), 'The guitar edits cite the owner request');
+for (const { path, from, value, add } of guitarEdits.edits) {
+  assert(path[1] === 'telecaster' && !path.includes('detailParagraphs'), `Guitar edit stays with the project and out of the archive: ${path.join('.')}`);
+  if (path[2] === 'chapters') { assert(['paragraphs', 'title'].includes(path[4]) && path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value, `Guitar reading copy says what the edit says: ${path.join('.')}`); continue; }
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  if (add) { assert(Array.isArray(parent) && key === parent.length, `Guitar addition is a new last item: ${path.join('.')}`); parent.push(plain(value)); continue; }
+  assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Guitar edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
 // 2026-12-24 the seventeenth project, jA/Cket (jacket-20261224): the baseline has no record of it, so the whole project joins
 // it here, after the brake: project record, case study, supplement and media sizes. Its archive and its reading copy are pinned by
 // the file from this date on, as the other sixteen are by the baseline commit. Nothing of another project may stand in it.
@@ -318,7 +341,7 @@ for (const { path, from, value } of teamEdits.edits) {
   assert(parent && parent[path.at(-1)] === from, `Education edit replaces the exact baseline value: ${path.join('.')}`);
   parent[path.at(-1)] = value;
 }
-const expandedChapters = new Set([...refreshEdits.expandedChapters, ...lineEdits.expandedChapters]); // (the line follower's two, 2026-12-25: what its tour quotes; the same cap)
+const expandedChapters = new Set([...refreshEdits.expandedChapters, ...lineEdits.expandedChapters, ...guitarEdits.expandedChapters]); // (the line follower's two, 2026-12-25: what its tour quotes; the same cap)
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
 const keys = Object.keys(original.caseStudyData);
@@ -632,10 +655,16 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     ['assets/editorial/home-models-20261225/', 'assets/exploded/home-models-20261225/', 'assets/editorial/lines-20261225/', 'assets/detail-drawing-home-20261225/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261225.json', 'models/room-current/vineRobot.ea16b27563441d53.glb.gz', 'models/room-current/javelin.1487c63debb3ef82.glb.gz', 'models/room-current/scanner.776d168340b5a6ba.glb.gz', 'models/room-current/brakeSim.a7c31c4b9a101575.glb.gz', 'models/room-current/carbonSeat.d229204f424e3103.glb.gz'].includes(name) ||
     // home-models-20261226: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20261226/', 'assets/exploded/home-models-20261226/', 'assets/editorial/lines-20261226/', 'assets/detail-drawing-home-20261226/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261226.json', 'models/room-current/brakeSim.4e588eb7b052c8cc.glb.gz'].includes(name) ||
+    // 2026-12-25 Pool Sniper's tour (new dated folder; tools/pool-20261229/README.md) and its approved words.
+    name.startsWith('assets/studio-motion/pool-20261229/') || name === 'tools/readability-tests/approved-edits-20261229-pool.json' ||
     // 2026-12-27 the line follower's tour (new dated folders; tools/line-follower-20261227/README.md): both cars, and the chassis' displacement.
     ['assets/studio-motion/line-follower-20261227/', 'assets/model-tour/line-follower-fea-20261227/'].some(prefix => name.startsWith(prefix)) ||
     // home-models-20261227: new models on the homepage and in the studio.
-    ['assets/editorial/home-models-20261227/', 'assets/exploded/home-models-20261227/', 'assets/editorial/lines-20261227/', 'assets/detail-drawing-home-20261227/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261227.json', 'models/room-current/materialTest.3e99db4731e2c3a9.glb.gz', 'models/room-current/lineFollower.e2491e393d9cb7cb.glb.gz'].includes(name);
+    ['assets/editorial/home-models-20261227/', 'assets/exploded/home-models-20261227/', 'assets/editorial/lines-20261227/', 'assets/detail-drawing-home-20261227/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261227.json', 'models/room-current/materialTest.3e99db4731e2c3a9.glb.gz', 'models/room-current/lineFollower.e2491e393d9cb7cb.glb.gz'].includes(name) ||
+    // 2026-12-29 the guitar's tour (a new dated folder; tools/telecaster-20261229/README.md).
+    name.startsWith('assets/studio-motion/telecaster-20261229/') ||
+    // home-models-20261229: new models on the homepage and in the studio.
+    ['assets/editorial/home-models-20261229/', 'assets/exploded/home-models-20261229/', 'assets/editorial/lines-20261229/', 'assets/detail-drawing-home-20261229/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261229.json', 'models/room-current/pool.8c500da3ffe0e1c1.glb.gz', 'models/room-current/telecaster.4a8519306e676ab6.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 

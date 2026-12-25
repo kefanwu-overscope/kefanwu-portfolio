@@ -1,0 +1,39 @@
+{
+  "project": "telecaster",
+  "revision": "home-models-20261229",
+  "what": "The guitar opens: neck, pickguard, pickups, bridge and controls lift off the body and go back.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/telecaster/card.mjs",
+  "motionSha256": "acfc1021f729d0d03a8d7731bac62684c240c8918fd1bfb34aeaf999c58b9b28",
+  "sourceManifest": "assets/studio-motion/telecaster-20261229/manifest.51a6227f054c5ad8.json",
+  "sourceManifestSha256": "51a6227f054c5ad84fc8e3a9254a9cd2c56190151f8dd3c90d4a4676b486215a",
+  "camera": {
+    "position": [
+      -1.7741119454098642,
+      10.539929581375507,
+      5.073885229576992
+    ],
+    "target": [
+      0.870730633765653,
+      -0.05544153293161423,
+      0.09965979424674024
+    ],
+    "up": [
+      0.4145187862775207,
+      0.469471562785891,
+      -0.7795964517353736
+    ],
+    "zoom": 1,
+    "frameWidth": 3.534234584660425,
+    "frameAspect": 1.5
+  },
+  "cover": "assets/editorial/home-models-20261229/telecaster-wide-1800.webp?v=6481e246b252",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1615888,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

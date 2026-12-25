@@ -1,0 +1,131 @@
+{
+  "package": {
+    "branch": "tour",
+    "manifest": "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json"
+  },
+  "arrival": {
+    "why": "From the housing up: plates and floor, then rack, wheels, chain and motor, then cue with its tubing and hooks, then trigger, last the cover, laser and battery.",
+    "steps": [
+      [
+        "group:side",
+        "group:floor",
+        "group:front",
+        "group:spacers"
+      ],
+      [
+        "group:slide",
+        "group:rack",
+        "group:pinion",
+        "group:bearings",
+        "group:motor",
+        "group:motor_turns",
+        "group:idler",
+        "group:chain"
+      ],
+      [
+        "group:latches",
+        "group:cue",
+        "group:tubes"
+      ],
+      [
+        "group:trigger",
+        "group:clear"
+      ],
+      [
+        "group:cover",
+        "group:laser",
+        "group:battery",
+        "group:switch",
+        "group:rocker"
+      ]
+    ]
+  },
+  "lines": {
+    "alpha_levels": 16
+  },
+  "exhibit": {
+    "ratio": 0.13,
+    "maxError": 0.05,
+    "leaveOut": [
+      "name:clear_glint",
+      "name:clear_line",
+      "name:clear_through",
+      "name:motor_screws",
+      "name:spacer_screws",
+      "name:switch_screws",
+      "name:battery_screws",
+      "name:motor_shaft",
+      "name:bearings",
+      "name:rocker_marks",
+      "name:idler_nut",
+      "name:idler_bolt"
+    ],
+    "parts": [
+      [
+        [
+          "name:chain"
+        ],
+        0.09
+      ],
+      [
+        [
+          "name:side_plate",
+          "name:floor",
+          "name:front_plate",
+          "name:cover"
+        ],
+        0.3
+      ],
+      [
+        [
+          "name:clear_edge"
+        ],
+        0.4
+      ],
+      [
+        [
+          "name:sprocket_rack",
+          "name:sprocket_motor"
+        ],
+        0.12
+      ],
+      [
+        [
+          "group:cue",
+          "group:tubes"
+        ],
+        0.35
+      ],
+      [
+        [
+          "name:laser_mount"
+        ],
+        0.2
+      ],
+      [
+        [
+          "name:rack",
+          "name:pinion"
+        ],
+        0.4
+      ]
+    ],
+    "budget": {
+      "bytes": 300000,
+      "triangles": 17500,
+      "why": "The whole mechanism behind the clear side is new; the room's total stays inside its budget."
+    }
+  },
+  "alt": "Pool Sniper: a motorized pool-cue launcher with a clear side, blue printed trigger and battery box, bent steel top and laser mount.",
+  "windows": {
+    "phone": {
+      "zoom": 1.12,
+      "cx": 0.5,
+      "cy": 0.5
+    }
+  },
+  "smaller": {
+    "share": 0.84,
+    "why": "Turned a little further to its side than the drawing before it, so that rack and wheels are seen: wider, and all of it stays inside the phone's square."
+  }
+}

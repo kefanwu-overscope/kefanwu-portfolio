@@ -1,0 +1,1409 @@
+{
+  "key": "pool",
+  "package": {
+    "branch": "tour",
+    "commit": "08e6695861c18cf8c6917114dcc412bc45dcfdef",
+    "manifest": "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json",
+    "sha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/home-models-20261229/pool-wide-480.webp?v=0408cc1c72f4"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/home-models-20261229/pool-wide-960.webp?v=ca52dc03ae01"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/home-models-20261229/pool-wide-1200.webp?v=f446e901030a"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/home-models-20261229/pool-wide-1800.webp?v=25d816836476"
+      }
+    ],
+    "of": "made here",
+    "ink": [
+      0.0766,
+      0.0984,
+      0.9234,
+      0.9016
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -7.8281784790831725,
+        5.2747608164584365,
+        7.647810316066888
+      ],
+      "target": [
+        0.05761680612774982,
+        0.3939210995488361,
+        0.03258632871214989
+      ],
+      "up": [
+        0.29258185562055933,
+        0.9135454576426011,
+        -0.28254301368499807
+      ],
+      "zoom": 1,
+      "frameWidth": 2.72768087021662,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/pool-20261229/geometry.ddee7a278a531f4a.bin.gz": "d87667055669",
+      "assets/studio-motion/pool-20261229/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json": "b11d9b50e325",
+      "assets/studio-motion/pool-20261229/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "studio-finishes-20261223.js": "f4c7a9f2b37c",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5",
+    "placed": [
+      "assets/editorial/home-models-20261229/pool-wide-480.webp",
+      "assets/editorial/home-models-20261229/pool-wide-960.webp",
+      "assets/editorial/home-models-20261229/pool-wide-1200.webp",
+      "assets/editorial/home-models-20261229/pool-wide-1800.webp"
+    ]
+  },
+  "frames": {
+    "entry": {
+      "mode": "assembly",
+      "label": "Assembly view",
+      "width": 640,
+      "height": 427,
+      "poster": "assets/exploded/home-models-20261229/sd/pool/000.webp?v=76855a0fa83d",
+      "frames": [
+        "assets/exploded/home-models-20261229/sd/pool/000.webp?v=76855a0fa83d",
+        "assets/exploded/home-models-20261229/sd/pool/001.webp?v=2fdf73c20b35",
+        "assets/exploded/home-models-20261229/sd/pool/002.webp?v=000b69c810ac",
+        "assets/exploded/home-models-20261229/sd/pool/003.webp?v=2fdf73c20b35",
+        "assets/exploded/home-models-20261229/sd/pool/004.webp?v=2fdf73c20b35",
+        "assets/exploded/home-models-20261229/sd/pool/005.webp?v=74cbeebbab17",
+        "assets/exploded/home-models-20261229/sd/pool/006.webp?v=c9c880696bc0",
+        "assets/exploded/home-models-20261229/sd/pool/007.webp?v=4cb9dab08d36",
+        "assets/exploded/home-models-20261229/sd/pool/008.webp?v=2f8a88ef4403",
+        "assets/exploded/home-models-20261229/sd/pool/009.webp?v=58742b586e44",
+        "assets/exploded/home-models-20261229/sd/pool/010.webp?v=beb69c41afa3",
+        "assets/exploded/home-models-20261229/sd/pool/011.webp?v=22f100d4cd53",
+        "assets/exploded/home-models-20261229/sd/pool/012.webp?v=a83cdee94840",
+        "assets/exploded/home-models-20261229/sd/pool/013.webp?v=43605e35e618",
+        "assets/exploded/home-models-20261229/sd/pool/014.webp?v=05f276b702b0",
+        "assets/exploded/home-models-20261229/sd/pool/015.webp?v=393aa6e4964f",
+        "assets/exploded/home-models-20261229/sd/pool/016.webp?v=22621199c1a3",
+        "assets/exploded/home-models-20261229/sd/pool/017.webp?v=13bb6d9f55ea",
+        "assets/exploded/home-models-20261229/sd/pool/018.webp?v=7395f7b3bd68",
+        "assets/exploded/home-models-20261229/sd/pool/019.webp?v=7f7a4db921e7",
+        "assets/exploded/home-models-20261229/sd/pool/020.webp?v=b5184544488d",
+        "assets/exploded/home-models-20261229/sd/pool/021.webp?v=6c6e6df22091",
+        "assets/exploded/home-models-20261229/sd/pool/022.webp?v=4cd9cb040b9b",
+        "assets/exploded/home-models-20261229/sd/pool/023.webp?v=946e00b47712",
+        "assets/exploded/home-models-20261229/sd/pool/024.webp?v=e5e7b67009d4",
+        "assets/exploded/home-models-20261229/sd/pool/025.webp?v=6e4bd618066c",
+        "assets/exploded/home-models-20261229/sd/pool/026.webp?v=4250c9d08d66",
+        "assets/exploded/home-models-20261229/sd/pool/027.webp?v=8aef419a39eb",
+        "assets/exploded/home-models-20261229/sd/pool/028.webp?v=e3427ad00c22",
+        "assets/exploded/home-models-20261229/sd/pool/029.webp?v=c864211e24f8",
+        "assets/exploded/home-models-20261229/sd/pool/030.webp?v=a24ac80d8a45",
+        "assets/exploded/home-models-20261229/sd/pool/031.webp?v=84f9effdeb3f",
+        "assets/exploded/home-models-20261229/sd/pool/032.webp?v=84888c3c781d",
+        "assets/exploded/home-models-20261229/sd/pool/033.webp?v=43180d4c8250",
+        "assets/exploded/home-models-20261229/sd/pool/034.webp?v=760f90676de3",
+        "assets/exploded/home-models-20261229/sd/pool/035.webp?v=372ecad81f46",
+        "assets/exploded/home-models-20261229/sd/pool/036.webp?v=974992ee1931",
+        "assets/exploded/home-models-20261229/sd/pool/037.webp?v=27de3e84eb54",
+        "assets/exploded/home-models-20261229/sd/pool/038.webp?v=963ea1815221",
+        "assets/exploded/home-models-20261229/sd/pool/039.webp?v=c6df7b168b39",
+        "assets/exploded/home-models-20261229/sd/pool/040.webp?v=d7fdf9bfd114",
+        "assets/exploded/home-models-20261229/sd/pool/041.webp?v=f31be4fdee64",
+        "assets/exploded/home-models-20261229/sd/pool/042.webp?v=c65f43a53cb7",
+        "assets/exploded/home-models-20261229/sd/pool/043.webp?v=5edea9c0e448",
+        "assets/exploded/home-models-20261229/sd/pool/044.webp?v=012b33d6d432",
+        "assets/exploded/home-models-20261229/sd/pool/045.webp?v=548637ac28f8",
+        "assets/exploded/home-models-20261229/sd/pool/046.webp?v=7d2e383cd65a",
+        "assets/exploded/home-models-20261229/sd/pool/047.webp?v=679af4464b1f",
+        "assets/exploded/home-models-20261229/sd/pool/048.webp?v=e282ce8065c7",
+        "assets/exploded/home-models-20261229/sd/pool/049.webp?v=88ed5297bc7d",
+        "assets/exploded/home-models-20261229/sd/pool/050.webp?v=bf54d4e727d6",
+        "assets/exploded/home-models-20261229/sd/pool/051.webp?v=c485491efcd3",
+        "assets/exploded/home-models-20261229/sd/pool/052.webp?v=a8fffb7fb7bf",
+        "assets/exploded/home-models-20261229/sd/pool/053.webp?v=80120fdb0d57",
+        "assets/exploded/home-models-20261229/sd/pool/054.webp?v=614328647ab2",
+        "assets/exploded/home-models-20261229/sd/pool/055.webp?v=b0f001641ee3",
+        "assets/exploded/home-models-20261229/sd/pool/056.webp?v=f8aaeebb3c2d",
+        "assets/exploded/home-models-20261229/sd/pool/057.webp?v=bb8a9f1864b0",
+        "assets/exploded/home-models-20261229/sd/pool/058.webp?v=bb8a9f1864b0",
+        "assets/exploded/home-models-20261229/sd/pool/059.webp?v=1b08e0b5e5d3",
+        "assets/exploded/home-models-20261229/sd/pool/060.webp?v=6e4fb2f7815a",
+        "assets/exploded/home-models-20261229/sd/pool/061.webp?v=94de79fbf098",
+        "assets/exploded/home-models-20261229/sd/pool/062.webp?v=8b766a35901c",
+        "assets/exploded/home-models-20261229/sd/pool/063.webp?v=867e48b88792",
+        "assets/exploded/home-models-20261229/sd/pool/064.webp?v=5c8458711a8f",
+        "assets/exploded/home-models-20261229/sd/pool/065.webp?v=0f3caa732b31",
+        "assets/exploded/home-models-20261229/sd/pool/066.webp?v=2a023b001b09",
+        "assets/exploded/home-models-20261229/sd/pool/067.webp?v=4cb3a69d6e18",
+        "assets/exploded/home-models-20261229/sd/pool/068.webp?v=055f290394f7",
+        "assets/exploded/home-models-20261229/sd/pool/069.webp?v=7f84ff9d5f25",
+        "assets/exploded/home-models-20261229/sd/pool/070.webp?v=7c8ffcfe9373",
+        "assets/exploded/home-models-20261229/sd/pool/071.webp?v=873bab39cded",
+        "assets/exploded/home-models-20261229/sd/pool/072.webp?v=41305a4bb74c",
+        "assets/exploded/home-models-20261229/sd/pool/073.webp?v=005766e5214e",
+        "assets/exploded/home-models-20261229/sd/pool/074.webp?v=7805586473ae",
+        "assets/exploded/home-models-20261229/sd/pool/075.webp?v=64da64fe26ba",
+        "assets/exploded/home-models-20261229/sd/pool/076.webp?v=a4b0857193c3",
+        "assets/exploded/home-models-20261229/sd/pool/077.webp?v=347f00377f80",
+        "assets/exploded/home-models-20261229/sd/pool/078.webp?v=a4b0857193c3",
+        "assets/exploded/home-models-20261229/sd/pool/079.webp?v=a4b0857193c3",
+        "assets/exploded/home-models-20261229/sd/pool/080.webp?v=f37ef19ff0e4",
+        "assets/exploded/home-models-20261229/sd/pool/081.webp?v=c5e1463ae9b8",
+        "assets/exploded/home-models-20261229/sd/pool/082.webp?v=a7af5755b218",
+        "assets/exploded/home-models-20261229/sd/pool/083.webp?v=67830509c7f1",
+        "assets/exploded/home-models-20261229/sd/pool/084.webp?v=4f446a610a14",
+        "assets/exploded/home-models-20261229/sd/pool/085.webp?v=d91eb8b17720",
+        "assets/exploded/home-models-20261229/sd/pool/086.webp?v=a056568a21d9",
+        "assets/exploded/home-models-20261229/sd/pool/087.webp?v=65a1846707ce",
+        "assets/exploded/home-models-20261229/sd/pool/088.webp?v=25bc58548b31",
+        "assets/exploded/home-models-20261229/sd/pool/089.webp?v=d9d0671468df",
+        "assets/exploded/home-models-20261229/sd/pool/090.webp?v=995af6501a8e",
+        "assets/exploded/home-models-20261229/sd/pool/091.webp?v=c7e68ec78b2b",
+        "assets/exploded/home-models-20261229/sd/pool/092.webp?v=6c97a043a92a",
+        "assets/exploded/home-models-20261229/sd/pool/093.webp?v=a8df1b73ec36",
+        "assets/exploded/home-models-20261229/sd/pool/094.webp?v=0b1a97dea4a0",
+        "assets/exploded/home-models-20261229/sd/pool/095.webp?v=08a1a3ec4413",
+        "assets/exploded/home-models-20261229/sd/pool/096.webp?v=88d7bed6c677",
+        "assets/exploded/home-models-20261229/sd/pool/097.webp?v=7e218dbfca6f",
+        "assets/exploded/home-models-20261229/sd/pool/098.webp?v=39217df75ec8",
+        "assets/exploded/home-models-20261229/sd/pool/099.webp?v=a88f92911a93",
+        "assets/exploded/home-models-20261229/sd/pool/100.webp?v=e6496b84f709",
+        "assets/exploded/home-models-20261229/sd/pool/101.webp?v=45112299d3b6",
+        "assets/exploded/home-models-20261229/sd/pool/102.webp?v=8b991d8c7491",
+        "assets/exploded/home-models-20261229/sd/pool/103.webp?v=f0885bc59850",
+        "assets/exploded/home-models-20261229/sd/pool/104.webp?v=260a50cf228a",
+        "assets/exploded/home-models-20261229/sd/pool/105.webp?v=d6a1aa38b16c",
+        "assets/exploded/home-models-20261229/sd/pool/106.webp?v=30141ef7851b",
+        "assets/exploded/home-models-20261229/sd/pool/107.webp?v=d37e29a81fde",
+        "assets/exploded/home-models-20261229/sd/pool/108.webp?v=56bf46674943",
+        "assets/exploded/home-models-20261229/sd/pool/109.webp?v=316127a47073",
+        "assets/exploded/home-models-20261229/sd/pool/110.webp?v=e57c94e6c563",
+        "assets/exploded/home-models-20261229/sd/pool/111.webp?v=e8fd1078afa4",
+        "assets/exploded/home-models-20261229/sd/pool/112.webp?v=460b8e0387de",
+        "assets/exploded/home-models-20261229/sd/pool/113.webp?v=f55aa7fab30c",
+        "assets/exploded/home-models-20261229/sd/pool/114.webp?v=77882aa00600",
+        "assets/exploded/home-models-20261229/sd/pool/115.webp?v=dbae75d24205",
+        "assets/exploded/home-models-20261229/sd/pool/116.webp?v=b4a2436466a8",
+        "assets/exploded/home-models-20261229/sd/pool/117.webp?v=8cb9960f5fec",
+        "assets/exploded/home-models-20261229/sd/pool/118.webp?v=370d5f5bd29e",
+        "assets/exploded/home-models-20261229/sd/pool/119.webp?v=f2b3fad074e2",
+        "assets/exploded/home-models-20261229/sd/pool/120.webp?v=95db40fb490c",
+        "assets/exploded/home-models-20261229/sd/pool/121.webp?v=a4d40d4abfa3",
+        "assets/exploded/home-models-20261229/sd/pool/122.webp?v=f768beeaef13",
+        "assets/exploded/home-models-20261229/sd/pool/123.webp?v=fdfd4419df82",
+        "assets/exploded/home-models-20261229/sd/pool/124.webp?v=a9c72e81d4e3",
+        "assets/exploded/home-models-20261229/sd/pool/125.webp?v=e9117405861b",
+        "assets/exploded/home-models-20261229/sd/pool/126.webp?v=d37130c0ab0a",
+        "assets/exploded/home-models-20261229/sd/pool/127.webp?v=2126691e1da9",
+        "assets/exploded/home-models-20261229/sd/pool/128.webp?v=511f7eae5d7d",
+        "assets/exploded/home-models-20261229/sd/pool/129.webp?v=dc9787874d88",
+        "assets/exploded/home-models-20261229/sd/pool/130.webp?v=a9ca8d9c2855",
+        "assets/exploded/home-models-20261229/sd/pool/131.webp?v=68e6fd8eb1d6",
+        "assets/exploded/home-models-20261229/sd/pool/132.webp?v=2bacd4e66300",
+        "assets/exploded/home-models-20261229/sd/pool/133.webp?v=a984f051d50a",
+        "assets/exploded/home-models-20261229/sd/pool/134.webp?v=7a618dc0360e",
+        "assets/exploded/home-models-20261229/sd/pool/135.webp?v=981ca97cd499",
+        "assets/exploded/home-models-20261229/sd/pool/136.webp?v=ff55aa82ecf4",
+        "assets/exploded/home-models-20261229/sd/pool/137.webp?v=5dd76166ec68",
+        "assets/exploded/home-models-20261229/sd/pool/138.webp?v=08ee00d8b288",
+        "assets/exploded/home-models-20261229/sd/pool/139.webp?v=468f664564a9",
+        "assets/exploded/home-models-20261229/sd/pool/140.webp?v=cb09a35ad537",
+        "assets/exploded/home-models-20261229/sd/pool/141.webp?v=c986b347b07c",
+        "assets/exploded/home-models-20261229/sd/pool/142.webp?v=2d55ed4a6ae3",
+        "assets/exploded/home-models-20261229/sd/pool/143.webp?v=78bb70cd70ed",
+        "assets/exploded/home-models-20261229/sd/pool/144.webp?v=889356256533",
+        "assets/exploded/home-models-20261229/sd/pool/145.webp?v=1c6030049e58",
+        "assets/exploded/home-models-20261229/sd/pool/146.webp?v=7f8ea89590da",
+        "assets/exploded/home-models-20261229/sd/pool/147.webp?v=83f3157a7a33",
+        "assets/exploded/home-models-20261229/sd/pool/148.webp?v=2fdf73c20b35",
+        "assets/exploded/home-models-20261229/sd/pool/149.webp?v=157e20cd1afe"
+      ],
+      "provenance": "assets/exploded/home-models-20261229/sd/pool/provenance.json",
+      "bytes": 2299518,
+      "chunks": [
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/000.bin?v=abefed2cc92c",
+          "bytes": 60802,
+          "frames": [
+            {
+              "index": 0,
+              "offset": 0,
+              "length": 15216
+            },
+            {
+              "index": 1,
+              "offset": 15216,
+              "length": 15198
+            },
+            {
+              "index": 2,
+              "offset": 30414,
+              "length": 15190
+            },
+            {
+              "index": 3,
+              "offset": 45604,
+              "length": 15198
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/001.bin?v=cb67223d4b86",
+          "bytes": 243138,
+          "frames": [
+            {
+              "index": 4,
+              "offset": 0,
+              "length": 15198
+            },
+            {
+              "index": 5,
+              "offset": 15198,
+              "length": 15202
+            },
+            {
+              "index": 6,
+              "offset": 30400,
+              "length": 15206
+            },
+            {
+              "index": 7,
+              "offset": 45606,
+              "length": 15156
+            },
+            {
+              "index": 8,
+              "offset": 60762,
+              "length": 15202
+            },
+            {
+              "index": 9,
+              "offset": 75964,
+              "length": 15186
+            },
+            {
+              "index": 10,
+              "offset": 91150,
+              "length": 15182
+            },
+            {
+              "index": 11,
+              "offset": 106332,
+              "length": 15128
+            },
+            {
+              "index": 12,
+              "offset": 121460,
+              "length": 15126
+            },
+            {
+              "index": 13,
+              "offset": 136586,
+              "length": 15184
+            },
+            {
+              "index": 14,
+              "offset": 151770,
+              "length": 15224
+            },
+            {
+              "index": 15,
+              "offset": 166994,
+              "length": 15206
+            },
+            {
+              "index": 16,
+              "offset": 182200,
+              "length": 15248
+            },
+            {
+              "index": 17,
+              "offset": 197448,
+              "length": 15262
+            },
+            {
+              "index": 18,
+              "offset": 212710,
+              "length": 15242
+            },
+            {
+              "index": 19,
+              "offset": 227952,
+              "length": 15186
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/002.bin?v=2d6fa2192ab8",
+          "bytes": 242520,
+          "frames": [
+            {
+              "index": 20,
+              "offset": 0,
+              "length": 15202
+            },
+            {
+              "index": 21,
+              "offset": 15202,
+              "length": 15236
+            },
+            {
+              "index": 22,
+              "offset": 30438,
+              "length": 15144
+            },
+            {
+              "index": 23,
+              "offset": 45582,
+              "length": 15234
+            },
+            {
+              "index": 24,
+              "offset": 60816,
+              "length": 15214
+            },
+            {
+              "index": 25,
+              "offset": 76030,
+              "length": 15162
+            },
+            {
+              "index": 26,
+              "offset": 91192,
+              "length": 15130
+            },
+            {
+              "index": 27,
+              "offset": 106322,
+              "length": 15250
+            },
+            {
+              "index": 28,
+              "offset": 121572,
+              "length": 15120
+            },
+            {
+              "index": 29,
+              "offset": 136692,
+              "length": 15216
+            },
+            {
+              "index": 30,
+              "offset": 151908,
+              "length": 15124
+            },
+            {
+              "index": 31,
+              "offset": 167032,
+              "length": 15144
+            },
+            {
+              "index": 32,
+              "offset": 182176,
+              "length": 15160
+            },
+            {
+              "index": 33,
+              "offset": 197336,
+              "length": 15052
+            },
+            {
+              "index": 34,
+              "offset": 212388,
+              "length": 15050
+            },
+            {
+              "index": 35,
+              "offset": 227438,
+              "length": 15082
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/003.bin?v=0b3cdb907840",
+          "bytes": 240456,
+          "frames": [
+            {
+              "index": 36,
+              "offset": 0,
+              "length": 15006
+            },
+            {
+              "index": 37,
+              "offset": 15006,
+              "length": 15078
+            },
+            {
+              "index": 38,
+              "offset": 30084,
+              "length": 15012
+            },
+            {
+              "index": 39,
+              "offset": 45096,
+              "length": 15034
+            },
+            {
+              "index": 40,
+              "offset": 60130,
+              "length": 15080
+            },
+            {
+              "index": 41,
+              "offset": 75210,
+              "length": 15040
+            },
+            {
+              "index": 42,
+              "offset": 90250,
+              "length": 15028
+            },
+            {
+              "index": 43,
+              "offset": 105278,
+              "length": 14994
+            },
+            {
+              "index": 44,
+              "offset": 120272,
+              "length": 15052
+            },
+            {
+              "index": 45,
+              "offset": 135324,
+              "length": 15056
+            },
+            {
+              "index": 46,
+              "offset": 150380,
+              "length": 15044
+            },
+            {
+              "index": 47,
+              "offset": 165424,
+              "length": 14976
+            },
+            {
+              "index": 48,
+              "offset": 180400,
+              "length": 14970
+            },
+            {
+              "index": 49,
+              "offset": 195370,
+              "length": 14988
+            },
+            {
+              "index": 50,
+              "offset": 210358,
+              "length": 15050
+            },
+            {
+              "index": 51,
+              "offset": 225408,
+              "length": 15048
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/004.bin?v=37c22571966e",
+          "bytes": 243776,
+          "frames": [
+            {
+              "index": 52,
+              "offset": 0,
+              "length": 15028
+            },
+            {
+              "index": 53,
+              "offset": 15028,
+              "length": 15052
+            },
+            {
+              "index": 54,
+              "offset": 30080,
+              "length": 15030
+            },
+            {
+              "index": 55,
+              "offset": 45110,
+              "length": 15018
+            },
+            {
+              "index": 56,
+              "offset": 60128,
+              "length": 15046
+            },
+            {
+              "index": 57,
+              "offset": 75174,
+              "length": 15036
+            },
+            {
+              "index": 58,
+              "offset": 90210,
+              "length": 15036
+            },
+            {
+              "index": 59,
+              "offset": 105246,
+              "length": 15042
+            },
+            {
+              "index": 60,
+              "offset": 120288,
+              "length": 15010
+            },
+            {
+              "index": 61,
+              "offset": 135298,
+              "length": 15064
+            },
+            {
+              "index": 62,
+              "offset": 150362,
+              "length": 15238
+            },
+            {
+              "index": 63,
+              "offset": 165600,
+              "length": 15376
+            },
+            {
+              "index": 64,
+              "offset": 180976,
+              "length": 15622
+            },
+            {
+              "index": 65,
+              "offset": 196598,
+              "length": 15722
+            },
+            {
+              "index": 66,
+              "offset": 212320,
+              "length": 15726
+            },
+            {
+              "index": 67,
+              "offset": 228046,
+              "length": 15730
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/005.bin?v=f267039aa84d",
+          "bytes": 252056,
+          "frames": [
+            {
+              "index": 68,
+              "offset": 0,
+              "length": 15764
+            },
+            {
+              "index": 69,
+              "offset": 15764,
+              "length": 15782
+            },
+            {
+              "index": 70,
+              "offset": 31546,
+              "length": 15752
+            },
+            {
+              "index": 71,
+              "offset": 47298,
+              "length": 15778
+            },
+            {
+              "index": 72,
+              "offset": 63076,
+              "length": 15786
+            },
+            {
+              "index": 73,
+              "offset": 78862,
+              "length": 15784
+            },
+            {
+              "index": 74,
+              "offset": 94646,
+              "length": 15802
+            },
+            {
+              "index": 75,
+              "offset": 110448,
+              "length": 15790
+            },
+            {
+              "index": 76,
+              "offset": 126238,
+              "length": 15740
+            },
+            {
+              "index": 77,
+              "offset": 141978,
+              "length": 15730
+            },
+            {
+              "index": 78,
+              "offset": 157708,
+              "length": 15740
+            },
+            {
+              "index": 79,
+              "offset": 173448,
+              "length": 15740
+            },
+            {
+              "index": 80,
+              "offset": 189188,
+              "length": 15724
+            },
+            {
+              "index": 81,
+              "offset": 204912,
+              "length": 15716
+            },
+            {
+              "index": 82,
+              "offset": 220628,
+              "length": 15722
+            },
+            {
+              "index": 83,
+              "offset": 236350,
+              "length": 15706
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/006.bin?v=989c0b41afa7",
+          "bytes": 243916,
+          "frames": [
+            {
+              "index": 84,
+              "offset": 0,
+              "length": 15692
+            },
+            {
+              "index": 85,
+              "offset": 15692,
+              "length": 15566
+            },
+            {
+              "index": 86,
+              "offset": 31258,
+              "length": 15446
+            },
+            {
+              "index": 87,
+              "offset": 46704,
+              "length": 15336
+            },
+            {
+              "index": 88,
+              "offset": 62040,
+              "length": 15242
+            },
+            {
+              "index": 89,
+              "offset": 77282,
+              "length": 15186
+            },
+            {
+              "index": 90,
+              "offset": 92468,
+              "length": 15138
+            },
+            {
+              "index": 91,
+              "offset": 107606,
+              "length": 15038
+            },
+            {
+              "index": 92,
+              "offset": 122644,
+              "length": 15132
+            },
+            {
+              "index": 93,
+              "offset": 137776,
+              "length": 15178
+            },
+            {
+              "index": 94,
+              "offset": 152954,
+              "length": 15120
+            },
+            {
+              "index": 95,
+              "offset": 168074,
+              "length": 15214
+            },
+            {
+              "index": 96,
+              "offset": 183288,
+              "length": 15132
+            },
+            {
+              "index": 97,
+              "offset": 198420,
+              "length": 15188
+            },
+            {
+              "index": 98,
+              "offset": 213608,
+              "length": 15152
+            },
+            {
+              "index": 99,
+              "offset": 228760,
+              "length": 15156
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/007.bin?v=6c8f72b2a2b1",
+          "bytes": 248004,
+          "frames": [
+            {
+              "index": 100,
+              "offset": 0,
+              "length": 15170
+            },
+            {
+              "index": 101,
+              "offset": 15170,
+              "length": 15188
+            },
+            {
+              "index": 102,
+              "offset": 30358,
+              "length": 15188
+            },
+            {
+              "index": 103,
+              "offset": 45546,
+              "length": 15190
+            },
+            {
+              "index": 104,
+              "offset": 60736,
+              "length": 15152
+            },
+            {
+              "index": 105,
+              "offset": 75888,
+              "length": 15180
+            },
+            {
+              "index": 106,
+              "offset": 91068,
+              "length": 15394
+            },
+            {
+              "index": 107,
+              "offset": 106462,
+              "length": 15458
+            },
+            {
+              "index": 108,
+              "offset": 121920,
+              "length": 15558
+            },
+            {
+              "index": 109,
+              "offset": 137478,
+              "length": 15726
+            },
+            {
+              "index": 110,
+              "offset": 153204,
+              "length": 15834
+            },
+            {
+              "index": 111,
+              "offset": 169038,
+              "length": 15832
+            },
+            {
+              "index": 112,
+              "offset": 184870,
+              "length": 15778
+            },
+            {
+              "index": 113,
+              "offset": 200648,
+              "length": 15814
+            },
+            {
+              "index": 114,
+              "offset": 216462,
+              "length": 15742
+            },
+            {
+              "index": 115,
+              "offset": 232204,
+              "length": 15800
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/008.bin?v=df5d05a5d732",
+          "bytes": 250746,
+          "frames": [
+            {
+              "index": 116,
+              "offset": 0,
+              "length": 15838
+            },
+            {
+              "index": 117,
+              "offset": 15838,
+              "length": 15810
+            },
+            {
+              "index": 118,
+              "offset": 31648,
+              "length": 15750
+            },
+            {
+              "index": 119,
+              "offset": 47398,
+              "length": 15878
+            },
+            {
+              "index": 120,
+              "offset": 63276,
+              "length": 15838
+            },
+            {
+              "index": 121,
+              "offset": 79114,
+              "length": 15850
+            },
+            {
+              "index": 122,
+              "offset": 94964,
+              "length": 15818
+            },
+            {
+              "index": 123,
+              "offset": 110782,
+              "length": 15782
+            },
+            {
+              "index": 124,
+              "offset": 126564,
+              "length": 15744
+            },
+            {
+              "index": 125,
+              "offset": 142308,
+              "length": 15696
+            },
+            {
+              "index": 126,
+              "offset": 158004,
+              "length": 15688
+            },
+            {
+              "index": 127,
+              "offset": 173692,
+              "length": 15520
+            },
+            {
+              "index": 128,
+              "offset": 189212,
+              "length": 15588
+            },
+            {
+              "index": 129,
+              "offset": 204800,
+              "length": 15434
+            },
+            {
+              "index": 130,
+              "offset": 220234,
+              "length": 15246
+            },
+            {
+              "index": 131,
+              "offset": 235480,
+              "length": 15266
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/009.bin?v=82028a62e82c",
+          "bytes": 243714,
+          "frames": [
+            {
+              "index": 132,
+              "offset": 0,
+              "length": 15244
+            },
+            {
+              "index": 133,
+              "offset": 15244,
+              "length": 15244
+            },
+            {
+              "index": 134,
+              "offset": 30488,
+              "length": 15238
+            },
+            {
+              "index": 135,
+              "offset": 45726,
+              "length": 15262
+            },
+            {
+              "index": 136,
+              "offset": 60988,
+              "length": 15216
+            },
+            {
+              "index": 137,
+              "offset": 76204,
+              "length": 15216
+            },
+            {
+              "index": 138,
+              "offset": 91420,
+              "length": 15214
+            },
+            {
+              "index": 139,
+              "offset": 106634,
+              "length": 15244
+            },
+            {
+              "index": 140,
+              "offset": 121878,
+              "length": 15228
+            },
+            {
+              "index": 141,
+              "offset": 137106,
+              "length": 15234
+            },
+            {
+              "index": 142,
+              "offset": 152340,
+              "length": 15230
+            },
+            {
+              "index": 143,
+              "offset": 167570,
+              "length": 15236
+            },
+            {
+              "index": 144,
+              "offset": 182806,
+              "length": 15242
+            },
+            {
+              "index": 145,
+              "offset": 198048,
+              "length": 15262
+            },
+            {
+              "index": 146,
+              "offset": 213310,
+              "length": 15218
+            },
+            {
+              "index": 147,
+              "offset": 228528,
+              "length": 15186
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261229/sd/chunks/pool/010.bin?v=b4f2f04ff261",
+          "bytes": 30390,
+          "frames": [
+            {
+              "index": 148,
+              "offset": 0,
+              "length": 15198
+            },
+            {
+              "index": 149,
+              "offset": 15198,
+              "length": 15192
+            }
+          ]
+        }
+      ],
+      "chunkVersion": 1,
+      "chunkBytes": 2299518,
+      "fps": 60
+    },
+    "what": "One shot: the motor pulls the cue back, the trigger lets it go and it shoots forward; the rack comes forward and catches the cue again.",
+    "motionSha256": "8f9518caf8a74a00457b787d31b485da980344716bba94e7f22e2e54a534057f",
+    "union": [
+      0.0734,
+      0.0984,
+      0.9266,
+      0.918
+    ],
+    "zero": {
+      "drawn": {
+        "max": 15,
+        "mean": 0.04006,
+        "pixelsOver2": 1693,
+        "block": 1.535,
+        "same": true
+      },
+      "used": "the cover"
+    },
+    "motion": {
+      "largestChange": 2.076,
+      "atFrame": 110,
+      "first": 0.0538,
+      "last": 0.104,
+      "jumps": []
+    },
+    "windows": {
+      "wide": {
+        "published": {
+          "zoom": 1,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 1.03,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "gapWithPublished": 0.0547,
+        "gap": 0.0547,
+        "size": {
+          "publishedCover": 0.513,
+          "newCover": 0.674,
+          "newWholePass": 0.683
+        }
+      },
+      "phone": {
+        "published": {
+          "zoom": 1.73,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": {
+          "zoom": 1.12,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "largestThatFits": {
+          "zoom": 1.06,
+          "cx": 0.5,
+          "cy": 0.508
+        },
+        "gapWithPublished": -0.238,
+        "gap": 0.0222,
+        "size": {
+          "publishedCover": 0.887,
+          "newCover": 0.754,
+          "newWholePass": 0.765
+        }
+      }
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -7.8281784790831725,
+        5.2747608164584365,
+        7.647810316066888
+      ],
+      "target": [
+        0.05761680612774982,
+        0.3939210995488361,
+        0.03258632871214989
+      ],
+      "up": [
+        0.29258185562055933,
+        0.9135454576426011,
+        -0.28254301368499807
+      ],
+      "zoom": 1,
+      "frameWidth": 2.72768087021662,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/pool-20261229/geometry.ddee7a278a531f4a.bin.gz": "d87667055669",
+      "assets/studio-motion/pool-20261229/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json": "b11d9b50e325",
+      "pool-base-20261229.js": "58cb3b27e1f6",
+      "pool-frame-20261229.js": "462e1851d96c",
+      "pool-plate-20261229.js": "a696fc0e395b",
+      "pool-shapes-20261229.js": "3f8c826dfaa5",
+      "project-model-tour-pool-making-20261229.js": "fda30af20752",
+      "project-model-tour-pool-rig-20261229.js": "dc979ef9485a",
+      "project-model-tour-waterjet-20261223.js": "923288bcc394",
+      "project-model-tour-waterjet-machine-20261223.js": "ead80d1f39f7",
+      "studio-finishes-20261223.js": "f4c7a9f2b37c",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5",
+    "placed": [
+      "assets/exploded/home-models-20261229/sd/pool/",
+      "assets/exploded/home-models-20261229/sd/chunks/pool/"
+    ]
+  },
+  "lines": {
+    "row": [
+      "92417cb21516",
+      "29127d99b9f5",
+      0.075,
+      0.925,
+      0.308,
+      0.791,
+      "assets/editorial/lines-20261229/"
+    ],
+    "fit": {
+      "linePixels": 20782,
+      "meanDistanceToCoverEdgePx": 0.634,
+      "medianDistanceToCoverEdgePx": 0,
+      "p90DistanceToCoverEdgePx": 1.4142135623730951,
+      "shareWithin1PxOfCoverEdge": 0.8883,
+      "shareWithin2PxOfCoverEdge": 0.9119,
+      "silhouetteLinePixels": 5792,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.574,
+      "maskIoUWithCoverNonWhite": 0.9943,
+      "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
+    },
+    "bytes": [
+      20386,
+      9498
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -7.8281784790831725,
+        5.2747608164584365,
+        7.647810316066888
+      ],
+      "target": [
+        0.05761680612774982,
+        0.3939210995488361,
+        0.03258632871214989
+      ],
+      "up": [
+        0.29258185562055933,
+        0.9135454576426011,
+        -0.28254301368499807
+      ],
+      "zoom": 1,
+      "frameWidth": 2.72768087021662,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/pool-20261229/geometry.ddee7a278a531f4a.bin.gz": "d87667055669",
+      "assets/studio-motion/pool-20261229/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json": "b11d9b50e325",
+      "assets/studio-motion/pool-20261229/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "studio-finishes-20261223.js": "f4c7a9f2b37c",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5",
+    "placed": [
+      "assets/editorial/lines-20261229/pool.webp",
+      "assets/editorial/lines-20261229/pool-600.webp"
+    ]
+  },
+  "arrival": {
+    "row": [
+      "37dcd57ab8",
+      5,
+      "home-20261229"
+    ],
+    "why": "From the housing up: plates and floor, then rack, wheels, chain and motor, then cue with its tubing and hooks, then trigger, last the cover, laser and battery.",
+    "loose": [],
+    "bytes": {
+      "900": 25506,
+      "1800": 39178
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -7.8281784790831725,
+        5.2747608164584365,
+        7.647810316066888
+      ],
+      "target": [
+        0.05761680612774982,
+        0.3939210995488361,
+        0.03258632871214989
+      ],
+      "up": [
+        0.29258185562055933,
+        0.9135454576426011,
+        -0.28254301368499807
+      ],
+      "zoom": 1,
+      "frameWidth": 2.72768087021662,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/pool-20261229/geometry.ddee7a278a531f4a.bin.gz": "d87667055669",
+      "assets/studio-motion/pool-20261229/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json": "b11d9b50e325",
+      "assets/studio-motion/pool-20261229/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "studio-finishes-20261223.js": "f4c7a9f2b37c",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5",
+    "placed": [
+      "assets/detail-drawing-home-20261229/pool.37dcd57ab8/"
+    ]
+  },
+  "exhibit": {
+    "entry": {
+      "url": "models/room-current/pool.8c500da3ffe0e1c1.glb.gz",
+      "sha256": "8c500da3ffe0e1c1f7acd561c710d8d6a7f785dc6f2eaac51cceb962e064d242",
+      "bytes": 181437,
+      "glbBytes": 577072,
+      "compression": "gzip",
+      "triangles": 17005,
+      "bounds": {
+        "min": [
+          -1.5284423828125,
+          0,
+          -0.589599609375
+        ],
+        "max": [
+          1.5284423828125,
+          0.718505859375,
+          0.589599609375
+        ]
+      },
+      "frontYaw": 0.8028514559173914,
+      "source": {
+        "manifest": "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json",
+        "manifestSha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5",
+        "geometrySha256": "ddee7a278a531f4ace32245e4ec1e738b8a299b4e603ed53b91605fb020e451f",
+        "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
+      }
+    },
+    "published": {
+      "bytes": 257658,
+      "triangles": 14980
+    },
+    "meshes": 24,
+    "sourceTriangles": 77362,
+    "plainFinishes": [
+      "Blue printed part, layers across",
+      "Blue printed part, layers upward",
+      "Blue printed part of a test set",
+      "Black printed laser mount",
+      "Cue tip",
+      "Black rubber",
+      "Amber surgical tubing",
+      "Clear acrylic, far cut edge seen through the sheet",
+      "Clear acrylic, face",
+      "Clear acrylic, cut edge",
+      "Clear acrylic, light along the corner of the cut edge",
+      "Clear acrylic, corner of the cut edge",
+      "Cue ball",
+      "Epoxy"
+    ],
+    "leftOut": 12,
+    "heaviest": [
+      [
+        "clear_edge",
+        2140
+      ],
+      [
+        "clear_face",
+        1888
+      ],
+      [
+        "chain",
+        1668
+      ],
+      [
+        "side_plate",
+        1484
+      ],
+      [
+        "cue_base",
+        1209
+      ],
+      [
+        "laser_mount",
+        804
+      ],
+      [
+        "pinion",
+        690
+      ],
+      [
+        "front_plate",
+        672
+      ],
+      [
+        "tube_0",
+        596
+      ],
+      [
+        "tube_1",
+        596
+      ],
+      [
+        "rack",
+        550
+      ],
+      [
+        "sprocket_rack",
+        546
+      ]
+    ],
+    "manifestSha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5",
+    "placed": [
+      "models/room-current/pool.8c500da3ffe0e1c1.glb.gz"
+    ]
+  }
+}

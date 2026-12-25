@@ -48,7 +48,7 @@ const FRAME_DRAWINGS = { steering: ['ff8132b861', 6, '20261223'], vineRobot: ['8
   pool: ['064fc7d99e', 5], lineFollower: ['8f886e0df1', 6], formlabs: ['c33039fed1', 4], telecaster: ['36fcebd99a', 5], education: ['f5cf9a51be', 6],
   ftc: ['068383db8a', 4] };
 // A tour whose cover is its own (case-study.js, TOUR_COVERS) has its own drawing.
-const TOUR_DRAWINGS = { vineRobot: ['9ed3a7510d', 5, 'home-20261224'], aura: ['83dfb8c97b', 5, '20261224-aura'], carbonSeat: ['1c1eaef99e', 1, '20261224-carbon-seat'], seat: ['21a124c17a', 1, '20261224-seat'], javelin: ['cf9c568f25', 5, '20261224-javelin'], scanner: ['134778b379', 5, 'scanner-20261224'], brakeSim: ['8daf817f98', 4, '20261224-brake'], materialTest: ['82e4fbe556', 5, 'home-20261227'], lineFollower: ['d14a4334ce', 5, 'home-20261227'] };
+const TOUR_DRAWINGS = { vineRobot: ['9ed3a7510d', 5, 'home-20261224'], aura: ['83dfb8c97b', 5, '20261224-aura'], carbonSeat: ['1c1eaef99e', 1, '20261224-carbon-seat'], seat: ['21a124c17a', 1, '20261224-seat'], javelin: ['cf9c568f25', 5, '20261224-javelin'], scanner: ['134778b379', 5, 'scanner-20261224'], brakeSim: ['8daf817f98', 4, '20261224-brake'], materialTest: ['82e4fbe556', 5, 'home-20261227'], lineFollower: ['d14a4334ce', 5, 'home-20261227'], pool: ['37dcd57ab8', 5, 'home-20261229'], telecaster: ['fc9fe2c4ad', 5, 'home-20261229'] };
 
 // The worker that decodes and resizes sheets. No request of its own: its source is
 // here, and its bitmaps come back without a copy.

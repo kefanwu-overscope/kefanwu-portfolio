@@ -1151,7 +1151,7 @@ const projectData = {
     kicker: "Assistive mechanism / powertrain",
     title: "Pool Sniper",
     image: "assets/pool-sniper.webp",
-    summary: "Built a compact pool-cue launcher intended to support users who find traditional aiming or striking difficult. Surgical tubing stores energy, a sliding trigger selects pullback, and laser aiming supports alignment. My documented work covered the cue and cue base; fabrication iteration, including a switch from plasma-cut to waterjet plates, brought the mechanism to working condition.",
+    summary: "Built a compact pool-cue launcher intended to support users who find traditional aiming or striking difficult. Surgical tubing stores energy, the trigger releases the cue at any point of the pullback, and laser aiming supports alignment. My documented work covered the cue and cue base; fabrication iteration, including a switch from plasma-cut plates to a waterjet-cut aluminum side plate, brought the mechanism to working condition.",
     highlights: [
       "Built for break-shot power with adjustable shot force.",
       "Used surgical tubing for energy storage and a sliding trigger for adjustable release.",
@@ -1173,7 +1173,7 @@ const projectData = {
         title: "Launch mechanism",
         points: [
           "Surgical tubing stores energy; a sliding trigger releases the cue at adjustable pullback distances.",
-          "Rack-and-pinion pullback loads the cue; trigger position sets launch force.",
+          "Rack-and-pinion pullback loads the cue; the release position along the loading track sets launch force.",
           "Chain drive and sprocket ratio package the motion and provide sufficient pull force; an adjustable tensioner reduces chain skipping."
         ]
       },
@@ -1190,7 +1190,7 @@ const projectData = {
         points: [
           "Tight packaging required wire-length planning and fit checks to preserve routing and component access.",
           "The team built two test-fit prototypes to check that the sliding trigger, rack and pinion, chain drive, laser pointer and tubing launcher could be integrated in the small package.",
-          "Switched from plasma-cut plates with uncontrolled tolerances to waterjet parts for the final build.",
+          "Switched from plasma-cut plates with uncontrolled tolerances to a waterjet-cut aluminum side plate for the final build.",
           "Long cue machining required manual finishing; shop iteration brought the mechanism to working condition."
         ]
       }
@@ -1290,7 +1290,7 @@ const projectData = {
         "title": "CNC and post-processing",
         "points": [
           "ShopBot-routed the body outline, electronics pocket, and wiring channels.",
-          "Pre-drilled wiring paths and checked pockets before sanding and finishing.",
+          "Drilled the side wiring holes with the template after routing, and checked pockets before sanding and finishing.",
           "Laser-cut hole templates reduced hand-drilling errors after CNC work."
         ]
       },

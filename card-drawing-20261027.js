@@ -122,10 +122,10 @@
     aura: ["ab68791d2a62", "b1ed4f7bb2a3", 0.218, 0.782, 0.284, 0.674, "assets/editorial/lines-20261224/"],
     carbonSeat: ["08b334949d25", "ddafad45c256", 0.332, 0.668, 0.375, 0.626, "assets/editorial/lines-20261224/"],
     seat: ["ced28d00403e", "0e58725366c0", 0.302, 0.698, 0.381, 0.63, "assets/editorial/lines-20261224/"],
-    pool: ["bb6df18c0ed7", "265b6c3ab57c", 0.24, 0.76, 0.357, 0.693],
+    pool: ["92417cb21516", "29127d99b9f5", 0.075, 0.925, 0.308, 0.791, "assets/editorial/lines-20261229/"],
     lineFollower: ["8231ef6fe889", "96c015db8453", 0.127, 0.873, 0.237, 0.737, "assets/editorial/lines-20261227/"],
     formlabs: ["6c3b232ab44b", "9b08a092188e", 0.182, 0.818, 0.331, 0.701],
-    telecaster: ["fd91fc8e7252", "17e6850641a0", 0.413, 0.587, 0.458, 0.564],
+    telecaster: ["21b168e51fb7", "9df70fe73950", 0.13, 0.87, 0.281, 0.72, "assets/editorial/lines-20261229/"],
     education: ["26015985abd9", "aceb274fa393", 0.3, 0.727, 0.397, 0.711],
     ftc: ["ed25ebf97b0c", "d0043003b22a", 0.348, 0.652, 0.419, 0.596],
   };

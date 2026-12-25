@@ -275,30 +275,30 @@
       }
     },
     "pool": {
-      "url": "models/room-current/pool.d4baa4f11d1d1456.glb.gz",
-      "sha256": "d4baa4f11d1d14561f999256924548fa0d853a81a220e7669aea0e81c97ee840",
-      "bytes": 257658,
-      "glbBytes": 489760,
+      "url": "models/room-current/pool.8c500da3ffe0e1c1.glb.gz",
+      "sha256": "8c500da3ffe0e1c1f7acd561c710d8d6a7f785dc6f2eaac51cceb962e064d242",
+      "bytes": 181437,
+      "glbBytes": 577072,
       "compression": "gzip",
-      "triangles": 14980,
+      "triangles": 17005,
       "bounds": {
         "min": [
-          -0.49974173307418823,
+          -1.5284423828125,
           0,
-          -1.399999976158142
+          -0.589599609375
         ],
         "max": [
-          0.49974173307418823,
-          0.6793400049209595,
-          1.399999976158142
+          1.5284423828125,
+          0.718505859375,
+          0.589599609375
         ]
       },
-      "frontYaw": -0.5317239837032438,
+      "frontYaw": 0.8028514559173914,
       "source": {
-        "manifest": "assets/studio-motion/pool/manifest.f517eeb94c59f232.json",
-        "manifestSha256": "f517eeb94c59f232e232f1930b5eaf59c4d70d8cafc873e223e51230b8d2cda1",
-        "geometrySha256": "e053e0dddcdeb522910fa1868cb497350236467b4467a5d296eff5a0919f1fe3",
-        "initialMotionSha256": "c0592ed4ddf75a8fd122df9e79afc82adb57ee467d73104e8446f5c4ca9b2700"
+        "manifest": "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json",
+        "manifestSha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5",
+        "geometrySha256": "ddee7a278a531f4ace32245e4ec1e738b8a299b4e603ed53b91605fb020e451f",
+        "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
       }
     },
     "lineFollower": {
@@ -356,30 +356,30 @@
       }
     },
     "telecaster": {
-      "url": "models/room-current/telecaster.0efe13eb5ac4b385.glb.gz",
-      "sha256": "0efe13eb5ac4b3854267b7210fdfebdd0ffff4211f63995739259325edb47040",
-      "bytes": 553606,
-      "glbBytes": 814608,
+      "url": "models/room-current/telecaster.4a8519306e676ab6.glb.gz",
+      "sha256": "4a8519306e676ab692d74123e36c375bcfee6c334dc6f1fde2d59fac3d328291",
+      "bytes": 170768,
+      "glbBytes": 526060,
       "compression": "gzip",
-      "triangles": 35054,
+      "triangles": 16448,
       "bounds": {
         "min": [
-          -0.45466798543930054,
+          -1.40069580078125,
           0,
-          -0.08528709411621094
+          -0.45794677734375
         ],
         "max": [
-          0.45466798543930054,
-          2.799999952316284,
-          0.08528709411621094
+          1.40069580078125,
+          0.207763671875,
+          0.45794677734375
         ]
       },
-      "frontYaw": -0.5317239837032438,
+      "frontYaw": 0.48869219055841207,
       "source": {
-        "manifest": "assets/studio-motion/telecaster/manifest.cda86ee072af36e7.json",
-        "manifestSha256": "cda86ee072af36e7b754bf37c1de166c309cfc0f2f4d9fede91fa32d86c64b62",
-        "geometrySha256": "69023678190f112815bf3be7b8801193212edbcdfce52a0a67895b9c33d53069",
-        "initialMotionSha256": "69e51536c2bad56f1266ec7b42a39fb49f993edb62ceeefbb9f0ff1c8da6dc30"
+        "manifest": "assets/studio-motion/telecaster-20261229/manifest.51a6227f054c5ad8.json",
+        "manifestSha256": "51a6227f054c5ad84fc8e3a9254a9cd2c56190151f8dd3c90d4a4676b486215a",
+        "geometrySha256": "5f1ff0e3c87505708568e27219e10d183ec31351d249eec46c7fcd13fbc7c9b8",
+        "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
       }
     },
     "education": {

@@ -1,5 +1,13 @@
 # Homepage presentation
 
+## Pool Sniper's and the Telecaster's cards with their tours' models · 2026-12-25
+
+Commit: this entry's own commit, parent 114daa28. Order, numbers, years and filters are as in the entry below. Both cards keep the camera held, play 150 frames at 60 a second and have frame 0 as their cover.
+
+- **Pool Sniper:** the launcher from the team's CAD, its drive, rack and cue seen through the clear side (`tools/home-models-20261224/projects/pool/card.mjs`).
+- **Telecaster:** the finished guitar lies still; neck, pickguard, pickups, bridge and controls lift off in turn, show the routed body, and go back (`tools/home-models-20261224/projects/telecaster/card.mjs`). It was a turntable of a downloaded guitar.
+- **Files.** `*/home-models-20261229/`, `assets/editorial/lines-20261229/`, `manifest-white-20261229.json`; `home-20261120.css` (phone crops 1.12 for both) and `card-drawing-20261027.js` at `?v=tours-20261229`.
+
 ## Fifteen projects, each with its year; Smelly's card is gone · 2026-12-25
 
 Commit: this entry's own commit, parent e9c25e3b. The owner, 2026-12-25: "主页去掉smelly" (take Smelly off the homepage) and "主页项目要标年份" (the homepage's projects need their year), with a year for each. The rest is agent decisions they can change. Where an older section says otherwise, this one holds.

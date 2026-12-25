@@ -1,0 +1,49 @@
+{
+  "package": {
+    "branch": "tour",
+    "manifest": "assets/studio-motion/telecaster-20261229/manifest.51a6227f054c5ad8.json"
+  },
+  "arrival": {
+    "why": "In the order it was built: the body, then the neck with its plate, the pickups and bridge, the pickguard and controls, the strings last.",
+    "steps": [
+      [
+        "group:body",
+        "group:straps",
+        "group:ferrules"
+      ],
+      [
+        "group:neck",
+        "group:neckScrews"
+      ],
+      [
+        "group:neckPickup",
+        "group:bridgePickup",
+        "group:bridge",
+        "group:jack",
+        "group:wires"
+      ],
+      [
+        "group:guard",
+        "group:controls"
+      ],
+      [
+        "group:strings"
+      ]
+    ]
+  },
+  "windows": {
+    "phone": {
+      "zoom": 1.12,
+      "cx": 0.534,
+      "cy": 0.487
+    }
+  },
+  "lines": {
+    "alpha_levels": 16
+  },
+  "exhibit": {
+    "ratio": 0.3,
+    "maxError": 0.02
+  },
+  "alt": "The finished Telecaster-style guitar: white walnut body, red pearl pickguard, rosewood fingerboard and a maple headstock."
+}

@@ -1,0 +1,64 @@
+// The guitar's model tour (project-model-tour-telecaster-20261229.js, its rig and its live drawing): the timeline, its words against the page's
+// own data, what the owner said about the build, the order of the making, the first and last picture. In Node without a browser; the Chrome side is
+// tools/hero-tests/model-tour-telecaster.test.cjs, part against part tools/telecaster-20261229/check.mjs.
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+import vm from 'node:vm';
+import { buildTimeline, channelAt, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
+import { HOLD_SCREWS, POCKETS, SCALE, STRIPS, fretAt } from '../../telecaster-frame-20261229.js';
+import { GROUP } from '../../project-model-tour-tele-data-20261229.js';
+import { FAR, JOBS, RIG, WAY_ROUND, cutterAt } from '../../project-model-tour-tele-rig-20261229.js';
+import { TOUR } from '../../project-model-tour-telecaster-20261229.js';
+
+const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/telecaster-20261229/';
+const file = readdirSync(new URL(PACKAGE, root)).find((f) => f.startsWith('manifest.')), manifest = JSON.parse(read(PACKAGE + file)), state = RIG.prepare(manifest), timeline = buildTimeline(TOUR);
+const channels = (t) => Object.fromEntries(RIG.channels.map((name) => [name, channelAt(timeline, t, name)])), poseAt = (t) => RIG.pose(state, { channels: channels(t), t });
+const placed = (pose, node) => RIG.transform(state, pose, { name: node.name, group: node.group, position: node.transform.position, quaternion: node.transform.quaternion });
+const data = vm.createContext({ window: {} }); for (const f of ['project-data.js', 'case-study-data.js', 'case-study-supplements.js']) vm.runInContext(read(f), data, { filename: f });
+const roots = data.window, field = (path) => path.replace(/\[(\d+)\]/g, '.$1').split('.').reduce((value, key) => value?.[key], roots);
+const strings = stageStrings(TOUR).filter(({ text }) => typeof text === 'string'), words = (s) => s.split(/\s+/).length, span = (id) => timeline.beats.find((b) => b.id === id);
+
+test('Two chapters, fourteen steps, every caption long enough to read', () => {
+  assert.equal(TOUR_MODULES.telecaster, './project-model-tour-telecaster-20261229.js');
+  assert.deepEqual(timeline.beats.map((b) => b.id), ['result', 'layout', 'frets', 'pickups', 'joint', 'wiring', 'strips', 'glue', 'router', 'template', 'sanding', 'finish', 'fitting', 'strung']);
+  assert.deepEqual(timeline.chapters.map((c) => c.label), ['Design', 'Fabrication']); assert.equal(TOUR.chapters[1].from, 6); assert.ok(timeline.duration >= 90 && timeline.duration <= 110, `${timeline.duration}`);
+  const row = /telecaster: \{ id: 'telecaster-20261229', module: '20261229', steps: (\d+), chapters: (\[\[.*?\]\])/.exec(read('case-study.js')); assert.equal(+row[1], 14); assert.match(row[2], /'Design', 6.*'Fabrication', 8/);
+  for (const beat of TOUR.beats) { const n = words(beat.line.text) + words(beat.title.text), [a, b] = beat.caption; assert.ok(b - a >= 0.17 * n, `${beat.id}: ${(b - a).toFixed(1)} s for ${n} words`); assert.ok(b <= beat.duration && beat.hold > a && beat.hold < b, beat.id); }
+});
+
+test('Every sentence on stage is the page\'s own, from the field it names', () => {
+  let checked = 0; const flat = (s) => String(s).replace(/\s+/g, ' ');
+  for (const { beat, field: at, text, source } of strings) { assert.doesNotMatch(text, /[^\x20-\x7e]/, text); if (!/^(caseStudyData|projectData|caseStudySupplements)\./.test(source || '')) continue; checked++; assert.match(source, /^\w+\.telecaster\./); const whole = flat(field(source)); assert.ok(whole.toLowerCase().includes(flat(text).toLowerCase()), `${beat}/${at}: "${text}" is in ${source}`); }
+  assert.ok(checked >= 28, `${checked}`);
+});
+
+test('What the owner said: a bought neck, a sealer under the white, spray cans, their own templates, side holes after the template, no figure for the scale', () => {
+  const page = JSON.stringify([roots.caseStudyData.telecaster, roots.projectData.telecaster, roots.caseStudySupplements.telecaster].map((one) => JSON.parse(JSON.stringify(one, (key, value) => (key === 'detailParagraphs' ? undefined : value))))), all = `${strings.map((s) => s.text).join(' ')} ${page}`;
+  assert.match(page, /The neck was bought finished\./); assert.match(page, /A brown sealer went on the bare walnut first, then primer, sanding, and repeated white coats from spray cans\./); assert.match(page, /Templates I laser-cut myself/);
+  assert.match(page, /The wiring channels in the front face were cut directly on the ShopBot; the holes from the side were drilled afterwards, located with the template\./);
+  assert.doesNotMatch(all, /pre-drilled|25\.5|647|(?:made|carved|shaped|built) the neck|\b(?:his|her|he|she)\b/i);
+  assert.match(page, /Walnut\./); assert.match(page, /solo build/);
+});
+
+test('The making in its order: strips, glue, pockets before the outline, the holes with the template, sealer, primer, sanding, white, then the hardware', () => {
+  assert.equal(STRIPS, 17); assert.equal(HOLD_SCREWS.length, 4); assert.ok(JOBS.every((j) => j.to < WAY_ROUND[0])); assert.deepEqual(JOBS.map((j) => j.name).sort(), ['neck', ...Object.keys(POCKETS)].sort());
+  const first = (name, test_, from = span('strips').start + 0.6) => { for (let t = from; t <= timeline.duration; t += 1 / 60) if (test_(channelAt(timeline, t, name))) return t; return NaN; };
+  const order = [first('order', (v) => v > 0.99), first('glue', (v) => v > 0.99), first('grip', (v) => v > 0.99), first('scrape', (v) => v > 0.9), first('cut', (v) => v > JOBS[0].from && v < 50), first('cut', (v) => v > WAY_ROUND[1] && v < 50), first('template', (v) => v > 0.99), first('ways', (v) => v === 1), first('holes', (v) => v === 1), first('round', (v) => v > 0.99), first('brown', (v) => v === FAR), first('primer', (v) => v === FAR), first('white', (v) => v === FAR), first('kit', (v) => v === 1), first('strung', (v) => v > 0.99)];
+  order.forEach((t, i) => assert.ok(Number.isFinite(t) && (i === 0 || t > order[i - 1]), `step ${i}: ${order.map((v) => v.toFixed(1))}`));
+  for (let t = 1.9; t < WAY_ROUND[1]; t += 0.05) assert.ok(cutterAt(t).at.every(Number.isFinite));
+  // the body and the strips are never there together, and no bore shows in the wood before it is drilled
+  for (let t = 0; t <= timeline.duration; t += 0.1) { const pose = poseAt(t), there = (name) => placed(pose, manifest.nodes.find((n) => n.name === name)).visible; assert.ok(!(there('body') && there('strip_01')), `${t}`); if (t > span('router').start + 0.1 && channelAt(timeline, t, 'ways') === 0) assert.ok(there('plug_jack'), `${t}`); }
+});
+
+test('Frets by the rule: the 12th halves the string, each leaves the same share', () => {
+  assert.ok(Math.abs(fretAt(12) - SCALE / 2) < 1e-9); for (let n = 1; n < 22; n++) assert.ok(Math.abs(fretAt(n + 1) / fretAt(n) - 2 ** (-1 / 12)) < 1e-12);
+});
+
+test('The first picture is the cover and the last one too, and the pose is the time\'s alone', () => {
+  for (const t of [0, timeline.duration]) { const pose = poseAt(t); for (const node of manifest.nodes) { const at = placed(pose, node); assert.equal(at.visible !== false, node.visible, node.name); if (node.visible) node.transform.position.forEach((v, k) => assert.ok(Math.abs(at.position[k] - v) < 1e-6, node.name)); } }
+  assert.deepEqual(manifest.nodes.filter((n) => GROUP[n.name] !== n.group), []);
+  const keys = []; for (let t = 0; t < timeline.duration; t += 0.37) keys.push([t, poseAt(t).key]); for (const [t, key] of keys.reverse()) assert.equal(poseAt(t).key, key);
+  assert.deepEqual(tourConflicts(timeline), []);
+  assert.match(read('project-case-3d.js'), new RegExp(`telecaster: '${PACKAGE}${file.replaceAll('.', '\\.')}'`));
+});

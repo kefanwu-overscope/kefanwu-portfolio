@@ -16,7 +16,7 @@ if (!key || named.some((step) => ![...STEPS, ...ALSO].includes(step))) { console
 const sha = (data) => crypto.createHash('sha256').update(data).digest('hex'), read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const project = read(P.project(key)), look = lookOnly || only.length > 0 || cardName !== 'card' || Boolean(at) || project.proof === true;
 const scratch = P.scratch(key), record = fs.existsSync(P.record(key)) ? read(P.record(key)) : { key };
-const source = openSource(from, at || project.package.commit), manifestSha = source.sha(project.package.manifest);
+const source = openSource(from, at || project.package.commit || 'HEAD'), manifestSha = source.sha(project.package.manifest);
 if (!path.basename(project.package.manifest).includes(manifestSha.slice(0, 16))) throw new Error('The package manifest does not carry its own hash in its name');
 const published = openSource(P.ROOT, P.PUBLISHED), isPublished = published.has;
 const say = (step, text) => console.log(`${key} ${step}: ${text}`);

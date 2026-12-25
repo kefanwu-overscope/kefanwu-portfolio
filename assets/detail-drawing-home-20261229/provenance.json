@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-29",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project pages (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage cards (tools/home-models-20261224/): transparent layers registered on each project's own cover.",
+ "projects": {
+  "telecaster": {
+   "dir": "assets/detail-drawing-home-20261229/telecaster.fc9fe2c4ad/",
+   "steps": 5,
+   "model": "assets/studio-motion/telecaster-20261229/manifest.51a6227f054c5ad8.json",
+   "cover": "assets/editorial/home-models-20261229/telecaster-wide-1800.webp",
+   "why": "In the order it was built: the body, then the neck with its plate, the pickups and bridge, the pickguard and controls, the strings last.",
+   "bytes": {
+    "900": 27924,
+    "1800": 40540
+   },
+   "files": {
+    "0-1800.webp": "8477eedbebfddf9a266b79271eb0a658950ecfe40b9fa22f7349a4fd5afdf1dd",
+    "0-900.webp": "265da63c829988e355a643111af7483fcbee0664bd42684a2e66ed4f20673c84",
+    "1-1800.webp": "85e47cbdde2b720d2950e57a6536da09fe0d79efc624f47ed8ae98e90867e451",
+    "1-900.webp": "3cfd52b2d4d926428f4ff36c3ac11f9b3e6a891a78d683e1fad0562c6f064c03",
+    "2-1800.webp": "208ea92afe407b8cc7dc6220fdc2e491167858dd1b145cd65570c4ffddeca17b",
+    "2-900.webp": "94fb75e82e3e9cf38b454141641ffb6716aa428b27ad76ebb2c2c5164052c593",
+    "3-1800.webp": "039d2d163d1423fb24ca6ecdf7727f0c4894cb6442623af0e2832e5df317c00b",
+    "3-900.webp": "0cb978e217ed3fa70fe8154ccee36aa472e4fb7261673d7eaea1099747e66189",
+    "4-1800.webp": "dea7f40de888c6da0fe979a7d9f38b1f851b7c115937037b32c200bcdc5dc8a5",
+    "4-900.webp": "b98b74523960ac520ad8af9e7521c905386cc41a3194df122d26ff6f9bcc815d"
+   }
+  },
+  "pool": {
+   "dir": "assets/detail-drawing-home-20261229/pool.37dcd57ab8/",
+   "steps": 5,
+   "model": "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json",
+   "cover": "assets/editorial/home-models-20261229/pool-wide-1800.webp",
+   "why": "From the housing up: plates and floor, then rack, wheels, chain and motor, then cue with its tubing and hooks, then trigger, last the cover, laser and battery.",
+   "bytes": {
+    "900": 25506,
+    "1800": 39178
+   },
+   "files": {
+    "0-1800.webp": "2067e3940232f5c08960c2a2b29ae274c23225b646b95caee653aec8f1d15580",
+    "0-900.webp": "00e14c8b8891d8eafd1f04b83c0a16574d94de7b38c16138394ecfdce06a1780",
+    "1-1800.webp": "fc4c76147bded2fa870f1497e1456f06ec27c324685fc9c807c290dfda2ec854",
+    "1-900.webp": "6c9606f8452b37116cebbd2c935c62aacda54d16857f73307f7e5284b50b3f46",
+    "2-1800.webp": "981d66d35fcf64864e39464ef07d060d5af27bcafef06c6418ee257d32227fff",
+    "2-900.webp": "b3c527eaa8fb1203b9f1b4c250d679d847f25b9c2ae1bc5d958c740184596c7f",
+    "3-1800.webp": "9bf9b2cd9d0d9e7780dfa47d11dbc504b32f7afe42cec96b28ca6069de2f5029",
+    "3-900.webp": "bf27ff415370121485f7f6494e1ee62e71354141ef43edf0be9f3c237f210334",
+    "4-1800.webp": "27e4a984a4d497af29068c2340544100381f71a6b4383a8941ba84a3e561cce5",
+    "4-900.webp": "9f535eef484856882d58c4aa3155fab2d1f0a8842cbd2cf5022699d9aff78bde"
+   }
+  }
+ }
+}

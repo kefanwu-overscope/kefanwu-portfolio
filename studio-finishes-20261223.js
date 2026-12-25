@@ -52,6 +52,7 @@ export const finishOf = (material) => FINISHES.get(material) || null;
 const MORE = [
   [['rolled', 'cut', 'webbing', 'hide', 'loops', 'spangle', 'bright', 'patch', 'dark'], async () => (await import('./studio-finishes-seat-20261224.js')).installSeatFinish],
   [['twill', 'plies', 'layers', 'bristles', 'wood', 'creases', 'run'], async () => (await import('./studio-finishes-carbon-20261223.js')).installCarbonFinish],
+  [['timber'], async () => (await import('./studio-finishes-guitar-20261229.js')).installGuitarFinish],
   // (worn: a part of the shader like the ones below, so it goes with them)
   [['worn'], async () => { ({ worn } = await import('./studio-finish-worn-print-20261223.js')); return () => null; }],
 ], installers = [];

@@ -36,7 +36,7 @@ node tools/home-models-20261224/join.cjs <key> ...                 # the list of
                                                                    # --label <name>: the cache label the tour's own release uses, when both go out together
 ```
 
-`--from` is the clone that holds the commit named in `project.json`. It is read through git at that commit, never from its folder: unfinished work
+`--from` is the clone that holds the commit named in `project.json` (none named, as for `pool` and `telecaster`: its HEAD). It is read through git at that commit, never from its folder: unfinished work
 in it cannot get into a picture, and its branch is neither merged nor fetched. The pictures are drawn by that commit's own `studio-inspector.js` and
 finishes; `sets/<key>.json` lists every file that took part, by its git name.
 

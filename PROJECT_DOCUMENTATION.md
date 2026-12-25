@@ -1,5 +1,9 @@
 # Portfolio Website Project Documentation
 
+## Pool Sniper and Telecaster: guided tours · 2026-12-25
+
+Two more projects open with a tour of their own model (Design, Fabrication), which makes thirteen. `pool`: how motor, chain, rack, hook, tubing and trigger work together, then the turned cue, the milled cue base, the epoxy joint and the plates. `telecaster`: one routed body for every part, frets and bridge, two pickup positions, the bought neck's joint, the ways for the wires, then the body's making from 17 walnut strips to the white finish. The homepage cards, line drawings and studio exhibits show the same models. Sources and what is schematic: `tools/pool-20261229/README.md`, `tools/telecaster-20261229/README.md`. Release notes: `AGENT_HANDOFF.md` (2026-12-25).
+
 ## Fifteen projects on the homepage, each with its year; the guitar education kit as a team project · 2026-12-25
 
 The owner's requests. `formlabs` (Smelly) left the homepage list as `ansysCfd` did: its page stays at both addresses without a number and leads on to steering, and its studio exhibit stays; the other 15 are numbered in homepage order. Each card carries its year (`index.html`, `.project-year`, the only place the years are kept). `education` is a team project; the owner designed and fabricated the kit. Details: `HOMEPAGE_PRESENTATION.md`, `AGENT_HANDOFF.md`.

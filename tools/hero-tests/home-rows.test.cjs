@@ -253,8 +253,9 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
           assert.ok(Math.abs(r.square) <= 1, `the picture is square: ${label}`);
           assert.ok(r.crop < 0.1, `the cover and the moving frames share one plate: ${label}`);
           assert.ok(Math.abs(r.ratio - 640 / 427) < 0.003, `the plate keeps the frames' 640:427: ${label}`);
-          // (the line follower's second car fills its own plate more than the others do, 1.18: as large in the square as the picture before it)
-          assert.ok(r.covers && r.zoomed > (r.key === "lineFollower" ? 1.15 : 1.3) && r.zoomed < 2.2, `the plate is enlarged and fills the square's width: ${label}`);
+          // (the guitar lies across its whole plate, 1.12: more would cut its ends off)
+          // (the line follower's second car and the pool-cue launcher fill their own plates more than the others do: 1.18 and 1.12)
+          assert.ok(r.covers && r.zoomed > ({ lineFollower: 1.15, pool: 1.1, telecaster: 1.1 }[r.key] || 1.3) && r.zoomed < 2.2, `the plate is enlarged and fills the square's width: ${label}`);
           assert.ok(Math.abs(r.slider[0]) <= 1 && r.slider[1] >= 44 && Math.abs(r.slider[2]) <= 1, `a 44px slider on the row's rule: ${label}`);
           assert.deepEqual(r.hits, ["slider", "slider", "slider"], `nothing covers the slider: ${label}`);
           assert.deepEqual([r.picture, r.text], ["card-open", "card-open"], `the picture and the words open the project: ${label}`);

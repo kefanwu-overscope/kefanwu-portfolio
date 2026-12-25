@@ -1,0 +1,183 @@
+{
+ "status": "owner request of 2026-12-24 and answers of 2026-12-25: a guided tour of the guitar; the neck was bought, the brown coat is a sealer, the white came from spray cans, the templates are their own, the side holes were drilled after the front was routed; the wording is agent judgement.",
+ "date": "2026-12-25",
+ "expandedChapters": [
+  "telecaster/machining",
+  "telecaster/fixtures",
+  "telecaster/finish"
+ ],
+ "why": "The page said that the wiring paths were pre-drilled, which the owner corrected. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "telecaster",
+    "details",
+    1,
+    "points",
+    1
+   ],
+   "from": "Pre-drilled wiring paths and checked pockets before sanding and finishing.",
+   "value": "Drilled the side wiring holes with the template after routing, and checked pockets before sanding and finishing."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "cover",
+    "alt"
+   ],
+   "from": "Finished Telecaster-style guitar at the start of its full rotation.",
+   "value": "Finished white Telecaster-style guitar with a red pickguard, seen from the front."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    1,
+    "paragraphs",
+    1
+   ],
+   "from": "Pre-drilled wiring paths and pocket checks came before sanding and finishing, establishing the interfaces needed for later electronics installation while the body remained accessible.",
+   "value": "The wiring channels in the front face were cut directly on the ShopBot; the holes from the side were drilled afterwards, located with the template. Both came before sanding and finishing, while the body remained accessible."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    2,
+    "paragraphs",
+    0
+   ],
+   "from": "Laser-cut templates transferred planned hole locations into hand-drilling operations and checked pocket geometry after CNC machining.",
+   "value": "Templates I laser-cut myself transferred planned hole locations into hand-drilling operations and checked pocket geometry after CNC machining."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    3,
+    "title"
+   ],
+   "from": "Finish and playable instrument",
+   "value": "A finished, playable guitar"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    3,
+    "paragraphs",
+    0
+   ],
+   "from": "The completed guitar is strung and playable, with Fender Deluxe Drive pickups, working controls, and an output jack.",
+   "value": "The completed guitar is strung and playable, with Fender Deluxe Drive pickups, working controls, and an output jack. I built its walnut body from seventeen raw strips."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    3,
+    "paragraphs",
+    1
+   ],
+   "from": "Surface preparation, drying, and repeated white coats took more than a week in a temporary paint setup. Electronics installation followed finishing, completing the sequence from walnut glue-up to a functioning instrument.",
+   "value": "A brown sealer went on the bare walnut first, then primer, sanding, and repeated white coats from spray cans. Surface preparation, drying, and the coats took more than a week in a temporary paint setup. Electronics installation followed finishing, completing the sequence from walnut glue-up to a functioning instrument."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "telecaster",
+    "sections",
+    1
+   ],
+   "add": true,
+   "value": {
+    "id": "telecaster-layout",
+    "title": "Layout and wiring",
+    "items": [
+     {
+      "id": "telecaster-fret-spacing",
+      "label": "Frets and bridge",
+      "value": "Each fret shortens the string by the same ratio, and the 12th halves it. That fixes where the bridge must sit."
+     },
+     {
+      "id": "telecaster-pickup-positions",
+      "label": "Two pickup positions",
+      "value": "The string swings far over the neck pickup and sounds warm there. Close to the bridge it moves little and sounds bright."
+     },
+     {
+      "id": "telecaster-neck-joint",
+      "label": "Neck joint",
+      "value": "The neck was bought finished. A close pocket and four screws hold it against the pull of the strings."
+     },
+     {
+      "id": "telecaster-wiring-ways",
+      "label": "Ways for the wires",
+      "value": "A slot cut from the front and holes drilled from the side carry the wires inside the body."
+     },
+     {
+      "id": "telecaster-one-body",
+      "label": "One routed body",
+      "value": "Neck, bridge, pickups and controls all take their place from one routed body."
+     }
+    ]
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "telecaster",
+    "sections",
+    2
+   ],
+   "add": true,
+   "value": {
+    "id": "telecaster-body-record",
+    "title": "Making the body",
+    "items": [
+     {
+      "id": "telecaster-strips",
+      "label": "Walnut strips",
+      "value": "Seventeen numbered walnut strips cost less than one large blank."
+     },
+     {
+      "id": "telecaster-glue-up",
+      "label": "Glue-up",
+      "value": "Titebond III and a night in the clamps make them one board."
+     },
+     {
+      "id": "telecaster-routing",
+      "label": "Routing",
+      "value": "Screws at the four corners hold the board while a ShopBot CNC router cuts the pockets and the outline."
+     },
+     {
+      "id": "telecaster-own-template",
+      "label": "Laser-cut template",
+      "value": "I laser-cut a template to check the pockets and to place the holes drilled by hand."
+     },
+     {
+      "id": "telecaster-sanding",
+      "label": "Sanding",
+      "value": "Rounded edges and sanding prepare the walnut for its finish."
+     },
+     {
+      "id": "telecaster-coats",
+      "label": "Finish coats",
+      "value": "A brown sealer, primer, sanding and white coats from spray cans took more than a week."
+     },
+     {
+      "id": "telecaster-fitting",
+      "label": "Hardware and electronics",
+      "value": "The bought neck, the Fender Deluxe Drive pickups and the controls go on after the finish."
+     }
+    ]
+   }
+  }
+ ]
+}

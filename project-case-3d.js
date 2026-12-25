@@ -37,7 +37,9 @@ function mount() {
   const TOUR_MODELS = {
     vineRobot: 'assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json',
     aura: 'assets/studio-motion/aura-20261223/sets-manifest.6d119418da212eaa.json',
+    telecaster: 'assets/studio-motion/telecaster-20261229/manifest.51a6227f054c5ad8.json',
     lineFollower: 'assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json',
+    pool: 'assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json',
     seat: 'assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json',
   };
   const ownModel = tourMode ? TOUR_MODELS[key] : undefined;

@@ -1,0 +1,39 @@
+{
+  "project": "pool",
+  "revision": "home-models-20261229",
+  "what": "One shot: the motor pulls the cue back, the trigger lets it go and it shoots forward; the rack comes forward and catches the cue again.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/pool/card.mjs",
+  "motionSha256": "8f9518caf8a74a00457b787d31b485da980344716bba94e7f22e2e54a534057f",
+  "sourceManifest": "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json",
+  "sourceManifestSha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5",
+  "camera": {
+    "position": [
+      -7.8281784790831725,
+      5.2747608164584365,
+      7.647810316066888
+    ],
+    "target": [
+      0.05761680612774982,
+      0.3939210995488361,
+      0.03258632871214989
+    ],
+    "up": [
+      0.29258185562055933,
+      0.9135454576426011,
+      -0.28254301368499807
+    ],
+    "zoom": 1,
+    "frameWidth": 2.72768087021662,
+    "frameAspect": 1.5
+  },
+  "cover": "assets/editorial/home-models-20261229/pool-wide-1800.webp?v=25d816836476",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 2299518,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

@@ -1448,6 +1448,36 @@ window.caseStudySupplements = {
             "id": "pool-machining-process",
             "label": "Machining process",
             "value": "The cue-base used a conversational mill to make its intricate geometry; maintaining a consistent cue diameter was a fabrication challenge. To keep the long cue’s diameter consistent, I learned long-part lathe techniques for holding tight tolerances from the shop assistants."
+          },
+          {
+            "id": "pool-cue-turning",
+            "label": "Turning the cue",
+            "value": "I turned the cue from solid 6061 aluminum on a lathe. Its far end had no support, so one diameter from end to end was the challenge."
+          },
+          {
+            "id": "pool-cue-base-milling",
+            "label": "Milling the cue base",
+            "value": "I machined the aluminum cue base on a conversational mill."
+          },
+          {
+            "id": "pool-cue-bond",
+            "label": "Joining cue and base",
+            "value": "Epoxy alone holds the cue in its base."
+          },
+          {
+            "id": "pool-plasma-fit",
+            "label": "First plates",
+            "value": "Early plasma-cut plates had poorly controlled tolerances."
+          },
+          {
+            "id": "pool-plate-waterjet",
+            "label": "Side plate",
+            "value": "The aluminum side plate was then cut on a waterjet, and its parts fit."
+          },
+          {
+            "id": "pool-cover-acrylic",
+            "label": "Cover and clear side",
+            "value": "The steel top was bent from sheet; the clear side is laser-cut acrylic."
           }
         ]
       },
@@ -1459,6 +1489,31 @@ window.caseStudySupplements = {
             "id": "pool-rack-support",
             "label": "Rack support",
             "value": "The rack connects to a bottom slider for stability while pulling the cue against surgical-tubing tension."
+          },
+          {
+            "id": "pool-package",
+            "label": "Compact package",
+            "value": "Drive, rack, trigger and cue share a housing 53 mm wide."
+          },
+          {
+            "id": "pool-drive-ratio",
+            "label": "Drive ratio",
+            "value": "The 2:1 chain drive halves the motor’s speed and doubles its torque at the pinion. An adjustable tensioner reduces chain skipping."
+          },
+          {
+            "id": "pool-tubing-ends",
+            "label": "Tubing",
+            "value": "Both ends of the surgical tubing are fixed in the front plate."
+          },
+          {
+            "id": "pool-rack-return",
+            "label": "Hook and release",
+            "value": "The trigger lifts the hook off the cue bar and the tubing fires the cue. The rack stays back until the motor runs it forward and the hook catches the cue again."
+          },
+          {
+            "id": "pool-laser-line",
+            "label": "Laser",
+            "value": "A laser line on the cloth shows the shot direction."
           }
         ]
       }
@@ -1645,6 +1700,78 @@ window.caseStudySupplements = {
             "id": "telecaster-pickups",
             "label": "Pickups",
             "value": "Fender Deluxe Drive."
+          }
+        ]
+      },
+      {
+        "id": "telecaster-layout",
+        "title": "Layout and wiring",
+        "items": [
+          {
+            "id": "telecaster-fret-spacing",
+            "label": "Frets and bridge",
+            "value": "Each fret shortens the string by the same ratio, and the 12th halves it. That fixes where the bridge must sit."
+          },
+          {
+            "id": "telecaster-pickup-positions",
+            "label": "Two pickup positions",
+            "value": "The string swings far over the neck pickup and sounds warm there. Close to the bridge it moves little and sounds bright."
+          },
+          {
+            "id": "telecaster-neck-joint",
+            "label": "Neck joint",
+            "value": "The neck was bought finished. A close pocket and four screws hold it against the pull of the strings."
+          },
+          {
+            "id": "telecaster-wiring-ways",
+            "label": "Ways for the wires",
+            "value": "A slot cut from the front and holes drilled from the side carry the wires inside the body."
+          },
+          {
+            "id": "telecaster-one-body",
+            "label": "One routed body",
+            "value": "Neck, bridge, pickups and controls all take their place from one routed body."
+          }
+        ]
+      },
+      {
+        "id": "telecaster-body-record",
+        "title": "Making the body",
+        "items": [
+          {
+            "id": "telecaster-strips",
+            "label": "Walnut strips",
+            "value": "Seventeen numbered walnut strips cost less than one large blank."
+          },
+          {
+            "id": "telecaster-glue-up",
+            "label": "Glue-up",
+            "value": "Titebond III and a night in the clamps make them one board."
+          },
+          {
+            "id": "telecaster-routing",
+            "label": "Routing",
+            "value": "Screws at the four corners hold the board while a ShopBot CNC router cuts the pockets and the outline."
+          },
+          {
+            "id": "telecaster-own-template",
+            "label": "Laser-cut template",
+            "value": "I laser-cut a template to check the pockets and to place the holes drilled by hand."
+          },
+          {
+            "id": "telecaster-sanding",
+            "label": "Sanding",
+            "value": "Rounded edges and sanding prepare the walnut for its finish."
+          },
+          {
+            "id": "telecaster-coats",
+            "label": "Finish coats",
+            "value": "A brown sealer, primer, sanding and white coats from spray cans took more than a week."
+          },
+          {
+            "id": "telecaster-fitting",
+            "label": "Hardware and electronics",
+            "value": "The bought neck, the Fender Deluxe Drive pickups and the controls go on after the finish."
           }
         ]
       }

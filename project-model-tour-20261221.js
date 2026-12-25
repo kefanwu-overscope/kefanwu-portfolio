@@ -43,6 +43,8 @@ export const TOUR_MODULES = Object.freeze({
   materialTest: './project-model-tour-materialTest-20261227.js',
   brakeSim: './project-model-tour-brakeSim-20261223.js',
   lineFollower: './project-model-tour-lineFollower-20261227.js',
+  pool: './project-model-tour-pool-20261229.js',
+  telecaster: './project-model-tour-telecaster-20261229.js',
 });
 
 export const clamp01 = (value) => Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));

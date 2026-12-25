@@ -1,0 +1,267 @@
+{
+ "status": "owner request of 2026-12-25: a guided tour for Pool Sniper. The owner said how its parts were made (cue: solid 6061 aluminum turned with its far end free; cue base: aluminum, machined on the mill, held with epoxy alone; clear side: laser-cut acrylic; top: steel bent from sheet; other side: aluminum cut on a waterjet), that both ends of the tubing are fixed in the front plate, and that the rack stays back after a shot until the motor runs it forward to the cue. The wording is agent judgement; the owner has not reviewed it.",
+ "date": "2026-12-25",
+ "why": "The release position along the track sets the shot, as the team's presentation and CAD show; the trigger itself does not select a pull. The new drawing's teeth do not overlap, so the note about overlap goes. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "pool",
+    "summary"
+   ],
+   "from": "Built a compact pool-cue launcher intended to support users who find traditional aiming or striking difficult. Surgical tubing stores energy, a sliding trigger selects pullback, and laser aiming supports alignment. My documented work covered the cue and cue base; fabrication iteration, including a switch from plasma-cut to waterjet plates, brought the mechanism to working condition.",
+   "value": "Built a compact pool-cue launcher intended to support users who find traditional aiming or striking difficult. Surgical tubing stores energy, the trigger releases the cue at any point of the pullback, and laser aiming supports alignment. My documented work covered the cue and cue base; fabrication iteration, including a switch from plasma-cut plates to a waterjet-cut aluminum side plate, brought the mechanism to working condition."
+  },
+  {
+   "path": [
+    "projectData",
+    "pool",
+    "details",
+    1,
+    "points",
+    1
+   ],
+   "from": "Rack-and-pinion pullback loads the cue; trigger position sets launch force.",
+   "value": "Rack-and-pinion pullback loads the cue; the release position along the loading track sets launch force."
+  },
+  {
+   "path": [
+    "projectData",
+    "pool",
+    "details",
+    3,
+    "points",
+    2
+   ],
+   "from": "Switched from plasma-cut plates with uncontrolled tolerances to waterjet parts for the final build.",
+   "value": "Switched from plasma-cut plates with uncontrolled tolerances to a waterjet-cut aluminum side plate for the final build."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "pool",
+    "engineering",
+    "checks",
+    1,
+    2
+   ],
+   "from": "Final plates changed to waterjet parts after tolerance problems.",
+   "value": "The aluminum side plate changed to waterjet cutting after tolerance problems."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "pool",
+    "cover",
+    "src"
+   ],
+   "from": "assets/editorial/neutral-20260915/pool-wide-1800.webp?v=0e639426ec12",
+   "value": "assets/editorial/home-models-20261229/pool-wide-1800.webp?v=25d816836476"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "pool",
+    "cover",
+    "alt"
+   ],
+   "from": "Pool Sniper launcher with its cue extended before retraction.",
+   "value": "Pool Sniper: a motorized pool-cue launcher with a clear side, blue printed trigger and battery box, bent steel top and laser mount."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "pool",
+    "cover",
+    "srcset"
+   ],
+   "from": "assets/editorial/neutral-20260915/pool-wide-480.webp?v=600b76931736 480w, assets/editorial/neutral-20260915/pool-wide-960.webp?v=59971dff9b28 960w, assets/editorial/neutral-20260915/pool-wide-1800.webp?v=0e639426ec12 1800w",
+   "value": "assets/editorial/home-models-20261229/pool-wide-480.webp?v=0408cc1c72f4 480w, assets/editorial/home-models-20261229/pool-wide-960.webp?v=ca52dc03ae01 960w, assets/editorial/home-models-20261229/pool-wide-1200.webp?v=f446e901030a 1200w, assets/editorial/home-models-20261229/pool-wide-1800.webp?v=25d816836476 1800w"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "pool",
+    "recordNote"
+   ],
+   "from": "The animation retains the documented source rack/pinion tooth overlap and illustrates pullback and release. It does not establish exact tooth contact, measured launch force, or user-test performance.",
+   "value": "The animation follows the launcher’s CAD and illustrates pullback and release. It does not establish exact tooth contact, measured launch force, or user-test performance."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    0,
+    "items",
+    2
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-cue-turning",
+    "label": "Turning the cue",
+    "value": "I turned the cue from solid 6061 aluminum on a lathe. Its far end had no support, so one diameter from end to end was the challenge."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    0,
+    "items",
+    3
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-cue-base-milling",
+    "label": "Milling the cue base",
+    "value": "I machined the aluminum cue base on a conversational mill."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    0,
+    "items",
+    4
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-cue-bond",
+    "label": "Joining cue and base",
+    "value": "Epoxy alone holds the cue in its base."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    0,
+    "items",
+    5
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-plasma-fit",
+    "label": "First plates",
+    "value": "Early plasma-cut plates had poorly controlled tolerances."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    0,
+    "items",
+    6
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-plate-waterjet",
+    "label": "Side plate",
+    "value": "The aluminum side plate was then cut on a waterjet, and its parts fit."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    0,
+    "items",
+    7
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-cover-acrylic",
+    "label": "Cover and clear side",
+    "value": "The steel top was bent from sheet; the clear side is laser-cut acrylic."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    1,
+    "items",
+    1
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-package",
+    "label": "Compact package",
+    "value": "Drive, rack, trigger and cue share a housing 53 mm wide."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    1,
+    "items",
+    2
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-drive-ratio",
+    "label": "Drive ratio",
+    "value": "The 2:1 chain drive halves the motor’s speed and doubles its torque at the pinion. An adjustable tensioner reduces chain skipping."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    1,
+    "items",
+    3
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-tubing-ends",
+    "label": "Tubing",
+    "value": "Both ends of the surgical tubing are fixed in the front plate."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    1,
+    "items",
+    4
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-rack-return",
+    "label": "Hook and release",
+    "value": "The trigger lifts the hook off the cue bar and the tubing fires the cue. The rack stays back until the motor runs it forward and the hook catches the cue again."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    1,
+    "items",
+    5
+   ],
+   "add": true,
+   "value": {
+    "id": "pool-laser-line",
+    "label": "Laser",
+    "value": "A laser line on the cloth shows the shot direction."
+   }
+  }
+ ]
+}

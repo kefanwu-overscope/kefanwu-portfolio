@@ -187,22 +187,22 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.4636477140325156
   },
   "pool": {
-    "url": "models/room-current/pool.d4baa4f11d1d1456.glb.gz",
-    "bytes": 257658,
-    "triangles": 14980,
+    "url": "models/room-current/pool.8c500da3ffe0e1c1.glb.gz",
+    "bytes": 181437,
+    "triangles": 17005,
     "bounds": {
       "min": [
-        -0.49974173307418823,
+        -1.5284423828125,
         0,
-        -1.399999976158142
+        -0.589599609375
       ],
       "max": [
-        0.49974173307418823,
-        0.6793400049209595,
-        1.399999976158142
+        1.5284423828125,
+        0.718505859375,
+        0.589599609375
       ]
     },
-    "frontYaw": -0.5317239837032438
+    "frontYaw": 0.8028514559173914
   },
   "lineFollower": {
     "url": "models/room-current/lineFollower.e2491e393d9cb7cb.glb.gz",
@@ -241,22 +241,22 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": -0.5317239837032438
   },
   "telecaster": {
-    "url": "models/room-current/telecaster.0efe13eb5ac4b385.glb.gz",
-    "bytes": 553606,
-    "triangles": 35054,
+    "url": "models/room-current/telecaster.4a8519306e676ab6.glb.gz",
+    "bytes": 170768,
+    "triangles": 16448,
     "bounds": {
       "min": [
-        -0.45466798543930054,
+        -1.40069580078125,
         0,
-        -0.08528709411621094
+        -0.45794677734375
       ],
       "max": [
-        0.45466798543930054,
-        2.799999952316284,
-        0.08528709411621094
+        1.40069580078125,
+        0.207763671875,
+        0.45794677734375
       ]
     },
-    "frontYaw": -0.5317239837032438
+    "frontYaw": 0.48869219055841207
   },
   "education": {
     "url": "models/room-current/education.17269d7f34e3e0d4.glb.gz",

@@ -2,6 +2,23 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Guided tours of Pool Sniper and the Telecaster, with their homepage cards and studio exhibits · 2026-12-25
+
+Commit: this entry's own commit, parent 114daa28 (the entry below); written before the push, so it holds no live result. The owner, 2026-12-25: "做telecaster和pool sniper的动画，不懂问我" (make the Telecaster's and Pool Sniper's animations, ask when unsure). Their spoken answers that the tours rest on:
+
+- **Pool Sniper:** after a shot the rack stays back and the motor runs it forward until the hook catches the cue again; both ends of the tubing are fixed in the front plate's holes; the cue is solid 6061 aluminum, turned with its far end free; the cue base is aluminum, machined on the mill (first said to be printed, corrected minutes later), and epoxy alone holds the cue; the clear side is laser-cut acrylic, the top steel bent from sheet, the metal side plate aluminum cut on a waterjet.
+- **Telecaster:** the neck was bought; the brown coat under the white is a sealer and the white came from spray cans; the laser-cut templates are their own; the channels in the front were cut on the ShopBot and the holes from the side drilled afterwards with the template; a screw at each of the four corners held the blank. The scale length was not answered: no figure stands on the page or in the tour.
+
+Everything else is agent decisions they can change; the owner has not seen the finished tours.
+
+- **Pool Sniper's tour** (15 steps, 114.5 s; Design 8, Fabrication 7) and **the Telecaster's** (14 steps, 104.5 s; Design 6, Fabrication 8). What is from CAD, photographs or the owner, what is calculated and what is schematic: `tools/pool-20261229/README.md`, `tools/telecaster-20261229/README.md`. Nobody measured Pool Sniper's force, energy or speed, and neither the page nor the tour gives one as measured.
+- **Page text.** Corrected where the answers differ ("Pre-drilled wiring paths" was wrong; the waterjet cut the aluminum side plate; which other plates it cut was not said), with new supplement items that hold what the tours quote: `tools/readability-tests/approved-edits-20261229-pool.json` and `approved-edits-20261229-telecaster.json`. `detailParagraphs` are untouched and still have the older words.
+- **Models.** Pool Sniper's is made from the team's CAD, the guitar is our own from photographs and standard sizes; the downloaded guitar is gone from the cover, the card, the tour and the studio (`?story=classic` keeps it).
+- **Studio.** Pool Sniper stands turned to show its mechanism, the guitar upright on its shelf (`rotZ` in `experience.js`). The room is 4,943,413 bytes and 349,063 triangles, inside 6,236,882 and 371,592.
+- **Joined from two branches.** Homepage manifest `manifest-white-20261229.json` (both projects over the published 20261227); one `assets/detail-drawing-home-20261229/provenance.json`; `project.json` of both cards names its package by manifest only, and `make.cjs` then reads HEAD, because the branches' commits are not in this repository. New pictures under `*/home-models-20261229/`, `lines-20261229/`, `detail-drawing-home-20261229/`; no published asset is overwritten.
+- **Cache label** `?v=tours-20261229` on every changed page script and style sheet; `script.js` keeps `years-20261228`.
+- **Not tested.** Real phones and touch, Safari, Firefox.
+
 ## Smelly off the homepage, a year on every card, the guitar education kit as a team project · 2026-12-25
 
 Commit: this entry's own commit, parent e9c25e3b (the entry below); written before the push, so it holds no live result. The owner's words of 2026-12-25: "主页去掉smelly … guitar education kit是team project, 我的职责是设计和制造这个 education kit,然后主页项目要标年份" (take Smelly off the homepage; the kit is a team project, my part was to design and make it; the homepage's projects need their year), with these years: steering 2026, vine robot 2026, brake 2026 to 2027, jA/Cket 2026, LiDAR scanner 2025, Javelin 2026 to 2027, material property test 2026, AURA 2025, carbon fiber seat 2025, Mk.7 seat 2024, line follower 2025, Pool Sniper 2025, Telecaster 2023, guitar education kit 2025. Everything below that is not in those words is an agent decision they can change, and they have not seen the result.

@@ -1487,7 +1487,7 @@ window.caseStudyData = {
         [
           "Mechanical fit",
           "Review early plasma-cut plates during assembly",
-          "Final plates changed to waterjet parts after tolerance problems.",
+          "The aluminum side plate changed to waterjet cutting after tolerance problems.",
           "Process revision"
         ],
         [
@@ -1512,11 +1512,11 @@ window.caseStudyData = {
       "iteration": "Poor plate fit led to a manufacturing-process change. Once the launcher worked, the next evaluation would compare shot repeatability and user operation with the original aiming and accessibility goals."
     },
     "cover": {
-      "src": "assets/editorial/neutral-20260915/pool-wide-1800.webp?v=0e639426ec12",
-      "alt": "Pool Sniper launcher with its cue extended before retraction.",
+      "src": "assets/editorial/home-models-20261229/pool-wide-1800.webp?v=25d816836476",
+      "alt": "Pool Sniper: a motorized pool-cue launcher with a clear side, blue printed trigger and battery box, bent steel top and laser mount.",
       "caption": "The Pool Sniper cue launcher and pullback mechanism.",
       "kind": "Project CAD render",
-      "srcset": "assets/editorial/neutral-20260915/pool-wide-480.webp?v=600b76931736 480w, assets/editorial/neutral-20260915/pool-wide-960.webp?v=59971dff9b28 960w, assets/editorial/neutral-20260915/pool-wide-1800.webp?v=0e639426ec12 1800w",
+      "srcset": "assets/editorial/home-models-20261229/pool-wide-480.webp?v=0408cc1c72f4 480w, assets/editorial/home-models-20261229/pool-wide-960.webp?v=ca52dc03ae01 960w, assets/editorial/home-models-20261229/pool-wide-1200.webp?v=f446e901030a 1200w, assets/editorial/home-models-20261229/pool-wide-1800.webp?v=25d816836476 1800w",
       "width": 1800,
       "height": 1200
     },
@@ -1600,7 +1600,7 @@ window.caseStudyData = {
         "note": "The CAD package documents layout rather than measured shot performance."
       }
     ],
-    "recordNote": "The animation retains the documented source rack/pinion tooth overlap and illustrates pullback and release. It does not establish exact tooth contact, measured launch force, or user-test performance.",
+    "recordNote": "The animation follows the launcher’s CAD and illustrates pullback and release. It does not establish exact tooth contact, measured launch force, or user-test performance.",
     "next": "telecaster"
   },
   lineFollower: {
@@ -1895,7 +1895,7 @@ window.caseStudyData = {
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/telecaster-wide-1800.webp?v=878b56f5406b",
-      "alt": "Finished Telecaster-style guitar at the start of its full rotation.",
+      "alt": "Finished white Telecaster-style guitar with a red pickguard, seen from the front.",
       "caption": "The finished Telecaster-style guitar and its body hardware.",
       "kind": "Project CAD render",
       "srcset": "assets/editorial/neutral-20260915/telecaster-wide-480.webp?v=f3f6071661ee 480w, assets/editorial/neutral-20260915/telecaster-wide-960.webp?v=9b8c76bead9c 960w, assets/editorial/neutral-20260915/telecaster-wide-1800.webp?v=878b56f5406b 1800w",
@@ -1939,7 +1939,7 @@ window.caseStudyData = {
         "title": "Body routing and wiring access",
         "paragraphs": [
           "ShopBot toolpaths cut the body outline, electronics pocket, and wiring channels. Hold-down planning kept the blank controlled while preserving access for those cuts.",
-          "Pre-drilled wiring paths and pocket checks came before sanding and finishing, establishing the interfaces needed for later electronics installation while the body remained accessible."
+          "The wiring channels in the front face were cut directly on the ShopBot; the holes from the side were drilled afterwards, located with the template. Both came before sanding and finishing, while the body remained accessible."
         ],
         "detailParagraphs": [
           "ShopBot toolpaths routed the body outline, electronics pocket, and wiring channels. Hold-down planning had to preserve access for machining while controlling the blank.",
@@ -1954,7 +1954,7 @@ window.caseStudyData = {
         "label": "Verification",
         "title": "Templates for drilling and fit",
         "paragraphs": [
-          "Laser-cut templates transferred planned hole locations into hand-drilling operations and checked pocket geometry after CNC machining.",
+          "Templates I laser-cut myself transferred planned hole locations into hand-drilling operations and checked pocket geometry after CNC machining.",
           "Templates reduced dependence on hand measurements. Checking interfaces before the finish kept fit problems accessible during fabrication and connected assembly features to the body geometry."
         ],
         "detailParagraphs": [
@@ -1968,10 +1968,10 @@ window.caseStudyData = {
       {
         "id": "finish",
         "label": "Result",
-        "title": "Finish and playable instrument",
+        "title": "A finished, playable guitar",
         "paragraphs": [
-          "The completed guitar is strung and playable, with Fender Deluxe Drive pickups, working controls, and an output jack.",
-          "Surface preparation, drying, and repeated white coats took more than a week in a temporary paint setup. Electronics installation followed finishing, completing the sequence from walnut glue-up to a functioning instrument."
+          "The completed guitar is strung and playable, with Fender Deluxe Drive pickups, working controls, and an output jack. I built its walnut body from seventeen raw strips.",
+          "A brown sealer went on the bare walnut first, then primer, sanding, and repeated white coats from spray cans. Surface preparation, drying, and the coats took more than a week in a temporary paint setup. Electronics installation followed finishing, completing the sequence from walnut glue-up to a functioning instrument."
         ],
         "detailParagraphs": [
           "Sanding, drying, and repeated white coats took more than a week in a temporary paint setup. The time was driven by surface preparation and successive coats, not just the machining stage.",

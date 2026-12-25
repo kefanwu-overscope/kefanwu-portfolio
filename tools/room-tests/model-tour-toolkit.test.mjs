@@ -20,7 +20,7 @@ const near = (a, b, by = 1e-6) => [a].flat().forEach((v, i) => assert(Math.abs(v
 const WIDE = { caption: 330, captionX: 64, gap: 50, gutter: 56, y: 24, height: 592 };
 
 test('the tools are opt-in: only a tour that asks for them loads them', () => {
-  assert.deepEqual(Object.keys(TOURS), ['aura', 'jacket', 'seat', 'carbonSeat', 'javelin', 'scanner', 'materialTest', 'brakeSim', 'lineFollower']);
+  assert.deepEqual(Object.keys(TOURS), ['aura', 'jacket', 'seat', 'carbonSeat', 'javelin', 'scanner', 'materialTest', 'brakeSim', 'lineFollower', 'pool', 'telecaster']);
   for (const file of Object.values(TOUR_MODULES)) if (/project-model-tour-toolkit/.test(read(file))) assert(/\btoolkit\b/.test(read(file)));
   for (const name of ['case-study.js', 'project-case-3d.js', 'case-study.html', 'project-3d.html', 'project-model-tour-20261221.js', 'project-model-tour-render-20261221.js']) {
     assert(!/(?:import|from|src=)[^;\n]*project-model-tour-toolkit/.test(read(name)), `${name} loads the toolkit itself`);

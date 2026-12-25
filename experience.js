@@ -27,7 +27,7 @@ import { AdaptiveQuality, GpuFrameTimer } from "./experience-quality.js?v=game-p
 import { createAdvancedRenderer } from "./experience-advanced.js?v=game-performance-20261009";
 import { createAdaptiveShadows } from "./experience-shadow-budget.js?v=advanced-render-20260930";
 import { buildDetailedPrinter, buildDetailedPegboardTools, refineWorkbenchInstruments } from "./experience-workbench-details.js?v=room-detail-20260926";
-import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=tours-20261227";
+import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=tours-20261229";
 import { addStudioRealism } from "./experience-realism.js?v=studio-realism-20260907";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -1229,8 +1229,8 @@ async function initScene(canvas) {
     { key: "seat", size: .34, axis: "y", bay: 0, row: 0 },
     { key: "ftc", size: .32, axis: "y", bay: 1, row: 0 },
     { key: "formlabs", size: .30, axis: "y", bay: 0, row: 1 },
-    { key: "pool", size: .50, axis: "z", bay: 1, row: 1, yaw: -.08 },
-    { key: "telecaster", size: .38, axis: "y", bay: 0, row: 2 },
+    { key: "pool", size: .52, axis: "z", bay: 1, row: 1, yaw: -Math.PI / 2 + .16 },
+    { key: "telecaster", size: .38, axis: "y", bay: 0, row: 2, yaw: .35, rotZ: Math.PI / 2 },
     { key: "lineFollower", size: .40, axis: "z", bay: 1, row: 2, yaw: -.25 },
   ];
   for (const item of sideExhibits) {
@@ -1239,6 +1239,7 @@ async function initScene(canvas) {
       markerCap: CAB2.rows[item.row] + (item.row === 0 ? .36 : .44),
       pos: [CAB2.frontX, CAB2.rows[item.row], CAB2.bays[item.bay]],
       rotY: item.yaw ?? -Math.PI / 2 + .35 + ROOM_EXHIBITS[item.key].frontYaw,
+      ...(item.rotZ ? { rotationOrder: "YXZ", rotZ: item.rotZ } : {}), // (the guitar's model lies on its back: it stands here, its front to the room)
     });
     await yieldToBrowser();
   }
