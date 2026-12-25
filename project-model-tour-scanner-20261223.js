@@ -280,7 +280,7 @@ const BOX_BEAT = {
 
 const STATUS = {
   id: 'status', eyebrow: 'Status',
-  title: text('Built and demonstrated end to end in one week', `${WORD}summary[2][1]`),
+  title: text('Built and demonstrated end to end in two weeks', `${WORD}summary[2][1]`),
   line: text('Full point-cloud accuracy has not been independently checked.', `${WORD}summary[2][1]`),
   leader: null, duration: 8.5, travel: [0, CUT], fade: [0, 0.8], caption: [1.5, 7.4], hold: 5.0,
   camera: { ...view(40, 22), fit: 'all', at: [4], margin: 1.1, lens: 10,

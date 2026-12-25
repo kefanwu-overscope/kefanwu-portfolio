@@ -88,6 +88,9 @@ repository. No photograph of this disc was available, so its surface is a readin
   tests keep its colours within two levels of neutral; the tour's Chrome test measures it on the screen.
 - *Brake pins*: dark steel, a step lighter and glossier than the hub, so that a pin can be told from it on a phone. The previous car's pins are as dark as its hub; what finish the pins
   on this car had is not recorded.
+- *Caliper*: a satin black (the owner, 2026-12-24: the Wilwood GP200 on the car is black; until then it was drawn silver grey). Hardly metallic, so that it stays
+  neutral and its edges, pockets and bores keep a line of light. Its screws, the bleed screw, the pad pins and the pistons keep their own metal. Only the manifest is new
+  (`manifest.f4fcba1e945e5850.json`); the buffers are the published ones, and the first manifest stays because it was published.
 - *Pads*: no photograph of the lining was found either: its dark grey is a guess.
 
 The faces are flat; only their shading leans, 0 at the axle to 10 degrees at the rim, since a flat face under parallel light takes one

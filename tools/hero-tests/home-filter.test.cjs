@@ -8,9 +8,8 @@
 // Found in round r2: a card still gliding when the next filter or search change landed, and left out
 // by it, lost its subgrid rows (they were matched from a rect that included the running glide), so
 // its title rode up over its image while it faded. The mid-glide case below covers it.
-// polish-20261222: the studio is on the page exactly once whatever is listed. All 17 projects in three columns or
-// two (above 600 px, jacket-20261224): the tile beside project 17. A filter, a search or the phones' rows: its own
-// section. The tile fades with the cards.
+// polish-20261222: the studio is on the page exactly once whatever is listed. All 16 projects in three columns
+// (from 1001 px): the tile beside project 16. A filter, a search or fewer columns: its own section. The tile fades with the cards.
 //
 //   node --test tools/hero-tests/home-filter.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
@@ -67,18 +66,18 @@ const grid = (page) => page.evaluate(() => {
     animating: [...cards, tile].filter((c) => c.getAnimations().length).length,
     studio: [tile, document.getElementById("studio")].filter(shown).map((el) => el.id || el.className),
     studioLinks: [tile, document.querySelector("#studio a")].filter(shown).map((el) => el.getAttribute("href")),
-    besideCards: matchMedia("(min-width: 601px)").matches,
+    besideCards: matchMedia("(min-width: 1001px)").matches,
   };
 });
 // Every card the filter leaves out computes display none, the rest are on screen.
 function assertHidden(g, count, label) {
-  assert.equal(g.label, `Showing ${count} of 17 projects`, label);
-  assert.equal(g.hidden.length, 17 - count, `${label}: cards flagged hidden`);
+  assert.equal(g.label, `Showing ${count} of 16 projects`, label);
+  assert.equal(g.hidden.length, 16 - count, `${label}: cards flagged hidden`);
   assert.deepEqual(g.hidden.filter(([, d]) => d !== "none"), [], `${label}: flagged hidden but still displayed`);
   assert.equal(g.shown.length, count, `${label}: cards on screen ${g.shown.join(",")}`);
   assert.deepEqual(g.leftovers, [], `${label}: inline leave styles left behind`);
   assert.equal(g.animating, 0, `${label}: animations still running`);
-  assert.deepEqual(g.studio, [g.besideCards && count === 17 ? "studio-tile" : "studio"], `${label}: the studio is on the page once`);
+  assert.deepEqual(g.studio, [g.besideCards && count === 16 ? "studio-tile" : "studio"], `${label}: the studio is on the page once`);
   assert.deepEqual(g.studioLinks, ["experience.html"], `${label}: and it leads to the studio`);
 }
 
@@ -98,8 +97,8 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
         await sleep(800);
         const reduced = Boolean(opts.reducedMotion);
         const all = await grid(page);
-        assert.equal(all.shown.length, 17, "all 17 cards at first");
-        assertHidden(all, 17, `${name} at first`);
+        assert.equal(all.shown.length, 16, "all 16 cards at first");
+        assertHidden(all, 16, `${name} at first`);
         await page.evaluate(() => document.getElementById("project-cards").scrollIntoView({ block: "start" }));
         await sleep(1000);   // the smooth scroll ends (page positions are compared in any case)
         // Motorsport: vineRobot leaves. Its fade (160 ms) keeps it where it stood and its words do not
@@ -117,7 +116,7 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
           const before = rel();
           const tile = document.querySelector(".studio-tile");
           const place = () => { const b = tile.getBoundingClientRect(); return [b.left + scrollX, b.top + scrollY, b.width, b.height]; };
-          const stood = place(), wide = matchMedia("(min-width: 601px)").matches;
+          const stood = place(), wide = matchMedia("(min-width: 1001px)").matches;
           document.querySelector("button.filter[data-filter=motorsport]").click();
           let shift = 0, frames = 0, minOpacity = 1, tileFrames = 0, tileShift = 0;
           for (let i = 0; i < 6; i += 1) {
@@ -147,15 +146,15 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
         const motorsport = await grid(page);
         assertHidden(motorsport, 4, `${name} Motorsport`);
         assert.ok(motorsport.height < all.height * 0.5, `the grid shrinks (${all.height} -> ${motorsport.height} px)`);
-        // Back to All: the 13 cards come back, fading in (not under reduced motion).
+        // Back to All: the 12 cards come back, fading in (not under reduced motion).
         await page.locator("button.filter[data-filter=all]").click();
         const entering = await page.evaluate(() => [...document.querySelectorAll("#project-cards .project-card[data-project]")]
           .filter((c) => c.getAnimations().some((a) => a.effect.getKeyframes().some((k) => "opacity" in k))).length);
         if (reduced) assert.equal(entering, 0, "reduced motion: no fade");
-        else assert.ok(entering >= 13, `entering cards fade in (${entering})`);
+        else assert.ok(entering >= 12, `entering cards fade in (${entering})`);
         await sleep(700);
-        assertHidden(await grid(page), 17, `${name} All`);
-        for (const [filter, count] of [["robotics", 8], ["product", 10], ["analysis", 7], ["fabrication", 13]]) {
+        assertHidden(await grid(page), 16, `${name} All`);
+        for (const [filter, count] of [["robotics", 8], ["product", 10], ["analysis", 6], ["fabrication", 13]]) {
           await page.locator(`button.filter[data-filter=${filter}]`).click();
           await sleep(700);
           const listed = await grid(page);
@@ -189,7 +188,7 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
         await page.locator("#project-search").fill("");
         await sleep(700);
         const cleared = await grid(page);
-        assertHidden(cleared, 17, `${name} search cleared`);
+        assertHidden(cleared, 16, `${name} search cleared`);
         assert.equal(cleared.empty, false);
         assert.equal(cleared.height, all.height, "the grid is back to its full height");
         // A second change while cards still glide: Fabrication, then Motorsport 120 ms later. A card that
@@ -251,7 +250,7 @@ test("homepage filters and search hide the cards they leave out", { skip: !chrom
           assertHidden(await grid(page), 4, `${name} Fabrication, then Motorsport mid-glide`);
           await page.locator("button.filter[data-filter=all]").click();
           await sleep(700);
-          assertHidden(await grid(page), 17, `${name} back to All`);
+          assertHidden(await grid(page), 16, `${name} back to All`);
         }
         assert.deepEqual(errors, []);
         await ctx.close();

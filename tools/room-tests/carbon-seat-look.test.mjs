@@ -11,17 +11,18 @@ import { keyShares, readStoredPoses } from '../../stored-poses-20261223.js';
 const root = new URL('../../', import.meta.url), folder = 'assets/studio-motion/carbon-seat-20261223/';
 const bytes = (f) => readFileSync(new URL(f, root)), text = (f) => bytes(f).toString('utf8').replace(/\r\n/g, '\n'), json = (f) => JSON.parse(text(f));
 const files = readdirSync(new URL(folder, root)), named = (start) => files.filter((f) => f.startsWith(start) && f.endsWith('.json'));
-const seat = json(folder + named('manifest.')[0]), making = json(folder + named('making.')[0]), published = json('assets/studio-motion/carbonSeat/manifest.0bf7f9454f6e0f98.json');
+const seat = json(folder + named('manifest.')[0]), own = readFileSync(new URL('project-model-tour-carbonSeat-rig-20261223.js', root), 'utf8').match(/carbon-seat-20261223\/(making\.[0-9a-f]{16}\.json)/)[1], making = json(folder + own), before = json(folder + 'making.bb484d7de523afdc.json'), published = json('assets/studio-motion/carbonSeat/manifest.0bf7f9454f6e0f98.json');
 const group = (manifest, name) => manifest.nodes.filter((n) => n.group === name);
 
 test('Two manifests, and every file is named by its own content', () => {
-  assert.equal(named('manifest.').length, 1); assert.equal(named('making.').length, 1);
+  // (and the making as published on 2026-12-24, its cloth still falling: a page that was open then may ask for it)
+  assert.equal(named('manifest.').length, 1); assert.deepEqual(named('making.').sort(), [own, 'making.bb484d7de523afdc.json'].sort());
   for (const f of files) { const [, hash] = f.match(/\.([0-9a-f]{16})\./) || []; assert.equal(createHash('sha256').update(bytes(folder + f)).digest('hex').slice(0, 16), hash, f); }
-  const used = new Set([seat, making].flatMap((m) => [...Object.values(m.buffers), ...(m.storedPoses ? [m.storedPoses] : [])].map((b) => b.url)));
+  const used = new Set([seat, making, before].flatMap((m) => [...Object.values(m.buffers), ...(m.storedPoses ? [m.storedPoses] : [])].map((b) => b.url)));
   assert.deepEqual(files.filter((f) => f.endsWith('.gz')).sort(), [...used].sort());
   for (const m of [seat, making]) for (const b of [...Object.values(m.buffers), ...(m.storedPoses ? [m.storedPoses] : [])]) { const raw = bytes(folder + b.url); assert.equal(raw.length, b.compressedBytes); assert.equal(createHash('sha256').update(raw).digest('hex'), b.sha256); assert.equal(gunzipSync(raw).length, b.byteLength); }
   // the seat takes the place of the published one; the making is what a tour adds, after it has started
-  const weight = (name, m) => files.filter((f) => f.startsWith(name) || [...Object.values(m.buffers), ...(m.storedPoses ? [m.storedPoses] : [])].some((b) => b.url === f)).reduce((n, f) => n + bytes(folder + f).length, 0);
+  const weight = (name, m) => files.filter((f) => (f.startsWith(name) && (name !== 'making.' || f === own)) || [...Object.values(m.buffers), ...(m.storedPoses ? [m.storedPoses] : [])].some((b) => b.url === f)).reduce((n, f) => n + bytes(folder + f).length, 0);
   assert.ok(weight('manifest.', seat) < 0.4e6, `seat ${weight('manifest.', seat)}`); assert.ok(weight('making.', making) < 2.5e6, `making ${weight('making.', making)}`);
   assert.ok(seat.nodes.length + making.nodes.length <= 220);
 });
@@ -94,14 +95,20 @@ test('Stored poses: the shares of the keys always add up to one, and a key is me
   times.forEach((t, k) => { const s = keyShares(times, t); assert.ok(Math.abs(s.get(k) - 1) < 1e-9); });
 });
 
-test('The main sheet comes to rest without a whip: once most of it lies, no place of it is drawn out or snaps back', () => {
-  // the end that hangs over the pan, every 16 mm: how far two neighbours stand apart, and how fast a place goes
-  const across = 36, uv = Array.from({ length: 13 }, (_, j) => Array.from({ length: across }, (_, i) => [-280 + 16 * i, -40 + 16 * j])).flat(), m = mesh(uv.flat()), sheet = stored.bind('main', m), p = m.geometry.attributes.position.array, unit = description.unitsPerMillimetre;
-  const gap = (a, b) => Math.hypot(p[3 * a] - p[3 * b], p[3 * a + 1] - p[3 * b + 1], p[3 * a + 2] - p[3 * b + 2]) / unit; let last = null;
-  for (let t = 1.5; t <= sheet.duration; t += 0.02) {
-    sheet.set(t); let wide = 0, fast = 0;
-    uv.forEach((_, k) => { if ((k + 1) % across) wide = Math.max(wide, gap(k, k + 1)); if (k + across < uv.length) wide = Math.max(wide, gap(k, k + across)); if (last) fast = Math.max(fast, Math.hypot(p[3 * k] - last[3 * k], p[3 * k + 1] - last[3 * k + 1], p[3 * k + 2] - last[3 * k + 2]) / unit / 0.02); });
-    assert.ok(wide < 32, `drawn out to ${wide.toFixed(0)} mm from 16 at ${t.toFixed(2)} s`); assert.ok(fast < 900, `${fast.toFixed(0)} mm/s at ${t.toFixed(2)} s`); last = Float32Array.from(p);
+test('The cloth is laid on: from the top outwards it goes down once, slowly, and never comes up again, whips or flutters', () => {
+  // each piece every 24 mm over its own cloth: how far apart two neighbours stand, how fast a place goes, how far it ever rises again, and where it still moves near the end
+  const unit = description.unitsPerMillimetre, up = [0, 0.342, -0.94]; // (off the back of the mold)
+  for (const [name, [u0, u1], [v0, v1]] of [['main', [-270, 270], [-40, 900]], ['right', [180, 330], [120, 420]], ['left', [-330, -180], [120, 420]]]) {
+    const across = Math.floor((u1 - u0) / 24) + 1, down = Math.floor((v1 - v0) / 24) + 1, uv = Array.from({ length: across * down }, (_, k) => [u0 + 24 * (k % across), v0 + 24 * Math.floor(k / across)]), m = mesh(uv.flat()), sheet = stored.bind(name, m), p = m.geometry.attributes.position.array;
+    const gap = (a, b) => Math.hypot(p[3 * a] - p[3 * b], p[3 * a + 1] - p[3 * b + 1], p[3 * a + 2] - p[3 * b + 2]) / unit, height = (k) => (p[3 * k] * up[0] + p[3 * k + 1] * up[1] + p[3 * k + 2] * up[2]) / unit; let last = null; const least = uv.map(() => 1e9);
+    sheet.set(sheet.duration); const pairs = uv.flatMap((_, k) => [...((k + 1) % across ? [[k, k + 1]] : []), ...(k + across < uv.length ? [[k, k + across]] : [])]).filter(([a, b]) => gap(a, b) < 28); // (a side is more than one piece: not from one to the other)
+    let wide = 0, fast = 0, rises = 0;
+    for (let t = 0; t <= sheet.duration + 0.019; t += 0.02) {
+      sheet.set(t);
+      uv.forEach((_, k) => { if (last) fast = Math.max(fast, Math.hypot(p[3 * k] - last[3 * k], p[3 * k + 1] - last[3 * k + 1], p[3 * k + 2] - last[3 * k + 2]) / unit / 0.02); const h = height(k); rises = Math.max(rises, h - least[k]); least[k] = Math.min(least[k], h); });
+      for (const [a, b] of pairs) wide = Math.max(wide, gap(a, b)); last = Float32Array.from(p);
+    }
+    assert.ok(wide < 40, `${name}: drawn out to ${wide.toFixed(0)} mm from 24`); assert.ok(fast < 420, `${name}: ${fast.toFixed(0)} mm/s`); assert.ok(rises < 6, `${name}: rises again by ${rises.toFixed(1)} mm`);
   }
 });
 

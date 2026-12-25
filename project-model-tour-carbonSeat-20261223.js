@@ -65,8 +65,8 @@ const JOIN = Object.freeze({
   cloth: { ...view(24, 38), points: FALLING, fit: [], margin: 1.04, lens: 16 },
   brush: { ...view(20, 40), aim: at(-10, -225, 612), span: mm(700, 455), phoneSpan: mm(560, 540), lens: 18 },
   round: { ...view(100, 34), points: box(285, [-430, 430], [70, 700]), fit: [], margin: 1.04, lens: 16 },
-  // (from behind the pan, the side its bottom looks to while the mold lies on its face: only from there are pan and patch seen whole)
-  pan: { ...view(164, 30), aim: placed([14, -118, 14], PLACE.stand).map((v, i) => (v - (i === 2 ? 32 : 0)) * MM), span: mm(720, 488), phoneSpan: mm(450, 575), lens: 18 },
+  // (from behind the pan: from there the whole ply and the patch on it are seen)
+  laying: { ...view(150, 35), points: [...box(285, [-430, 430], [70, 800])], fit: [], margin: 1.02, lens: 16 },
   plies: { ...view(112, 34), points: [...box(300, [-440, 440], [70, 780])], fit: [], margin: 1.04, lens: 16 },
   bag: { ...view(20, 38), points: BAGGED, fit: [], margin: 1.03, lens: 16 },
   demold: { ...view(26, 26), points: LIFTED, fit: [], margin: 1.03, lens: 16 },
@@ -139,10 +139,10 @@ const CLOTH = {
   id: 'cloth', eyebrow: 'Cloth',
   title: text('Twill cloth', `${MADE}[1].value`),
   line: text('Twill cloth was draped over the back of the mold in separate pieces, left long past every edge.', `${MADE}[1].value`),
-  leader: null, duration: 10.5, travel: [0, CUT], caption: [0.8, 9.6], hold: 9.0,
-  camera: { ...JOIN.stand, path: [{ t: CUT, ...JOIN.stand }, { t: 1.0, ...JOIN.cloth }, { t: 2.0, ...JOIN.cloth }, { t: 3.4, ...JOIN.cloth, points: SHEETED }, { t: 4.4, ...JOIN.cloth, points: SHEETED }, { t: 7.0, ...JOIN.stand, ...view(23, 38), margin: 1.01 }, { t: 10.5, ...JOIN.stand, ...view(22, 38), margin: 1.01 }] },
-  pose: [], lines: [], light: { roll: [[0, 20], [10.4, -30]], environment: [[0, 1], [0.6, 1.25], [9.6, 1.25], [10.4, 1]] },
-  channels: run(10.5, { sides: [[0, 0], [0.5, 0], [1.2, 1], [4.4, 1 + FALL.sides, 'steady']], main: [[0, 0], [3.3, 0], [4.1, 1], [8.0, 1 + FALL.main, 'steady']] }),
+  leader: null, duration: 9.6, travel: [0, CUT], caption: [0.8, 8.8], hold: 8.4,
+  camera: { ...JOIN.stand, path: [{ t: CUT, ...JOIN.stand }, { t: 1.0, ...JOIN.cloth }, { t: 2.0, ...JOIN.cloth }, { t: 3.4, ...JOIN.cloth, points: SHEETED }, { t: 4.4, ...JOIN.cloth, points: SHEETED }, { t: 7.0, ...JOIN.stand, ...view(23, 38), margin: 1.01 }, { t: 9.6, ...JOIN.stand, ...view(22, 38), margin: 1.01 }] },
+  pose: [], lines: [], light: { roll: [[0, 20], [9.5, -30]], environment: [[0, 1], [0.6, 1.25], [8.8, 1.25], [9.5, 1]] },
+  channels: run(9.6, { sides: [[0, 0], [0.5, 0], [1.2, 1, 'steady'], [3.6, 1 + FALL.sides, 'steady']], main: [[0, 0], [3.2, 0], [3.9, 1, 'steady'], [7.9, 1 + FALL.main, 'steady']] }),
 };
 
 const T1 = 0.2, BRUSHED = 5.0;
@@ -158,15 +158,15 @@ const RESIN = {
 
 // Patch 1, plies 2 and 3, patch 2, plies 4 and 5, ... patch 10, ply 20: the first slowly, by the brush, the rest faster and faster. The camera stays behind the pan until
 // the last patch is there and then goes back round the work, on the bag's side of it at the end.
-const L0 = 0.9, L1 = L0 + PLIES.end, LAID = +(L1 + 0.9).toFixed(1);
+const L0 = 1.3, L1 = L0 + PLIES.end, LAID = +(L1 + 1.0).toFixed(1);
 const LAYUP = {
   id: 'layup', eyebrow: 'Layup',
   title: text('20 plies of 3K, 200\u00a0g/m² twill carbon cloth', 'caseStudySupplements.carbonSeat.sections[0].items[1].value'),
   line: text('Reinforcement patches cut from offcuts of the cloth were laid where the driver sits, about one every other ply.', `${MADE}[3].value`),
   // (narrow stages have room for three rows: the one sentence over the title and the line, short enough to stay whole at 368 px, where the caption is lowest)
   phoneTitle: text('Patches cut from offcuts', `${MADE}[3].value`), phoneLine: text('Laid where the driver sits, about one every other ply.', `${MADE}[3].value`),
-  leader: null, duration: LAID, travel: [0, CUT], caption: [0.9, LAID - 0.9], hold: L0 + 1.7,
-  camera: { ...JOIN.pan, path: [{ t: CUT, ...JOIN.round }, { t: 1.6, ...JOIN.pan }, { t: L0 + PLIES.patches[9].start, ...JOIN.pan, ...view(158, 32) }, { t: LAID, ...JOIN.plies }] },
+  leader: null, duration: LAID, travel: [0, CUT], caption: [0.9, LAID - 0.9], hold: L0 + PLIES.patches[0].wets - 0.02,
+  camera: { ...JOIN.laying, path: [{ t: CUT, ...JOIN.round }, { t: 1.5, ...JOIN.laying }, { t: L0 + PLIES.patches[0].covered, ...JOIN.laying }, { t: LAID, ...JOIN.plies }] },
   pose: [], lines: [], light: { roll: [[0, 0], [2, 24], [LAID, 30]] }, overlays: [{ ...TOP_EDGE, out: [LAID - 0.3, LAID - 0.1] }],
   channels: run(LAID, { lay: [[0, 0], [L0, 0], [L1, PLIES.end, 'steady']] }),
 };
@@ -213,8 +213,8 @@ const TRIM = {
 
 const STATUS = {
   id: 'status', eyebrow: 'Status',
-  title: text('Complete', `${PAGE}.summary[2][1]`),
-  line: text('Load and driver-fit results are not reported.', `${PAGE}.summary[2][1]`),
+  title: text('Ready to implement on Mk.8', `${PAGE}.summary[2][1]`),
+  line: text('The shell is cured, demolded, and trimmed.', `${PAGE}.chapters[3].paragraphs[1]`),
   leader: null, duration: 8.5, travel: [0, CUT], caption: [1.4, 7.0], hold: 3.4,
   camera: { ...JOIN.status, path: [{ t: CUT, ...JOIN.trim, ...view(40, 32) }, { t: 1.3, ...view(58, 28), points: [...box(276, [-430, 430], [40, 660])], fit: [], margin: 1.06, lens: 15 }, { t: 2.8, ...JOIN.status, ...view(58, 32) }, { t: 5.2, ...JOIN.status, ...view(48, 30) }] },
   returnHome: [5.2, 7.6],

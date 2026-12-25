@@ -46,7 +46,7 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
   };
   const toEnd = (page) => page.evaluate(() => { const box = document.querySelector(".next-section").getBoundingClientRect(); scrollTo({ top: box.top + scrollY - 130, behavior: "instant" }); });
   try {
-    for (const [size, url, next] of [[1486, "case-study.html?project=ftc", "steering"], [390, "project-3d.html?project=ansysCfd", "pool"], [1486, "case-study.html?project=materialTest", "aura"], [390, "case-study.html?project=telecaster", "education"], [1486, "case-study.html?project=brakeSim", "jacket"]]) {
+    for (const [size, url, next] of [[1486, "case-study.html?project=ftc", "steering"], [390, "project-3d.html?project=ansysCfd", "steering"], [1486, "case-study.html?project=seat", "lineFollower"], [390, "case-study.html?project=lineFollower", "pool"], [1486, "case-study.html?project=materialTest", "aura"], [390, "case-study.html?project=telecaster", "education"], [1486, "case-study.html?project=brakeSim", "jacket"]]) {
       await t.test(`${url} at ${size}: the ${next} cover arrives late, at its drawn size, and is part of the link`, async () => {
         const { ctx, page, errors, requests } = await open(size, url);
         await page.waitForTimeout(800);
@@ -104,11 +104,30 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
       await ctx.close();
     });
     await t.test("a next cover that cannot load leaves the name and one plain link", async () => {
-      const { ctx, page } = await open(1486, "case-study.html?project=ansysCfd");
+      const { ctx, page } = await open(1486, "case-study.html?project=lineFollower");
       await ctx.route(/pool-wide-/, (route) => route.abort());
       await toEnd(page); await page.waitForFunction(() => !document.querySelector(".next-cover"), null, { timeout: 15000 });
       assert.equal(await page.evaluate(() => document.querySelector(".next-link").innerText.replace(/\s+/g, " ").trim().toLowerCase()), "next case / 12 pool sniper.");
       await ctx.close();
+    });
+    // Off the homepage since 2026-12-24 (owner), still open by its address: its page works without a place in the list.
+    await t.test("the CFD page has no number, and its links lead to the first project and to the project list", async () => {
+      for (const [size, url] of [[1486, "case-study.html?project=ansysCfd"], [390, "case-study.html?project=ansysCfd"], [1486, "project-3d.html?project=ansysCfd"], [390, "project-3d.html?project=ansysCfd"]]) {
+        const { ctx, page, errors } = await open(size, url);
+        const s = await page.evaluate(() => {
+          const kicker = document.querySelector(".hero-kicker"), label = kicker.querySelector("span"), box = (e) => e.getBoundingClientRect();
+          return { words: kicker.innerText.replace(/\s+/g, " ").trim().toLowerCase(), indent: box(label).left - box(document.querySelector("h1")).left, title: document.title, chapters: document.querySelectorAll(".chapter").length, body: document.body.innerText,
+            next: document.querySelector(".next-link").innerText.replace(/\s+/g, " ").trim().toLowerCase(), back: document.querySelector(".nav-back").getAttribute("href"), over: document.documentElement.scrollWidth - innerWidth };
+        });
+        assert.equal(s.words, "ansys fluent / pyfluent automation"); assert.ok(Math.abs(s.indent) < 3, `no gap where the number was: ${s.indent}`);
+        assert.doesNotMatch(s.body, /case \d+ \/|undefined/i); assert.match(s.title, /^Agent-based CFD/); assert.ok(s.chapters >= 3);
+        assert.equal(s.next, "next case / 01 mk.8 steering."); assert.equal(s.back, "index.html#work"); assert.ok(s.over <= 0, `${url} ${size}: ${s.over}`);
+        await page.click(".nav-back"); await page.waitForURL("**/index.html#work", { timeout: 15000 });
+        assert.equal(await page.evaluate(() => document.querySelectorAll('a[href*="ansysCfd"], #project-ansysCfd').length), 0, "nothing on the homepage leads to it");
+        assert.deepEqual(errors, []); await ctx.close();
+      }
+      const { ctx, page } = await open(1486, "case-study.html?project=lineFollower");
+      assert.match(await page.evaluate(() => document.querySelector(".hero-kicker").innerText), /case 11 \/ 16/i); await ctx.close();
     });
     for (const [size, url] of [[1486, "case-study.html?project=brakeSim&story=classic"], [390, "project-3d.html?project=aura&story=classic"], [1486, "case-study.html?project=steering&story=classic"]]) {
       await t.test(`${url} at ${size}: the hint is there before the first stage only`, async () => {

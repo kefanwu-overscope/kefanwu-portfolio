@@ -1,5 +1,5 @@
 // Homepage catalogue pins (site refresh batch 1, refresh-20261120; plan B2):
-// card order, hanging case numbers 01-17 (jA/Cket joined as 04 on 2026-12-24), the inked-figure allowlist (real measured, built,
+// card order, hanging case numbers 01-16 (on 2026-12-24 jA/Cket joined as 04, the CFD project left and LineFollower went before Pool Sniper), the inked-figure allowlist (real measured, built,
 // calculated or design-review results only; targets stay in body weight), Javelin's status tag,
 // the filter counts, and the first-screen and catalogue apparatus that replaced the old notes.
 // Run: node --test tools/room-tests/home-catalogue.test.mjs (no browser).
@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
-const ORDER = ['steering', 'vineRobot', 'brakeSim', 'jacket', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat', 'seat', 'ansysCfd', 'pool', 'lineFollower', 'formlabs', 'telecaster', 'education', 'ftc'];
+const ORDER = ['steering', 'vineRobot', 'brakeSim', 'jacket', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat', 'seat', 'lineFollower', 'pool', 'formlabs', 'telecaster', 'education', 'ftc'];
 // Each inked figure is checked against the project's verification basis (case-study-data.js):
 // steering 0.9 kg bearing-cage mass (built revision), brakeSim -23 % mass and -19 % inertia (design
 // review), jacket 17 °C drop at the cold heatsink (measured: an infrared thermometer on its surface, not the air),
@@ -20,7 +20,7 @@ const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/
 const cards = [...html.matchAll(/<article class="project-card"[^>]*data-category="([^"]+)"[^>]*data-project="([^"]+)">([\s\S]*?)<\/article>/g)]
   .map(([, cat, key, body]) => ({ key, cat: cat.split(/\s+/), body }));
 
-test('17 cards in the project order, each with its hanging case number', () => {
+test('16 cards in the project order, each with its hanging case number', () => {
   assert.deepEqual(cards.map((c) => c.key), ORDER);
   cards.forEach((c, i) => {
     const no = c.body.match(/<span class="card-no" aria-hidden="true">(\d+)<\/span>/);
@@ -46,15 +46,14 @@ test('Inked figures are only the allowlisted real results; no target is inked', 
   }
 });
 
-test('Javelin carries its In progress tag; the CFD workflow download is a text link in the meta line', () => {
+test('Javelin carries its In progress tag; the CFD project is nowhere on the homepage (owner, 2026-12-24)', () => {
   const jav = cards.find((c) => c.key === 'javelin').body;
   assert.match(jav, /<p class="project-status"><span class="kw-tag">In progress<\/span><\/p>/);
   // guides-20261222: in the sentence's own grid row, or a neighbour's longer sentence pushes the two apart
   assert.match(jav, /<div class="project-result">\s*<p class="project-sub">[\s\S]*?<\/p>\s*<p class="project-status">[\s\S]*?<\/p>\s*<\/div>/);
   assert.match(strip(jav.match(/<p class="project-sub">([\s\S]*?)<\/p>/)[1]), /300 km\/h target/, 'the target stays in the body text');
-  const cfd = cards.find((c) => c.key === 'ansysCfd').body;
-  assert.match(cfd, /<p class="project-meta">[\s\S]*?<a class="project-download-text" href="assets\/claude_ansys_cfd\.zip" download>Workflow \(\.zip\)<\/a><\/span><\/p>/);
-  assert.doesNotMatch(cfd, /project-download--icon|title-row/);
+  assert.doesNotMatch(html, /ansysCfd|Agent-based|claude_ansys_cfd|PyFluent/);
+  assert.doesNotMatch(readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8'), /ansysCfd/);
 });
 
 test('Filter tabs show the number of cards carrying each tag', () => {
@@ -65,10 +64,10 @@ test('Filter tabs show the number of cards carrying each tag', () => {
   for (const [, f, , n] of tabs) assert.equal(+n, f === 'all' ? cards.length : tally[f], `${f} count`);
 });
 
-test('The studio closes the grid after project 17 without being a project (polish-20261222; one cell wide since jacket-20261224)', () => {
+test('The studio closes the grid after project 16 without being a project (polish-20261222; two cells wide again since notes-20261225)', () => {
   const from = html.indexOf('id="project-cards"'), end = html.indexOf('</section>', from);
   const at = html.indexOf('<a class="studio-tile" href="experience.html">');
-  assert.ok(at > html.indexOf('data-project="ftc"') && at < end, 'after the 17th card, inside the grid');
+  assert.ok(at > html.indexOf('data-project="ftc"') && at < end, 'after the 16th card, inside the grid');
   assert.equal(html.match(/class="studio-tile"/g).length, 1);
   const tile = html.slice(at, html.indexOf('</a>', at));
   assert.doesNotMatch(tile, /project-card|data-project|data-category|card-no|project-body|<p[ >]/, 'no number, no count, no search text, no note');
@@ -77,11 +76,11 @@ test('The studio closes the grid after project 17 without being a project (polis
   // its own section stays in the page for a filter, a search and the phones' rows; the style sheet and script.js show one of the two
   assert.match(html, /<section id="studio" class="studio-entry section-shell" aria-labelledby="studio-entry-title">/);
   const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8'), js = readFileSync(new URL('../../script.js', import.meta.url), 'utf8');
-  assert.match(css, /\.white-home \.studio-tile \{ display: none; \}\r?\n@media \(min-width: 601px\) \{\r?\n  \.white-home \.studio-entry:not\(\.is-shown\) \{ display: none; \}/);
-  // 17 cards leave one cell in three columns and in two; the tile takes the last column and lines up with the card beside it
-  assert.match(css, /\n  \.white-home \.studio-tile \{\r?\n    display: grid; grid-column: -2 \/ -1; grid-row: span 4; grid-template-rows: subgrid;/);
+  assert.match(css, /\.white-home \.studio-tile \{ display: none; \}\r?\n@media \(min-width: 1001px\) \{\r?\n  \.white-home \.studio-entry:not\(\.is-shown\) \{ display: none; \}/);
+  // 16 cards leave two cells in three columns and none in two; the tile takes both and is as tall as the card beside it
+  assert.match(css, /\n  \.white-home \.studio-tile \{\r?\n    display: grid; grid-column: 2 \/ -1; grid-row: span 4; grid-template: /);
   assert.match(js, /studioTile\?\.classList\.toggle\("is-hidden", narrowed\);\s+studioSection\?\.classList\.toggle\("is-shown", narrowed\);/);
-  assert.match(js, /const besideCards = window\.matchMedia\("\(min-width: 601px\)"\);/, 'the same width as the style sheet');
+  assert.match(js, /const besideCards = window\.matchMedia\("\(min-width: 1001px\)"\);/, 'the same width as the style sheet');
 });
 
 test('Phone rows: every card has its own crop, and its cover asks for the size it is drawn at (polish-20261222)', () => {
@@ -196,7 +195,7 @@ test('First screen: imprint under the name, projects first, no bottom row', () =
   const hero = html.slice(html.indexOf('<section class="hero cinematic-hero"'), html.indexOf('<section id="work"'));
   assert.ok(hero.indexOf('id="hero-title"') < hero.indexOf('class="hero-imprint"'), 'imprint after the name');
   assert.match(hero, /<strong>Leading 30<br class="imprint-turn"> mechanical engineers<\/strong><span><span class="nowrap">Mechanical Lead<\/span>&nbsp;· <span class="nowrap">Olin Electric Motorsports<\/span><\/span>/);
-  assert.match(hero, /<a class="button primary hero-projects" href="#project-directory">See the 17 projects/);
+  assert.match(hero, /<a class="button primary hero-projects" href="#project-directory">See the 16 projects/);
   assert.match(hero, /<a class="button secondary studio-secondary" href="experience\.html">Enter the 3D Studio/);
   assert.doesNotMatch(hero, /hero-baseline|hero-scroll|hero-location|FROM THE WORKSHOP|Explore the work/);
   assert.doesNotMatch(html, /↗|class="kw-arrow[ "]|M3\.5 8\.5 8\.5 3\.5/, 'no north-east arrow mark, glyph or drawn (owner, 2026-11-25)');
@@ -214,7 +213,7 @@ test('Cache labels: the homepage requests each changed file with its release lab
   // guides-20261222: section openings, methods, card text, larger models (both sheets), the card end of a page transition;
   // assembly-20261223: steering's line drawing with its bearings and cross screws (card-drawing-20261027.js);
   // jacket-20261224: the seventeenth card, its drawing and the studio's one cell (home-20261120.css, script.js, card-drawing-20261027.js).
-  for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=home-20261224', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=tours-20261224',
+  for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=notes-20261225', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=notes-20261225',
     'card-drawing-20261027.js?v=home-20261224', 'exploded.js?v=motion-20261203']) {
     assert.ok(html.includes(ref), ref);
   }
@@ -227,7 +226,7 @@ test('Cache labels: the homepage requests each changed file with its release lab
 });
 
 // A file changed again by a later release asks by that release's label.
-test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224)', () => {
+test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224; notes-20261225)', () => {
   const pair = ['case-study.html', 'project-3d.html'], guides = {
     'home-20261120.css': ['index.html'], 'site-tokens-20261120.css': ['index.html', '404.html'], 'experience.css': ['experience.html'],
     'page-transitions-20261027.js': ['index.html', 'case-study.html', 'project-3d.html'],
@@ -241,9 +240,12 @@ test('Every page asks for each file a release changed by one label, the newest (
   const home = { ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'case-study-supplements.js', 'project-case-3d.js', 'project-model-tour-20261221.css'].map((f) => [f, pair])),
     'studio-inspector.js': ['project-3d.html'], 'home-20261120.css': ['index.html'], 'card-drawing-20261027.js': ['index.html'],
     'project-data.js': [...pair, 'experience.html'], 'experience-entry.js': ['experience.html'], 'experience.js': ['experience.html'], 'experience-exhibits.js': ['experience.html'] };
-  const newest = (file, label) => (file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
+  // The owner's notes on the live pages (notes-20261225): sixteen cards in a new order, the brake's black caliper and its scale from ambient, the scanner's two weeks, the propeller comparison, the carbon seat's cloth, layup and status.
+  const notes = { ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'project-case-3d.js'].map((f) => [f, pair])), 'home-20261120.css': ['index.html'], 'script.js': ['index.html'],
+    'studio-inspector.js': ['project-3d.html'], 'project-data.js': [...pair, 'experience.html'], 'experience-entry.js': ['experience.html'], 'experience.js': ['experience.html'], 'experience-exhibits.js': ['experience.html'] };
+  const newest = (file, label) => (file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
   const pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html'].map((f) => [f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')]));
-  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
     const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
     assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=${newest(file, label)}`] : [], `${page}: ${file}`);
   }

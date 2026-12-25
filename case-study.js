@@ -34,7 +34,8 @@
 
   // Header and footer exits name where the reader came from: the retained
   // studio inside its frame, otherwise this project's card on the homepage.
-  const homeURL = (name) => name ? `index.html#project-${encodeURIComponent(name)}` : 'index.html#work';
+  // A project without a case number has no card there: its page goes back to the list.
+  const homeURL = (name) => name && editorials[name].number ? `index.html#project-${encodeURIComponent(name)}` : 'index.html#work';
   function configureExits(name) {
     const back = document.querySelector('.site-header .nav-back');
     const footerBack = document.querySelector('.site-footer a');
@@ -61,7 +62,7 @@
   if (!has(editorials, key) || !has(projects, key)) {
     configureExits(null);
     document.title = 'Choose a case study — Kefan Wu';
-    const ordered = [...availableKeys].sort((a, b) => String(editorials[a].number).localeCompare(String(editorials[b].number)));
+    const ordered = [...availableKeys].sort((a, b) => (editorials[a].number || '99').localeCompare(editorials[b].number || '99'));
     root.innerHTML = `<div class="case-loading wrap">
       <p class="eyebrow">Kefan Wu / Engineering</p>
       <h1>Selected work.</h1>
@@ -216,7 +217,7 @@
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
   // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
-  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/brake-front-20261223/' };
+  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20261226/' };
   // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
   const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim'];
   const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
@@ -353,8 +354,9 @@
   // A short phone label keeps the three reading shortcuts on one row.
   const jumpLabel = (full, short) => linkText(`<span class="jump-label-full">${full}</span><span class="jump-label-short">${short}</span>`);
 
-  // The label breaks only after its slash.
-  const kicker = `<p class="hero-kicker eyebrow"><span class="case-number">Case ${escape(editorial.number)} / ${number(availableKeys.length)}</span><span>${escape(editorial.label).replaceAll(' ', '&nbsp;').replace('/&nbsp;', '/ ')}</span></p>`;
+  // The label breaks only after its slash. The number counts the homepage's projects; a page outside that list has none.
+  const caseNumber = editorial.number ? `<span class="case-number">Case ${escape(editorial.number)} / ${number(availableKeys.filter((name) => editorials[name].number).length)}</span>` : '';
+  const kicker = `<p class="hero-kicker eyebrow">${caseNumber}<span>${escape(editorial.label).replaceAll(' ', '&nbsp;').replace('/&nbsp;', '/ ')}</span></p>`;
   // In the three facts a number stays with its unit or noun, its pair, its range and its month ("18 s", "0.672 ± 0.063 N·m²",
   // "350–450°C", "under-15-second"), no line starts on a dash, and the last word keeps the one before it (if the two are
   // short enough for the narrowest column); a name ("Mk.7", "EL2") may end a line. Spans, so the text stays the stored one.

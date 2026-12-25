@@ -1,6 +1,6 @@
 """Builds the carbon seat's two packages into assets/studio-motion/carbon-seat-20261223/:
 
-  <Python with numpy and scipy> tools/carbon-seat-20261223/build.py            writes them (an existing file must be identical)
+  <Python with numpy and scipy> tools/carbon-seat-20261223/build.py            writes them (an existing file must be identical; older ones stay)
   ... build.py --check                                                          writes nothing; compares with the files in the tree
   ... build.py --out <folder>                                                   a trial copy somewhere else
 
@@ -80,7 +80,6 @@ def stored(pack, use):
     for name, (label, h) in PIECES.items():
         g = {k: P['%s_%s' % (name, k)] for k in ('low', 'step', 'size', 'times', 'steps', 'keys', 'outline', 'parts')}
         if name == 'film': g['keys'], g['steps'] = patches.lift(S, g['keys'], g['steps'])
-        if name == 'main': g['keys'], g['steps'] = poses.quiet(g['keys'], g['steps'], g['times'], int(g['size'][0]) + 2)
         at = [whole(k, 3) for k in g['keys']][0]; m = Mesh(); nu, nv = [int(x) for x in g['size']]; bag = name in ('film', 'under')
         sheet = Posed((g['keys'] * np.asarray(g['steps'])[:, None, None]).sum(0), g['low'], float(g['step']), nu, nv); out = name == 'film'                    # (this one shows its outside: seen from the back)
         for loop in np.split(g['outline'], np.cumsum(g['parts'])[:-1]):
@@ -108,8 +107,8 @@ def making():
     for k, (name, (m, *_)) in enumerate(fill.items()): m['uv'] = m['uv'] + [k, 0]; pack.node('Putty, ' + name, 'mould putty', pack.geometry(m, turns=254), [use(slot('Putty', [0.44, 0.365, 0.26], 0.82, dict(run=dict(count=len(fill), half=SMEAR, lengths=lengths, rims=rims)), doubleSide=True))])
     wet = dict(tow=TOW, cure=0); laid = use(slot('Carbon twill, laminate', CLOTH, 0.4, dict(twill=wet))); loose = use(slot('Carbon twill, loose threads', CLOTH, 0.4, dict(twill=dict(wet, fringe=FRINGE)), doubleSide=True)); edge = use(EDGE); ragged = use(slot('Raw edge', [0.012, 0.012, 0.013], 0.5))
     m = laminate(); pack.node('Laminate, untrimmed', 'laminate', pack.geometry(m, extra=True), [laid, edge, ragged, loose], visible=False)
-    down = laid_ply(); sheet = pack.geometry(down, extra=True); one = use(slot('Carbon twill, one wet layer', CLOTH, 0.4, dict(twill=dict(wet, fringe=FRINGE)), doubleSide=True))
-    for k in range(PLIES): pack.node('Laid layer %02d of %d' % (k + 1, PLIES), 'laid layers', sheet, [one], visible=False, position=-RELEASE * k * WALL / PLIES * UNITS)
+    down = laid_ply(); sheet = pack.geometry(down, extra=True); one = [use(slot(name, CLOTH, 0.4, dict(twill=dict(wet, fringe=FRINGE)), doubleSide=True)) for name in ('Carbon twill, one wet layer', 'Carbon twill, the next wet layer')]          # (in turn, so that a layer can come down dry on to one that is wet)
+    for k in range(PLIES): pack.node('Laid layer %02d of %d' % (k + 1, PLIES), 'laid layers', sheet, [one[k % 2]], visible=False, position=-RELEASE * k * WALL / PLIES * UNITS)
     dry, count = use(slot('Carbon twill, one patch', CLOTH, 0.5, dict(twill=dict(tow=TOW, dry=True, fringe=patches.FRAY)), doubleSide=True)), len(patches.PIECES)          # (the same pieces for the layup: dry, with their frayed sides; a tour wets each and lays the next ply over it)
     for j, ((after, *_), (_, laid_)) in enumerate(zip(patches.PIECES, patches.pieces(S, down))): pack.node('Laid patch %02d of %d' % (j + 1, count), 'laid patches', pack.geometry(laid_, extra=True), [dry], visible=False, position=-RELEASE * (after - 1) * WALL / PLIES * UNITS); pack.nodes[-1].update(after=after, order=j + 1)
     ways, made = moves.offcut_ways(), offcuts()
@@ -133,4 +132,5 @@ if __name__ == '__main__':
     for which in ('seat', 'making'): files, parts = package(which, out); made.update(files); print(which, {k.split('.')[0]: len(v) for k, v in files.items()}, parts, 'parts')
     if check: shutil.rmtree(out, ignore_errors=True)
     if check or out == there:
-        old = {f: open(os.path.join(there, f), 'rb').read() for f in os.listdir(there)}; same = old == made; print('%s: %d files, %d bytes' % ('the same as in the tree' if same else 'DIFFERENT from the tree', len(made), sum(map(len, made.values())))); sys.exit(not same)
+        # (the folder also keeps the making published on 2026-12-24, its cloth still falling: open pages may ask for it)
+        old = {f: open(os.path.join(there, f), 'rb').read() for f in made if os.path.exists(os.path.join(there, f))}; same = old == made; print('%s: %d files, %d bytes' % ('the same as in the tree' if same else 'DIFFERENT from the tree', len(made), sum(map(len, made.values())))); sys.exit(not same)

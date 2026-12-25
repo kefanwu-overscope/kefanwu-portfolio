@@ -55,16 +55,6 @@ def choose(x, times, most, close):
     return keep, worst
 
 
-def quiet(q, steps, times, row, start=1.4833, share=(12, 22)):
-    """The main sheet as it is packed. In the simulation, with the rest already lying still, the end that hangs over the pan swung out sideways, one corner after the other, drawn out to
-    eight times its length, and snapped back within a tenth of a second. From the key at `start` on, its net rows below share[0] go straight to where they come to rest, slower and
-    slower; those above share[1] keep what was worked out. The keys up to there and the resting one stay to the last bit."""
-    q, steps, T = np.asarray(q, float), np.asarray(steps, float), np.round(np.asarray(times, float), 4); nets = np.cumsum(q * steps[:, None, None], 0); a = int(np.argmin(np.abs(T - start)))
-    j = np.arange(nets.shape[1]) // row; m = np.clip((share[1] - j) / (share[1] - share[0]), 0, 1); m = (m * m * (3 - 2 * m))[:, None]
-    for k in range(a + 1, len(T) - 1): s = 1 - (1 - (T[k] - T[a]) / (T[-1] - T[a])) ** 3; nets[k] = m * (nets[a] + s * (nets[-1] - nets[a])) + (1 - m) * nets[k]
-    return pack(nets)[:2]
-
-
 def pack(nets, coarse=COARSE):
     """Whole numbers: each key as its difference from the one before as read back. -> (keys x points x 3 integers, step of each key, nets as read back)"""
     n = len(nets); steps = [coarse] * (n - 1) + [FINE]; before = np.zeros_like(nets[0]); q, back = [], []

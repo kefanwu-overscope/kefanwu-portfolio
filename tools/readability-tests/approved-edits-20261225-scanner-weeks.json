@@ -1,0 +1,72 @@
+{
+ "status": "owner correction of 2026-12-24: the LiDAR scanner was built in two weeks, not one (\"lidar是2周不是1周\").",
+ "date": "2026-12-25",
+ "why": "One fact, corrected wherever the scanner's page and card say it. The archive (detailParagraphs) held it once: that one word changed there too, because the owner corrected the fact; the rest of the archive is as it was.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "scanner",
+    "summary"
+   ],
+   "from": "Co-built a one-week LiDAR scanner, replacing a less accurate pan/tilt concept with Cartesian gantry motion. Calibrated TFmini-S readings at 14 distances, selected its stable range, and reduced electrical noise. The integrated system captured 2,206 readings over 140 × 165 mm; distance-calibration error was below roughly 3% in the stable range.",
+   "value": "Co-built a two-week LiDAR scanner, replacing a less accurate pan/tilt concept with Cartesian gantry motion. Calibrated TFmini-S readings at 14 distances, selected its stable range, and reduced electrical noise. The integrated system captured 2,206 readings over 140 × 165 mm; distance-calibration error was below roughly 3% in the stable range."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "description"
+   ],
+   "from": "A one-week scanner build revised from servo scanning to a Cartesian gantry, then checked through calibration and a 2,206-point scan.",
+   "value": "A two-week scanner build revised from servo scanning to a Cartesian gantry, then checked through calibration and a 2,206-point scan."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "engineering",
+    "constraints",
+    0
+   ],
+   "from": "One-week build using TFmini-S LiDAR, available motors, and an Arduino Nano ESP32.",
+   "value": "Two-week build using TFmini-S LiDAR, available motors, and an Arduino Nano ESP32."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "summary",
+    2,
+    1
+   ],
+   "from": "Built and demonstrated end to end in one week; full point-cloud accuracy has not been independently checked.",
+   "value": "Built and demonstrated end to end in two weeks; full point-cloud accuracy has not been independently checked."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "chapters",
+    0,
+    "paragraphs",
+    0
+   ],
+   "from": "The one-week build replaced a servo pan/tilt concept with a Cartesian gantry, giving each distance reading a controlled raster coordinate. On the first test day the servo pan/tilt proved less accurate than expected, with angular error above 10°.",
+   "value": "The two-week build replaced a servo pan/tilt concept with a Cartesian gantry, giving each distance reading a controlled raster coordinate. On the first test day the servo pan/tilt proved less accurate than expected, with angular error above 10°."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "chapters",
+    0,
+    "detailParagraphs",
+    0
+   ],
+   "archive": true,
+   "from": "The scanner needed a known location for every distance reading. During the one-week build, we replaced a less accurate servo pan/tilt concept with a Cartesian gantry for controlled raster coordinates.",
+   "value": "The scanner needed a known location for every distance reading. During the two-week build, we replaced a less accurate servo pan/tilt concept with a Cartesian gantry for controlled raster coordinates."
+  }
+ ]
+}

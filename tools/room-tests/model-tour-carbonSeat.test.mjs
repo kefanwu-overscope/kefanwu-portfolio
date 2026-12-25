@@ -103,7 +103,7 @@ test('Every word on the stage is the page\'s own, from the field it names', () =
 test('It says no more than is recorded: no sanding, pump, pressure, time, temperature, angle, load, mass or fit; no number, size or thickness for the patches, and nothing of the first seat', () => {
   const said = stageStrings(TOUR).map(({ text }) => text).join(' | '), made = roots.caseStudySupplements.carbonSeat.sections[1].items.map(({ label, value }) => `${label} ${value}`).join(' | ');
   for (const text of [said, made]) { assert(!/\b(sand(ed|ing)?|pump|gauge|pressure|kpa|psi|bar|hours?|minutes?|°|degrees?|oven|post-?cure|weigh|grams|kg|lb|strength|stiff(ness)?|aluminum|Mk\.7|flawless|perfect)\b/i.test(text), text); assert(!/\b(ten|10) (local |reinforcement )?patches|\bmm\b|thicker/i.test(text), text); assert(!/[↗↖↘↙一-鿿]/.test(text)); }
-  assert.match(beatOf('status').line.text, /^Load and driver-fit results are not reported\.$/);
+  assert.equal(beatOf('status').title.text, 'Ready to implement on Mk.8'); assert.match(beatOf('status').line.text, /^The shell is cured, demolded, and trimmed\.$/);
   assert.match(roots.caseStudyData.carbonSeat.recordNote, /schematic/); assert.match(roots.caseStudyData.carbonSeat.chapters[2].paragraphs[1], /the patches between them are schematic in number, size, and place\.$/);
   const source = ['project-model-tour-carbonSeat-20261223.js', 'project-model-tour-carbonSeat-rig-20261223.js', 'project-model-tour-package-20261223.js'].map(read).join('\n');
   assert(!/[A-Z]:[\\/]|Users[\\/]|drive\.google/i.test(source), 'no private path');
@@ -148,9 +148,9 @@ test('One making step after another, each once: blocks, filling, side pieces, ma
   let front = Infinity; for (let clock = 0.01; clock <= BRUSH.end; clock += 0.01) { const now = brushAt(clock).front; assert(now <= front + 1e-9, `the wet runs back at ${clock}`); front = now; }
   // From one row to the next its handle passes through upright: from picture to picture (a thirtieth of a second) it never swings over in one.
   for (let clock = BRUSH.enter; clock < BRUSH.done; clock += 1 / 30) { const [a, b] = [brushAt(clock), brushAt(clock + 1 / 30)]; assert(Math.abs(a.side - b.side) < 0.6, `the brush swings over at ${clock.toFixed(2)}`); }
-  // Layers 2 to 20 and the ten patches between them: every one is seen coming and all are down at the end (their order and pace: carbon-patches.test.mjs).
+  // Layers 2 to 20 and the one patch shown between two of them: every one is seen coming and all are down at the end (their order and pace: carbon-patches.test.mjs).
   const laying = beatOf('layup'), came = new Set(); for (let t = laying.start; t < laying.end; t += 0.02) for (const name of onStage(t, 0.9)) if (/^Laid/.test(name)) came.add(name);
-  assert.deepEqual([...came].sort(), parts.filter(({ name }) => /^Laid/.test(name)).map(({ name }) => name).sort()); assert.equal(came.size, 30);
+  assert.deepEqual([...came].sort(), parts.filter(({ name }) => /^Laid layer|^Laid patch 02/.test(name)).map(({ name }) => name).sort()); assert.equal(came.size, 21);
   assert(Math.abs(channelsAt(laying.end - 0.01).lay - LAYUP.end) < 1e-9); assert.deepEqual(onStage(laying.end - 0.01).filter((name) => /^Laid/.test(name)), Array.from({ length: 20 }, (unused, k) => `Laid layer ${String(k + 1).padStart(2, '0')} of 20`));
   // A part that has not begun is away: shown at no strength it would still cast its shadow.
   assert.equal(layupAt(0).plies(2).shown, 0); const faint = (t) => { const pose = poseAt(t); return parts.filter((part) => { const place = part.from === 'tour' || part.spec?.shadow === false ? null : placeOf(pose, part); return place && (place.opacity ?? 1) < 1e-6; }).map(({ name }) => name); };

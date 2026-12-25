@@ -19,7 +19,7 @@ test('The files are what the generator makes, and every check on their bytes hol
   execFileSync(process.execPath, [fileURLToPath(at(`${TOOL}build.mjs`)), '--check'], { encoding: 'utf8' });
   assert.deepEqual(report.failures, []);
   for (const f of [`assets/studio-motion/${PACKAGE}`, `assets/model-tour/brake-front-20261223/${FILE}`, `assets/model-tour/brake-front-20261223/${GRINDER_FILE}`]) assert.ok(existsSync(at(f)), f);
-  assert.equal(readdirSync(at('assets/model-tour/brake-front-20261223')).length, 2); assert.equal(readdirSync(at('assets/studio-motion/brake-front-20261223')).length, 4);
+  assert.equal(readdirSync(at('assets/model-tour/brake-front-20261223')).length, 2); assert.equal(readdirSync(at('assets/studio-motion/brake-front-20261223')).length, 5);
 });
 
 test('29 parts in groups that move on their own, under the weight and the count asked for', () => {

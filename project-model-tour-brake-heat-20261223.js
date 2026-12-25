@@ -23,6 +23,8 @@ function column(pairs, fine) {
   return Object.freeze({ x, y, at, before, mean: (a, b) => (b - a > 1e-6 ? (under(b) - under(a)) / (b - a) : at((a + b) / 2)), under });
 }
 export const RUN = Object.freeze({ rotor: column(ROTOR, 10) }), END = RUN.rotor.x.at(-1);
+// The model's air, deg C: every run starts from it (296.15 K in the model, the first value of the curve), and so do the colour scale and the curve's axis.
+export const AMBIENT = RUN.rotor.y[0];
 const DRIVE = column(SPEED, 100), driven = (s) => { const lap = Math.min(LAPS - 1, Math.floor(s / LAP)); return lap * DRIVE.under(LAP) + DRIVE.under(s - lap * LAP); };
 // The car's speed, m/s: every lap is driven alike.
 export const speedAt = (s) => DRIVE.at(s >= END ? LAP : ((s % LAP) + LAP) % LAP);
@@ -86,7 +88,7 @@ export function pressing(windows) {
 
 // ---- one scale for both beats ----
 // The colour of a temperature: cool steel blue, pale where the disc comes near its working range, rose in it, crimson and plum above. A scale laid on the metal, not the colour hot iron has.
-export const HEAT = Object.freeze({ range: [0, 800], ramp: ['#5f8fbf', '#7fa6cb', '#a3c0d6', '#cbd6d9', '#e6d7d2', '#e6b1a9', '#da7b7a', '#c54c60', '#a9325a', '#8c2656', '#702155', '#581e52', '#47204f'] });
+export const HEAT = Object.freeze({ range: [AMBIENT, 800], ramp: ['#5f8fbf', '#7fa6cb', '#a3c0d6', '#cbd6d9', '#e6d7d2', '#e6b1a9', '#da7b7a', '#c54c60', '#a9325a', '#8c2656', '#702155', '#581e52', '#47204f'] });
 // How light each of the disc's finishes stands under the page's light (0 to 1): its colour keeps that light and shade.
 const METAL = Object.freeze({ 'Ground cast iron, outboard face': 0.74, 'Ground cast iron, inboard face': 0.74, 'Waterjet-cut edge': 0.5, 'Cut hole wall': 0.5 });
 // The toolkit lays a colour on a part as on paper; here it is laid on the metal: darker where the metal is, up to white where it shines.
@@ -174,7 +176,7 @@ export function heatBeats({ text, at, mm, view, light, channels, pageLight, join
 }
 
 // ---- the drawing: two kinds of its own beside the toolkit's ----
-//   kind: 'heat'  the one scale, 0 to 800, its needle at the rotor's own colour (beat.tints[0])
+//   kind: 'heat'  the one scale, from the ambient temperature to 800, its needle at the rotor's own colour (beat.tints[0])
 //   kind: 'live'  speed over temperature, one time axis, drawn as far as the run has gone
 const words = (value) => (value && typeof value === 'object' ? value.text : value) || '';
 const SCALE = 156, BROAD = 0.89; // (the scale's width on a narrow stage, px; the brake's width for its height as these beats see it)
@@ -243,12 +245,12 @@ function heatDirector(base, context) {
     const f = drawnAt(item.draw, t, still) * leftAt(item.out, t), { group, node } = own; fade(group, f);
     if (!(f > 0)) return;
     if (!bar) { const canvas = document.createElement('canvas'), n = 200, pen = (canvas.width = n, canvas.height = 1, canvas.getContext('2d', { willReadFrequently: true })), row = pen.createImageData(n, 1); for (let i = 0; i < n; i++) { rampColour(HEAT.ramp, [0, 1], i / (n - 1)).forEach((v, c) => { row.data[4 * i + c] = Math.round(v * 255); }); row.data[4 * i + 3] = 255; } pen.putImageData(row, 0, 0); bar = canvas.toDataURL('image/png'); }
-    const { x, y } = context.panelOf(beat)?.scale || context.legendPlace(narrow, beat), W = narrow ? SCALE : 190, top = y + 8, at = (value) => x + W * value / HEAT.range[1], { value, colour } = tintAt(beat.tints[0], t, still), label = { class: 'tour-legend-label' };
+    const { x, y } = context.panelOf(beat)?.scale || context.legendPlace(narrow, beat), W = narrow ? SCALE : 190, top = y + 8, at = (value) => x + W * (value - HEAT.range[0]) / (HEAT.range[1] - HEAT.range[0]), { value, colour } = tintAt(beat.tints[0], t, still), label = { class: 'tour-legend-label' };
     set(letter(node('title', 'text', { class: 'tour-legend-label' }), words(item.label)), { x, y });
     set(node('bar', 'image', { preserveAspectRatio: 'none', href: bar }), { x, y: top, width: W, height: 8 }); set(node('edge', 'rect', { class: 'tour-legend-bar', fill: 'none' }), { x, y: top, width: W, height: 8 });
     const [a, b] = item.band.map(at); set(node('band', 'path', { fill: 'none', stroke: '#111316', 'stroke-width': 1.4 }), { d: `M${a.toFixed(1)} ${top + 11}v3H${b.toFixed(1)}v-3` });
     set(letter(node('band-label', 'text', { ...label, 'text-anchor': 'middle' }), words(item.labels.band)), { x: (a + b) / 2, y: top + 26 });
-    set(letter(node('low', 'text', label), '0'), { x, y: top + 26 }); set(letter(node('high', 'text', { ...label, 'text-anchor': 'end' }), `${HEAT.range[1]}°C`), { x: x + W, y: top + 26 });
+    set(letter(node('low', 'text', label), `${HEAT.range[0]}°C`), { x, y: top + 26 }); set(letter(node('high', 'text', { ...label, 'text-anchor': 'end' }), `${HEAT.range[1]}°C`), { x: x + W, y: top + 26 });
     const d = `M${at(value).toFixed(1)} ${(top - 2.5).toFixed(1)}v13`; set(node('halo', 'path', { fill: 'none', stroke: '#fff', 'stroke-width': 5 }), { d }); set(node('needle', 'path', { fill: 'none', stroke: '#111316', 'stroke-width': 2 }), { d });
     painted.push({ kind: 'heat', f, value, x, y, width: W, at: at(value), colour });
   }
@@ -261,8 +263,8 @@ function heatDirector(base, context) {
     const s = item.time.at(t), now = s / LAP, all = shownLaps(s), small = panel.h < 170, colour = tintAt(beat.tints[0], t, still).colour;
     // The strip with the speed gives its room to the curve as more laps come in than it can show: first it goes, then the curve grows.
     const strip = 1 - smooth((all - 1.25) / 1.9), seen = smooth(2 * strip - 1), room = smooth(2 * strip), title = { class: 'tour-plot-label' }, tick = { class: 'tour-plot-label tour-plot-tick' };
-    const ys = small ? [0, 200, 400] : [0, 100, 200, 300, 400, 500], x0 = panel.x + 26, x1 = panel.x + panel.w - 8, foot = panel.y + panel.h - 32, px = (lap) => x0 + (x1 - x0) * lap / all;
-    const lane = 0.2 * panel.h, head = small ? 13 : 16, roof = panel.y + head + (lane + (small ? 14 : 24)) * room + 8 * (1 - room), py = (value) => foot - (foot - roof) * value / 500, up = panel.y + head, sy = (v) => up + lane * (1 - v / 27);
+    const ys = small ? [AMBIENT, 200, 400] : [AMBIENT, 100, 200, 300, 400, 500], x0 = panel.x + 26, x1 = panel.x + panel.w - 8, foot = panel.y + panel.h - 32, px = (lap) => x0 + (x1 - x0) * lap / all;
+    const lane = 0.2 * panel.h, head = small ? 13 : 16, roof = panel.y + head + (lane + (small ? 14 : 24)) * room + 8 * (1 - room), py = (value) => foot - (foot - roof) * (value - AMBIENT) / (500 - AMBIENT), up = panel.y + head, sy = (v) => up + lane * (1 - v / 27);
     const clip = set(node('clip', 'rect', {}, node('clips', 'clipPath', { id: `${id}-${beat.index}`, clipPathUnits: 'userSpaceOnUse' })), { x: x0, y: panel.y, width: Math.max(0, x1 - x0), height: Math.max(0, foot - panel.y) }), inside = { 'clip-path': `url(#${id}-${beat.index})` }; void clip;
     // what stands still: the band, the grid, the axes
     set(node('band', 'rect', { fill: '#0072bd', 'fill-opacity': 0.11 }), { x: x0, y: py(item.band[1]), width: x1 - x0, height: py(item.band[0]) - py(item.band[1]) });
@@ -295,7 +297,7 @@ function heatDirector(base, context) {
     fade(set(node('now', 'path', { stroke: '#8a949d', 'stroke-width': 1, fill: 'none' }), { d: `M${n[0].toFixed(1)} ${sy(speedAt(s)).toFixed(1)}V${(up + lane).toFixed(1)}M${n[0].toFixed(1)} ${n[1].toFixed(1)}V${foot}` }), seen);
     fade(set(node('dot-speed', 'circle', { r: 3.6, fill: '#505b66', stroke: '#fff', 'stroke-width': 1.6 }), { cx: n[0], cy: sy(speedAt(s)) }), seen);
     set(node('dot-halo', 'circle', { r: 7, fill: '#fff' }), { cx: n[0], cy: n[1] }); set(node('dot', 'circle', { r: 5, stroke: '#111316', 'stroke-width': 1.5 }), { cx: n[0], cy: n[1], fill: hex(colour) });
-    painted.push({ kind: 'live', f: f * left, s, laps: now, all, strip: seen, panel, plot: { x: x0, y: roof, w: x1 - x0, h: foot - roof }, dot: n, temperature: rotor.at(s), speed: speedAt(s), points: curve.length });
+    painted.push({ kind: 'live', f: f * left, s, laps: now, all, strip: seen, panel, plot: { x: x0, y: roof, w: x1 - x0, h: foot - roof }, dot: n, temperature: rotor.at(s), low: ys[0], speed: speedAt(s), points: curve.length });
   }
 
   return {

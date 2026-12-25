@@ -1,0 +1,49 @@
+{
+ "status": "owner request of 2026-12-24: the carbon seat's status reads ready to implement on Mk.8; the wording around it is agent judgement.",
+ "date": "2026-12-25",
+ "why": "The status said complete, and in four places that load, driver-fit and removal results are not reported. It now says what the shell is ready for; support, fit and removal stay design intent. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "carbonSeat",
+    "summary"
+   ],
+   "from": "Developed and fabricated a Mk.8 carbon cockpit-support shell to address shoulder and hip support, layup practicality, and service access. Used EL2 resin, 20 main plies of 3K 200 g/m² twill, and 5–10 local patch plies. The seat is complete: a cured, demolded, and trimmed shell; support and repairability are design objectives without reported test results.",
+   "value": "Developed and fabricated a Mk.8 carbon cockpit-support shell to address shoulder and hip support, layup practicality, and service access. Used EL2 resin, 20 main plies of 3K 200 g/m² twill, and 5–10 local patch plies. The cured, demolded, and trimmed shell is ready to implement on Mk.8; support and repairability are design objectives."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "engineering",
+    "iteration"
+   ],
+   "from": "Mk.7 fabrication experience drove the Mk.8 support and service requirements. The completed seat establishes manufacturability; driver-fit, load-response, and removal results are not reported here, so those functional objectives are stated as design intent.",
+   "value": "Mk.7 fabrication experience drove the Mk.8 support and service requirements. The completed shell establishes manufacturability and is ready to implement on Mk.8; support, driver fit, and removal are stated as design intent."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "summary",
+    2,
+    1
+   ],
+   "from": "Complete. Load and driver-fit results are not reported.",
+   "value": "Ready to implement on Mk.8."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "chapters",
+    3,
+    "paragraphs",
+    1
+   ],
+   "from": "The seat is complete. Driver-fit, load-response, and removal-access results are not reported, so those cockpit requirements stand as design intent rather than test evidence.",
+   "value": "The shell is cured, demolded, and trimmed. It is ready to implement on Mk.8; its cockpit requirements stand as design intent rather than test evidence."
+  }
+ ]
+}

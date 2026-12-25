@@ -1,4 +1,5 @@
 /* Editorial summaries for all seventeen standalone project pages.
+   A number is a place in the homepage list; ansysCfd is not in it (owner, 2026-12-24) and has none.
    Full galleries and technical records continue to come from project-data.js.
    Runtime animation covers override these fallback renders when available.
    Photographs and engineering plots remain unchanged in the shared galleries. */
@@ -403,11 +404,11 @@ window.caseStudyData = {
     title: 'LiDAR scanner.',
     label: 'Olin PIE / Motion & measurement',
     deck: "Make sensor readings correspond to repeatable coordinates.",
-    description: "A one-week scanner build revised from servo scanning to a Cartesian gantry, then checked through calibration and a 2,206-point scan.",
+    description: "A two-week scanner build revised from servo scanning to a Cartesian gantry, then checked through calibration and a 2,206-point scan.",
     engineering: {
       "goal": "Reconstruct an object’s geometry by pairing each LiDAR distance reading with a known scanner position.",
       "constraints": [
-        "One-week build using TFmini-S LiDAR, available motors, and an Arduino Nano ESP32.",
+        "Two-week build using TFmini-S LiDAR, available motors, and an Arduino Nano ESP32.",
         "Sensor instability below about 30 cm, motor noise, and mechanical coordinate repeatability."
       ],
       "checks": [
@@ -453,7 +454,7 @@ window.caseStudyData = {
       ],
       [
         "Status",
-        "Built and demonstrated end to end in one week; full point-cloud accuracy has not been independently checked."
+        "Built and demonstrated end to end in two weeks; full point-cloud accuracy has not been independently checked."
       ]
     ],
     chapters: [
@@ -462,11 +463,11 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Cartesian scan coordinates",
         "paragraphs": [
-          "The one-week build replaced a servo pan/tilt concept with a Cartesian gantry, giving each distance reading a controlled raster coordinate. On the first test day the servo pan/tilt proved less accurate than expected, with angular error above 10°.",
+          "The two-week build replaced a servo pan/tilt concept with a Cartesian gantry, giving each distance reading a controlled raster coordinate. On the first test day the servo pan/tilt proved less accurate than expected, with angular error above 10°.",
           "Angular sweeping also made measured distances inconsistent, which would have needed software compensation, and it was poorly suited to capturing detail at object edges, so the team moved to a gantry that translates the sensor in X and Y for more precise positioning. The gantry traded structural complexity for repeatability; pan/tilt remained an option for wider coverage at lower precision."
         ],
         "detailParagraphs": [
-          "The scanner needed a known location for every distance reading. During the one-week build, we replaced a less accurate servo pan/tilt concept with a Cartesian gantry for controlled raster coordinates.",
+          "The scanner needed a known location for every distance reading. During the two-week build, we replaced a less accurate servo pan/tilt concept with a Cartesian gantry for controlled raster coordinates.",
           "The gantry added mechanical structure in exchange for repeatability. Servo pan/tilt remained available for wider-range, lower-precision scanning, making the accuracy-versus-coverage tradeoff explicit."
         ],
         "image": 1,
@@ -973,7 +974,7 @@ window.caseStudyData = {
           "Design intent"
         ]
       ],
-      "iteration": "Mk.7 fabrication experience drove the Mk.8 support and service requirements. The completed seat establishes manufacturability; driver-fit, load-response, and removal results are not reported here, so those functional objectives are stated as design intent."
+      "iteration": "Mk.7 fabrication experience drove the Mk.8 support and service requirements. The completed shell establishes manufacturability and is ready to implement on Mk.8; support, driver fit, and removal are stated as design intent."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/carbonSeat-wide-1800.webp?v=9947d45e1ef7",
@@ -995,7 +996,7 @@ window.caseStudyData = {
       ],
       [
         "Status",
-        "Complete. Load and driver-fit results are not reported."
+        "Ready to implement on Mk.8."
       ]
     ],
     chapters: [
@@ -1053,7 +1054,7 @@ window.caseStudyData = {
         "title": "Completed shell and functional evidence",
         "paragraphs": [
           "The completed, trimmed shell demonstrates that the geometry and layup could be manufactured. Race-weekend removal, repair, and reassembly informed its surrounding interfaces.",
-          "The seat is complete. Driver-fit, load-response, and removal-access results are not reported, so those cockpit requirements stand as design intent rather than test evidence."
+          "The shell is cured, demolded, and trimmed. It is ready to implement on Mk.8; its cockpit requirements stand as design intent rather than test evidence."
         ],
         "detailParagraphs": [
           "The completed, trimmed shell establishes that the geometry and layup could be manufactured. Removal, repair, and reassembly within a race weekend informed the surrounding interfaces.",
@@ -1192,7 +1193,7 @@ window.caseStudyData = {
         "note": "Simulated displacement with 890 N on the back: 15.67 mm at most."
       }
     ],
-    "next": "ansysCfd"
+    "next": "lineFollower"
   },
   materialTest: {
     "number": "07",
@@ -1327,7 +1328,6 @@ window.caseStudyData = {
     "next": "aura"
   },
   ansysCfd: {
-    "number": "11",
     "title": "Agent-based CFD.",
     "label": "Ansys Fluent / PyFluent automation",
     deck: "Make an automated CFD run inspectable and repeatable.",
@@ -1456,7 +1456,7 @@ window.caseStudyData = {
       }
     ],
     "recordNote": "The animated pressure display is a later qualitative reconstruction, separate from the original gallery and teaching package. Its 400-iteration solve has minimum orthogonal quality around 3.187e-9, no prism boundary layer or grid-independence study, and first-order transport. It does not establish design-grade aerodynamic performance.",
-    "next": "pool",
+    "next": "steering",
     "downloads": [
       {
         "href": "assets/claude_ansys_cfd.zip",
@@ -1601,10 +1601,10 @@ window.caseStudyData = {
       }
     ],
     "recordNote": "The animation retains the documented source rack/pinion tooth overlap and illustrates pullback and release. It does not establish exact tooth contact, measured launch force, or user-test performance.",
-    "next": "lineFollower"
+    "next": "formlabs"
   },
   lineFollower: {
-    "number": "13",
+    "number": "11",
     "title": "LineFollower robot.",
     "label": "Olin PIE / Embedded hardware",
     deck: "Use track behavior to revise sensing, mass, and control.",
@@ -1733,10 +1733,10 @@ window.caseStudyData = {
         "note": "The complete robot package preserved in the original gallery."
       }
     ],
-    "next": "formlabs"
+    "next": "pool"
   },
   formlabs: {
-    "number": "14",
+    "number": "13",
     "title": "Smelly.",
     "label": "Formlabs hackathon / Mechanical hardware",
     deck: "Build the dispensing motion, then test its duty cycle.",
@@ -1861,7 +1861,7 @@ window.caseStudyData = {
     "next": "telecaster"
   },
   telecaster: {
-    "number": "15",
+    "number": "14",
     "title": "Telecaster guitar.",
     "label": "CNC / Woodworking & electronics",
     deck: "Carry a raw walnut blank through a playable instrument.",
@@ -1986,7 +1986,7 @@ window.caseStudyData = {
     "next": "education"
   },
   education: {
-    "number": "16",
+    "number": "15",
     "title": "Guitar education kit.",
     "label": "STEAM hardware / User testing",
     deck: "Use student assembly to test the product requirements.",
@@ -2118,7 +2118,7 @@ window.caseStudyData = {
     "next": "ftc"
   },
   ftc: {
-    "number": "17",
+    "number": "16",
     "title": "FTC competition robot.",
     "label": "Pioneer Robotics / Team 12589",
     deck: "Make the scoring sequence work as one mechanism system.",

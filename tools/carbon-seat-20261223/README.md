@@ -12,7 +12,8 @@ a tour of its making needs: the printed mould, falling cloth, the untrimmed lami
 | `patches.py` | the ten local patches: their outlines and places, how they are cut from a ply, and what they add to the solids |
 | `bag.py` | the bag: two clear skins joined round their rim, how they lie when drawn close, and their folds |
 | `moves.py` | which way each block, offcut and the upper half leaves, and in which order |
-| `drape.py`, `poses.py` | the fall of the cloth and of the bag, worked out offline -> `source/poses.npz` (about 25 minutes; `drape.py left` does one piece; `film` before `under`) |
+| `drape.py`, `poses.py` | where the cloth comes to rest, and the fall of the bag, worked out offline -> `source/poses.npz` (about 25 minutes; `drape.py left` does one piece; `film` before `under`); after a piece of cloth, run `lay.py` |
+| `lay.py` | how the cloth is laid on, from the top outwards, ending in `drape.py`'s resting place -> `source/poses.npz` (about 6 minutes) |
 | `reference.py` | `source/poses-check.json`: places the page's reader has to find again |
 | `package.py`, `build.py` | writes the package; `--check` writes nothing and compares; `--out <folder>` writes a trial copy |
 | `solids.py`, `check.py` | sweeps every moving part of the package's own decoded meshes; prints its report, ends with an error if one fails |
@@ -35,7 +36,7 @@ node --test tools/room-tests/carbon-seat-look.test.mjs
 - `manifest.<sha16>.json`, the seat: 32 parts, about 0.30 MB. Same camera, bounds, duration and axes as the published package, so
   the cover view stays. Its own movement (8 s) parts the shell into its twenty layers and closes it again;
   the gaps grow towards the outer layers, so that every edge shows from the cover's side too.
-- `making.<sha16>.json`, the making: 83 parts, about 2.40 MB with the poses. For a tour only; load it when the tour starts. It stands
+- `making.<sha16>.json`, the making: 83 parts, about 2.12 MB with the poses. For a tour only; load it when the tour starts. It stands
   in the same frame as the seat. No movement of its own.
 
 | Group | Parts | Slots | Notes |
@@ -174,8 +175,10 @@ the piece. None of it is a measurement, and nothing of it is written on the page
   driver's side is the mould's and stays as it was. The ply above comes down over an edge within 4 mm.
 - The cut edge shows twenty plies everywhere and up to nine more lines between them where the cut crosses a piece, a little paler. The shell therefore parts at 120 mm along the spine;
   before the patches it parted at the waist.
-- The main sheet, from 1.5 s of its fall on: in the simulation the end that hangs over the pan swung out sideways then, one corner after the other, drawn out to
-  eight times its length, and snapped back. `quiet` lets that end go straight to where it comes to rest as the keys are packed (2026-12-24); `source/poses.npz` is unchanged.
+- The cloth is laid on, not dropped (`lay.py`, 2026-12-25). `drape.py` let each piece go as a flat board: it sprang, swung and fluttered, which dry 200 g twill does not. Now a piece comes down as a soft arch, touches along the
+  top, and from there its threads turn down on to the mold once, slower towards the end; they keep their length (at rest exactly, in the free arch mostly within a fifth). The resting place is `drape.py`'s to the last bit. A room test
+  holds it to that: no place rises again by more than 6 mm, none goes faster than 420 mm/s.
+- The folder still holds the making published on 2026-12-24 (`making.bb484d7de523afdc.json`, `poses.41a345130955afdd.bin.gz`), the cloth falling: a page open at the time may ask for it. The tour names the newer one; they share the geometry.
 - The bag's stored poses were worked out over a laminate without patches. `lift` raises them as they are packed, by what lies there; `source/poses.npz` is unchanged.
 - Triangles are written in rows across the sheet (`in_rows`): the same triangles take about half the bytes, which pays for the patches.
 
@@ -186,11 +189,11 @@ the piece. None of it is a measurement, and nothing of it is written on the page
 - **Opened.** `openedAt(order)`: a piece's place in the row of layers (0.5, 2.5, ...). Evenly opened, the plies stand only a few millimetres apart over the pan and hide every piece from every side:
   the movement is mostly along the pan there. `wideAt(order, u, patch)` opens the shell wide instead: the first ply, the next two and the other seventeen, straight over one another, with pieces 1 and 2
   between them. The way starts along the release direction and comes round, so nothing crosses; straight up from the start it would.
-- **The layup.** `layupAt(clock)` gives plies, piece and brush for one clock of `LAYUP.end` seconds: piece 1, plies 2 and 3, piece 2, plies 4 and 5, to piece 10 and ply 20. The first round with the brush, then faster and faster.
+- **The layup.** `layupAt(clock)` gives plies and piece for one clock of `LAYUP.end` seconds: plies 2 and 3, one piece (`LAID`), ply 4 over it, then plies 5 to 20, faster and faster; one thing moves at a time. `frontAt` is how far the resin has come down a ply that was laid dry; the plies wear two slots in turn for it.
   `patchPlace(patch)` is where the laid piece is. `fitPatches(making)` once, when the package has been read; `writePatches(making, layupAt(clock))` before a picture.
 - Three controls more, on `Carbon twill, one patch` and `Carbon twill, one wet layer`: `lay` and `layAlong` (a piece still standing off the cloth ahead of the line it touches along) and `under` (the edges of what lies beneath, as a
   soft step in the shine; no geometry; `under` passes 0.45 of every step on to the next ply, so older pieces fade). At their first values the slots look as without them.
-- The pieces share one slot, as the laid layers do: one is on its way at a time, and it is put away once the next ply covers it.
+- The pieces share one slot: one is on its way at a time, and it is put away once the next ply covers it.
 
 ## What `check.py` finds
 

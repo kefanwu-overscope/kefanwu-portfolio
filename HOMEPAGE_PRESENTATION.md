@@ -1,5 +1,16 @@
 # Homepage presentation
 
+## Sixteen projects: the CFD card is gone, LineFollower stands before Pool Sniper, the brake's caliper is black · 2026-12-24
+
+Commit: this entry's own commit, parent b9538b97. The owner, 2026-12-24: "主页把agent-based cfd撤下，把Linefolloer放到pool sniper之前" (take the agent-based CFD off the homepage, put LineFollower before Pool Sniper) and "wilwood gp200卡钳是黑色的" (the GP200 caliper is black). The rest is agent decisions they can change. Where an older section says otherwise, this one holds.
+
+- **Order.** steering, vineRobot, brakeSim, jacket, scanner, javelin, materialTest, aura, carbonSeat, seat, lineFollower (11), pool (12), formlabs, telecaster, education, ftc (16). The first screen's button reads "See the 16 projects", the count "Showing 16 of 16".
+- **Filters.** All 16, Motorsport 4, Robotics 8, Product 10, Analysis 6, Fabrication 13.
+- **The CFD project** has no card, phone crop or .zip link here. Its page stays at both addresses without a number, its studio exhibit stays last in the studio's list; an old `#project-ansysCfd` link opens the homepage at the top.
+- **Last row.** 16 cards leave two free cells in three columns: from 1001 px up the studio tile is two cells wide, its title and button on one line under the picture. In two columns (601 to 1000 px) nothing is free, so `#studio` shows as its own section; also on a phone, and with a filter or a search, as before.
+- **The brake's card.** Same view and movement, new cover `assets/editorial/home-models-20261226/` and 150 frames `assets/exploded/home-models-20261226/` with the black caliper.
+- **Label.** `home-20261120.css` and `script.js` at `?v=notes-20261225`; manifest `manifest-white-20261226.json`.
+
 ## Five cards with their tours' models: vine robot, brake, LiDAR scanner, Javelin, carbon seat · 2026-12-24
 
 Commit: this entry's own commit. The owner, 2026-12-24: "首页的模型也替换成你新建的" (replace the homepage's models with the ones you made too). The movements are agent decisions. Each is 150 frames at 60 a second with the camera held; frame 0 is the cover (`tools/home-models-20261224/projects/<key>/card.mjs`).

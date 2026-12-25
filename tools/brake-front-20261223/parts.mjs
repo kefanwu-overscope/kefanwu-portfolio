@@ -33,7 +33,9 @@ export const SLOTS = Object.freeze([
   // (dark steel, a step lighter than the hub and glossier, so that a pin is seen as a piece of its own at the size of a phone too)
   { name: 'Brake pin steel', srgb: '#74767a', metalness: 0.9, roughness: 0.28 },
   { name: 'Spring steel clip', srgb: '#2b2c2f', metalness: 0.6, roughness: 0.38 },
-  { name: 'Caliper, hard-anodised aluminium', srgb: '#a7a8aa', metalness: 0.72, roughness: 0.4, ...grain('#a4a5a7', '#aaabad', 420, [1, 1, 1], 0.004) },
+  // (black, as the GP200 on the car is: the owner, 2026-12-24. Satin, hardly metallic: the light then runs along its softened edges and round its pockets, and
+  // it stays neutral; darker or glossier they go under on the white page. Darker than the hub, and the pads' plates are a step lighter.)
+  { name: 'Caliper, black anodised aluminium', srgb: '#2c2d2f', metalness: 0.2, roughness: 0.36, ...grain('#2a2b2d', '#2e2f31', 420, [1, 1, 1], 0.004) },
   { name: 'Caliper screws, black oxide', srgb: '#222326', metalness: 0.55, roughness: 0.36 },
   { name: 'Stainless steel', srgb: '#d3d4d5', metalness: 0.95, roughness: 0.2 },
   { name: 'Pad backing plate', srgb: '#4c4c4d', metalness: 0.55, roughness: 0.5 },
@@ -171,7 +173,7 @@ export function parts() {
   const c = CALIPER.angle * Math.PI / 180, y = [Math.sin(c), -Math.cos(c), 0], seated = (mesh) => frame(put(mesh, { origin: scale(y, CALIPER.radius), x: cross(y, [0, 0, 1]), y })), pads = pad(), body = caliperBody(), cup = piston();
   for (const [name, side] of [['outboard', (m) => m], ['inboard', opposite]]) {
     part(`pad_${name}_backing`, `pad_${name}`, 'Pad backing plate', seated(side(pads.backing))); part(`pad_${name}_lining`, `pad_${name}`, 'Pad lining', seated(side(pads.lining)));
-    part(`piston_${name}`, `piston_${name}`, 'Stainless steel', seated(side(cup))); part(`caliper_${name}`, `caliper_${name}`, 'Caliper, hard-anodised aluminium', seated(body[name]));
+    part(`piston_${name}`, `piston_${name}`, 'Stainless steel', seated(side(cup))); part(`caliper_${name}`, `caliper_${name}`, 'Caliper, black anodised aluminium', seated(body[name]));
   }
   part('caliper_screws', 'caliper_screws', 'Caliper screws, black oxide', seated(both(capScrew(-CALIPER.slot, 32.1, 2.5, 4.4, 5), CALIPER.bolts)));
   part('bleed_screw', 'caliper_inboard', 'Caliper screws, black oxide', seated(bleedScrew()));

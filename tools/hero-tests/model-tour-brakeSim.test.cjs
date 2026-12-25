@@ -290,7 +290,7 @@ test("brake rotor model tour", { skip: chromium ? false : "Playwright is not ava
       const s = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, instructions: document.querySelector("#tour-instructions").textContent, steps: Number(document.querySelector(".case-tour").dataset.tourSteps),
         shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length, cover: document.querySelector(".tour-stage .card-media > img").currentSrc }));
       assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the brake model, in two chapters, Design \(\w+ steps\) and Fabrication \(\w+ steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
-      assert.match(s.cover, /brake-front-20261223\/brakeSim-wide-/);
+      assert.match(s.cover, /home-models-20261226\/brakeSim-wide-/);
       assert.equal(requests.filter(({ url }) => /studio-motion\/brake/.test(url)).length, 0, "no model requests");
       assert.deepEqual(errors, []);
       await ctx.close();
@@ -301,7 +301,7 @@ test("brake rotor model tour", { skip: chromium ? false : "Playwright is not ava
       await sleep(6000);
       assert.equal(await page.evaluate(() => Boolean(window.__caseTour)), false);
       assert.ok(requests.some(({ url }) => /studio-motion\/brake-dr-20261005\/manifest/.test(url)), "its own model");
-      assert.equal(requests.filter(({ url }) => /brake-front-20261223|project-model-tour-(brake|render|surface)/.test(url)).length, 0, "nothing of the tour");
+      assert.equal(requests.filter(({ url }) => /brake-front-20261223|home-models-20261226\/brakeSim|project-model-tour-(brake|render|surface)/.test(url)).length, 0, "nothing of the tour");
       assert.deepEqual(errors, []);
       await ctx.close();
     });

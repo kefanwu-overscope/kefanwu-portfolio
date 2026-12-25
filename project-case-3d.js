@@ -366,7 +366,7 @@ function mount() {
     receiveStatus({ state: 'loading' });
     const current = () => ticket === generation && !disposed && !suspended;
     try {
-      const { createStudioInspector } = await import('./studio-inspector.js?v=home-20261224');
+      const { createStudioInspector } = await import('./studio-inspector.js?v=notes-20261225');
       if (!current() || signal.aborted) return;
       let pixelRatio = null;
       if (tourMode) {

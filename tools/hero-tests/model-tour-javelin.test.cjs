@@ -131,7 +131,7 @@ test("Javelin model tour", { skip: chromium ? false : "Playwright is not availab
           ok(overlaps(list) === null, `${at}: labels overlap ${overlaps(list)}`);
           const has = (text) => list.some((label) => label.text.replace(/\u00a0/g, " ").includes(text));
           if (beat.id === "sequence") ok(has("Intended"), at);
-          if (beat.id === "propellers") for (const text of ["Calculated", "8S, 10% slip assumed", "Tip Mach at 300 km/h", "300 km/h"]) ok(has(text), `${at}: ${text}`);
+          if (beat.id === "propellers") for (const text of ["Calculated", "8S, 10% slip assumed", "at 300 km/h", "Goal 300 km/h", "Limit 0.80", "5.25 × 6.25 in", "Too slow", "Tip too fast", "Fits both"]) ok(has(text), `${at}: ${text}`);
           if (beat.id === "shape" || beat.id === "inside") ok(list.length >= 3, `${at}: its part names (${list.length})`);
           const cap = await page.evaluate(() => { const c = document.querySelector(".tour-caption"), lines = [...c.querySelectorAll("p")].filter((n) => n.textContent.trim() && getComputedStyle(n).display !== "none").map((n) => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); });
             return { stacked: getComputedStyle(c).position !== "absolute", bottom: c.getBoundingClientRect().bottom, ink: Math.max(...lines.map((r) => r.bottom)), right: Math.max(...lines.map((r) => r.right)), stage: document.querySelector(".tour-stage").getBoundingClientRect().bottom, controls: document.querySelector(".tour-controls").getBoundingClientRect().top }; });
@@ -177,7 +177,7 @@ test("Javelin model tour", { skip: chromium ? false : "Playwright is not availab
       }
     });
 
-    await t.test("on the stand the motors are bare; the chart has ten points, seven of them hollow once the limit is read", async () => {
+    await t.test("on the stand the motors are bare; of the propellers compared all but one have gone pale once both lines are read", async () => {
       const { ctx, page, errors } = await open(DESKTOP, URL_CS);
       await ready(page);
       const beats = await beatTimes(page);
@@ -188,8 +188,8 @@ test("Javelin model tour", { skip: chromium ? false : "Playwright is not availab
         for (const name of ["propeller_top_left", "propeller_bottom_right", "nut_top_left"]) assert.equal(await visible(page, name), false, `bench ${at}: ${name}`);
       }
       await page.evaluate((x) => window.__caseTour.seekTime(x), beats.propellers + 7); await sleep(300);
-      const chart = (await lane(page)).find(({ kind }) => kind === "chart");
-      assert.equal(chart.dots.length, 10); assert.equal(chart.dots.filter(({ open }) => open > 0.99).length, 7);
+      const chart = (await lane(page)).find(({ kind }) => kind === "compare");
+      assert.equal(chart.marks.length, 10); assert.equal(chart.marks.filter(({ of, dropped }) => of === "speed" && dropped > 0.99).length, 4); assert(chart.marks.every(({ rise }) => rise === 1)); for (const { of, value, y, line } of chart.marks) assert.equal(y < line, value > (of === "speed" ? 300 : 0.8), `${of} ${value}`);
       assert.deepEqual(errors, []);
       await ctx.close();
     });

@@ -11,7 +11,7 @@ function redirectProject() {
 window.addEventListener('hashchange', redirectProject);
 if (!redirectProject()) {
   prefetchStartupDrawing();
-  await import('./experience.js?v=home-20261224');
+  await import('./experience.js?v=notes-20261225');
 }
 
 // 2026-10-27 ("Drawn, then built", #5): the optional startup drawing downloads

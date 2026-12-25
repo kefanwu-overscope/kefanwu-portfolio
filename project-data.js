@@ -342,7 +342,7 @@ const projectData = {
     "kicker": "Formula SAE / composites / support",
     "title": "Carbon fiber seat",
     "image": "assets/cover-carbon-fiber-seat.webp",
-    summary: "Developed and fabricated a Mk.8 carbon cockpit-support shell to address shoulder and hip support, layup practicality, and service access. Used EL2 resin, 20 main plies of 3K 200 g/m² twill, and 5–10 local patch plies. The seat is complete: a cured, demolded, and trimmed shell; support and repairability are design objectives without reported test results.",
+    summary: "Developed and fabricated a Mk.8 carbon cockpit-support shell to address shoulder and hip support, layup practicality, and service access. Used EL2 resin, 20 main plies of 3K 200 g/m² twill, and 5–10 local patch plies. The cured, demolded, and trimmed shell is ready to implement on Mk.8; support and repairability are design objectives.",
     "highlights": [
       "Added a carbon shoulder- and hip-support shell above the seat pan for retention under cornering load.",
       "Chose the carbon-fiber layup for stiffness-to-weight where driver retention mattered more than a metal pan.",
@@ -608,7 +608,7 @@ const projectData = {
     kicker: "LiDAR / motion control / data capture",
     title: "LiDAR scanner",
     image: "assets/scanner-live-7.webp",
-    summary: "Co-built a one-week LiDAR scanner, replacing a less accurate pan/tilt concept with Cartesian gantry motion. Calibrated TFmini-S readings at 14 distances, selected its stable range, and reduced electrical noise. The integrated system captured 2,206 readings over 140 × 165 mm; distance-calibration error was below roughly 3% in the stable range.",
+    summary: "Co-built a two-week LiDAR scanner, replacing a less accurate pan/tilt concept with Cartesian gantry motion. Calibrated TFmini-S readings at 14 distances, selected its stable range, and reduced electrical noise. The integrated system captured 2,206 readings over 140 × 165 mm; distance-calibration error was below roughly 3% in the stable range.",
     highlights: [
       "Calibrated at 14 known distances, reducing stable-range error below 3 percent beyond roughly 30 cm.",
       "Captured 2,206 measurements over a 140 mm by 165 mm area of a small test object.",

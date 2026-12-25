@@ -185,6 +185,18 @@ for (const { path, from, value } of seatFeaEdits.edits) {
   assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Seat analysis edit replaces the exact baseline value: ${path.join('.')}`);
   parent[key] = plain(value);
 }
+// 2026-12-25 the carbon seat's status (owner request): ready to implement on Mk.8, in the status row, the project record and the review's reading copy. Each names the exact
+// value it replaces; the archive keeps its words.
+const carbonStatusEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261225-carbon-status.json'));
+assert(/^owner request/.test(carbonStatusEdits.status), 'The carbon seat status edits cite the owner request');
+for (const { path, from, value } of carbonStatusEdits.edits) {
+  assert(path[1] === 'carbonSeat' && !path.includes('detailParagraphs'), `Carbon status edit stays with the seat and out of the archive: ${path.join('.')}`);
+  // (the baseline has the archive in a chapter's place: its reading copy is held to the edit itself)
+  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value, `Carbon status reading copy says what the edit says: ${path.join('.')}`); continue; }
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Carbon status edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
 // 2026-12-24 the seventeenth project, jA/Cket (jacket-20261224): the baseline has no record of it, so the whole project joins
 // it here, after the brake: project record, case study, supplement and media sizes. Its archive and its reading copy are pinned by
 // the file from this date on, as the other sixteen are by the baseline commit. Nothing of another project may stand in it.
@@ -250,6 +262,20 @@ for (const { path, from, value, insert } of brakeEdits.edits) {
   if (insert) { assert(Array.isArray(parent) && path.at(-2) === 'sections' && key < parent.length, `Brake addition is a section before an existing one: ${path.join('.')}`); parent.splice(key, 0, plain(value)); continue; }
   assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Brake edit replaces the exact baseline value: ${path.join('.')}`);
   parent[key] = plain(value);
+}
+// 2026-12-25 the scanner was built in two weeks, not one (the owner's correction of 2026-12-24): that word alone, wherever the page said it. It stands
+// once in the archive too, so this is the one list here that may name detailParagraphs; every edit is checked to change nothing but the duration.
+const weekEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261225-scanner-weeks.json'));
+assert(/^owner correction/.test(weekEdits.status), 'The scanner duration edits cite the owner correction');
+for (const { path, from, value, archive } of weekEdits.edits) {
+  assert(path[1] === 'scanner' && from !== value && from.replace(/one-week/i, 'two-week').replace('in one week', 'in two weeks').toLowerCase() === value.toLowerCase(), `Only the scanner's duration changes: ${path.join('.')}`);
+  assert.equal(path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]), value, `The page says two weeks: ${path.join('.')}`);
+  if (path[2] === 'chapters' && !archive) { assert.equal(path[4], 'paragraphs', 'Scanner reading copy'); continue; }
+  assert.equal(Boolean(archive), path[4] === 'detailParagraphs', `An archive edit says so: ${path.join('.')}`);
+  // (the baseline keeps a chapter's archive as its paragraphs)
+  const at = archive ? path.map((key) => (key === 'detailParagraphs' ? 'paragraphs' : key)) : path, parent = at.slice(0, -1).reduce((node, key) => node?.[key], original);
+  assert(parent && parent[at.at(-1)] === from, `Scanner duration edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[at.at(-1)] = value;
 }
 const expandedChapters = new Set(refreshEdits.expandedChapters);
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
@@ -436,12 +462,13 @@ function galleryFor(key) { return [...(current.projectData[key].gallery || []), 
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
   assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
   assert.deepEqual(Object.keys(current.caseStudyData), keys);
-  assert.equal(homepageOrder.length, 17);
-  assert.deepEqual([...homepageOrder].sort(), [...keys].sort());
+  // (owner, 2026-12-24: the CFD project is off the homepage; its page stays, without a number, and leads to the first project)
+  assert.equal(homepageOrder.length, 16);
+  assert.deepEqual([...homepageOrder, 'ansysCfd'].sort(), [...keys].sort());
   for (const key of keys) {
     const before = original.caseStudyData[key]; const after = plain(current.caseStudyData[key]);
     const position = homepageOrder.indexOf(key);
-    assert.equal(after.number, String(position + 1).padStart(2, '0'), `${key}: case number follows homepage`);
+    assert.equal(after.number, position < 0 ? undefined : String(position + 1).padStart(2, '0'), `${key}: case number follows homepage`);
     assert.equal(after.next, homepageOrder[(position + 1) % homepageOrder.length], `${key}: next route follows homepage`);
     assert.deepEqual(after.summary.map(([label]) => label), ['My role', 'Result', 'Status'], `${key}: first-screen summary labels`);
     after.number = before.number; after.next = before.next;
@@ -558,7 +585,9 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // home-models-20261224: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20261224/', 'assets/exploded/home-models-20261224/', 'assets/editorial/lines-20261224/', 'assets/detail-drawing-home-20261224/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261224.json', 'models/room-current/aura.e85c650cb61022f2.glb.gz', 'models/room-current/seat.ad2622552b67c021.glb.gz'].includes(name) ||
     // home-models-20261225: new models on the homepage and in the studio.
-    ['assets/editorial/home-models-20261225/', 'assets/exploded/home-models-20261225/', 'assets/editorial/lines-20261225/', 'assets/detail-drawing-home-20261225/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261225.json', 'models/room-current/vineRobot.ea16b27563441d53.glb.gz', 'models/room-current/javelin.1487c63debb3ef82.glb.gz', 'models/room-current/scanner.776d168340b5a6ba.glb.gz', 'models/room-current/brakeSim.a7c31c4b9a101575.glb.gz', 'models/room-current/carbonSeat.d229204f424e3103.glb.gz'].includes(name);
+    ['assets/editorial/home-models-20261225/', 'assets/exploded/home-models-20261225/', 'assets/editorial/lines-20261225/', 'assets/detail-drawing-home-20261225/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261225.json', 'models/room-current/vineRobot.ea16b27563441d53.glb.gz', 'models/room-current/javelin.1487c63debb3ef82.glb.gz', 'models/room-current/scanner.776d168340b5a6ba.glb.gz', 'models/room-current/brakeSim.a7c31c4b9a101575.glb.gz', 'models/room-current/carbonSeat.d229204f424e3103.glb.gz'].includes(name) ||
+    // home-models-20261226: new models on the homepage and in the studio.
+    ['assets/editorial/home-models-20261226/', 'assets/exploded/home-models-20261226/', 'assets/editorial/lines-20261226/', 'assets/detail-drawing-home-20261226/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261226.json', 'models/room-current/brakeSim.4e588eb7b052c8cc.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 

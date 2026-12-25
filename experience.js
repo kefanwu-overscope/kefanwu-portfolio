@@ -27,7 +27,7 @@ import { AdaptiveQuality, GpuFrameTimer } from "./experience-quality.js?v=game-p
 import { createAdvancedRenderer } from "./experience-advanced.js?v=game-performance-20261009";
 import { createAdaptiveShadows } from "./experience-shadow-budget.js?v=advanced-render-20260930";
 import { buildDetailedPrinter, buildDetailedPegboardTools, refineWorkbenchInstruments } from "./experience-workbench-details.js?v=room-detail-20260926";
-import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=home-20261224";
+import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=notes-20261225";
 import { addStudioRealism } from "./experience-realism.js?v=studio-realism-20260907";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -3379,8 +3379,10 @@ async function initScene(canvas) {
   // (case-study-data.js "number"). Keep the two orders in sync with the site.
   // jacket has no exhibit in the room yet: the list leaves it out and the others keep their case numbers.
   const CASE_ORDER = ["steering", "vineRobot", "brakeSim", "jacket", "scanner", "javelin", "materialTest",
-    "aura", "carbonSeat", "seat", "ansysCfd", "pool", "lineFollower", "formlabs", "telecaster",
+    "aura", "carbonSeat", "seat", "lineFollower", "pool", "formlabs", "telecaster",
     "education", "ftc"];
+  // Exhibits that are not in the homepage's list and have no case number: last in the exhibit list, by name.
+  const UNNUMBERED = ["ansysCfd"];
   let currentProjectKey = null;
   // set for the duration of a stepProject() → openPanel() call so openPanel
   // knows to cross-fade the content swap instead of hard-cutting it (the
@@ -4305,12 +4307,12 @@ async function initScene(canvas) {
     }
     const projectGroup = document.createElement("optgroup");
     projectGroup.label = "Projects";
-    CASE_ORDER.forEach((key, index) => {
+    [...CASE_ORDER, ...UNNUMBERED].forEach((key, index) => {
       const pivot = HOTSPOTS.find((h) => h.userData.hotspot.key === key);
       if (!pivot || !window.projectData?.[key]) return;
       const option = document.createElement("option");
       option.value = key;
-      option.textContent = `${String(index + 1).padStart(2, "0")} ${window.projectData[key].title}`;
+      option.textContent = `${index < CASE_ORDER.length ? `${String(index + 1).padStart(2, "0")} ` : ""}${window.projectData[key].title}`;
       projectGroup.appendChild(option);
     });
     exhibitSelect.appendChild(projectGroup);

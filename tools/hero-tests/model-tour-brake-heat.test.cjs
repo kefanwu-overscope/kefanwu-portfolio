@@ -30,7 +30,7 @@ test("brake tour: heat in, heat out, and the temperature live", { skip: chromium
         for (const text of wanted) assert.ok(texts.includes(text), `${where}: "${text}" in ${JSON.stringify(texts)}`); for (const text of not) assert.ok(!texts.includes(text), `${where}: "${text}" is there`);
         for (const label of list) assert.ok(label.inside && label.size >= 11, `${where}: ${JSON.stringify(label)}`); assert.equal(overlaps(list), null, `${where}: ${overlaps(list)}`);
       };
-      const SCALE = ["Temperature", "350–450°C", "0", "800°C"], OUT = ["Convection", "Radiation", "Conduction"], CURVE = ["Front rotor, °C", "Simulated laps"];
+      const SCALE = ["Temperature", "350–450°C", "23°C", "800°C"], OUT = ["Convection", "Radiation", "Conduction"], CURVE = ["Front rotor, °C", "23", "Simulated laps"];
       await words(HEAT, 3.9, [...SCALE, "Braking heat"], OUT); await words(HEAT, 6.2, [...SCALE, ...OUT], ["Braking heat"]); await words(HEAT, 8.4, [...SCALE, "Braking heat"], OUT); await words(HEAT, 11, [...SCALE, ...OUT], ["Braking heat"]);
       await words(LIVE, 4.1, [...SCALE, ...CURVE, "Speed", "Braking"], ["After three warm-up laps"]); await words(LIVE, 9.1, [...SCALE, ...CURVE, "Speed", "Braking"]); for (const time of [10.8, 11.4, 12.2, 13]) await words(LIVE, time, [...SCALE, ...CURVE]);
       await words(LIVE, 16.6, [...SCALE, ...CURVE, "After three warm-up laps", "22"], ["Speed", "Braking"]);
@@ -52,10 +52,11 @@ test("brake tour: heat in, heat out, and the temperature live", { skip: chromium
       assert.ok(lean(cool.mid) < -45 && lean(back.mid) > 55 && warm.mid[1] < back.mid[1] - 10 && hot.mid[1] < warm.mid[1] - 10, `${size}: ${JSON.stringify([cool, warm, hot, back].map(({ mid }) => mid))}`);
       if (size === "1486x750") for (const one of [cool, warm, hot]) assert.ok(one.high[1] - one.low[1] > 12, `light and shade ${JSON.stringify(one)}`);
 
-      // The same picture from either side. (The see-through half of the caliper is not drawn to the last level twice by this card, from the same side neither: up to 6 levels in about a hundred pixels at 320, measured 2026-12-24.)
+      // The same picture from either side. (The see-through half of the caliper is not drawn to the last level twice by this card, from the same side neither: up to 6 levels in about a hundred pixels at 320, measured 2026-12-24;
+      // up to 14 in about 250 of 906,360 at 390 now that the caliper is black, twice from the same side as from either.)
       for (const [id, time] of [[HEAT, 7.9], [LIVE, 9], [LIVE, 11.6]]) { const shots = []; for (const from of [-1.7, 2.3]) { await at(id, time + from); await at(id, time); await frames(6); shots.push(await page.screenshot({ clip: await clip() })); }
         const diff = shots[0].equals(shots[1]) ? { max: 0, changed: 0, pixels: 1 } : await page.evaluate(async (pair) => { const [a, b] = await Promise.all(pair.map(async (data) => { const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode(); const c = document.createElement("canvas"); c.width = image.naturalWidth; c.height = image.naturalHeight; const g = c.getContext("2d"); g.drawImage(image, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; })); let max = 0, changed = 0; for (let i = 0; i < a.length; i += 4) { const d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])); if (d) { changed += 1; max = Math.max(max, d); } } return { max, changed, pixels: a.length / 4 }; }, shots.map((shot) => shot.toString("base64")));
-        assert.ok(diff.max <= 8 && diff.changed <= diff.pixels * 0.0005, `${size} ${id} ${time}: ${JSON.stringify(diff)}`); }
+        assert.ok(diff.max <= 16 && diff.changed <= diff.pixels * 0.0005, `${size} ${id} ${time}: ${JSON.stringify(diff)}`); }
       assert.deepEqual(quiet(errors), []);
     } finally { await close(); }
   });

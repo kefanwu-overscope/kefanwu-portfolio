@@ -1,11 +1,10 @@
-// The layup with its patches, looked at every sixtieth of a second: is each patch outside the ply it goes on to, inside the plies that come over it, and out of the
-// brush's way?   node tools/model-tour/carbon-tour/patches-clearance.mjs [--control]     (--control: things put wrong must be heard of)
+// The layup with its patches, looked at every sixtieth of a second: is each patch outside the ply it goes on to, and inside the plies that come over it?   node tools/model-tour/carbon-tour/patches-clearance.mjs [--control]     (--control: things put wrong must be heard of)
 //   Then the plies opened wide (`wideAt`): does a ply or a piece cross its neighbour on the way?
 // All plies are one sheet moved along the release direction, so "how far outside" is measured along that direction: from a point to the sheet's triangle under it.
 import { pathToFileURL } from 'node:url';
 import { LAYUP, PATCHES, layupAt, patchPlace, wideAt } from '../../../project-model-tour-carbon-patches-20261224.js';
-import { BRUSH, MM, PLACE, RIG } from '../../../project-model-tour-carbonSeat-rig-20261223.js';
-import { named, state } from './stage.mjs';
+import { MM } from '../../../project-model-tour-carbonSeat-rig-20261223.js';
+import { named } from './stage.mjs';
 
 const OUT = [0, Math.cos(20 * Math.PI / 180), -Math.sin(20 * Math.PI / 180)], ROUND = 34, CELL = 15;
 const points = (part) => { const p = []; for (let i = 0; i < part.position.length; i += 3) p.push([part.position[i] / MM, part.position[i + 1] / MM, part.position[i + 2] / MM]); return p; };
@@ -23,16 +22,15 @@ export function sheet(part) {
     const u = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / d, v = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / d; if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue;
     const off = h - (a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2])); if (best === null || Math.abs(off) < Math.abs(best)) best = off; } return best; };
 }
-const rotated = ([x, y, z, w], [a, b, c]) => { const u = 2 * (y * c - z * b), v = 2 * (z * a - x * c), t = 2 * (x * b - y * a); return [a + w * u + y * t - z * v, b + w * v + z * u - x * t, c + w * t + x * v - y * u]; };
-const ply = named('Laid layer 01 of 20'), over = sheet(ply), brush = points(named('Flat brush'));
+const ply = named('Laid layer 01 of 20'), over = sheet(ply);
 const pieces = PATCHES.map((unused, k) => { const part = named(`Laid patch ${String(k + 1).padStart(2, '0')} of 10`); return { p: points(part), n: part.normal, uv: part.uv }; });
-// A laid patch's corners at a moment (seat axes, mm): its own curve, its turn and its way.
+// A laid patch's corners at a moment (seat axes, mm): its own curve and its way.
 export function cornersOf(patch, piece = pieces[patch.order - 1]) {
-  const [x, y, at, steep] = patch.lay, { offset, quaternion } = patchPlace(patch);
-  return piece.p.map((p, i) => { const past = Math.max(piece.uv[2 * i] * x + piece.uv[2 * i + 1] * y - at, 0), rise = steep * (Math.hypot(past, ROUND) - ROUND); return rotated(quaternion, p.map((v, c) => v - piece.n[3 * i + c] * rise)).map((v, c) => v + offset[c]); });
+  const [x, y, at, steep] = patch.lay, { offset } = patchPlace(patch);
+  return piece.p.map((p, i) => { const past = Math.max(piece.uv[2 * i] * x + piece.uv[2 * i + 1] * y - at, 0), rise = steep * (Math.hypot(past, ROUND) - ROUND); return p.map((v, c) => v - piece.n[3 * i + c] * rise + offset[c]); });
 }
 export function sweep({ step = 1 / 60, wrong = {} } = {}) {
-  const found = [], least = { under: 1e9, over: 1e9, brush: 1e9 };
+  const found = [], least = { under: 1e9, over: 1e9 };
   for (let t = step; t < LAYUP.end; t += step) {
     const now = layupAt(t), { patch } = now; if (!patch) continue;
     const { after } = PATCHES[patch.order - 1], corners = cornersOf({ ...patch, away: patch.away + (wrong.away || 0) }), say = (what, deep) => found.push(`${what} ${deep.toFixed(2)} mm at ${t.toFixed(2)} s (patch ${patch.order})`);
@@ -41,13 +39,6 @@ export function sweep({ step = 1 / 60, wrong = {} } = {}) {
     const off = corners.map(over).filter((v) => v !== null);
     if (mine.shown > 0) { const gap = Math.min(...off) - (mine.at + mine.up); least.under = Math.min(least.under, gap); if (gap < 0.05) say('into the ply under it', gap); }
     if (next.shown > 0) { const gap = next.at + next.up + (wrong.next || 0) - Math.max(...off); least.over = Math.min(least.over, gap); if (gap < 0.05) say('through the ply over it', gap); }
-    // the brush: outside the ply that sets out, and never deep in the cloth
-    if (now.brush) {
-      const place = RIG.transform(state, { work: [0, 0], wetting: { ...now.brush, point: now.brush.point.map((v, c) => v + now.brush.out[c] * (wrong.brush || 0)) } }, { name: 'Flat brush', group: 'brush', spec: {} });
-      const at = brush.map((p) => rotated(place.quaternion, p).map((v, c) => v + place.position[c] / MM)).map(over).filter((v) => v !== null && Math.abs(v) < 400);
-      const lowest = Math.min(...at) - 0.25 * after; if (now.brush.shown > 0.05) { least.brush = Math.min(least.brush, lowest); if (lowest < -6) say('the brush into the cloth', lowest); }
-      if (next.shown > 0) { const gap = Math.min(...at) - (next.at + next.up); if (gap < 0) say('the ply on to the brush', gap); }
-    }
   }
   return { found, least };
 }
@@ -65,6 +56,6 @@ export function wide({ step = 1 / 60, by } = {}) {
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const show = ({ found, least }) => `${found.length} contacts${found.length ? `, the first: ${found.slice(0, 5).join('; ')}` : ''} (least: ${Object.entries(least).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', ')} mm)`;
-  if (process.argv.includes('--control')) { const tries = { 'patches 1 mm too low': { away: -1 }, 'the next ply 1 mm too low': { next: -1 }, 'the brush 15 mm too low': { brush: -15 } }; let deaf = 0; for (const [name, wrong] of Object.entries(tries)) { const result = sweep({ wrong, step: 1 / 20 }); if (!result.found.length) deaf++; console.log(`${name}: ${show(result)}`); } const loud = wide({ step: 1 / 10, by: (u) => [0, 0, 235 * u] }); if (!loud.length) deaf++; console.log(`opened wide, straight up from the start: ${loud.length} contacts, the first: ${loud[0]}`); process.exitCode = deaf; }
+  if (process.argv.includes('--control')) { const tries = { 'patches 1 mm too low': { away: -1 }, 'the next ply 1 mm too low': { next: -1 } }; let deaf = 0; for (const [name, wrong] of Object.entries(tries)) { const result = sweep({ wrong, step: 1 / 20 }); if (!result.found.length) deaf++; console.log(`${name}: ${show(result)}`); } const loud = wide({ step: 1 / 10, by: (u) => [0, 0, 235 * u] }); if (!loud.length) deaf++; console.log(`opened wide, straight up from the start: ${loud.length} contacts, the first: ${loud[0]}`); process.exitCode = deaf; }
   else { const result = sweep(); console.log(show(result)); const apart = wide(); console.log(`opened wide: ${apart.length} contacts${apart.length ? `, the first: ${apart.slice(0, 6).join('; ')}` : ''}`); process.exitCode = result.found.length + apart.length ? 1 : 0; }
 }

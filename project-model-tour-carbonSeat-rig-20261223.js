@@ -38,7 +38,7 @@ const RIM = [104.6, 105, 105.1, 103.1, 98.2, 91.2, 82.7, 72.9, 61.8, 51.3, 40.4,
 export const rimAt = (seconds) => { const at = Math.min(RIM.length - 1, Math.max(0, seconds * 10)), k = Math.min(RIM.length - 2, Math.floor(at)); return Math.max(0, mix(RIM[k], RIM[k + 1], at - k)); };
 // (at the stored fall's own start the upper film is one smooth dome, which reads as blown plastic: it comes in as it is BAG_FROM seconds later, with its folds)
 export const BAG_FROM = 0.3;
-export const FALL = Object.freeze({ sides: 4.2, main: 4.4, bag: 4.13 - BAG_FROM });
+export const FALL = Object.freeze({ sides: 2.1, main: 3.4333, bag: 4.13 - BAG_FROM });
 
 // ---- the channels (all 0: the finished shell as the page has it) ----
 // turn, lift: the work's place. open: the shell parted evenly into its layers. wide: opened wide into three, with two local patches between
@@ -221,7 +221,7 @@ export const RIG = Object.freeze({
     if (PIECES[name]) {
       const [clock] = PIECES[name], at = pose[clock] || 0, film = clock === 'bag', lower = name === 'Bag film, under the mould';
       // (the lower film lies on the board while the board is there; it comes and goes with `sheet`)
-      const shown = lower ? pose.sheet || 0 : soft(0, 0.85, at), drop = at < 1 && !lower ? (film ? 100 * (1 - at * at) : 80 * (1 - smooth(at))) : 0;
+      const shown = lower ? pose.sheet || 0 : soft(0, 0.85, at), drop = at < 1 && !lower ? (film ? 100 * (1 - at * at) : 140 * (1 - at)) : 0; // (a cloth comes on at an even pace; its stored movement goes on at the same one)
       if (!(shown > 0) || (!film && (pose.laid || !(at > 0)))) return AWAY;
       return ride([0, 0, 0], { visible: true, opacity: shown }, film ? pose.film : pose.work, drop);
     }
@@ -232,13 +232,13 @@ export const RIG = Object.freeze({
     }
     if (group === 'laid patches') {
       const patch = pose.layup?.patch; if (patch?.order !== spec.order || !(patch.shown > 0) || pose.body > 0) return AWAY;
-      const { offset, quaternion } = patchPlace(patch); return ride(offset, { quaternion: times(turnOf(pose.work[0]), quaternion), visible: true, opacity: patch.shown });
+      return ride(patchPlace(patch).offset, { visible: true, opacity: patch.shown });
     }
     if (group === 'laminate') return pose.body > 0 && !(pose.off > 0) ? ride([0, 0, 0], { visible: true }) : AWAY;
     if (group === 'offcuts') { if (!(pose.off > 0)) return AWAY; const { away, left } = offcutAt(spec.order, pose.off); return left > 0 ? ride(spec.apart.map((v) => v * away), { visible: true, opacity: left }) : AWAY; }
     if (group === 'trim line') return pose.trim > 0 ? ride([0, 0, 0], { visible: true, opacity: 1 - soft(0.2, 1.4, pose.off - (name === 'Trim line, edge' ? 0 : 3.6)) }) : AWAY;
     if (group === 'brush') {
-      const b = pose.layup ? pose.layup.brush : pose.wetting; if (!(b?.shown > 0)) return AWAY;
+      const b = pose.layup ? null : pose.wetting; if (!(b?.shown > 0)) return AWAY;
       // the handle leans back over the way it goes; the flat of the brush faces along the row
       const handle = unit([b.side * Math.sin(b.lean) * -1, b.out[1] * Math.cos(b.lean), b.out[2] * Math.cos(b.lean)]), across = unit(crossed(handle, [b.way, 0, 0])), flat = crossed(across, handle), own = basisTurn(across, handle, flat), whole = times(turnOf(pose.work[0]), own);
       return { position: scaled(placed(b.point.map((v, i) => v + b.out[i] * 3.6), pose.work)), quaternion: whole, visible: true, opacity: b.shown };
@@ -277,7 +277,7 @@ function write(channels, pose) {
   if (!making) return null;
   const key = `${pose.key}`; if (key === written) return null; written = key;
   const { wetting, bagging } = pose, crease = soft(2.2, 3.6, bagging), stroke = wetting.stroke || [0, 1, 0, 0];
-  for (const slot of TWILLS) { const own = making.controls(slot); own.wet.value.set(0, -1, -wetting.front, 7); own.stroke.value.fromArray(stroke); if (own.lap) own.lap.value = soft(1.4, 2.2, (pose.main || 0) - 1); }
+  for (const slot of TWILLS) { const own = making.controls(slot); own.wet.value.set(0, -1, -wetting.front, 7); own.stroke.value.fromArray(stroke); if (own.lap) own.lap.value = soft(2.0, 3.2, (pose.main || 0) - 1); }
   for (const slot of ['Carbon twill, laminate', 'Carbon twill, loose threads']) making.controls(slot).cure.value = pose.cure || 0;
   making.controls('Putty').run.value = pose.filled || 0; making.controls('Trim line').run.value = pose.trim || 0; making.controls('Bristles').wetTip.value = wetting.wet || 0;
   for (const slot of ['Clear film: over the back', 'Clear film: under the mould']) making.controls(slot).crease.value = crease;
@@ -339,7 +339,7 @@ const LAYER_STEP = 0.25; // a twentieth of the 5 mm wall
 export const ASSETS = Object.freeze({
   // (a step chosen before the package is here waits for it that long, once; played on without it, the package goes on the stage with the next step)
   base: '', wait: 7000, between: true,
-  files: { [FILE]: { file: 'assets/studio-motion/carbon-seat-20261223/making.bb484d7de523afdc.json', reader: async (options) => { const { readPackage } = await import('./project-model-tour-package-20261223.js'); const read = await readPackage(options); await fitPatches(read); making = read; written = ''; const { scene, steps } = making; steps.push(['the trim line on both sides', () => { for (const { name, children } of scene.children) if (name.startsWith('Trim line')) for (const { geometry } of children) bothSides(geometry); }]); return making; } } },
+  files: { [FILE]: { file: 'assets/studio-motion/carbon-seat-20261223/making.fe3c1e883f0c3091.json', reader: async (options) => { const { readPackage } = await import('./project-model-tour-package-20261223.js'); const read = await readPackage(options); await fitPatches(read); making = read; written = ''; const { scene, steps } = making; steps.push(['the trim line on both sides', () => { for (const { name, children } of scene.children) if (name.startsWith('Trim line')) for (const { geometry } of children) bothSides(geometry); }]); return making; } } },
   sets: [[FILE]],
   parts: [
     ...BLOCKS.map(([node, apart], k) => block(`Block, ${node}`, { order: k + 1, apart })), named('mould seams', {}, { dissolve: true, cast: false })('Open seams'), ...SEAMS.map((node) => putty(`Putty, ${node}`)),

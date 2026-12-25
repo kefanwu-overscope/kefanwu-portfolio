@@ -7,6 +7,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 import { existsSync, readFileSync } from 'node:fs';
 import { buildTimeline, beatIndexAt, cameraAt, captionAt, channelAt, explodeAt, lightAt, overlayDraw, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
+import * as PROPS from '../../project-model-tour-javelin-props-20261225.js';
 import { AIRCRAFT, BENCH, CENTRE, MM, PAIRS, RIG, SCREENED, SLICE, TOUR, attitude, spinOf, strapAt } from '../../project-model-tour-javelin-20261223.js';
 import { QUARTERS, TURNS } from '../../project-model-tour-javelin-rig-20261223.js';
 
@@ -35,7 +36,7 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 
 const DESIGN = ['result', 'goal', 'sequence', 'thrust', 'shape', 'inside', 'propellers'], FABRICATION = ['printed', 'tubes', 'assembly', 'bench', 'status'];
 // The few words on stage that are not the page's own sentences: what a picture or a number is.
-const STAGE_ONLY = ['Intended', 'Calculated', '8S, 10% slip assumed', 'Tip Mach at 300 km/h', 'Pitch speed, km/h', 'Above RPM limit'];
+const STAGE_ONLY = ['Intended', 'Calculated', '8S, 10% slip assumed', 'Diameter × pitch', '5 × 5 in', '5.25 × 6.25 in', '5.5 × 6.5 in', '6 × 6 in', '6.5 × 6.5 in', 'Pitch speed', 'km/h', 'Pitch speed, km/h', 'Goal 300 km/h', 'Too slow', 'Tip Mach', 'at 300 km/h', 'Tip Mach at 300 km/h', 'Limit 0.80', 'Tip too fast', 'Fits both'];
 
 test('The engine lists the Javelin\'s tour; two chapters; every caption stands long enough for its words', () => {
   assert.equal(TOUR_MODULES.javelin, './project-model-tour-javelin-20261223.js');
@@ -104,7 +105,7 @@ test('The look inside: the front bay with its cover off, then the rear, where th
   assert(!stageStrings(TOUR).some(({ text }) => /remote id/i.test(text)));
 });
 
-test('Every word on the stage is the page\'s own, from the field it names, but for six that say what a picture or a number is', () => {
+test('Every word on the stage is the page\'s own, from the field it names, but for "Intended" and the comparison\'s own signs, sizes and limits', () => {
   const strings = stageStrings(TOUR); assert(strings.length >= 30);
   for (const { beat, field: slot, text, source } of strings) {
     if (!source && STAGE_ONLY.includes(text)) continue;
@@ -173,16 +174,26 @@ test('The tour\'s own strap ends where the package\'s strap lies, and the slice 
   assert.deepEqual(BENCH.filter((name) => !manifest.nodes.some((node) => node.name === name)), []);
 });
 
-test('"Intended" stands beside the turn, and the chart has the owner\'s ten rows under "Calculated" and what they assume', () => {
+test('"Intended" stands beside the turn, and the propellers compared are rows of the owner\'s screening under "Calculated" and what they assume', () => {
   const sequence = beatOf('sequence'), arc = sequence.overlays.find(({ kind }) => kind === 'mark'), local = (t) => t - sequence.start;
   assert.equal(arc.label.text, 'Intended'); assert(local(arc.draw[1]) <= 1.5 && local(arc.out[0]) >= 7.9, 'from the first turn to the last');
   assert.equal(sequence.ghosts.length, 1); assert.equal(sequence.ghosts[0].at.length, 2); assert(sequence.ghosts[0].parts.every((name) => AIRCRAFT.includes(name)));
-  const beat = beatOf('propellers'), chart = beat.overlays.find(({ kind }) => kind === 'chart');
-  assert.deepEqual(chart.tags.map(({ text }) => text), ['Calculated', '8S, 10% slip assumed']); assert.equal(chart.y.label.text, 'Tip Mach at 300 km/h');
-  assert.equal(chart.points.length, 10); assert.equal(chart.pick, undefined, 'no propeller is picked out'); assert.deepEqual(chart.limits.map(({ axis, at }) => [axis, at]), [['x', 300], ['y', 0.8]]);
+  const beat = beatOf('propellers'), chart = beat.overlays.find(({ kind }) => kind === 'compare');
+  assert.deepEqual(chart.tags.map(({ text }) => text), ['Calculated', '8S, 10% slip assumed']); assert.equal(chart.rows[1].short.text, 'Tip Mach at 300 km/h');
+  assert.equal(SCREENED.length, 10); assert.deepEqual(chart.rows.map(({ of, at }) => [of, at]), [['speed', 300], ['mach', 0.8]]);
   // The script's own check, worked out again: helical tip speed at 300 km/h over 343 m/s, at the estimated 37,128 RPM, for the diameters it screened (in).
-  const mach = (inches) => Math.hypot(Math.PI * inches * 0.0254 * 37128 / 60, 300 / 3.6) / 343, near = (value) => [5, 5.2, 5.25, 5.5, 6, 6.5].some((d) => Math.abs(mach(d) - value) < 0.002);
-  for (const [speed, tip] of SCREENED) { assert(near(tip), `${tip}`); assert([5, 6, 6.25, 6.5].some((pitch) => Math.abs(pitch * 0.0254 * 37128 * 60 / 1000 * 0.9 - speed) < 0.2), `${speed}`); }
-  assert.equal(SCREENED.filter(([, , within]) => within).length, 3); assert.deepEqual(chart.hollow.points, [0, 1, 2, 3, 4, 5, 6]);
-  assert(!/\d(\.\d+)?\s?x\s?\d/i.test(stageStrings(TOUR).map(({ text }) => text).join(' ')), 'no propeller is named');
+  const mach = (inches) => Math.hypot(Math.PI * inches * 0.0254 * 37128 / 60, 300 / 3.6) / 343, speedOf = (pitch) => pitch * 0.0254 * 37128 * 60 / 1000 * 0.9;
+  for (const [d, p, speed, tip] of SCREENED) { assert(Math.abs(mach(d) - tip) < 0.002, `${d} in: ${tip}`); assert(Math.abs(speedOf(p) - speed) < 0.2, `${p} in: ${speed}`); }
+  assert.equal(SCREENED.filter((row) => row[4]).length, 3);
+  // Five side by side, three on a phone: too slow, tip too fast and the one that clears both lines are there on either; its row within the RPM limit is the one shown.
+  for (const [narrow, count] of [[false, 5], [true, 3]]) { const rows = PROPS.shownOn(narrow); assert.equal(rows.length, count); assert(rows.every((row) => SCREENED.includes(row))); assert.deepEqual([...new Set(rows.map(PROPS.fails))], ['speed', null, 'mach']); assert.equal(rows.filter((row) => !PROPS.fails(row)).length, 1); assert.equal(rows.find((row) => !PROPS.fails(row))[4], true); }
+  assert.deepEqual(chart.candidates, PROPS.shownOn(false)); assert.deepEqual(chart.sizes.map(({ text }) => text), ['5 × 5 in', '5.25 × 6.25 in', '5.5 × 6.5 in', '6 × 6 in', '6.5 × 6.5 in']);
+  // One at a time: each goes pale only once its own measure has come to rest, and all of it stands at the hold.
+  chart.candidates.forEach((row, k) => { const why = PROPS.fails(row), fall = chart.falls[k]; assert.equal(Boolean(fall), Boolean(why)); if (why) assert(fall[0] >= chart.rows.find(({ of }) => of === why).rise[1]); });
+  const at = PROPS.comparisonAt(chart, 7.4); assert(at.every(({ rise, dropped, fails }) => rise.speed === 1 && rise.mach === 1 && dropped === (fails ? 1 : 0)));
+  const said = stageStrings(TOUR).filter((one) => one.beat === 'propellers').map(({ text }) => text).join(' '); assert(!/\b(fitted|flown|chosen|selected|bought)\b|\dE\b|\bEC\b|APC|Pylon/.test(said), 'no propeller is named or said to be the one used');
+  // True sizes at one scale, and the twist of the asked pitch: at 40 mm out on the blade its helix.
+  for (const [d, p] of PROPS.shownOn(false)) { const { p: points, t } = PROPS.propellerMesh(d, p), tip = Math.max(...points.map(([, , z]) => z)); assert(Math.abs(2 * tip - 25.4 * d) < 1e-6, `${d} in across`);
+    const s = d / 5, edges = new Map(); for (const f of t) f.forEach((a, i) => { const b = f[(i + 1) % 3], key = [a, b].sort((x, y) => x - y).join(); edges.set(key, (edges.get(key) || 0) + 1); }); assert([...edges.values()].every((n) => n === 2), 'closed');
+    assert(Math.abs(PROPS.twistAt(40, d, p) + Math.atan(5 * 25.4 / (2 * Math.PI * 40)) - Math.atan(p * 25.4 / (2 * Math.PI * 40 * s))) < 1e-9); }
 });

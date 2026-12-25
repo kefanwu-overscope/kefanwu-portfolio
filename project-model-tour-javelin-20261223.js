@@ -7,9 +7,11 @@
 // each with the field it is read from. What is recorded, read from photographs, or schematic: tools/model-tour/README.md, "The Javelin's tour".
 //
 // It poses the package assets/studio-motion/javelin-20261223/ through its own rig (project-model-tour-javelin-rig-20261223.js, the file its
-// clearance sweep uses), and adds four small parts of its own: a slice of a wing, the strap while it is being closed, two soft shadows.
+// clearance sweep uses), and adds small parts of its own: a slice of a wing, the strap while it is being closed, two soft shadows, the propellers it compares.
 import { ONBOARD, QUARTERS, TURNS, UNITS_PER_MM, createJavelinRig } from './project-model-tour-javelin-rig-20261223.js';
-import { arcPoints, toolkit } from './project-model-tour-toolkit-20261223.js';
+import { arcPoints } from './project-model-tour-toolkit-20261223.js';
+import { APART, GOAL_SPEED, GUTTER, HEADROOM, HIGH, MACH_LIMIT, REACH, SHOWN as SHOWN_PROPS, TURN, across, fails, propellerMesh, sizeText, tools as toolkit } from './project-model-tour-javelin-props-20261225.js';
+export { SCREENED } from './project-model-tour-javelin-props-20261225.js';
 
 export const MM = UNITS_PER_MM, AXIS = 0.7871454358100891;
 // A place in millimetres from the middle of the body's axis (x back, y starboard, z up), and lengths, in the model's units.
@@ -140,7 +142,11 @@ function shadowMesh([x0, x1, y0, y1], { soft = 30, dark = 0.34, open = null } = 
   return { position: Float32Array.from(position), index: Uint32Array.from(index), color: Float32Array.from(color), colorSize: 4 };
 }
 const GROUND = { color: '#ffffff', basic: true, transparent: true, vertexColors: true, toneMapped: false };
+// (the row of propellers in the propeller step)
+export const CANDIDATES = Object.freeze(SHOWN_PROPS.map(([d, p]) => `candidate_${d}x${p}`));
+function candidateMesh([d, p]) { const made = propellerMesh(d, p); return { position: Float32Array.from(made.p.flat().map((v) => v * MM)), index: Uint32Array.from(made.t.flat()) }; }
 const PROCEDURAL = Object.freeze([
+  ...CANDIDATES.map((name, k) => ({ name, group: name, build: () => candidateMesh(SHOWN_PROPS[k]), material: { like: SOLO[0] } })),
   STRAP_PART,
   { name: 'wing_slice', group: 'wing_slice', build: sliceMesh, material: { color: '#ffffff', vertexColors: true, roughness: 0.62, side: 'double' } },
   { name: 'stand_shadow', group: 'stand_shadow', shadow: false, renderOrder: -2, build: () => shadowMesh([-34, 107, -77, 77], { open: [-14, 88, -50, 50] }), material: GROUND },
@@ -158,7 +164,7 @@ export const CENTRE = at(-7, 0, 0);
 export const attitude = ({ pitch = 0, yaw = 0, roll = 0 }) => times(times(about([0, 0, 1], yaw), about([0, 1, 0], pitch)), about([1, 0, 0], roll));
 const AWAY = Object.freeze({ position: [0, 0, 0], quaternion: [0, 0, 0, 1], visible: false });
 const CHANNELS = Object.freeze(['shown', 'pitch', 'yaw', 'roll', 'spin', 'top', 'right', 'pair', 'screws', 'cover', 'nose', 'tail_screws', 'tail', 'quarters', 'packs', 'nuts', 'propellers', 'props', 'motor_screws', 'motors', 'leads', 'tubes', 'shades',
-  'stand', 'strap', 'tied', 'ground', 'jig', 'feed', 'slice', 'face', 'push_top_left', 'push_bottom_left', 'push_bottom_right', 'push_top_right', 'forward']);
+  'stand', 'strap', 'tied', 'ground', 'jig', 'feed', 'slice', 'face', 'push_top_left', 'push_bottom_left', 'push_bottom_right', 'push_top_right', 'forward', 'candidates']);
 // Rotors: the shared turn, and what the faster pair turns beyond it. Neighbours turn opposite ways.
 export const PAIRS = Object.freeze({ top: ['top_left', 'top_right'], right: ['top_right', 'bottom_right'], pair: ['top_left', 'bottom_right'] });
 export const spinOf = (c, q) => TURNS[q] * ((c.spin || 0) + Object.keys(PAIRS).reduce((sum, name) => sum + (PAIRS[name].includes(q) ? c[name] || 0 : 0), 0));
@@ -173,7 +179,7 @@ export const RIG = Object.freeze({
   // shown: see SHOWN; pitch, yaw, roll: the whole aircraft about its own middle, degrees (nose up, nose to port, starboard side down... each about its axis);
   // spin, top, right, pair: rotors (spinOf); props: 1 while the propellers and their nuts are on the page; leads, shades: 1 shown; stand: 1 away, 0 under the
   // body; strap: 0 open to 1 laid round; tied: 1 the finished strap, with its ring and stitching; ground: the stand's shadow;
-  // slice, face: the wing slice out of the wing, and turned to the reader; push_*: the thrust arrows; forward: the one propeller set forward and aside.
+  // slice, face: the wing slice out of the wing, and turned to the reader; push_*: the thrust arrows; forward: the one propeller set forward and aside; candidates: the row of propellers, 0 away, turned to its rest at 1.
   // (the parts' shaders, and those of their fading copies, compiled between the first frames: the first part to fade, the aircraft round the one wing,
   // held the picture for 0.7 s)
   deferParts: true, precompile: true,
@@ -215,6 +221,7 @@ export const RIG = Object.freeze({
 });
 const REST_OWN = { slice: 0, face: 0 }, NEAR = 0.34; // (how far below the stand is when its strap comes into sight)
 function ownPart(name, c) {
+  if (CANDIDATES.includes(name)) return candidatePart(name, c);
   if (name === 'strap_closing') return { position: mm(0, 0, -130 * (c.stand ?? 1)), quaternion: [0, 0, 0, 1], visible: (c.stand ?? 1) < NEAR && !((c.tied || 0) >= 1), opacity: 1 - smooth(((c.stand ?? 1) - 0.08) / (NEAR - 0.08)) };
   if (name === 'stand_shadow') return { position: [0, 0, 0], quaternion: [0, 0, 0, 1], visible: (c.ground || 0) > 0, opacity: c.ground || 0 };
   if (name === 'jig_shadow') { const on = c.shown === 2.5 || c.shown === 3 ? c.jig || 0 : 0; return { position: mm(JIG_BY, 0, 0), quaternion: [0, 0, 0, 1], visible: on > 0, opacity: on }; }
@@ -380,27 +387,39 @@ const INSIDE = {
   channels: channels(14.5, { screws: [[0.2, 0], [0.8, 1], [9, 1], [9.5, 0]], cover: [[0.5, 0], [1.8, 1], [9, 1], [9.5, 0]], packs: [[0, 0], ...step(0.05, 0, 1), [1.9, 1], [4.3, 0]] }),
 };
 
-// The ten propellers of the owner's screening, from its saved table: pitch speed (km/h) and tip Mach at 300 km/h. Hollow: the estimated motor speed
-// is above that propeller's own RPM limit. Two pairs share a place, one of each hollow: the hollow one is drawn first and larger, round the other.
-// Calculated for 8S with 10% slip assumed, which is not how the aircraft is built; no propeller is named, marked as chosen or linked to a use.
-export const SCREENED = Object.freeze([
-  [254.6, 0.760, false], [305.6, 0.787, false], [318.3, 0.794, false], [331.0, 0.828, false], [305.6, 0.897, false], [305.6, 0.967, false], [331.0, 0.967, false],
-  [318.3, 0.794, true], [331.0, 0.828, true], [254.6, 0.897, true]]);
-const SOLO_VIEW = { ...view(-30, 10), aim: at(19, -91, 91), span: mm(150, 150), phoneSpan: mm(210, 150), lens: 16 };
+// Five of the ten propellers of the owner's screening (three on a phone held upright), side by side at one scale: project-model-tour-javelin-props-20261225.js.
+// Every mark rises along its measure; those that miss a line go pale one after another, the reason at that line. Calculated for 8S with 10% slip
+// assumed, which is not how the aircraft is built; no propeller is said to be bought, fitted or chosen, and the aircraft's own one is off the page first.
+const ROW_VIEW = view(-30, 10), ROW_SIDE = (() => { const side = cross([0, 0, 1], ROW_VIEW.dir), l = Math.hypot(...side); return side.map((v) => v / l); })(), ROW_UP = cross(ROW_VIEW.dir, ROW_SIDE), ROW_AT = at(19, -91, 91);
+const onRow = (u, v) => ROW_AT.map((c, i) => c + (ROW_SIDE[i] * u + ROW_UP[i] * v) * MM);
+// (blade upright in the picture's plane; `turn` degrees round it from edge-on, so that its twist is seen)
+const rowTurn = (turn) => { const a = turn * DEG, back = ROW_VIEW.dir.map((v, i) => -v * Math.cos(a) - ROW_SIDE[i] * Math.sin(a)); return fromAxes(back, cross(ROW_UP, back), ROW_UP); };
+function candidatePart(name, c) {
+  const k = CANDIDATES.indexOf(name), on = c.candidates || 0;
+  return { position: onRow(across(k), 0), quaternion: rowTurn(mix(...TURN, smooth(on))), visible: on > 0 };
+}
+const ROW_LEFT = -GUTTER / 2, ROW_DOWN = HIGH / 2 - HEADROOM - REACH; // (where the whole comparison's middle is from the row's own, mm)
+const FALLS = (() => { let next = 5.55; return SHOWN_PROPS.map((row) => (fails(row) === 'speed' ? [3.5, 4.1] : fails(row) === 'mach' ? [next, (next += 0.4) + 0.2] : null)); })();
+const ROW_GONE = (k) => (FALLS[k] ? [8.0, 8.5] : [8.45, 8.95]);
+const COMPARE = { ...ROW_VIEW, aim: onRow(ROW_LEFT, -ROW_DOWN), span: mm(GUTTER + SHOWN_PROPS.length * APART, HIGH), phoneSpan: mm(SHOWN_PROPS.length * APART, 2 * REACH + 8), phoneShift: mm(-ROW_LEFT, ROW_DOWN), margin: 1, lens: 16 };
 const PROPELLERS = {
   id: 'propellers', eyebrow: 'Propellers',
   title: text('Propeller suitability', `${PAGE}.engineering.checks[1][0]`),
   line: text('MATLAB screening of 10 candidates for RPM, pitch speed, and tip Mach', `${PAGE}.engineering.checks[1][1]`),
   evidence: text('Calculated selection', `${PAGE}.engineering.checks[1][3]`),
   leader: null, duration: 10, travel: [0, 0.001], caption: [0.9, 9.2], hold: 7.4,
-  camera: { ...SOLO_VIEW, panel: 'chart', path: [{ t: 0.001, ...JOIN.one, panel: null }, { t: 1.5, hold: 6.9, ...SOLO_VIEW }, { t: 9.55, ...JOIN.nose, panel: null }, { t: 10, ...JOIN.nose, panel: null }] },
-  light: light(10, SHOP), pose: [], lines: [], clear: [{ parts: SOLO, out: [8.6, 9.1], in: [10.5, 10.6], paper: true }, { parts: NOSE, out: [-0.2, -0.1], in: [8.95, 9.45], paper: true }],
-  overlays: [{ kind: 'chart', label: text('Propeller selection', `${DATA}.details[5].title`), tags: [text('Calculated', null), text('8S, 10% slip assumed', null)],
+  camera: { ...COMPARE, panel: 'compare', path: [{ t: 0.001, ...JOIN.one, panel: null }, { t: 1.4, hold: 7.0, ...COMPARE }, { t: 9.55, ...JOIN.nose, panel: null }, { t: 10, ...JOIN.nose, panel: null }] },
+  light: light(10, SHOP), pose: [], lines: [],
+  clear: [{ parts: SOLO, out: [0.1, 0.6], in: [10.5, 10.6], paper: true }, { parts: NOSE, out: [-0.2, -0.1], in: [8.95, 9.45], paper: true },
+    ...CANDIDATES.flatMap((name, k) => [{ parts: [name], out: [-0.2, -0.1], in: [0.65 + 0.11 * k, 1.15 + 0.11 * k], paper: true }, ...(FALLS[k] ? [{ parts: [name], out: FALLS[k], floor: 0.3, paper: true }] : []), { parts: [name], out: ROW_GONE(k), in: [10.5, 10.6], paper: true }])],
+  overlays: [{ kind: 'compare', label: text('Propeller selection', `${DATA}.details[5].title`), tags: [text('Calculated', null), text('8S, 10% slip assumed', null)],
     say: text('Prop_Analysis.mlx screens 10 candidate propellers using estimated motor RPM, geometric pitch speed with 10% assumed slip, RPM limits and helical tip Mach.', `${MORE}.sections[2].items[1].value`),
-    x: { label: text('Pitch speed, km/h', null), from: 240, to: 340, ticks: [260, 280, 300, 320, 340] }, y: { label: text('Tip Mach at 300 km/h', null), from: 0.7, to: 1, ticks: [0.7, 0.8, 0.9, 1], digits: 1 },
-    points: SCREENED.map(([speed, mach, within], k) => [speed, mach, !within && SCREENED.some(([v, m], j) => j !== k && v === speed && m === mach) ? 1.9 : 1]), limits: [{ axis: 'x', at: 300, label: text('300 km/h', `${PAGE}.engineering.goal`) }, { axis: 'y', at: 0.8 }],
-    hollow: { points: SCREENED.flatMap(([, , within], k) => (within ? [] : [k])), at: [4.6, 5.3], label: text('Above RPM limit', null) }, draw: [1.5, 3.9], out: [7.9, 8.4] }],
-  channels: channels(10, { shown: [[0, 1], ...step(8.7, 1, 1.5)], props: [[0, 1]] }),
+    candidates: SHOWN_PROPS, sizes: SHOWN_PROPS.map((row) => text(sizeText(row), null)), measures: text('Diameter × pitch', null), plane: onRow, fits: text('Fits both', null), fitsAt: [6.75, 7.15], falls: FALLS,
+    rows: [
+      { of: 'speed', label: text('Pitch speed', null), unit: text('km/h', null), short: text('Pitch speed, km/h', null), limit: text('Goal 300 km/h', null), why: text('Too slow', null), at: GOAL_SPEED, from: 235, to: 345, rise: [2.0, 3.4] },
+      { of: 'mach', label: text('Tip Mach', null), unit: text('at 300 km/h', null), short: text('Tip Mach at 300 km/h', null), limit: text('Limit 0.80', null), why: text('Tip too fast', null), at: MACH_LIMIT, from: 0.74, to: 0.98, digits: 2, rise: [4.3, 5.5] },
+    ], draw: [1.0, 1.6], out: [7.9, 8.4] }],
+  channels: channels(10, { shown: [[0, 1], ...step(8.7, 1, 1.5)], props: [[0, 1]], candidates: [[0, 0], ...step(0.62, 0, 0.001), [2.6, 1], [9.2, 1], ...step(9.3, 1, 0)] }),
 };
 
 const PRINTED = {

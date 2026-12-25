@@ -8,7 +8,7 @@ import { installSourceMaterial } from './studio-inspector-materials.js?v=refined
 import { FILM_RENDER_ORDER, filmOf, finishesFor, installStudioFinish } from './studio-finishes-20261223.js';
 import { fitCameraEnvelope } from './studio-inspector-camera.js';
 
-const RELEASE = 'home-20261224';
+const RELEASE = 'notes-20261225';
 const ASSET_ROOT = new URL('./assets/studio-motion/', import.meta.url);
 const WORLD_ROTATION = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 const toWorld = (point) => new THREE.Vector3().fromArray(point).applyQuaternion(WORLD_ROTATION);

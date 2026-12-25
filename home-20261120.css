@@ -372,24 +372,22 @@
 .white-home .studio-entry-preview img,
 .white-home .studio-entry-link:hover .studio-entry-preview img { transform: none; transition: none; }
 
-/* The studio at the end of the catalogue (index.html .studio-tile, polish-20261222): in three columns and in two,
-   the 17 cards leave one cell empty beside the last one (16 left two, and only in three columns), and the studio
-   fills it instead of a section of its own: its picture where the cards have theirs, its heading on the line of
-   their titles, its button below. Only while all 17 projects are listed and the search is empty: script.js
-   gives the tile .is-hidden and the section .is-shown otherwise, so one of the two is always on the page. It is
-   not a card (no number, not counted, not searched); it fades with the cards when a filter changes. */
+/* The studio at the end of the catalogue (index.html .studio-tile, polish-20261222): in three columns the 16 cards
+   leave two cells empty beside the last one, and the studio fills them instead of a section of its own. In two
+   columns they leave none, so there the section stays. Only while all 16 projects are listed and the search is
+   empty: script.js gives the tile .is-hidden and the section .is-shown otherwise, so one of the two is always on
+   the page. It is not a card (no number, not counted, not searched); it fades with the cards when a filter changes. */
 .white-home .studio-tile { display: none; }
-@media (min-width: 601px) {
+@media (min-width: 1001px) {
   .white-home .studio-entry:not(.is-shown) { display: none; }
   .white-home .studio-tile {
-    display: grid; grid-column: -2 / -1; grid-row: span 4; grid-template-rows: subgrid; justify-items: start; row-gap: 0;
+    display: grid; grid-column: 2 / -1; grid-row: span 4; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; align-items: center; gap: 20px 28px;
     position: relative; padding-bottom: 48px; color: var(--kw-ink);
   }
   .white-home .studio-tile.is-hidden { display: none; }
-  .white-home .studio-tile-preview { position: relative; width: 100%; aspect-ratio: 640 / 427; overflow: hidden; background: #15171c; }
+  .white-home .studio-tile-preview { position: relative; grid-column: 1 / -1; align-self: stretch; overflow: hidden; background: #15171c; }
   .white-home .studio-tile-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
-  .white-home .studio-tile h2 { margin: 0; padding-top: 20px; color: var(--kw-ink); font: 600 24px/32px var(--kw-f-display); letter-spacing: -.012em; }
-  .white-home .studio-tile .studio-entry-cta { grid-row: span 2; align-self: start; margin-top: 16px; }
+  .white-home .studio-tile h2 { margin: 0; color: var(--kw-ink); font: 600 32px/40px var(--kw-f-display); letter-spacing: -.02em; }
   .white-home .studio-tile:hover .studio-entry-cta { background: var(--kw-ink); color: #fff; }
 }
 
@@ -586,8 +584,6 @@
   .white-home .project-card:not(.project-card--studio) { padding-bottom: 40px; }
   .white-home .project-body h3 { font-size: 22px; line-height: 28px; }
   .white-home .project-card .card-no { padding-top: 26px; }
-  .white-home .studio-tile { padding-bottom: 40px; }
-  .white-home .studio-tile h2 { font-size: 22px; line-height: 28px; }
 
   .white-home .leadership-section { padding-block: 48px 72px; }
   /* Its two sentences keep two lines down to 320px. */
@@ -654,8 +650,7 @@
    enlarges the whole 3:2 plate (--zoom, in picture widths) about its model's centre (--cx, --cy) and
    .card-media cuts it square. The cover, the line drawing and the moving frames are all laid on that same
    plate, so they stay registered and the drawing's wipe keeps its 640:427 geometry. The values come from
-   every frame of each card's pass (white-20261224 manifest): no pose is cut. Only the CFD card runs past its
-   square, on purpose: the plane is fitted and its streamlines fade out at the sides. */
+   every frame of each card's pass (white-20261224 manifest): no pose is cut. */
 @media (max-width: 600px) {
   .white-home .project-grid { --pic: min(35vw, 168px); isolation: isolate; }
   .white-home .project-card:not(.project-card--studio) {
@@ -674,9 +669,6 @@
   .white-home .project-body p.project-sub { display: block; min-height: 0; margin-top: 8px; line-height: 22px; }
   .white-home .project-body p.project-status { margin-top: 8px; }
   .white-home .project-download-text { padding-block: 13px; margin-block: -13px; }
-  .white-home .project-card[data-project="ansysCfd"] :is(.card-explode-poster, .card-media > img, .card-explode-stage) {
-    -webkit-mask-image: linear-gradient(90deg, #0000 11.7%, #000 17.7%, #000 71.1%, #0000 77.1%); mask-image: linear-gradient(90deg, #0000 11.7%, #000 17.7%, #000 71.1%, #0000 77.1%);
-  }
   .white-home .project-card[data-project="steering"] { --zoom: 1.85; --cx: 0.495; --cy: 0.473; }
   .white-home .project-card[data-project="vineRobot"] { --zoom: 2.07; --cx: 0.452; --cy: 0.500; }
   .white-home .project-card[data-project="brakeSim"] { --zoom: 1.52; --cx: 0.528; --cy: 0.498; }
@@ -687,9 +679,8 @@
   .white-home .project-card[data-project="aura"] { --zoom: 1.34; --cx: 0.517; --cy: 0.500; }
   .white-home .project-card[data-project="carbonSeat"] { --zoom: 2.05; --cx: 0.484; --cy: 0.479; }
   .white-home .project-card[data-project="seat"] { --zoom: 1.69; --cx: 0.534; --cy: 0.515; }
-  .white-home .project-card[data-project="ansysCfd"] { --zoom: 1.53; --cx: 0.444; --cy: 0.512; }
-  .white-home .project-card[data-project="pool"] { --zoom: 1.73; --cx: 0.500; --cy: 0.500; }
   .white-home .project-card[data-project="lineFollower"] { --zoom: 1.34; --cx: 0.502; --cy: 0.500; }
+  .white-home .project-card[data-project="pool"] { --zoom: 1.73; --cx: 0.500; --cy: 0.500; }
   .white-home .project-card[data-project="formlabs"] { --zoom: 1.50; --cx: 0.500; --cy: 0.500; }
   .white-home .project-card[data-project="telecaster"] { --zoom: 1.65; --cx: 0.498; --cy: 0.504; }
   .white-home .project-card[data-project="education"] { --zoom: 1.59; --cx: 0.500; --cy: 0.506; }

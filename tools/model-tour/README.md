@@ -2226,7 +2226,7 @@ runs the tour with a stand-in there.
 thinned to `assets/model-tour/brake-heat-20261223/trace.js`; `provenance.json` beside it says from what, how closely, and how it was checked against the page's
 numbers (90.75 % of the time at 350 to 450 °C after three laps; 333 to 453 °C in the last lap) and against the review's published curve. The tool is
 `brake-tour/trace.py`; the run and its script are not in the repository. The review's figure stays in the page's gallery, untouched.
-- *What the colour is:* the model has one temperature for the whole rotor, so the disc wears one even colour from it, on one scale, 0 to 800 °C, the same in both beats; no hot spots and no
+- *What the colour is:* the model has one temperature for the whole rotor, so the disc wears one even colour from it, on one scale, from the model's ambient temperature (23 °C) to 800 °C, the same in both beats; no hot spots and no
   gradients, since the model has none. Everything else keeps its own metal: the model also gives the pads, the hub and the caliper a temperature, but the design review does not, so those are
   neither shown nor in the published file.
 - *How the colour is laid on:* `withHeat` hands the toolkit a copy of its own even colour that leaves the metal's light and shade in (`ON_METAL`); that part of the toolkit's file is as it was (a mark that comes a second time in a beat can keep its name's place there now, `again`).
@@ -2564,7 +2564,7 @@ bamboo body's tests again in four more windows, 390x844, 1000x1100, 844x390 and 
 
 `project-model-tour-carbonSeat-20261223.js` (beats, views, light) and `project-model-tour-carbonSeat-rig-20261223.js` (where every part is) on the
 shared engine, with the shared drawing tools for one beat; the local patches and the layup's clock are `project-model-tour-carbon-patches-20261224.js`.
-Eleven beats in two chapters, Design (3) and Fabrication (8), 105.9 s. The model and the parts of the making are the packages of `tools/carbon-seat-20261223/README.md`; that file says what was measured, what was read from
+Eleven beats in two chapters, Design (3) and Fabrication (8), 104.4 s. The model and the parts of the making are the packages of `tools/carbon-seat-20261223/README.md`; that file says what was measured, what was read from
 photographs and what is schematic on the parts themselves. The owner asked for the tour and said how the shell was made (a mold of 3D-printed
 blocks joined together, the gaps filled with putty; resin brushed on by hand; reinforcement patches of leftover cloth laid at the buttocks, about one
 every other ply; then a vacuum bag). Everything else here is agent judgement.
@@ -2577,13 +2577,13 @@ It is the Mk.8 carbon shell only; nothing of the Mk.7 aluminum seat is in it.
 | Goal | lines over the driver's side: the middle, then the hips and the shoulders | where the three lines lie (on the model's own surface) |
 | Tradeoff | the shell opened wide into three (ply 1, plies 2 and 3, plies 4 to 20), the first two patches between them | the way it opens; **the ten reinforcement patches**, here and in the layup: that offcuts were laid under the driver, about one every other ply, is the owner's; their number, outlines, sizes, places, frayed sides and thickness (0.25 mm each) are not recorded |
 | Mold | the finished shell leaves; 18 blocks go together; the mold turns over; its seams are filled | the blocks' order and ways, the cradle, the stand |
-| Cloth | side pieces, then one sheet, fall over the mold's back | one weave direction; how the cloth falls (a stored simulation; the end of the main sheet over the pan settles straighter than it was worked out, `quiet` in `tools/carbon-seat-20261223/poses.py`) |
+| Cloth | side pieces, then one sheet, are laid over the mold's back: each comes down as a soft arch, touches the crown first and turns down the sides once (2026-12-25; before, each fell flat and sprang) | one weave direction; how the cloth is laid (worked out by `tools/carbon-seat-20261223/lay.py`; no hands are drawn). Where it comes to rest is as before |
 | Resin | the brush works five short rows and the wet goes on by itself over the rest | the brush (a plain flat one), its rows |
-| Layup | patch 1 is laid and brushed, plies 2 and 3 come down on it, and so on to patch 10 and ply 20, every round quicker than the one before | the patches (above); after which plies they lie; only the first one is brushed on stage, the others soak all over from the wet ply under them; the plies coming down as shaped sheets, not cut and laid by hand; that each piece is dry when it is laid; the pale line inside its frayed edge, which stays drier than the rest (about 4 mm) so that a wet piece can still be seen until the next ply covers it |
+| Layup | plies 2 and 3 come down one after another, dry, and turn dark as the resin runs down them; one patch lies down on ply 3; ply 4 covers it; then plies 5 to 20, the same movement shorter and lower each time (2026-12-25; before, all ten patches came from several sides between the plies and the first was brushed) | the patch (above) and after which ply it lies; that one stands for the ten; the plies coming down as shaped sheets, not cut and laid by hand; plies 5 to 20 are wet from the start, because dry ones would flicker at that pace; no brush is drawn here, the step before shows it |
 | Bag | a lower film on the board, the upper film laid over once and drawn on; the gloss goes to satin inside it; the film is lifted off | the board; the two films' outline and folds (a stored simulation, taken from 0.3 s into its fall, `BAG_FROM`: before that the film is one smooth dome and reads as blown plastic); no pump, hose, gauge or breather is drawn, because none is recorded; that the change of gloss stands for the cure |
 | Demold | turned on to its back; the mold comes out towards the driver's side | that it was turned, and which way the mold came out |
 | Trim | a light line runs round the outline and the hip openings; what is outside it leaves | the line; no cutting tool is shown, because none is recorded; the order of the offcuts |
-| Status | the shell stands up again and turns to the cover's view | |
+| Status | the shell stands up again and turns to the cover's view; "Ready to implement on Mk.8" is the owner's wording | |
 
 **What holds the work** is the tour's own and stated nowhere on the page: a wooden cradle under the upright mold, a dark tube stand under it while cloth
 and plies go on (a photograph shows cloth on the mold on a dark stand with splayed tube legs; its size and ties here are made up), and a pale
@@ -2592,12 +2592,12 @@ board under the bag and under the shell on its back. The board fades out round t
 **Never said and never shown:** sanding, a pump, a pressure, a cure time or temperature, a ply angle, a load, a mass, a fit.
 
 **One clock per step** (`CHANNELS` in the rig). A pose is worked out from the channels alone, and its key lists every one of them, so a picture is
-the same from either side. `lay` is the layup's own clock in seconds (`layupAt`): plies, patches and brush at one moment. Cloth and film are taken from the package's stored poses: their clocks run from 0 to 1 while they come in, then 1 plus the
+the same from either side. `lay` is the layup's own clock in seconds (`layupAt`): plies and patch at one moment; one of them moves at a time. The plies wear two slots in turn, so that a dry one can come down on a wet one (`frontAt`). Cloth and film are taken from the package's stored poses: their clocks run from 0 to 1 while they come in, then 1 plus the
 seconds of the stored fall. `write` puts wet front, cure, folds, filled seams, trim line and stored shapes into the parts just before a picture is drawn, and
 only when the pose has changed. Both films always take the same moment; while the upper one sinks, the work rides up and down with the lower
 one, whose rim lies on the board (`RIM`, measured on the stored poses).
 
-**The making loads after the tour has started** (`ASSETS`, about 2.5 MB with its stored poses) and is read by
+**The making loads after the tour has started** (`ASSETS`, about 2.2 MB with its stored poses) and is read by
 `project-model-tour-package-20261223.js`, which is itself fetched only then. Until it is on the stage the finished shell stands alone where the page has it,
 through any beat of the Fabrication chapter, and the words go on: no cradle, stand or board, nothing cleared (`alone` in the rig's pose; only the package's own
 stand-ins keep the full pose, from which the renderer learns what it is waiting for). A step chosen before the package is there waits for it, up to 7 s and once,
@@ -2607,7 +2607,7 @@ renderer brings parts in only where they are not yet in the picture. The chapter
 first beats (`precompile`, `deferParts`): without that the shell's fade at the start of `mold` held one picture up for a third of a second.
 
 **The stage's top edge.** In `plies`, `resin` and `layup` plies and brush go on above the stage; there its last 44 px (30 on a phone) fade to the page's white (the
-overlay of kind `edge`), so nothing ends in a straight line under the page's title. A ply is whole 0.06 s after it sets out: longer in between, it looks like a stiff shell of glass.
+overlay of kind `edge`), so nothing ends in a straight line under the page's title. A ply is whole 0.1 s at most after it sets out: longer in between, it looks like a stiff shell of glass.
 
 **On narrow stages** the caption has room for three rows. `layup` puts the page's one sentence about the patches over its title and its line: cut from offcuts, where the
 driver sits, about one every other ply; `plies` takes a shorter sentence of the page.
@@ -2642,7 +2642,7 @@ python tools/model-tour/carbon-tour/shimmer.py <frames dir> resin:48:53.6 (of a 
 
 # The Javelin's tour (files dated 20261223; built 2026-12-24)
 
-`project-model-tour-javelin-20261223.js` on the shared engine, with the shared drawing tools for three beats. Twelve beats in two
+`project-model-tour-javelin-20261223.js` on the shared engine, with the shared drawing tools for three beats (the propellers' comparison is `project-model-tour-javelin-props-20261225.js`). Twelve beats in two
 chapters, Design (7) and Fabrication (5). The model is the package of `tools/javelin-20261223/README.md`; that file says what is
 CAD, what was read from photographs and what is schematic on the aircraft itself. The owner asked for the tour; its staging is agent judgement.
 
@@ -2658,7 +2658,7 @@ the page. On the stand only the bare motors turn, because no record says that pr
 | Control | three pairs of rotors turn faster in turn, and the body tips the way their pull turns it | the arrows' lengths (more or less pull, no value), the angles (7 to 9 degrees), how slowly the rotors turn |
 | Shape | four parts named; a slice of a wing taken out | the slice: the wing's own outline at 61 to 67 mm out, with its two tube passages and the slot; no such piece was made |
 | Inside | cover off, packs in, the front bay's boards and the probe named; then the rear, its skins see-through: a speed controller in each wing root, the transmitter and its antenna in the tail; closed again | packs and boards, how the controllers lie in the roots, the leads' ways, the place of the small identification board beside the transmitter (drawn, not named on the stage); see the model's README |
-| Propellers | one propeller; ten points of the owner's screening | |
+| Propellers | the aircraft's own propeller leaves; five candidates of the owner's screening (three on a phone) side by side, each with two short measures: pitch speed against the 300 km/h goal, tip Mach against the 0.80 limit. The ones that miss a line go pale, one after another | the blade's shape: the tour's own propeller, scaled to each diameter and twisted to each pitch (`propellerMesh`); that they stand in a row; how slowly they turn |
 | Airframe | the bare nose section: print lines in a raking light, then ribs and bosses | the light |
 | Tubes | the jig with a tube fed through it; two tubes into one wing quarter, which goes see-through | the jig's size, how far the tube is fed, the cut length; no cut is shown |
 | Assembly | quarters, nose and tail, cover, motors | the order: none is recorded |
@@ -2673,15 +2673,16 @@ starboard pair turns it to port, and a faster diagonal pair rolls the body again
 room test does the sum again from where the motors sit. `TURNS`, which way each rotor goes round, is read from the photographed blades and
 is said nowhere on the page. Each run is a whole number of turns, so every rotor stops as it stood.
 
-**The chart** has the ten rows of the owner's saved screening script: pitch speed (10% slip assumed) against helical tip Mach at a forward
-speed of 300 km/h, for 8S. The aircraft has two 4S packs in parallel, so these numbers do not describe it; "Calculated" and "8S,
-10% slip assumed" stand on the chart for as long as it does, on phones too. A point goes hollow where the script's estimated motor speed
-is above that propeller's RPM limit. Two pairs of rows share a place: there a full point stands inside a hollow one. No propeller is named,
-picked out or linked to a use. The aim is 300 km/h, the script's limit Mach 0.80.
+**The comparison** (2026-12-25; before, a scatter of ten points) takes its rows from the ten of the owner's saved screening script (`SCREENED`): pitch speed (10% slip assumed) and helical tip
+Mach at a forward speed of 300 km/h, for 8S. Diameters and pitches are true to one scale. Shown (`shownOn`): 5 x 5 (too slow), 5.25 x 6.25 (clears both), 5.5 x 6.5, 6 x 6 and 6.5 x 6.5 (tip too fast); on a stage
+under 600 px the first two and the last. Of 5.25 x 6.25 it is the row within its RPM limit. 5.2 x 6.0 clears both lines as well, but the script's estimated motor speed is above its RPM limit;
+that third check is not drawn, so that row is left out and said here. The aircraft has two 4S packs in parallel, so these numbers do not describe it; "Calculated · 8S, 10% slip assumed" stands
+there for as long as the comparison does, on phones too. The aircraft's own propeller has left the page before the row comes in: none of the row is said to be the one bought, fitted or flown. The marks are drawn by the module's
+own overlay kind `compare`, which wraps the shared toolkit; no shared file knows of it. Values on the stage are rounded to whole km/h and hundredths of a Mach number.
 
 **Words.** Every caption, part name and line name is the page's own, with its field beside it in the module. Under a phone's stage there is room for
 three short lines, so five beats show a shorter piece of the same sentence there. Words that stand on the stage only:
-"Intended", "Calculated", "8S, 10% slip assumed", "Tip Mach at 300 km/h", "Pitch speed, km/h", "Above RPM limit".
+"Intended", "Propeller selection", "Calculated · 8S, 10% slip assumed", "Diameter × pitch", the sizes, "Pitch speed", "km/h", "Goal 300 km/h", "Tip Mach", "at 300 km/h", "Limit 0.80", "Too slow", "Tip too fast", "Fits both".
 
 **Small additions to the shared files, all asked for by the tour's own data, so that no other tour changes:**
 
@@ -2690,7 +2691,7 @@ three short lines, so five beats show a shorter piece of the same sentence there
   the model's units on the picture; without room there it is placed as before).
 - `hold` on a group of part labels (as the AURA tour has it): a beat may show one group after another, never two at once, each placed for a moment of its own.
 - `rig.placed`: the model's nodes stand where their own transforms put them (one mesh used many times), so a view is fitted to that.
-- the chart: a point's third value is its size against the others; `hollow.label` says what hollow means.
+- the toolkit's chart: a point's third value is its size against the others; `hollow.label` says what hollow means (no beat of this tour uses it since 2026-12-25).
 - `case-study.js`: `module` (a tour module's own date), `TOUR_COVERS` (a tour with its own cover); `project-motion-arrival.js`: `TOUR_DRAWINGS`;
   `project-case-3d.js`: `STORY_MODELS` (`?story=classic` keeps the model its steps were written for).
 

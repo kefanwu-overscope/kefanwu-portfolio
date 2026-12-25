@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { buildTimeline, channelAt, overlayDraw, tourConflicts } from '../../project-model-tour-20261221.js';
 import { TOUR, TURN, PARTS } from '../../project-model-tour-brakeSim-20261223.js';
-import { BRAKED, clock, END, FLAT, HEAT, LAP, LAPS, liveRoom, PACE, RUN, shownLaps, speedAt, withHeat, worn } from '../../project-model-tour-brake-heat-20261223.js';
+import { AMBIENT, BRAKED, clock, END, FLAT, HEAT, LAP, LAPS, liveRoom, PACE, RUN, shownLaps, speedAt, withHeat, worn } from '../../project-model-tour-brake-heat-20261223.js';
 import { rampColour, tintAt, toolkit } from '../../project-model-tour-toolkit-20261223.js';
 
 const read = (name) => readFileSync(new URL(`../../${name}`, import.meta.url), 'utf8'), folder = 'assets/model-tour/brake-heat-20261223/';
@@ -40,6 +40,8 @@ test('Only the disc wears a colour, one even one from its own temperature, on on
     for (const tint of beat.tints) { assert.equal(tint.ramp, HEAT.ramp); assert.equal(tint.range, HEAT.range); }
     assert.equal(beat.overlays.filter(({ kind }) => kind === 'heat').length, 1);
   }
+  // The scale starts where the run does, at the model's ambient temperature, not at 0 (the owner, 2026-12-24); nothing in the run is colder.
+  assert.equal(AMBIENT, 23); assert.deepEqual(HEAT.range, [AMBIENT, 800]); assert.equal(RUN.rotor.at(0), AMBIENT); assert(RUN.rotor.y.every((value) => value >= AMBIENT));
   // Where the run goes slowly by, the disc's colour is its temperature at that very moment.
   for (const t of [3.4, 3.8, 4.2, 5.4, 7.3, 9.0, 14.5, 16.6]) assert(Math.abs(LIVE.tints[0].value(t) - RUN.rotor.at(curve.time.at(t))) < 1e-9, `at ${t}`);
   // A cool, a working and a hot disc differ clearly, and so do two temperatures a braking apart (CIE76 on the page's colours).
@@ -47,7 +49,7 @@ test('Only the disc wears a colour, one even one from its own temperature, on on
   const apart = (a, b) => Math.hypot(...lab(a).map((v, i) => v - lab(b)[i]));
   assert(apart(23, 400) > 45 && apart(23, 453) > 50); assert(apart(333, 387) > 14 && apart(347, 421) > 18, `${apart(333, 387)} ${apart(347, 421)}`);
   // not the colours of glowing iron or rust: never more yellow than red
-  for (let v = 0; v <= 800; v += 10) { const [, a, b] = lab(v); assert(b < 17 || b < a * 0.9, `${v}: ${a.toFixed(0)}, ${b.toFixed(0)}`); }
+  for (let v = AMBIENT; v <= 800; v += 10) { const [, a, b] = lab(v); assert(b < 17 || b < a * 0.9, `${v}: ${a.toFixed(0)}, ${b.toFixed(0)}`); }
 });
 
 test('Heat in, heat out: the pads close, the disc warms and its arrows stand only while they press; the losses show only when they let go', () => {

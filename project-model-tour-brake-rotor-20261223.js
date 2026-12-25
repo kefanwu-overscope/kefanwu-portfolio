@@ -9,7 +9,7 @@
 // without a disc. The line starts at the top (or at `start` degrees) and runs clockwise as seen from outboard.
 export const ROTOR_VERSIONS = Object.freeze(['mk7', 'diamond', 'small-holes', 'fallback', 'design-review']);
 export const FILE = 'rotor-versions.7a7463fed33ba1b3.glb.gz';
-export const PACKAGE = 'brake-front-20261223/manifest.a03860dc35a16b10.json'; // whose finishes the disc wears
+export const PACKAGE = 'brake-front-20261223/manifest.f4fcba1e945e5850.json'; // whose finishes the disc wears
 // The model's own frame: the disc's middle, and its units a millimetre. A file's step: its numbers a millimetre (a file's node has the
 // model's axes, or the machine's).
 export const FRAME = Object.freeze({ origin: Object.freeze([0, 0, 1.425]), unit: 0.0146981627 });

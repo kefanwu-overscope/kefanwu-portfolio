@@ -1,6 +1,6 @@
 {
-  "package": { "branch": "brakeSim-tour2", "commit": "bbd0d2e6", "manifest": "assets/studio-motion/brake-front-20261223/manifest.a03860dc35a16b10.json" },
-  "published": { "cover": "assets/editorial/brake-front-20261223/brakeSim-wide-", "arrival": "assets/detail-drawing-20261224-brake/brakeSim.8daf817f98/" },
+  "package": { "branch": "notes", "commit": "dc454b6d", "manifest": "assets/studio-motion/brake-front-20261223/manifest.f4fcba1e945e5850.json" },
+  "published": { "arrival": "assets/detail-drawing-20261224-brake/brakeSim.8daf817f98/" },
   "arrival": {
     "why": "From the disc outwards: disc, hub with its pins and clips, pads and pistons, caliper.",
     "steps": [["group:rotor"], ["group:hub", "group:pins", "group:clips"], ["group:pad_outboard", "group:pad_inboard", "group:piston_outboard", "group:piston_inboard"], ["group:caliper_outboard", "group:caliper_inboard", "group:caliper_screws", "group:pad_pins"]]

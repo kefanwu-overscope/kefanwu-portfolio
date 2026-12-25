@@ -113,10 +113,10 @@
       }
     },
     "brakeSim": {
-      "url": "models/room-current/brakeSim.a7c31c4b9a101575.glb.gz",
-      "sha256": "a7c31c4b9a101575c4bff38b2b56cd0e26236e5debb3c86fa01ed67713d6a01c",
-      "bytes": 87448,
-      "glbBytes": 218120,
+      "url": "models/room-current/brakeSim.4e588eb7b052c8cc.glb.gz",
+      "sha256": "4e588eb7b052c8ccab9fdb5fe0c191681db4110ef077b9a4ef3e5ccb7015b0c7",
+      "bytes": 87399,
+      "glbBytes": 218144,
       "compression": "gzip",
       "triangles": 5751,
       "bounds": {
@@ -133,8 +133,8 @@
       },
       "frontYaw": -1.2924967077927758,
       "source": {
-        "manifest": "assets/studio-motion/brake-front-20261223/manifest.a03860dc35a16b10.json",
-        "manifestSha256": "a03860dc35a16b107c31e3eb4bbfa7d3d00a1d3ccbe5cfe6b57c278afdd5b7ee",
+        "manifest": "assets/studio-motion/brake-front-20261223/manifest.f4fcba1e945e5850.json",
+        "manifestSha256": "f4fcba1e945e5850a26796c6b8499d026a73cc3f717540544241de9a25b0b0bd",
         "geometrySha256": "a122b08be8bd87390c66a60253f47660d5ace2813e7a2bfd061aa844f93cd7b8",
         "initialMotionSha256": "d317a97606628f568af6c472359e353b5189a758ca455ec4cd826db875e185f0"
       }

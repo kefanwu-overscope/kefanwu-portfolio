@@ -1,5 +1,9 @@
 # Portfolio Website Project Documentation
 
+## Sixteen projects on the homepage; the brake's caliper and scale, the scanner's duration, the propeller comparison, the carbon seat's status · 2026-12-24
+
+The owner's notes on the live pages. `ansysCfd` left the homepage list: its page stays at both addresses without a number and leads on to steering, and its studio exhibit stays; the other 16 are numbered in homepage order, lineFollower (11) before pool (12). The brake's Wilwood GP200 caliper is black in every picture and model, and its temperature scale starts at the thermal model's ambient, 23 °C. The LiDAR scanner was built in two weeks. Javelin's tour compares five candidate propellers side by side (three on a phone) in `project-model-tour-javelin-props-20261225.js` instead of a scatter chart. The carbon seat is "Ready to implement on Mk.8." What is schematic: `tools/model-tour/README.md`. Release notes: `AGENT_HANDOFF.md` (2026-12-24).
+
 ## Vine robot, carbon seat, Javelin, LiDAR scanner and brake: guided tours · 2026-12-24
 
 Five more projects open with a tour of their own model, Design then Fabrication. The model, its sources and what is schematic are in `tools/<vine-robot|carbon-seat|javelin|scanner|brake-front>-20261223/README.md`; the staging is in `tools/model-tour/README.md`. New record sections: Javelin "Bench test" (the motors have been spun on a stand, nothing has flown), carbon seat "Fabrication", brake "Design iterations" and "Fabrication" (waterjet-cut, then surface-ground, 0.187 in). The scanner's record names its circuit as designed for the project, one mini breadboard for each driver, acrylic plates and the copper-foil wrap. The five homepage cards, their line drawings and the studio exhibits show the same models; older sections below describe the cards and models before this date.
@@ -10,7 +14,7 @@ The owner asked for the project; it is the cooling module of a team's course pro
 Its key is `jacket`. Its page has the same parts as every other: brief, four chapters, evidence review, figures, technical
 record, live model, drawing-in, card with a 60-frame-a-second pass. Its first screen is a guided tour (thirteen beats, 119.4 s, Design and Fabrication; step 03 also shows how a Peltier module works), the fourth project with one; the pinned
 story with its callouts is at `?story=classic`. What the tour draws without a record: `tools/model-tour/README.md`, "The cooling module's tour". There is no photograph: renders and two charts drawn from
-the numbers. The studio has no exhibit of it yet. Every count of projects in the pages, the filters and the tests is 17; the
+the numbers. The studio has no exhibit of it yet. Every count of projects in the pages, the filters and the tests became 17 (16 since the entry above); the
 next links run brakeSim, jacket, scanner. Sources of the model: `tools/jacket-model-20261223/README.md`; of the page, its
 charts and its frames, with the kinds of its numbers: `tools/jacket-page-20261224/README.md`. Release notes: `AGENT_HANDOFF.md`
 (2026-12-24).
@@ -400,7 +404,7 @@ backup integrity and publication status are recorded in
   1280×854 frames. Stage the original scene at 640×427 before the exact 2× output
   change to preserve projection. Detail models retain their existing 640 CSS-pixel
   maximum; increased pixel density does not enlarge the page layout.
-- Homepage cards used `assets/exploded/manifest.json` at 640×427 (until the white theme; since 2026-12-24 `manifest-white-20261225.json`). Fifteen existing
+- Homepage cards used `assets/exploded/manifest.json` at 640×427 (until the white theme; since 2026-12-24 `manifest-white-20261226.json`). Fifteen existing
   sequences and matching cover sets remain byte-for-byte unchanged. Education
   receives new continuous graphite staging in its responsive cover and both
   animation resolutions; its source camera, 26 components, materials and complete
@@ -595,7 +599,7 @@ Since 2026-12-04 there is no skills ticker above the hero name (removed at the o
 ### Selected Work
 
 The selected work grid links to all 17 native case pages. Preserve homepage order
-in case numbering and next-project navigation: Steering, Vine Robot, FSAE Racecar Brake, jA/Cket, LiDAR Scanner, Javelin, Material Testing, AURA, Carbon Seat, Driver Seat, CFD, Pool Sniper, LineFollower, Smelly, Telecaster, Education, and FTC (order since 2026-12-24).
+in case numbering and next-project navigation: Steering, Vine Robot, FSAE Racecar Brake, jA/Cket, LiDAR Scanner, Javelin, Material Testing, AURA, Carbon Seat, Driver Seat, LineFollower, Pool Sniper, Smelly, Telecaster, Education, and FTC (order since 2026-12-24); the CFD page has no number and leads on to Steering.
 
 ### Flagship Program
 
@@ -651,7 +655,7 @@ Before deployment, verify:
 - Detail previews stay within 640 CSS pixels and support forward/reverse wheel, touch and keyboard input.
 - Filters work for each category.
 - Mobile layout has no horizontal overflow.
-- Case numbers and next links follow all 17 projects in homepage order.
+- Case numbers and next links follow the 16 homepage projects in order; the CFD page has no number.
 - The hero action, highlighted navigation and workshop preview open the 3D Studio; the large preview follows all projects and precedes approach.
 - Animation startup retains an opaque source poster until a decoded frame is drawn; the stage keeps its 160 ms fade.
 - Contact links are correct.

@@ -155,9 +155,9 @@ test("Carbon seat model tour", { skip: chromium ? false : "Playwright is not ava
       await see("mold", 9, [block, "Putty, centre", "tour-stand"], [...SHELL, cloth, laminate, film, "tour-cradle", "tour-board"]);
       await see("cloth", 9, [cloth, "Cloth, left side pieces", "tour-stand"], [...SHELL, "Flat brush", laminate]);
       await see("resin", 2.4, [cloth, "Flat brush"], [...SHELL, laminate, "Laid patch 01 of 10", "Laid layer 02 of 20"]);
-      await see("layup", 2.6, [cloth, "Laid patch 01 of 10", "Flat brush"], [...SHELL, laminate, "Laid patch 02 of 10", "Laid layer 02 of 20"]);
-      await see("layup", 5.6, ["Laid layer 03 of 20", "Laid patch 02 of 10"], [...SHELL, cloth, "Flat brush", "Laid patch 01 of 10", "Laid layer 05 of 20"]);
-      await see("layup", 13, ["Laid layer 02 of 20", "Laid layer 20 of 20", "tour-stand"], [...SHELL, cloth, "Flat brush", laminate, "Laid patch 10 of 10"]);
+      await see("layup", 1.8, [cloth, "Laid layer 02 of 20"], [...SHELL, laminate, "Flat brush", "Laid layer 03 of 20", "Laid patch 02 of 10"]);
+      await see("layup", 5.2, ["Laid layer 03 of 20", "Laid patch 02 of 10"], [...SHELL, cloth, "Flat brush", "Laid patch 01 of 10", "Laid layer 04 of 20"]);
+      await see("layup", 12.4, ["Laid layer 02 of 20", "Laid layer 20 of 20", "tour-stand"], [...SHELL, cloth, "Flat brush", laminate, "Laid patch 02 of 10"]);
       await see("bag", 7, [laminate, film, under, "tour-board"], [...SHELL, cloth, "tour-stand"]);
       await see("demold", 5, [laminate, block, "tour-board"], [...SHELL, film, under]);
       await see("trim", 9.5, [...SHELL, "tour-board"], [laminate, block, "Offcut, top", "Offcut, right window"]);
@@ -181,13 +181,13 @@ test("Carbon seat model tour", { skip: chromium ? false : "Playwright is not ava
       }
     });
 
-    await t.test("a picture is the same from either side: opened, opened wide, turned over, cloth and bag falling, half wet, a patch under the brush, plies falling, half trimmed", async () => {
+    await t.test("a picture is the same from either side: opened, opened wide, turned over, cloth and bag falling, half wet, a patch coming down, plies falling, half trimmed", async () => {
       for (const options of [DESKTOP, PHONE]) {
         const { ctx, page, errors } = await open(options, URL_CS);
         await ready(page);
         const beats = await beatTimes(page), clip = await stageClip(page);
         await page.evaluate(() => window.__caseTour.pause());
-        for (const time of [beats.result + 4.2, beats.plies + 3.4, beats.mold + 6.4, beats.cloth + 5.4, beats.resin + 2.7, beats.layup + 2.6, beats.layup + 9.2, beats.bag + 2.9, beats.demold + 5.2, beats.trim + 5.4]) {
+        for (const time of [beats.result + 4.2, beats.plies + 3.4, beats.mold + 6.4, beats.cloth + 5.4, beats.resin + 2.7, beats.layup + 4.9, beats.layup + 9.2, beats.bag + 2.9, beats.demold + 5.2, beats.trim + 5.4]) {
           const shots = [];
           for (const away of [-2, 3]) { for (const at of [time + away, time]) { await page.evaluate((x) => window.__caseTour.seekTime(x), at); await sleep(400); } shots.push(await page.screenshot({ clip })); }
           const diff = await pixelDiff(page, ...shots);

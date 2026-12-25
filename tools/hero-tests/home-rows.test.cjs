@@ -14,8 +14,8 @@
 //    pose of the six passes reaches the picture's edge; the slider's track is the rule under the picture, its target
 //    ends half way to the title (a click or tap just above a title opens the project), and keyboard focus rings its dot;
 //  - Back from a project crossfades onto a row (its crop is not the stage's), and morphs onto a card's plate above 600px;
-//  - in three columns and in two the studio fills the one cell beside project 17 without changing that row (jacket-20261224;
-//    two cells beside project 16, and only in three columns, before): a picture of the cards' size, its title on the titles' line.
+//  - in three columns the studio fills the two cells beside project 16 without changing that row; two columns are full,
+//    so there, as in the phones' rows, it keeps its own section.
 //
 //   node --test tools/hero-tests/home-rows.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
@@ -244,7 +244,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
           }
           return { rows: out, margin: innerWidth - 20, over: document.documentElement.scrollWidth - innerWidth, columns: getComputedStyle(document.getElementById("project-cards")).gridTemplateColumns.split(" ").length };
         });
-        assert.equal(rows.rows.length, 17);
+        assert.equal(rows.rows.length, 16);
         assert.equal(rows.columns, 1);
         assert.ok(rows.over <= 0, `no sideways overflow (${rows.over} px)`);
         for (const r of rows.rows) {
@@ -294,7 +294,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
           }
           return { cards: out, over: document.documentElement.scrollWidth - innerWidth };
         });
-        assert.equal(found.cards.length, 17);
+        assert.equal(found.cards.length, 16);
         assert.ok(found.over <= 0, `${name}: no sideways overflow (${found.over} px)`);
         for (const c of found.cards) {
           const info = `${name} ${c.key} ${JSON.stringify(c)}`;
@@ -495,7 +495,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
       }
     });
 
-    await t.test("the studio beside project 17 in three columns and in two, its own section in the phones' rows", async () => {
+    await t.test("the studio beside project 16 in three columns, its own section in two and in the phones' rows", async () => {
       const { ctx, page, errors } = await open({ viewport: { width: 1440, height: 900 } });
       for (const width of [1001, 1024, 1280, 1440, 1486, 2000, 1000, 768, 700, 601, 600, 390, 320]) {
         await page.setViewportSize({ width, height: 900 });
@@ -512,29 +512,28 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
           tile.style.display = "";
           return o;
         });
-        if (width >= 601) {
-          assert.equal(g.columns, width >= 1001 ? 3 : 2, `${width}: columns`);
+        assert.equal(g.columns, width >= 1001 ? 3 : width >= 601 ? 2 : 1, `${width}: columns`);
+        if (width >= 1001) {
           assert.deepEqual(g.heads, ["studio-tile-title"], `${width}: one studio heading`);
           assert.equal(g.section, 0, `${width}: the separate section is gone`);
-          assert.ok(Math.abs(g.tile.top - g.last.top) < 1 && Math.abs(g.tile.bottom - g.last.bottom) < 1, `${width}: on project 17's row ${JSON.stringify(g)}`);
-          assert.ok(g.tile.left > g.last.right && Math.abs(g.tile.right - g.grid.right) < 1, `${width}: the cell beside it, to the grid's edge`);
-          assert.ok(Math.abs((g.tile.right - g.tile.left) - (g.last.right - g.last.left)) < 1, `${width}: one cell wide`);
-          const wide = g.picture.right - g.picture.left;
-          assert.ok(Math.abs(g.picture.top - g.media.top) < 1 && Math.abs(wide - (g.media.right - g.media.left)) < 1 && Math.abs(g.picture.height - wide * 427 / 640) < 1, `${width}: a picture of the cards' size ${JSON.stringify([g.picture, g.media])}`);
+          assert.ok(Math.abs(g.tile.top - g.last.top) < 1 && Math.abs(g.tile.bottom - g.last.bottom) < 1, `${width}: on project 16's row ${JSON.stringify(g)}`);
+          assert.ok(g.tile.left > g.last.right && Math.abs(g.tile.right - g.grid.right) < 1, `${width}: the two cells beside it, to the grid's edge`);
+          assert.ok(Math.abs((g.tile.right - g.tile.left) - 2 * (g.last.right - g.last.left) - (g.tile.left - g.last.right)) < 1, `${width}: two cells wide`);
+          assert.ok(Math.abs(g.picture.top - g.media.top) < 1 && Math.abs(g.picture.right - g.tile.right) < 1 && g.picture.height >= g.media.height, `${width}: its picture starts on the cards' line ${JSON.stringify([g.picture, g.media])}`);
           assert.ok(Math.abs(g.last.height - g.alone) < 1, `${width}: it does not stretch the row (${g.alone} -> ${g.last.height})`);
-          assert.ok(Math.abs(g.title.bottom - g.name.bottom) < 1 && g.cta.top > g.title.bottom + 10 && g.cta.height >= 44, `${width}: title on the titles' line, button under it ${JSON.stringify([g.title, g.name, g.cta])}`);
-          assert.ok(g.cta.bottom <= g.tile.bottom - 24 && g.cta.right <= g.tile.right, `${width}: the button stays inside its cell ${JSON.stringify([g.cta, g.tile])}`);
+          assert.ok(g.title.top > g.picture.bottom && g.cta.top > g.picture.bottom && g.cta.left > g.title.left && g.cta.height >= 44, `${width}: title and button under it ${JSON.stringify([g.title, g.cta])}`);
+          assert.ok(g.cta.bottom <= g.last.bottom - 40 && g.cta.right <= g.tile.right + 1, `${width}: its button ends with the card's words ${JSON.stringify([g.cta, g.tile])}`);
         } else {
           assert.deepEqual(g.heads, ["studio-entry-title"], `${width}: one studio heading`);
           assert.ok(g.section > 200 && g.tile.height === 0, `${width}: the section stays`);
         }
       }
-      // Keyboard: after project 17 comes the studio, then the page goes on.
+      // Keyboard: after project 16 comes the studio, then the page goes on.
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.focus("#project-ftc .card-open");
       const stops = [];
       for (let i = 0; i < 3; i += 1) { await page.keyboard.press("Tab"); stops.push(await page.evaluate(() => document.activeElement.className || document.activeElement.tagName)); }
-      assert.ok(stops.includes("studio-tile"), `the studio follows project 17 (${stops})`);
+      assert.ok(stops.includes("studio-tile"), `the studio follows project 16 (${stops})`);
       assert.deepEqual(errors, []);
       await ctx.close();
     });
