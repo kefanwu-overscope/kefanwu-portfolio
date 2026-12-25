@@ -1,0 +1,65 @@
+{
+ "status": "owner request of 2026-12-24: a guided tour for the material property tests. The owner said the fabric strips were cut on a large paper cutter and that the LDPE film necks; both are on the page in those words. The other sentences state what the testing machine's own files show, and the load cell carries the name on its label. The wording is agent judgement; the owner has not reviewed it. For the angle step the owner asked for their own figure, 2026-12-25: \"Md td 45强度我有一张很帅的360度图，用那张\" (assets/material-modulus-polar.webp); the tour draws it live, no sentence was added for it.",
+ "date": "2026-12-27",
+ "why": "The cover shows the new model, so its description changed. The load cell was named 2519-17; its label reads 2519-107, 5000 N. A new supplement section, \"Specimens to the end of the tests\", carries the sentences the tour quotes. detailParagraphs and the chapters are unchanged.",
+ "edits": [
+  {
+   "path": [
+    "caseStudySupplements",
+    "materialTest",
+    "sections",
+    0,
+    "items",
+    0,
+    "value"
+   ],
+   "from": "The Instron 3345 setup used an Instron 2519-17 force transducer.",
+   "value": "The Instron 3345 setup used an Instron 2519-107 force transducer (5 kN)."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "materialTest",
+    "cover",
+    "alt"
+   ],
+   "from": "Charcoal fabric specimen held between silver grips before stretching.",
+   "value": "Single-column tensile testing machine with a clear film held between its two grips."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "materialTest",
+    "sections",
+    3
+   ],
+   "add": true,
+   "value": {
+    "id": "materialTest-end-of-travel",
+    "title": "Specimens to the end of the tests",
+    "items": [
+     {
+      "id": "materialTest-strip-cutting",
+      "label": "Strip cutting",
+      "value": "The fabric strips were cut on a large rolling paper trimmer, each along its own direction."
+     },
+     {
+      "id": "materialTest-fabric-travel",
+      "label": "Fabric at the end of travel",
+      "value": "All 22 fabric specimens were still carrying load when the test stopped at 20 mm."
+     },
+     {
+      "id": "materialTest-ldpe-travel",
+      "label": "Neck and stretch",
+      "value": "The LDPE film necked and stayed clear. Seven of the eight LDPE specimens stretched 200 mm, to three times their starting length; one lost its load at 78 mm."
+     },
+     {
+      "id": "materialTest-rod-failure",
+      "label": "Rods past failure",
+      "value": "All eleven rods were loaded past failure, with peak loads of 167–254 N."
+     }
+    ]
+   }
+  }
+ ]
+}

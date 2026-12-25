@@ -1,0 +1,242 @@
+{
+ "schema": "model-tour-track-provenance-v1",
+ "date": "2026-12-25",
+ "asset": {
+  "file": "track.js",
+  "bytes": 2355,
+  "sha256": "74dff383714c34c6a980a558822ab37148302e0ad0a1b9327e04d0ee79b91bd4",
+  "builder": "tools/model-tour/brake-tour/track.py"
+ },
+ "line": {
+  "source": "the competition's course map \"Endurance 2024\" (30 ft grid; its note: \"Course Features Subject to Change\"), as shown in the owner's own brake temperature report, Figure 3, \"2024 FSAE Michigan Electric Endurance track layout\"",
+  "notPublished": "the map picture and the report are not in this repository",
+  "method": "our own line along the middle of the map's solid line, from its timing line in the direction of its arrow; the dashed passing lanes, cones, flags and the driver-change area are left out",
+  "gridPitch_px": 24.13,
+  "metresPerPixel": 0.3789,
+  "length_m": 1217.6,
+  "lineOffTheRed_shareOfPoints": 0.0006
+ },
+ "segments": {
+  "source": "the owner's endurance thermal model (MATLAB): 26 segments, 10 straights and 16 corners, which the report describes as its simplification of this same map",
+  "match": "by order, by the hand of each bend (L and R in the names, all of them agree) and by length; the hairpins are named for the map's right and left ends. The map has more bends than the model: bends without a segment of their own lie inside the model's straights",
+  "lengths_m": {
+   "model": 1260,
+   "line": 1217.6,
+   "difference_percent": -3.4
+  },
+  "segmentEndsApartAfterEvenScaling_m": {
+   "median": 20.3,
+   "most": 48.9
+  },
+  "table": [
+   {
+    "segment": "Start to first kink",
+    "kind": "straight",
+    "model_m": 50,
+    "map_m": 28,
+    "endsInModel_m": 50,
+    "endsOnMap_m": 28
+   },
+   {
+    "segment": "Kink L",
+    "kind": "corner",
+    "model_m": 15,
+    "map_m": 22,
+    "endsInModel_m": 65,
+    "endsOnMap_m": 50
+   },
+   {
+    "segment": "Kink R",
+    "kind": "corner",
+    "model_m": 15,
+    "map_m": 26,
+    "endsInModel_m": 80,
+    "endsOnMap_m": 76
+   },
+   {
+    "segment": "Long Bottom Straight 1",
+    "kind": "straight",
+    "model_m": 125,
+    "map_m": 135,
+    "endsInModel_m": 205,
+    "endsOnMap_m": 211
+   },
+   {
+    "segment": "Sweeper R",
+    "kind": "corner",
+    "model_m": 20,
+    "map_m": 17,
+    "endsInModel_m": 225,
+    "endsOnMap_m": 228
+   },
+   {
+    "segment": "Sweeper L",
+    "kind": "corner",
+    "model_m": 50,
+    "map_m": 35,
+    "endsInModel_m": 275,
+    "endsOnMap_m": 263
+   },
+   {
+    "segment": "Bottom Straight 2",
+    "kind": "straight",
+    "model_m": 80,
+    "map_m": 88,
+    "endsInModel_m": 355,
+    "endsOnMap_m": 351
+   },
+   {
+    "segment": "Chicane R",
+    "kind": "corner",
+    "model_m": 20,
+    "map_m": 20,
+    "endsInModel_m": 375,
+    "endsOnMap_m": 371
+   },
+   {
+    "segment": "Chicane L",
+    "kind": "corner",
+    "model_m": 20,
+    "map_m": 15,
+    "endsInModel_m": 395,
+    "endsOnMap_m": 386
+   },
+   {
+    "segment": "Long Bottom Straight 3",
+    "kind": "straight",
+    "model_m": 160,
+    "map_m": 154,
+    "endsInModel_m": 555,
+    "endsOnMap_m": 540
+   },
+   {
+    "segment": "Right Hairpin",
+    "kind": "corner",
+    "model_m": 45,
+    "map_m": 73,
+    "endsInModel_m": 600,
+    "endsOnMap_m": 613
+   },
+   {
+    "segment": "Top Straight 1",
+    "kind": "straight",
+    "model_m": 70,
+    "map_m": 59,
+    "endsInModel_m": 670,
+    "endsOnMap_m": 672
+   },
+   {
+    "segment": "Top Sweeper L",
+    "kind": "corner",
+    "model_m": 30,
+    "map_m": 33,
+    "endsInModel_m": 700,
+    "endsOnMap_m": 705
+   },
+   {
+    "segment": "Top Sweeper R",
+    "kind": "corner",
+    "model_m": 30,
+    "map_m": 26,
+    "endsInModel_m": 730,
+    "endsOnMap_m": 731
+   },
+   {
+    "segment": "Long Top Straight 2",
+    "kind": "straight",
+    "model_m": 130,
+    "map_m": 149,
+    "endsInModel_m": 860,
+    "endsOnMap_m": 880
+   },
+   {
+    "segment": "Tight Kink L",
+    "kind": "corner",
+    "model_m": 20,
+    "map_m": 13.5,
+    "endsInModel_m": 880,
+    "endsOnMap_m": 893.5
+   },
+   {
+    "segment": "Tight Kink R",
+    "kind": "corner",
+    "model_m": 20,
+    "map_m": 11.5,
+    "endsInModel_m": 900,
+    "endsOnMap_m": 905
+   },
+   {
+    "segment": "Top Straight 3",
+    "kind": "straight",
+    "model_m": 100,
+    "map_m": 52,
+    "endsInModel_m": 1000,
+    "endsOnMap_m": 957
+   },
+   {
+    "segment": "Chicago Box In",
+    "kind": "corner",
+    "model_m": 15,
+    "map_m": 27,
+    "endsInModel_m": 1015,
+    "endsOnMap_m": 984
+   },
+   {
+    "segment": "Chicago Box Out",
+    "kind": "corner",
+    "model_m": 15,
+    "map_m": 34,
+    "endsInModel_m": 1030,
+    "endsOnMap_m": 1018
+   },
+   {
+    "segment": "Top Straight 4",
+    "kind": "straight",
+    "model_m": 70,
+    "map_m": 83,
+    "endsInModel_m": 1100,
+    "endsOnMap_m": 1101
+   },
+   {
+    "segment": "Wiggle L",
+    "kind": "corner",
+    "model_m": 20,
+    "map_m": 20,
+    "endsInModel_m": 1120,
+    "endsOnMap_m": 1121
+   },
+   {
+    "segment": "Wiggle R",
+    "kind": "corner",
+    "model_m": 20,
+    "map_m": 21,
+    "endsInModel_m": 1140,
+    "endsOnMap_m": 1142
+   },
+   {
+    "segment": "Approach Final",
+    "kind": "straight",
+    "model_m": 50,
+    "map_m": 41,
+    "endsInModel_m": 1190,
+    "endsOnMap_m": 1183
+   },
+   {
+    "segment": "Left Hairpin",
+    "kind": "corner",
+    "model_m": 45,
+    "map_m": 24,
+    "endsInModel_m": 1235,
+    "endsOnMap_m": 1207
+   },
+   {
+    "segment": "To Timing Finish",
+    "kind": "straight",
+    "model_m": 25,
+    "map_m": 10.6,
+    "endsInModel_m": 1260,
+    "endsOnMap_m": 1217.6
+   }
+  ]
+ }
+}

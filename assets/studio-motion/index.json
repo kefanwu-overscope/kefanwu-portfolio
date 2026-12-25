@@ -39,8 +39,8 @@
       "sha256": "23366eabc26a43567dbab95f1f4c3bc0ce1b86049b7708ebcbb6c1d3693ceb6a"
     },
     "materialTest": {
-      "manifest": "materialTest/manifest.c781882d09d49302.json",
-      "sha256": "c781882d09d49302e19668bcb581b757ae46e8153d8bb3801cf67e5901f6607b"
+      "manifest": "material-test-20261227/manifest.ef00e12ac5ffb1d0.json",
+      "sha256": "ef00e12ac5ffb1d0165b0d4476fc80db7c897d32b351d218c436d9456b72343d"
     },
     "ansysCfd": {
       "manifest": "ansysCfd/manifest.cf5210b57d16cd5a.json",

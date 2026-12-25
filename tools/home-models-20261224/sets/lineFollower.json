@@ -1,0 +1,1437 @@
+{
+  "key": "lineFollower",
+  "package": {
+    "branch": "tour",
+    "commit": "9c142e63158be46704290d060ef38a613008c5b7",
+    "manifest": "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json",
+    "sha256": "a0a1078a662976d417498d9ead152ff81abce83d0331df0142579ac9313e6d17"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/home-models-20261227/lineFollower-wide-480.webp?v=baf60bbde061"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/home-models-20261227/lineFollower-wide-960.webp?v=248210a7da8c"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/home-models-20261227/lineFollower-wide-1200.webp?v=271c100c12f7"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/home-models-20261227/lineFollower-wide-1800.webp?v=149205fcc6d6"
+      }
+    ],
+    "of": "made here",
+    "ink": [
+      0.1281,
+      0.0984,
+      0.8719,
+      0.9016
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -6.053818242399639,
+        6.676491543903534,
+        8.458410729340525
+      ],
+      "target": [
+        -0.007854665199046776,
+        0.49603464498288663,
+        0.13685576985440678
+      ],
+      "up": [
+        0.30273178480123586,
+        0.8571673007021123,
+        -0.4166745553523909
+      ],
+      "zoom": 1,
+      "frameWidth": 4.401110100011953,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/line-follower-20261227/geometry.a05e71b0f4387f01.bin.gz": "a4268678d53c",
+      "assets/studio-motion/line-follower-20261227/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json": "4d5e608d0134",
+      "assets/studio-motion/line-follower-20261227/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "studio-finishes-20261223.js": "f4c7a9f2b37c",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "2b82b1896213",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "a0a1078a662976d417498d9ead152ff81abce83d0331df0142579ac9313e6d17",
+    "placed": [
+      "assets/editorial/home-models-20261227/lineFollower-wide-480.webp",
+      "assets/editorial/home-models-20261227/lineFollower-wide-960.webp",
+      "assets/editorial/home-models-20261227/lineFollower-wide-1200.webp",
+      "assets/editorial/home-models-20261227/lineFollower-wide-1800.webp"
+    ]
+  },
+  "frames": {
+    "entry": {
+      "mode": "assembly",
+      "label": "Assembly view",
+      "width": 640,
+      "height": 427,
+      "poster": "assets/exploded/home-models-20261227/sd/lineFollower/000.webp?v=40665b712c3a",
+      "frames": [
+        "assets/exploded/home-models-20261227/sd/lineFollower/000.webp?v=40665b712c3a",
+        "assets/exploded/home-models-20261227/sd/lineFollower/001.webp?v=4c27086af181",
+        "assets/exploded/home-models-20261227/sd/lineFollower/002.webp?v=4c27086af181",
+        "assets/exploded/home-models-20261227/sd/lineFollower/003.webp?v=4c27086af181",
+        "assets/exploded/home-models-20261227/sd/lineFollower/004.webp?v=4c27086af181",
+        "assets/exploded/home-models-20261227/sd/lineFollower/005.webp?v=4c27086af181",
+        "assets/exploded/home-models-20261227/sd/lineFollower/006.webp?v=4c27086af181",
+        "assets/exploded/home-models-20261227/sd/lineFollower/007.webp?v=60e3e1667d37",
+        "assets/exploded/home-models-20261227/sd/lineFollower/008.webp?v=7a13f13672a5",
+        "assets/exploded/home-models-20261227/sd/lineFollower/009.webp?v=46d8d9a51274",
+        "assets/exploded/home-models-20261227/sd/lineFollower/010.webp?v=af80109381be",
+        "assets/exploded/home-models-20261227/sd/lineFollower/011.webp?v=f7c60bdd0cdb",
+        "assets/exploded/home-models-20261227/sd/lineFollower/012.webp?v=edacd5c2fe8f",
+        "assets/exploded/home-models-20261227/sd/lineFollower/013.webp?v=758d9f6ac33c",
+        "assets/exploded/home-models-20261227/sd/lineFollower/014.webp?v=9c321a3a49d9",
+        "assets/exploded/home-models-20261227/sd/lineFollower/015.webp?v=ed3029ddb5cd",
+        "assets/exploded/home-models-20261227/sd/lineFollower/016.webp?v=2e059056f1d7",
+        "assets/exploded/home-models-20261227/sd/lineFollower/017.webp?v=e46632041122",
+        "assets/exploded/home-models-20261227/sd/lineFollower/018.webp?v=5b3b8dcccb62",
+        "assets/exploded/home-models-20261227/sd/lineFollower/019.webp?v=29498f9e3414",
+        "assets/exploded/home-models-20261227/sd/lineFollower/020.webp?v=deb025498d0c",
+        "assets/exploded/home-models-20261227/sd/lineFollower/021.webp?v=656da9642a26",
+        "assets/exploded/home-models-20261227/sd/lineFollower/022.webp?v=09221bbc58a1",
+        "assets/exploded/home-models-20261227/sd/lineFollower/023.webp?v=4a29b70bc284",
+        "assets/exploded/home-models-20261227/sd/lineFollower/024.webp?v=2e3c6cab12ec",
+        "assets/exploded/home-models-20261227/sd/lineFollower/025.webp?v=2e28dda525ba",
+        "assets/exploded/home-models-20261227/sd/lineFollower/026.webp?v=3fca717a689a",
+        "assets/exploded/home-models-20261227/sd/lineFollower/027.webp?v=d329e7a7b278",
+        "assets/exploded/home-models-20261227/sd/lineFollower/028.webp?v=2c02eb534d0c",
+        "assets/exploded/home-models-20261227/sd/lineFollower/029.webp?v=8ddf07bb965b",
+        "assets/exploded/home-models-20261227/sd/lineFollower/030.webp?v=5be9fa95029d",
+        "assets/exploded/home-models-20261227/sd/lineFollower/031.webp?v=f602774eca31",
+        "assets/exploded/home-models-20261227/sd/lineFollower/032.webp?v=7bca1679e4bf",
+        "assets/exploded/home-models-20261227/sd/lineFollower/033.webp?v=1f9a8364b4f0",
+        "assets/exploded/home-models-20261227/sd/lineFollower/034.webp?v=9f0c6f64f773",
+        "assets/exploded/home-models-20261227/sd/lineFollower/035.webp?v=e5b623a7fecb",
+        "assets/exploded/home-models-20261227/sd/lineFollower/036.webp?v=2ea457318978",
+        "assets/exploded/home-models-20261227/sd/lineFollower/037.webp?v=fde78396302e",
+        "assets/exploded/home-models-20261227/sd/lineFollower/038.webp?v=18b874d474a5",
+        "assets/exploded/home-models-20261227/sd/lineFollower/039.webp?v=5cc0bd9dea28",
+        "assets/exploded/home-models-20261227/sd/lineFollower/040.webp?v=fc00ece13192",
+        "assets/exploded/home-models-20261227/sd/lineFollower/041.webp?v=99a4a02a8e3d",
+        "assets/exploded/home-models-20261227/sd/lineFollower/042.webp?v=94150f8fa909",
+        "assets/exploded/home-models-20261227/sd/lineFollower/043.webp?v=da5719b93d77",
+        "assets/exploded/home-models-20261227/sd/lineFollower/044.webp?v=950fabe62245",
+        "assets/exploded/home-models-20261227/sd/lineFollower/045.webp?v=096b226d3756",
+        "assets/exploded/home-models-20261227/sd/lineFollower/046.webp?v=5ddad5509b0f",
+        "assets/exploded/home-models-20261227/sd/lineFollower/047.webp?v=669512f2aaf4",
+        "assets/exploded/home-models-20261227/sd/lineFollower/048.webp?v=20316bbc8bc5",
+        "assets/exploded/home-models-20261227/sd/lineFollower/049.webp?v=04abcc794dc6",
+        "assets/exploded/home-models-20261227/sd/lineFollower/050.webp?v=2a8b8cd3eae1",
+        "assets/exploded/home-models-20261227/sd/lineFollower/051.webp?v=3f28abc46c86",
+        "assets/exploded/home-models-20261227/sd/lineFollower/052.webp?v=147cee76c70c",
+        "assets/exploded/home-models-20261227/sd/lineFollower/053.webp?v=47859e8667ec",
+        "assets/exploded/home-models-20261227/sd/lineFollower/054.webp?v=fb65a293afff",
+        "assets/exploded/home-models-20261227/sd/lineFollower/055.webp?v=7fd416ce930b",
+        "assets/exploded/home-models-20261227/sd/lineFollower/056.webp?v=8c4d5042ec42",
+        "assets/exploded/home-models-20261227/sd/lineFollower/057.webp?v=03a92d9eb233",
+        "assets/exploded/home-models-20261227/sd/lineFollower/058.webp?v=8a492743b849",
+        "assets/exploded/home-models-20261227/sd/lineFollower/059.webp?v=c89e5e4aea5d",
+        "assets/exploded/home-models-20261227/sd/lineFollower/060.webp?v=d474ab7cd2fc",
+        "assets/exploded/home-models-20261227/sd/lineFollower/061.webp?v=0bdb106810a6",
+        "assets/exploded/home-models-20261227/sd/lineFollower/062.webp?v=10db153d51e5",
+        "assets/exploded/home-models-20261227/sd/lineFollower/063.webp?v=a012cbec90d0",
+        "assets/exploded/home-models-20261227/sd/lineFollower/064.webp?v=51b019a30d28",
+        "assets/exploded/home-models-20261227/sd/lineFollower/065.webp?v=4f9ea0a526e5",
+        "assets/exploded/home-models-20261227/sd/lineFollower/066.webp?v=3124598c1585",
+        "assets/exploded/home-models-20261227/sd/lineFollower/067.webp?v=4d0299b10f77",
+        "assets/exploded/home-models-20261227/sd/lineFollower/068.webp?v=eaa95546abe4",
+        "assets/exploded/home-models-20261227/sd/lineFollower/069.webp?v=15b3414fcc0d",
+        "assets/exploded/home-models-20261227/sd/lineFollower/070.webp?v=6849e30b2e60",
+        "assets/exploded/home-models-20261227/sd/lineFollower/071.webp?v=71fafe591542",
+        "assets/exploded/home-models-20261227/sd/lineFollower/072.webp?v=1e36f0cd7378",
+        "assets/exploded/home-models-20261227/sd/lineFollower/073.webp?v=748b9e5c1d92",
+        "assets/exploded/home-models-20261227/sd/lineFollower/074.webp?v=813aacacb81c",
+        "assets/exploded/home-models-20261227/sd/lineFollower/075.webp?v=0cf0634b304e",
+        "assets/exploded/home-models-20261227/sd/lineFollower/076.webp?v=7119aefc6905",
+        "assets/exploded/home-models-20261227/sd/lineFollower/077.webp?v=0f8c3d06c7ff",
+        "assets/exploded/home-models-20261227/sd/lineFollower/078.webp?v=3a41bfc2051c",
+        "assets/exploded/home-models-20261227/sd/lineFollower/079.webp?v=6a357cf58c41",
+        "assets/exploded/home-models-20261227/sd/lineFollower/080.webp?v=1f3ac2ec17ba",
+        "assets/exploded/home-models-20261227/sd/lineFollower/081.webp?v=c01c148bdfdb",
+        "assets/exploded/home-models-20261227/sd/lineFollower/082.webp?v=d2fc29664d79",
+        "assets/exploded/home-models-20261227/sd/lineFollower/083.webp?v=8516587d8342",
+        "assets/exploded/home-models-20261227/sd/lineFollower/084.webp?v=f99cb34e0918",
+        "assets/exploded/home-models-20261227/sd/lineFollower/085.webp?v=4573aa9b6ed8",
+        "assets/exploded/home-models-20261227/sd/lineFollower/086.webp?v=cfef581111cb",
+        "assets/exploded/home-models-20261227/sd/lineFollower/087.webp?v=954650003051",
+        "assets/exploded/home-models-20261227/sd/lineFollower/088.webp?v=506ab311b232",
+        "assets/exploded/home-models-20261227/sd/lineFollower/089.webp?v=bb3d7d51541c",
+        "assets/exploded/home-models-20261227/sd/lineFollower/090.webp?v=e1fce19cfa6b",
+        "assets/exploded/home-models-20261227/sd/lineFollower/091.webp?v=b631a05dded7",
+        "assets/exploded/home-models-20261227/sd/lineFollower/092.webp?v=e3cbc3ae7483",
+        "assets/exploded/home-models-20261227/sd/lineFollower/093.webp?v=4913de75a593",
+        "assets/exploded/home-models-20261227/sd/lineFollower/094.webp?v=a7e9b85e29b2",
+        "assets/exploded/home-models-20261227/sd/lineFollower/095.webp?v=55ebc305a460",
+        "assets/exploded/home-models-20261227/sd/lineFollower/096.webp?v=55a6fdc7ebca",
+        "assets/exploded/home-models-20261227/sd/lineFollower/097.webp?v=a9c03726ab3a",
+        "assets/exploded/home-models-20261227/sd/lineFollower/098.webp?v=83543c9ed55d",
+        "assets/exploded/home-models-20261227/sd/lineFollower/099.webp?v=5a5182bb5c5a",
+        "assets/exploded/home-models-20261227/sd/lineFollower/100.webp?v=3664f3b5a314",
+        "assets/exploded/home-models-20261227/sd/lineFollower/101.webp?v=35b9dea02076",
+        "assets/exploded/home-models-20261227/sd/lineFollower/102.webp?v=8050cf1004fc",
+        "assets/exploded/home-models-20261227/sd/lineFollower/103.webp?v=a8103bba3648",
+        "assets/exploded/home-models-20261227/sd/lineFollower/104.webp?v=97bbb1f419c3",
+        "assets/exploded/home-models-20261227/sd/lineFollower/105.webp?v=daf84d03ed68",
+        "assets/exploded/home-models-20261227/sd/lineFollower/106.webp?v=415f82ce2c7e",
+        "assets/exploded/home-models-20261227/sd/lineFollower/107.webp?v=d68a7f793133",
+        "assets/exploded/home-models-20261227/sd/lineFollower/108.webp?v=68c18bdb1d4e",
+        "assets/exploded/home-models-20261227/sd/lineFollower/109.webp?v=b5c6fa6c076f",
+        "assets/exploded/home-models-20261227/sd/lineFollower/110.webp?v=e89bf94f0b60",
+        "assets/exploded/home-models-20261227/sd/lineFollower/111.webp?v=76cf0034029e",
+        "assets/exploded/home-models-20261227/sd/lineFollower/112.webp?v=b90115b10dd4",
+        "assets/exploded/home-models-20261227/sd/lineFollower/113.webp?v=f2931a042375",
+        "assets/exploded/home-models-20261227/sd/lineFollower/114.webp?v=fcc33cc14332",
+        "assets/exploded/home-models-20261227/sd/lineFollower/115.webp?v=0a268fb561ff",
+        "assets/exploded/home-models-20261227/sd/lineFollower/116.webp?v=14bddd101799",
+        "assets/exploded/home-models-20261227/sd/lineFollower/117.webp?v=49e3b5ce400e",
+        "assets/exploded/home-models-20261227/sd/lineFollower/118.webp?v=447e4e2e64d7",
+        "assets/exploded/home-models-20261227/sd/lineFollower/119.webp?v=15026ea8c7ec",
+        "assets/exploded/home-models-20261227/sd/lineFollower/120.webp?v=129ee32199bc",
+        "assets/exploded/home-models-20261227/sd/lineFollower/121.webp?v=854299967ed1",
+        "assets/exploded/home-models-20261227/sd/lineFollower/122.webp?v=f8a2e4bc808e",
+        "assets/exploded/home-models-20261227/sd/lineFollower/123.webp?v=e01e31f88885",
+        "assets/exploded/home-models-20261227/sd/lineFollower/124.webp?v=297c1b8b1e7a",
+        "assets/exploded/home-models-20261227/sd/lineFollower/125.webp?v=e0b96c7c9aaa",
+        "assets/exploded/home-models-20261227/sd/lineFollower/126.webp?v=42bbb4abc028",
+        "assets/exploded/home-models-20261227/sd/lineFollower/127.webp?v=1902f4f89ac7",
+        "assets/exploded/home-models-20261227/sd/lineFollower/128.webp?v=9523b00a5e34",
+        "assets/exploded/home-models-20261227/sd/lineFollower/129.webp?v=d2be335b809b",
+        "assets/exploded/home-models-20261227/sd/lineFollower/130.webp?v=ffa26ad3f17d",
+        "assets/exploded/home-models-20261227/sd/lineFollower/131.webp?v=f00e23509269",
+        "assets/exploded/home-models-20261227/sd/lineFollower/132.webp?v=577521cba07a",
+        "assets/exploded/home-models-20261227/sd/lineFollower/133.webp?v=b9dd1beba7d3",
+        "assets/exploded/home-models-20261227/sd/lineFollower/134.webp?v=8c88a310f23d",
+        "assets/exploded/home-models-20261227/sd/lineFollower/135.webp?v=576693bfdb0b",
+        "assets/exploded/home-models-20261227/sd/lineFollower/136.webp?v=ae4e421b305e",
+        "assets/exploded/home-models-20261227/sd/lineFollower/137.webp?v=daf240542862",
+        "assets/exploded/home-models-20261227/sd/lineFollower/138.webp?v=1275f91287f1",
+        "assets/exploded/home-models-20261227/sd/lineFollower/139.webp?v=7fe581b8e04c",
+        "assets/exploded/home-models-20261227/sd/lineFollower/140.webp?v=4fc7d82019af",
+        "assets/exploded/home-models-20261227/sd/lineFollower/141.webp?v=1d7e97e0504e",
+        "assets/exploded/home-models-20261227/sd/lineFollower/142.webp?v=01329b0e84d1",
+        "assets/exploded/home-models-20261227/sd/lineFollower/143.webp?v=c362e25586dd",
+        "assets/exploded/home-models-20261227/sd/lineFollower/144.webp?v=1cd3438f5e7a",
+        "assets/exploded/home-models-20261227/sd/lineFollower/145.webp?v=50892af4f63f",
+        "assets/exploded/home-models-20261227/sd/lineFollower/146.webp?v=4c27086af181",
+        "assets/exploded/home-models-20261227/sd/lineFollower/147.webp?v=4c27086af181",
+        "assets/exploded/home-models-20261227/sd/lineFollower/148.webp?v=4c27086af181",
+        "assets/exploded/home-models-20261227/sd/lineFollower/149.webp?v=4c27086af181"
+      ],
+      "provenance": "assets/exploded/home-models-20261227/sd/lineFollower/provenance.json",
+      "bytes": 4171816,
+      "chunks": [
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/000.bin?v=78f1791e593e",
+          "bytes": 110130,
+          "frames": [
+            {
+              "index": 0,
+              "offset": 0,
+              "length": 27492
+            },
+            {
+              "index": 1,
+              "offset": 27492,
+              "length": 27546
+            },
+            {
+              "index": 2,
+              "offset": 55038,
+              "length": 27546
+            },
+            {
+              "index": 3,
+              "offset": 82584,
+              "length": 27546
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/001.bin?v=d1ddcc63cb1e",
+          "bytes": 248188,
+          "frames": [
+            {
+              "index": 4,
+              "offset": 0,
+              "length": 27546
+            },
+            {
+              "index": 5,
+              "offset": 27546,
+              "length": 27546
+            },
+            {
+              "index": 6,
+              "offset": 55092,
+              "length": 27546
+            },
+            {
+              "index": 7,
+              "offset": 82638,
+              "length": 27546
+            },
+            {
+              "index": 8,
+              "offset": 110184,
+              "length": 27494
+            },
+            {
+              "index": 9,
+              "offset": 137678,
+              "length": 27588
+            },
+            {
+              "index": 10,
+              "offset": 165266,
+              "length": 27650
+            },
+            {
+              "index": 11,
+              "offset": 192916,
+              "length": 27688
+            },
+            {
+              "index": 12,
+              "offset": 220604,
+              "length": 27584
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/002.bin?v=8731a84a462d",
+          "bytes": 248222,
+          "frames": [
+            {
+              "index": 13,
+              "offset": 0,
+              "length": 27556
+            },
+            {
+              "index": 14,
+              "offset": 27556,
+              "length": 27534
+            },
+            {
+              "index": 15,
+              "offset": 55090,
+              "length": 27622
+            },
+            {
+              "index": 16,
+              "offset": 82712,
+              "length": 27582
+            },
+            {
+              "index": 17,
+              "offset": 110294,
+              "length": 27558
+            },
+            {
+              "index": 18,
+              "offset": 137852,
+              "length": 27574
+            },
+            {
+              "index": 19,
+              "offset": 165426,
+              "length": 27552
+            },
+            {
+              "index": 20,
+              "offset": 192978,
+              "length": 27632
+            },
+            {
+              "index": 21,
+              "offset": 220610,
+              "length": 27612
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/003.bin?v=ba0fd3c094b4",
+          "bytes": 250220,
+          "frames": [
+            {
+              "index": 22,
+              "offset": 0,
+              "length": 27630
+            },
+            {
+              "index": 23,
+              "offset": 27630,
+              "length": 27640
+            },
+            {
+              "index": 24,
+              "offset": 55270,
+              "length": 27784
+            },
+            {
+              "index": 25,
+              "offset": 83054,
+              "length": 27634
+            },
+            {
+              "index": 26,
+              "offset": 110688,
+              "length": 27740
+            },
+            {
+              "index": 27,
+              "offset": 138428,
+              "length": 27942
+            },
+            {
+              "index": 28,
+              "offset": 166370,
+              "length": 28006
+            },
+            {
+              "index": 29,
+              "offset": 194376,
+              "length": 27954
+            },
+            {
+              "index": 30,
+              "offset": 222330,
+              "length": 27890
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/004.bin?v=df32388e12b9",
+          "bytes": 252334,
+          "frames": [
+            {
+              "index": 31,
+              "offset": 0,
+              "length": 28092
+            },
+            {
+              "index": 32,
+              "offset": 28092,
+              "length": 27822
+            },
+            {
+              "index": 33,
+              "offset": 55914,
+              "length": 28040
+            },
+            {
+              "index": 34,
+              "offset": 83954,
+              "length": 27944
+            },
+            {
+              "index": 35,
+              "offset": 111898,
+              "length": 28122
+            },
+            {
+              "index": 36,
+              "offset": 140020,
+              "length": 28102
+            },
+            {
+              "index": 37,
+              "offset": 168122,
+              "length": 28068
+            },
+            {
+              "index": 38,
+              "offset": 196190,
+              "length": 28066
+            },
+            {
+              "index": 39,
+              "offset": 224256,
+              "length": 28078
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/005.bin?v=ed45fbc94280",
+          "bytes": 252326,
+          "frames": [
+            {
+              "index": 40,
+              "offset": 0,
+              "length": 28160
+            },
+            {
+              "index": 41,
+              "offset": 28160,
+              "length": 28102
+            },
+            {
+              "index": 42,
+              "offset": 56262,
+              "length": 28062
+            },
+            {
+              "index": 43,
+              "offset": 84324,
+              "length": 27934
+            },
+            {
+              "index": 44,
+              "offset": 112258,
+              "length": 27876
+            },
+            {
+              "index": 45,
+              "offset": 140134,
+              "length": 28024
+            },
+            {
+              "index": 46,
+              "offset": 168158,
+              "length": 28054
+            },
+            {
+              "index": 47,
+              "offset": 196212,
+              "length": 28062
+            },
+            {
+              "index": 48,
+              "offset": 224274,
+              "length": 28052
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/006.bin?v=7191e5fad6cc",
+          "bytes": 252486,
+          "frames": [
+            {
+              "index": 49,
+              "offset": 0,
+              "length": 28060
+            },
+            {
+              "index": 50,
+              "offset": 28060,
+              "length": 28114
+            },
+            {
+              "index": 51,
+              "offset": 56174,
+              "length": 28020
+            },
+            {
+              "index": 52,
+              "offset": 84194,
+              "length": 28066
+            },
+            {
+              "index": 53,
+              "offset": 112260,
+              "length": 28066
+            },
+            {
+              "index": 54,
+              "offset": 140326,
+              "length": 28044
+            },
+            {
+              "index": 55,
+              "offset": 168370,
+              "length": 28082
+            },
+            {
+              "index": 56,
+              "offset": 196452,
+              "length": 28096
+            },
+            {
+              "index": 57,
+              "offset": 224548,
+              "length": 27938
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/007.bin?v=9edb8a5c8eb7",
+          "bytes": 252210,
+          "frames": [
+            {
+              "index": 58,
+              "offset": 0,
+              "length": 27864
+            },
+            {
+              "index": 59,
+              "offset": 27864,
+              "length": 28038
+            },
+            {
+              "index": 60,
+              "offset": 55902,
+              "length": 28036
+            },
+            {
+              "index": 61,
+              "offset": 83938,
+              "length": 28042
+            },
+            {
+              "index": 62,
+              "offset": 111980,
+              "length": 28016
+            },
+            {
+              "index": 63,
+              "offset": 139996,
+              "length": 28066
+            },
+            {
+              "index": 64,
+              "offset": 168062,
+              "length": 28054
+            },
+            {
+              "index": 65,
+              "offset": 196116,
+              "length": 28052
+            },
+            {
+              "index": 66,
+              "offset": 224168,
+              "length": 28042
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/008.bin?v=50f1bfb79856",
+          "bytes": 252416,
+          "frames": [
+            {
+              "index": 67,
+              "offset": 0,
+              "length": 28094
+            },
+            {
+              "index": 68,
+              "offset": 28094,
+              "length": 27910
+            },
+            {
+              "index": 69,
+              "offset": 56004,
+              "length": 28050
+            },
+            {
+              "index": 70,
+              "offset": 84054,
+              "length": 28074
+            },
+            {
+              "index": 71,
+              "offset": 112128,
+              "length": 28048
+            },
+            {
+              "index": 72,
+              "offset": 140176,
+              "length": 28032
+            },
+            {
+              "index": 73,
+              "offset": 168208,
+              "length": 28064
+            },
+            {
+              "index": 74,
+              "offset": 196272,
+              "length": 28104
+            },
+            {
+              "index": 75,
+              "offset": 224376,
+              "length": 28040
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/009.bin?v=294eca1c664e",
+          "bytes": 252150,
+          "frames": [
+            {
+              "index": 76,
+              "offset": 0,
+              "length": 28070
+            },
+            {
+              "index": 77,
+              "offset": 28070,
+              "length": 28012
+            },
+            {
+              "index": 78,
+              "offset": 56082,
+              "length": 27982
+            },
+            {
+              "index": 79,
+              "offset": 84064,
+              "length": 27982
+            },
+            {
+              "index": 80,
+              "offset": 112046,
+              "length": 28078
+            },
+            {
+              "index": 81,
+              "offset": 140124,
+              "length": 28014
+            },
+            {
+              "index": 82,
+              "offset": 168138,
+              "length": 28002
+            },
+            {
+              "index": 83,
+              "offset": 196140,
+              "length": 27928
+            },
+            {
+              "index": 84,
+              "offset": 224068,
+              "length": 28082
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/010.bin?v=b83120d8f58b",
+          "bytes": 252414,
+          "frames": [
+            {
+              "index": 85,
+              "offset": 0,
+              "length": 28082
+            },
+            {
+              "index": 86,
+              "offset": 28082,
+              "length": 27864
+            },
+            {
+              "index": 87,
+              "offset": 55946,
+              "length": 28098
+            },
+            {
+              "index": 88,
+              "offset": 84044,
+              "length": 28096
+            },
+            {
+              "index": 89,
+              "offset": 112140,
+              "length": 28062
+            },
+            {
+              "index": 90,
+              "offset": 140202,
+              "length": 27924
+            },
+            {
+              "index": 91,
+              "offset": 168126,
+              "length": 28082
+            },
+            {
+              "index": 92,
+              "offset": 196208,
+              "length": 28060
+            },
+            {
+              "index": 93,
+              "offset": 224268,
+              "length": 28146
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/011.bin?v=2c85bb0cd98a",
+          "bytes": 251830,
+          "frames": [
+            {
+              "index": 94,
+              "offset": 0,
+              "length": 28042
+            },
+            {
+              "index": 95,
+              "offset": 28042,
+              "length": 28006
+            },
+            {
+              "index": 96,
+              "offset": 56048,
+              "length": 28042
+            },
+            {
+              "index": 97,
+              "offset": 84090,
+              "length": 28106
+            },
+            {
+              "index": 98,
+              "offset": 112196,
+              "length": 27972
+            },
+            {
+              "index": 99,
+              "offset": 140168,
+              "length": 28062
+            },
+            {
+              "index": 100,
+              "offset": 168230,
+              "length": 27976
+            },
+            {
+              "index": 101,
+              "offset": 196206,
+              "length": 27758
+            },
+            {
+              "index": 102,
+              "offset": 223964,
+              "length": 27866
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/012.bin?v=3da18df80eeb",
+          "bytes": 249288,
+          "frames": [
+            {
+              "index": 103,
+              "offset": 0,
+              "length": 27928
+            },
+            {
+              "index": 104,
+              "offset": 27928,
+              "length": 27750
+            },
+            {
+              "index": 105,
+              "offset": 55678,
+              "length": 27712
+            },
+            {
+              "index": 106,
+              "offset": 83390,
+              "length": 27732
+            },
+            {
+              "index": 107,
+              "offset": 111122,
+              "length": 27690
+            },
+            {
+              "index": 108,
+              "offset": 138812,
+              "length": 27590
+            },
+            {
+              "index": 109,
+              "offset": 166402,
+              "length": 27666
+            },
+            {
+              "index": 110,
+              "offset": 194068,
+              "length": 27620
+            },
+            {
+              "index": 111,
+              "offset": 221688,
+              "length": 27600
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/013.bin?v=99e7a697db4b",
+          "bytes": 248354,
+          "frames": [
+            {
+              "index": 112,
+              "offset": 0,
+              "length": 27558
+            },
+            {
+              "index": 113,
+              "offset": 27558,
+              "length": 27624
+            },
+            {
+              "index": 114,
+              "offset": 55182,
+              "length": 27596
+            },
+            {
+              "index": 115,
+              "offset": 82778,
+              "length": 27574
+            },
+            {
+              "index": 116,
+              "offset": 110352,
+              "length": 27696
+            },
+            {
+              "index": 117,
+              "offset": 138048,
+              "length": 27656
+            },
+            {
+              "index": 118,
+              "offset": 165704,
+              "length": 27564
+            },
+            {
+              "index": 119,
+              "offset": 193268,
+              "length": 27548
+            },
+            {
+              "index": 120,
+              "offset": 220816,
+              "length": 27538
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/014.bin?v=a1df2ea2d9d4",
+          "bytes": 248074,
+          "frames": [
+            {
+              "index": 121,
+              "offset": 0,
+              "length": 27604
+            },
+            {
+              "index": 122,
+              "offset": 27604,
+              "length": 27532
+            },
+            {
+              "index": 123,
+              "offset": 55136,
+              "length": 27520
+            },
+            {
+              "index": 124,
+              "offset": 82656,
+              "length": 27542
+            },
+            {
+              "index": 125,
+              "offset": 110198,
+              "length": 27610
+            },
+            {
+              "index": 126,
+              "offset": 137808,
+              "length": 27548
+            },
+            {
+              "index": 127,
+              "offset": 165356,
+              "length": 27564
+            },
+            {
+              "index": 128,
+              "offset": 192920,
+              "length": 27572
+            },
+            {
+              "index": 129,
+              "offset": 220492,
+              "length": 27582
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/015.bin?v=d02c470639ab",
+          "bytes": 248142,
+          "frames": [
+            {
+              "index": 130,
+              "offset": 0,
+              "length": 27588
+            },
+            {
+              "index": 131,
+              "offset": 27588,
+              "length": 27564
+            },
+            {
+              "index": 132,
+              "offset": 55152,
+              "length": 27578
+            },
+            {
+              "index": 133,
+              "offset": 82730,
+              "length": 27566
+            },
+            {
+              "index": 134,
+              "offset": 110296,
+              "length": 27560
+            },
+            {
+              "index": 135,
+              "offset": 137856,
+              "length": 27546
+            },
+            {
+              "index": 136,
+              "offset": 165402,
+              "length": 27554
+            },
+            {
+              "index": 137,
+              "offset": 192956,
+              "length": 27592
+            },
+            {
+              "index": 138,
+              "offset": 220548,
+              "length": 27594
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/016.bin?v=c4fa4656d57c",
+          "bytes": 247940,
+          "frames": [
+            {
+              "index": 139,
+              "offset": 0,
+              "length": 27512
+            },
+            {
+              "index": 140,
+              "offset": 27512,
+              "length": 27564
+            },
+            {
+              "index": 141,
+              "offset": 55076,
+              "length": 27588
+            },
+            {
+              "index": 142,
+              "offset": 82664,
+              "length": 27556
+            },
+            {
+              "index": 143,
+              "offset": 110220,
+              "length": 27548
+            },
+            {
+              "index": 144,
+              "offset": 137768,
+              "length": 27536
+            },
+            {
+              "index": 145,
+              "offset": 165304,
+              "length": 27544
+            },
+            {
+              "index": 146,
+              "offset": 192848,
+              "length": 27546
+            },
+            {
+              "index": 147,
+              "offset": 220394,
+              "length": 27546
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261227/sd/chunks/lineFollower/017.bin?v=bbf95260c1e1",
+          "bytes": 55092,
+          "frames": [
+            {
+              "index": 148,
+              "offset": 0,
+              "length": 27546
+            },
+            {
+              "index": 149,
+              "offset": 27546,
+              "length": 27546
+            }
+          ]
+        }
+      ],
+      "chunkVersion": 1,
+      "chunkBytes": 4171816,
+      "fps": 60
+    },
+    "what": "The ballast wing lifts off and the wheels race; it comes back down and they roll to rest.",
+    "motionSha256": "5341cb799bc2a069f8a6089a631e2bccb2df454d70901d06ee19de3fb0419638",
+    "union": [
+      0.125,
+      0.0328,
+      0.875,
+      0.9087
+    ],
+    "zero": {
+      "drawn": {
+        "max": 48,
+        "mean": 0.47076,
+        "pixelsOver2": 28745,
+        "block": 1.848,
+        "same": true
+      },
+      "used": "the cover"
+    },
+    "motion": {
+      "largestChange": 1.256,
+      "atFrame": 102,
+      "first": 0.4708,
+      "last": 0,
+      "jumps": []
+    },
+    "windows": {
+      "wide": {
+        "published": {
+          "zoom": 1,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 1,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "gapWithPublished": 0.0219,
+        "gap": 0.0219,
+        "size": {
+          "publishedCover": 0.553,
+          "newCover": 0.631,
+          "newWholePass": 0.662
+        }
+      },
+      "phone": {
+        "published": {
+          "zoom": 1.34,
+          "cx": 0.502,
+          "cy": 0.5
+        },
+        "chosen": {
+          "zoom": 1.18,
+          "cx": 0.5,
+          "cy": 0.47
+        },
+        "largestThatFits": {
+          "zoom": 1.21,
+          "cx": 0.5,
+          "cy": 0.471
+        },
+        "gapWithPublished": -0.0052,
+        "gap": 0.0575,
+        "size": {
+          "publishedCover": 0.742,
+          "newCover": 0.745,
+          "newWholePass": 0.781
+        }
+      }
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -6.053818242399639,
+        6.676491543903534,
+        8.458410729340525
+      ],
+      "target": [
+        -0.007854665199046776,
+        0.49603464498288663,
+        0.13685576985440678
+      ],
+      "up": [
+        0.30273178480123586,
+        0.8571673007021123,
+        -0.4166745553523909
+      ],
+      "zoom": 1,
+      "frameWidth": 4.401110100011953,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/line-follower-20261227/geometry.a05e71b0f4387f01.bin.gz": "a4268678d53c",
+      "assets/studio-motion/line-follower-20261227/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json": "4d5e608d0134",
+      "studio-finishes-20261223.js": "f4c7a9f2b37c",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "2b82b1896213",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "a0a1078a662976d417498d9ead152ff81abce83d0331df0142579ac9313e6d17",
+    "placed": [
+      "assets/exploded/home-models-20261227/sd/lineFollower/",
+      "assets/exploded/home-models-20261227/sd/chunks/lineFollower/"
+    ]
+  },
+  "lines": {
+    "row": [
+      "8231ef6fe889",
+      "96c015db8453",
+      0.127,
+      0.873,
+      0.237,
+      0.737,
+      "assets/editorial/lines-20261227/"
+    ],
+    "fit": {
+      "linePixels": 50678,
+      "meanDistanceToCoverEdgePx": 0.703,
+      "medianDistanceToCoverEdgePx": 0,
+      "p90DistanceToCoverEdgePx": 2,
+      "shareWithin1PxOfCoverEdge": 0.8723,
+      "shareWithin2PxOfCoverEdge": 0.9047,
+      "silhouetteLinePixels": 11524,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.719,
+      "maskIoUWithCoverNonWhite": 0.9845,
+      "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
+    },
+    "bytes": [
+      51992,
+      22752
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -6.053818242399639,
+        6.676491543903534,
+        8.458410729340525
+      ],
+      "target": [
+        -0.007854665199046776,
+        0.49603464498288663,
+        0.13685576985440678
+      ],
+      "up": [
+        0.30273178480123586,
+        0.8571673007021123,
+        -0.4166745553523909
+      ],
+      "zoom": 1,
+      "frameWidth": 4.401110100011953,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/line-follower-20261227/geometry.a05e71b0f4387f01.bin.gz": "a4268678d53c",
+      "assets/studio-motion/line-follower-20261227/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json": "4d5e608d0134",
+      "assets/studio-motion/line-follower-20261227/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "studio-finishes-20261223.js": "f4c7a9f2b37c",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "2b82b1896213",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "a0a1078a662976d417498d9ead152ff81abce83d0331df0142579ac9313e6d17",
+    "placed": [
+      "assets/editorial/lines-20261227/lineFollower.webp",
+      "assets/editorial/lines-20261227/lineFollower-600.webp"
+    ]
+  },
+  "arrival": {
+    "row": [
+      "d14a4334ce",
+      5,
+      "home-20261227"
+    ],
+    "why": "From the frame up: chassis with its motors, wheels and caster, then boards and battery, then breadboard and wires, the ballast wing last.",
+    "loose": [],
+    "bytes": {
+      "900": 65400,
+      "1800": 92730
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -6.053818242399639,
+        6.676491543903534,
+        8.458410729340525
+      ],
+      "target": [
+        -0.007854665199046776,
+        0.49603464498288663,
+        0.13685576985440678
+      ],
+      "up": [
+        0.30273178480123586,
+        0.8571673007021123,
+        -0.4166745553523909
+      ],
+      "zoom": 1,
+      "frameWidth": 4.401110100011953,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/line-follower-20261227/geometry.a05e71b0f4387f01.bin.gz": "a4268678d53c",
+      "assets/studio-motion/line-follower-20261227/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json": "4d5e608d0134",
+      "assets/studio-motion/line-follower-20261227/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "studio-finishes-20261223.js": "f4c7a9f2b37c",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "2b82b1896213",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "a0a1078a662976d417498d9ead152ff81abce83d0331df0142579ac9313e6d17",
+    "placed": [
+      "assets/detail-drawing-home-20261227/lineFollower.d14a4334ce/"
+    ]
+  },
+  "exhibit": {
+    "entry": {
+      "url": "models/room-current/lineFollower.e2491e393d9cb7cb.glb.gz",
+      "sha256": "e2491e393d9cb7cbd5e996a9df4077bb790bd40d6f658f761656b08fa38309f3",
+      "bytes": 427002,
+      "glbBytes": 1234372,
+      "compression": "gzip",
+      "triangles": 37074,
+      "bounds": {
+        "min": [
+          -1.2225341796875,
+          0,
+          -1.70831298828125
+        ],
+        "max": [
+          1.2225341796875,
+          0.727783203125,
+          1.70831298828125
+        ]
+      },
+      "frontYaw": 0.6283185307179586,
+      "source": {
+        "manifest": "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json",
+        "manifestSha256": "a0a1078a662976d417498d9ead152ff81abce83d0331df0142579ac9313e6d17",
+        "geometrySha256": "a05e71b0f4387f01b6203800d1bc7567dc2e9747759d127521c7769c52fc3dee",
+        "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
+      }
+    },
+    "published": {
+      "bytes": 557309,
+      "triangles": 37380
+    },
+    "meshes": 22,
+    "sourceTriangles": 141512,
+    "plainFinishes": [
+      "Black printed chassis",
+      "Black printed ballast wing",
+      "Black printed mounts",
+      "Orange printed tyre",
+      "Blue battery wrap",
+      "Scale, glass top",
+      "Scale display",
+      "Display digits"
+    ],
+    "leftOut": 0,
+    "heaviest": [
+      [
+        "controller_board",
+        3104
+      ],
+      [
+        "tyre_left",
+        2808
+      ],
+      [
+        "tyre_right",
+        2588
+      ],
+      [
+        "chassis",
+        2450
+      ],
+      [
+        "controller_solder",
+        1840
+      ],
+      [
+        "driver_board_right",
+        1580
+      ],
+      [
+        "motor_brass_right",
+        1579
+      ],
+      [
+        "controller_black",
+        1564
+      ],
+      [
+        "motor_brass_left",
+        1471
+      ],
+      [
+        "array_left",
+        1412
+      ],
+      [
+        "array_right",
+        1406
+      ],
+      [
+        "driver_board_left",
+        1287
+      ]
+    ],
+    "manifestSha256": "a0a1078a662976d417498d9ead152ff81abce83d0331df0142579ac9313e6d17",
+    "placed": [
+      "models/room-current/lineFollower.e2491e393d9cb7cb.glb.gz"
+    ]
+  }
+}

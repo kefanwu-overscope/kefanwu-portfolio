@@ -1,6 +1,6 @@
 'use strict';
 // After the models are made: the homepage's new frame manifest, and every place in the site that has to name the new files.
-//   node tools/home-models-20261224/join.cjs [<key> ...] [--apply] [--label <cache label>]
+//   node tools/home-models-20261224/join.cjs [<key> ...] [--apply] [--label <cache label>] [--part <name>]
 // No key: every project in sets/ that has all five steps; the others are named and left out. Without --apply nothing changes; the list goes to the screen and, with the exact old and new text of each place,
 // to <HOME_MODELS_WORK>/join.json. Run it on the branch that has the projects' tours in it. It reads the files as they are now and can be run again: a
 // place that already names the new files is left alone, and a project joined before stays as it is when only another one is named.
@@ -8,6 +8,8 @@ const fs = require('fs'), path = require('path');
 const P = require('./lib/paths.cjs'), { openSource, sha, git } = require('./lib/source.cjs');
 
 const words = process.argv.slice(2), apply = words.includes('--apply'), at = words.indexOf('--label'), LABEL = at < 0 ? P.REVISION : words.splice(at, 2)[1];
+// --part <name>: the homepage manifest gets that name after the day, for two branches that each change it on one day (their merge writes the day's own).
+const part = words.indexOf('--part'), PART = part < 0 ? '' : `-${words.splice(part, 2)[1]}`;
 let keys = words.filter((word) => !word.startsWith('--'));
 const asked = keys.length > 0;
 if (!asked) keys = fs.readdirSync(path.join(__dirname, 'sets')).filter((name) => name.endsWith('.json')).map((name) => name.slice(0, -5));
@@ -50,7 +52,7 @@ for (const key of keys) {
 const whole = keys.filter((key) => ['cover', 'frames', 'lines', 'arrival', 'exhibit'].every((step) => sets[key][step]));
 
 // ---- 2. the homepage's frame manifest: a copy of the one the page names now, with these entries in it
-const oldManifest = /data-manifest="([^"]+)"/.exec(published.read('index.html').toString('utf8'))[1], newManifest = `assets/exploded/manifest-white-${P.DAY}.json`, manifest = JSON.parse(text(/data-manifest="([^"]+)"/.exec(text('index.html'))[1]));
+const oldManifest = /data-manifest="([^"]+)"/.exec(published.read('index.html').toString('utf8'))[1], newManifest = `assets/exploded/manifest-white-${P.DAY}${PART}.json`, manifest = JSON.parse(text(/data-manifest="([^"]+)"/.exec(text('index.html'))[1]));
 for (const key of whole) manifest.projects[key] = { ...manifest.projects[key], ...sets[key].frames.entry };
 manifest.revision = P.REVISION;
 Object.assign(manifest.chunkTransport, { frameCount: 0, chunkCount: 0, bytes: 0 });

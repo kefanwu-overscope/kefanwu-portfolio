@@ -318,6 +318,10 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 /* ---- the LiDAR scanner's tour (seven-tours-20261223): its longest phone captions take three lines, or two under a title of two. ---- */
 @media (max-width: 700px) { .case-tour[data-tour^="scanner"] .tour-caption { height: 116px; } }
 @media (max-width: 367px) { .case-tour[data-tour^="scanner"] .tour-caption { height: 136px; } }
+/* The material tests' captions (new-tours-20261225): as the scanner's. */
+@media (max-width: 700px) { .case-tour[data-tour^="materialTest"] .tour-caption { height: 116px; } }
+@media (max-width: 389px) { .case-tour[data-tour^="materialTest"] .tour-caption { height: 126px; } }
+@media (max-width: 367px) { .case-tour[data-tour^="materialTest"] .tour-caption { height: 136px; } }
 
 /* ---- the brake rotor's tour (seven-tours-20261223): its box is as tall as its own longest caption (the iterations' three lines; under
    375 px one sentence takes a line more), measured from 320 to 899 px. ---- */

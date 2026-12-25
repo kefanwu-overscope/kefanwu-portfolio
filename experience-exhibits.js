@@ -151,22 +151,22 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.9453114442836704
   },
   "materialTest": {
-    "url": "models/room-current/materialTest.bced6eaa6ef9bbcf.glb.gz",
-    "bytes": 292148,
-    "triangles": 14886,
+    "url": "models/room-current/materialTest.3e99db4731e2c3a9.glb.gz",
+    "bytes": 145027,
+    "triangles": 14532,
     "bounds": {
       "min": [
-        -0.5744431018829346,
+        -0.3819580078125,
         0,
-        -0.5564211010932922
+        -0.4940185546875
       ],
       "max": [
-        0.5744431018829346,
-        2.799999952316284,
-        0.5564211010932922
+        0.3819580078125,
+        2.7159423828125,
+        0.4940185546875
       ]
     },
-    "frontYaw": -0.531723990299728
+    "frontYaw": -0.8028514559173915
   },
   "ansysCfd": {
     "url": "models/room-current/ansysCfd.7de2c7c1b72bde26.glb.gz",
@@ -205,22 +205,22 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": -0.5317239837032438
   },
   "lineFollower": {
-    "url": "models/room-current/lineFollower.a404ac560c819008.glb.gz",
-    "bytes": 557309,
-    "triangles": 37380,
+    "url": "models/room-current/lineFollower.e2491e393d9cb7cb.glb.gz",
+    "bytes": 427002,
+    "triangles": 37074,
     "bounds": {
       "min": [
-        -1.050067663192749,
+        -1.2225341796875,
         0,
-        -1.399999976158142
+        -1.70831298828125
       ],
       "max": [
-        1.050067663192749,
-        0.7498182654380798,
-        1.399999976158142
+        1.2225341796875,
+        0.727783203125,
+        1.70831298828125
       ]
     },
-    "frontYaw": -0.531723990299728
+    "frontYaw": 0.6283185307179586
   },
   "formlabs": {
     "url": "models/room-current/formlabs.c9ecb6e08e46363d.glb.gz",

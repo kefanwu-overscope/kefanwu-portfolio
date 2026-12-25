@@ -275,6 +275,7 @@
 .white-home .project-card[data-project="carbonSeat"] { --zoom: 1.24; }
 .white-home .project-card[data-project="seat"] { --zoom: 1.18; }
 .white-home .project-card[data-project="ftc"] { --zoom: 1.36; }
+.white-home .project-card[data-project="materialTest"] { --zoom: 1.045; --cy: .5035; }
 .white-home .project-card .card-media { box-sizing: content-box; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under)); background: none; }
 .white-home .project-card .card-media > img,
 .white-home .project-card .card-media > img.card-draw-lines,
@@ -675,11 +676,11 @@
   .white-home .project-card[data-project="jacket"] { --zoom: 1.80; --cx: 0.500; --cy: 0.455; }
   .white-home .project-card[data-project="scanner"] { --zoom: 1.61; --cx: 0.498; --cy: 0.500; }
   .white-home .project-card[data-project="javelin"] { --zoom: 2.08; --cx: 0.489; --cy: 0.490; }
-  .white-home .project-card[data-project="materialTest"] { --zoom: 1.65; --cx: 0.500; --cy: 0.501; }
+  .white-home .project-card[data-project="materialTest"] { --zoom: 1.70; --cx: 0.540; --cy: 0.503; }
   .white-home .project-card[data-project="aura"] { --zoom: 1.34; --cx: 0.517; --cy: 0.500; }
   .white-home .project-card[data-project="carbonSeat"] { --zoom: 2.05; --cx: 0.484; --cy: 0.479; }
   .white-home .project-card[data-project="seat"] { --zoom: 1.69; --cx: 0.534; --cy: 0.515; }
-  .white-home .project-card[data-project="lineFollower"] { --zoom: 1.34; --cx: 0.502; --cy: 0.500; }
+  .white-home .project-card[data-project="lineFollower"] { --zoom: 1.18; --cx: 0.500; --cy: 0.470; }
   .white-home .project-card[data-project="pool"] { --zoom: 1.73; --cx: 0.500; --cy: 0.500; }
   .white-home .project-card[data-project="formlabs"] { --zoom: 1.50; --cx: 0.500; --cy: 0.500; }
   .white-home .project-card[data-project="telecaster"] { --zoom: 1.65; --cx: 0.498; --cy: 0.504; }

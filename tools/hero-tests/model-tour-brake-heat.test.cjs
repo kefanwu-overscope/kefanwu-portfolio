@@ -32,8 +32,13 @@ test("brake tour: heat in, heat out, and the temperature live", { skip: chromium
       };
       const SCALE = ["Temperature", "350–450°C", "23°C", "800°C"], OUT = ["Convection", "Radiation", "Conduction"], CURVE = ["Front rotor, °C", "23", "Simulated laps"];
       await words(HEAT, 3.9, [...SCALE, "Braking heat"], OUT); await words(HEAT, 6.2, [...SCALE, ...OUT], ["Braking heat"]); await words(HEAT, 8.4, [...SCALE, "Braking heat"], OUT); await words(HEAT, 11, [...SCALE, ...OUT], ["Braking heat"]);
-      await words(LIVE, 4.1, [...SCALE, ...CURVE, "Speed", "Braking"], ["After three warm-up laps"]); await words(LIVE, 9.1, [...SCALE, ...CURVE, "Speed", "Braking"]); for (const time of [10.8, 11.4, 12.2, 13]) await words(LIVE, time, [...SCALE, ...CURVE]);
-      await words(LIVE, 16.6, [...SCALE, ...CURVE, "After three warm-up laps", "22"], ["Speed", "Braking"]);
+      const NAME = "Michigan 2024 endurance course", named = size.startsWith("320") ? [] : [NAME]; // (the lowest panel has the word in the name's place)
+      await words(LIVE, 3.2, [...SCALE, ...CURVE, ...named, "Straight", "Lap 1 of 22"], ["Braking", "Cornering"]); await words(LIVE, 4.1, [...SCALE, ...CURVE, ...named, "Braking", "Lap 1 of 22"], ["Straight", "After three warm-up laps"]); await words(LIVE, 5.95, [...SCALE, ...CURVE, "Cornering"], ["Braking"]); await words(LIVE, 9.1, [...SCALE, ...CURVE, "Braking"]); for (const time of [10.8, 11.4, 12.2, 13]) await words(LIVE, time, [...SCALE, ...CURVE, NAME], ["Braking", "Cornering", "Straight"]); await words(LIVE, 14.5, [...SCALE, ...CURVE, "Braking", "Lap 22 of 22"]);
+      await words(LIVE, 16.6, [...SCALE, ...CURVE, "After three warm-up laps", "22", NAME, "Lap 22 of 22"], ["Braking", "Cornering", "Straight"]);
+
+      // The car on the course: on the line, inside the panel, on a marked stretch while the pads are on; its word rests while the laps run by.
+      for (const [time, told, word] of [[4.1, 1, "braking"], [5.95, 1, "cornering"], [9.1, 1, "braking"], [12.2, 0, ""], [14.5, 1, "braking"], [16.6, 0, ""]]) { await at(LIVE, time); const { panel, map, plot, ...live } = (await tools(page)).painted.find(({ kind }) => kind === "live"); assert.equal(live.told, told, `${size} ${time}`); assert.equal(live.word, word);
+        assert.ok(map.dot[0] >= panel.x + 5 && map.dot[0] <= panel.x + panel.w - 5 && map.dot[1] >= panel.y + 14 && map.dot[1] < plot.y - 8 && map.room.k * 546 > 250, JSON.stringify(map)); }
 
       // The curve: as far as the run has gone, never beyond; whole at the end.
       let before = -1; for (const time of [3.5, 5.5, 9, 11, 12.5, 14.6, 16.6]) { await at(LIVE, time); const { painted } = await tools(page), live = painted.find(({ kind }) => kind === "live"), { panel, plot, dot } = live; assert.ok(live.laps > before); before = live.laps;
@@ -57,6 +62,15 @@ test("brake tour: heat in, heat out, and the temperature live", { skip: chromium
       for (const [id, time] of [[HEAT, 7.9], [LIVE, 9], [LIVE, 11.6]]) { const shots = []; for (const from of [-1.7, 2.3]) { await at(id, time + from); await at(id, time); await frames(6); shots.push(await page.screenshot({ clip: await clip() })); }
         const diff = shots[0].equals(shots[1]) ? { max: 0, changed: 0, pixels: 1 } : await page.evaluate(async (pair) => { const [a, b] = await Promise.all(pair.map(async (data) => { const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode(); const c = document.createElement("canvas"); c.width = image.naturalWidth; c.height = image.naturalHeight; const g = c.getContext("2d"); g.drawImage(image, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; })); let max = 0, changed = 0; for (let i = 0; i < a.length; i += 4) { const d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])); if (d) { changed += 1; max = Math.max(max, d); } } return { max, changed, pixels: a.length / 4 }; }, shots.map((shot) => shot.toString("base64")));
         assert.ok(diff.max <= 16 && diff.changed <= diff.pixels * 0.0005, `${size} ${id} ${time}: ${JSON.stringify(diff)}`); }
+      // Picture by picture, 30 a second, over the whole step: the point is there in every one, whole from the moment the map has come in to its going, and never leaps.
+      if (size === "1440x900" || size.startsWith("390")) {
+        const start = beats.find(({ id }) => id === LIVE).start, seen = await page.evaluate(async (from) => { const out = []; for (let k = 0; k < 588; k++) { window.__caseTour.seekTime(from + k / 30 + 1e-4); await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          const dot = document.querySelector(".tour-track-dot"); if (!dot) { out.push(null); continue; } const own = []; let all = 1; for (let node = dot; node && !node.classList.contains("tour-overlay"); node = node.parentElement) { const { opacity, display } = getComputedStyle(node); if (node.dataset.tool !== "live") own.push(Number(opacity)); all *= display === "none" ? 0 : Number(opacity); }
+          out.push({ own: Math.min(...own), all, x: Number(dot.getAttribute("cx")), y: Number(dot.getAttribute("cy")) }); } return out; }, start);
+        let leap = 0; const width = (await (async () => { await at(LIVE, 9); return (await tools(page)).painted.find(({ kind }) => kind === "live").panel.w; })());
+        for (let k = 91; k < 519; k++) { const now = seen[k], was = seen[k - 1]; assert.ok(now && now.own === 1 && now.all === 1, `${size}, picture ${k}: ${JSON.stringify(now)}`); if (k > 91) leap = Math.max(leap, Math.hypot(now.x - was.x, now.y - was.y)); }
+        assert.ok(leap > 1 && leap < 0.053 * width, `${size}: the largest leap is ${leap.toFixed(1)} px of ${width}`); t.diagnostic(`${size}: the point's largest step is ${leap.toFixed(1)} px a picture in a map ${width} px wide`);
+      }
       assert.deepEqual(quiet(errors), []);
     } finally { await close(); }
   });

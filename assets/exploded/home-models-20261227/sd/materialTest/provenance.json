@@ -1,0 +1,39 @@
+{
+  "project": "materialTest",
+  "revision": "home-models-20261227",
+  "what": "One tensile test: the crosshead rises 200 mm and the clear film stretches to three times its length and necks, while its measured stress-strain curve is drawn beside the machine. The film is whole at the end.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/materialTest/card.mjs",
+  "motionSha256": "104bd9cda21a04e2d71bfe5018ec5f1e752e2895b59f5cff5021964e693a6127",
+  "sourceManifest": "assets/studio-motion/material-test-20261227/manifest.ef00e12ac5ffb1d0.json",
+  "sourceManifestSha256": "ef00e12ac5ffb1d0165b0d4476fc80db7c897d32b351d218c436d9456b72343d",
+  "camera": {
+    "position": [
+      8.410838014302835,
+      4.057412652126376,
+      8.108251857132869
+    ],
+    "target": [
+      0,
+      1.358,
+      -0.013999999999999794
+    ],
+    "up": [
+      -0.16181624651768492,
+      0.9743700647852354,
+      -0.15626413284354237
+    ],
+    "zoom": 1,
+    "frameWidth": 5.222152984902912,
+    "frameAspect": 1.4988290398126465
+  },
+  "cover": "assets/editorial/home-models-20261227/materialTest-wide-1800.webp?v=7154fc87f173",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1059798,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

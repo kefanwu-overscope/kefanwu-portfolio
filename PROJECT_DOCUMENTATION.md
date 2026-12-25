@@ -1,5 +1,9 @@
 # Portfolio Website Project Documentation
 
+## LineFollower and material property testing: guided tours; the course in the brake's tour · 2026-12-25
+
+Two more projects open with a tour of their own model, which makes eleven. `lineFollower` (Design, Fabrication): two generations in two weeks, a second car of 284 g before its tail wing, a wing that is ballast only, the circuit the owner designed and the sensors the owner selected. `materialTest` (Tension, Bending): the tensile and three-point-bending tests with the machine's own curves. Their models, sources and what is schematic are in `tools/line-follower-20261227/README.md`, `tools/material-test-20261227/README.md` and `tools/model-tour/material-tour/README.md`. The homepage cards, line drawings and studio exhibits show the same models. The brake tour's temperature step draws the Michigan 2024 endurance course beside the curve with the car on it (`project-model-tour-brake-track-20261227.js`, traced by `tools/model-tour/brake-tour/track.py`). Release notes: `AGENT_HANDOFF.md` (2026-12-25).
+
 ## Sixteen projects on the homepage; the brake's caliper and scale, the scanner's duration, the propeller comparison, the carbon seat's status · 2026-12-24
 
 The owner's notes on the live pages. `ansysCfd` left the homepage list: its page stays at both addresses without a number and leads on to steering, and its studio exhibit stays; the other 16 are numbered in homepage order, lineFollower (11) before pool (12). The brake's Wilwood GP200 caliper is black in every picture and model, and its temperature scale starts at the thermal model's ambient, 23 °C. The LiDAR scanner was built in two weeks. Javelin's tour compares five candidate propellers side by side (three on a phone) in `project-model-tour-javelin-props-20261225.js` instead of a scatter chart. The carbon seat is "Ready to implement on Mk.8." What is schematic: `tools/model-tour/README.md`. Release notes: `AGENT_HANDOFF.md` (2026-12-24).
@@ -404,7 +408,7 @@ backup integrity and publication status are recorded in
   1280×854 frames. Stage the original scene at 640×427 before the exact 2× output
   change to preserve projection. Detail models retain their existing 640 CSS-pixel
   maximum; increased pixel density does not enlarge the page layout.
-- Homepage cards used `assets/exploded/manifest.json` at 640×427 (until the white theme; since 2026-12-24 `manifest-white-20261226.json`). Fifteen existing
+- Homepage cards used `assets/exploded/manifest.json` at 640×427 (until the white theme; since 2026-12-25 `manifest-white-20261227.json`). Fifteen existing
   sequences and matching cover sets remain byte-for-byte unchanged. Education
   receives new continuous graphite staging in its responsive cover and both
   animation resolutions; its source camera, 26 components, materials and complete

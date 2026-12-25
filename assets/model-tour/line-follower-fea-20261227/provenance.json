@@ -1,0 +1,23 @@
+{
+ "schema": "model-tour-fea-provenance-v3",
+ "date": "2026-12-27",
+ "status": "simulated, not measured",
+ "file": "side-load-field.bin.gz",
+ "sha256": "2f04f89d1bfbed37b92bad683da1835a649cc133559fc524fae194ea439d0560",
+ "what": "The displacement of the printed chassis with 100 N on one side of its front.",
+ "study": "The team's saved SolidWorks Simulation study of the chassis: 71,509 nodes, ten-node tetrahedra, linear elastic (2,960 MPa, 0.37). The 100 N act square to the slanted front face on one side, backwards. Read from the study's own result file, not solved again.",
+ "held": "The two rear holes, all round.",
+ "leftOut": "Every part the chassis carries. The wheels do not hold it in the study.",
+ "result": {
+  "largestDisplacementMm": 1.29,
+  "where": "the front bar's corner on the loaded side"
+ },
+ "checks": {
+  "reaction": "The nodal forces worked out from mesh and displacement add up to 100 N."
+ },
+ "notClaimed": "No strength, no crash, no test.",
+ "drawnOn": "The study's own surface; colours run from 0 to the largest value; the shape is not drawn deformed.",
+ "format": "gzip of FEA1 | uint32 header length | JSON header (space-padded to 4) | uint16 positions | int8 normals (padded to 4) | uint16 displacement fraction | uint16 indices",
+ "frame": "the chassis node's own numbers (assets/studio-motion/line-follower-20261227)",
+ "builder": "tools/line-follower-20261227/field.py"
+}

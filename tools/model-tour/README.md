@@ -1,6 +1,7 @@
 # Model tours: provenance and gates (steering 2026-12-03, v2 2026-12-04; shared engine and vine robot: files dated 20261205, built 2026-12-04)
 
 The LiDAR scanner's tour (files dated 20261223) has its own notes: `scanner-tour/README.md`.
+The line follower's tour (files dated 20261227): `../line-follower-20261227/README.md`.
 
 ## The steering tour of 2026-12-21: the opening, the Design beats, the finale
 
@@ -2232,8 +2233,8 @@ numbers (90.75 % of the time at 350 to 450 °C after three laps; 333 to 453 °C 
 - *How the colour is laid on:* `withHeat` hands the toolkit a copy of its own even colour that leaves the metal's light and shade in (`ON_METAL`); that part of the toolkit's file is as it was (a mark that comes a second time in a beat can keep its name's place there now, `again`).
 - *How time runs:* `clock`. In the first beat, two brakings of the last lap (at 39.9 and 47.1 s of the lap) and the cooling after each. In the second, lap 1 from the first metre, cold:
   four of its brakings take 0.8 s each in the picture (0.4 to 0.8 s in the run) and the stretches between them go by faster; then ever faster through the laps, by the logarithm of time, so
-  that the view opens at an even pace; and the last two brakings of lap 22 slowly again. The curve's window opens with it, from half a lap to all 22; the speed line and the shaded
-  brakings give their room to the curve as the laps get too narrow for them.
+  that the view opens at an even pace; and the last two brakings of lap 22 slowly again. The curve's window opens with it, from half a lap to all 22; the shaded
+  brakings go as the laps get too narrow for them.
 - *While the laps race by* (more than 14 s of the run in one of ours) a braking would last two or three pictures. The pads then rest, and the parts' colours, the needle and the disc's
   pace follow a soft mean over about half a second of film. The curve itself is drawn whole. Brakings that would be over sooner than the pads can close are on the curve only.
 - *The turning disc* goes at 1.42 degrees a second for each metre a second of the car, so 36 a second at 25 m/s: far slower than life (a wheel of 0.456 m turns about 6,280 degrees a second then). Two
@@ -2241,7 +2242,49 @@ numbers (90.75 % of the time at 350 to 450 °C after three laps; 333 to 453 °C 
   sixth of a turn, for the picture's sake: the run does not stop there. It still turns through every braking that is shown and stands only when the pads are off.
 - *The pads' travel* is schematic. The caliper's halves stand 4 mm further out on either side in these two beats (`air`), so that the pads go 4.9 mm to the disc and not 0.9. They
   close 0.24 s before a braking begins and are off 0.3 s after it.
-- *The curve's picture:* the dot is now, filled with the rotor's colour. Its numbers are the axes' own; the speed line has none, since the page names no speeds; its strip begins at a standing car. The dashed line is the end of the three warm-up laps that the 90.75 % leaves out.
+- *The curve's picture:* the dot is now, filled with the rotor's colour. Its numbers are the axes' own. The dashed line is the end of the three warm-up laps that the 90.75 % leaves out.
+- *The course over the curve* (2026-12-25, the owner's words: the track map in the temperature step, with a point that shows where the car is and whether it brakes or takes a corner; the length of the step stays 19.6 s):
+  `project-model-tour-brake-track-20261227.js`. It took the place of the speed line. The line is our own, traced by `brake-tour/track.py` along the competition's map "Endurance 2024", which the owner's brake temperature
+  report shows as its Figure 3 beside these segments; the map picture is not in the repository. The report says the segments are its simplification of that map.
+  - *The match:* 26 segments in the map's order; the L and R of every named bend agree with the map; 1,260 m in the model and 1,218 m along the line (-3.4 %). Scaled evenly, the segments' ends lie a median of
+    20 m from their places on the map, 49 m at most (Top Straight 3). The places were set by hand at the bends (`SEGMENTS` in the tool); within a segment the car moves evenly. The map has more bends than the model: some lie inside its
+    straights, and the word there is still the model's, "Straight".
+
+  | Segment | Kind | Model, m | On the line, m | Ends at, model | Ends at, line |
+  | --- | --- | --- | --- | --- | --- |
+  | Start to first kink | straight | 50 | 28 | 50 | 28 |
+  | Kink L | corner | 15 | 22 | 65 | 50 |
+  | Kink R | corner | 15 | 26 | 80 | 76 |
+  | Long Bottom Straight 1 | straight | 125 | 135 | 205 | 211 |
+  | Sweeper R | corner | 20 | 17 | 225 | 228 |
+  | Sweeper L | corner | 50 | 35 | 275 | 263 |
+  | Bottom Straight 2 | straight | 80 | 88 | 355 | 351 |
+  | Chicane R | corner | 20 | 20 | 375 | 371 |
+  | Chicane L | corner | 20 | 15 | 395 | 386 |
+  | Long Bottom Straight 3 | straight | 160 | 154 | 555 | 540 |
+  | Right Hairpin | corner | 45 | 73 | 600 | 613 |
+  | Top Straight 1 | straight | 70 | 59 | 670 | 672 |
+  | Top Sweeper L | corner | 30 | 33 | 700 | 705 |
+  | Top Sweeper R | corner | 30 | 26 | 730 | 731 |
+  | Long Top Straight 2 | straight | 130 | 149 | 860 | 880 |
+  | Tight Kink L | corner | 20 | 13.5 | 880 | 893.5 |
+  | Tight Kink R | corner | 20 | 11.5 | 900 | 905 |
+  | Top Straight 3 | straight | 100 | 52 | 1000 | 957 |
+  | Chicago Box In | corner | 15 | 27 | 1015 | 984 |
+  | Chicago Box Out | corner | 15 | 34 | 1030 | 1018 |
+  | Top Straight 4 | straight | 70 | 83 | 1100 | 1101 |
+  | Wiggle L | corner | 20 | 20 | 1120 | 1121 |
+  | Wiggle R | corner | 20 | 21 | 1140 | 1142 |
+  | Approach Final | straight | 50 | 41 | 1190 | 1183 |
+  | Left Hairpin | corner | 45 | 24 | 1235 | 1207 |
+  | To Timing Finish | straight | 25 | 10.6 | 1260 | 1217.6 |
+
+  - *The point* is the curve's own dot, in the rotor's colour; the driven part of the line is dark; the grey stretches are the model's brakings, as over the curve (one of the eleven takes no heat and is on neither).
+    It never leaves the course (2026-12-25, the owner: it went away in the middle and flashed back in the last lap). In laps 1 and 22 it is where the run is. Between them, from 9.9 to 13.8 s of the step, the run does
+    20 laps, up to eleven a second; there the point drives about two instead, 1.5 s a lap, with a short soft trail: a time-lapse picture. The curve, the disc and the lap count stay the run's. It takes over the run's place and pace at 9.9 s,
+    eases to its own, and is back at the run's place and pace at 13.8 s (`drive`). Word and speed fade out before and in after, since they would flicker.
+  - *The word* is the model's: braking, else the kind of its segment. A stretch under 0.16 s of film goes with its neighbours, so that the word never flickers. The speed beside it is the run's, in km/h.
+  - The lowest panel (a 320 px phone) has one row less: the word stands in the name's place, and the name comes when the word goes.
 
 **Not said and not shown:** how many pins the car has, that the disc is fitted to the car, any thickness on the stage, makers' names, and any strength result.
 

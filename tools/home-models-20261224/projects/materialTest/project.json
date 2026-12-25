@@ -1,0 +1,12 @@
+{
+  "package": { "branch": "tour", "commit": "d896a6aa", "manifest": "assets/studio-motion/material-test-20261227/manifest.ef00e12ac5ffb1d0.json", "storedMotion": false },
+  "arrival": {
+    "why": "From the bench up: housing and column, bed and lower grip, the film, upper grip, the crosshead with its load cell.",
+    "steps": [["name^:base", "name^:column"], ["name^:bed", "name^:lower_adapter", "group:grip_low"], ["group:film"], ["group:grip_high"], ["group:cross"]]
+  },
+  "windows": { "wide": { "zoom": 1.045, "cx": 0.5, "cy": 0.5035 }, "phone": { "zoom": 1.7, "cx": 0.54, "cy": 0.5035 } },
+  "smaller": { "share": 0.94, "why": "As tall in its window as the one before; its housing is drawn to the published width and depth, narrower than the old drawing's." },
+  "lines": { "alpha_levels": 16 },
+  "exhibit": { "ratio": 1, "maxError": 0.02, "parts": [[["name:upper_jaws: spring", "name:lower_jaws: spring"], 0.4], [["group:film"], 0.1]], "leaveOut": ["group:graph", "group:strip"], "budget": { "bytes": 260000, "triangles": 14886 } },
+  "alt": "Single-column tensile testing machine with a clear film held between its two grips."
+}

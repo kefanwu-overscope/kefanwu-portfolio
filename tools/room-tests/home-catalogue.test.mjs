@@ -100,7 +100,7 @@ test('Card pictures: six models are drawn larger from 601px up, on one plate tha
   const block = css.slice(css.indexOf('card pictures (guides-20261222)'), css.indexOf('============ leadership'));
   const wide = Object.fromEntries([...block.matchAll(/^\.white-home \.project-card\[data-project="(\w+)"\] \{ --zoom: ([\d.]+);/gm)].map(([, key, zoom]) => [key, zoom]));
   // Vine keeps its size: the owner once undid an enlargement of its cover.
-  assert.deepEqual(wide, { steering: '1.21', jacket: '1.2', javelin: '1.35', carbonSeat: '1.24', seat: '1.18', ftc: '1.36' });
+  assert.deepEqual(wide, { steering: '1.21', jacket: '1.2', javelin: '1.35', carbonSeat: '1.24', seat: '1.18', ftc: '1.36', materialTest: '1.045' });
   assert.equal((css.match(/\.card-media > img\.card-draw-lines,\n\s*\.white-home \.project-card \.card-explode-stage \{/g) || []).length, 1, 'one plate rule at every width, phones too');
   // Each cover (and its line drawing, which copies the attribute) asks for the size its plate is drawn at.
   for (const { key, body } of cards) {
@@ -213,8 +213,8 @@ test('Cache labels: the homepage requests each changed file with its release lab
   // guides-20261222: section openings, methods, card text, larger models (both sheets), the card end of a page transition;
   // assembly-20261223: steering's line drawing with its bearings and cross screws (card-drawing-20261027.js);
   // jacket-20261224: the seventeenth card, its drawing and the studio's one cell (home-20261120.css, script.js, card-drawing-20261027.js).
-  for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=notes-20261225', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=notes-20261225',
-    'card-drawing-20261027.js?v=home-20261224', 'exploded.js?v=motion-20261203']) {
+  for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=tours-20261227', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=notes-20261225',
+    'card-drawing-20261027.js?v=tours-20261227', 'exploded.js?v=motion-20261203']) {
     assert.ok(html.includes(ref), ref);
   }
   // exploded.js is shared with the case page, which must request the same build.
@@ -226,7 +226,7 @@ test('Cache labels: the homepage requests each changed file with its release lab
 });
 
 // A file changed again by a later release asks by that release's label.
-test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224; notes-20261225)', () => {
+test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224; notes-20261225; tours-20261227)', () => {
   const pair = ['case-study.html', 'project-3d.html'], guides = {
     'home-20261120.css': ['index.html'], 'site-tokens-20261120.css': ['index.html', '404.html'], 'experience.css': ['experience.html'],
     'page-transitions-20261027.js': ['index.html', 'case-study.html', 'project-3d.html'],
@@ -243,9 +243,12 @@ test('Every page asks for each file a release changed by one label, the newest (
   // The owner's notes on the live pages (notes-20261225): sixteen cards in a new order, the brake's black caliper and its scale from ambient, the scanner's two weeks, the propeller comparison, the carbon seat's cloth, layup and status.
   const notes = { ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'project-case-3d.js'].map((f) => [f, pair])), 'home-20261120.css': ['index.html'], 'script.js': ['index.html'],
     'studio-inspector.js': ['project-3d.html'], 'project-data.js': [...pair, 'experience.html'], 'experience-entry.js': ['experience.html'], 'experience.js': ['experience.html'], 'experience-exhibits.js': ['experience.html'] };
-  const newest = (file, label) => (file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
+  // The material tests' and the line follower's guided tours, their cards, covers and exhibits, and the course in the brake tour (tours-20261227).
+  const tests = { ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'case-study-supplements.js', 'project-case-3d.js', 'project-model-tour-20261221.css'].map((f) => [f, pair])),
+    'studio-inspector.js': ['project-3d.html'], 'project-data.js': [...pair, 'experience.html'], 'home-20261120.css': ['index.html'], 'card-drawing-20261027.js': ['index.html'], 'experience-entry.js': ['experience.html'], 'experience.js': ['experience.html'], 'experience-exhibits.js': ['experience.html'] };
+  const newest = (file, label) => (file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
   const pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html'].map((f) => [f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')]));
-  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
     const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
     assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=${newest(file, label)}`] : [], `${page}: ${file}`);
   }

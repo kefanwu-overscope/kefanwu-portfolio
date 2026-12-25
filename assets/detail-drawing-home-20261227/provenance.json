@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project pages (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage cards (tools/home-models-20261224/): transparent layers registered on each project's own cover.",
+ "projects": {
+  "materialTest": {
+   "dir": "assets/detail-drawing-home-20261227/materialTest.82e4fbe556/",
+   "steps": 5,
+   "model": "assets/studio-motion/material-test-20261227/manifest.ef00e12ac5ffb1d0.json",
+   "cover": "assets/editorial/home-models-20261227/materialTest-wide-1800.webp",
+   "why": "From the bench up: housing and column, bed and lower grip, the film, upper grip, the crosshead with its load cell.",
+   "bytes": {
+    "900": 15986,
+    "1800": 22722
+   },
+   "files": {
+    "0-1800.webp": "543c6a9af7118f75c14a400e3c94351ce2d72e119635e2639487b57e92a06c76",
+    "0-900.webp": "bad21fd322c49522dce60e1e6d9ebbda83d724bb5de76ff7a5fb1d1b597b1758",
+    "1-1800.webp": "3307f47dfbb727770b426368d4ea9746e1d190baf438f3e42f8bfbe9a22f370e",
+    "1-900.webp": "fb540f7a5647df7c7394975f5ca9896610bae7a99f3e2180186d40d2d49aa3df",
+    "2-1800.webp": "f308f7ce987d6c7927a05e11535b9aa3328d7b38e787b5490dcb107d51a828d5",
+    "2-900.webp": "a1dcf999d2d664f5abb42a75f597405481410b43cb7ed36ea3a9b381f92ca4d6",
+    "3-1800.webp": "797905daae4c860c5737f4d69a4191b72c5f2def6c5b900c7c9a7ae24beb3268",
+    "3-900.webp": "29664410de74c4619d4f912915b19dd64645cc508a141ac990480c9fcd137e42",
+    "4-1800.webp": "d0d723eaccb135b9e3d809ba2eafcf8ff9ad8742e423be8cea56596957d31050",
+    "4-900.webp": "4ebe70a8c2cdc071fd14d57c25875b63350361623fe31211acc14ca6815d36b8"
+   }
+  },
+  "lineFollower": {
+   "dir": "assets/detail-drawing-home-20261227/lineFollower.d14a4334ce/",
+   "steps": 5,
+   "model": "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json",
+   "cover": "assets/editorial/home-models-20261227/lineFollower-wide-1800.webp",
+   "why": "From the frame up: chassis with its motors, wheels and caster, then boards and battery, then breadboard and wires, the ballast wing last.",
+   "bytes": {
+    "900": 65400,
+    "1800": 92730
+   },
+   "files": {
+    "0-1800.webp": "723ef91973b29a4a36a6518efe0830941af5ed0eccdc2b867ebdc55b821a089d",
+    "0-900.webp": "db3905017cf5edf0d64464ab2917a64c1ca7a8e43400b59098de6b71dd40b5b6",
+    "1-1800.webp": "0d9f5cd38324bf0fa5a4884733da5505207aa72f4370b9c5964ad14f57152895",
+    "1-900.webp": "086e44ead82d1f1582d2c60dcc16ff027dc4b57dcb746428e89cd51041621457",
+    "2-1800.webp": "c95fecc6aaa2d2486399b23b0d11c9f8ed6267c62a3a1cc8950321cbc639a486",
+    "2-900.webp": "4a1aefc0ca5cb06e0dc042a5b89621e429a7d76836f08cf2cfc08eebf3e8fa91",
+    "3-1800.webp": "a2fd72cb667398d9bc707d9ee38f9b898b00e23f358408e960c4951752b64118",
+    "3-900.webp": "73cc9c7e008be98391a06d404923ab03c51acefbf67e13b8cce08f91db23f43a",
+    "4-1800.webp": "7f1e22b19956b344bceba2ebce75c429d788bf6e5280a202c14423843e35216e",
+    "4-900.webp": "0367f5e40a894de7554fa5ed9e9ebec7729c5b993725153edf6095b580b8e258"
+   }
+  }
+ }
+}

@@ -253,7 +253,8 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
           assert.ok(Math.abs(r.square) <= 1, `the picture is square: ${label}`);
           assert.ok(r.crop < 0.1, `the cover and the moving frames share one plate: ${label}`);
           assert.ok(Math.abs(r.ratio - 640 / 427) < 0.003, `the plate keeps the frames' 640:427: ${label}`);
-          assert.ok(r.covers && r.zoomed > 1.3 && r.zoomed < 2.2, `the plate is enlarged and fills the square's width: ${label}`);
+          // (the line follower's second car fills its own plate more than the others do, 1.18: as large in the square as the picture before it)
+          assert.ok(r.covers && r.zoomed > (r.key === "lineFollower" ? 1.15 : 1.3) && r.zoomed < 2.2, `the plate is enlarged and fills the square's width: ${label}`);
           assert.ok(Math.abs(r.slider[0]) <= 1 && r.slider[1] >= 44 && Math.abs(r.slider[2]) <= 1, `a 44px slider on the row's rule: ${label}`);
           assert.deepEqual(r.hits, ["slider", "slider", "slider"], `nothing covers the slider: ${label}`);
           assert.deepEqual([r.picture, r.text], ["card-open", "card-open"], `the picture and the words open the project: ${label}`);
@@ -269,8 +270,8 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
       });
     }
 
-    const LARGER = { steering: 1.21, jacket: 1.2, javelin: 1.35, carbonSeat: 1.24, seat: 1.18, ftc: 1.36 };
-    await t.test("cards above 600px: six larger models, the rule is the slider", async () => {
+    const LARGER = { steering: 1.21, jacket: 1.2, javelin: 1.35, carbonSeat: 1.24, seat: 1.18, ftc: 1.36, materialTest: 1.045 };
+    await t.test("cards above 600px: seven larger models, the rule is the slider", async () => {
       for (const [name, opts] of [["640x900 touch", phone(640, 900, 2)], ["768x1024 touch", phone(768, 1024, 2)], ["1024x768", { viewport: { width: 1024, height: 768 } }], ["1440x900", { viewport: { width: 1440, height: 900 } }], ["2000x1000", { viewport: { width: 2000, height: 1000 } }]]) {
         const { ctx, page, errors } = await open(opts);
         const found = await page.evaluate(async () => {

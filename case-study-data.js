@@ -1237,7 +1237,7 @@ window.caseStudyData = {
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/materialTest-wide-1800.webp?v=068925b08a8d",
-      "alt": "Charcoal fabric specimen held between silver grips before stretching.",
+      "alt": "Single-column tensile testing machine with a clear film held between its two grips.",
       "caption": "The tensile-testing apparatus used to illustrate specimen loading.",
       "kind": "Display reconstruction",
       "srcset": "assets/editorial/neutral-20260915/materialTest-wide-480.webp?v=4f1b6bd5723c 480w, assets/editorial/neutral-20260915/materialTest-wide-960.webp?v=19302d4e4b56 960w, assets/editorial/neutral-20260915/materialTest-wide-1800.webp?v=068925b08a8d 1800w",
@@ -1608,11 +1608,11 @@ window.caseStudyData = {
     "title": "LineFollower robot.",
     "label": "Olin PIE / Embedded hardware",
     deck: "Use track behavior to revise sensing, mass, and control.",
-    description: "A two-week robot build that widened its sensor spacing, reduced mass by 33.6%, and recorded an 18-second lap against an under-15-second target.",
+    description: "Two robot generations in two weeks: wider sensor spacing, a second car 33.6% lighter before its tail ballast, and an 18-second lap against an under-15-second target.",
     engineering: {
       "goal": "Complete a Spa-Francorchamps-inspired line course in under 15 seconds.",
       "constraints": [
-        "Two-week build, palm-size packaging, sharp turns, and accessible wiring for repeated tuning.",
+        "Two-week build, compact packaging, sharp turns, and accessible wiring for repeated tuning.",
         "Sensor coverage, mass, available battery power, and the balance between forward speed and steering correction."
       ],
       "checks": [
@@ -1631,7 +1631,7 @@ window.caseStudyData = {
         [
           "Lower moving mass",
           "Battery and chassis redesign",
-          "428 g → 284 g whole-robot mass, a 33.6% reduction.",
+          "428 g → 284 g whole-robot mass before the tail ballast, a 33.6% reduction.",
           "Measured comparison"
         ],
         [
@@ -1644,22 +1644,22 @@ window.caseStudyData = {
       "iteration": "Track problems drove wider sensing, lighter hardware, and a tunable controller. The 18 s result gives a clear remaining gap: improve speed through the course while retaining reliable sharp-turn detection."
     },
     "cover": {
-      "src": "assets/editorial/neutral-20260915/lineFollower-wide-1800.webp?v=245156d8b639",
-      "alt": "Line-following robot with orange wheels and a teal circuit board.",
-      "caption": "The compact two-wheel LineFollower with its controller and front sensing.",
+      "src": "assets/editorial/home-models-20261227/lineFollower-wide-1800.webp?v=149205fcc6d6",
+      "alt": "The second line-following car: black printed chassis, orange wheels, teal controller board and its solid ballast wing.",
+      "caption": "The finished second car, with its controller, front sensing, and tail ballast.",
       "kind": "Project CAD render",
-      "srcset": "assets/editorial/neutral-20260915/lineFollower-wide-480.webp?v=e22c538f6809 480w, assets/editorial/neutral-20260915/lineFollower-wide-960.webp?v=ca5b7d605a88 960w, assets/editorial/neutral-20260915/lineFollower-wide-1800.webp?v=245156d8b639 1800w",
+      "srcset": "assets/editorial/home-models-20261227/lineFollower-wide-480.webp?v=baf60bbde061 480w, assets/editorial/home-models-20261227/lineFollower-wide-960.webp?v=248210a7da8c 960w, assets/editorial/home-models-20261227/lineFollower-wide-1200.webp?v=271c100c12f7 1200w, assets/editorial/home-models-20261227/lineFollower-wide-1800.webp?v=149205fcc6d6 1800w",
       "width": 1800,
       "height": 1200
     },
     summary: [
       [
         "My role",
-        "Two-person team project — the team’s work covered compact packaging, power, reflectance sensing, motor integration, and controller tuning."
+        "Two-person team project — I selected the sensors and designed the circuit; the team’s work covered compact packaging, motor integration, and controller tuning."
       ],
       [
         "Result",
-        "33.6% lighter, from 428 g to 284 g, with sensor pitch widened from 4 to 8 mm. Best recorded lap: 18 s, after both changes.",
+        "33.6% lighter before the tail wing, from 428 g to 284 g, with sensor pitch widened from 4 to 8 mm. Best recorded lap: 18 s, after both changes.",
         "33.6%"
       ],
       [
@@ -1689,8 +1689,8 @@ window.caseStudyData = {
         "label": "Iteration",
         "title": "Battery mass and service access",
         "paragraphs": [
-          "Battery and chassis changes reduced total mass from 428 g to 284 g, a documented 33.6% reduction. The battery alone changed from 157 g to 37.85 g.",
-          "The smaller LiHV pack traded battery capacity for lower mass on a short course. Short wires and accessible connectors retained sensor and drivetrain service access."
+          "We built two generations in two weeks, and the second is much lighter. Battery and chassis changes reduced total mass from 428 g to 284 g before the tail wing, a documented 33.6% reduction. The battery alone changed from 157 g to 37.85 g. The smaller LiHV pack traded battery capacity for lower mass on a short course.",
+          "The second car was so light that its rear wheels lost grip, so we added a tail wing of about 35 g, printed solid in PETG. The wing is ballast only and has no aerodynamic effect. Short wires and accessible connectors retained sensor and drivetrain service access."
         ],
         "detailParagraphs": [
           "The battery changed from a 157 g, 12 V / 3000 mAh Li-ion unit to a 37.85 g, 11.4 V / 450 mAh LiHV unit. With the chassis redesign, total mass fell from 428 g to 284 g, a documented 33.6% reduction.",
@@ -1705,8 +1705,8 @@ window.caseStudyData = {
         "label": "Sensing & control",
         "title": "Sensor coverage and feedback tuning",
         "paragraphs": [
-          "8 mm sensor spacing replaced 4 mm for wider sharp-turn coverage. Fourteen channels form two arrays mounted 6 mm above the floor.",
-          "Off-center feedback separates base and steering speeds: the outermost sensors detect sharp turns, while the inner 12 follow ordinary curves. Serial Kp adjustment shortened controller tuning."
+          "8 mm sensor spacing replaced 4 mm for wider sharp-turn coverage. Fourteen channels form two arrays mounted 6 mm above the floor. White tape read 80 to 270 on the 0 to 1023 scale; the grey and black floor read about 700 to 900.",
+          "Off-center feedback separates base and steering speeds: an outermost sensor detects a sharp turn, while the inner 12 follow ordinary curves. With the tape in the gap between the arrays, no sensor sees it and both wheels run at base speed; the further it moves to one side, the more the wheel speeds differ. At a sharp turn the car turns in three fixed steps: until the outer sensor loses the tape, until it sees it again, then until an inner sensor finds it. Serial Kp adjustment shortened controller tuning."
         ],
         "detailParagraphs": [
           "I compared 4 mm and 8 mm sensor spacing, choosing 8 mm to expand line-detection coverage in sharp turns. Fourteen channels form two seven-sensor arrays, mounted 6 mm above the floor.",

@@ -1106,10 +1106,10 @@ const projectData = {
     kicker: "Robotics / compact embedded build",
     title: "LineFollower robot",
     image: "assets/line-follower-cover.webp",
-    summary: "Built and iterated a two-week line-following robot around an Arduino Mega and 14 reflectance channels. Switched from 4 mm to 8 mm sensor pitch, revised feedback control, and reduced mass from 428 g to 284 g. The best recorded lap was 18 s on the course, short of the under-15-second target.",
+    summary: "Built and iterated a two-week line-following robot in two generations around an Arduino Mega and 14 reflectance channels. Switched from 4 mm to 8 mm sensor pitch, revised feedback control, and reduced mass from 428 g to 284 g before the tail ballast. The best recorded lap was 18 s on the course, short of the under-15-second target.",
     highlights: [
-      "Packaged an Arduino Mega, motor drivers, battery, sensors, and drive into a palm-size chassis.",
-      "Ran stable low-speed line tracking with front-mounted sensing and a compact two-wheel differential drive.",
+      "Packaged an Arduino Mega, motor drivers, battery, sensors, and drive into a compact chassis.",
+      "Ran the taped course with front-mounted sensing and a two-wheel differential drive.",
       "Kept wiring short and serviceable for debugging after assembly.",
       "Tuned sensor thresholds, driver wiring, and drive balance for repeatable tracking.",
       "Integrated controls, packaging, power, and fabrication in a small electromechanical platform."
@@ -1121,7 +1121,8 @@ const projectData = {
         points: [
           "Combined Arduino Mega, front-mounted sensing, motor drivers, compact battery, and two-wheel drive.",
           "Kept electronics visible and wiring orderly within a compact chassis.",
-          "Placed the sensor line, wheelbase, and center of mass close together for stable low-speed tracking."
+          "Placed the sensor line, wheelbase, and center of mass close together.",
+          "I selected the sensors and designed the circuit that connects the battery, Arduino Mega, motor drivers, and motors; a toggle switch at the front cuts the 11.4 V supply."
         ]
       },
       {
@@ -1135,14 +1136,14 @@ const projectData = {
       {
         title: "Status",
         points: [
-          "Built a palm-size package with Arduino Mega, dual motor drivers, IR reflectance sensing, and power.",
+          "Built a compact package with Arduino Mega, dual motor drivers, IR reflectance sensing, and power.",
           "Short wiring and accessible connectors allow sensor and drive-module swaps between iterations."
         ]
       }
     ],
     gallery: [
       { src: "assets/line-follower-cover.webp", alt: "Compact line follower robot on a scale", caption: "Full robot package" },
-      { src: "assets/line-follower-wiring.webp", alt: "Line follower robot wiring and Arduino Mega", caption: "Lightweighted: 284 g" },
+      { src: "assets/line-follower-wiring.webp", alt: "Line follower robot wiring and Arduino Mega", caption: "Before the tail wing: 284 g" },
       { src: "assets/line-follower-built.webp", alt: "Built line follower robot with dense wiring", caption: "Prototype: 428 g" }
     ]
   },

@@ -1,0 +1,55 @@
+{
+  "package": {
+    "branch": "tour",
+    "commit": "9c142e63",
+    "manifest": "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json"
+  },
+  "arrival": {
+    "why": "From the frame up: chassis with its motors, wheels and caster, then boards and battery, then breadboard and wires, the ballast wing last.",
+    "steps": [
+      [
+        "group:chassis",
+        "group:clamps",
+        "group:motor_left",
+        "group:motor_right",
+        "group:caster"
+      ],
+      [
+        "group:wheel_left",
+        "group:wheel_right"
+      ],
+      [
+        "group:controller",
+        "group:driver_left",
+        "group:driver_right",
+        "group:battery",
+        "group:array_left",
+        "group:array_right"
+      ],
+      [
+        "group:breadboard",
+        "group:switch",
+        "group:plug",
+        "group:battery_leads",
+        "group:signals_left",
+        "group:signals_right",
+        "group:power_left",
+        "group:power_right",
+        "group:drive_left",
+        "group:drive_right"
+      ],
+      [
+        "group:wing"
+      ]
+    ]
+  },
+  "windows": { "phone": { "zoom": 1.18, "cx": 0.5, "cy": 0.47 } },
+  "lines": {
+    "alpha_levels": 16
+  },
+  "exhibit": {
+    "ratio": 0.21,
+    "maxError": 0.02
+  },
+  "alt": "The second line-following car: black printed chassis, orange wheels, teal controller board and its solid ballast wing."
+}

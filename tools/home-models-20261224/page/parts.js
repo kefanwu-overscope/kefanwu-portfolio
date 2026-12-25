@@ -8,6 +8,7 @@ import { matches } from './select.mjs';
 //   pick(...).show(true | false)
 //   pick(...).fade(0 to 1)                          its finish stays; it drops no shadow while it is not whole
 //   pick(...).tint('#rrggbb', 0 to 1, light)       a colour laid on its finish, which keeps its light and shade; light: how light the bare finish stands (0 to 1)
+//   pick(...).shape(([x, y, z]) => [x, y, z])      each point's place, from where the package holds it (a specimen that stretches); before any move or turn
 //   pick(...).box()                                 its own middle and size as the package holds it, for turning about: { center, size }
 export function createParts(nodes, manifest) {
   const all = manifest.nodes.map((source, index) => ({ object: nodes[index], name: source.name, group: source.group,
@@ -16,7 +17,7 @@ export function createParts(nodes, manifest) {
   const extra = new THREE.Matrix4(), turn = new THREE.Matrix4(), axis = new THREE.Vector3();
   const touched = new Map();
   const state = (part) => {
-    if (!touched.has(part)) touched.set(part, { matrix: new THREE.Matrix4(), visible: null, fade: 1, tint: null });
+    if (!touched.has(part)) touched.set(part, { matrix: new THREE.Matrix4(), visible: null, fade: 1, tint: null, shape: null });
     return touched.get(part);
   };
   // A copy of a finish that can let light through. three's own copy leaves out how a finish draws itself, so that is carried over by hand.
@@ -44,7 +45,7 @@ export function createParts(nodes, manifest) {
     for (const part of touched.keys()) {
       const { object, own } = part;
       if (!own) continue;
-      object.visible = own.visible; object.castShadow = own.castShadow; object.material = own.material; object.updateMatrix();
+      object.visible = own.visible; object.castShadow = own.castShadow; object.material = own.material; if (own.geometry) object.geometry = own.geometry; object.updateMatrix();
       part.own = null;
     }
     touched.clear();
@@ -62,6 +63,7 @@ export function createParts(nodes, manifest) {
       },
       show(value) { for (const part of chosen) state(part).visible = Boolean(value); return handle; },
       fade(value) { for (const part of chosen) state(part).fade *= Math.max(0, Math.min(1, value)); return handle; },
+      shape(place) { for (const part of chosen) state(part).shape = place; return handle; },
       tint(hex, amount, light = .6) { for (const part of chosen) state(part).tint = { rgb: [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255), amount: Math.max(0, Math.min(1, amount)), light }; return handle; },
       box() {
         const box = new THREE.Box3(), one = new THREE.Box3();
@@ -76,9 +78,14 @@ export function createParts(nodes, manifest) {
     pose(card, at) {
       undo();
       card.pose(at, { pick });
-      for (const [part, { matrix, visible, fade, tint }] of touched) {
+      for (const [part, { matrix, visible, fade, tint, shape }] of touched) {
         const { object } = part;
-        part.own = { visible: object.visible, castShadow: object.castShadow, material: object.material };
+        part.own = { visible: object.visible, castShadow: object.castShadow, material: object.material, geometry: object.geometry };
+        if (shape) {
+          const from = object.geometry.getAttribute('position'), points = new Float32Array(3 * from.count);
+          for (let i = 0; i < from.count; i++) points.set(shape([from.getX(i), from.getY(i), from.getZ(i)]), 3 * i);
+          part.shaped?.dispose(); part.shaped = object.geometry.clone(); part.shaped.setAttribute('position', new THREE.BufferAttribute(points, 3)); part.shaped.computeBoundingSphere(); part.shaped.computeBoundingBox(); object.geometry = part.shaped;
+        }
         object.updateMatrix(); object.matrix.premultiply(matrix); object.matrixWorldNeedsUpdate = true;
         if (visible !== null) object.visible = visible;
         if (tint?.amount > 0) {

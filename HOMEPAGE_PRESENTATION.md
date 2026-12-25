@@ -1,5 +1,13 @@
 # Homepage presentation
 
+## Two cards with their tours' models: LineFollower and material property testing · 2026-12-25
+
+Commit: this entry's own commit, parent fbc8bf4c. The owner's standing wish of 2026-12-24: "首页的模型也替换成你新建的" (replace the homepage's models with the ones you made too). The movements are agent decisions they can change. Each is 150 frames at 60 a second with the camera held; frame 0 is the cover (`tools/home-models-20261224/projects/<key>/card.mjs`). Order, filters and counts are as below.
+
+- **LineFollower.** The finished second car. Its ballast wing lifts off and the rear wheels race; it comes back down and they roll to rest (how much they slipped was never measured). The result line reads "33.6% lighter before the tail ballast; 18 s lap against an under-15 s target."
+- **Material property testing.** The whole single-column machine with a clear film in its grips. The crosshead rises 200 mm, the film stretches to three times its length and necks, and the stress-strain curve measured on it is drawn beside the machine. The old card showed a fabric that tore; none of the 22 did.
+- **Files.** Covers `assets/editorial/home-models-20261227/`, frames `assets/exploded/home-models-20261227/`, line drawings `assets/editorial/lines-20261227/`; manifest `manifest-white-20261227.json`. `home-20261120.css` and `card-drawing-20261027.js` at `?v=tours-20261227`; `script.js` stays at `?v=notes-20261225`.
+
 ## Sixteen projects: the CFD card is gone, LineFollower stands before Pool Sniper, the brake's caliper is black · 2026-12-24
 
 Commit: this entry's own commit, parent b9538b97. The owner, 2026-12-24: "主页把agent-based cfd撤下，把Linefolloer放到pool sniper之前" (take the agent-based CFD off the homepage, put LineFollower before Pool Sniper) and "wilwood gp200卡钳是黑色的" (the GP200 caliper is black). The rest is agent decisions they can change. Where an older section says otherwise, this one holds.

@@ -72,7 +72,17 @@ window.caseStudySupplements = {
           {
             "id": "lineFollower-whole-robot-mass",
             "label": "Whole-robot mass",
-            "value": "428 g → 284 g, a documented 33.6% reduction after the battery and chassis redesign."
+            "value": "428 g → 284 g, a documented 33.6% reduction after the battery and chassis redesign, before the tail ballast."
+          },
+          {
+            "id": "lineFollower-rear-grip",
+            "label": "Rear-wheel grip",
+            "value": "The second car was so light that its rear wheels lost grip. The tail ballast gave it back."
+          },
+          {
+            "id": "lineFollower-tail-ballast",
+            "label": "Tail ballast",
+            "value": "A tail wing of about 35 g, printed in PETG at 100% infill. It is ballast for the rear wheels and has no aerodynamic effect."
           }
         ]
       },
@@ -83,7 +93,7 @@ window.caseStudySupplements = {
           {
             "id": "lineFollower-printed-materials",
             "label": "Printed materials",
-            "value": "PETG-HF chassis and TPU-85A wheels."
+            "value": "We 3D printed the chassis in PETG-HF, the wheels in TPU-85A and the tail wing in solid PETG."
           },
           {
             "id": "lineFollower-chassis-fea",
@@ -104,7 +114,33 @@ window.caseStudySupplements = {
           {
             "id": "lineFollower-sharp-turn-detection",
             "label": "Sharp-turn detection",
-            "value": "The two outermost sensors detect sharp turns; the other 12 support normal line following and help reject false triggers."
+            "value": "An outermost sensor detects a sharp turn; the inner 12 support normal line following and help reject false triggers."
+          },
+          {
+            "id": "lineFollower-logged-run",
+            "label": "Logged test run",
+            "value": "On a slow test run the controller logged which of the 14 sensors saw the tape and the command to each wheel."
+          }
+        ]
+      },
+      {
+        "id": "lineFollower-circuit",
+        "title": "Circuit design",
+        "items": [
+          {
+            "id": "lineFollower-circuit-role",
+            "label": "Sensors and circuit",
+            "value": "I selected the sensors and designed the circuit."
+          },
+          {
+            "id": "lineFollower-circuit-power",
+            "label": "Power",
+            "value": "One 11.4 V battery powers the car. A toggle switch at the front cuts the 11.4 V supply to the motor drivers and Arduino Mega; its 5 V output feeds the sensors and driver logic."
+          },
+          {
+            "id": "lineFollower-circuit-signals",
+            "label": "Signal path",
+            "value": "Fourteen sensor channels feed analog inputs A0 to A13; pins 9 to 12 send each motor driver a pair of PWM commands, and each driver powers one motor."
           }
         ]
       }
@@ -794,7 +830,7 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-model-version",
             "label": "Track and geometry versions",
-            "value": "The DR method slide states 25 track segments; the saved MATLAB implementation contains 26. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of the rotor as made and as drawn here; the DR text specifies 0.2 in. The review’s temperature and mass results have not been recalculated from the displayed CAD. The DR text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
+            "value": "The DR method slide states 25 track segments; the saved MATLAB implementation contains 26: 10 straights and 16 corners, 1,260 m a lap, simplified from the map of the Michigan 2024 endurance course. The course drawn in the model tour is a new line along that map, 1,218 m, with the segments laid on it by order and turn direction. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of the rotor as made and as drawn here; the DR text specifies 0.2 in. The review’s temperature and mass results have not been recalculated from the displayed CAD. The DR text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
           }
         ]
       },
@@ -1194,7 +1230,7 @@ window.caseStudySupplements = {
           {
             "id": "materialTest-load-transducer",
             "label": "Load transducer",
-            "value": "The Instron 3345 setup used an Instron 2519-17 force transducer."
+            "value": "The Instron 3345 setup used an Instron 2519-107 force transducer (5 kN)."
           },
           {
             "id": "materialTest-fabric-fit-window",
@@ -1227,6 +1263,32 @@ window.caseStudySupplements = {
             "id": "materialTest-test-dates",
             "label": "Test dates",
             "value": "The fabric specimens were tested on 24 June 2026 and the LDPE and bamboo specimens on 25 June 2026; the tensile moduli were presented in the lab’s weekly retrospective for 22–26 June."
+          }
+        ]
+      },
+      {
+        "id": "materialTest-end-of-travel",
+        "title": "Specimens to the end of the tests",
+        "items": [
+          {
+            "id": "materialTest-strip-cutting",
+            "label": "Strip cutting",
+            "value": "The fabric strips were cut on a large rolling paper trimmer, each along its own direction."
+          },
+          {
+            "id": "materialTest-fabric-travel",
+            "label": "Fabric at the end of travel",
+            "value": "All 22 fabric specimens were still carrying load when the test stopped at 20 mm."
+          },
+          {
+            "id": "materialTest-ldpe-travel",
+            "label": "Neck and stretch",
+            "value": "The LDPE film necked and stayed clear. Seven of the eight LDPE specimens stretched 200 mm, to three times their starting length; one lost its load at 78 mm."
+          },
+          {
+            "id": "materialTest-rod-failure",
+            "label": "Rods past failure",
+            "value": "All eleven rods were loaded past failure, with peak loads of 167–254 N."
           }
         ]
       }

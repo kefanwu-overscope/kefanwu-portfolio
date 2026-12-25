@@ -443,7 +443,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
     });
 
     await t.test("?story=classic and every project without a tour keep the pinned story and never load the tour", async () => {
-      for (const url of ["case-study.html?project=steering&story=classic", "case-study.html?project=brakeSim&story=classic", "case-study.html?project=materialTest", "case-study.html?project=vineRobot&story=classic", "case-study.html?project=scanner&story=classic", "project-3d.html?project=pool", "project-3d.html?project=steering&story=classic"]) {
+      for (const url of ["case-study.html?project=steering&story=classic", "case-study.html?project=brakeSim&story=classic", "case-study.html?project=telecaster", "case-study.html?project=materialTest&story=classic", "case-study.html?project=lineFollower&story=classic", "case-study.html?project=vineRobot&story=classic", "case-study.html?project=scanner&story=classic", "project-3d.html?project=pool", "project-3d.html?project=steering&story=classic"]) {
         const { ctx, page, errors, requests } = await open(DESKTOP, url);
         await sleep(1800);
         const s = await page.evaluate(() => ({ tour: !!document.querySelector(".case-tour, .case-tour-first"), story: !!document.querySelector(".case-motion-story.is-enhanced") }));

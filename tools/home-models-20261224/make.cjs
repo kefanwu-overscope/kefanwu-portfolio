@@ -125,7 +125,7 @@ const DO = {
     for (const [at, row] of Object.entries(rows)) {
       say('frames', `${at} window: published crop leaves ${row.gapWithPublished}, chosen ${row.gap}; size in the card ${row.size.publishedCover} published, ${row.size.newCover} now; largest that fits ${JSON.stringify(row.largestThatFits)}`);
       if (row.gap < .012) wrong.push(`the ${at} window cuts the model off, or nearly (${row.gap})`);
-      if (row.size.newCover < row.size.publishedCover * .97) wrong.push(`the model is smaller in its ${at} window than the published one`);
+      if (row.size.newCover < row.size.publishedCover * (project.smaller?.share || .97)) wrong.push(`the model is smaller in its ${at} window than the published one`);
     }
     if (wrong.length && !look) { console.error(`Not placed: ${wrong.join('; ')}. See ${path.join(scratch, 'look-*')}`); process.exitCode = 1; return; }
     for (const text of wrong) say('frames', `WOULD NOT BE PLACED: ${text}`);

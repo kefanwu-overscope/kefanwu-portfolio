@@ -1,0 +1,346 @@
+{
+ "status": "owner request of 2026-12-24: the line follower's two generations in two weeks, the second much lighter, and its solid tail wing, ballast only; the wording is agent judgement.",
+ "date": "2026-12-25",
+ "expandedChapters": [
+  "lineFollower/packaging",
+  "lineFollower/tuning"
+ ],
+ "why": "284 g and 33.6% belong to the second car before its wing; the wing's reason, material and mass came from the owner. Sensor readings, the logged run and the three steps of a sharp turn are from the team's code and notes. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "lineFollower",
+    "summary"
+   ],
+   "from": "Built and iterated a two-week line-following robot around an Arduino Mega and 14 reflectance channels. Switched from 4 mm to 8 mm sensor pitch, revised feedback control, and reduced mass from 428 g to 284 g. The best recorded lap was 18 s on the course, short of the under-15-second target.",
+   "value": "Built and iterated a two-week line-following robot in two generations around an Arduino Mega and 14 reflectance channels. Switched from 4 mm to 8 mm sensor pitch, revised feedback control, and reduced mass from 428 g to 284 g before the tail ballast. The best recorded lap was 18 s on the course, short of the under-15-second target."
+  },
+  {
+   "path": [
+    "projectData",
+    "lineFollower",
+    "highlights",
+    0
+   ],
+   "from": "Packaged an Arduino Mega, motor drivers, battery, sensors, and drive into a palm-size chassis.",
+   "value": "Packaged an Arduino Mega, motor drivers, battery, sensors, and drive into a compact chassis."
+  },
+  {
+   "path": [
+    "projectData",
+    "lineFollower",
+    "highlights",
+    1
+   ],
+   "from": "Ran stable low-speed line tracking with front-mounted sensing and a compact two-wheel differential drive.",
+   "value": "Ran the taped course with front-mounted sensing and a two-wheel differential drive."
+  },
+  {
+   "path": [
+    "projectData",
+    "lineFollower",
+    "details",
+    0,
+    "points",
+    2
+   ],
+   "from": "Placed the sensor line, wheelbase, and center of mass close together for stable low-speed tracking.",
+   "value": "Placed the sensor line, wheelbase, and center of mass close together."
+  },
+  {
+   "path": [
+    "projectData",
+    "lineFollower",
+    "details",
+    0,
+    "points",
+    3
+   ],
+   "add": true,
+   "value": "I selected the sensors and designed the circuit that connects the battery, Arduino Mega, motor drivers, and motors; a toggle switch at the front cuts the 11.4 V supply."
+  },
+  {
+   "path": [
+    "projectData",
+    "lineFollower",
+    "details",
+    2,
+    "points",
+    0
+   ],
+   "from": "Built a palm-size package with Arduino Mega, dual motor drivers, IR reflectance sensing, and power.",
+   "value": "Built a compact package with Arduino Mega, dual motor drivers, IR reflectance sensing, and power."
+  },
+  {
+   "path": [
+    "projectData",
+    "lineFollower",
+    "gallery",
+    1,
+    "caption"
+   ],
+   "from": "Lightweighted: 284 g",
+   "value": "Before the tail wing: 284 g"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "description"
+   ],
+   "from": "A two-week robot build that widened its sensor spacing, reduced mass by 33.6%, and recorded an 18-second lap against an under-15-second target.",
+   "value": "Two robot generations in two weeks: wider sensor spacing, a second car 33.6% lighter before its tail ballast, and an 18-second lap against an under-15-second target."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "engineering",
+    "constraints",
+    0
+   ],
+   "from": "Two-week build, palm-size packaging, sharp turns, and accessible wiring for repeated tuning.",
+   "value": "Two-week build, compact packaging, sharp turns, and accessible wiring for repeated tuning."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "engineering",
+    "checks",
+    2,
+    2
+   ],
+   "from": "428 g → 284 g whole-robot mass, a 33.6% reduction.",
+   "value": "428 g → 284 g whole-robot mass before the tail ballast, a 33.6% reduction."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "cover",
+    "src"
+   ],
+   "from": "assets/editorial/neutral-20260915/lineFollower-wide-1800.webp?v=245156d8b639",
+   "value": "assets/editorial/home-models-20261227/lineFollower-wide-1800.webp?v=149205fcc6d6"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "cover",
+    "alt"
+   ],
+   "from": "Line-following robot with orange wheels and a teal circuit board.",
+   "value": "The second line-following car: black printed chassis, orange wheels, teal controller board and its solid ballast wing."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "cover",
+    "caption"
+   ],
+   "from": "The compact two-wheel LineFollower with its controller and front sensing.",
+   "value": "The finished second car, with its controller, front sensing, and tail ballast."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "cover",
+    "srcset"
+   ],
+   "from": "assets/editorial/neutral-20260915/lineFollower-wide-480.webp?v=e22c538f6809 480w, assets/editorial/neutral-20260915/lineFollower-wide-960.webp?v=ca5b7d605a88 960w, assets/editorial/neutral-20260915/lineFollower-wide-1800.webp?v=245156d8b639 1800w",
+   "value": "assets/editorial/home-models-20261227/lineFollower-wide-480.webp?v=baf60bbde061 480w, assets/editorial/home-models-20261227/lineFollower-wide-960.webp?v=248210a7da8c 960w, assets/editorial/home-models-20261227/lineFollower-wide-1200.webp?v=271c100c12f7 1200w, assets/editorial/home-models-20261227/lineFollower-wide-1800.webp?v=149205fcc6d6 1800w"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "summary",
+    0,
+    1
+   ],
+   "from": "Two-person team project — the team’s work covered compact packaging, power, reflectance sensing, motor integration, and controller tuning.",
+   "value": "Two-person team project — I selected the sensors and designed the circuit; the team’s work covered compact packaging, motor integration, and controller tuning."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "summary",
+    1,
+    1
+   ],
+   "from": "33.6% lighter, from 428 g to 284 g, with sensor pitch widened from 4 to 8 mm. Best recorded lap: 18 s, after both changes.",
+   "value": "33.6% lighter before the tail wing, from 428 g to 284 g, with sensor pitch widened from 4 to 8 mm. Best recorded lap: 18 s, after both changes."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "chapters",
+    1,
+    "paragraphs",
+    0
+   ],
+   "from": "Battery and chassis changes reduced total mass from 428 g to 284 g, a documented 33.6% reduction. The battery alone changed from 157 g to 37.85 g.",
+   "value": "We built two generations in two weeks, and the second is much lighter. Battery and chassis changes reduced total mass from 428 g to 284 g before the tail wing, a documented 33.6% reduction. The battery alone changed from 157 g to 37.85 g. The smaller LiHV pack traded battery capacity for lower mass on a short course."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "chapters",
+    1,
+    "paragraphs",
+    1
+   ],
+   "from": "The smaller LiHV pack traded battery capacity for lower mass on a short course. Short wires and accessible connectors retained sensor and drivetrain service access.",
+   "value": "The second car was so light that its rear wheels lost grip, so we added a tail wing of about 35 g, printed solid in PETG. The wing is ballast only and has no aerodynamic effect. Short wires and accessible connectors retained sensor and drivetrain service access."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "chapters",
+    2,
+    "paragraphs",
+    0
+   ],
+   "from": "8 mm sensor spacing replaced 4 mm for wider sharp-turn coverage. Fourteen channels form two arrays mounted 6 mm above the floor.",
+   "value": "8 mm sensor spacing replaced 4 mm for wider sharp-turn coverage. Fourteen channels form two arrays mounted 6 mm above the floor. White tape read 80 to 270 on the 0 to 1023 scale; the grey and black floor read about 700 to 900."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "lineFollower",
+    "chapters",
+    2,
+    "paragraphs",
+    1
+   ],
+   "from": "Off-center feedback separates base and steering speeds: the outermost sensors detect sharp turns, while the inner 12 follow ordinary curves. Serial Kp adjustment shortened controller tuning.",
+   "value": "Off-center feedback separates base and steering speeds: an outermost sensor detects a sharp turn, while the inner 12 follow ordinary curves. With the tape in the gap between the arrays, no sensor sees it and both wheels run at base speed; the further it moves to one side, the more the wheel speeds differ. At a sharp turn the car turns in three fixed steps: until the outer sensor loses the tape, until it sees it again, then until an inner sensor finds it. Serial Kp adjustment shortened controller tuning."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "lineFollower",
+    "sections",
+    2,
+    "items",
+    2,
+    "value"
+   ],
+   "from": "428 g → 284 g, a documented 33.6% reduction after the battery and chassis redesign.",
+   "value": "428 g → 284 g, a documented 33.6% reduction after the battery and chassis redesign, before the tail ballast."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "lineFollower",
+    "sections",
+    2,
+    "items",
+    3
+   ],
+   "add": true,
+   "value": {
+    "id": "lineFollower-rear-grip",
+    "label": "Rear-wheel grip",
+    "value": "The second car was so light that its rear wheels lost grip. The tail ballast gave it back."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "lineFollower",
+    "sections",
+    2,
+    "items",
+    4
+   ],
+   "add": true,
+   "value": {
+    "id": "lineFollower-tail-ballast",
+    "label": "Tail ballast",
+    "value": "A tail wing of about 35 g, printed in PETG at 100% infill. It is ballast for the rear wheels and has no aerodynamic effect."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "lineFollower",
+    "sections",
+    3,
+    "items",
+    0,
+    "value"
+   ],
+   "from": "PETG-HF chassis and TPU-85A wheels.",
+   "value": "We 3D printed the chassis in PETG-HF, the wheels in TPU-85A and the tail wing in solid PETG."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "lineFollower",
+    "sections",
+    4,
+    "items",
+    1,
+    "value"
+   ],
+   "from": "The two outermost sensors detect sharp turns; the other 12 support normal line following and help reject false triggers.",
+   "value": "An outermost sensor detects a sharp turn; the inner 12 support normal line following and help reject false triggers."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "lineFollower",
+    "sections",
+    4,
+    "items",
+    2
+   ],
+   "add": true,
+   "value": {
+    "id": "lineFollower-logged-run",
+    "label": "Logged test run",
+    "value": "On a slow test run the controller logged which of the 14 sensors saw the tape and the command to each wheel."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "lineFollower",
+    "sections",
+    5
+   ],
+   "add": true,
+   "value": {
+    "id": "lineFollower-circuit",
+    "title": "Circuit design",
+    "items": [
+     {
+      "id": "lineFollower-circuit-role",
+      "label": "Sensors and circuit",
+      "value": "I selected the sensors and designed the circuit."
+     },
+     {
+      "id": "lineFollower-circuit-power",
+      "label": "Power",
+      "value": "One 11.4 V battery powers the car. A toggle switch at the front cuts the 11.4 V supply to the motor drivers and Arduino Mega; its 5 V output feeds the sensors and driver logic."
+     },
+     {
+      "id": "lineFollower-circuit-signals",
+      "label": "Signal path",
+      "value": "Fourteen sensor channels feed analog inputs A0 to A13; pins 9 to 12 send each motor driver a pair of PWM commands, and each driver powers one motor."
+     }
+    ]
+   }
+  }
+ ]
+}

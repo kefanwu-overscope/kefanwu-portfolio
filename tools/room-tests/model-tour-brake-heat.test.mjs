@@ -8,6 +8,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { buildTimeline, channelAt, overlayDraw, tourConflicts } from '../../project-model-tour-20261221.js';
 import { TOUR, TURN, PARTS } from '../../project-model-tour-brakeSim-20261223.js';
+import { LINE, SEGMENTS } from '../../assets/model-tour/brake-track-20261227/track.js';
+import { alongLine, LONG, placeAt, segmentAt, SIZE, TRACK_LAP } from '../../project-model-tour-brake-track-20261227.js';
+import { doingAt, metresAt, ZONES } from '../../project-model-tour-brake-heat-20261223.js';
 import { AMBIENT, BRAKED, clock, END, FLAT, HEAT, LAP, LAPS, liveRoom, PACE, RUN, shownLaps, speedAt, withHeat, worn } from '../../project-model-tour-brake-heat-20261223.js';
 import { rampColour, tintAt, toolkit } from '../../project-model-tour-toolkit-20261223.js';
 
@@ -123,4 +126,32 @@ test('Seeking is exact both ways: the run, its clock, the colours and the disc\'
   const times = Array.from({ length: 200 }, (unused, k) => k / 199 * 14.3 + (k % 3) * 2.6), forward = times.map(at); assert.deepEqual([...times].reverse().map(at).reverse(), forward);
   const steady = clock([[0, 0, 1], [2, 2, 1]]); assert(Math.abs(steady.at(0.7) - 0.7) < 1e-12 && Math.abs(steady.rate(1.3) - 1) < 1e-12);
   assert.equal(worn(steady, 'rotor')(1), RUN.rotor.at(1));
+});
+
+test('The course: a closed line, the 26 segments of the simulated lap on it in their order, and the car where the run has it', () => {
+  assert.equal(LINE.length % 2, 0); const [x, y] = [0, 1].map((k) => LINE.reduce((sum, v, i) => sum + (i % 2 === k && i > 1 ? v : 0), 0)); assert(Math.abs(x) < 1e-9 && Math.abs(y) < 1e-9, 'closed');
+  assert.equal(SEGMENTS.length, 26); assert.equal(SEGMENTS.filter(([corner]) => corner).length, 16); assert.equal(TRACK_LAP, 1260); assert(Math.abs(LONG / TRACK_LAP - 1) < 0.04); assert(SIZE[0] > 540 && SIZE[0] < 555);
+  assert(Math.abs(SEGMENTS.reduce((sum, one) => sum + one[2], 0) - LONG) < 0.2); assert(Math.abs(metresAt(LAP - 1e-6) - TRACK_LAP) < 1, 'the run drives the segments\' own lap');
+  // every braking of the model stands at the edge of one of its segments
+  assert.equal(ZONES.length, 10); let ends = 0; const edges = SEGMENTS.map(([, m]) => (ends += m)); for (const [a, b] of ZONES) assert(b > a && edges.some((edge) => Math.abs(edge - b) < 3.1 || Math.abs(edge - a) < 3.1), `${a} to ${b}`);
+  let far = -1; for (let m = 0; m <= TRACK_LAP; m += 0.5) { const now = alongLine(m); assert(now > far && now - far < 1.7); far = now; } assert(Math.abs(far - LONG) < 1e-6); assert.deepEqual(placeAt(0).map(Math.round), placeAt(LONG).map(Math.round));
+});
+
+test('The word: what the model does at that moment, long enough to read, and "Braking" with the pads', () => {
+  const told = curve.words, wordAt = (t) => told.find((one) => t < one.to).word;
+  for (const { from, to } of told) assert(to - from >= 0.15 || to > 15.7, `${from} to ${to}`);
+  let same = 0, all = 0; for (let t = 2; t < 15.7; t += 0.01) if (curve.told(t) > 0.5) { all += 1; same += wordAt(t) === doingAt(curve.time.at(t)); } assert(all > 900 && same / all > 0.95, `${same} of ${all}`);
+  for (const [a, b] of [[3.4, 4.2], [5.0, 5.8], [6.9, 7.7], [8.5, 9.4], [14.2, 14.8], [15.3, 15.7]]) for (const t of [a + 0.03, (a + b) / 2, b - 0.03]) assert.equal(wordAt(t), 'braking', `${t}`);
+  assert.equal(segmentAt(230).corner, true); assert.equal(LIVE.duration, 19.6);
+  // it rests while the laps run by, coming and going gently, and is there through every braking that is shown
+  for (const [t, there] of [[2, 1], [9.6, 1], [10.1, 0], [13.75, 0], [14.15, 1], [15.75, 1], [16.2, 0]]) assert.equal(curve.told(t), there, `${t}`); for (let t = 0; t < 19.6; t += 1 / 30) assert(Math.abs(curve.told(t + 1 / 30) - curve.told(t)) < 0.2, `${t}`);
+});
+
+test('The point on the course drives on through the whole film: at the run\'s own place in laps 1 and 22, at one calm pace between, no jump, no step back, no stop', () => {
+  const { car } = curve, own = (t) => alongLine(metresAt(curve.time.at(t))), apart = (a, b) => { const d = Math.abs(a - b) % LONG; return Math.min(d, LONG - d); };
+  for (let t = 0; t < 19.6; t += 0.01) if (t <= car.from || t >= car.to) assert(apart(car.at(t), own(t)) < 1e-6, `at the run's place at ${t.toFixed(2)}`);
+  const pace = (t) => (car.at(t + 1e-3) - car.at(t - 1e-3)) / 2e-3; assert(LONG / car.pace > 1.2 && LONG / car.pace < 2, `${(LONG / car.pace).toFixed(2)} s a lap`);
+  for (const t of [car.from, car.from + 0.8, car.to - 1.4, car.to]) assert(Math.abs(pace(t + 0.004) - pace(t - 0.004)) < 0.04 * LONG, `its pace is even at ${t}`);
+  let most = 0; for (let k = 0; k < 588; k++) { const step = car.at((k + 1) / 30) - car.at(k / 30); assert(step >= 0, `never back, ${k}`); if (k / 30 > 2.05 && k / 30 < 15.7) assert(step > 0.05, `never still, ${k}: ${step}`); most = Math.max(most, step); }
+  assert(most < car.pace / 30 + 1e-6, `${most.toFixed(1)} m a picture`); for (let t = 9.9; t < 13; t += 0.05) assert(pace(t) > 0.35 * LONG);
 });

@@ -98,8 +98,12 @@
     javelin: { id: 'javelin-20261223', module: '20261223', steps: 12, chapters: [['Design', 7], ['Fabrication', 5]], subject: 'aircraft', footprint: { x0: 0.326, x1: 0.676, y0: 0.198, y1: 0.799 } },
     // Two chapters: Design (nine steps) and Fabrication (four).
     scanner: { id: 'scanner-20261223', module: '20261223', steps: 13, chapters: [['Design', 9], ['Fabrication', 4]], subject: 'LiDAR scanner', footprint: { x0: 0.2272, x1: 0.7717, y0: 0.1283, y1: 0.8758 } },
+    // Two chapters: Tension (eight steps) and Bending (four).
+    materialTest: { id: 'materialTest-20261227', module: '20261227', steps: 12, chapters: [['Tension', 8], ['Bending', 4]], subject: 'testing machine', footprint: { x0: 0.383, x1: 0.617, y0: 0.091, y1: 0.916 } },
     // Two chapters: Design (seven steps) and Fabrication (three).
     brakeSim: { id: 'brakeSim-20261223', module: '20261223', steps: 10, chapters: [['Design', 7], ['Fabrication', 3]], subject: 'brake', footprint: { x0: 0.237, x1: 0.819, y0: 0.108, y1: 0.893 } },
+    // Two chapters: Design (twelve steps) and Fabrication (two).
+    lineFollower: { id: 'lineFollower-20261227', module: '20261227', steps: 14, chapters: [['Design', 12], ['Fabrication', 2]], subject: 'line-following robot', footprint: { x0: 0.128, x1: 0.872, y0: 0.098, y1: 0.902 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
   const tourInfo = tourKey ? TOUR_PROJECTS[tourKey] : null;
@@ -217,9 +221,9 @@
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
   // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
-  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20261226/' };
+  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20261226/', materialTest: 'assets/editorial/home-models-20261227/', lineFollower: 'assets/editorial/home-models-20261227/' };
   // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
-  const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim'];
+  const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower'];
   const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
   const coverFiles = (key) => {
     const coverDirectory = tourCover(key) ? TOUR_COVERS[key] : key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-assembly-20261223/' : key === 'jacket' ? 'assets/editorial/jacket-20261223/' : 'assets/editorial/white-20261011/';
@@ -717,7 +721,7 @@
       poster.addEventListener('load', onDecoded, { once: true });
       poster.addEventListener('error', onDecoded, { once: true });
     }
-    import('./project-motion-arrival.js?v=home-20261224').then(({ frameArrival }) => {
+    import('./project-motion-arrival.js?v=tours-20261227').then(({ frameArrival }) => {
       if (done) return;
       claimed = true;
       stop();

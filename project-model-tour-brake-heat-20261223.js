@@ -9,6 +9,7 @@
 // Everything here is a function of the tour's time alone.
 import { BRAKING, LAP, LAPS, ROTOR, SPEED } from './assets/model-tour/brake-heat-20261223/trace.js';
 import { drawnAt, leftAt, rampColour, tintAt } from './project-model-tour-toolkit-20261223.js';
+import { alongLine, drive, LONG, paintTrack, segmentAt, toldAt, trackRoom, wordsOf } from './project-model-tour-brake-track-20261227.js';
 
 const clamp01 = (u) => Math.max(0, Math.min(1, u)), smooth = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); }, mix = (a, b, u) => a + (b - a) * u;
 
@@ -28,6 +29,11 @@ export const AMBIENT = RUN.rotor.y[0];
 const DRIVE = column(SPEED, 100), driven = (s) => { const lap = Math.min(LAPS - 1, Math.floor(s / LAP)); return lap * DRIVE.under(LAP) + DRIVE.under(s - lap * LAP); };
 // The car's speed, m/s: every lap is driven alike.
 export const speedAt = (s) => DRIVE.at(s >= END ? LAP : ((s % LAP) + LAP) % LAP);
+// How far the car is in its lap, m, and what it is doing there: the model's braking, or its own kind of segment.
+const lapOf = (s) => Math.max(0, Math.min(LAPS - 1, Math.floor(s / LAP))), inLap = (s) => Math.max(0, Math.min(LAP, s - lapOf(s) * LAP)); // (after the last lap it stands on the line)
+export const metresAt = (s) => DRIVE.under(inLap(s)) - DRIVE.under(0);
+export const doingAt = (s) => { const own = Math.min(LAP - 1e-3, inLap(s)); return BRAKING.some(([a, b, kJ]) => kJ > 0 && own >= a && own < b) ? 'braking' : segmentAt(DRIVE.under(own)).corner ? 'cornering' : 'straight'; };
+export const ZONES = Object.freeze(BRAKING.filter(([, , kJ]) => kJ > 0).map(([a, b]) => Object.freeze([DRIVE.under(a), DRIVE.under(b)])));
 const speedOver = (a, b) => (b - a > 1e-6 ? (driven(b) - driven(a)) / (b - a) : speedAt((a + b) / 2));
 export const BRAKED = Object.freeze(BRAKING.map((one) => Object.freeze(one)));
 export { LAP, LAPS };
@@ -98,6 +104,7 @@ const ON_METAL = `float heatLight = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0
 	gl_FragColor.rgb = mix(gl_FragColor.rgb, heatSeen, uTourTintMix);`;
 
 // ---- the two beats ----
+const FAST = [9.9, 13.8]; // (s of the live beat: between them the run's laps go by faster than the point on the course)
 const PRESS = [13, 28]; // (a braking's arrows, mm long: 40 kJ and 60 kJ)
 export function heatBeats({ text, at, mm, view, light, channels, pageLight, join, faceOn, massEnd, parts, brake, mount, caliperAll, alone, stopped }) {
   const page = 'caseStudyData.brakeSim', chapter = `${page}.chapters[1].paragraphs[0]`, DEG = Math.PI / 180;
@@ -145,6 +152,8 @@ export function heatBeats({ text, at, mm, view, light, channels, pageLight, join
   const brakings = [[BRAKED[2], 3.4, 4.2], [BRAKED[3], 5.0, 5.8], [BRAKED[5], 6.9, 7.7], [BRAKED[6], 8.5, 9.4]], final = [[BRAKED[9], 14.2, 14.8], [BRAKED[10], 15.3, 15.75]];
   const slowly = ([[from, to], a, b], lap = 0) => { const rate = (to - from) / (b - a); return [[a, lap * LAP + from, rate], [b, lap * LAP + to, rate]]; };
   const laps = clock([[2.0, 0, 0], ...brakings.flatMap((one) => slowly(one)), [13.8, last + 56.4, 5, 'grow'], ...slowly(final[0], LAPS - 1), slowly(final[1], LAPS - 1)[0], [final[1][2], END, 0]]);
+  // The car on the course: the run's own motion in lap 1 and lap 22; between them two rounds and a little at a pace the eye follows.
+  const onCourse = (t) => { const s = laps.at(t); return lapOf(s) * LONG + alongLine(metresAt(s)); }, car = drive(onCourse, { from: FAST[0], to: FAST[1], rounds: 2, ease: [0.8, 1.4] });
   const long = 19.6, live = {
     id: 'thermal-result', eyebrow: 'Temperature',
     title: text('Front-rotor working range', `${page}.engineering.checks[1][0]`),
@@ -162,8 +171,8 @@ export function heatBeats({ text, at, mm, view, light, channels, pageLight, join
     tints: tints(laps, [0.95, 1.9], [17.5, 17.95]),
     overlays: [
       scale([2.2, 2.6], [17.4, 17.7]),
-      { kind: 'live', time: laps, band: [350, 450], label: text('Front rotor', `${page}.summary[1][1]`), draw: [2.2, 3.0], out: [17.3, 17.75],
-        labels: { band: text('350–450°C', `${page}.engineering.checks[1][2]`), speed: text('Speed', `${page}.chapters[1].detailParagraphs[0]`), braking: text('Braking', `${page}.chapters[1].detailParagraphs[0]`), laps: text('Simulated laps', `${page}.chapters[1].detailParagraphs[0]`), late: text('After three warm-up laps', `${page}.summary[1][1]`) },
+      { kind: 'live', time: laps, car, told: (t) => toldAt(t, { rest: [9.65, 10.05], back: [13.8, 14.1], over: [15.8, 16.1] }), words: wordsOf((t) => doingAt(laps.at(t)), 2.0, final[1][2]), band: [350, 450], label: text('Front rotor', `${page}.summary[1][1]`), draw: [2.2, 3.0], out: [17.3, 17.75],
+        labels: { band: text('350–450°C', `${page}.engineering.checks[1][2]`), braking: text('Braking', `${page}.chapters[1].detailParagraphs[0]`), cornering: text('Cornering', 'caseStudySupplements.brakeSim.sections[0].items[2].value'), straight: text('Straight', 'caseStudySupplements.brakeSim.sections[0].items[5].value'), course: text('Michigan 2024 endurance course', 'caseStudySupplements.brakeSim.sections[0].items[5].value'), laps: text('Simulated laps', `${page}.chapters[1].detailParagraphs[0]`), late: text('After three warm-up laps', `${page}.summary[1][1]`) },
         say: text('The design-review result covers 22 simulated laps, with the first three laps excluded from the working-temperature assessment.', 'caseStudySupplements.brakeSim.sections[0].items[0].value') },
     ],
     // (the disc turns slowly on after the last braking and comes to a stand only when the pads are off: it is never heated while it stands)
@@ -177,7 +186,7 @@ export function heatBeats({ text, at, mm, view, light, channels, pageLight, join
 
 // ---- the drawing: two kinds of its own beside the toolkit's ----
 //   kind: 'heat'  the one scale, from the ambient temperature to 800, its needle at the rotor's own colour (beat.tints[0])
-//   kind: 'live'  speed over temperature, one time axis, drawn as far as the run has gone
+//   kind: 'live'  the course with the car on it, over the temperature, drawn as far as the run has gone
 const words = (value) => (value && typeof value === 'object' ? value.text : value) || '';
 const SCALE = 156, BROAD = 0.89; // (the scale's width on a narrow stage, px; the brake's width for its height as these beats see it)
 
@@ -255,49 +264,47 @@ function heatDirector(base, context) {
     painted.push({ kind: 'heat', f, value, x, y, width: W, at: at(value), colour });
   }
 
-  // Speed over temperature. The shaded stretches are the lap's brakings; the dot is now.
+  // The course with the car on it, over the temperature. The shaded stretches are the lap's brakings; the dot is now.
   const SHADE = { style: 'fill:#505b66;fill-opacity:.3' }, TICKS = [[0], [0.5, 1.35], [1, 4.4], [2, 4.4], [3], [5], [10], [15], [20], [22]]; // (lap, and up to how many laps in the picture its number stands)
   function paintLive(own, item, beat, t, still) {
     const panel = context.panelOf(beat), f = drawnAt(item.draw, t, still), left = leftAt(item.out, t), { group, node } = own; fade(group, f * left);
     if (!panel || !(f * left > 0)) return;
     const s = item.time.at(t), now = s / LAP, all = shownLaps(s), small = panel.h < 170, colour = tintAt(beat.tints[0], t, still).colour;
-    // The strip with the speed gives its room to the curve as more laps come in than it can show: first it goes, then the curve grows.
-    const strip = 1 - smooth((all - 1.25) / 1.9), seen = smooth(2 * strip - 1), room = smooth(2 * strip), title = { class: 'tour-plot-label' }, tick = { class: 'tour-plot-label tour-plot-tick' };
-    const ys = small ? [AMBIENT, 200, 400] : [AMBIENT, 100, 200, 300, 400, 500], x0 = panel.x + 26, x1 = panel.x + panel.w - 8, foot = panel.y + panel.h - 32, px = (lap) => x0 + (x1 - x0) * lap / all;
-    const lane = 0.2 * panel.h, head = small ? 13 : 16, roof = panel.y + head + (lane + (small ? 14 : 24)) * room + 8 * (1 - room), py = (value) => foot - (foot - roof) * (value - AMBIENT) / (500 - AMBIENT), up = panel.y + head, sy = (v) => up + lane * (1 - v / 27);
+    // The brakings are shaded as long as the laps are wide enough for them.
+    const strip = 1 - smooth((all - 1.25) / 1.9), seen = smooth(2 * strip - 1), title = { class: 'tour-plot-label' }, tick = { class: 'tour-plot-label tour-plot-tick' };
+    const track = trackRoom(panel, small), ys = small ? [AMBIENT, 200, 400] : [AMBIENT, 100, 200, 300, 400, 500], x0 = panel.x + 26, x1 = panel.x + panel.w - 8, foot = panel.y + panel.h - (small ? 30 : 32), px = (lap) => x0 + (x1 - x0) * lap / all;
+    const roof = track.foot + (small ? 14 : 24), py = (value) => foot - (foot - roof) * (value - AMBIENT) / (500 - AMBIENT);
     const clip = set(node('clip', 'rect', {}, node('clips', 'clipPath', { id: `${id}-${beat.index}`, clipPathUnits: 'userSpaceOnUse' })), { x: x0, y: panel.y, width: Math.max(0, x1 - x0), height: Math.max(0, foot - panel.y) }), inside = { 'clip-path': `url(#${id}-${beat.index})` }; void clip;
     // what stands still: the band, the grid, the axes
     set(node('band', 'rect', { fill: '#0072bd', 'fill-opacity': 0.11 }), { x: x0, y: py(item.band[1]), width: x1 - x0, height: py(item.band[0]) - py(item.band[1]) });
     // the brakings, as far as the run has gone
     const shade = []; for (let lap = 0; lap <= Math.min(LAPS - 1, Math.floor(now)); lap++) for (const [a, b, kJ] of BRAKED) if (kJ > 0 && lap * LAP + a < s) shade.push([px(lap + a / LAP), px(Math.min(now, lap + b / LAP))]);
     const bars = (top, height) => shade.map(([a, b]) => `M${a.toFixed(1)} ${top.toFixed(1)}H${Math.max(b, a + 0.8).toFixed(1)}v${height.toFixed(1)}H${a.toFixed(1)}Z`).join('');
-    fade(set(node('braking', 'path', { ...SHADE, ...inside }), { d: seen ? bars(up, lane) + bars(roof, foot - roof) : '' }), seen);
+    fade(set(node('braking', 'path', { ...SHADE, ...inside }), { d: seen ? bars(roof, foot - roof) : '' }), seen);
     set(node('grid', 'path', { class: 'tour-plot-grid' }), { d: ys.slice(1).map((value) => `M${x0} ${py(value).toFixed(1)}H${x1}`).join('') });
     set(node('axes', 'path', { class: 'tour-plot-axis' }), { d: `M${x0} ${roof.toFixed(1)}V${foot}H${x1}` });
-    fade(set(node('speed-axis', 'path', { class: 'tour-plot-axis' }), { d: `M${x0} ${up}V${(up + lane).toFixed(1)}H${x1}` }), seen);
     for (const value of ys) set(letter(node(`y-${value}`, 'text', { ...tick, 'text-anchor': 'end' }), String(value)), { x: x0 - 5, y: py(value) + 4 });
     for (const [lap, till = 99] of TICKS) { const on = lap <= all + 0.02 ? smooth((till - all) / Math.min(0.8, till / 4)) * (lap ? smooth((px(lap) - x0 - 12) / 8) : 1) : 0; fade(set(letter(node(`x-${lap}`, 'text', { ...tick, 'text-anchor': 'middle' }), String(lap)), { x: px(lap), y: foot + 13 }), on); }
     set(letter(node('laps', 'text', { ...title, 'text-anchor': 'end' }), words(item.labels.laps)), { x: x1, y: foot + 28 });
-    // the two lines
+    // the curve
     const line = (points) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
     const { rotor } = RUN, till = rotor.before(s), curve = []; for (let i = 0; i <= till; i++) curve.push([px(rotor.x[i] / LAP), py(rotor.y[i])]); curve.push([px(now), py(rotor.at(s))]);
-    if (seen) { const fast = [], one = DRIVE.x.length - 1; for (let lap = 0; lap <= Math.floor(now) && lap < LAPS; lap++) for (let i = 0; i < one; i++) if (lap * LAP + DRIVE.x[i] < s) fast.push([px(lap + DRIVE.x[i] / LAP), sy(DRIVE.y[i])]); fast.push([px(now), sy(speedAt(s))]);
-      fade(set(node('speed', 'path', { fill: 'none', stroke: '#505b66', 'stroke-width': 1.5, 'stroke-linejoin': 'round', ...inside }), { d: line(fast) }), seen); } else fade(node('speed', 'path', { fill: 'none', stroke: '#505b66', 'stroke-width': 1.5, 'stroke-linejoin': 'round', ...inside }), 0);
     set(node('curve', 'path', { class: 'tour-plot-curve', 'stroke-linejoin': 'round' }), { d: line(curve) }).style.strokeWidth = `${mix(1.9, small || panel.w < 400 ? 0.9 : 1.15, smooth((all - 1) / 8)).toFixed(2)}px`;
     // the names; the laps that count, from the fourth on
     set(letter(node('title', 'text', { class: 'tour-plot-label tour-plot-title' }), `${words(item.label)}, °C`), { x: panel.x, y: roof - (small ? 4 : 10) });
-    fade(set(letter(node('speed-title', 'text', { class: 'tour-plot-label tour-plot-title' }), words(item.labels.speed)), { x: panel.x, y: up - (small ? 3 : 5) }), seen);
-    const key = letter(node('braking-title', 'text', { ...title, 'text-anchor': 'end' }), words(item.labels.braking)); fade(set(key, { x: x1, y: up - (small ? 3 : 5) }), seen); fade(set(node('braking-key', 'rect', SHADE), { x: x1 - wide(key) - 15, y: up - (small ? 12 : 14), width: 9, height: 9 }), seen);
     // (over the band, a little before now: there the curve never comes)
     set(letter(node('band-title', 'text', { ...title, 'text-anchor': 'end' }), words(item.labels.band)), { x: x1 - 0.15 * (x1 - x0), y: py(item.band[1]) - (small ? 5 : 8) });
     const late = smooth((all - 9) / 5), x3 = px(3); fade(set(node('late-line', 'path', { class: 'tour-plot-ideal' }), { d: `M${x3.toFixed(1)} ${roof.toFixed(1)}V${foot}` }), late);
     fade(set(letter(node('late', 'text', tick), words(item.labels.late)), { x: x3 + 6, y: foot - (small ? 5 : 9) }), late);
     // now
     const n = [px(now), py(rotor.at(s))];
-    fade(set(node('now', 'path', { stroke: '#8a949d', 'stroke-width': 1, fill: 'none' }), { d: `M${n[0].toFixed(1)} ${sy(speedAt(s)).toFixed(1)}V${(up + lane).toFixed(1)}M${n[0].toFixed(1)} ${n[1].toFixed(1)}V${foot}` }), seen);
-    fade(set(node('dot-speed', 'circle', { r: 3.6, fill: '#505b66', stroke: '#fff', 'stroke-width': 1.6 }), { cx: n[0], cy: sy(speedAt(s)) }), seen);
+    fade(set(node('now', 'path', { stroke: '#8a949d', 'stroke-width': 1, fill: 'none' }), { d: `M${n[0].toFixed(1)} ${n[1].toFixed(1)}V${foot}` }), seen);
     set(node('dot-halo', 'circle', { r: 7, fill: '#fff' }), { cx: n[0], cy: n[1] }); set(node('dot', 'circle', { r: 5, stroke: '#111316', 'stroke-width': 1.5 }), { cx: n[0], cy: n[1], fill: hex(colour) });
-    painted.push({ kind: 'live', f: f * left, s, laps: now, all, strip: seen, panel, plot: { x: x0, y: roof, w: x1 - x0, h: foot - roof }, dot: n, temperature: rotor.at(s), low: ys[0], speed: speedAt(s), points: curve.length });
+    // where that is on the course: the same dot, never away; its word rests while the laps run by and goes when the run is over
+    const doing = item.words.find((one) => t < one.to) || item.words.at(-1), told = item.told(t), pace = (item.car.at(t + 0.01) - item.car.at(t - 0.01)) / 0.02, fast = smooth((pace / LONG - 0.35) / 0.25);
+    const map = paintTrack(own.tools ||= { node, set, fade, letter }, panel, small, Object.fromEntries(['course', 'braking', 'cornering', 'straight'].map((name) => [name, words(item.labels[name])])),
+      { far: item.car.at(t), pace, fast, lap: Math.floor(now + 1e-9), laps: LAPS, brakings: ZONES, colour: hex(colour), kmh: 3.6 * speedAt(s), word: doing.word, told });
+    painted.push({ kind: 'live', word: told > 0.5 ? doing.word : '', told, fast, map, f: f * left, s, laps: now, all, strip: seen, panel, plot: { x: x0, y: roof, w: x1 - x0, h: foot - roof }, dot: n, temperature: rotor.at(s), low: ys[0], speed: speedAt(s), points: curve.length });
   }
 
   return {

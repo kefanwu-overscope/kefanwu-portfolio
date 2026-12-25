@@ -1,0 +1,39 @@
+{
+  "project": "lineFollower",
+  "revision": "home-models-20261227",
+  "what": "The ballast wing lifts off and the wheels race; it comes back down and they roll to rest.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/lineFollower/card.mjs",
+  "motionSha256": "5341cb799bc2a069f8a6089a631e2bccb2df454d70901d06ee19de3fb0419638",
+  "sourceManifest": "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json",
+  "sourceManifestSha256": "a0a1078a662976d417498d9ead152ff81abce83d0331df0142579ac9313e6d17",
+  "camera": {
+    "position": [
+      -6.053818242399639,
+      6.676491543903534,
+      8.458410729340525
+    ],
+    "target": [
+      -0.007854665199046776,
+      0.49603464498288663,
+      0.13685576985440678
+    ],
+    "up": [
+      0.30273178480123586,
+      0.8571673007021123,
+      -0.4166745553523909
+    ],
+    "zoom": 1,
+    "frameWidth": 4.401110100011953,
+    "frameAspect": 1.5
+  },
+  "cover": "assets/editorial/home-models-20261227/lineFollower-wide-1800.webp?v=149205fcc6d6",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 4171816,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}
