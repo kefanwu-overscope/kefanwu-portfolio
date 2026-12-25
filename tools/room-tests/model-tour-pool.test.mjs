@@ -30,9 +30,19 @@ test('Fourteen beats in two chapters, 98 to 112 s; every caption stands long eno
   for (const beat of TOUR.beats) { const n = words(beat.line.text) + words(beat.title.text), [a, b] = beat.caption; assert.ok(b - a >= 0.17 * n, `${beat.id}: ${(b - a).toFixed(1)} s for ${n} words`); assert.ok(b <= beat.duration && beat.hold > a && beat.hold < b, beat.id); }
 });
 
-test('Every sentence on stage is the page\'s own, from the field it names', () => {
+test('Tour quotes match their source fields, including the recorded pre-test Result wording', () => {
   let checked = 0; const flat = (s) => String(s).replace(/\s+/g, ' ');
-  for (const { beat, field: at, text, source } of strings) { if (!/^(caseStudyData|projectData|caseStudySupplements)\./.test(source || '')) continue; checked++; assert.match(source, /^\w+\.pool\./); assert.ok(flat(field(source)).toLowerCase().includes(flat(text).toLowerCase()), `${beat}/${at}: "${text}" is in ${source}`); }
+  const result = JSON.parse(read('tools/readability-tests/approved-edits-20270101-pool.json')).edits.find(e => e.path.join('.') === 'caseStudyData.pool.summary.1.1');
+  for (const { beat, field: at, text, source } of strings) {
+    if (!/^(caseStudyData|projectData|caseStudySupplements)\./.test(source || '')) continue;
+    checked++; assert.match(source, /^\w+\.pool\./);
+    if (beat === 'shot' && source === 'caseStudyData.pool.summary[1][1]') {
+      // The owner kept the tour verbatim when the summary gained the pool-room observations.
+      assert.equal(text, result.from);
+      assert.equal(field(source), result.value);
+      assert.ok(result.value.startsWith(text.replace('cue-loading and release mechanism', 'launcher')));
+    } else assert.ok(flat(field(source)).toLowerCase().includes(flat(text).toLowerCase()), `${beat}/${at}: "${text}" is in ${source}`);
+  }
   assert.ok(checked >= 30, `${checked}`);
 });
 

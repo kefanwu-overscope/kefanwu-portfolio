@@ -1497,13 +1497,13 @@ window.caseStudyData = {
           "Fabricated"
         ],
         [
-          "Accessible, repeatable shots",
-          "Laser aim and physical power adjustment in the prototype",
-          "These features implement the intended interaction; quantified shot and user outcomes remain open.",
-          "Intended use"
+          "Accessible shots",
+          "Beginners and people with hand disabilities played pool with it",
+          "They played noticeably better than with a standard cue and enjoyed it more.",
+          "Observed in play"
         ]
       ],
-      "iteration": "Poor plate fit led to a manufacturing-process change. Once the launcher worked, the next evaluation would compare shot repeatability and user operation with the original aiming and accessibility goals."
+      "iteration": "Poor plate fit led to a manufacturing-process change. Once the launcher worked, we played pool with it: beginners and people with hand disabilities did noticeably better than with a standard cue. Shot repeatability is the next thing to measure."
     },
     "cover": {
       "src": "assets/editorial/home-models-20261229/pool-wide-1800.webp?v=25d816836476",
@@ -1521,11 +1521,11 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "Working cue-loading and release mechanism with laser aiming and adjustable shot strength."
+        "Working launcher with laser aiming and adjustable shot strength. Beginners and people with hand disabilities played noticeably better with it than with a standard cue."
       ],
       [
         "Status",
-        "Working prototype. Shot repeatability and use by the intended users remain separate checks."
+        "Working prototype, played in the pool room. Shot repeatability has not been measured."
       ]
     ],
     chapters: [
@@ -1583,11 +1583,11 @@ window.caseStudyData = {
         "title": "Working prototype and user tests",
         "paragraphs": [
           "Shop iteration produced a working cue-loading and release prototype with laser aiming and adjustable shot strength; the launcher was working 48 hours before the project deadline.",
-          "Repeatable shot behavior and operation by the intended users remain the next checks. Those tests would assess the original accessibility and aiming objectives beyond the demonstrated fabrication and integration."
+          "We played pool with it in the pool room. Beginners and people with hand disabilities played noticeably better with the Pool Sniper than with a standard cue, and they enjoyed the game more. This is what we saw in play; shot repeatability has not been measured."
         ],
         "detailParagraphs": [
           "Shop iteration brought the launcher to working condition. That result establishes the cue-loading and release mechanism as a physical prototype, with laser aiming and adjustable shot strength built into the interaction.",
-          "The next checks are repeatable shot behavior and operation by the intended users. Those would evaluate the original accessibility and aiming objectives beyond the fabrication and integration evidence shown here."
+          "The next check is repeatable shot behavior. That would evaluate the original aiming objectives beyond the fabrication and integration evidence shown here."
         ],
         "image": 3,
         "evidence": "The working launcher.",
@@ -1596,7 +1596,7 @@ window.caseStudyData = {
         "pairCaption": "Before the shot, and just after."
       }
     ],
-    "recordNote": "The animation follows the launcher’s CAD and illustrates pullback and release. It does not establish exact tooth contact, measured launch force, or user-test performance.",
+    "recordNote": "The animation follows the launcher’s CAD and illustrates pullback and release. It does not establish exact tooth contact or measured launch force.",
     "next": "telecaster"
   },
   lineFollower: {

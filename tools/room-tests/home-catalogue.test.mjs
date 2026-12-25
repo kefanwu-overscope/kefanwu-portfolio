@@ -15,7 +15,7 @@ const ORDER = ['steering', 'vineRobot', 'brakeSim', 'jacket', 'scanner', 'javeli
 // review), jacket 17 °C drop at the cold heatsink (measured: an infrared thermometer on its surface, not the air),
 // scanner 2,206 readings (measured scan), aura 300 lb carried (measured), lineFollower 428 g -> 284 g, -33.6 %
 // (measured).
-const ALLOW = { vineRobot: ['45 test runs'], javelin: ['23 of 26'], seat: ['two years'], telecaster: ['seventeen'], ftc: ['269-point'], steering: ['0.9 kg'], brakeSim: ['23%', '19%'], jacket: ['17°C'], scanner: ['2,206-point'], aura: ['300 lb'], lineFollower: ['33.6%'] };
+const ALLOW = { pool: ['noticeably better'], vineRobot: ['45 test runs'], javelin: ['23 of 26'], seat: ['two years'], telecaster: ['seventeen'], ftc: ['269-point'], steering: ['0.9 kg'], brakeSim: ['23%', '19%'], jacket: ['17°C'], scanner: ['2,206-point'], aura: ['300 lb'], lineFollower: ['33.6%'] };
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const cards = [...html.matchAll(/<article class="project-card"[^>]*data-project="([^"]+)">([\s\S]*?)<\/article>/g)]
   .map(([, key, body]) => ({ key, body }));
@@ -260,9 +260,10 @@ test('Every page asks for each file a release changed by one label, the newest (
   const fixes = { ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'case-study-supplements.js', 'project-case-3d.js', 'project-model-tour-20261221.css'].map((f) => [f, pair])), 'project-data.js': [...pair, 'experience.html'] };
   const design = { 'experience.css': ['experience.html'], ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'case-study-supplements.js', 'case-study.css'].map(f => [f, pair])),
     'project-data.js': [...pair, 'experience.html'], ...Object.fromEntries(['styles.css', 'editorial.css', 'white-home-20261011.css', 'home-20261120.css', 'script.js', 'card-drawing-20261027.js'].map(f => [f, ['index.html']])) };
-  const newest = (file, label) => (file in design ? 'design-20261231' : file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
+  const poolTests = { 'project-data.js': [...pair, 'experience.html'], 'case-study-data.js': pair };
+  const newest = (file, label) => (file in poolTests ? 'pool-20270101' : file in design ? 'design-20261231' : file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
   const pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html'].map((f) => [f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')]));
-  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes], ['design-20261231', design]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes], ['design-20261231', design], ['pool-20270101', poolTests]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
     const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
     assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=${newest(file, label)}`] : [], `${page}: ${file}`);
   }

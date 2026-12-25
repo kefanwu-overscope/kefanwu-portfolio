@@ -379,6 +379,23 @@ for (const { path, from, value } of design.reading) {
 const expandedChapters = new Set([...refreshEdits.expandedChapters, ...lineEdits.expandedChapters, ...guitarEdits.expandedChapters]); // (the line follower's two, 2026-12-25: what its tour quotes; the same cap)
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
+// Observed user tests supersede the old next steps. The baseline keeps archives in paragraphs.
+const play = JSON.parse(await read('tools/readability-tests/approved-edits-20270101-pool.json'));
+expandedChapters.add('pool/iteration');
+for (const { path, from, value } of play.edits) {
+  assert.equal(path[1], 'pool');
+  assert.deepEqual(path.reduce((obj, key) => obj[key], current), value, path.join('.'));
+  if (path[4] === 'paragraphs') continue; // reading copy has no equivalent in the archive baseline
+  if (path[4] === 'detailParagraphs') {
+    assert.deepEqual(path.slice(2), ['chapters', 3, 'detailParagraphs', 1]);
+    path[4] = 'paragraphs';
+  }
+  const parent = path.slice(0, -1).reduce((obj, key) => obj[key], original);
+  assert.deepEqual(parent[path.at(-1)], from, path.join('.'));
+  parent[path.at(-1)] = value;
+}
+const poolCard = (await read('index.html')).split('id="project-pool"')[1].split('</article>')[0];
+assert.equal(poolCard.match(/<p class="project-sub">(.+?)<\/p>/)[1].replace(/<[^>]*>/g, ''), play.card.value);
 const keys = Object.keys(original.caseStudyData);
 const homepageOrder = [...(await read('index.html')).matchAll(/<article class="project-card"[^>]*data-project="([^"]+)"/g)].map(match => match[1]);
 let checks = 0;

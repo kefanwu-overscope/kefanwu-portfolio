@@ -104,7 +104,7 @@ test('In the three facts a number stays with its unit, pair and range, a dash wi
     seat: ['driver seat.', '5052-H32', 'car’s seat.', 'a failure.'],
     materialTest: ['cross-section model.', '30 membrane', '11 bamboo', 'EI =', '0.672 ± 0.063 N·m².'],
     ansysCfd: ['project —', '11 observed', 'surface fidelity.'],
-    pool: ['launcher project.', 'shot strength.', 'separate checks.'],
+    pool: ['launcher project.', 'standard cue.', 'been measured.'],
     lineFollower: ['project —', 'controller tuning.', '428 g', '284 g,', '4 to 8 mm.', '18 s,', 'both changes.', 'under-15-second', 'not reached.'],
     formlabs: ['2.5 days;', 'lead-screw actuator.', 'repeat run.'],
     telecaster: ['project —', 'after CNC.', 'output jack.'],

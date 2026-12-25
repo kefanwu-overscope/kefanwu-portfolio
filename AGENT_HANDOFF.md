@@ -2,6 +2,13 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Pool Sniper user tests · 2026-12-25
+
+The owner confirmed that the team played pool with the launcher in the pool room. Beginners and people with hand disabilities played noticeably better than with a standard cue and enjoyed it more. The account describes observations in play; the team has not measured shot repeatability.
+
+- Updated the card, both summaries, the status, the fourth check and iteration, the record note and chapter 04. Only the second archived paragraph in that chapter changes. The tour is unchanged: its final equipment caption quotes the prior Result recorded in `tools/readability-tests/approved-edits-20270101-pool.json`.
+- `pool-20270101` on the two data files. Parent release: `b5259f2e`.
+
 ## Project directory, case study results and Pool Sniper stills · 2026-12-25
 
 Parent `27a223c2`. Local design pass; no deployment. The parent's tour corrections, icon, header and Summer 2028 Contact line stand. The classic loader now repeats the header hexagon in the reticle at 34 px.

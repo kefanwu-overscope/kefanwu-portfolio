@@ -1,0 +1,59 @@
+{
+  "status": "Owner confirmation, 2026-12-25: observed play in the pool room; shot repeatability is unmeasured.",
+  "edits": [
+    {
+      "path": ["caseStudyData","pool","summary",1,1],
+      "from": "Working cue-loading and release mechanism with laser aiming and adjustable shot strength.",
+      "value": "Working launcher with laser aiming and adjustable shot strength. Beginners and people with hand disabilities played noticeably better with it than with a standard cue."
+    },
+    {
+      "path": ["caseStudyData","pool","summary",2,1],
+      "from": "Working prototype. Shot repeatability and use by the intended users remain separate checks.",
+      "value": "Working prototype, played in the pool room. Shot repeatability has not been measured."
+    },
+    {
+      "path": ["caseStudyData","pool","engineering","checks",3],
+      "from": [
+        "Accessible, repeatable shots",
+        "Laser aim and physical power adjustment in the prototype",
+        "These features implement the intended interaction; quantified shot and user outcomes remain open.",
+        "Intended use"
+      ],
+      "value": [
+        "Accessible shots",
+        "Beginners and people with hand disabilities played pool with it",
+        "They played noticeably better than with a standard cue and enjoyed it more.",
+        "Observed in play"
+      ]
+    },
+    {
+      "path": ["caseStudyData","pool","engineering","iteration"],
+      "from": "Poor plate fit led to a manufacturing-process change. Once the launcher worked, the next evaluation would compare shot repeatability and user operation with the original aiming and accessibility goals.",
+      "value": "Poor plate fit led to a manufacturing-process change. Once the launcher worked, we played pool with it: beginners and people with hand disabilities did noticeably better than with a standard cue. Shot repeatability is the next thing to measure."
+    },
+    {
+      "path": ["caseStudyData","pool","recordNote"],
+      "from": "The animation follows the launcher’s CAD and illustrates pullback and release. It does not establish exact tooth contact, measured launch force, or user-test performance.",
+      "value": "The animation follows the launcher’s CAD and illustrates pullback and release. It does not establish exact tooth contact or measured launch force."
+    },
+    {
+      "path": ["caseStudyData","pool","chapters",3,"detailParagraphs",1],
+      "from": "The next checks are repeatable shot behavior and operation by the intended users. Those would evaluate the original accessibility and aiming objectives beyond the fabrication and integration evidence shown here.",
+      "value": "The next check is repeatable shot behavior. That would evaluate the original aiming objectives beyond the fabrication and integration evidence shown here."
+    },
+    {
+      "path": ["caseStudyData","pool","chapters",3,"paragraphs",1],
+      "from": "Repeatable shot behavior and operation by the intended users remain the next checks. Those tests would assess the original accessibility and aiming objectives beyond the demonstrated fabrication and integration.",
+      "value": "We played pool with it in the pool room. Beginners and people with hand disabilities played noticeably better with the Pool Sniper than with a standard cue, and they enjoyed the game more. This is what we saw in play; shot repeatability has not been measured."
+    },
+    {
+      "path": ["projectData","pool","summary"],
+      "from": "Built a compact pool-cue launcher intended to support users who find traditional aiming or striking difficult. Surgical tubing stores energy, the trigger releases the cue at any point of the pullback, and laser aiming supports alignment. My documented work covered the cue and cue base; fabrication iteration, including a switch from plasma-cut plates to a waterjet-cut aluminum side plate, brought the mechanism to working condition.",
+      "value": "Built a compact pool-cue launcher intended to support users who find traditional aiming or striking difficult. Surgical tubing stores energy, the trigger releases the cue at any point of the pullback, and laser aiming supports alignment. My documented work covered the cue and cue base; fabrication iteration, including a switch from plasma-cut plates to a waterjet-cut aluminum side plate, brought the mechanism to working condition. In play, beginners and people with hand disabilities did noticeably better with it than with a standard cue."
+    }
+  ],
+  "card": {
+    "from": "Adjustable cue launcher, working after machining and fit revisions.",
+    "value": "Beginners and players with hand disabilities played noticeably better than with a standard cue."
+  }
+}

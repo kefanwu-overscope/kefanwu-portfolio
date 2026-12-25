@@ -1151,7 +1151,7 @@ const projectData = {
     kicker: "Assistive mechanism / powertrain",
     title: "Pool Sniper",
     image: "assets/pool-sniper.webp",
-    summary: "Built a compact pool-cue launcher intended to support users who find traditional aiming or striking difficult. Surgical tubing stores energy, the trigger releases the cue at any point of the pullback, and laser aiming supports alignment. My documented work covered the cue and cue base; fabrication iteration, including a switch from plasma-cut plates to a waterjet-cut aluminum side plate, brought the mechanism to working condition.",
+    summary: "Built a compact pool-cue launcher intended to support users who find traditional aiming or striking difficult. Surgical tubing stores energy, the trigger releases the cue at any point of the pullback, and laser aiming supports alignment. My documented work covered the cue and cue base; fabrication iteration, including a switch from plasma-cut plates to a waterjet-cut aluminum side plate, brought the mechanism to working condition. In play, beginners and people with hand disabilities did noticeably better with it than with a standard cue.",
     highlights: [
       "Built for break-shot power with adjustable shot force.",
       "Used surgical tubing for energy storage and a sliding trigger for adjustable release.",
