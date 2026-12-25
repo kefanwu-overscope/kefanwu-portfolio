@@ -2001,14 +2001,14 @@ window.caseStudyData = {
         ],
         [
           "Student assembly time",
-          "Two 15-year-old participants",
-          "Body assembly took about 45 minutes; a later school test added about 30 minutes for guided stringing.",
+          "Two children, ages 8 and 9, then one ninth grader and two eighth graders at a high school",
+          "The first build took about 10 minutes with the neck fitted beforehand. The second took about 45 minutes with students fitting the neck. Guided stringing took about 30 more minutes.",
           "Small user trials"
         ],
         [
           "Clarity and challenge",
           "Younger users plus parent/teacher/community feedback",
-          "Wiring and setup guidance needed clarification; older students found the challenge appropriate.",
+          "The first build was too short. Parents were concerned about wiring. The second group enjoyed the extra steps but struggled with setup.",
           "Observed feedback"
         ],
         [
@@ -2036,7 +2036,7 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "$100 target price; two 15-year-olds assembled the body in about 45 minutes."
+        "$100 target price; one ninth grader and two eighth graders assembled the second kit in about 45 minutes."
       ],
       [
         "Status",
@@ -2050,7 +2050,7 @@ window.caseStudyData = {
         "title": "Kit target price and preparation time",
         "paragraphs": [
           "The kit's target price is $100. Preparing a functional kit took 3–5 hours, making preparation labor part of the delivery model.",
-          "The intended students are in middle and high school. Sound, durability, engineering learning, and classroom feasibility shape the assembly experience."
+          "The second version was designed for junior high students. Sound, durability, engineering learning, and classroom feasibility shape the assembly experience."
         ],
         "detailParagraphs": [
           "The kit targets middle and high school students assembling working hardware while learning engineering concepts. A $100 target price was intended to broaden access, with sound, durability, and class-session feasibility shaping the product.",
@@ -2081,12 +2081,12 @@ window.caseStudyData = {
         "label": "Testing",
         "title": "Age-group trials and classroom timing",
         "paragraphs": [
-          "Two 15-year-olds assembled the body in about 45 minutes and found the challenge appropriate. A later school test required roughly 30 more minutes for guided stringing.",
-          "Two 8-year-olds enjoyed customization but wanted clearer tool and setup guidance and found some wiring intimidating. Body assembly time alone therefore does not describe the full classroom activity."
+          "Two children, ages 8 and 9, finished the first kit in about 10 minutes. All of the tests took place with the parents' consent. The neck was already fitted, and the children were bored. We added assembly steps, labeled bags and written instructions.",
+          "At a high school, one ninth grader and two eighth graders fitted the neck themselves and finished the second build in about 45 minutes. Guided stringing took about 30 more minutes. Difficulty adjusting the neck and string height led us to preadjust the hardware."
         ],
         "detailParagraphs": [
-          "Two 8-year-olds enjoyed customization but found some wiring intimidating and wanted clearer tool and setup guidance. Two 15-year-olds found the challenge appropriate and assembled the body in about 45 minutes.",
-          "A later school test needed approximately 30 additional minutes for guided stringing. Separating body assembly from final setup gives a more useful classroom-time estimate than treating the first 45 minutes as the complete experience."
+          "Two children, ages 8 and 9, finished the first kit in about 10 minutes with the neck already fitted. One ninth grader and two eighth graders at a high school found the challenge appropriate and assembled the second kit, including the neck, in about 45 minutes.",
+          "Guided stringing took about 30 more minutes. Separating body assembly from final setup gives a more useful classroom-time estimate than treating the first 45 minutes as the complete experience."
         ],
         "image": 0,
         "evidence": "Kit documentation",
@@ -2127,9 +2127,9 @@ window.caseStudyData = {
       "checks": [
         [
           "Complete scoring sequence",
-          "Integrated intake, extension, slide, and rotational deposit",
-          "Team robot combined the mechanical stages into a competition machine.",
-          "Built + competed"
+          "Counted releases in one autonomous run",
+          "Six cones in about 25 seconds.",
+          "Observed in play"
         ],
         [
           "Autonomous positioning",
@@ -2144,7 +2144,7 @@ window.caseStudyData = {
           "Team result"
         ]
       ],
-      "iteration": "Driver practice, repeated scoring, and repair needs shaped integration through the season. Competition establishes a team outcome; subsystem cycle time and reliability would require separate measurements to isolate each mechanism’s performance."
+      "iteration": "The six deposits in one autonomous run show the timing of the complete cycle, not the speed of any one mechanism. Reliability was not measured."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/ftc-wide-1800.webp?v=131cc1ffd5e2",
@@ -2224,7 +2224,7 @@ window.caseStudyData = {
         "title": "Team season results",
         "paragraphs": [
           "The team earned Massachusetts Championship Tournament Winning Alliance, plus Motivate and Gracious Professionalism awards. The scoreboard records a 269-point alliance score shared by two teams in Qualification 5 at the Massachusetts State Championship. Like the awards, it reflects the combined robot, controls, drivers and team effort rather than any single mechanism.",
-          "The season developed mechanism iteration and integration skills later used in Formula SAE. Mechanism-specific reliability or cycle-time claims would require measurements separate from the championship result."
+          "The season developed mechanism iteration and integration skills later used in Formula SAE. The team scored six cones in about 25 seconds in one autonomous run. That count comes from the recording, not the championship result. Reliability was not measured."
         ],
         "detailParagraphs": [
           "The team earned Massachusetts Championship Tournament Winning Alliance, along with Motivate and Gracious Professionalism awards. Those are the documented season outcomes of the combined robot, controls, drivers, and team effort.",

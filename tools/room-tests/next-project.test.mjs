@@ -48,10 +48,10 @@ test('The block is one link around the name and the cover; contact links and the
   assert.doesNotMatch(link, /case-animation-host|card-media|data-project|view-transition/);
 });
 
-test('Two covers with a small, low model are drawn larger and centred, and the file asked for follows the zoom', () => {
+test('The new kit cover is centered like the others, with no remaining next-project crop overrides', () => {
   const frames = vm.runInNewContext(`(${/const nextFrame = (\{[^;]*\})\[nextKey\];/.exec(renderer)[1]})`);
-  assert.deepEqual(Object.keys(frames), ['education']);
-  for (const [zoom, x, y] of Object.values(frames)) assert(zoom > 1 && zoom < 2 && Math.abs(x - .5) < .05 && y > .55 && y < .75);
+  assert.deepEqual(Object.keys(frames), []);
+  assert.match(renderer, /const NEW_CARDS = \[[^\]]*'education'/);
   assert.match(block, /sizes="\(max-width: 700px\) calc\(\$\{nextZoom\} \* \(100vw - 40px\)\), calc\(\$\{nextZoom\} \* min\(44vw, 620px\)\)"/);
   assert.match(css, /\.next-cover img \{[^}]*transform: scale\(var\(--next-zoom, 1\)\) translate\(var\(--next-x, 0%\), var\(--next-y, 0%\)\); \}/);
   assert.match(css, /\.next-cover \{[^}]*overflow: hidden; \}/, 'only the box shows');

@@ -142,3 +142,12 @@ test('The loader puts a packed file back to plain glTF, and is only asked for af
   const after = render.slice(render.indexOf('    afterRender({')); assert.match(after.slice(0, after.indexOf('attach(next)')), /if \(assets && !assets\.asked && !lastState\?\.still\) idleCall\(/, 'asked for in idle time once a frame is drawn, but for a visitor who has asked for less motion (wow-20261222: with their first step that shows one)');
   assert.equal(render.match(/project-model-tour-assets-20261221\.js'\)/g).length, 1);
 });
+
+test('playback slips on a missed frame and starts fresh after a stall', async () => {
+  const { playbackStep } = await import('../../project-model-tour-20261221.js');
+  assert.equal(playbackStep(0, 4600), 0);
+  assert.equal(playbackStep(4600, 4616), 0.016);
+  assert.equal(playbackStep(4616, 4780), 1 / 30);
+  assert.equal(playbackStep(4780, 4796), 0.016);
+  assert.equal(playbackStep(4796, 4780), 0);
+});

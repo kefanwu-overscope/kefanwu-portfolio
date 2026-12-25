@@ -108,7 +108,7 @@ test('In the three facts a number stays with its unit, pair and range, a dash wi
     lineFollower: ['project —', 'controller tuning.', '428 g', '284 g,', '4 to 8 mm.', '18 s,', 'both changes.', 'under-15-second', 'not reached.'],
     formlabs: ['2.5 days;', 'lead-screw actuator.', 'repeat run.'],
     telecaster: ['project —', 'after CNC.', 'output jack.'],
-    education: ['project —', 'education kit.', '100 target', '15-year-olds', '45 minutes.', 'repeatable timing.'],
+    education: ['project —', 'education kit.', '100 target', '45 minutes.', 'repeatable timing.'],
     ftc: ['2022–2023', 'and drive.', '2022–2023', 'May 2022', 'May 2023.'],
   };
   for (const [key, editorial] of Object.entries(pages)) {

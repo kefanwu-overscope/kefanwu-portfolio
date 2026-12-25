@@ -1204,12 +1204,12 @@ const projectData = {
     kicker: "Product design / education / user testing",
     title: "Guitar education kit",
     image: "assets/education-kit.webp",
-    summary: "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience.",
+    summary: "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two children, ages 8 and 9, finished the first kit in about 10 minutes. One ninth grader and two eighth graders built the second kit in about 45 minutes. Feedback shifted the product toward an age-appropriate STEAM build experience.",
     highlights: [
       "Set a target price of $100 per kit to broaden access to hands-on engineering education.",
       "Used letter-coded screws, color-coded solderless wiring, preassembled shielding, and written instructions.",
-      "The team tested with younger students, 8th/9th graders, parents, teachers, and community educators.",
-      "Older students assembled the kit in about 45 minutes and remained engaged.",
+      "The team ran two assembly trials and interviewed parents, teachers and community educators.",
+      "The second group fitted the neck themselves and remained engaged.",
       "The team used feedback to raise challenge level, ease wiring concerns, and clarify instructions."
     ],
     tools: ["User testing", "Market research", "3D printing", "Electronics", "Instruction design", "Product iteration"],
@@ -1234,8 +1234,8 @@ const projectData = {
         title: "Customer experiments",
         points: [
           "The team interviewed at least five children and parents; parent research compared the importance of the build experience and finished product in purchasing.",
-          "Two 8-year-olds liked customization but found some wiring intimidating and wanted clearer tool and setup guidance.",
-          "Two 15-year-old high schoolers found the challenge appropriate and assembled the kit in roughly 45 minutes.",
+          "Two children, ages 8 and 9, finished in about 10 minutes with the neck already fitted. They were bored, and parents were concerned about the wiring.",
+          "At a high school, one ninth grader and two eighth graders assembled the second kit in about 45 minutes, including fitting the neck. Guided stringing took about 30 more minutes.",
           "All Saints Church in Worcester expressed interest for its Afternoon Tunes charity music program."
         ]
       },

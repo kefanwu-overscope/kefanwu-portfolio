@@ -1,0 +1,36 @@
+{
+  "source": {
+    "description": "Owner-supplied autonomous practice clip; the only footage authorized for this component.",
+    "sha256": "7afd52e311d8ffde30dfe2f51c9c7581faf4c24e571604cc4d062df151efe376",
+    "width": 1280,
+    "height": 720,
+    "videoDurationSeconds": 24.6447,
+    "nativeFrames": 739
+  },
+  "review": {
+    "coverage": "All 739 source frames were extracted without resampling and visually inspected individually at native 1280 by 720 resolution.",
+    "peopleVisible": false,
+    "personalNamesVisible": false,
+    "privacyEditsNeeded": false,
+    "observations": "The robot, field and stored equipment are visible throughout. Six red cones are released onto the same pole. The first is preloaded; five follow from the intake stack. Cones already on the pole at the start were excluded from the count.",
+    "autonomousBasis": "Explicit owner confirmation, corroborated by the continuous observed run.",
+    "caption": "Autonomous run: six cones in about 25 seconds."
+  },
+  "releases": [
+    { "cone": 1, "firstClearlyDetachedFrame": 148, "precedingFrameSeconds": 4.886456, "seconds": 4.919767 },
+    { "cone": 2, "firstClearlyDetachedFrame": 255, "precedingFrameSeconds": 8.451600, "seconds": 8.484922 },
+    { "cone": 3, "firstClearlyDetachedFrame": 362, "precedingFrameSeconds": 12.016744, "seconds": 12.050067 },
+    { "cone": 4, "firstClearlyDetachedFrame": 470, "precedingFrameSeconds": 15.615211, "seconds": 15.648533 },
+    { "cone": 5, "firstClearlyDetachedFrame": 577, "precedingFrameSeconds": 19.180356, "seconds": 19.213678 },
+    { "cone": 6, "firstClearlyDetachedFrame": 684, "precedingFrameSeconds": 22.7455, "seconds": 22.778822 }
+  ],
+  "timingNote": "One-based source frame numbers; timestamps from each decoded frame. The physical release lies between the preceding and first clearly detached frames, about 33.3 ms apart. Published media keeps the source start and timing, rounded to 30 fps.",
+  "processing": {
+    "trimmed": false,
+    "cropped": false,
+    "audio": "Removed entirely; output has no audio stream.",
+    "metadata": "Source metadata removed.",
+    "frameRate": 30,
+    "dimensions": [1280, 720]
+  }
+}

@@ -1,12 +1,12 @@
 'use strict';
 // Where everything of this folder lives. A new round of renders after a release takes a new day here, so that no published file is written again.
 const path = require('path');
-const DAY = '20261229';
+const DAY = '20270102';
 const HOME = path.resolve(__dirname, '..');
 const ROOT = path.resolve(HOME, '../..');
 module.exports = {
   DAY, HOME, ROOT,
-  PUBLISHED: '114daa280bbfce85fe34547b7bd24b31808c2b06',     // the release these files are made after: nothing in it is ever written again
+  PUBLISHED: '957ae422f7ab4dc61dee64d33aeef621fe144aae',     // the release these files are made after: nothing in it is ever written again
   REVISION: `home-models-${DAY}`,
   COVERS: `assets/editorial/home-models-${DAY}`,          // <key>-wide-<width>.webp, <key>.json
   FRAMES: `assets/exploded/home-models-${DAY}/sd`,        // <key>/NNN.webp, <key>/provenance.json, chunks/<key>/NNN.bin

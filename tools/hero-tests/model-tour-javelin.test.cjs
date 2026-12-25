@@ -200,7 +200,7 @@ test("Javelin model tour", { skip: chromium ? false : "Playwright is not availab
         await ready(page);
         const beats = await beatTimes(page), clip = await stageClip(page);
         await page.evaluate(() => window.__caseTour.pause());
-        for (const time of [beats.result + 4.2, beats.sequence + 5.2, beats.thrust + 4.9, beats.tubes + 5.6, beats.bench + 4.6]) {
+        for (const time of [beats.result + 4.2, beats.sequence + 5.2, beats.thrust + 4.9, beats.propellers + 0.3, beats.propellers + 8.7, beats.tubes + 5.6, beats.bench + 4.6]) {
           const shots = [];
           for (const away of [-2, 3]) { for (const at of [time + away, time]) { await page.evaluate((x) => window.__caseTour.seekTime(x), at); await sleep(400); } shots.push(await page.screenshot({ clip })); }
           const diff = await pixelDiff(page, ...shots);

@@ -1,0 +1,43 @@
+{
+  "basis": "Recorded autonomous practice run; team result only.",
+  "cover": {"from": "assets/editorial/white-20261011/ftc-wide-1800.webp?v=b3b02785c4f6", "to": "assets/editorial/home-models-20270102/ftc-wide-1800.webp?v=2ab26fd14c53"},
+  "edits": [
+    {
+      "path": [
+        "engineering",
+        "checks",
+        0
+      ],
+      "from": [
+        "Complete scoring sequence",
+        "Integrated intake, extension, slide, and rotational deposit",
+        "Team robot combined the mechanical stages into a competition machine.",
+        "Built + competed"
+      ],
+      "value": [
+        "Complete scoring sequence",
+        "Counted releases in one autonomous run",
+        "Six cones in about 25 seconds.",
+        "Observed in play"
+      ]
+    },
+    {
+      "path": [
+        "engineering",
+        "iteration"
+      ],
+      "from": "Driver practice, repeated scoring, and repair needs shaped integration through the season. Competition establishes a team outcome; subsystem cycle time and reliability would require separate measurements to isolate each mechanism’s performance.",
+      "value": "The six deposits in one autonomous run show the timing of the complete cycle, not the speed of any one mechanism. Reliability was not measured."
+    },
+    {
+      "path": [
+        "chapters",
+        3,
+        "paragraphs",
+        1
+      ],
+      "from": "The season developed mechanism iteration and integration skills later used in Formula SAE. Mechanism-specific reliability or cycle-time claims would require measurements separate from the championship result.",
+      "value": "The season developed mechanism iteration and integration skills later used in Formula SAE. The team scored six cones in about 25 seconds in one autonomous run. That count comes from the recording, not the championship result. Reliability was not measured."
+    }
+  ]
+}

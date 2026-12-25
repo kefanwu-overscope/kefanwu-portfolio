@@ -209,6 +209,6 @@ export const TOUR = Object.freeze({
   sourceMotion: false, rig: RIG, toolkit: withLive(toolkit), parts: {},
   footprint: Object.freeze({ x0: 0.128, x1: 0.872, y0: 0.098, y1: 0.902 }),
   chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: DESIGN.length }]),
-  field: FEA.field, beats: Object.freeze([...DESIGN, ...FABRICATION].map((beat) => paced(beat, 0.94))),
+  field: FEA.field, legendPicture: true, beats: Object.freeze([...DESIGN, ...FABRICATION].map((beat) => paced(beat, 0.94))),
 });
 export default TOUR;

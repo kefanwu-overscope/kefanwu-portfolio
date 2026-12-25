@@ -1131,11 +1131,12 @@ function readModel(nodes, manifest, tour, arcUniforms = null, { defer = false } 
     // (merge round) the welded looks given to their parts (once compiled: runDeferred)
     swapWelds() { for (const [part, interim, welded] of weldSwaps.splice(0)) if (part.object.material === interim) part.object.material = welded; },
     // (merge round) the deferred parts, for about ms (Infinity: all): true when every one is built, its looks given
-    finish(ms = Infinity) {
+    finish(ms = Infinity, onOpeningPart) {
       const end = performance.now() + ms;
       while (pending.length) {
         const spec = pending.shift(), from = bakes.length;
         buildSpec(spec);
+        if (spec.opening) onOpeningPart?.(byName.get(spec.name));
         for (const entry of bakes.slice(from)) byName.get(entry.name).bake = entry;
         if (performance.now() >= end) break;
       }
@@ -1785,7 +1786,49 @@ export async function createTourDirector({ host, viewport, canvas }) {
   const stillCompiling = () => compiling > 0 && performance.now() - compileAskedAt < COMPILE_WAIT_MS;
   const idleCall = typeof requestIdleCallback === 'function' ? (fn) => requestIdleCallback(fn, { timeout: 100 }) : (fn) => setTimeout(fn, 16);
   const idleCancel = typeof cancelIdleCallback === 'function' ? cancelIdleCallback : clearTimeout;
-  function cancelDeferred() { if (deferredHandle !== null) idleCancel(deferredHandle); deferredHandle = null; compileQueue = null; }
+  // An arriving kit has many hidden meshes. Send their buffers in idle
+  // slices through the same one-pixel target as the steering fine parts.
+  // Drawing and seeking never wait for this optional queue.
+  let uploadHandle = null, sender = null;
+  function stopUploads() {
+    if (uploadHandle !== null) idleCancel(uploadHandle);
+    uploadHandle = null;
+    sender?.dispose();
+    sender = null;
+  }
+  async function warmHidden(owner, renderer) {
+    const queue = [...new Set(owner.parts.filter(p => !p.object.visible).map(p => p.object.geometry))];
+    if (!queue.length) return;
+    const { createSender } = await import('./project-model-tour-steering-parts-20261221.js');
+    if (disposed || model !== owner) return;
+    function send(deadline) {
+      uploadHandle = null;
+      if (disposed || model !== owner || renderer.getContext().isContextLost()) return stopUploads();
+      try {
+        sender ??= createSender(THREE, renderer);
+        if (sender.ready()) {
+          const until = performance.now() + Math.min(2, deadline?.timeRemaining?.() ?? 2);
+          do { sender.send(queue.shift()); } while (queue.length && performance.now() < until);
+        }
+      } catch { return stopUploads(); }
+      if (queue.length) uploadHandle = idleCall(send);
+      else stopUploads();
+    }
+    uploadHandle = idleCall(send);
+  }
+  function cancelDeferred() { stopUploads(); if (deferredHandle !== null) idleCancel(deferredHandle); deferredHandle = null; compileQueue = null; }
+  // Optional CPU preparation for a later beat. Never gate playback on it:
+  // a direct seek finishes the same job through the rig's synchronous path.
+  let prepHandle = null;
+  function prepareRig(deadline) {
+    prepHandle = null;
+    if (disposed || !model) return;
+    const end = performance.now() + Math.min(3, deadline?.timeRemaining?.() ?? 3);
+    do {
+      if (data.rig.prepareStep()) return;
+    } while (performance.now() < end);
+    prepHandle = idleCall(prepareRig);
+  }
   const framesRigParts = (camera) => Boolean(rigChannels) && (!data.rig.wheelFraming || Boolean(camera.at));
   const deferredLeft = () => Boolean(model) && (!model.built || pendingKeys.length > 0 || followsLeft() || lightLeft() || (data.rig?.deferParts && ((data.rig.precompile && !model.compiled) || stillCompiling() || model.bakes.length > 0 || model.weldSwaps.length > 0)));
   function fillPendingKey() {
@@ -1808,29 +1851,85 @@ export async function createTourDirector({ host, viewport, canvas }) {
     Uint32Array.from({ length: n }, (unused, i) => i).sort((a, b) => depth[a] - depth[b]).forEach((face, i) => { sorted[3 * i] = faces[3 * face]; sorted[3 * i + 1] = faces[3 * face + 1]; sorted[3 * i + 2] = faces[3 * face + 2]; });
     geometry.setIndex(new THREE.BufferAttribute(sorted, 1));
   }
+  function clearCopy(part, own) {
+    if (part.clearFade?.material !== own) part.clearFade = { material: own, fade: (Array.isArray(own) ? own : [own]).map(fadeMaterial) };
+    return Array.isArray(own) ? part.clearFade.fade : part.clearFade.fade[0];
+  }
+  // The scanner wires fade 150 ms into playback. Their transparent program
+  // must start linking with the opening view, before the later rig is built.
+  function openingFades() {
+    for (const spec of timeline.beats[0].clear || []) {
+      if (spec.dissolve || (spec.out || spec.in)?.[0] > 1.5) continue;
+      for (const name of spec.parts || []) {
+        const part = model.byName.get(name);
+        if (part && !part.spec && part.object.material) compileOne([part, clearCopy(part, part.object.material)]);
+      }
+    }
+  }
+  // Link the running chains and the first specimen marking when their
+  // meshes are built. Both appear before the full camera queue is ready.
+  function openingPart(part) {
+    const own = part.object.material;
+    compileOne([part, own]);
+    if (!part.spec.instances) {
+      part.baseMaterial = own;
+      part.fadeMaterial = fadeMaterial(own);
+      compileOne([part, part.fadeMaterial]);
+    }
+  }
   function queueCompiles() {
     for (const spec of data.seeThrough || []) orderFaces(spec);
     const queue = [], welded = new Map(model.weldSwaps.map(([part, , material]) => [part, material]));
     for (const part of model.parts) {
-      const own = welded.get(part) ?? part.object.material;
+      const own = welded.get(part) ?? field.cleared.get(part)?.material ?? part.object.material;
       if (!own) continue;
       queue.push([part, own]);
-      if (part.spec && !part.spec.material?.overlay && !part.spec.instances) {
+      if (part.spec && !part.spec.material?.overlay && (!part.spec.instances || part.spec.fadeInstances)) {
         if (!part.baseMaterial) part.baseMaterial = own;
         if (!part.fadeMaterial) part.fadeMaterial = (part.spec.dissolve ? ditherMaterial : fadeMaterial)(part.baseMaterial);
         queue.push([part, part.fadeMaterial]);
       } else if (!part.spec) {
-        if (part.clearFade?.material !== own) part.clearFade = { material: own, fade: (Array.isArray(own) ? own : [own]).map(fadeMaterial) };
-        queue.push([part, Array.isArray(own) ? part.clearFade.fade : part.clearFade.fade[0]]);
+        queue.push([part, clearCopy(part, own)]);
         if (dissolved.has(part.name)) { const grain = grainOf(part, own); queue.push([part, Array.isArray(own) ? grain : grain[0]]); }
       }
     }
     if (data.rig.solidFade) for (const part of model.parts) if (!part.spec && part.object.material) { const mesh = depthOf(part); if (!queue.some(([, material]) => material === mesh.material)) queue.push([{ object: mesh }, mesh.material]); }
     return queue;
   }
-  function askCompile(object, camera, scene) {
+  // In Three r185 compileAsync waits for linking, but uniforms and attributes
+  // are still discovered on the first draw. A fading double-sided material
+  // can have two programs. Warm one ready program per idle callback.
+  const reflected = new WeakSet(), pendingPrograms = new Set();
+  let reflectionHandle = null;
+  function reflectOne() {
+    reflectionHandle = null;
+    if (disposed) return;
+    const program = pendingPrograms.values().next().value;
+    pendingPrograms.delete(program);
+    // A navigation or a lost context can invalidate a program in the queue.
+    try { if (program?.program && program.isReady?.()) program.getUniforms?.(); } catch { /* first draw retries */ }
+    if (pendingPrograms.size) reflectionHandle = idleCall(reflectOne);
+  }
+  function compileLater(object, camera, scene) {
     const { renderer } = deferredContext;
     const ready = (renderer.compileAsync || renderer.compile).call(renderer, object, camera, scene);
+    if (ready?.then && renderer.extensions?.has('KHR_parallel_shader_compile')) {
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      ready.then(() => {
+        if (disposed) return;
+        for (const material of materials) {
+          if (!material) continue;
+          renderer.properties?.get(material)?.programs?.forEach((program) => {
+            if (!reflected.has(program)) { reflected.add(program); pendingPrograms.add(program); }
+          });
+        }
+        if (pendingPrograms.size && reflectionHandle === null) reflectionHandle = idleCall(reflectOne);
+      }, () => {});
+    }
+    return ready;
+  }
+  function askCompile(object, camera, scene) {
+    const ready = compileLater(object, camera, scene);
     if (ready?.then) { compiling += 1; compileAskedAt = performance.now(); ready.then(() => { compiling -= 1; }, () => { compiling -= 1; }); }
   }
   function compileOne([part, material]) {
@@ -1843,13 +1942,13 @@ export async function createTourDirector({ host, viewport, canvas }) {
     deferredHandle = null;
     if (disposed || !model || !deferredContext) return;
     const room = deadline?.timeRemaining ? deadline.timeRemaining() : 6;
-    runDeferred(performance.now() + Math.max(3, Math.min(8, room)));
+    runDeferred(performance.now() + Math.max(1, Math.min(4, room)));
     if (deferredLeft()) deferredHandle = idleCall(deferredWork);
   }
   // The work in order until end (each step is a few milliseconds; at least one is done).
   function runDeferred(end) {
     do {
-      if (!model.built) model.finish(end - performance.now());
+      if (!model.built) model.finish(end - performance.now(), openingPart);
       else if (pendingKeys.length && layout) fillPendingKey();
       else if (followsLeft()) fillFollows(end);
       else if (lightLeft() && !lightAsked) readyLight();
@@ -1971,7 +2070,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
       assets.kit = createAssets({ spec: { ...data.assets, sets: assets.sets }, wanted: assets.wanted, renderer, due: () => { if (assets.handle === null && !disposed) assets.handle = idleCall(assetWork); },
         dress: (material, options) => dressedCopy(material, options, arcUniforms),
         veiled: (part) => (part.spec.dissolve ? ditherMaterial : fadeMaterial)(part.baseMaterial),
-        compile(object, material) { const was = object.material; object.material = material; try { return (renderer.compileAsync || renderer.compile).call(renderer, object, deferredContext.camera, deferredContext.scene); } finally { object.material = was; } },
+        compile(object, material) { const was = object.material; object.material = material; try { return compileLater(object, deferredContext.camera, deferredContext.scene); } finally { object.material = was; } },
         room(spec) { const strips = createLight(spec), target = strips.room(renderer); strips.dispose(); assets.rooms.push(target); return target.texture; } });
     }).catch((error) => { assets.failed = true; console.warn('[case-tour] The tour\'s models are unavailable; the beats keep the parts they had.', error); });
   }
@@ -1979,7 +2078,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
     assets.handle = null;
     if (disposed || !assets.kit) return;
     if (!deferredLeft()) {
-      const end = performance.now() + Math.max(2, Math.min(6, deadline?.timeRemaining ? deadline.timeRemaining() : 4));
+      const end = performance.now() + Math.max(1, Math.min(3, deadline?.timeRemaining ? deadline.timeRemaining() : 4));
       while (assets.kit.step() && performance.now() < end);
     }
     if (assets.kit.busy) assets.handle = idleCall(assetWork);
@@ -2325,9 +2424,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
   }
   // World points that a beat must keep in frame (its parts over its wheel range, plus overlays, plus
   // source points the tour lists: vineRobot's grown vine, which the loaded geometry does not hold).
-  function fitPoints(beat) {
+  function fitPoints(beat, add) {
     const spec = beat.camera, names = spec.fit === 'all' ? null : new Set(spec.fit);
-    const points = [];
     // steering (2026-12-15) declares channels for its second chapter only (rig.wheelFraming): its Design beats keep
     // the wheel-angle framing below; a beat that lists its times (camera.at) is framed as posed then.
     if (rigChannels && (!data.rig.wheelFraming || spec.at)) {
@@ -2339,7 +2437,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
         for (const part of assets ? [...model.parts.filter((part) => !part.kit), ...[...assets.frames.values()].filter((stub) => names?.has(stub.name) || names?.has(stub.group))] : model.parts) {
           if (data.rig.unframed?.includes(part.name) || (names && !names.has(part.group) && !names.has(part.name))) continue;
           if (data.rig.transform(model.rig, pose, part)?.visible === false) continue;
-          for (const sample of samplesAt(part, pose)) points.push(toWorld(carry(pose, part.group, sample, part.name)));
+          for (const sample of samplesAt(part, pose)) add(carry(pose, part.group, sample, part.name));
         }
       }
     } else {
@@ -2349,22 +2447,30 @@ export async function createTourDirector({ host, viewport, canvas }) {
         for (const part of model.parts) {
           // (a tour part is framed only where a beat lists its times: steering's chapter parts are hidden here)
           if (part.spec || data.rig.unframed?.includes(part.name) || (names && !names.has(part.group) && !names.has(part.name))) continue;
-          for (const sample of part.samples) points.push(toWorld(carry(pose, part.group, sample)));
+          for (const sample of part.samples) add(carry(pose, part.group, sample));
         }
       }
     }
-    if (spec.extra && data.fit?.[spec.extra]) for (const point of data.fit[spec.extra](model.rig)) points.push(toWorld(point));
-    for (const point of spec.points || []) points.push(toWorld(point));
-    return points;
+    if (spec.extra && data.fit?.[spec.extra]) for (const point of data.fit[spec.extra](model.rig)) add(point);
+    for (const point of spec.points || []) add(point);
   }
-  const bounds = (points, x, y, z) => {
-    let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity, w = 0;
-    for (const point of points) {
+  // Accumulate in sample order, reusing one vector. A camera fit on the
+  // aircraft used to allocate and retain tens of thousands of world points.
+  function frameBounds(beat, x, y, z, narrow) {
+    let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity, w = 0, count = 0;
+    const include = (point) => {
       const u = point.dot(x), v = point.dot(y);
-      u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); w += point.dot(z);
+      u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v);
+      w += point.dot(z); count++;
+    };
+    if (beat.camera.aim) {
+      for (const point of aimPoints(beat, x, y, narrow)) include(point);
+    } else {
+      const temp = new THREE.Vector3();
+      fitPoints(beat, (source) => include(temp.fromArray(source).applyQuaternion(WORLD_ROTATION)));
     }
-    return { u0, u1, v0, v1, w: w / Math.max(1, points.length) };
-  };
+    return count ? { u0, u1, v0, v1, w: w / count } : null;
+  }
   // A beat's key. On wide stages the caption holds one place for every beat (navigator-20261215: the stage's left
   // gutter, a fixed height; it moved with each beat's composition before), and the model is centred in the stage
   // to its right (after the gap), at the size its height allows. A beat with a plot panel
@@ -2382,9 +2488,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
     // A beat may roll the view (camera.up, a source direction: steering's shafts lie level in their making beats).
     const { x, y } = spec.dir === 'source' ? { x: home.x.clone(), y: home.y.clone() } : basis(z, spec.up ? toWorld(spec.up).normalize() : WORLD_UP);
     // (wow-20261221: or on a point, `span` across: camera.aim; a view with nothing to frame has no key)
-    const framed = spec.aim ? aimPoints(beat, x, y, !zone.caption) : fitPoints(beat);
-    if (!framed.length) return null;
-    const box = bounds(framed, x, y, z);
+    const box = frameBounds(beat, x, y, z, !zone.caption);
+    if (!box) return null;
     // (realism-20261217: a beat may frame tighter on a narrow stage, camera.phoneMargin: steering's rack-mount weld)
     const margin = (spec.phoneMargin && !zone.caption ? spec.phoneMargin : spec.margin) || 1.08, eu = box.u1 - box.u0, ev = box.v1 - box.v0;
     let k, cx, zy = zone.y + zone.height / 2, captionX = null, panel = null;
@@ -3036,16 +3141,20 @@ export async function createTourDirector({ host, viewport, canvas }) {
       const frame = section.querySelector('.tour-frame').getBoundingClientRect(), box = tour.caption.getBoundingClientRect();
       obstacles.push({ x0: box.left - frame.left - 8, y0: box.top - frame.top - 8, x1: box.right - frame.left + 8, y1: box.bottom - frame.top + 8 });
     }
-    // The model's box on screen, as posed (every part shown).
-    let mx0 = Infinity, my0 = Infinity, mx1 = -Infinity, my1 = -Infinity;
-    for (const part of model.parts) {
-      if (!part.object.visible) continue;
-      for (const sample of samplesAt(part, pose)) {
-        const p = project(camera, carry(pose, part.group, sample, part.name));
-        mx0 = Math.min(mx0, p.x); mx1 = Math.max(mx1, p.x); my0 = Math.min(my0, p.y); my1 = Math.max(my1, p.y);
+    // Explicit label stands need no silhouette. Only compute the projected
+    // bounds if a label actually has to search for another place.
+    let model2d;
+    const measureModel = () => {
+      let mx0 = Infinity, my0 = Infinity, mx1 = -Infinity, my1 = -Infinity;
+      for (const part of model.parts) {
+        if (!part.object.visible) continue;
+        for (const sample of samplesAt(part, pose)) {
+          const p = project(camera, carry(pose, part.group, sample, part.name));
+          mx0 = Math.min(mx0, p.x); mx1 = Math.max(mx1, p.x); my0 = Math.min(my0, p.y); my1 = Math.max(my1, p.y);
+        }
       }
-    }
-    const model2d = { x0: mx0, y0: my0, x1: mx1, y1: my1 }, cx = (mx0 + mx1) / 2;
+      return { x0: mx0, y0: my0, x1: mx1, y1: my1 };
+    };
     const overlap = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
     const placed = [];
     const directions = [0, 180, -25, 205, 25, 155, -50, 230, 50, 130, -90, 90].map((deg) => deg * Math.PI / 180);
@@ -3069,6 +3178,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
         if (box.x0 >= pad && box.y0 >= pad && box.x1 <= width - pad && box.y1 <= height - pad && !obstacles.some((o) => overlap(o, box) > 0) &&
           !placed.some((o) => overlap(o.box, { x0: box.x0 - 3, x1: box.x1 + 3, y0: box.y0 - 4, y1: box.y1 + 4 }) > 0)) { placed.push({ k, entry, dot, cost: 0, box, end: { x: ex, y: ey }, right }); return; }
       }
+      model2d ??= measureModel();
+      const cx = (model2d.x0 + model2d.x1) / 2;
       for (const distance of [22, 38, 58, 84, 116]) for (const angle of way === undefined ? directions : [way * Math.PI / 180]) {
         // Outward first: a point left of the model's middle looks left.
         const a = way === undefined && dot.x < cx ? Math.PI - angle : angle;
@@ -3946,6 +4057,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
       if (data.rig?.deferParts && !model.firstAsked) {
         model.firstAsked = true;
         try { (renderer.compileAsync || renderer.compile).call(renderer, scene, camera)?.catch?.(() => {}); } catch { /* left to the first draw */ }
+        openingFades();
       }
       // (realism-20261217: a few milliseconds a frame for the parts' deferred bakes, after the first frame)
       const waiting = model.bakes.length > 0 && shownUnbaked();
@@ -4031,6 +4143,11 @@ export async function createTourDirector({ host, viewport, canvas }) {
       tools?.after({ renderer, camera });
       drawnSignature = frameSignature;
       counts.renders += 1;
+      if (data.rig?.warmHidden && model.built && !model.uploadAsked && !lastState?.still) {
+        model.uploadAsked = true;
+        warmHidden(model, renderer).catch(() => {});
+      }
+      if (counts.renders === 1 && data.rig?.prepareStep) prepHandle = idleCall(prepareRig);
       if (deferredHandle === null && deferredLeft()) deferredHandle = idleCall(deferredWork);
       if (!director.pass && data.rig?.deferParts && !deferredLeft() && renderer.compileAsync) {
         director.pass = createLinePass();
@@ -4186,6 +4303,9 @@ export async function createTourDirector({ host, viewport, canvas }) {
       if (disposed) return;
       disposed = true;
       cancelDeferred();
+      if (prepHandle !== null) idleCancel(prepHandle);
+      if (reflectionHandle !== null) idleCancel(reflectionHandle);
+      pendingPrograms.clear();
       events.abort();
       tour.disconnect(director);
       director.pass?.dispose();

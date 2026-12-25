@@ -1,0 +1,31 @@
+{
+ "date": "2027-01-03",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project pages (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage cards (tools/home-models-20261224/): transparent layers registered on each project's own cover.",
+ "projects": {
+  "education": {
+   "dir": "assets/detail-drawing-home-20270103/education.22f4c3aadf/",
+   "steps": 6,
+   "model": "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json",
+   "cover": "assets/editorial/home-models-20270103/education-wide-1800.webp",
+   "why": "The two pickup assemblies go onto the printed body. Fit the controls, jack, wiring and protector, then add the neck and strings.",
+   "bytes": {
+    "900": 31518,
+    "1800": 42880
+   },
+   "files": {
+    "0-1800.webp": "1f6aa6257f62f7a6603e42ca1030d724f603417786e7551eb4498ed1336df304",
+    "0-900.webp": "e3206c61fd1007e0a2d212a5c1c7db30f090b97f99a77a554013c064aea1a008",
+    "1-1800.webp": "488623790e3383a2f512d3bb21c97612f4ffc4ec527d258452bce50bc801f806",
+    "1-900.webp": "0e12c3978a054f59773fcc193730cca8a025407d6409d8a2040945a86e1ca3d1",
+    "2-1800.webp": "801c81e487491add238e64b41dbf0c4194098cdd999bbca54bf69e4615681b41",
+    "2-900.webp": "59d1bcc8d845cfb36e79b337a8459407561c66b4d15191130d2e7364ad9cd17c",
+    "3-1800.webp": "d8e285d63239dd823643b1f973d80f3ec6c2f28138c2221f75e55ee5f6317933",
+    "3-900.webp": "c8893bd09b55f11382483bb57a79accca52b6a8c29655977369534e68bea3adc",
+    "4-1800.webp": "81bd2b23dc46249a194d3593eefbc580128b65c8fdb822ff876ba97c58d219fa",
+    "4-900.webp": "f5025f6093bbe39d2e7e81db3573fdadce2e4674950b5b79fbe5d11b5ae2ce66",
+    "5-1800.webp": "8c4ba4db0acd69552b944d3b0cefd6c7ca82a2b5a28c2f0f030cba7f69b167b1",
+    "5-900.webp": "5a9022e61835b60bee49e27c7c6fa16a87cf359def10e7a689a4db434244f9bf"
+   }
+  }
+ }
+}

@@ -1638,7 +1638,68 @@ window.caseStudySupplements = {
           {
             "id": "education-stringing-time",
             "label": "Stringing time",
-            "value": "A later school test reported approximately 30 additional minutes to string the guitar with guidance, after body assembly."
+            "value": "Guided stringing took about 30 more minutes."
+          }
+        ]
+      },
+      {
+        "id": "education-build",
+        "title": "How the kit works",
+        "items": [
+          {
+            "id": "education-kit",
+            "label": "An electric guitar kit",
+            "value": "I designed and made this kit as part of a team. Students build a playable guitar."
+          },
+          {
+            "id": "education-bags",
+            "label": "A bag for each step",
+            "value": "Numbers mark the two pickup assemblies. Letters A through E mark the mounting steps."
+          },
+          {
+            "id": "education-pickups",
+            "label": "Spring mounts",
+            "value": "Mount the neck pickup to the clear pickguard, then the bridge pickup to the bridge."
+          },
+          {
+            "id": "education-plates",
+            "label": "Two assemblies",
+            "value": "Seat the pickguard and tuck in the leads. Start every bridge screw before tightening them."
+          },
+          {
+            "id": "education-controls",
+            "label": "No soldering",
+            "value": "Fit the control panel, secure the jack with its nut and plug in the color-coded leads."
+          },
+          {
+            "id": "education-neck",
+            "label": "From body to strings",
+            "value": "Secure the printed cover. In the second kit, students fit the neck themselves."
+          },
+          {
+            "id": "education-signal",
+            "label": "From string to jack",
+            "value": "The switch selects the pickups. An RC low-pass filter softens high frequencies as the tone knob turns."
+          },
+          {
+            "id": "education-trials",
+            "label": "More to build",
+            "value": "The first kit came with the neck fitted. Adding steps and written instructions kept students engaged."
+          },
+          {
+            "id": "education-print",
+            "label": "A printed body",
+            "value": "We 3D printed the PLA body and gray circuit cover. Copper lines the pickup pockets."
+          },
+          {
+            "id": "education-laser",
+            "label": "A clear pickguard",
+            "value": "We laser cut the acrylic pickguard. It carries the neck pickup, controls and output jack."
+          },
+          {
+            "id": "education-adjust",
+            "label": "Ready to play",
+            "value": "After students struggled with setup, we adjusted the neck, bridge and pickups before packing."
           }
         ]
       }
@@ -1647,13 +1708,13 @@ window.caseStudySupplements = {
   "ftc": {
     "gallery": [
       {
-        "src": "assets/editorial/white-20261011/ftc-wide-1800.webp?v=b3b02785c4f6",
+        "src": "assets/editorial/home-models-20270102/ftc-wide-1800.webp?v=2ab26fd14c53",
         "alt": "Assembled FTC robot with an aluminum lift, red panels and mecanum wheels.",
         "caption": "The FTC robot's drivetrain and cone-handling mechanism."
       }
     ],
     "media": {
-      "assets/editorial/white-20261011/ftc-wide-1800.webp?v=b3b02785c4f6": {
+      "assets/editorial/home-models-20270102/ftc-wide-1800.webp?v=2ab26fd14c53": {
         "kind": "cad",
         "width": 1800,
         "height": 1200

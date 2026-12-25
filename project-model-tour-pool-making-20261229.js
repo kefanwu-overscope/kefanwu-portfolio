@@ -63,25 +63,38 @@ const { nx, ny, x0, y0, step, low } = GRID;
 export const MILL = Object.freeze({ at: [0, 0, 74], floor: -36.4, middle: [-46, 19.85] }); // the block's own middle (launcher x and z) stands here
 const millPoint = (x, y, z) => [(MILL.at[0] + x) * U, (MILL.at[1] + y) * U, (MILL.at[2] + z) * U];
 const RIM = (() => { const out = []; for (let i = 0; i < nx; i++) out.push(i); for (let j = 1; j < ny; j++) out.push(j * nx + nx - 1); for (let i = nx - 2; i >= 0; i--) out.push((ny - 1) * nx + i); for (let j = ny - 2; j > 0; j--) out.push(j * nx); return out; })();
-let coming = null; export const mill = () => (coming ||= cutting());
-// The passes and when the cutter comes over each point: worked out once, when the tour is built. FINAL holds the finished height of every grid point.
-function cutting() {
+// Build a little of the exact tool path per idle slice, after the first
+// picture. An early manual seek can synchronously finish the same iterator.
+let plan, pending;
+export function prepareMill() {
+  if (plan) return true;
+  pending ??= cutting();
+  const step = pending.next();
+  if (step.done) { plan = step.value; pending = null; }
+  return step.done;
+}
+export function mill() {
+  while (!prepareMill()) { /* seek before background preparation finished */ }
+  return plan;
+}
+function* cutting() {
   const R = 2.5, reach = Math.ceil(R / step), disc = []; for (let a = -reach; a <= reach; a++) for (let b = -reach; b <= reach; b++) if (Math.hypot(a, b) * step <= R + 1e-6) disc.push([a, b]);
   const height = (n) => FINAL[n], over = 9, wide = nx + 2 * over, tall = ny + 2 * over; // (the cutter's middle may leave the block)
   const levels = [10, 5, -6.5, low], path = []; let at0 = [x0 - 6, y0 - 6];
   for (const level of levels) {
-    const free = new Uint8Array(wide * tall); for (let j = 0; j < tall; j++) for (let i = 0; i < wide; i++) { let ok = 1; for (const [a, b] of disc) { const p = i - over + a, q = j - over + b; if (p < 0 || q < 0 || p >= nx || q >= ny) continue; if (height(q * nx + p) > level + 0.05) { ok = 0; break; } } free[j * wide + i] = ok; }
+    const free = new Uint8Array(wide * tall); for (let j = 0; j < tall; j++) { if (!(j % 4)) yield; for (let i = 0; i < wide; i++) { let ok = 1; for (const [a, b] of disc) { const p = i - over + a, q = j - over + b; if (p < 0 || q < 0 || p >= nx || q >= ny) continue; if (height(q * nx + p) > level + 0.05) { ok = 0; break; } } free[j * wide + i] = ok; } }
     const spot = (i, j) => [x0 + (i - over) * step, y0 + (j - over) * step], runs = [], row = Math.round(4 / step), touches = (i, j) => { for (const [a, b] of disc) { const p = i - over + a, q = j - over + b; if (p >= 0 && q >= 0 && p < nx && q < ny) return true; } return false; };
     for (let j = 0, n = 0; j < tall; j += row, n++) { const line = []; for (let i = 0; i < wide; i++) { const good = free[j * wide + i] && touches(i, j); if (good) (line.at(-1)?.at(-1)?.[2] === i - 1 ? line.at(-1) : (line.push([]), line.at(-1))).push([...spot(i, j), i]); } if (n % 2) { line.reverse(); line.forEach((l) => l.reverse()); } runs.push(...line.filter((l) => l.length > 2)); }
     // (then once along every edge of what may be cut)
     const edge = []; for (let j = 1; j < tall - 1; j++) for (let i = 1; i < wide - 1; i++) if (free[j * wide + i] && touches(i, j) && !(free[j * wide + i - 1] && free[j * wide + i + 1] && free[(j - 1) * wide + i] && free[(j + 1) * wide + i])) edge.push([...spot(i, j)]);
-    const left = new Set(edge.keys()); let here = runs.length ? runs.at(-1).at(-1) : at0; while (left.size) { let best = -1, d = Infinity; for (const k of left) { const q = Math.hypot(edge[k][0] - here[0], edge[k][1] - here[1]); if (q < d) { d = q; best = k; } } left.delete(best); if (d > 1.6 * step || !runs.length || !runs.at(-1).edge) { const l = []; l.edge = true; runs.push(l); } runs.at(-1).push(edge[best]); here = edge[best]; }
+    const left = new Set(edge.keys()); let here = runs.length ? runs.at(-1).at(-1) : at0; while (left.size) { if (!(left.size % 16)) yield; let best = -1, d = Infinity; for (const k of left) { const q = Math.hypot(edge[k][0] - here[0], edge[k][1] - here[1]); if (q < d) { d = q; best = k; } } left.delete(best); if (d > 1.6 * step || !runs.length || !runs.at(-1).edge) { const l = []; l.edge = true; runs.push(l); } runs.at(-1).push(edge[best]); here = edge[best]; }
     for (const l of runs) { if (l.length < 2) continue; path.push({ level, points: l.map(([a, b]) => [a, b]) }); at0 = l.at(-1); }
   }
   // (a length for a clock: the way between two runs goes quicker and lifted)
-  const keys = []; let run = 0, last = null; for (const { level, points } of path) { if (last) { const d = Math.hypot(points[0][0] - last[0], points[0][1] - last[1]); if (d > 1.5) { keys.push({ run: run + 0.4, x: last[0], y: last[1], z: 19, cut: 0 }); run += 0.8 + d / 4; keys.push({ run: run - 0.4, x: points[0][0], y: points[0][1], z: 19, cut: 0 }); } } points.forEach((p, i) => { if (i) run += Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]); keys.push({ run, x: p[0], y: p[1], z: level, cut: 1 }); last = p; }); }
+  const keys = []; let run = 0, last = null; for (const { level, points } of path) { yield; if (last) { const d = Math.hypot(points[0][0] - last[0], points[0][1] - last[1]); if (d > 1.5) { keys.push({ run: run + 0.4, x: last[0], y: last[1], z: 19, cut: 0 }); run += 0.8 + d / 4; keys.push({ run: run - 0.4, x: points[0][0], y: points[0][1], z: 19, cut: 0 }); } } points.forEach((p, i) => { if (i) run += Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]); keys.push({ run, x: p[0], y: p[1], z: level, cut: 1 }); last = p; }); }
   const all = run, passes = nx * ny, times = Array.from({ length: levels.length }, () => new Float32Array(passes).fill(9)), order = levels;
-  for (const key of keys) if (key.cut) { const k = order.indexOf(key.z), ci = Math.round((key.x - x0) / step), cj = Math.round((key.y - y0) / step); for (const [a, b] of disc) { const p = ci + a, q = cj + b; if (p < 0 || q < 0 || p >= nx || q >= ny) continue; const n = q * nx + p; if (key.run / all < times[k][n]) times[k][n] = key.run / all; } }
+  let visited = 0;
+  for (const key of keys) if (key.cut) { if (!(visited++ % 96)) yield; const k = order.indexOf(key.z), ci = Math.round((key.x - x0) / step), cj = Math.round((key.y - y0) / step); for (const [a, b] of disc) { const p = ci + a, q = cj + b; if (p < 0 || q < 0 || p >= nx || q >= ny) continue; const n = q * nx + p; if (key.run / all < times[k][n]) times[k][n] = key.run / all; } }
   const tool = (u) => { const run = clamp01(u) * all; let a = 0, b = keys.length - 2; while (a < b) { const m = (a + b + 1) >> 1; if (keys[m].run <= run) a = m; else b = m - 1; } const p = keys[a], q = keys[a + 1], w = clamp01((run - p.run) / (q.run - p.run || 1)); return { x: mix(p.x, q.x, w), y: mix(p.y, q.y, w), z: mix(p.z, q.z, w), cut: p.cut && q.cut }; };
   return { times, order, tool, long: all, runs: path.length };
 }

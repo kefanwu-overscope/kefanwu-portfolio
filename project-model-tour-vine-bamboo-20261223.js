@@ -159,9 +159,9 @@ export function bambooBody(options = {}) {
   const at = { x: 0, y: 0, way: 0, end: 0 }, point = [0, 0, 0], spot3 = [0, 0, 0];
   // Positions (mm), and for the shader: the film's place (s, and round it as a cosine and a sine), its creases, its shade
   // and how near its rods are to lying on it.
-  function positions(p, out, bead, cut) {
+  function positions(p, out, bead, cut, start = 0, end = rings) {
     const stage = bambooStages(p, set.stages);
-    for (let j = 0, v = 0; j < rings; j++) {
+    for (let j = start, v = start * columns; j < end; j++) {
       const s = j < tubeRings ? stations[j] : endRing(j - tubeRings, stage.fill), ring = station(s, stage.fill, at), wide = quarterAt(ring, stage.fill), near = rodsNear(s, stage.rods), filled = fillAt(s, stage.fill);
       const limp = (1 - near) * (1 - filled), sway = (1 - filled) * aslant(Math.min(s, length)), mouth = (1 - filled) * ease(1 - s / 9);
       for (let i = 0; i < columns; i++, v++) {
@@ -303,11 +303,11 @@ export function bambooBody(options = {}) {
     return out;
   }
   const six = [0, 0, 0, 0, 0, 0];
-  function stripPositions(p, out, bead, cut) {
+  function stripPositions(p, out, bead, cut, start = 0, end = along.length) {
     const whole = bambooStages(p, set.stages);
     SIDES.forEach(([face, side], n4) => {
       const stage = faceStage(whole, face), late = face < 0 || side > 0 ? 0 : 0.18;
-      for (let j = 0, v = n4 * oneStrip; j < along.length; j++) {
+      for (let j = start, v = n4 * oneStrip + start * wide; j < end; j++) {
         const s = along[j]; stripStation(j, stage, pressAt(s, side, stage));
         const sealed = sealAt(s, side, stage), down = downAt(s, side, stage), ridge = here.on * Math.tan(askew(here.rod, face));
         for (let i = 0; i < wide; i++, v++) {
@@ -508,9 +508,20 @@ const STIFF = 93, BENT = 14, BORDER = 136, THICK = 7.6, STEP = 6, TWIST = [244, 
 const levelOf = (b) => { const n = Math.floor(b / 180 + 1e-9), f = b / 180 - n; return 180 * (n + smooth((f * 180 - 40) / 100)); };
 function sectionAt(tilt) {
   const b = tilt * Math.PI / 180, flat = levelOf(tilt) * Math.PI / 180, k = (flat - b) / BENT, cb = Math.cos(b), sb = Math.sin(b), cf = Math.cos(flat), sf = Math.sin(flat);
+  // Beyond the bend the section is straight. Its tip and direction are
+  // shared by every vertex on that part of the strip.
+  const tip = b + k * BENT, straight = Math.abs(k) < 1e-6;
+  const endZ = straight ? (STIFF + BENT) * cb : STIFF * cb + (Math.sin(tip) - sb) / k;
+  const endY = straight ? (STIFF + BENT) * sb : STIFF * sb + (cb - Math.cos(tip)) / k;
   const at = (w, out) => {
     const a = Math.abs(w), side = w < 0 ? -1 : 1; let z = a * cb, y = a * sb, way = b;
-    if (a > STIFF) { const t = Math.min(BENT, a - STIFF), r = Math.max(0, a - STIFF - BENT); way = b + k * t; if (Math.abs(k) < 1e-6) { z = (STIFF + t) * cb; y = (STIFF + t) * sb; } else { z = STIFF * cb + (Math.sin(way) - sb) / k; y = STIFF * sb + (cb - Math.cos(way)) / k; } z += r * cf; y += r * sf; }
+    if (a >= STIFF + BENT) {
+      const r = a - STIFF - BENT;
+      z = endZ + r * cf; y = endY + r * sf; way = tip;
+    } else if (a > STIFF) {
+      way = b + k * (a - STIFF);
+      if (!straight) { z = STIFF * cb + (Math.sin(way) - sb) / k; y = STIFF * sb + (cb - Math.cos(way)) / k; }
+    }
     out[0] = side * z; out[1] = side * y; out[2] = way; return out;
   };
   const edge = at(BORDER, [0, 0, 0]);
@@ -533,17 +544,28 @@ export function bambooSlab({ to, turn, tilt = 0, free = tilt, rise = 0 }, floor,
     }
   }
   const put = (from, s, w, up, out) => { from.base.at(w, out); const z = out[0] - Math.sin(out[2]) * up, on = s - from.s; const y = floor + rise + from.base.high + out[1] + Math.cos(out[2]) * up; out[0] = from.x + from.c * on + from.d * z; out[1] = y; out[2] = from.z - from.d * on + from.c * z; return out; };
+  // Interpolating the cloth only needs the point on the centre surface.
+  // Keep the section angle in the spare slot instead of evaluating it twice.
+  function surface(line, w, out) {
+    line.base.at(w, out);
+    const z = out[0];
+    out[3] = out[2];
+    out[0] = line.x + line.d * z;
+    out[1] = floor + rise + line.base.high + out[1];
+    out[2] = line.z + line.c * z;
+  }
   return {
     // A place of the lying body (s along it, w across it, up off its middle surface): [x, y, z].
     at(s, w, up) {
       if (!twisted) return put(row[0], s, w, up, one);
       // (between two of its lines; `up` stands square to the cloth there, which slopes along the body as well as across it)
       const f = Math.max(0, Math.min(count - 1 - 1e-9, (s - FROM) / STEP)), i = Math.floor(f), t = f - i, before = row[Math.max(0, i - 1)], after = row[Math.min(count - 1, i + 2)];
-      put(row[i], row[i].s, w, 0, one); put(row[i + 1], row[i + 1].s, w, 0, two); put(before, before.s, w, 0, pre); put(after, after.s, w, 0, post);
+      surface(row[i], w, one); surface(row[i + 1], w, two);
+      surface(before, w, pre); surface(after, w, post);
       const h = (row[i + 1].s - before.s), g = (after.s - row[i].s); let l;
       for (let k = 0; k < 3; k++) { on[k] = mix((two[k] - pre[k]) / h, (post[k] - one[k]) / g, t); spot[k] = mix(one[k], two[k], t); }
       // (the way across, a hair to its side)
-      const b = mix(row[i].base.at(w, pre)[2], row[i + 1].base.at(w, post)[2], t), way = mix(row[i].heading, row[i + 1].heading, t), x = Math.sin(way) * Math.cos(b), y = Math.sin(b), z = Math.cos(way) * Math.cos(b);
+      const b = mix(one[3], two[3], t), way = mix(row[i].heading, row[i + 1].heading, t), x = Math.sin(way) * Math.cos(b), y = Math.sin(b), z = Math.cos(way) * Math.cos(b);
       const nx = z * on[1] - y * on[2], ny = x * on[2] - z * on[0], nz = y * on[0] - x * on[1]; l = -up / (Math.hypot(nx, ny, nz) || 1);
       spot[0] += nx * l; spot[1] += ny * l; spot[2] += nz * l; return spot;
     },
@@ -578,9 +600,46 @@ export function bambooBodyParts({ name = 'tour-vine-bamboo', frame = bodyFrame()
     const slab = slabOf(pose); if (!slab) return;
     for (let v = 0; v < 3 * count; v += 3) { const spot = slab.at(out[v], out[v + 2], out[v + 1]); out[v] = spot[0]; out[v + 1] = spot[1]; out[v + 2] = spot[2]; }
   };
-  return Object.freeze({ body, parts: Object.freeze([
+  // Moving a finished surface to the next press changes its placement, not
+  // its weave, seal, creases or local shape. Cache one stage per surface.
+  function surfaceAt(count, rows, write, stages) {
+    let key, local, bead, cut, row = 0;
+    function prepare(pose, limit = rows) {
+      const next = stageKey(pose, stages);
+      if (next !== key) {
+        local ??= new Float32Array(count * 3);
+        bead ??= new Float32Array(count * 4);
+        cut ??= new Float32Array(count * 2);
+        key = next;
+        row = 0;
+      }
+      if (row < rows) {
+        const end = Math.min(rows, row + limit);
+        write(at(pose), local, bead, cut, row, end);
+        row = end;
+      }
+      return row === rows;
+    }
+    function positions(pose, out, attributes) {
+      prepare(pose);
+      out.set(local);
+      if (attributes) {
+        attributes.tourBead.array.set(bead);
+        attributes.tourCut.array.set(cut);
+      }
+      laidOn(out, count, pose);
+      return intoSource(out, count, frame);
+    }
+    return { prepare, positions };
+  }
+  const tube = surfaceAt(body.vertices, body.rings, body.positions, ['rods', 'fill']);
+  const strips = surfaceAt(body.stripVertices, body.stripStations, body.stripPositions, ['strips', ...BAMBOO_PRESSES, 'fill']);
+  // The material test closes on a fixed view of the filled body. Build that
+  // surface a few rings at a time. A seek can always finish it immediately.
+  const prepareStep = (pose) => tube.prepare(pose, 6) && strips.prepare(pose, 6);
+  return Object.freeze({ body, prepareStep, parts: Object.freeze([
     film({ name, vertices: body.vertices, material: tubeLook(body), index: () => body.index(hand), changed: (pose) => stageKey(pose, ['rods', 'fill']) + layKey(pose), normals: body.joinNormals,
-      positions(pose, out, attributes) { body.positions(at(pose), out, attributes?.tourBead.array, attributes?.tourCut.array); laidOn(out, body.vertices, pose); return intoSource(out, body.vertices, frame); } }),
+      positions: tube.positions }),
     Object.freeze({ name: `${name}-rods`, instances: 2 * body.rods, instanceColours: true, cast: true, receive: false, unlined: true, material: RODS, build: () => rodGeometry(body, unit), changed: (pose) => stageKey(pose, ['rods', 'fill']) + layKey(pose),
       instancesAt(pose, matrices, colours) {
         const p = at(pose), slab = slabOf(pose); let count = 0;
@@ -600,6 +659,6 @@ export function bambooBodyParts({ name = 'tour-vine-bamboo', frame = bodyFrame()
         return count;
       } }),
     film({ name: `${name}-strips`, vertices: body.stripVertices, material: stripLook(body), index: () => body.stripIndex(hand), changed: (pose) => stageKey(pose, ['strips', ...BAMBOO_PRESSES, 'fill']) + layKey(pose),
-      positions(pose, out, attributes) { body.stripPositions(at(pose), out, attributes?.tourBead.array, attributes?.tourCut.array); laidOn(out, body.stripVertices, pose); return intoSource(out, body.stripVertices, frame); } }),
+      positions: strips.positions }),
   ]) });
 }

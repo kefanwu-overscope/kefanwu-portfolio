@@ -6,7 +6,7 @@ import { Part, circle, mesh, rect } from './project-model-tour-solids-20261224.j
 import { bodyFrame } from './project-model-tour-vine-bodies-20261223.js';
 import { bambooBodyParts } from './project-model-tour-vine-bamboo-20261223.js'; // the vine robot's own bamboo body, for the last beat
 import { CALIPER, CELL_FOOT, CLOTH, FIXTURE, GAUGE, JAW, NOSE, NOSE_DOWN, ROD, S, STRIP, TABLE, toModel } from './project-model-tour-materialTest-setup-20261227.js';
-import { FILM, FILM_ROWS, clamp01, filmAt, mix, rodAt, rodPoint, smooth } from './project-model-tour-materialTest-shapes-20261227.js';
+import { FILM, FILM_ROWS, clamp01, filmAt, mix, rodAt, rodProfile, smooth } from './project-model-tour-materialTest-shapes-20261227.js';
 
 export { NOSE_DOWN, S, toModel };
 const UP = { o: [0, 0, 0], u: [0, 0, 1], v: [1, 0, 0], w: [0, 1, 0] }, FLAT = [Math.SQRT1_2, 0, 0, Math.SQRT1_2], STILL = [0, 0, 0, 1], step = (v) => [v[0] * S, -v[2] * S, v[1] * S];
@@ -94,7 +94,7 @@ solid('mt-turning', outline(0, 0, 178, 25, 0, 3), { color: '#6db7e8', roughness:
 const along = (c, y) => JAW.low + (y - JAW.low) * (1 + c.lift / GAUGE);
 export const NARROW = Object.freeze([0, 0.03, 0.03, 0.08]); // how much narrower a strip is drawn at 20 mm (not measured)
 const strained = (c) => { const k = 1 + c.lift / GAUGE; return { position: [0, 0, JAW.low * S * (1 - k)], quaternion: STILL, scale: [1, 1 - NARROW[c.strip] * clamp01(c.lift / 20), k] }; };
-['MD-1', 'TD-1', '45-1'].forEach((text, i) => solid(`mt-mark-${text}`, () => writing(text, 11, (s, up) => [STRIP.thick / 2 + 0.12, JAW.low + 22 + s, up - 5.5], [1, 0, 0], 1.25).part, CHALK, ({ channels: c }) => (c.strip === i + 1 && c.there * c.named > 0 ? { ...here(c.there * c.named), ...strained(c) } : HIDDEN), { shadow: false }));
+['MD-1', 'TD-1', '45-1'].forEach((text, i) => solid(`mt-mark-${text}`, () => writing(text, 11, (s, up) => [STRIP.thick / 2 + 0.12, JAW.low + 22 + s, up - 5.5], [1, 0, 0], 1.25).part, CHALK, ({ channels: c }) => (c.strip === i + 1 && c.there * c.named > 0 ? { ...here(c.there * c.named), ...strained(c) } : HIDDEN), { shadow: false, opening: i === 0 }));
 
 // The film: clear, seen by its two edges and a pale face. Every point follows filmAt(lift).
 const FACES = FILM_ROWS + 1, HALF = FILM.width / 2;
@@ -107,29 +107,74 @@ own({ name: 'mt-film-edges', material: { color: '#6f8fa3', roughness: 0.35, side
   index: () => { const out = []; for (const e of [0, 1]) for (let i = 0; i < FILM_ROWS; i++) for (let k = 0; k < RIM; k++) { const b = e * RIM * FACES, a = b + i * RIM + k, c = b + i * RIM + (k + 1) % RIM; out.push(a, c, a + RIM, c, c + RIM, a + RIM); } return Uint32Array.from(out); },
   positions(pose, out) { filmAt(pose.channels.lift).forEach(([y, w], i) => { for (const e of [0, 1]) for (let k = 0; k < RIM; k++) { const t = (k + 0.5) / RIM * 2 * Math.PI, p = toModel([0.32 * Math.cos(t), JAW.low + y, (e ? 1 : -1) * (HALF * w - 0.3) + 0.32 * Math.sin(t)]), o = 3 * (e * RIM * FACES + i * RIM + k); for (let c = 0; c < 3; c++) out[o + c] = p[c]; } }); return out; } }, inFilm);
 
-// The bamboo rod: two halves that meet under the nose, and the fibres that show between them once it cracks.
+// The intact specimen has one continuous skin. After peak load only the
+// tension side opens. The flat cut faces use their own normals at the rim.
 export const travelOf = (c) => Math.max(0, NOSE_DOWN - c.lift);
-const LONG = ROD.length / 2, STATIONS = [0, 0.25, 0.5, 0.8, 1.2, 1.7, 2.3, 3, 4, 5.2, 7, 10, 14, 19, 25, 31, 37, 44, 60, 90, 120, 150, LONG - 0.4, LONG], ROUND = 20;
-const jag = (k, ring) => { const v = Math.sin(12.9898 * k + 78.233 * ring + 3.1) * 43758.5453; return v - Math.floor(v); };
-const along0 = (k, r) => { const up = Math.cos(k / ROUND * 2 * Math.PI) * r; return up > 0.55 ? 0 : (jag(k, Math.round(3 * r)) - 0.5) * 5.4 * smooth((0.55 - up) / 1.6); }; // (where the two halves part, mm along the rod: uneven below, straight at the top)
-const rodKey = ({ channels: c }) => (c.rod ? `${travelOf(c)}` : 'off'), rodIn = ({ channels: c }) => (c.rod ? here(c.there, { position: step([0, 0, 95 * (1 - smooth(c.rodIn))].map((v, i) => (i === 1 ? 34 * (1 - smooth(c.rodIn)) : v))) }) : HIDDEN);
-for (const half of [-1, 1]) {
-  const side = half < 0 ? 'left' : 'right', count = STATIONS.length;
-  own({ name: `mt-rod-${side}`, material: { color: '#ffffff', vertexColors: true, roughness: 0.6 }, vertices: count * ROUND + ROUND + 1, changed: rodKey,
-    colors: () => { const out = new Float32Array(3 * (count * ROUND + ROUND + 1)), straw = [0.72, 0.55, 0.31]; for (let v = 0; v < out.length / 3; v++) { const k = v % ROUND, grain = 0.84 + 0.24 * jag(k, 5), last = v >= count * ROUND ? 1.08 : 1; for (let c = 0; c < 3; c++) out[3 * v + c] = Math.min(1, straw[c] * grain * last); } return out; },
-    index: () => { const out = [], put = (a, b, c) => out.push(...(half > 0 ? [a, b, c] : [a, c, b])); for (let i = 0; i < count - 1; i++) for (let k = 0; k < ROUND; k++) { const a = i * ROUND + k, b = i * ROUND + (k + 1) % ROUND; put(a, a + ROUND, b); put(b, a + ROUND, b + ROUND); } const end = count * ROUND; for (let k = 0; k < ROUND; k++) put(end + ROUND, end + k, end + (k + 1) % ROUND); return Uint32Array.from(out); },
-    positions(pose, out) {
-      const shape = rodAt(travelOf(pose.channels)); let o = 0;
-      const put = (s, up, z) => { const p = toModel(rodPoint(shape, s, up, z, half)); p[2] += ROD.y * S; out[o++] = p[0]; out[o++] = p[1]; out[o++] = p[2]; };
-      for (let i = 0; i <= count; i++) for (let k = 0; k < ROUND; k++) { const t = k / ROUND * 2 * Math.PI, last = i === count, a = STATIONS[last ? count - 1 : i], s = a + half * along0(k, ROD.radius) * Math.max(0, 1 - a / 7), r = i >= count - 1 ? ROD.radius - 0.35 : ROD.radius; put(s, r * Math.cos(t), r * Math.sin(t)); }
-      put(LONG, 0, 0); return out;
-    } }, rodIn);
-  // (the broken end: rings from the skin to the middle, each fibre parted in its own place)
-  const RINGS = [1, 0.8, 0.6, 0.4, 0.2, 0];
-  own({ name: `mt-break-${side}`, material: { color: '#dcc08a', roughness: 0.8, side: 'double' }, vertices: RINGS.length * ROUND, changed: rodKey,
-    index: () => { const out = []; for (let i = 0; i < RINGS.length - 1; i++) for (let k = 0; k < ROUND; k++) { const a = i * ROUND + k, b = i * ROUND + (k + 1) % ROUND; out.push(a, b, a + ROUND, b, b + ROUND, a + ROUND); } return Uint32Array.from(out); },
-    positions(pose, out) { const shape = rodAt(travelOf(pose.channels)); let o = 0; for (const f of RINGS) for (let k = 0; k < ROUND; k++) { const t = k / ROUND * 2 * Math.PI, r = ROD.radius * f, p = toModel(rodPoint(shape, half * along0(k, r) * (f ? 1 : 0), r * Math.cos(t), r * Math.sin(t), half)); p[2] += ROD.y * S; for (let c = 0; c < 3; c++) out[o++] = p[c]; } return out; } }, (pose) => (pose.channels.rod && rodAt(travelOf(pose.channels)).crack > 0 ? rodIn(pose) : HIDDEN));
+const LONG = ROD.length / 2, ROUND = 48;
+const STATIONS = [0, 0.25, 0.5, 0.8, 1.2, 1.7, 2.3, 3, 4, 5.2, 7, 10, 14, 19, 25, 31, 37, 44, 60, 80, 100, 120, 140, LONG];
+const fibres = Array.from({ length: ROUND }, (_, i) => {
+  const angle = i * 2 * Math.PI / ROUND;
+  const noise = (seed) => { const x = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x); };
+  return { up: ROD.radius * Math.cos(angle), side: ROD.radius * Math.sin(angle), grain: noise(2), split: noise(4), phase: noise(6) * 6.28 };
+});
+function specimen(half) {
+  const left = STATIONS.slice(1).reverse().map(x => -x);
+  const rows = half === 0 ? [...left, ...STATIONS] : half < 0 ? [...left, 0] : STATIONS;
+  const count = rows.length * ROUND, vertices = count + 2 * (ROUND + 1);
+  function index() {
+    const faces = [];
+    for (let i = 0; i < count - ROUND; i++) {
+      const next = (i + 1) % ROUND ? i + 1 : i + 1 - ROUND;
+      faces.push(i, next, i + ROUND, next, next + ROUND, i + ROUND);
+    }
+    for (let k = 0; k < ROUND; k++) {
+      const a = count + k, b = count + (k + 1) % ROUND;
+      faces.push(count + ROUND, b, a, vertices - 1, a + ROUND + 1, b + ROUND + 1);
+    }
+    return Uint32Array.from(faces);
+  }
+  function colors() {
+    const color = new Float32Array(3 * vertices);
+    for (let i = 0; i < count; i++) {
+      const { grain, phase } = fibres[i % ROUND], x = rows[Math.floor(i / ROUND)];
+      const tone = 0.78 + 0.35 * grain + 0.07 * Math.sin(x / 23 + phase) + 0.035 * Math.sin(x / 43);
+      color.set([0.65 * tone, 0.46 * tone, 0.22 * tone], 3 * i);
+    }
+    for (let i = count; i < vertices; i++) color.set([0.51, 0.31, 0.14], 3 * i);
+    return color;
+  }
+  function positions({ channels }, out) {
+    const shape = rodAt(travelOf(channels)), profile = rodProfile(shape), point = [0, 0, 0];
+    let offset = 0;
+    const put = (x, up, z) => {
+      profile(x, up, z, half, point);
+      out[offset++] = point[0] * S;
+      out[offset++] = -z * S;
+      out[offset++] = (point[1] + ROD.y) * S;
+    };
+    for (const x of rows) for (const { up, side, split } of fibres) {
+      // A positive setback on each half keeps broken fibres out of the
+      // opposite face. Feather it along the grain away from the split.
+      const open = smooth((shape.crack - (1 + up / ROD.radius) / 2) * 5);
+      put(x + half * open * split * 1.35 * Math.max(0, 1 - Math.abs(x) / 7), up, side);
+    }
+    for (const i of [0, count - ROUND]) {
+      out.copyWithin(offset, i * 3, (i + ROUND) * 3);
+      offset += ROUND * 3;
+      put(i ? rows.at(-1) : rows[0], 0, 0);
+    }
+    return out;
+  }
+  const name = half ? (half < 0 ? 'mt-rod-left' : 'mt-rod-right') : 'mt-rod-whole';
+  own({ name, material: { color: '#ffffff', vertexColors: true, roughness: 0.86 },
+    vertices, index, colors, positions, changed: ({ channels }) => travelOf(channels) },
+  ({ channels: c }) => {
+    if (!c.rod || (rodAt(travelOf(c)).crack > 0) !== Boolean(half)) return HIDDEN;
+    const approach = 1 - smooth(c.rodIn);
+    return here(c.there, { position: step([0, 34 * approach, 95 * approach]) });
+  });
 }
+for (const half of [0, -1, 1]) specimen(half);
 
 // The caliper's reading: five digits of seven segments and a point, on its display.
 const SEGMENTS = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcfgd', ' ': '' };
@@ -145,7 +190,7 @@ own({ name: 'mt-reading', material: { color: '#15181a', roughness: 0.6, side: 'd
 
 // The vine robot's bamboo body, short: what the numbers are for.
 const RODS = 9, BODY = bambooBodyParts({ name: 'mt-vine', frame: bodyFrame({ origin: toModel([-118, 470, 0]), x: [1, 0, 0], y: [0, 0, 1], z: [0, -1, 0], unit: S }), progress: ({ channels: c }) => (c.body ? 1 : null), options: { rods: RODS } });
-for (const spec of BODY.parts) own(spec, ({ channels: c }) => here(c.body));
+for (const spec of BODY.parts) own(spec.instances ? { ...spec, fadeInstances: true } : spec, ({ channels: c }) => here(c.body));
 export const BODY_PARTS = Object.freeze(BODY.parts.map(({ name }) => name));
 
 // ---- the kits ----
@@ -184,6 +229,7 @@ for (const { name, place } of KITS) PLACE.set(name, place);
 const CARRIED = new Set(['cross', 'grip_high']), ROUND_IT = new Set(['base', 'column', 'crosshead']);
 export const RIG = Object.freeze({
   channels: Object.freeze(Object.keys(RESTING)), placed: true, deferParts: true, precompile: true,
+  prepareStep: () => BODY.prepareStep({ channels: { body: 1 } }),
   prepare(manifest) {
     if (manifest.project !== 'materialTest' || !manifest.source?.gaugeMm) throw new Error('Material tests tour: not the model of 2026-12-27.');
     return { parts: new Map(manifest.nodes.map((node) => [node.name, node.group])), groups: {} };

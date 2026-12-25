@@ -44,7 +44,9 @@ export const TOUR_MODULES = Object.freeze({
   brakeSim: './project-model-tour-brakeSim-20261223.js',
   lineFollower: './project-model-tour-lineFollower-20261227.js',
   pool: './project-model-tour-pool-20261229.js',
+  education: './project-model-tour-education-20270103.js',
   telecaster: './project-model-tour-telecaster-20261229.js',
+  ftc: './project-model-tour-ftc-20270102.js',
 });
 
 export const clamp01 = (value) => Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
@@ -771,6 +773,12 @@ export function tourReady(section) {
   return loadTour(section.dataset.motionProject).then((tour) => mountTour(section, tour));
 }
 
+// Slip on a missed frame instead of jumping through the mechanism. Explicit
+// seeks use their exact time. A paused or stalled clock has no last timestamp.
+export function playbackStep(lastNow, now) {
+  return lastNow ? Math.min(1 / 30, Math.max(0, (now - lastNow) / 1000)) : 0;
+}
+
 export function mountTour(section, tour) {
   if (!section || tours.has(section)) return tours.get(section) || null;
   if (!tour) return null;
@@ -1116,7 +1124,7 @@ export function mountTour(section, tour) {
     // (merge round) the renderer has no picture for t yet (stall): the clock waits, the tour still playing
     if (playing && stalled) lastNow = 0;
     else if (playing) {
-      const dt = lastNow ? Math.min(0.1, Math.max(0, (now - lastNow) / 1000)) : 0;
+      const dt = playbackStep(lastNow, now);
       lastNow = now;
       t = Math.min(timeline.duration, t + dt);
       if (t >= timeline.duration) { t = timeline.duration; ended = true; playing = false; lastNow = 0; setState(); }

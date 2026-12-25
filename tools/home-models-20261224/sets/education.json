@@ -1,0 +1,1402 @@
+{
+  "key": "education",
+  "package": {
+    "branch": "education-tour",
+    "manifest": "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json",
+    "storedMotion": false,
+    "commit": "146f7162ac725cb54cbefd59a7192ed0bddbdb28",
+    "sha256": "a2656ef32412ef26297db93658155f8d14589b1b01ab4974b1a3a27110f3323d"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/home-models-20270103/education-wide-480.webp?v=943742cbe118"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/home-models-20270103/education-wide-960.webp?v=e07e7c8293c6"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/home-models-20270103/education-wide-1200.webp?v=dddec4678895"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/home-models-20270103/education-wide-1800.webp?v=6ae3da01de8a"
+      }
+    ],
+    "of": "made here",
+    "ink": [
+      0.1516,
+      0.1827,
+      0.8484,
+      0.8173
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -1.8208575484198504,
+        10.55529384483355,
+        4.9182362778498
+      ],
+      "target": [
+        1.0806912106472655,
+        -0.04007726947357317,
+        0.0892482110947912
+      ],
+      "up": [
+        0.4547516284725282,
+        0.469471562785891,
+        -0.7568338048323141
+      ],
+      "zoom": 1,
+      "frameWidth": 3.14,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/education-20270103/geometry.d6985cc2e8ae27ee.bin.gz": "dcf0a6dc4e41",
+      "assets/studio-motion/education-20270103/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json": "1557fed68932",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-finishes-guitar-20261229.js": "b17b61e761b6",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0",
+      "telecaster-frame-20261229.js": "c6c15e3a143d"
+    },
+    "manifestSha256": "a2656ef32412ef26297db93658155f8d14589b1b01ab4974b1a3a27110f3323d",
+    "placed": [
+      "assets/editorial/home-models-20270103/education-wide-480.webp",
+      "assets/editorial/home-models-20270103/education-wide-960.webp",
+      "assets/editorial/home-models-20270103/education-wide-1200.webp",
+      "assets/editorial/home-models-20270103/education-wide-1800.webp"
+    ]
+  },
+  "exhibit": {
+    "entry": {
+      "url": "models/room-current/education.73369d95069a827c.glb.gz",
+      "sha256": "73369d95069a827c3c0dd3e49d94129dfab0743496296882cf4479b10c47c247",
+      "bytes": 241274,
+      "glbBytes": 781940,
+      "compression": "gzip",
+      "triangles": 22662,
+      "bounds": {
+        "min": [
+          -1.21728515625,
+          0,
+          -0.2421875
+        ],
+        "max": [
+          1.21728515625,
+          0.2044677734375,
+          0.2421875
+        ]
+      },
+      "frontYaw": 0.5410520681182422,
+      "source": {
+        "manifest": "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json",
+        "manifestSha256": "a2656ef32412ef26297db93658155f8d14589b1b01ab4974b1a3a27110f3323d",
+        "geometrySha256": "d6985cc2e8ae27ee92e93c5ade765280fa8375c907e7399ddaa851a3ec7503ad",
+        "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
+      }
+    },
+    "published": {
+      "bytes": 574571,
+      "triangles": 29940
+    },
+    "meshes": 23,
+    "sourceTriangles": 79782,
+    "plainFinishes": [
+      "Pale neck",
+      "Dark fingerboard",
+      "Folded seam",
+      "Navy PLA",
+      "Gray printed cover",
+      "Copper shielding",
+      "Clear acrylic, face",
+      "Clear acrylic, cut edge",
+      "Bag film"
+    ],
+    "leftOut": 0,
+    "heaviest": [
+      [
+        "tension",
+        2018
+      ],
+      [
+        "set_screws",
+        1224
+      ],
+      [
+        "body",
+        1122
+      ],
+      [
+        "posts",
+        856
+      ],
+      [
+        "baseplate",
+        674
+      ],
+      [
+        "barrels",
+        668
+      ],
+      [
+        "keys",
+        548
+      ],
+      [
+        "pickguard_clear",
+        502
+      ],
+      [
+        "protection",
+        480
+      ],
+      [
+        "pickguard_edge",
+        460
+      ],
+      [
+        "knurl_volume",
+        416
+      ],
+      [
+        "knurl_tone",
+        416
+      ]
+    ],
+    "manifestSha256": "a2656ef32412ef26297db93658155f8d14589b1b01ab4974b1a3a27110f3323d",
+    "placed": [
+      "models/room-current/education.73369d95069a827c.glb.gz"
+    ]
+  },
+  "lines": {
+    "row": [
+      "a3cab3e78929",
+      "fbf995883641",
+      0.15,
+      0.85,
+      0.221,
+      0.688,
+      "assets/editorial/lines-20270103/"
+    ],
+    "fit": {
+      "linePixels": 23207,
+      "meanDistanceToCoverEdgePx": 0.466,
+      "medianDistanceToCoverEdgePx": 0,
+      "p90DistanceToCoverEdgePx": 1,
+      "shareWithin1PxOfCoverEdge": 0.9222,
+      "shareWithin2PxOfCoverEdge": 0.94,
+      "silhouetteLinePixels": 4726,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.677,
+      "maskIoUWithCoverNonWhite": 0.9858,
+      "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
+    },
+    "bytes": [
+      20042,
+      7562
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -1.8208575484198504,
+        10.55529384483355,
+        4.9182362778498
+      ],
+      "target": [
+        1.0806912106472655,
+        -0.04007726947357317,
+        0.0892482110947912
+      ],
+      "up": [
+        0.4547516284725282,
+        0.469471562785891,
+        -0.7568338048323141
+      ],
+      "zoom": 1,
+      "frameWidth": 3.14,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/education-20270103/geometry.d6985cc2e8ae27ee.bin.gz": "dcf0a6dc4e41",
+      "assets/studio-motion/education-20270103/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json": "1557fed68932",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-finishes-guitar-20261229.js": "b17b61e761b6",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0",
+      "telecaster-frame-20261229.js": "c6c15e3a143d"
+    },
+    "manifestSha256": "a2656ef32412ef26297db93658155f8d14589b1b01ab4974b1a3a27110f3323d",
+    "placed": [
+      "assets/editorial/lines-20270103/education.webp",
+      "assets/editorial/lines-20270103/education-600.webp"
+    ]
+  },
+  "arrival": {
+    "row": [
+      "22f4c3aadf",
+      6,
+      "home-20270103"
+    ],
+    "why": "The two pickup assemblies go onto the printed body. Fit the controls, jack, wiring and protector, then add the neck and strings.",
+    "loose": [],
+    "bytes": {
+      "900": 31518,
+      "1800": 42880
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -1.8208575484198504,
+        10.55529384483355,
+        4.9182362778498
+      ],
+      "target": [
+        1.0806912106472655,
+        -0.04007726947357317,
+        0.0892482110947912
+      ],
+      "up": [
+        0.4547516284725282,
+        0.469471562785891,
+        -0.7568338048323141
+      ],
+      "zoom": 1,
+      "frameWidth": 3.14,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/education-20270103/geometry.d6985cc2e8ae27ee.bin.gz": "dcf0a6dc4e41",
+      "assets/studio-motion/education-20270103/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json": "1557fed68932",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-finishes-guitar-20261229.js": "b17b61e761b6",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0",
+      "telecaster-frame-20261229.js": "c6c15e3a143d"
+    },
+    "manifestSha256": "a2656ef32412ef26297db93658155f8d14589b1b01ab4974b1a3a27110f3323d",
+    "placed": [
+      "assets/detail-drawing-home-20270103/education.22f4c3aadf/"
+    ]
+  },
+  "frames": {
+    "entry": {
+      "mode": "assembly",
+      "label": "Assembly view",
+      "width": 640,
+      "height": 427,
+      "poster": "assets/exploded/home-models-20270103/sd/education/000.webp?v=7e1870e433f0",
+      "frames": [
+        "assets/exploded/home-models-20270103/sd/education/000.webp?v=7e1870e433f0",
+        "assets/exploded/home-models-20270103/sd/education/001.webp?v=d34414b3d90b",
+        "assets/exploded/home-models-20270103/sd/education/002.webp?v=770f008cda0d",
+        "assets/exploded/home-models-20270103/sd/education/003.webp?v=b804b5e7471b",
+        "assets/exploded/home-models-20270103/sd/education/004.webp?v=093f74851093",
+        "assets/exploded/home-models-20270103/sd/education/005.webp?v=6e4f1ce3c81d",
+        "assets/exploded/home-models-20270103/sd/education/006.webp?v=a2baa39bd682",
+        "assets/exploded/home-models-20270103/sd/education/007.webp?v=18be2fc0d602",
+        "assets/exploded/home-models-20270103/sd/education/008.webp?v=e00dc4217f79",
+        "assets/exploded/home-models-20270103/sd/education/009.webp?v=a720b1cfe2bb",
+        "assets/exploded/home-models-20270103/sd/education/010.webp?v=b8fae7c9875d",
+        "assets/exploded/home-models-20270103/sd/education/011.webp?v=2496786b6252",
+        "assets/exploded/home-models-20270103/sd/education/012.webp?v=6398616c7d44",
+        "assets/exploded/home-models-20270103/sd/education/013.webp?v=34ab3d12e3c0",
+        "assets/exploded/home-models-20270103/sd/education/014.webp?v=3fd28b29a68e",
+        "assets/exploded/home-models-20270103/sd/education/015.webp?v=eaf95f9c4138",
+        "assets/exploded/home-models-20270103/sd/education/016.webp?v=dd6b635d1bf0",
+        "assets/exploded/home-models-20270103/sd/education/017.webp?v=53bb356217bf",
+        "assets/exploded/home-models-20270103/sd/education/018.webp?v=45a91ebb36df",
+        "assets/exploded/home-models-20270103/sd/education/019.webp?v=baf4b8716bcd",
+        "assets/exploded/home-models-20270103/sd/education/020.webp?v=c9e16b8c19cc",
+        "assets/exploded/home-models-20270103/sd/education/021.webp?v=175362268037",
+        "assets/exploded/home-models-20270103/sd/education/022.webp?v=6e512632e26f",
+        "assets/exploded/home-models-20270103/sd/education/023.webp?v=0ecc22558ecf",
+        "assets/exploded/home-models-20270103/sd/education/024.webp?v=c31b852bc662",
+        "assets/exploded/home-models-20270103/sd/education/025.webp?v=97221c2493db",
+        "assets/exploded/home-models-20270103/sd/education/026.webp?v=7d0f57f9a5c2",
+        "assets/exploded/home-models-20270103/sd/education/027.webp?v=ee682442d75d",
+        "assets/exploded/home-models-20270103/sd/education/028.webp?v=2cb41c5d6e03",
+        "assets/exploded/home-models-20270103/sd/education/029.webp?v=70d7d9860151",
+        "assets/exploded/home-models-20270103/sd/education/030.webp?v=23f103a6a063",
+        "assets/exploded/home-models-20270103/sd/education/031.webp?v=1fda38598101",
+        "assets/exploded/home-models-20270103/sd/education/032.webp?v=13a28b2c1be7",
+        "assets/exploded/home-models-20270103/sd/education/033.webp?v=1c4c4adc83a3",
+        "assets/exploded/home-models-20270103/sd/education/034.webp?v=d4e140435118",
+        "assets/exploded/home-models-20270103/sd/education/035.webp?v=b14a521c3e5f",
+        "assets/exploded/home-models-20270103/sd/education/036.webp?v=d6f2a311974b",
+        "assets/exploded/home-models-20270103/sd/education/037.webp?v=4420fa765cb4",
+        "assets/exploded/home-models-20270103/sd/education/038.webp?v=99d1f408b180",
+        "assets/exploded/home-models-20270103/sd/education/039.webp?v=8f35e894ff4e",
+        "assets/exploded/home-models-20270103/sd/education/040.webp?v=339ea2ce902e",
+        "assets/exploded/home-models-20270103/sd/education/041.webp?v=753897ac467d",
+        "assets/exploded/home-models-20270103/sd/education/042.webp?v=5b918748ea12",
+        "assets/exploded/home-models-20270103/sd/education/043.webp?v=ab383d1564ed",
+        "assets/exploded/home-models-20270103/sd/education/044.webp?v=76133043ca25",
+        "assets/exploded/home-models-20270103/sd/education/045.webp?v=814daf83e7e9",
+        "assets/exploded/home-models-20270103/sd/education/046.webp?v=da00a4aa64e5",
+        "assets/exploded/home-models-20270103/sd/education/047.webp?v=05e283f79719",
+        "assets/exploded/home-models-20270103/sd/education/048.webp?v=341688056970",
+        "assets/exploded/home-models-20270103/sd/education/049.webp?v=d242c3820f59",
+        "assets/exploded/home-models-20270103/sd/education/050.webp?v=fc635147b3b8",
+        "assets/exploded/home-models-20270103/sd/education/051.webp?v=06554fe81dfc",
+        "assets/exploded/home-models-20270103/sd/education/052.webp?v=9e6beb10b086",
+        "assets/exploded/home-models-20270103/sd/education/053.webp?v=5082d52d394f",
+        "assets/exploded/home-models-20270103/sd/education/054.webp?v=8e2513a19746",
+        "assets/exploded/home-models-20270103/sd/education/055.webp?v=3c5ba8b1f5f5",
+        "assets/exploded/home-models-20270103/sd/education/056.webp?v=d9d85411494a",
+        "assets/exploded/home-models-20270103/sd/education/057.webp?v=3e71aedd51fb",
+        "assets/exploded/home-models-20270103/sd/education/058.webp?v=46bf8bf27dc5",
+        "assets/exploded/home-models-20270103/sd/education/059.webp?v=3f28c3932a34",
+        "assets/exploded/home-models-20270103/sd/education/060.webp?v=a5225b287f54",
+        "assets/exploded/home-models-20270103/sd/education/061.webp?v=16be2eb3ca1b",
+        "assets/exploded/home-models-20270103/sd/education/062.webp?v=e8b913d78c66",
+        "assets/exploded/home-models-20270103/sd/education/063.webp?v=713d4c80c27b",
+        "assets/exploded/home-models-20270103/sd/education/064.webp?v=4dee7fd894d5",
+        "assets/exploded/home-models-20270103/sd/education/065.webp?v=7add6465e3f4",
+        "assets/exploded/home-models-20270103/sd/education/066.webp?v=6804257ccc6b",
+        "assets/exploded/home-models-20270103/sd/education/067.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/068.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/069.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/070.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/071.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/072.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/073.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/074.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/075.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/076.webp?v=e05f14ea57a8",
+        "assets/exploded/home-models-20270103/sd/education/077.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/078.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/079.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/080.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/081.webp?v=e05f14ea57a8",
+        "assets/exploded/home-models-20270103/sd/education/082.webp?v=18bdc1f06e50",
+        "assets/exploded/home-models-20270103/sd/education/083.webp?v=6804257ccc6b",
+        "assets/exploded/home-models-20270103/sd/education/084.webp?v=7add6465e3f4",
+        "assets/exploded/home-models-20270103/sd/education/085.webp?v=4dee7fd894d5",
+        "assets/exploded/home-models-20270103/sd/education/086.webp?v=83f37df89be9",
+        "assets/exploded/home-models-20270103/sd/education/087.webp?v=e8b913d78c66",
+        "assets/exploded/home-models-20270103/sd/education/088.webp?v=16be2eb3ca1b",
+        "assets/exploded/home-models-20270103/sd/education/089.webp?v=a5225b287f54",
+        "assets/exploded/home-models-20270103/sd/education/090.webp?v=3f28c3932a34",
+        "assets/exploded/home-models-20270103/sd/education/091.webp?v=46bf8bf27dc5",
+        "assets/exploded/home-models-20270103/sd/education/092.webp?v=3e71aedd51fb",
+        "assets/exploded/home-models-20270103/sd/education/093.webp?v=eb5d24111519",
+        "assets/exploded/home-models-20270103/sd/education/094.webp?v=3d5f9324f278",
+        "assets/exploded/home-models-20270103/sd/education/095.webp?v=ff63655fa03f",
+        "assets/exploded/home-models-20270103/sd/education/096.webp?v=4b0389f4457f",
+        "assets/exploded/home-models-20270103/sd/education/097.webp?v=e02c1702e7bf",
+        "assets/exploded/home-models-20270103/sd/education/098.webp?v=a527f9405a11",
+        "assets/exploded/home-models-20270103/sd/education/099.webp?v=fc635147b3b8",
+        "assets/exploded/home-models-20270103/sd/education/100.webp?v=a5fee5547746",
+        "assets/exploded/home-models-20270103/sd/education/101.webp?v=341688056970",
+        "assets/exploded/home-models-20270103/sd/education/102.webp?v=ecece206aa3e",
+        "assets/exploded/home-models-20270103/sd/education/103.webp?v=da00a4aa64e5",
+        "assets/exploded/home-models-20270103/sd/education/104.webp?v=cf05fe67a837",
+        "assets/exploded/home-models-20270103/sd/education/105.webp?v=9198bcf787d8",
+        "assets/exploded/home-models-20270103/sd/education/106.webp?v=ab383d1564ed",
+        "assets/exploded/home-models-20270103/sd/education/107.webp?v=35df507659d3",
+        "assets/exploded/home-models-20270103/sd/education/108.webp?v=4092a8495677",
+        "assets/exploded/home-models-20270103/sd/education/109.webp?v=d89d4d189b8c",
+        "assets/exploded/home-models-20270103/sd/education/110.webp?v=8ed386ed8b72",
+        "assets/exploded/home-models-20270103/sd/education/111.webp?v=52ca44e81e34",
+        "assets/exploded/home-models-20270103/sd/education/112.webp?v=bfb2f1c0c157",
+        "assets/exploded/home-models-20270103/sd/education/113.webp?v=d6f2a311974b",
+        "assets/exploded/home-models-20270103/sd/education/114.webp?v=e5c79ab7cbcc",
+        "assets/exploded/home-models-20270103/sd/education/115.webp?v=79ebe18fac54",
+        "assets/exploded/home-models-20270103/sd/education/116.webp?v=38214bff91f2",
+        "assets/exploded/home-models-20270103/sd/education/117.webp?v=ba7c1ca821cd",
+        "assets/exploded/home-models-20270103/sd/education/118.webp?v=9a101be4b3df",
+        "assets/exploded/home-models-20270103/sd/education/119.webp?v=c6a6ebdc0ac4",
+        "assets/exploded/home-models-20270103/sd/education/120.webp?v=4b9e379fbd7b",
+        "assets/exploded/home-models-20270103/sd/education/121.webp?v=ef406448179e",
+        "assets/exploded/home-models-20270103/sd/education/122.webp?v=edaa05603d96",
+        "assets/exploded/home-models-20270103/sd/education/123.webp?v=1afd37e5fc83",
+        "assets/exploded/home-models-20270103/sd/education/124.webp?v=d03bb9d2f6bf",
+        "assets/exploded/home-models-20270103/sd/education/125.webp?v=c31b852bc662",
+        "assets/exploded/home-models-20270103/sd/education/126.webp?v=75af57eb8e77",
+        "assets/exploded/home-models-20270103/sd/education/127.webp?v=c11fc72fd513",
+        "assets/exploded/home-models-20270103/sd/education/128.webp?v=6c7e756b526d",
+        "assets/exploded/home-models-20270103/sd/education/129.webp?v=a80d1e44dd1c",
+        "assets/exploded/home-models-20270103/sd/education/130.webp?v=516f3ff68688",
+        "assets/exploded/home-models-20270103/sd/education/131.webp?v=ebee3742d2e5",
+        "assets/exploded/home-models-20270103/sd/education/132.webp?v=471765aec42d",
+        "assets/exploded/home-models-20270103/sd/education/133.webp?v=dd6b635d1bf0",
+        "assets/exploded/home-models-20270103/sd/education/134.webp?v=eaf95f9c4138",
+        "assets/exploded/home-models-20270103/sd/education/135.webp?v=ea64e361defe",
+        "assets/exploded/home-models-20270103/sd/education/136.webp?v=d859c1375605",
+        "assets/exploded/home-models-20270103/sd/education/137.webp?v=739a2b76fcff",
+        "assets/exploded/home-models-20270103/sd/education/138.webp?v=2496786b6252",
+        "assets/exploded/home-models-20270103/sd/education/139.webp?v=b8fae7c9875d",
+        "assets/exploded/home-models-20270103/sd/education/140.webp?v=2c8d6f6029b3",
+        "assets/exploded/home-models-20270103/sd/education/141.webp?v=c350db71a6eb",
+        "assets/exploded/home-models-20270103/sd/education/142.webp?v=087c29437eda",
+        "assets/exploded/home-models-20270103/sd/education/143.webp?v=a2171ff99b61",
+        "assets/exploded/home-models-20270103/sd/education/144.webp?v=bddb3f011ac1",
+        "assets/exploded/home-models-20270103/sd/education/145.webp?v=8d49b1b53d26",
+        "assets/exploded/home-models-20270103/sd/education/146.webp?v=75bb2128833b",
+        "assets/exploded/home-models-20270103/sd/education/147.webp?v=770f008cda0d",
+        "assets/exploded/home-models-20270103/sd/education/148.webp?v=be5ff25f9c31",
+        "assets/exploded/home-models-20270103/sd/education/149.webp?v=e4a4c737b61c"
+      ],
+      "provenance": "assets/exploded/home-models-20270103/sd/education/provenance.json",
+      "bytes": 1623142,
+      "chunks": [
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/000.bin?v=ed4adc1c0b20",
+          "bytes": 47724,
+          "frames": [
+            {
+              "index": 0,
+              "offset": 0,
+              "length": 11972
+            },
+            {
+              "index": 1,
+              "offset": 11972,
+              "length": 11972
+            },
+            {
+              "index": 2,
+              "offset": 23944,
+              "length": 11926
+            },
+            {
+              "index": 3,
+              "offset": 35870,
+              "length": 11854
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/001.bin?v=f21e3e885b2c",
+          "bytes": 168124,
+          "frames": [
+            {
+              "index": 4,
+              "offset": 0,
+              "length": 11670
+            },
+            {
+              "index": 5,
+              "offset": 11670,
+              "length": 11456
+            },
+            {
+              "index": 6,
+              "offset": 23126,
+              "length": 11148
+            },
+            {
+              "index": 7,
+              "offset": 34274,
+              "length": 10890
+            },
+            {
+              "index": 8,
+              "offset": 45164,
+              "length": 10516
+            },
+            {
+              "index": 9,
+              "offset": 55680,
+              "length": 10232
+            },
+            {
+              "index": 10,
+              "offset": 65912,
+              "length": 10164
+            },
+            {
+              "index": 11,
+              "offset": 76076,
+              "length": 10202
+            },
+            {
+              "index": 12,
+              "offset": 86278,
+              "length": 10222
+            },
+            {
+              "index": 13,
+              "offset": 96500,
+              "length": 10228
+            },
+            {
+              "index": 14,
+              "offset": 106728,
+              "length": 10224
+            },
+            {
+              "index": 15,
+              "offset": 116952,
+              "length": 10274
+            },
+            {
+              "index": 16,
+              "offset": 127226,
+              "length": 10184
+            },
+            {
+              "index": 17,
+              "offset": 137410,
+              "length": 10228
+            },
+            {
+              "index": 18,
+              "offset": 147638,
+              "length": 10234
+            },
+            {
+              "index": 19,
+              "offset": 157872,
+              "length": 10252
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/002.bin?v=994b1f850328",
+          "bytes": 168610,
+          "frames": [
+            {
+              "index": 20,
+              "offset": 0,
+              "length": 10366
+            },
+            {
+              "index": 21,
+              "offset": 10366,
+              "length": 10324
+            },
+            {
+              "index": 22,
+              "offset": 20690,
+              "length": 10362
+            },
+            {
+              "index": 23,
+              "offset": 31052,
+              "length": 10362
+            },
+            {
+              "index": 24,
+              "offset": 41414,
+              "length": 10406
+            },
+            {
+              "index": 25,
+              "offset": 51820,
+              "length": 10418
+            },
+            {
+              "index": 26,
+              "offset": 62238,
+              "length": 10496
+            },
+            {
+              "index": 27,
+              "offset": 72734,
+              "length": 10524
+            },
+            {
+              "index": 28,
+              "offset": 83258,
+              "length": 10494
+            },
+            {
+              "index": 29,
+              "offset": 93752,
+              "length": 10534
+            },
+            {
+              "index": 30,
+              "offset": 104286,
+              "length": 10580
+            },
+            {
+              "index": 31,
+              "offset": 114866,
+              "length": 10640
+            },
+            {
+              "index": 32,
+              "offset": 125506,
+              "length": 10778
+            },
+            {
+              "index": 33,
+              "offset": 136284,
+              "length": 10786
+            },
+            {
+              "index": 34,
+              "offset": 147070,
+              "length": 10740
+            },
+            {
+              "index": 35,
+              "offset": 157810,
+              "length": 10800
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/003.bin?v=0e9ca371d8b5",
+          "bytes": 174862,
+          "frames": [
+            {
+              "index": 36,
+              "offset": 0,
+              "length": 10832
+            },
+            {
+              "index": 37,
+              "offset": 10832,
+              "length": 10812
+            },
+            {
+              "index": 38,
+              "offset": 21644,
+              "length": 10842
+            },
+            {
+              "index": 39,
+              "offset": 32486,
+              "length": 10926
+            },
+            {
+              "index": 40,
+              "offset": 43412,
+              "length": 10882
+            },
+            {
+              "index": 41,
+              "offset": 54294,
+              "length": 10950
+            },
+            {
+              "index": 42,
+              "offset": 65244,
+              "length": 11006
+            },
+            {
+              "index": 43,
+              "offset": 76250,
+              "length": 10984
+            },
+            {
+              "index": 44,
+              "offset": 87234,
+              "length": 10960
+            },
+            {
+              "index": 45,
+              "offset": 98194,
+              "length": 10996
+            },
+            {
+              "index": 46,
+              "offset": 109190,
+              "length": 11036
+            },
+            {
+              "index": 47,
+              "offset": 120226,
+              "length": 11038
+            },
+            {
+              "index": 48,
+              "offset": 131264,
+              "length": 10904
+            },
+            {
+              "index": 49,
+              "offset": 142168,
+              "length": 10856
+            },
+            {
+              "index": 50,
+              "offset": 153024,
+              "length": 10926
+            },
+            {
+              "index": 51,
+              "offset": 163950,
+              "length": 10912
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/004.bin?v=bb2e5b485117",
+          "bytes": 175356,
+          "frames": [
+            {
+              "index": 52,
+              "offset": 0,
+              "length": 10896
+            },
+            {
+              "index": 53,
+              "offset": 10896,
+              "length": 10896
+            },
+            {
+              "index": 54,
+              "offset": 21792,
+              "length": 10898
+            },
+            {
+              "index": 55,
+              "offset": 32690,
+              "length": 10870
+            },
+            {
+              "index": 56,
+              "offset": 43560,
+              "length": 10970
+            },
+            {
+              "index": 57,
+              "offset": 54530,
+              "length": 11006
+            },
+            {
+              "index": 58,
+              "offset": 65536,
+              "length": 10958
+            },
+            {
+              "index": 59,
+              "offset": 76494,
+              "length": 10956
+            },
+            {
+              "index": 60,
+              "offset": 87450,
+              "length": 10986
+            },
+            {
+              "index": 61,
+              "offset": 98436,
+              "length": 10968
+            },
+            {
+              "index": 62,
+              "offset": 109404,
+              "length": 11002
+            },
+            {
+              "index": 63,
+              "offset": 120406,
+              "length": 10986
+            },
+            {
+              "index": 64,
+              "offset": 131392,
+              "length": 10994
+            },
+            {
+              "index": 65,
+              "offset": 142386,
+              "length": 11000
+            },
+            {
+              "index": 66,
+              "offset": 153386,
+              "length": 10982
+            },
+            {
+              "index": 67,
+              "offset": 164368,
+              "length": 10988
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/005.bin?v=78d6b4a2019a",
+          "bytes": 175798,
+          "frames": [
+            {
+              "index": 68,
+              "offset": 0,
+              "length": 10988
+            },
+            {
+              "index": 69,
+              "offset": 10988,
+              "length": 10988
+            },
+            {
+              "index": 70,
+              "offset": 21976,
+              "length": 10988
+            },
+            {
+              "index": 71,
+              "offset": 32964,
+              "length": 10988
+            },
+            {
+              "index": 72,
+              "offset": 43952,
+              "length": 10988
+            },
+            {
+              "index": 73,
+              "offset": 54940,
+              "length": 10988
+            },
+            {
+              "index": 74,
+              "offset": 65928,
+              "length": 10988
+            },
+            {
+              "index": 75,
+              "offset": 76916,
+              "length": 10988
+            },
+            {
+              "index": 76,
+              "offset": 87904,
+              "length": 10986
+            },
+            {
+              "index": 77,
+              "offset": 98890,
+              "length": 10988
+            },
+            {
+              "index": 78,
+              "offset": 109878,
+              "length": 10988
+            },
+            {
+              "index": 79,
+              "offset": 120866,
+              "length": 10988
+            },
+            {
+              "index": 80,
+              "offset": 131854,
+              "length": 10988
+            },
+            {
+              "index": 81,
+              "offset": 142842,
+              "length": 10986
+            },
+            {
+              "index": 82,
+              "offset": 153828,
+              "length": 10988
+            },
+            {
+              "index": 83,
+              "offset": 164816,
+              "length": 10982
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/006.bin?v=f807cdcb7564",
+          "bytes": 175212,
+          "frames": [
+            {
+              "index": 84,
+              "offset": 0,
+              "length": 11000
+            },
+            {
+              "index": 85,
+              "offset": 11000,
+              "length": 10994
+            },
+            {
+              "index": 86,
+              "offset": 21994,
+              "length": 10986
+            },
+            {
+              "index": 87,
+              "offset": 32980,
+              "length": 11002
+            },
+            {
+              "index": 88,
+              "offset": 43982,
+              "length": 10968
+            },
+            {
+              "index": 89,
+              "offset": 54950,
+              "length": 10986
+            },
+            {
+              "index": 90,
+              "offset": 65936,
+              "length": 10956
+            },
+            {
+              "index": 91,
+              "offset": 76892,
+              "length": 10958
+            },
+            {
+              "index": 92,
+              "offset": 87850,
+              "length": 11006
+            },
+            {
+              "index": 93,
+              "offset": 98856,
+              "length": 10964
+            },
+            {
+              "index": 94,
+              "offset": 109820,
+              "length": 10870
+            },
+            {
+              "index": 95,
+              "offset": 120690,
+              "length": 10896
+            },
+            {
+              "index": 96,
+              "offset": 131586,
+              "length": 10892
+            },
+            {
+              "index": 97,
+              "offset": 142478,
+              "length": 10896
+            },
+            {
+              "index": 98,
+              "offset": 153374,
+              "length": 10912
+            },
+            {
+              "index": 99,
+              "offset": 164286,
+              "length": 10926
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/007.bin?v=9a42bcb01eaf",
+          "bytes": 174572,
+          "frames": [
+            {
+              "index": 100,
+              "offset": 0,
+              "length": 10856
+            },
+            {
+              "index": 101,
+              "offset": 10856,
+              "length": 10904
+            },
+            {
+              "index": 102,
+              "offset": 21760,
+              "length": 11038
+            },
+            {
+              "index": 103,
+              "offset": 32798,
+              "length": 11036
+            },
+            {
+              "index": 104,
+              "offset": 43834,
+              "length": 11006
+            },
+            {
+              "index": 105,
+              "offset": 54840,
+              "length": 10964
+            },
+            {
+              "index": 106,
+              "offset": 65804,
+              "length": 10984
+            },
+            {
+              "index": 107,
+              "offset": 76788,
+              "length": 11004
+            },
+            {
+              "index": 108,
+              "offset": 87792,
+              "length": 10950
+            },
+            {
+              "index": 109,
+              "offset": 98742,
+              "length": 10876
+            },
+            {
+              "index": 110,
+              "offset": 109618,
+              "length": 10912
+            },
+            {
+              "index": 111,
+              "offset": 120530,
+              "length": 10842
+            },
+            {
+              "index": 112,
+              "offset": 131372,
+              "length": 10812
+            },
+            {
+              "index": 113,
+              "offset": 142184,
+              "length": 10832
+            },
+            {
+              "index": 114,
+              "offset": 153016,
+              "length": 10810
+            },
+            {
+              "index": 115,
+              "offset": 163826,
+              "length": 10746
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/008.bin?v=d99e71444929",
+          "bytes": 167528,
+          "frames": [
+            {
+              "index": 116,
+              "offset": 0,
+              "length": 10790
+            },
+            {
+              "index": 117,
+              "offset": 10790,
+              "length": 10772
+            },
+            {
+              "index": 118,
+              "offset": 21562,
+              "length": 10638
+            },
+            {
+              "index": 119,
+              "offset": 32200,
+              "length": 10584
+            },
+            {
+              "index": 120,
+              "offset": 42784,
+              "length": 10526
+            },
+            {
+              "index": 121,
+              "offset": 53310,
+              "length": 10494
+            },
+            {
+              "index": 122,
+              "offset": 63804,
+              "length": 10530
+            },
+            {
+              "index": 123,
+              "offset": 74334,
+              "length": 10496
+            },
+            {
+              "index": 124,
+              "offset": 84830,
+              "length": 10410
+            },
+            {
+              "index": 125,
+              "offset": 95240,
+              "length": 10406
+            },
+            {
+              "index": 126,
+              "offset": 105646,
+              "length": 10362
+            },
+            {
+              "index": 127,
+              "offset": 116008,
+              "length": 10364
+            },
+            {
+              "index": 128,
+              "offset": 126372,
+              "length": 10326
+            },
+            {
+              "index": 129,
+              "offset": 136698,
+              "length": 10366
+            },
+            {
+              "index": 130,
+              "offset": 147064,
+              "length": 10230
+            },
+            {
+              "index": 131,
+              "offset": 157294,
+              "length": 10234
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/009.bin?v=c77c39bb2e14",
+          "bytes": 171414,
+          "frames": [
+            {
+              "index": 132,
+              "offset": 0,
+              "length": 10228
+            },
+            {
+              "index": 133,
+              "offset": 10228,
+              "length": 10184
+            },
+            {
+              "index": 134,
+              "offset": 20412,
+              "length": 10274
+            },
+            {
+              "index": 135,
+              "offset": 30686,
+              "length": 10232
+            },
+            {
+              "index": 136,
+              "offset": 40918,
+              "length": 10228
+            },
+            {
+              "index": 137,
+              "offset": 51146,
+              "length": 10224
+            },
+            {
+              "index": 138,
+              "offset": 61370,
+              "length": 10202
+            },
+            {
+              "index": 139,
+              "offset": 71572,
+              "length": 10164
+            },
+            {
+              "index": 140,
+              "offset": 81736,
+              "length": 10234
+            },
+            {
+              "index": 141,
+              "offset": 91970,
+              "length": 10504
+            },
+            {
+              "index": 142,
+              "offset": 102474,
+              "length": 10882
+            },
+            {
+              "index": 143,
+              "offset": 113356,
+              "length": 11148
+            },
+            {
+              "index": 144,
+              "offset": 124504,
+              "length": 11460
+            },
+            {
+              "index": 145,
+              "offset": 135964,
+              "length": 11670
+            },
+            {
+              "index": 146,
+              "offset": 147634,
+              "length": 11854
+            },
+            {
+              "index": 147,
+              "offset": 159488,
+              "length": 11926
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270103/sd/chunks/education/010.bin?v=ea6f2fc86463",
+          "bytes": 23942,
+          "frames": [
+            {
+              "index": 148,
+              "offset": 0,
+              "length": 11970
+            },
+            {
+              "index": 149,
+              "offset": 11970,
+              "length": 11972
+            }
+          ]
+        }
+      ],
+      "chunkVersion": 1,
+      "chunkBytes": 1623142,
+      "fps": 60
+    },
+    "what": "The pickguard and bridge lift away with their pickups. The neck and circuit cover separate from the printed body.",
+    "motionSha256": "2b21370cebcbb730f157ac5ca8590235516148224e122671d194ec48e686809b",
+    "union": [
+      0.15,
+      0.1405,
+      0.85,
+      0.8712
+    ],
+    "zero": {
+      "drawn": {
+        "max": 11,
+        "mean": 0.00645,
+        "pixelsOver2": 280,
+        "block": 0.516,
+        "same": true
+      },
+      "used": "the cover"
+    },
+    "motion": {
+      "largestChange": 1.25,
+      "atFrame": 113,
+      "first": 0.2032,
+      "last": 0.202,
+      "jumps": []
+    },
+    "windows": {
+      "wide": {
+        "published": {
+          "zoom": 1,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 1.16,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "gapWithPublished": 0.0859,
+        "gap": 0.0859,
+        "size": {
+          "publishedCover": 0.333,
+          "newCover": 0.543,
+          "newWholePass": 0.584
+        }
+      },
+      "phone": {
+        "published": {
+          "zoom": 1.59,
+          "cx": 0.5,
+          "cy": 0.506
+        },
+        "chosen": {
+          "zoom": 1.19,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "largestThatFits": {
+          "zoom": 1.3,
+          "cx": 0.5,
+          "cy": 0.506
+        },
+        "gapWithPublished": -0.0565,
+        "gap": 0.0835,
+        "size": {
+          "publishedCover": 0.529,
+          "newCover": 0.646,
+          "newWholePass": 0.695
+        }
+      }
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -1.8208575484198504,
+        10.55529384483355,
+        4.9182362778498
+      ],
+      "target": [
+        1.0806912106472655,
+        -0.04007726947357317,
+        0.0892482110947912
+      ],
+      "up": [
+        0.4547516284725282,
+        0.469471562785891,
+        -0.7568338048323141
+      ],
+      "zoom": 1,
+      "frameWidth": 3.14,
+      "frameAspect": 1.5
+    },
+    "drew": {
+      "assets/studio-motion/education-20270103/geometry.d6985cc2e8ae27ee.bin.gz": "dcf0a6dc4e41",
+      "assets/studio-motion/education-20270103/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json": "1557fed68932",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-finishes-guitar-20261229.js": "b17b61e761b6",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0",
+      "telecaster-frame-20261229.js": "c6c15e3a143d"
+    },
+    "manifestSha256": "a2656ef32412ef26297db93658155f8d14589b1b01ab4974b1a3a27110f3323d",
+    "placed": [
+      "assets/exploded/home-models-20270103/sd/education/",
+      "assets/exploded/home-models-20270103/sd/chunks/education/"
+    ]
+  }
+}

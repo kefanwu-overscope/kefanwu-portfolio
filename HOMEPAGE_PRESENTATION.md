@@ -1,5 +1,11 @@
 # Homepage presentation
 
+## Guitar education kit and FTC robot · 2026-12-26
+
+Cards 14 and 15 are the guitar education kit and the FTC robot. Each has its own tour model, white cover, 150 frames, matching line drawing, registered arrival layers and a lightweight exhibit in the studio. The timeline starts at the cover pose. The kit keeps its dark blue printed body and clear pickguard. The robot has silver channels, red panels and yellow rollers. Its clip belongs inside the case study only.
+
+Keep the fifteen-card order and years. The joint card manifest is assets/exploded/manifest-white-20270102.json. The education files keep the 20270103 path and FTC uses 20270102. Their mobile picture crops are 1.19 and 1.97 respectively. Each card links directly to its case study, with the 3D page using the same tour. These notes supersede older card counts and zoom settings.
+
 ## Project grid without filters or search · 2026-12-25
 
 `design-20261231`, parent `27a223c2`. “Built to work.” leads straight to all 15 projects, with no category tabs, search, count, URL state or filter animation. The order, years, drawings, previews and frame-zero covers stay. The studio tile fills the spare cell only at 601–1000 px; otherwise the studio has its own section. No result is line-clamped. This supersedes earlier directory descriptions. The six revised card lines highlight the vine trials, scanner calibration, Javelin review, seat service history, Telecaster build and FTC alliance score. The education kit lists its target price.

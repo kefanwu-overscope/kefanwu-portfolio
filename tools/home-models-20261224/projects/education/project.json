@@ -1,0 +1,63 @@
+{
+  "package": {
+    "branch": "education-tour",
+    "manifest": "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json",
+    "storedMotion": false
+  },
+  "arrival": {
+    "why": "The two pickup assemblies go onto the printed body. Fit the controls, jack, wiring and protector, then add the neck and strings.",
+    "steps": [
+      [
+        "group:body",
+        "group:copper"
+      ],
+      [
+        "group:guard",
+        "group:front",
+        "group:fix1",
+        "group:spring1",
+        "group:fixA"
+      ],
+      [
+        "group:bridge",
+        "group:rear",
+        "group:fix2",
+        "group:spring2",
+        "group:fixB"
+      ],
+      [
+        "group:controls",
+        "group:fixC",
+        "group:jack",
+        "group:fixD",
+        "group:wires",
+        "group:plugs",
+        "group:sockets",
+        "group:tails",
+        "group:shield",
+        "group:fixE"
+      ],
+      [
+        "group:neck"
+      ],
+      [
+        "group:strings"
+      ]
+    ]
+  },
+  "windows": {
+    "phone": {
+      "zoom": 1.19,
+      "cx": 0.5,
+      "cy": 0.5
+    }
+  },
+  "lines": {
+    "alpha_levels": 16
+  },
+  "exhibit": {
+    "ratio": 0.29,
+    "maxError": 0.02
+  },
+  "alt": "Guitar education kit with a navy printed body, clear acrylic pickguard and wooden neck."
+}

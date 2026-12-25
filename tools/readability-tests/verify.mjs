@@ -379,6 +379,21 @@ for (const { path, from, value } of design.reading) {
 const expandedChapters = new Set([...refreshEdits.expandedChapters, ...lineEdits.expandedChapters, ...guitarEdits.expandedChapters]); // (the line follower's two, 2026-12-25: what its tour quotes; the same cap)
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
+const ftcPlay = JSON.parse(await read('tools/readability-tests/approved-edits-20270102-ftc.json'));
+for (const { path, from, value } of ftcPlay.edits) {
+  assert.deepEqual(path.reduce((obj,k)=>obj[k],current.caseStudyData.ftc),value);
+  if (path[0] === 'chapters') { assert.deepEqual(path,['chapters',3,'paragraphs',1]); continue; }
+  assert.equal(path[0],'engineering');
+  const record=path.slice(0,-1).reduce((obj,k)=>obj[k],original.caseStudyData.ftc);
+  assert.deepEqual(record[path.at(-1)],from);
+  record[path.at(-1)]=value;
+}
+expandedChapters.add('ftc/result');
+const photo = original.caseStudySupplements.ftc;
+assert.equal(photo.gallery[0].src,ftcPlay.cover.from);
+photo.gallery[0].src=ftcPlay.cover.to;
+photo.media[ftcPlay.cover.to]=photo.media[ftcPlay.cover.from];
+delete photo.media[ftcPlay.cover.from];
 // Observed user tests supersede the old next steps. The baseline keeps archives in paragraphs.
 const play = JSON.parse(await read('tools/readability-tests/approved-edits-20270101-pool.json'));
 expandedChapters.add('pool/iteration');
@@ -391,6 +406,22 @@ for (const { path, from, value } of play.edits) {
     path[4] = 'paragraphs';
   }
   const parent = path.slice(0, -1).reduce((obj, key) => obj[key], original);
+  assert.deepEqual(parent[path.at(-1)], from, path.join('.'));
+  parent[path.at(-1)] = value;
+}
+const kit = JSON.parse(await read('tools/readability-tests/approved-edits-20270103-education.json'));
+expandedChapters.add('education/testing');
+for (const {path, from, value, add} of kit.edits) {
+  assert.equal(path[1], 'education');
+  assert.deepEqual(path.reduce((o,k) => o[k], current), value, path.join('.'));
+  if (path[4] === 'paragraphs') continue;
+  if (add) assert.deepEqual(path, ['caseStudySupplements','education','sections',4]);
+  if (path[4] === 'detailParagraphs') {
+    assert.deepEqual(path.slice(2,5), ['chapters',2,'detailParagraphs']);
+    assert([0,1].includes(path[5]));
+    path[4] = 'paragraphs';
+  }
+  const parent = path.slice(0,-1).reduce((o,k) => o[k], original);
   assert.deepEqual(parent[path.at(-1)], from, path.join('.'));
   parent[path.at(-1)] = value;
 }
@@ -716,10 +747,16 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // 2026-12-29 the guitar's tour (a new dated folder; tools/telecaster-20261229/README.md).
     name.startsWith('assets/studio-motion/telecaster-20261229/') ||
     // 2026-12-30 both packages again (new dated folders), and the owner's corrections.
+    ['assets/studio-motion/ftc-20270102/', 'assets/ftc-practice-20270102/'].some(prefix=>name.startsWith(prefix)) ||
     /^assets\/pool-stills-20261231\/(launcher|before|after)-(640|1280)\.webp$/.test(name) ||
     ['assets/studio-motion/pool-20261230/', 'assets/studio-motion/telecaster-20261230/'].some(prefix => name.startsWith(prefix)) || name === 'tools/readability-tests/approved-edits-20261230-tour-fixes.json' ||
+    name.startsWith('assets/studio-motion/education-20270103/') ||
     // home-models-20261229: new models on the homepage and in the studio.
-    ['assets/editorial/home-models-20261229/', 'assets/exploded/home-models-20261229/', 'assets/editorial/lines-20261229/', 'assets/detail-drawing-home-20261229/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261229.json', 'models/room-current/pool.8c500da3ffe0e1c1.glb.gz', 'models/room-current/telecaster.4a8519306e676ab6.glb.gz'].includes(name);
+    ['assets/editorial/home-models-20261229/', 'assets/exploded/home-models-20261229/', 'assets/editorial/lines-20261229/', 'assets/detail-drawing-home-20261229/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261229.json', 'models/room-current/pool.8c500da3ffe0e1c1.glb.gz', 'models/room-current/telecaster.4a8519306e676ab6.glb.gz'].includes(name) ||
+    // home-models-20270103: new models on the homepage and in the studio.
+    ['assets/editorial/home-models-20270103/', 'assets/exploded/home-models-20270103/', 'assets/editorial/lines-20270103/', 'assets/detail-drawing-home-20270103/'].some(prefix => name.startsWith(prefix)) ||
+    // home-models-20270102: new models on the homepage and in the studio.
+    ['assets/editorial/home-models-20270102/', 'assets/exploded/home-models-20270102/', 'assets/editorial/lines-20270102/', 'assets/detail-drawing-home-20270102/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270102.json', 'models/room-current/education.73369d95069a827c.glb.gz', 'models/room-current/ftc.47e2458305b9cbb8.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 

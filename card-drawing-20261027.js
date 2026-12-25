@@ -120,8 +120,8 @@
     lineFollower: ["8231ef6fe889", "96c015db8453", 0.127, 0.873, 0.237, 0.737, "assets/editorial/lines-20261227/"],
     formlabs: ["6c3b232ab44b", "9b08a092188e", 0.182, 0.818, 0.331, 0.701],
     telecaster: ["21b168e51fb7", "9df70fe73950", 0.13, 0.87, 0.281, 0.72, "assets/editorial/lines-20261229/"],
-    education: ["26015985abd9", "aceb274fa393", 0.3, 0.727, 0.397, 0.711],
-    ftc: ["ed25ebf97b0c", "d0043003b22a", 0.348, 0.652, 0.419, 0.596],
+    education: ["a3cab3e78929", "fbf995883641", 0.15, 0.85, 0.221, 0.688, "assets/editorial/lines-20270103/"],
+    ftc: ["d2d92f7fc5e2", "e04de3b38e6f", 0.253, 0.71, 0.345, 0.604, "assets/editorial/lines-20270102/"],
   };
 
   const WIPE_MS = 600;                        // lines ink in

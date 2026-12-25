@@ -1,0 +1,39 @@
+{
+  "project": "education",
+  "revision": "home-models-20270103",
+  "what": "The pickguard and bridge lift away with their pickups. The neck and circuit cover separate from the printed body.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/education/card.mjs",
+  "motionSha256": "2b21370cebcbb730f157ac5ca8590235516148224e122671d194ec48e686809b",
+  "sourceManifest": "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json",
+  "sourceManifestSha256": "a2656ef32412ef26297db93658155f8d14589b1b01ab4974b1a3a27110f3323d",
+  "camera": {
+    "position": [
+      -1.8208575484198504,
+      10.55529384483355,
+      4.9182362778498
+    ],
+    "target": [
+      1.0806912106472655,
+      -0.04007726947357317,
+      0.0892482110947912
+    ],
+    "up": [
+      0.4547516284725282,
+      0.469471562785891,
+      -0.7568338048323141
+    ],
+    "zoom": 1,
+    "frameWidth": 3.14,
+    "frameAspect": 1.5
+  },
+  "cover": "assets/editorial/home-models-20270103/education-wide-1800.webp?v=6ae3da01de8a",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1623142,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

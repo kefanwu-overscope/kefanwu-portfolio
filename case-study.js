@@ -107,7 +107,9 @@
     // Two chapters: Design (seven steps) and Fabrication (seven).
     pool: { id: 'pool-20261229', module: '20261229', steps: 14, chapters: [['Design', 7], ['Fabrication', 7]], subject: 'pool-cue launcher', footprint: { x0: 0.1, x1: 0.9, y0: 0.1, y1: 0.9 } },
     // Two chapters: Design (six steps) and Fabrication (nine).
+    education: { id: 'education-20270103', module: '20270103', steps: 11, chapters: [['Design', 8], ['Fabrication', 3]], subject: 'guitar kit', footprint: { x0: 0.152, x1: 0.848, y0: 0.182, y1: 0.818 } },
     telecaster: { id: 'telecaster-20261229', module: '20261229', steps: 15, chapters: [['Design', 6], ['Fabrication', 9]], subject: 'electric guitar', footprint: { x0: 0.131, x1: 0.869, y0: 0.192, y1: 0.808 } },
+    ftc: { id: 'ftc-20270102', module: '20270102', steps: 11, chapters: [['Design', 8], ['Fabrication', 3]], subject: 'robot', footprint: { x0: .13, x1: .87, y0: .09, y1: .91 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
   const tourInfo = tourKey ? TOUR_PROJECTS[tourKey] : null;
@@ -227,9 +229,9 @@
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
   // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
-  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20261226/', materialTest: 'assets/editorial/home-models-20261227/', lineFollower: 'assets/editorial/home-models-20261227/', pool: 'assets/editorial/home-models-20261229/', telecaster: 'assets/editorial/home-models-20261229/' };
+  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20261226/', materialTest: 'assets/editorial/home-models-20261227/', lineFollower: 'assets/editorial/home-models-20261227/', pool: 'assets/editorial/home-models-20261229/', telecaster: 'assets/editorial/home-models-20261229/', education: 'assets/editorial/home-models-20270103/', ftc: 'assets/editorial/home-models-20270102/' };
   // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
-  const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower', 'pool', 'telecaster'];
+  const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc'];
   const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
   const coverFiles = (key) => {
     const coverDirectory = tourCover(key) ? TOUR_COVERS[key] : key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-assembly-20261223/' : key === 'jacket' ? 'assets/editorial/jacket-20261223/' : 'assets/editorial/white-20261011/';
@@ -241,9 +243,8 @@
   };
   const cover = { ...editorial.cover, ...coverFiles(key) };
   const nextCover = coverFiles(nextKey);
-  // Two covers hold their model small and low in the frame. Beside the next project's name they are drawn larger
-  // and centred, to stand among the others: [zoom, centre x, centre y] of the picture, measured from the files.
-  const nextFrame = { education: [1.7, .513, .724] }[nextKey];
+  // The kit was the last low-framed cover. Keep the optional crop table empty for the current set.
+  const nextFrame = {}[nextKey];
   const nextZoom = nextFrame ? nextFrame[0] : 1;
   const nextStyle = nextFrame ? ` style="--next-zoom:${nextZoom};--next-x:${(50 - nextFrame[1] * 100).toFixed(1)}%;--next-y:${(50 - nextFrame[2] * 100).toFixed(1)}%"` : '';
   // The cover's sizes are the width it is drawn at (sharp-20261214), so srcset picks a file at least as
@@ -739,7 +740,7 @@
       poster.addEventListener('load', onDecoded, { once: true });
       poster.addEventListener('error', onDecoded, { once: true });
     }
-    import('./project-motion-arrival.js?v=tours-20261229').then(({ frameArrival }) => {
+    import('./project-motion-arrival.js?v=tours-20270102').then(({ frameArrival }) => {
       if (done) return;
       claimed = true;
       stop();

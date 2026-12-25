@@ -2,6 +2,16 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Joint model tours and playback · 2026-12-26
+
+All fifteen homepage cards now lead to guided model tours. FTC follows the six-cone autonomous run, with the approved silent clip in chapter 02. It loads near the viewport, autoplays muted once and respects reduced motion and data saver. The robot uses lighter satin aluminum and the red cover drops into place as a rigid assembly. The guitar kit distinguishes the two student trials, the pre-fitted and student-fitted necks, and the additional guided stringing time. Keep the participants and school anonymous.
+
+The bamboo specimen remains continuous until the recorded load drops. Javelin transfers directly to and from the full propeller comparison. Camera fits, geometry, program setup and milling preparation share work between frames. The clock advances at most 1/30 s per tick and seeks remain exact. Keep the AURA framing and the analysis scales unchanged. The two detail import maps version the changed modules together under tours-20270102. The homepage uses manifest-white-20270102.json and the kit retains its 20270103 asset paths.
+
+## Guitar education kit · 2026-12-25
+
+The owner's correction supersedes earlier ages and timing. Two children aged 8 and 9 built the first version in about 10 minutes with its neck fitted beforehand. At a high school, one ninth grader and two eighth graders assembled the second version in about 45 minutes, fitting the neck themselves. Guided stringing took about 30 more minutes in that session. Keep the school anonymous. The new Design and Fabrication tour follows the numbered and lettered bags. See `tools/education-20270103/README.md` for sources and sequencing decisions.
+
 ## Pool Sniper user tests · 2026-12-25
 
 The owner confirmed that the team played pool with the launcher in the pool room. Beginners and people with hand disabilities played noticeably better than with a standard cue and enjoyed it more. The account describes observations in play; the team has not measured shot repeatability.

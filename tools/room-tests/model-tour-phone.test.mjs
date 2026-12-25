@@ -19,8 +19,8 @@ test('The phone block stands alone: every rule in it is inside a query of the pa
     rest = rest.slice(0, at) + rest.slice(end);
   }
   assert.equal(rest.trim(), '');
-  // (and after them the heights of eight tours' own caption boxes: the AURA module's, the cooling module's, the scanner's, the material tests', the brake's, the Javelin's, the Mk.7 seat's and the guitar's)
-  assert.deepEqual(widths, [700, 367, 359, 330, 700, 367, 700, 404, 700, 367, 700, 389, 367, 700, 379, 385, 700, 359, 700, 359]);
+  // (and after them the heights of ten tours' own caption boxes: the AURA module's, the cooling module's, the scanner's, the material tests', the brake's, the Javelin's, the Mk.7 seat's, the guitar's and the FTC robot's)
+  assert.deepEqual(widths, [700, 367, 359, 330, 700, 367, 700, 404, 700, 367, 700, 389, 367, 700, 379, 385, 700, 359, 700, 359, 359, 700, 359]);
   assert.match(await read('case-study.css'), /@media \(max-width: 700px\) \{\s*(?:\/\*[^*]*\*\/\s*)?:root \{ --gutter: 20px;/, 'the page\'s own phone width');
   assert.match(await read('project-model-tour-20261221.js'), /const onPhone = \(\) => phone\(\) && window\.innerWidth <= 700;/, 'and the engine\'s');
 });

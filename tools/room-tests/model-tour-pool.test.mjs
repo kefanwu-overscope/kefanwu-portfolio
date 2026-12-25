@@ -82,3 +82,19 @@ test('The first picture is the cover and the last one too, and everything is fou
   const arrival = JSON.parse(read('assets/detail-drawing-home-20261229/provenance.json')).projects.pool, row = /pool: \['(\w+)', (\d), 'home-20261229'\]/.exec(read('project-motion-arrival.js')); assert.ok(arrival.dir.includes(row[1])); assert.equal(+row[2], arrival.steps);
   assert.match(arrival.model, /pool-20261229\/manifest\.1219c67db0452c4b\.json/); // (the line picture was drawn from the package before this one; what it shows is the same, node by node: tools/pool-20261229/README.md)
 });
+
+test('an early seek finishes a partially prepared milling path exactly', async () => {
+  const file = '../../project-model-tour-pool-making-20261229.js';
+  const direct = await import(file + '?direct'), idle = await import(file + '?idle');
+  assert.equal(direct.prepareMill(), false);
+  const first = direct.mill();
+  let steps = 0;
+  while (!idle.prepareMill()) assert.ok(++steps < 10000);
+  const other = idle.mill();
+  assert.ok(steps > 1);
+  assert.equal(direct.prepareMill(), true);
+  assert.strictEqual(first, direct.mill());
+  assert.deepEqual(first.times, other.times);
+  assert.deepEqual(first.order, other.order);
+  for (let i = 0; i <= 250; i++) assert.deepEqual(first.tool(i / 250), other.tool(i / 250));
+});

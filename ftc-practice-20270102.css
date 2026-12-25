@@ -1,0 +1,13 @@
+/* A separate figure below the existing mechanism image; no change to its viewer. */
+body[data-project="ftc"] .ftc-practice-sequence { width: 100%; }
+.ftc-practice { --media-ratio: 1.7777778; margin: 0; }
+.ftc-practice-frame { aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #e8e8e5; }
+.ftc-practice video { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.ftc-practice-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; min-height: 48px; margin-top: 8px; }
+.ftc-practice-toggle { min-width: 84px; min-height: 44px; padding: 8px 16px; border: 1px solid currentColor; border-radius: 4px; color: var(--ink, #242424); background: transparent; font: inherit; font-size: 14px; cursor: pointer; }
+.ftc-practice-toggle:hover { background: color-mix(in srgb, currentColor 7%, transparent); }
+.ftc-practice-toggle:focus-visible { outline: 2px solid var(--accent, #555); outline-offset: 4px; }
+.ftc-practice-toggle[hidden] { display: none; }
+.ftc-practice-status { font-size: 13px; line-height: 1.5; color: var(--muted, #606060); }
+.ftc-practice figcaption { margin-top: 4px; }
+.ftc-practice-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

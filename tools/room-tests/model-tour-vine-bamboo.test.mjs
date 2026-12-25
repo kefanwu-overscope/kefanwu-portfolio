@@ -359,3 +359,19 @@ test('the modules are plain: no clock, no chance, no library, no name on the mac
   const looks = [BAMBOO_LOOKS.tube(body), BAMBOO_LOOKS.strip(body), BAMBOO_LOOKS.rod(), SEALER_LOOK];
   for (const look of looks) assert.ok(!('emissive' in look) && !look.transparent && look.heat === undefined, 'nothing glows and nothing is see-through');
 });
+
+test('seeking during or after background preparation always gives a complete surface', () => {
+  const make = () => bambooBodyParts({ progress: (pose) => pose, options: { rods: 9 } });
+  const a = make(), b = make();
+  const snapshot = (part, p) => {
+    const n = part.vertices, bead = new Float32Array(n * 4), cut = new Float32Array(n * 2);
+    const xyz = part.positions(p, new Float32Array(n * 3), { tourBead: { array: bead }, tourCut: { array: cut } });
+    return { xyz, bead, cut };
+  };
+  assert.equal(a.prepareStep(1), false);
+  for (const i of [0, 2]) assert.deepEqual(snapshot(a.parts[i], 0.5), snapshot(b.parts[i], 0.5));
+  let steps = 0;
+  while (!a.prepareStep(1)) assert.ok(++steps < 1000);
+  assert.ok(steps > 1);
+  for (const p of [1, 0.3, 1]) for (const i of [0, 2]) assert.deepEqual(snapshot(a.parts[i], p), snapshot(b.parts[i], p));
+});

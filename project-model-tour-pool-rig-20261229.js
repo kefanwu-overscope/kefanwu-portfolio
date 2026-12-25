@@ -3,7 +3,7 @@
 // channels alone. What is recorded, what is illustrated and what is schematic: tools/pool-20261229/README.md.
 import { BALL, BALL_AT, chainPins, clearing, CUE, FRONT, FULL, HOOK, IDLER, IDLER_SET, LASER, liftOf, MOTOR, OPEN, PIN, PINION, PIVOT, REST, turnOf, UNIT as U } from './pool-frame-20261229.js';
 import { aboutY, coverPlaces, RESTING as PARTS_REST, standing, writeChain, writeCover, writeTube } from './pool-shapes-20261229.js';
-import { BOLT_HOLE, cutAt, JET, JET_AT, JET_KIT, JET_MACHINE, LATHE, latheAt, MAKING_PARTS, mill, millAt, PLASMA, PLASMA_AT, PLASMA_KIT, toolTip } from './project-model-tour-pool-making-20261229.js';
+import { BOLT_HOLE, cutAt, JET, JET_AT, JET_KIT, JET_MACHINE, LATHE, latheAt, MAKING_PARTS, mill, prepareMill, millAt, PLASMA, PLASMA_AT, PLASMA_KIT, toolTip } from './project-model-tour-pool-making-20261229.js';
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v)), mix = (a, b, u) => a + (b - a) * u, smooth = (v) => { const u = clamp01(v); return u * u * (3 - 2 * u); };
 const times = ([ax, ay, az, aw], [bx, by, bz, bw]) => [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz];
@@ -70,6 +70,7 @@ const toolAway = (c) => { const [x, y, z] = toolTip(c.turn).map((v) => v / U); r
 
 export const RIG = Object.freeze({
   channels: Object.freeze(Object.keys(RESTING)), reshape: Object.freeze(reshape), placed: true, deferParts: true, precompile: true,
+  prepareStep: prepareMill,
   prepare(manifest) {
     if (manifest.project !== 'pool' || !manifest.nodes.some(({ name }) => name === 'live_centre')) throw new Error('Pool Sniper tour: not the model of 2026-12-30.');
     return { parts: new Map(manifest.nodes.map(({ name, group, transform }) => { const { shift } = standing(group, PARTS_REST); return [name, { group, at: transform.position.map((v, k) => v / U - shift[k]) }]; })), groups: {} };

@@ -152,10 +152,10 @@ test("Material tests model tour", { skip: chromium ? false : "Playwright is not 
         await ready(page);
         const beats = await beatTimes(page), clip = await stageClip(page);
         await page.evaluate(() => window.__caseTour.pause());
-        for (const time of [beats.result + 2.2, beats.cut + 4, beats.md + 4, beats.three + 7.5, beats.angle + 4.4, beats.film + 6, beats.failure + 3.6]) {
+        for (const time of [beats.result + 2.2, beats.cut + 4, beats.md + 4, beats.three + 7.5, beats.angle + 4.4, beats.film + 6, beats.failure + 2.25, beats.failure + 3.6]) {
           const shots = [], places = [];
           for (const away of [-2, 3]) { for (const at of [time + away, time]) { await page.evaluate((x) => window.__caseTour.seekTime(x), at); await sleep(400); } shots.push(await page.screenshot({ clip }));
-            places.push(await page.evaluate(async () => { const r = window.__caseTourRender; return JSON.stringify(["strip", "lower_grip", "upper_grip", "mt-film", "mt-film-edges", "mt-rod-left", "mt-break-right", "mt-nose", "mt-head", "mt-cloth-strip"].map((name) => (r.partVisible(name) ? [name, r.partPose(name), r.partSums(name)] : name)).concat(r.toolState().live)); })); }
+            places.push(await page.evaluate(async () => { const r = window.__caseTourRender; return JSON.stringify(["strip", "lower_grip", "upper_grip", "mt-film", "mt-film-edges", "mt-rod-whole", "mt-rod-left", "mt-rod-right", "mt-nose", "mt-head", "mt-cloth-strip"].map((name) => (r.partVisible(name) ? [name, r.partPose(name), r.partSums(name)] : name)).concat(r.toolState().live)); })); }
           assert.equal(places[0], places[1], `${options.viewport.width} at ${time.toFixed(2)}: every part's place and points, and the view, to the last digit`);
           const diff = await pixelDiff(page, ...shots);
           assert.ok(shots[0].equals(shots[1]) || same(diff), `${options.viewport.width} at ${time.toFixed(2)}: ${JSON.stringify(diff)}`);

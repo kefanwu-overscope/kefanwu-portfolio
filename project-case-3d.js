@@ -37,14 +37,16 @@ function mount() {
   const TOUR_MODELS = {
     vineRobot: 'assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json',
     aura: 'assets/studio-motion/aura-20261223/sets-manifest.6d119418da212eaa.json',
+    education: 'assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json',
     telecaster: 'assets/studio-motion/telecaster-20261230/manifest.d671f3929fee3392.json',
     lineFollower: 'assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json',
     pool: 'assets/studio-motion/pool-20261230/manifest.9b4a764cc55d6b09.json',
+    ftc: 'assets/studio-motion/ftc-20270102/manifest.ebb66323a3a7b120.json',
     seat: 'assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json',
   };
   const ownModel = tourMode ? TOUR_MODELS[key] : undefined;
   // The pinned story (?story=classic) keeps the model it was written for where the tour has a newer one (seven-tours-20261223).
-  const STORY_MODELS = { carbonSeat: 'assets/studio-motion/carbonSeat/manifest.0bf7f9454f6e0f98.json', javelin: 'assets/studio-motion/javelin/manifest.abd6d43cbbda460e.json', scanner: 'assets/studio-motion/scanner-color-20261024/manifest.a1cc555f640dade9.json', brakeSim: 'assets/studio-motion/brake-dr-20261005/manifest.e56b939e20fccf16.json', materialTest: 'assets/studio-motion/materialTest/manifest.c781882d09d49302.json' };
+  const STORY_MODELS = { ftc: 'assets/studio-motion/ftc/manifest.b301848c585dff0c.json', carbonSeat: 'assets/studio-motion/carbonSeat/manifest.0bf7f9454f6e0f98.json', javelin: 'assets/studio-motion/javelin/manifest.abd6d43cbbda460e.json', scanner: 'assets/studio-motion/scanner-color-20261024/manifest.a1cc555f640dade9.json', brakeSim: 'assets/studio-motion/brake-dr-20261005/manifest.e56b939e20fccf16.json', materialTest: 'assets/studio-motion/materialTest/manifest.c781882d09d49302.json' };
   const storyModel = !tourMode && STORY_MODELS[key];
   const tourSteps = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen'][Number(host.dataset.tourSteps)] || host.dataset.tourSteps;
   let freeExploration = !scrollDriven && !tourMode, guidedProgress = 0, director = null;

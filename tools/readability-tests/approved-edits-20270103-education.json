@@ -1,0 +1,145 @@
+{
+  "status": "Owner corrections, 2026-12-25. Separate first and second builds. The guided stringing was part of the second session. Kit instructions and team report for the tour.",
+  "edits": [
+    {
+      "path": ["caseStudyData","education","engineering","checks",1,1],
+      "from": "Two 15-year-old participants",
+      "value": "Two children, ages 8 and 9, then one ninth grader and two eighth graders at a high school"
+    },
+    {
+      "path": ["caseStudyData","education","engineering","checks",1,2],
+      "from": "Body assembly took about 45 minutes; a later school test added about 30 minutes for guided stringing.",
+      "value": "The first build took about 10 minutes with the neck fitted beforehand. The second took about 45 minutes with students fitting the neck. Guided stringing took about 30 more minutes."
+    },
+    {
+      "path": ["caseStudyData","education","engineering","checks",2,2],
+      "from": "Wiring and setup guidance needed clarification; older students found the challenge appropriate.",
+      "value": "The first build was too short. Parents were concerned about wiring. The second group enjoyed the extra steps but struggled with setup."
+    },
+    {
+      "path": ["caseStudyData","education","summary",1,1],
+      "from": "$100 target price; two 15-year-olds assembled the body in about 45 minutes.",
+      "value": "$100 target price; one ninth grader and two eighth graders assembled the second kit in about 45 minutes."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",0,"paragraphs",1],
+      "from": "The intended students are in middle and high school. Sound, durability, engineering learning, and classroom feasibility shape the assembly experience.",
+      "value": "The second version was designed for junior high students. Sound, durability, engineering learning, and classroom feasibility shape the assembly experience."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",2,"paragraphs",0],
+      "from": "Two 15-year-olds assembled the body in about 45 minutes and found the challenge appropriate. A later school test required roughly 30 more minutes for guided stringing.",
+      "value": "Two children, ages 8 and 9, finished the first kit in about 10 minutes. All of the tests took place with the parents' consent. The neck was already fitted, and the children were bored. We added assembly steps, labeled bags and written instructions."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",2,"paragraphs",1],
+      "from": "Two 8-year-olds enjoyed customization but wanted clearer tool and setup guidance and found some wiring intimidating. Body assembly time alone therefore does not describe the full classroom activity.",
+      "value": "At a high school, one ninth grader and two eighth graders fitted the neck themselves and finished the second build in about 45 minutes. Guided stringing took about 30 more minutes. Difficulty adjusting the neck and string height led us to preadjust the hardware."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",2,"detailParagraphs",0],
+      "from": "Two 8-year-olds enjoyed customization but found some wiring intimidating and wanted clearer tool and setup guidance. Two 15-year-olds found the challenge appropriate and assembled the body in about 45 minutes.",
+      "value": "Two children, ages 8 and 9, finished the first kit in about 10 minutes with the neck already fitted. One ninth grader and two eighth graders at a high school found the challenge appropriate and assembled the second kit, including the neck, in about 45 minutes."
+    },
+    {
+      "path": ["caseStudyData","education","chapters",2,"detailParagraphs",1],
+      "from": "A later school test needed approximately 30 additional minutes for guided stringing. Separating body assembly from final setup gives a more useful classroom-time estimate than treating the first 45 minutes as the complete experience.",
+      "value": "Guided stringing took about 30 more minutes. Separating body assembly from final setup gives a more useful classroom-time estimate than treating the first 45 minutes as the complete experience."
+    },
+    {
+      "path": ["projectData","education","summary"],
+      "from": "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience.",
+      "value": "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two children, ages 8 and 9, finished the first kit in about 10 minutes. One ninth grader and two eighth graders built the second kit in about 45 minutes. Feedback shifted the product toward an age-appropriate STEAM build experience."
+    },
+    {
+      "path": ["projectData","education","highlights",2],
+      "from": "The team tested with younger students, 8th/9th graders, parents, teachers, and community educators.",
+      "value": "The team ran two assembly trials and interviewed parents, teachers and community educators."
+    },
+    {
+      "path": ["projectData","education","highlights",3],
+      "from": "Older students assembled the kit in about 45 minutes and remained engaged.",
+      "value": "The second group fitted the neck themselves and remained engaged."
+    },
+    {
+      "path": ["projectData","education","details",2,"points",1],
+      "from": "Two 8-year-olds liked customization but found some wiring intimidating and wanted clearer tool and setup guidance.",
+      "value": "Two children, ages 8 and 9, finished in about 10 minutes with the neck already fitted. They were bored, and parents were concerned about the wiring."
+    },
+    {
+      "path": ["projectData","education","details",2,"points",2],
+      "from": "Two 15-year-old high schoolers found the challenge appropriate and assembled the kit in roughly 45 minutes.",
+      "value": "At a high school, one ninth grader and two eighth graders assembled the second kit in about 45 minutes, including fitting the neck. Guided stringing took about 30 more minutes."
+    },
+    {
+      "path": ["caseStudySupplements","education","sections",3,"items",0,"value"],
+      "from": "A later school test reported approximately 30 additional minutes to string the guitar with guidance, after body assembly.",
+      "value": "Guided stringing took about 30 more minutes."
+    },
+    {
+      "path": ["caseStudySupplements","education","sections",4],
+      "value": {
+        "id": "education-build",
+        "title": "How the kit works",
+        "items": [
+          {
+            "id": "education-kit",
+            "label": "An electric guitar kit",
+            "value": "I designed and made this kit as part of a team. Students build a playable guitar."
+          },
+          {
+            "id": "education-bags",
+            "label": "A bag for each step",
+            "value": "Numbers mark the two pickup assemblies. Letters A through E mark the mounting steps."
+          },
+          {
+            "id": "education-pickups",
+            "label": "Spring mounts",
+            "value": "Mount the neck pickup to the clear pickguard, then the bridge pickup to the bridge."
+          },
+          {
+            "id": "education-plates",
+            "label": "Two assemblies",
+            "value": "Seat the pickguard and tuck in the leads. Start every bridge screw before tightening them."
+          },
+          {
+            "id": "education-controls",
+            "label": "No soldering",
+            "value": "Fit the control panel, secure the jack with its nut and plug in the color-coded leads."
+          },
+          {
+            "id": "education-neck",
+            "label": "From body to strings",
+            "value": "Secure the printed cover. In the second kit, students fit the neck themselves."
+          },
+          {
+            "id": "education-signal",
+            "label": "From string to jack",
+            "value": "The switch selects the pickups. An RC low-pass filter softens high frequencies as the tone knob turns."
+          },
+          {
+            "id": "education-trials",
+            "label": "More to build",
+            "value": "The first kit came with the neck fitted. Adding steps and written instructions kept students engaged."
+          },
+          {
+            "id": "education-print",
+            "label": "A printed body",
+            "value": "We 3D printed the PLA body and gray circuit cover. Copper lines the pickup pockets."
+          },
+          {
+            "id": "education-laser",
+            "label": "A clear pickguard",
+            "value": "We laser cut the acrylic pickguard. It carries the neck pickup, controls and output jack."
+          },
+          {
+            "id": "education-adjust",
+            "label": "Ready to play",
+            "value": "After students struggled with setup, we adjusted the neck, bridge and pickups before packing."
+          }
+        ]
+      },
+      "add": true
+    }
+  ]
+}

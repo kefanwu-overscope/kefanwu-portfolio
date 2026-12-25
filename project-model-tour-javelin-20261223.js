@@ -45,10 +45,10 @@ const FRONT = [...NOSE, ...BAY, ...COVER, ...COVER_SCREWS, ...BOARDS, ...CAMERA,
 const BARE = [...FRONT, ...REAR, ...wing(), ...tubes(), ...controllers(), ...motor(), ...leads()];
 export const AIRCRAFT = Object.freeze([...BARE, ...propeller()]);
 export const BENCH = Object.freeze(['stand', ...STRAP, 'jig', 'jig_tube']);
-// The one quarter the tube beat works on, and the one propeller of the screening.
+// The one wing quarter the tube beat works on.
 // What a pale copy of the whole aircraft is drawn from: its outside only.
 const OUTSIDE = ['nose', 'cover', 'tail', ...PITOT, 'antenna_head', ...of(['wing', 'motor_base', 'stator', 'bell', 'bell_face', 'propeller', 'nut'])];
-const ONE = ['bottom_left'], SOLO = ['propeller_top_left'];
+const ONE = ['bottom_left'];
 
 // ---- The strap while it is closed ----
 // The way the webbing lies, once closed: up from the ring on the port side, down under the saddle, up on starboard and over the top to the ring
@@ -146,7 +146,7 @@ const GROUND = { color: '#ffffff', basic: true, transparent: true, vertexColors:
 export const CANDIDATES = Object.freeze(SHOWN_PROPS.map(([d, p]) => `candidate_${d}x${p}`));
 function candidateMesh([d, p]) { const made = propellerMesh(d, p); return { position: Float32Array.from(made.p.flat().map((v) => v * MM)), index: Uint32Array.from(made.t.flat()) }; }
 const PROCEDURAL = Object.freeze([
-  ...CANDIDATES.map((name, k) => ({ name, group: name, build: () => candidateMesh(SHOWN_PROPS[k]), material: { like: SOLO[0] } })),
+  ...CANDIDATES.map((name, k) => ({ name, group: name, build: () => candidateMesh(SHOWN_PROPS[k]), material: { like: 'propeller_top_left' } })),
   STRAP_PART,
   { name: 'wing_slice', group: 'wing_slice', build: sliceMesh, material: { color: '#ffffff', vertexColors: true, roughness: 0.62, side: 'double' } },
   { name: 'stand_shadow', group: 'stand_shadow', shadow: false, renderOrder: -2, build: () => shadowMesh([-34, 107, -77, 77], { open: [-14, 88, -50, 50] }), material: GROUND },
@@ -155,16 +155,15 @@ const PROCEDURAL = Object.freeze([
 const OWN = new Set(PROCEDURAL.map(({ name }) => name));
 
 // ---- The rig ----
-// What is on the page: 0 the aircraft; 1 one propeller; 2 the bare nose section; 3 the jig, one wing quarter and its tubes; 1.5 and 2.5 both, while
-// one hands over to the next.
-const set = (...lists) => new Set(lists.flat()), SHOWN = { 1: set(SOLO), 1.5: set(SOLO, NOSE), 2: set(NOSE), 2.5: set(NOSE, 'jig', 'jig_tube'), 3: set('jig', 'jig_tube', wing(ONE), tubes(ONE)) };
+// 0: aircraft; 2: nose (hidden until the comparison ends); 2.5: nose and jig; 3: jig and wing quarter.
+const set = (...lists) => new Set(lists.flat()), SHOWN = { 2: set(NOSE), 2.5: set(NOSE, 'jig', 'jig_tube'), 3: set('jig', 'jig_tube', wing(ONE), tubes(ONE)) };
 const IS = { propeller: set(propeller()), leads: set(leads()), shades: set(SHADES), strap: set(STRAP), motor: set(motor()) };
 // The body turns about its own middle.
 export const CENTRE = at(-7, 0, 0);
 export const attitude = ({ pitch = 0, yaw = 0, roll = 0 }) => times(times(about([0, 0, 1], yaw), about([0, 1, 0], pitch)), about([1, 0, 0], roll));
 const AWAY = Object.freeze({ position: [0, 0, 0], quaternion: [0, 0, 0, 1], visible: false });
 const CHANNELS = Object.freeze(['shown', 'pitch', 'yaw', 'roll', 'spin', 'top', 'right', 'pair', 'screws', 'cover', 'nose', 'tail_screws', 'tail', 'quarters', 'packs', 'nuts', 'propellers', 'props', 'motor_screws', 'motors', 'leads', 'tubes', 'shades',
-  'stand', 'strap', 'tied', 'ground', 'jig', 'feed', 'slice', 'face', 'push_top_left', 'push_bottom_left', 'push_bottom_right', 'push_top_right', 'forward', 'candidates']);
+  'stand', 'strap', 'tied', 'ground', 'jig', 'feed', 'slice', 'face', 'push_top_left', 'push_bottom_left', 'push_bottom_right', 'push_top_right', 'candidates']);
 // Rotors: the shared turn, and what the faster pair turns beyond it. Neighbours turn opposite ways.
 export const PAIRS = Object.freeze({ top: ['top_left', 'top_right'], right: ['top_right', 'bottom_right'], pair: ['top_left', 'bottom_right'] });
 export const spinOf = (c, q) => TURNS[q] * ((c.spin || 0) + Object.keys(PAIRS).reduce((sum, name) => sum + (PAIRS[name].includes(q) ? c[name] || 0 : 0), 0));
@@ -179,7 +178,7 @@ export const RIG = Object.freeze({
   // shown: see SHOWN; pitch, yaw, roll: the whole aircraft about its own middle, degrees (nose up, nose to port, starboard side down... each about its axis);
   // spin, top, right, pair: rotors (spinOf); props: 1 while the propellers and their nuts are on the page; leads, shades: 1 shown; stand: 1 away, 0 under the
   // body; strap: 0 open to 1 laid round; tied: 1 the finished strap, with its ring and stitching; ground: the stand's shadow;
-  // slice, face: the wing slice out of the wing, and turned to the reader; push_*: the thrust arrows; forward: the one propeller set forward and aside; candidates: the row of propellers, 0 away, turned to its rest at 1.
+  // slice, face: the wing slice out of the wing, and turned to the reader; push_*: the thrust arrows; candidates: the row of propellers, 0 away, turned to its rest at 1.
   // (the parts' shaders, and those of their fading copies, compiled between the first frames: the first part to fade, the aircraft round the one wing,
   // held the picture for 0.7 s)
   deferParts: true, precompile: true,
@@ -204,16 +203,29 @@ export const RIG = Object.freeze({
     if (IS.shades.has(name) && !((c.shades ?? 1) > 0)) return AWAY;
     const next = state.rig.pose(name, pose.own); if (!next || !next.visible) return AWAY;
     if (name === 'jig' || name === 'jig_tube') return { ...next, position: add(next.position, mm(JIG_BY, 0, 0)) };
-    if (shown && name === SOLO[0]) return { ...next, position: add(next.position, mm(-60 * (c.forward || 0), 0, 0)) };
     if (pose.level || name === 'stand' || IS.strap.has(name)) return next;
     return { position: add(turned(pose.body, less(next.position, CENTRE)), CENTRE), quaternion: times(pose.body, next.quaternion), visible: true };
   },
   carry(state, pose, group, point, name) {
     if (OWN.has(name) || OWN.has(group)) { const own = ownPart(name || group, pose.channels), rest = ownPart(name || group, REST_OWN); return add(turned(times(own.quaternion, back(rest.quaternion)), less(point, rest.position)), own.position); }
     const node = state.rig.nodes.get(name) ? name : state.first.get(group); if (!node) return point;
-    const rest = state.rig.nodes.get(node), next = RIG.transform(state, { ...pose, channels: { ...pose.channels, shown: 0, props: 1, leads: 1, shades: 1 } }, { name: node });
-    const now = next.visible ? next : { position: rest.position, quaternion: rest.quaternion };
-    return add(turned(times(now.quaternion, back(rest.quaternion)), less(point, rest.position)), now.position);
+    // Camera fits and label placement carry hundreds of points per node. The
+    // forced-visible transform is the same for all of them within this pose.
+    const cache = pose.carryTransforms ??= new Map();
+    let move = cache.get(node);
+    if (!move) {
+      const rest = state.rig.nodes.get(node);
+      const next = RIG.transform(state, { ...pose, channels: { ...pose.channels, shown: 0, props: 1, leads: 1, shades: 1 } }, { name: node });
+      const now = next.visible ? next : rest;
+      move = { from: rest.position, rotation: times(now.quaternion, back(rest.quaternion)), to: now.position };
+      cache.set(node, move);
+    }
+    // Apply turned(rotation, point - from) + to without the two temporary
+    // vectors and per-point array callbacks in this inner loop.
+    const { from, rotation: q, to } = move;
+    const a = point[0] - from[0], b = point[1] - from[1], c = point[2] - from[2];
+    const tx = 2 * (q[1] * c - q[2] * b), ty = 2 * (q[2] * a - q[0] * c), tz = 2 * (q[0] * b - q[1] * a);
+    return [a + q[3] * tx + q[1] * tz - q[2] * ty + to[0], b + q[3] * ty + q[2] * tx - q[0] * tz + to[1], c + q[3] * tz + q[0] * ty - q[1] * tx + to[2]];
   },
   points: {}, placed: true,
   unframed: Object.freeze([...OWN]),
@@ -251,7 +263,6 @@ const JOIN = Object.freeze({
   rotors: { ...view(-40, 13), fit: AIRCRAFT, at: [0.1], margin: 1.16, lens: 14 },
   shape: { ...SHAPE_VIEW, fit: AIRCRAFT, at: [0.1], margin: 1.04, lens: 16 },
   open: { ...view(-74, 52), fit: AIRCRAFT, at: [0.1], margin: 1.04, lens: 16 },
-  one: { ...view(-30, 10), aim: at(19, -91, 91), span: mm(210, 170), phoneSpan: mm(170, 190), lens: 16 },
   nose: { ...view(-62, 22), aim: at(-62, 0, -6), span: mm(330, 170), phoneSpan: mm(330, 260), lens: 18 },
   jig: { ...view(-52, 26), aim: at(-50, -40, -104), span: mm(300, 130), phoneSpan: mm(230, 170), lens: 18 },
   quarter: { ...view(-62, 24), aim: at(92, -104, -104), span: mm(230, 178), phoneSpan: mm(190, 190), lens: 18 },
@@ -356,23 +367,23 @@ const SHAPE = {
 
 // The look inside, in two stops: the cover up and what sits in the front bay; then the rear, where the skins turn see-through: a speed controller in each
 // wing root, and the video transmitter and its antenna in the tail. What would stand before them steps out first, what lies in a skin before the skin
-// does; the front goes pale with it. Then the skins close again, the rear first, and the whole aircraft gives way to its one propeller.
+// does; the front goes pale with it. Then the skins close again, the rear first, and the whole aircraft gives way to the comparison row.
 const ROOTS = { ...view(-58, 46), aim: at(143, 0, -2), span: mm(262, 136), phoneSpan: mm(256, 196), lens: 16 };
 const SKINS = ['tail', ...of(['wing'])], IN_SKINS = ['tail_inside', 'tail_deep', ...of(['wing_inside', 'wing_joints']), ...tubes()];
 const ROUND_ROOTS = [...motor(), ...propeller(), ...of(['lead_sleeve', 'cable_tie']), 'leads_top_left', 'esc_leads_top_left', ...TAIL_SCREWS];
-const IN_FRONT = FRONT.filter((name) => ![...NOSE, ...COVER, ...COVER_SCREWS, ...PITOT, ...CAMERA, ...SHADES].includes(name)), LAST = ['washer_top_left', 'nut_top_left'];
+const IN_FRONT = FRONT.filter((name) => ![...NOSE, ...COVER, ...COVER_SCREWS, ...PITOT, ...CAMERA, ...SHADES].includes(name));
 const INSIDE = {
   id: 'inside', eyebrow: 'Inside',
   title: text('Avionics and electronics', `${DATA}.details[3].title`),
   line: text('Structure, RF transmission, heat separation, pitot exposure, and access share a compact printed airframe.', `${PAGE}.engineering.constraints[1]`),
   phoneLine: text('Structure, RF transmission, heat separation, pitot exposure, and access', `${PAGE}.engineering.constraints[1]`),
   leader: null, duration: 14.5, travel: [0, 0.001], caption: [0.9, 13.1], hold: 6.0,
-  camera: { ...JOIN.open, path: [{ t: 0.001, ...JOIN.open }, { t: 6.8, ...view(-69, 55), fit: AIRCRAFT, at: [0.1], margin: 1.04, lens: 16 }, { t: 8.3, ...ROOTS }, { t: 11.1, ...ROOTS, ...view(-55, 48) }, { t: 12.6, hold: 0.3, ...view(-60, 40), fit: AIRCRAFT, at: [0.1], margin: 1.04, lens: 16 }, { t: 14.5, ...JOIN.one }] },
+  camera: { ...JOIN.open, path: [{ t: 0.001, ...JOIN.open }, { t: 6.8, ...view(-69, 55), fit: AIRCRAFT, at: [0.1], margin: 1.04, lens: 16 }, { t: 8.3, ...ROOTS }, { t: 11.1, ...ROOTS, ...view(-55, 48) }, { t: 12.6, ...view(-60, 40), fit: AIRCRAFT, at: [0.1], margin: 1.04, lens: 16 }, { t: 14.5, ...view(-43, 24), fit: AIRCRAFT, at: [0.1], margin: 1.08, lens: 16 }] },
   light: light(14.5, SHOP), pose: [], lines: [],
   clear: [{ parts: PACKS, out: [-0.2, -0.1], in: [1.5, 2.1] }, { parts: ONBOARD.folded, out: [4.0, 4.3], in: [14.6, 14.7] }, { parts: ONBOARD.joined, out: [-0.2, -0.1], in: [4.35, 4.85] }, { parts: [...COVER, ...COVER_SCREWS], out: [1.0, 1.8], in: [12.0, 12.6] },
     { parts: IN_FRONT, out: [6.7, 7.2], in: [12.55, 12.7] }, { parts: IN_SKINS, out: [6.7, 7.0], in: [11.9, 12.1] }, { parts: ROUND_ROOTS, out: [6.7, 7.2], in: [11.6, 12.2] }, { parts: SKINS, out: [6.9, 7.6], in: [11.2, 11.9], floor: 0.16 },
     { parts: ['nose_inside', ...PITOT, ...CAMERA, ...SHADES], out: [6.8, 7.4], in: [12.0, 12.6] }, { parts: ['nose'], out: [6.9, 7.6], in: [12.0, 12.6], floor: 0.16 },
-    { parts: LAST, out: [12.75, 13.3], in: [14.6, 14.7] }, { parts: AIRCRAFT.filter((name) => ![...SOLO, ...LAST].includes(name)), out: [12.75, 13.3], in: [14.6, 14.7], paper: true }],
+    { parts: AIRCRAFT, out: [14.1, 14.5], in: [14.6, 14.7], paper: true }],
   overlays: [{ kind: 'edge', foot: true, draw: [7.0, 7.6], out: [12.0, 12.5] }, { kind: 'parts', inTurn: true, draw: [4.1, 5.5], out: [6.4, 6.7], items: [
     { label: text('Flight Controller', `${MORE}.bom.rows[11].note`), part: 'flight_controller', point: at(-128.3, 9.4, -3.3), stand: mm(23, -77), phoneStand: mm(0, -112), phone: true },
     { label: text('GPS Module', `${MORE}.bom.rows[6].note`), part: 'gnss_patch', point: at(-161.2, 0.3, 19.1), stand: mm(-51, 44), phoneStand: mm(2, 75), phone: true },
@@ -400,7 +411,6 @@ function candidatePart(name, c) {
 }
 const ROW_LEFT = -GUTTER / 2, ROW_DOWN = HIGH / 2 - HEADROOM - REACH; // (where the whole comparison's middle is from the row's own, mm)
 const FALLS = (() => { let next = 5.55; return SHOWN_PROPS.map((row) => (fails(row) === 'speed' ? [3.5, 4.1] : fails(row) === 'mach' ? [next, (next += 0.4) + 0.2] : null)); })();
-const ROW_GONE = (k) => (FALLS[k] ? [8.0, 8.5] : [8.45, 8.95]);
 const COMPARE = { ...ROW_VIEW, aim: onRow(ROW_LEFT, -ROW_DOWN), span: mm(GUTTER + SHOWN_PROPS.length * APART, HIGH), phoneSpan: mm(SHOWN_PROPS.length * APART, 2 * REACH + 8), phoneShift: mm(-ROW_LEFT, ROW_DOWN), margin: 1, lens: 16 };
 const PROPELLERS = {
   id: 'propellers', eyebrow: 'Propellers',
@@ -408,10 +418,12 @@ const PROPELLERS = {
   line: text('MATLAB screening of 10 candidates for RPM, pitch speed, and tip Mach', `${PAGE}.engineering.checks[1][1]`),
   evidence: text('Calculated selection', `${PAGE}.engineering.checks[1][3]`),
   leader: null, duration: 10, travel: [0, 0.001], caption: [0.9, 9.2], hold: 7.4,
-  camera: { ...COMPARE, panel: 'compare', path: [{ t: 0.001, ...JOIN.one, panel: null }, { t: 1.4, hold: 7.0, ...COMPARE }, { t: 9.55, ...JOIN.nose, panel: null }, { t: 10, ...JOIN.nose, panel: null }] },
+  camera: { ...COMPARE, panel: 'compare', path: [{ t: 0.001, hold: 8.899, ...COMPARE }, { t: 8.901, ...JOIN.nose, panel: null }, { t: 10, ...JOIN.nose, panel: null }] },
   light: light(10, SHOP), pose: [], lines: [],
-  clear: [{ parts: SOLO, out: [0.1, 0.6], in: [10.5, 10.6], paper: true }, { parts: NOSE, out: [-0.2, -0.1], in: [8.95, 9.45], paper: true },
-    ...CANDIDATES.flatMap((name, k) => [{ parts: [name], out: [-0.2, -0.1], in: [0.65 + 0.11 * k, 1.15 + 0.11 * k], paper: true }, ...(FALLS[k] ? [{ parts: [name], out: FALLS[k], floor: 0.3, paper: true }] : []), { parts: [name], out: ROW_GONE(k), in: [10.5, 10.6], paper: true }])],
+  clear: [{ parts: NOSE, out: [-0.2, -0.1], in: [8.901, 9.35], paper: true },
+    { parts: CANDIDATES, out: [-0.2, -0.1], in: [0, 0.42], paper: true },
+    ...CANDIDATES.flatMap((name, k) => FALLS[k] ? [{ parts: [name], out: FALLS[k], floor: 0.3, paper: true }] : []),
+    { parts: CANDIDATES, out: [8.42, 8.9], paper: true }],
   overlays: [{ kind: 'compare', label: text('Propeller selection', `${DATA}.details[5].title`), tags: [text('Calculated', null), text('8S, 10% slip assumed', null)],
     say: text('Prop_Analysis.mlx screens 10 candidate propellers using estimated motor RPM, geometric pitch speed with 10% assumed slip, RPM limits and helical tip Mach.', `${MORE}.sections[2].items[1].value`),
     candidates: SHOWN_PROPS, sizes: SHOWN_PROPS.map((row) => text(sizeText(row), null)), measures: text('Diameter × pitch', null), plane: onRow, fits: text('Fits both', null), fitsAt: [6.75, 7.15], falls: FALLS,
@@ -419,7 +431,7 @@ const PROPELLERS = {
       { of: 'speed', label: text('Pitch speed', null), unit: text('km/h', null), short: text('Pitch speed, km/h', null), limit: text('Goal 300 km/h', null), why: text('Too slow', null), at: GOAL_SPEED, from: 235, to: 345, rise: [2.0, 3.4] },
       { of: 'mach', label: text('Tip Mach', null), unit: text('at 300 km/h', null), short: text('Tip Mach at 300 km/h', null), limit: text('Limit 0.80', null), why: text('Tip too fast', null), at: MACH_LIMIT, from: 0.74, to: 0.98, digits: 2, rise: [4.3, 5.5] },
     ], draw: [1.0, 1.6], out: [7.9, 8.4] }],
-  channels: channels(10, { shown: [[0, 1], ...step(8.7, 1, 1.5)], props: [[0, 1]], candidates: [[0, 0], ...step(0.62, 0, 0.001), [2.6, 1], [9.2, 1], ...step(9.3, 1, 0)] }),
+  channels: channels(10, { shown: [[0, 2]], props: [[0, 0]], candidates: [[0, 0], [2.6, 1], [9.2, 1], ...step(9.3, 1, 0)] }),
 };
 
 const PRINTED = {

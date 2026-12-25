@@ -1,0 +1,47 @@
+{
+  "assets": {
+    "poster.webp": {
+      "bytes": 91850,
+      "sha256": "abe41abbdf04d4dfa1bc0edcacd378a0beeeb5e833574dcfd30cce59703656e8",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "webp",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ],
+      "format": {}
+    },
+    "practice.mp4": {
+      "bytes": 2707269,
+      "sha256": "a99757ce0e12e55aa68e4accb87a9fcdb391e67ab2b8f6d0ac4fa65df7a7c1b4",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "24.633008",
+          "nb_frames": "739"
+        }
+      ],
+      "format": {
+        "duration": "24.633008"
+      },
+      "faststart": true
+    }
+  },
+  "vp9CandidateBytes": 9127881,
+  "vp9Retained": false,
+  "vp9MinimumSavingsPercent": 15,
+  "posterSourceSeconds": 7.75
+}

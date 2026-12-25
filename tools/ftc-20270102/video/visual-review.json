@@ -1,0 +1,24 @@
+{
+  "sourceReview": {
+    "framesInspected": 739,
+    "coverage": "Every native source frame, individually at 1280 by 720.",
+    "result": "Six cone releases confirmed. No people or personal names found. No privacy crop or cut required."
+  },
+  "encodedReview": {
+    "sampleSeconds": [5, 8.6, 12.2, 15.8, 19.4, 23],
+    "sampleResolution": [1280, 720],
+    "result": "Each of the six releases remains visually legible in the published H.264. The robot, grippers, cone and pole are distinguishable. Original camera and mechanism motion blur remains during fast movement. No new visual issue found."
+  },
+  "posterReview": {
+    "resolution": [1280, 720],
+    "result": "The same approved robot and field are visible, with a raised cone and extended lift. No people or personal names found."
+  },
+  "browserCaptureReview": {
+    "captures": ["desktop.png", "mobile.png"],
+    "result": "Video preserves its full frame. Play/Pause control and exact caption are readable, with no clipping or horizontal overflow. Desktop keyboard focus is visibly outlined."
+  },
+  "browserChecksPassed": 19,
+  "browserPageErrors": 0,
+  "mediaLoadHeightChangePixels": 0,
+  "unresolvedIssues": []
+}

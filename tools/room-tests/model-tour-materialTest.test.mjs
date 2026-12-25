@@ -25,6 +25,37 @@ test('Two chapters, 75 to 96.5 seconds; every caption stands long enough; nothin
   for (const beat of timeline.beats) { const [a, b] = beat.caption, words = `${beat.title.text} ${beat.line.text}`.split(/\s+/).length; assert(b - a >= Math.max(4.3, 0.18 * words) - 1e-9, `${beat.id}: ${(b - a).toFixed(2)} s for ${words} words`); assert(beat.holdTime > a + 0.6 && beat.holdTime < b - 0.2, beat.id); }
   assert.deepEqual(tourConflicts(timeline), []);
 });
+test('Bamboo is a closed outward skin up to the load drop; only the lower fibres open first', () => {
+  const rig = RIG.prepare({ project: 'materialTest', source: { gaugeMm: 100 }, nodes: [] });
+  const rods = RIG.procedural.filter(p => p.name.startsWith('mt-rod-'));
+  const sample = t => {
+    const pose = RIG.pose(rig, { channels: channelsAt(t) });
+    return rods.filter(p => RIG.transform(rig, pose, p).visible).map(p => {
+      const xyz = p.positions(pose, new Float32Array(p.vertices * 3)), faces = p.index();
+      const points = Array.from({ length: p.vertices }, (_, i) => [...xyz.subarray(3 * i, 3 * i + 3)]);
+      const edges = new Map();
+      let volume = 0;
+      for (let i = 0; i < faces.length; i += 3) {
+        const [a,b,c] = [points[faces[i]], points[faces[i+1]], points[faces[i+2]]];
+        volume += a[0]*(b[1]*c[2]-b[2]*c[1]) + a[1]*(b[2]*c[0]-b[0]*c[2]) + a[2]*(b[0]*c[1]-b[1]*c[0]);
+        for (const [u,v] of [[a,b],[b,c],[c,a]]) {
+          const edge = u + ':' + v;
+          assert(!edges.has(edge), 'no duplicate directed edge');
+          edges.set(edge, v + ':' + u);
+        }
+      }
+      assert(volume > 0 && [...edges.values()].every(e => edges.has(e)), p.name);
+      return xyz;
+    });
+  };
+  const whole = sample(beatOf('failure').start + 2.25);
+  assert.equal(whole.length, 1);
+  assert.equal(sample(beatOf('failure').start + 3.25).length, 2);
+  const shape = rodAt(4.9);
+  assert(rodPoint(shape, 0, -2.965, 0, 1)[0] > 0);
+  assert.equal(rodPoint(shape, 0, 2.965, 0, 1)[0], 0);
+  assert.deepEqual(sample(beatOf('failure').start + 2.25), whole);
+});
 test('The page registers the same tour, with its covers, its drawing and the older model for the pinned story', () => {
   const renderer = read('case-study.js'), entry = Function(`return ${/materialTest: (\{ id: .*\}),?\r?\n/.exec(renderer)[1]}`)();
   assert.equal(entry.id, TOUR.id); assert.equal(entry.steps, TOUR.beats.length); assert.deepEqual(entry.footprint, { ...TOUR.footprint }); assert.deepEqual(entry.chapters, timeline.chapters.map(({ label, count }) => [label, count]));

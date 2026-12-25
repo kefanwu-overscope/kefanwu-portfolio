@@ -85,7 +85,7 @@ export function sideMove(name, stand) {
 // ---- the rig ----
 const CHAINS = { drive: DRIVE.links, steering: STEERING.links, oldSteering: OLD_STEERING.links };
 const chainSpec = (kind, part) => ({ name: `Running ${kind} chain, ${part}`, group: `run_${kind}`, body: { of: `Link: ${kind} chain, ${part}` }, material: { like: `Link: ${kind} chain, ${part}` }, instances: kind === 'drive' ? DRIVE.links : STEERING.links,
-  changed: (pose) => pose.chains[kind].key,
+  opening: true, changed: (pose) => pose.chains[kind].key,
   instancesAt(pose, out) {
     const { runs } = pose.chains[kind]; let n = 0;
     for (const { places, count, dx = 0 } of runs) { const list = places()[part === 'inner' ? 'inner' : 'outer'], first = part === 'inner' ? 0 : 1; for (let i = 0; i < list.length; i++) { if (2 * i + first >= count) break; out.set(list[i], 16 * n); out[16 * n + 12] += dx; n++; } }

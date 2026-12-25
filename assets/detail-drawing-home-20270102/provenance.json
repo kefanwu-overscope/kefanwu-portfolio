@@ -1,0 +1,29 @@
+{
+ "date": "2027-01-02",
+ "purpose": "Five registered drawing layers for the FTC tour arrival, rendered on the homepage cover.",
+ "projects": {
+  "ftc": {
+   "dir": "assets/detail-drawing-home-20270102/ftc.c7fbc65891/",
+   "steps": 5,
+   "model": "assets/studio-motion/ftc-20270102/manifest.ebb66323a3a7b120.json",
+   "cover": "assets/editorial/home-models-20270102/ftc-wide-1800.webp",
+   "why": "Frame, motors and belt drive, then the slide assemblies, intake and panels.",
+   "bytes": {
+    "900": 43274,
+    "1800": 63658
+   },
+   "files": {
+    "0-1800.webp": "13f89c2f89c4435965b166e38ef0a1a8bfcc7d8f676895920352fd8c437b4e82",
+    "0-900.webp": "760a580646aad5ab6fe32d473cf3c731c5783ad3bc81e6d44b378a4a4940e4bc",
+    "1-1800.webp": "a4021e12c9f0614c3b24cc556412a97f8daa7f93008afae85c349ae545c3ee10",
+    "1-900.webp": "f6efe8f0f6374935fd94986f98415c52828ee6e4867b67bb6d36339cb64cb95a",
+    "2-1800.webp": "af346aa0f492494e26636a900d3c16c27f3a4a38a21ef938529e3c9130470f89",
+    "2-900.webp": "88f50c2c35cbd32b36b4f8cf4c59b5736fc0ffd2a75c97cfe7d0dc3640921d3c",
+    "3-1800.webp": "dad5ec2d314ede0d5b44b5f5974e8a6ccfe6d83c84a01eef7e2eee7328719aa9",
+    "3-900.webp": "c0bbf5d268c69c3e31b37e697d6a5a37487f041e1a9be9346023e9b5b2dacabe",
+    "4-1800.webp": "a791a09d2a3367f58d80947b4da6197944c279051ae7a4cdb86cd5203c12d01a",
+    "4-900.webp": "010cd7cbf86fac97398d55648dec13a32c1780fda50db381e841354a47fb5693"
+   }
+  }
+ }
+}

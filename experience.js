@@ -27,7 +27,7 @@ import { AdaptiveQuality, GpuFrameTimer } from "./experience-quality.js?v=game-p
 import { createAdvancedRenderer } from "./experience-advanced.js?v=game-performance-20261009";
 import { createAdaptiveShadows } from "./experience-shadow-budget.js?v=advanced-render-20260930";
 import { buildDetailedPrinter, buildDetailedPegboardTools, refineWorkbenchInstruments } from "./experience-workbench-details.js?v=room-detail-20260926";
-import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=tours-20261229";
+import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=tours-20270102";
 import { addStudioRealism } from "./experience-realism.js?v=studio-realism-20260907";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -1248,7 +1248,7 @@ async function initScene(canvas) {
   loadCurrentExhibit(loader, scene, "education", {
     targetSize: .38, axis: "z", fit: [.24, .22, .40],
     pos: [-2.07, .781, -.10], markerCap: .98,
-    rotationOrder: "YXZ", rotX: -Math.PI / 2, rotY: Math.PI / 2,
+    rotationOrder: "YXZ", rotY: Math.PI / 2,
   });
   await yieldToBrowser();
   const studioRealism = addStudioRealism(scene, { cabinet: CAB, sideCabinet: CAB2 });

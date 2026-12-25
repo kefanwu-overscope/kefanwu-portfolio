@@ -75,6 +75,13 @@ test('Nothing jumps: from one picture to the next no part moves far, and a part 
   const step = 1 / 120; let before = placement(0), beat0 = timeline.beats[0], t0 = 0;
   for (let t = step; t <= timeline.duration; t += step) {
     const now = placement(t), beat = timeline.beats[beatIndexAt(timeline, t)];
+    const visible = now.filter(([name, part]) => part.visible && (part.opacity ?? 1) * cleared(beat, t, name) > 0.02);
+    const props = visible.filter(([name]) => /^(propeller_|candidate_)/.test(name));
+    assert(!(props.length === 1 && visible.length === 1), `lone blade at ${beat.id} ${t}`);
+    if (beat.id === 'propellers') {
+      assert(!props.some(([name]) => name.startsWith('propeller_')), 'no aircraft blade among the candidates');
+      assert(props.length === 0 || props.length === PROPS.shownOn(false).length, 'the row enters and leaves together');
+    }
     now.forEach(([name, place], i) => {
       const old = before[i][1], a = old.visible ? (old.opacity ?? 1) * cleared(beat0, t0, name) : 0, b = place.visible ? (place.opacity ?? 1) * cleared(beat, t, name) : 0;
       if (name === 'wing_slice' && channelsAt(t).slice < 0.05) return; // (it comes out of the inside of the wing)

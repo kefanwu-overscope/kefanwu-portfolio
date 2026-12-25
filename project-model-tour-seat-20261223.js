@@ -206,7 +206,7 @@ export const TOUR = Object.freeze({
   // Where the seat stands in its 3:2 cover (measured on assets/editorial/seat-mk7-20261224/seat-wide-1800.webp, pixels darker than 245).
   footprint: Object.freeze({ x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 }),
   chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: 5 }]),
-  field: FEA.field,
+  field: FEA.field, legendPicture: true,
   beats: Object.freeze([RESULT, PADS, SUPPORT, ANALYSIS, BELTS, CUTTING, BENDING, MOUNTING, STATUS]),
 });
 export default TOUR;

@@ -60,17 +60,38 @@ export function rodAt(travel) {
 // The rod's axis height over its place at rest, under the nose, for a fold (its arms stay on the rollers).
 const sink = (fold) => REACH * Math.tan(fold) - R * (1 / Math.cos(fold) - 1);
 // A point of the rod: s mm along it from the middle, (up, side) mm across it from its axis. half: which of its two halves it belongs to.
-export function rodPoint({ bow, fold, crack }, s, up, side, half) {
-  const r = ROD.radius, a = Math.abs(s), deep = r - 2 * r * (0.06 + 0.94 * crack); // (below this height the fibres have parted)
-  const joined = crack ? smooth((deep + 0.55 - up) / 0.9) : 0, long = mix(5, 0.35, joined), arm = fold * smooth(a / long);
-  // the upper side's line, from the middle out: turned by the fold beyond a short round
-  const bend = 2.6, n = 12; let x = 0, y = 0; const end = Math.min(a, bend); for (let i = 0; i < n; i++) { const t = fold * smooth((i + 0.5) / n * end / bend); x += Math.cos(t) * end / n; y += Math.sin(t) * end / n; } if (a > bend) { x += (a - bend) * Math.cos(fold); y += (a - bend) * Math.sin(fold); }
-  const elastic = a < REACH ? bow * (1 - 1.5 * a / REACH + 0.5 * (a / REACH) ** 3) : -1.5 * bow / REACH * (a - REACH), slope = a < REACH ? 1.5 * bow / REACH * (1 - (a / REACH) ** 2) : 1.5 * bow / REACH;
-  const turn = arm + slope * (joined ? 1 : smooth(a / 3)), h = r - up; // (h: under the upper side)
-  // the short round lies a little above the sharp corner the arms would meet in
-  const lift = fold ? bend * Math.sin(fold) - bendRise(fold, bend, n) - (bend * Math.cos(fold) - bendRun(fold, bend, n)) * Math.tan(fold) : 0;
-  const top = r / Math.cos(fold) - sink(fold) + lift - elastic;
-  return [(half || Math.sign(s) || 1) * (x + h * Math.sin(turn)), top + y - h * Math.cos(turn), side];
+export function rodPoint(shape, s, up, side, half) {
+  return rodProfile(shape)(s, up, side, half);
 }
-const bendRise = (fold, bend, n) => { let y = 0; for (let i = 0; i < n; i++) y += Math.sin(fold * smooth((i + 0.5) / n)) * bend / n; return y; };
-const bendRun = (fold, bend, n) => { let x = 0; for (let i = 0; i < n; i++) x += Math.cos(fold * smooth((i + 0.5) / n)) * bend / n; return x; };
+
+// The rounded hinge and its lift are common to the entire specimen. Integrate
+// the whole bend once per pose. Only points within 2.6 mm need a shorter arc.
+export function rodProfile({ bow, fold, crack }) {
+  const r = ROD.radius, bend = 2.6, n = 12, c = Math.cos(fold), d = Math.sin(fold);
+  let run = 0, rise = 0;
+  for (let i = 0; i < n; i++) {
+    const a = fold * smooth((i + 0.5) / n);
+    run += Math.cos(a) * bend / n; rise += Math.sin(a) * bend / n;
+  }
+  const lift = fold ? bend * d - rise - (bend * c - run) * Math.tan(fold) : 0;
+  const high = r / c - sink(fold) + lift;
+  return (s, up, side, half, out = []) => {
+    const a = Math.abs(s), joined = smooth((crack - (1 + up / r) / 2) * 5);
+    const long = mix(5, 0.35, joined), arm = fold * mix(smooth(a / long), 1, joined);
+    let x = run + (a - bend) * c, y = rise + (a - bend) * d;
+    if (a < bend) {
+      x = y = 0;
+      for (let i = 0; i < n; i++) {
+        const t = fold * smooth((i + 0.5) / n * a / bend);
+        x += Math.cos(t) * a / n; y += Math.sin(t) * a / n;
+      }
+    }
+    const elastic = a < REACH ? bow * (1 - 1.5 * a / REACH + 0.5 * (a / REACH) ** 3) : -1.5 * bow / REACH * (a - REACH);
+    const slope = a < REACH ? 1.5 * bow / REACH * (1 - (a / REACH) ** 2) : 1.5 * bow / REACH;
+    const turn = arm + slope * mix(smooth(a / 3), 1, joined), h = r - up;
+    out[0] = (half || Math.sign(s) || 1) * (x + h * Math.sin(turn));
+    out[1] = high - elastic + y - h * Math.cos(turn);
+    out[2] = side;
+    return out;
+  };
+}

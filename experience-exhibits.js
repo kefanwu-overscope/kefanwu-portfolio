@@ -259,40 +259,40 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.48869219055841207
   },
   "education": {
-    "url": "models/room-current/education.17269d7f34e3e0d4.glb.gz",
-    "bytes": 574571,
-    "triangles": 29940,
+    "url": "models/room-current/education.73369d95069a827c.glb.gz",
+    "bytes": 241274,
+    "triangles": 22662,
     "bounds": {
       "min": [
-        -1.399999976158142,
+        -1.21728515625,
         0,
-        -0.14648550748825073
+        -0.2421875
       ],
       "max": [
-        1.399999976158142,
-        1.6896294355392456,
-        0.14648550748825073
+        1.21728515625,
+        0.2044677734375,
+        0.2421875
       ]
     },
-    "frontYaw": -0.19739561827898963
+    "frontYaw": 0.5410520681182422
   },
   "ftc": {
-    "url": "models/room-current/ftc.bf4eb6a30cc29165.glb.gz",
-    "bytes": 491894,
-    "triangles": 40682,
+    "url": "models/room-current/ftc.47e2458305b9cbb8.glb.gz",
+    "bytes": 379210,
+    "triangles": 38668,
     "bounds": {
       "min": [
-        -0.843864381313324,
+        -1.3402099609375,
         0,
-        -1.222517728805542
+        -0.759765625
       ],
       "max": [
-        0.843864381313324,
-        2.799999952316284,
-        1.222517728805542
+        1.3402099609375,
+        1.794189453125,
+        0.759765625
       ]
     },
-    "frontYaw": -0.531723990299728
+    "frontYaw": -0.87
   }
 });
 // GENERATED CATALOG END

@@ -241,7 +241,7 @@
 .white-home .project-card[data-project="jacket"] { --zoom: 1.2; --cy: .445; }   /* it opens upwards */
 .white-home .project-card[data-project="carbonSeat"] { --zoom: 1.24; }
 .white-home .project-card[data-project="seat"] { --zoom: 1.18; }
-.white-home .project-card[data-project="ftc"] { --zoom: 1.36; }
+.white-home .project-card[data-project="ftc"] { --zoom: 1.39; }
 .white-home .project-card[data-project="materialTest"] { --zoom: 1.045; --cy: .5035; }
 .white-home .project-card .card-media { box-sizing: content-box; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under)); background: none; }
 .white-home .project-card .card-media > img,
@@ -642,8 +642,8 @@
   .white-home .project-card[data-project="lineFollower"] { --zoom: 1.18; --cx: 0.500; --cy: 0.470; }
   .white-home .project-card[data-project="pool"] { --zoom: 1.12; --cx: 0.500; --cy: 0.500; }
   .white-home .project-card[data-project="telecaster"] { --zoom: 1.12; --cx: 0.534; --cy: 0.487; }
-  .white-home .project-card[data-project="education"] { --zoom: 1.59; --cx: 0.500; --cy: 0.506; }
-  .white-home .project-card[data-project="ftc"] { --zoom: 1.91; --cx: 0.500; --cy: 0.515; }
+  .white-home .project-card[data-project="education"] { --zoom: 1.19; --cx: 0.500; --cy: 0.500; }
+  .white-home .project-card[data-project="ftc"] { --zoom: 1.97; --cx: 0.481; --cy: 0.482; }
 }
 @media (max-width: 370px) {
   .white-home .project-grid { --pic: max(102px, 35vw - 10px); }
