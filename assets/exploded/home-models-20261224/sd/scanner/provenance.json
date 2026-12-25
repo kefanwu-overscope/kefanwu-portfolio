@@ -1,0 +1,39 @@
+{
+  "project": "scanner",
+  "revision": "home-models-20261224",
+  "what": "The head scans: the gantry rises on its lead screws while the carriage crosses on its belt, and both come back to where they started.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/scanner/card.mjs",
+  "motionSha256": "530c298bcebc9629cc94e56393ccd3fdfc956d04f982fdc5e8efd84a2c5781c2",
+  "sourceManifest": "assets/studio-motion/scanner-20261223/manifest.2e67cf2ce1a9782d.json",
+  "sourceManifestSha256": "2e67cf2ce1a9782d5670c816f3c371f4cbcef1ca36ed785d06ae73f574460684",
+  "camera": {
+    "position": [
+      5.567635536193848,
+      5.679952621459957,
+      9.546423912048342
+    ],
+    "target": [
+      -0.009478569030761717,
+      0.8836350440979004,
+      0.06532859802246105
+    ],
+    "up": [
+      -0.20265238652933804,
+      0.9166490062782604,
+      -0.3445092299533372
+    ],
+    "zoom": 1,
+    "frameWidth": 4.807562788221989,
+    "frameAspect": 1.4988290398126465
+  },
+  "cover": "assets/editorial/scanner-20261223/scanner-wide-1800.webp?v=89f05f0d0042",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 3803016,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

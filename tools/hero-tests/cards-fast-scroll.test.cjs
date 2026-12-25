@@ -474,7 +474,7 @@ test("a fast scroll no longer loses a card's drawing", { skip: !chromium && "Pla
       // 844x390 (a phone held sideways): under 600 px tall the story is not pinned, so the stage scrolls away.
       const LANDSCAPE = { ...PHONE, viewport: { width: 844, height: 390 } };
       // steering: ?story=classic keeps the pinned story these checks are about (the default is the model tour).
-      for (const url of ["case-study.html?project=scanner", "project-3d.html?project=steering&story=classic"]) {
+      for (const url of ["case-study.html?project=scanner&story=classic", "project-3d.html?project=steering&story=classic"]) {
         const { ctx, page, errors, stage, cdp } = await openDetail(url, LANDSCAPE);
         for (let i = 0; i < 12 && (await page.evaluate(() => scrollY)) < stage.bottom + 60; i += 1) { await flick(cdp, 195, 3000, 8, 330); await sleep(100); }
         await settleScroll(page);
@@ -497,7 +497,7 @@ test("a fast scroll no longer loses a card's drawing", { skip: !chromium && "Pla
     });
 
     await sub(t, "detail pages: a drawing left mid-way goes back to pencil and draws again; a scroll into the story still finishes it", async () => {
-      for (const url of ["case-study.html?project=steering&story=classic", "project-3d.html?project=scanner"]) {
+      for (const url of ["case-study.html?project=steering&story=classic", "project-3d.html?project=scanner&story=classic"]) {
         // Toward the stage at reading pace until it starts, then a fast flick back up, away from it.
         const { ctx, page, errors, stage, cdp } = await openDetail(url, PHONE);
         for (let i = 0; i < 400 && (await arrivalState(page)).phase === "pencil"; i += 1) { await page.evaluate(() => scrollBy({ top: 8, behavior: "instant" })); await sleep(16); }

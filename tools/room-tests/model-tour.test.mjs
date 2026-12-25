@@ -563,7 +563,7 @@ test('The Design beats say and measure what the 2026-12-04 tour did: words, fiel
   assert.deepEqual(feaGeometry().far, FEA_ANCHORS.rackEndCentre);
 });
 
-test('Tours are opt-in per project (steering, vineRobot, aura, jacket, seat); ?story=classic keeps the pinned story; every changed runtime file is new or re-labelled', async () => {
+test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSeat, seat); ?story=classic keeps the pinned story; every changed runtime file is new or re-labelled', async () => {
   const source = await read('case-study.js');
   assert.match(source, /const tourKey = has\(TOUR_PROJECTS, key\) && new URLSearchParams\(location\.search\)\.get\('story'\) !== 'classic' \? key : null;/);
   assert.match(source, /const liveModel = studioMode \|\| key === 'steering' \|\| Boolean\(tourKey\);/, 'live where a tour runs, and for steering as before');
@@ -586,13 +586,13 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, seat); ?s
   }
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = await read(page);
-    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=tours-20261224">/, page);
+    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=home-20261224">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=tours-20261224/, page);
-    assert.match(html, /project-case-3d\.js\?v=tours-20261224/, page);
+    assert.match(html, /case-study\.js\?v=home-20261224/, page);
+    assert.match(html, /project-case-3d\.js\?v=home-20261224/, page);
   }
-  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261224">/);
-  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tours-20261224'\)/);
+  assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=home-20261224">/);
+  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=home-20261224'\)/);
   // The 2026-12-04 tour stays in the repository byte for byte (published, unreferenced): the oracle above.
   const css = await read('project-model-tour-20261221.css'), cssBefore = await read('project-model-tour-20261204.css'), cssPublished = await read('project-model-tour-20261216.css');
   // navigator-20261215: the rules the timeline replaced, named one by one: the numbered marks and their rows (wide, narrow,
@@ -616,7 +616,8 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, seat); ?s
   // (Except the three facts' rules: since fix2 B2 the facts are their own block after the first screen, tour-facts.test.mjs.)
   // (And since 2026-12-15, T8: the rack-travel label's two lines at 12.5 px, kept inside the stage.)
   for (const line of rules(cssBefore).filter((l) => !/\.case-tour-hero \.case-summary|\.tour-travel-(label|rate) \{/.test(l))) assert(css.includes(line) || replaced(line) || relabelled(line), `rule kept: ${line.slice(0, 80)}`);
-  for (const line of rules(cssPublished)) assert(css.includes(line) || replaced(line) || relabelled(line), `published rule kept: ${line.slice(0, 80)}`);
+  // (2026-12-24: the vine robot's tour has fourteen steps, not nine; the caption rules kept by that number follow it.)
+  for (const line of rules(cssPublished).map((l) => (/tour-caption/.test(l) ? l.replaceAll('data-tour-steps="9"', 'data-tour-steps="14"') : l))) assert(css.includes(line) || replaced(line) || relabelled(line), `published rule kept: ${line.slice(0, 80)}`);
   assert.equal(rules(cssPublished).filter(replaced).length, 28, 'the replaced rules, counted (two of them twice, in two media blocks)');
   assert.equal(rules(cssPublished).filter((line) => relabelled(line) && !css.includes(line)).length, 10, 'the relabelled rules, counted');
   assert.match(css, /\.tour-travel-label \{ font-size: 12\.5px; fill: #30383f; \}/); assert.match(css, /\.tour-travel-rate \{ font-size: 12\.5px; fill: #5c6670; \}/);
@@ -629,7 +630,8 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, seat); ?s
   // 2026-12-15: a tour in chapters (steering) has its chapter buttons and a wrapping control row on narrow stages.
   // navigator-20261215: the timeline (tour-nav, tour-track, tour-segment(s), tour-section(s), tour-tip; on narrow stages
   // tour-step, tour-current, tour-list), the caption at its fixed top and the near-black focus ring.
-  for (const line of added.filter((l) => !relabelled(l))) assert(/data-tour-steps="9"|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-wedge|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
+  // seven-tours-20261223: tour-reading, a quantity read under the picture, and what is said of it (brakeSim's overlay kind 'reading').
+  for (const line of added.filter((l) => !relabelled(l))) assert(/data-tour-steps="14"|tour-reading-(label|value|note)|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-wedge|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
   for (const beat of STEERING_TOUR.beats) for (const overlay of beat.overlays || []) assert(!['parts', 'loads', 'support'].includes(overlay.kind), `${beat.id}: steering has no ${overlay.kind} overlay`);
   assert.equal(STEERING_TOUR.motion, undefined, 'steering never waits for a motion (no tour-wait line)');
   assert.equal(STEERING_TOUR.sourceMotion, undefined, 'steering still fetches its source motion as before');

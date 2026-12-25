@@ -14,7 +14,7 @@ function sourceParts(object) {
   return batch.map(({ name, group, vertices }) => ({ name, group, materials, start, end: (start += vertices) }));
 }
 
-function collect(nodes, { steps: order, plain = [] }) {
+function collect(nodes, { steps: order, plain = [], bodies = [] }) {
   const point = new THREE.Vector3(), whole = new THREE.Box3(), parts = [], loose = [];
   const objects = [...new Set(nodes)].filter((object) => object.isMesh && object.visible && !object.userData.presentationHidden);
   for (const object of objects) whole.expandByObject(object);
@@ -40,7 +40,7 @@ function collect(nodes, { steps: order, plain = [] }) {
   const meshes = described.map(({ object, sources }) => {
     const ranges = [];
     for (const source of sources) {
-      const slot = slotOf(source.step), delay = slots[slot] + (source.step < 0 ? source.bucket * FALLBACK_MS / 3 : 0), id = `${object.uuid}:${slot}:${delay}:${source.plain}`;
+      const slot = slotOf(source.step), delay = slots[slot] + (source.step < 0 ? source.bucket * FALLBACK_MS / 3 : 0), body = bodies.findIndex((selectors) => matches(selectors, source)), id = `${body < 0 ? object.uuid : `body ${body}`}:${slot}:${delay}:${source.plain}`;
       let part = ids.get(id);
       if (!part) { part = { slot, delay, plain: source.plain, names: [] }; ids.set(id, part); parts.push(part); }
       if (part.names.length < 4) part.names.push(source.name);

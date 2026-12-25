@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-24",
+ "purpose": "Line layers for the front brake's \"drawn, then built\" arrival on the project pages where its tour runs (project-motion-arrival.js, TOUR_DRAWINGS): one transparent layer per step, registered on the tour's own frame-0 cover.",
+ "why": "The tour's model is the disc on its hub with its pads and caliper (assets/studio-motion/brake-front-20261223/). The pinned story, ?story=classic, keeps the bare disc, its cover and its drawing in assets/detail-drawing-20261027/.",
+ "model": {
+  "manifest": "assets/studio-motion/brake-front-20261223/manifest.a03860dc35a16b10.json",
+  "sha256": "a03860dc35a16b107c31e3eb4bbfa7d3d00a1d3ccbe5cfe6b57c278afdd5b7ee"
+ },
+ "cover": "assets/editorial/brake-front-20261223/brakeSim-wide-1800.webp",
+ "method": "The published drawing pipeline of 2026-10-27, unchanged: visible outlines and folds of the live model at frame 0, 3600 x 2400, box filtered to 1800 and 900 px, lossless WebP.",
+ "projects": {
+  "brakeSim": {
+   "dir": "assets/detail-drawing-20261224-brake/brakeSim.8daf817f98/",
+   "steps": 4,
+   "why": "From the disc outwards: disc, hub with its pins and clips, pads and pistons, caliper.",
+   "bytes": {
+    "900": 37290,
+    "1800": 58288
+   },
+   "registration": {
+    "meanAbs": 0.2573,
+    "p99": 3,
+    "max": 10
+   },
+   "files": {
+    "0-1800.webp": "cfd1f4bd841fcd6cb860d15ad7121531d3cbc5a0bef1ec23b6ff0d649c4dfc5f",
+    "0-900.webp": "dfcf17a65a6b1d3929d1c80fcfb5e94490530d8dfd2373865892317fb9e6141e",
+    "1-1800.webp": "2e173ae6f9717d7fd3a7ee0e5d39f93cec0d5b52de7466049076c8953b69dfc3",
+    "1-900.webp": "4106dc58eb07b317057ddfc296d134444c424357015c3e4b085b9ded1c4722eb",
+    "2-1800.webp": "de3749f98608f1cc96f0d99d2d8bd438426a22837820ba12fffc078f8ec62d2b",
+    "2-900.webp": "d2fd7b35284f119051cee1b1b4865af39195a0774f1032e6fd29befa15ae643e",
+    "3-1800.webp": "bb21bd8539b595538eead1a213c67562af98584752e221adcf80d281b9675885",
+    "3-900.webp": "3c7c7ce59a83fc8b093a1c88647e18cd0babfc250d9f66114f45729c84d4a79c"
+   }
+  }
+ }
+}

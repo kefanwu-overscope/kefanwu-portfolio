@@ -1,0 +1,51 @@
+{
+ "schema": "model-tour-heat-provenance-v1",
+ "date": "2026-12-24",
+ "asset": {
+  "file": "trace.js",
+  "bytes": 14280,
+  "sha256": "86227f89e96526f49af7666987408c3ce9af18fc00133e06432b390ee32aa410",
+  "format": "pairs: ms since the pair before, change since the pair before (temperatures in 0.1 °C, speed in 0.01 m/s for one lap); BRAKING: [from s, to s, kJ] in the lap",
+  "builder": "tools/model-tour/brake-tour/trace.py"
+ },
+ "source": {
+  "run": "the owner's own endurance thermal model (MATLAB), run with the design review's inputs, unchanged: 22 laps of 61.81 s, a step of about 9 ms, front brake",
+  "columns": "front rotor temperature; for one lap (every lap is driven alike) speed, braking power and brake on or off",
+  "model": "lumped: one temperature for the whole rotor (the model's pad, hub and caliper temperatures are not in the review and not published here)",
+  "notPublished": "the script and the full run are not in this repository",
+  "kind": "a simulation, not a measurement"
+ },
+ "checked": {
+  "shareOfTheRunIn350To450After3Laps_percent": {
+   "run": 90.75,
+   "thisFile": 90.77,
+   "page": 90.75
+  },
+  "lastLapRotor_C": {
+   "run": [
+    333.0,
+    453.1
+   ],
+   "thisFile": [
+    333.0,
+    453.1
+   ],
+   "publishedFigure": [
+    333.0,
+    453.1
+   ]
+  },
+  "againstThePublishedFigure": "the figure's own red curve (assets/brake-dr-20261005/slide32-image3.png, last lap, 707 columns of pixels) and the run: half of them within 0.3 °C, 95 in 100 within 0.9 °C; a pixel is 0.96 °C"
+ },
+ "thinning": {
+  "rule": "both ends and every one of a column's own peaks and troughs are points; between them as many as keep the straight lines this near to every sample of the run",
+  "furthestFromTheRun": {
+   "rotor_C": 0.24,
+   "speed_m_s": 0.035
+  },
+  "points": {
+   "rotor": 1747,
+   "speedOneLap": 131
+  }
+ }
+}

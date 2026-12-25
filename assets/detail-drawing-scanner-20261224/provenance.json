@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-24",
+ "purpose": "Line layers for the LiDAR scanner's \"drawn, then built\" arrival on the project pages where its tour runs (project-motion-arrival.js, TOUR_DRAWINGS): one transparent layer per step, registered on the tour's own frame-0 cover.",
+ "why": "The tour's model is the scanner with its real sheets, screws, belt, wires and copper-wrapped box (assets/studio-motion/scanner-20261223/). The pinned story, ?story=classic, keeps its own model, cover and drawing in assets/detail-drawing-20261027/.",
+ "model": {
+  "manifest": "assets/studio-motion/scanner-20261223/manifest.2e67cf2ce1a9782d.json",
+  "sha256": "2e67cf2ce1a9782d5670c816f3c371f4cbcef1ca36ed785d06ae73f574460684"
+ },
+ "cover": "assets/editorial/scanner-20261223/scanner-wide-1800.webp",
+ "method": "The published drawing pipeline of 2026-10-27, with room for more parts (255 rather than 127) and nothing else changed: visible outlines and folds of the live model at frame 0, 3600 x 2400, box filtered to 1800 and 900 px, lossless WebP.",
+ "projects": {
+  "scanner": {
+   "dir": "assets/detail-drawing-scanner-20261224/scanner.134778b379/",
+   "steps": 5,
+   "why": "Motion chain: the towers with their rods, screws and clear plates, the gantry with its belt, the carriage with the sensor, then the supply, the stop and the wrapped box with their cables; the plywood base last.",
+   "bytes": {
+    "1800": 81156,
+    "900": 60256
+   },
+   "registration": {
+    "meanAbs": 0.4643,
+    "p99": 7,
+    "max": 87
+   },
+   "files": {
+    "0-1800.webp": "ee17cbe97e22d5f6332f6803d57ce9be7b7b44d5e27cf4daf593a89ec8c4a5b4",
+    "0-900.webp": "3a9f00f81ed00d32083e99e2c0bbf20f662db626ad1d999ee20b64c622bad4c2",
+    "1-1800.webp": "7dccde29041e4943a8b26fad086dee9fc71af895af32914a428b477622f01a01",
+    "1-900.webp": "5242010ea7ccfb3c309294323dbb2146a30341c8be12d04d65e44c0f8c4d2110",
+    "2-1800.webp": "790191e48ce45e457938213bd576ba89364923283eaf0db86851133b26669e76",
+    "2-900.webp": "6c768167cb80067c80dabf1ae9068a05d2a8c132bc266aef8b0bc7e4c27f46ee",
+    "3-1800.webp": "3e88d01030fcc5dc086a7239e13955c7cf39a4d81958a1b48eaf227fece7d8f0",
+    "3-900.webp": "7e627d080cdcdcbe225ba71646f0293f8702be5ecff8480065fa1a23504520f0",
+    "4-1800.webp": "efadf70ca7170e048fd57f03c729a0586b88686b2b2901ca1cb880d4bbf17a5f",
+    "4-900.webp": "2e81eba9cc7374a9cfd1ee7c8a5e1d5ab684746e4695c841e676e920b7b37e20"
+   }
+  }
+ }
+}

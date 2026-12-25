@@ -136,6 +136,54 @@ streaks('Air, radiator', { material: AIR_LOOK, every: 120, long: 46, radius: 1.2
 for (const [key, name] of [['radiatorToPump', 'Water drift, radiator to pump'], ['pumpToBlock', 'Water drift, pump to waterblock'], ['blockToRadiator', 'Water drift, waterblock to radiator']])
   streaks(name, { material: { color: '#8fb1c4', metalness: 0, roughness: 0.45 }, every: 58, long: 26, radius: 4.6, sides: 14, run: (pose) => pose.channels.drift, size: (pose) => pose.channels.driftSize, paths: [{ path: hosePath(key), phase: 0.2 }], where: carried('loop') });
 
+// ---- one Peltier module, open ----
+// The module's own size, place and leads (tools/jacket-model-20261223/parts.mjs), its inside as in a TEC1-12706: 127 pairs, 254 blocks on 16 by 16
+// places, the two free ones where the leads come in. The current goes down each n-type block and up each p-type one, so the lower plate takes
+// up heat (it lies on the finned heatsink) and the upper one gives it off (to the waterblock). Millimetres from the module's middle: x right, z front.
+export const PELTIER = (() => {
+  const n = 16, pitch = 2.4, spot = ([i, j]) => [(i - 7.5) * pitch, (7.5 - j) * pitch], cells = [];
+  for (let i = 6; i >= 0; i--) cells.push([i, 0]);
+  for (let i = 0; i < n; i++) for (let j = 1; j < n; j++) cells.push([i, i % 2 ? n - j : j]);
+  for (let i = n - 1; i > 8; i--) cells.push([i, 0]);
+  return Object.freeze({ number: 3, at: [-81, 92.825], half: 20, y: [85.04, 85.89, 86.19, 87.71, 88.01, 88.86], cells: cells.map(spot), tabs: [[7, 0], [8, 0]].map(spot), block: 1.4 });
+})();
+function openModule() {
+  const p = new Part(), [cx, cz] = PELTIER.at, [y0, y1, y2, y3, y4, y5] = PELTIER.y, { cells, tabs, half, block: b } = PELTIER, e = b / 2, r = e + 0.2;
+  const slab = (slot, [xa, za], [xb, zb], o, lo, hi, more) => p.plate(slot, FLAT, rect(cz + Math.min(za, zb) - o, cx + Math.min(xa, xb) - o, cz + Math.max(za, zb) + o, cx + Math.max(xa, xb) + o), [], lo, hi, more);
+  slab('cold plate', [0, 0], [0, 0], half, y0, y1, { breakTop: 0.12, breakBottom: 0.12 }); slab('hot plate', [0, 0], [0, 0], half, y4, y5, { breakTop: 0.12, breakBottom: 0.12 });
+  slab('cold tint', [0, 0], [0, 0], half + 0.03, y0 - 0.03, y1 + 0.03); slab('hot tint', [0, 0], [0, 0], half + 0.03, y4 - 0.03, y5 + 0.03);
+  cells.forEach((c, k) => slab(k % 2 ? 'p-type' : 'n-type', c, c, e, y2, y3));
+  for (let k = 0; k + 1 < cells.length; k++) slab('copper', cells[k], cells[k + 1], r, ...(k % 2 ? [y3, y4] : [y1, y2]));
+  slab('copper', tabs[0], cells[0], r, y3, y4); slab('copper', cells.at(-1), tabs[1], r, y3, y4);
+  [['red wire', -1], ['black wire', 1]].forEach(([slot, side]) => p.bar(slot, wireIn(side), 0.55, { sides: 8 }));
+  return p;
+}
+// From the end of the package's lead round to the copper at the free place.
+const wireIn = (side) => [[3, 86.95, 19.6], [2.7, 87, 19.4], [2, 87.1, 19.3], [1.4, 87.15, 18.9], [1.2, 87.16, 17.9]].map(([x, y, z]) => [PELTIER.at[0] + side * x, y, PELTIER.at[1] + z]);
+const leadOut = (side) => [0, 0.6, 1.9, 3.1, 3.2, 2.2].map((d, i) => { const t = i / 5; return [PELTIER.at[0] + side * (3 + d), 86.95 - 0.55 * t * t * t, mix(PELTIER.at[1] + 19.6, BLOCK.z[1] + (side < 0 ? 3.4 : 2.2), t)]; });
+const opens = (pose) => pose.module && pose.channels.peltier > 0, still = (up) => (pose) => (opens(pose) ? { ...HERE, position: add(pose.offset('peltier'), shift([0, up ? pose.channels.lid : 0, 0])) } : null);
+const TINTED = { 'cold tint': '#8fb8d2', 'hot tint': '#dc9474' };
+{
+  const made = once(openModule), look = { 'cold plate': { like: 'Peltier module 3' }, 'hot plate': { like: 'Peltier module 3' }, copper: { color: '#bd7f55', metalness: 0.35, roughness: 0.45 }, 'n-type': paint('#565f66', 0.55), 'p-type': paint('#a3a9ab', 0.55), 'red wire': { like: 'Peltier module 3 red lead' }, 'black wire': { like: 'Peltier module 3 black lead' }, 'cold tint': paint(TINTED['cold tint'], 0.55), 'hot tint': paint(TINTED['hot tint'], 0.55) };
+  for (const [slot, material] of Object.entries(look)) {
+    const place0 = still(slot.startsWith('hot')), tint = slot in TINTED;
+    own({ name: `Open Peltier module: ${slot}`, group: 'Open Peltier module', material, build: () => mesh(made(), slot, place), ...(tint ? { cast: false, unlined: true } : {}) }, tint ? (pose) => (pose.channels.warm > 0 ? { ...place0(pose), opacity: 0.8 * pose.channels.warm } : null) : place0);
+  }
+}
+export const OPEN_MODULE = Object.freeze(PARTS.filter((spec) => spec.group === 'Open Peltier module').map((spec) => spec.name));
+// The current: short marks from the red lead along the copper, down the n-type and up the p-type blocks to the black lead. They only show its way.
+const CURRENT = (() => {
+  const [cx, cz] = PELTIER.at, [, , y2, y3, y4] = PELTIER.y, low = y2 + 0.05, high = y4 + 0.05, front = 0.62, spot = ([x, z], y) => [cx + x, y, cz + z + front], chain = [spot(PELTIER.tabs[0], high)];
+  PELTIER.cells.forEach((c, k) => chain.push(...(k % 2 ? [spot(c, low), spot(c, high)] : [spot(c, high), spot(c, low)]))); chain.push(spot(PELTIER.tabs[1], high));
+  const wires = [[...leadOut(-1).reverse(), ...wireIn(-1).slice(1)], [...wireIn(1).reverse(), ...leadOut(1).slice(1)]];
+  return [[wires[0], 0.78], [chain, 0.42], [wires[1], 0.78]].map(([path, radius]) => ({ path, radius, length: along(path).length }));
+})();
+{
+  const long = 4.6, every = 31, total = CURRENT.reduce((sum, { length: l }) => sum + l, 0) + long, count = Math.round(total / every); let from = 0;
+  const items = CURRENT.flatMap(({ path, radius, length: l }) => { const start = from; from += l; return Array.from({ length: count }, (unused, j) => ({ path, radius, rings: 9, taper: 1.2, window: (pose) => { const head = ((pose.channels.current + j / count * total) % total) - start, a = Math.max(0, head - long), b = Math.min(l, head); return b - a > 0.05 ? [a, b, pose.channels.currentSize] : null; } })); });
+  bars('Current', { items, sides: 6, material: paint('#1f5f96', 0.5), key: (pose) => `${pose.channels.current.toFixed(3)},${pose.channels.currentSize.toFixed(4)}`, shown: (pose) => opens(pose) && pose.channels.currentSize > 0.001, where: (pose) => ({ ...HERE, position: pose.offset('peltier') }), cast: false, unlined: true });
+}
+
 // ---- the earlier layout ----
 // The hoses between the two layouts: the same line with its ends and bends moved along. Clear walls, the water's faint line inside.
 const between = HOSES.map((key) => { const [a, b] = [false, true].map((e) => along(hosePath(key, e))), n = 72; return { key, n, a: Array.from({ length: n + 1 }, (unused, i) => a.sample(a.length * i / n).p), b: Array.from({ length: n + 1 }, (unused, i) => b.sample(b.length * i / n).p) }; });

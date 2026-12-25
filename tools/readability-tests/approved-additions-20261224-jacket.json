@@ -2,6 +2,7 @@
  "status": "owner request of 2026-12-23: a new project, jA/Cket. Their words: \"并加入我的jA/Cket项目 … 着重讲我负责的cooling部分，涉及的模型也要讲（用cpu验证的哪个）\" (\"and add my jA/Cket project … focus on the cooling part I was responsible for, and also cover the model involved, the one validated with a CPU\"). The request is theirs; the wording, the order of the page and its place 04, after the brake, are agent judgement.",
  "date": "2026-12-24",
  "why": "The baseline commit of this check has no jacket record, so the whole project is added to it here before the comparison: the project record, the case study, the supplement and the media entries. In caseStudyData each chapter's \"paragraphs\" is its archive (the site's detailParagraphs) and \"reading\" is the short copy shown first. Both are pinned from this date. Every number keeps its kind (assumed, estimated, simulated, measured) in the text itself.",
+ "later": "2026-12-24, evening: the owner asked for about five seconds in the tour's step 03 on what a Peltier module does. Added for it: one sentence in the reading copy of the chapter \"The hot side sets the design\" (the sentence after it now starts with \"The modules\" instead of \"They\") and the supplement item \"How a Peltier module works\". The wording is agent judgement; the chapter's archive did not change.",
  "key": "jacket",
  "after": "brakeSim",
  "projectData": {
@@ -176,7 +177,7 @@
      "A sheet metal divider separates the warm radiator side from the cold side. The cold-side fan first stood upright and blew straight at the fins. Laying it flat below them cut the module’s width from 371 to 310 mm in the CAD, so that it fits the backpack better, at the cost of some air speed. The wood backboard went from 330 × 330 to 270 × 330 mm."
     ],
     "reading": [
-     "Four Peltier modules move heat from a finned heatsink on the cold side to a machined waterblock on the hot side. They add their own electrical power as heat, so the cooling is limited by how well the hot side sheds all of it.",
+     "Four Peltier modules move heat from a finned heatsink on the cold side to a machined waterblock on the hot side. Current through pairs of n- and p-type semiconductors takes up heat on one face and gives it off on the other. The modules add their own electrical power as heat, so the cooling is limited by how well the hot side sheds all of it.",
      "Water runs through 16 channels in the waterblock, then to a radiator with two 120 mm fans. A third fan blows air along the cold fins to the outlet for the jacket."
     ]
    },
@@ -227,6 +228,11 @@
       "id": "jacket-heat-path",
       "label": "Heat path",
       "value": "From the air through the cold fins, the four Peltier modules and the waterblock into the water, then through the radiator to the room."
+     },
+     {
+      "id": "jacket-peltier",
+      "label": "How a Peltier module works",
+      "value": "Two ceramic plates hold small n- and p-type blocks, joined in pairs by copper strips. The current runs through all of them in turn."
      },
      {
       "id": "jacket-water-loop",

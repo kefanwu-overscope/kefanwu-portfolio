@@ -6,10 +6,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { beatIndexAt, cameraAt, captionAt, lightAt, overlayDraw, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
 import { ASSETS, MM, RIG, TOUR, channelsAt, manifest, named, parts, placeOf, poseAt, state, timeline } from '../model-tour/seat-tour/stage.mjs';
 import { BAR, cutMarks, OPEN, STRAP, STRAP_WAY, strapAt, tools } from '../../project-model-tour-seat-rig-20261223.js';
-import { SHARE } from '../../project-model-tour-seat-20261223.js';
+import { FEA, SHARE } from '../../project-model-tour-seat-20261223.js';
 import { BENDER } from '../../project-model-tour-sheet-bender-20261224.js';
 import { BACK_PLACE } from '../../project-model-tour-seat-fold-20261224.js';
 import { OPEN as WAYS } from '../seat-mk7-20261224/parts.mjs';
@@ -29,7 +30,7 @@ const words = (text) => text.split(/\s+/).filter(Boolean).length;
 const round = (value) => JSON.parse(JSON.stringify(value, (key, v) => (typeof v === 'number' ? +v.toFixed(9) : v)));
 const snapshot = (t) => { const beat = timeline.beats[beatIndexAt(timeline, t)];
   return round({ key: poseAt(t).key, camera: cameraAt(timeline, t), channels: channelsAt(t), placement: placement(t), caption: captionAt(timeline, t), light: lightAt(timeline, t), overlays: beat.overlays.map((overlay) => overlayDraw(overlay, t, beat)) }); };
-const DESIGN = ['result', 'pads', 'support', 'belts'], FABRICATION = ['cutting', 'bending', 'mounting', 'status'];
+const DESIGN = ['result', 'pads', 'support', 'analysis', 'belts'], FABRICATION = ['cutting', 'bending', 'mounting', 'status'];
 const HIDDEN = new Set(manifest.nodes.filter((node) => node.visible === false).map((node) => node.name)), COVER = manifest.nodes.map((node) => node.name).filter((name) => !HIDDEN.has(name));
 const ends = (t) => ['Seat sheet', 'fold-faces'].filter((name) => onStage(t, 0.5).includes(name));
 
@@ -39,7 +40,7 @@ test('The engine lists the seat\'s tour; two chapters; every caption stands long
   assert.deepEqual(timeline.beats.map(({ id }) => id), [...DESIGN, ...FABRICATION]);
   assert.deepEqual(timeline.chapters.map(({ label, count }) => [label, count]), [['Design', DESIGN.length], ['Fabrication', FABRICATION.length]]);
   assert.equal(new Set(timeline.beats.map(({ eyebrow }) => eyebrow)).size, timeline.beats.length, 'each step has a name of its own in the timeline');
-  assert(timeline.duration >= 70 && timeline.duration <= 82, `${timeline.duration} s`);
+  assert(timeline.duration >= 78 && timeline.duration <= 90, `${timeline.duration} s`);
   for (const beat of timeline.beats) {
     const [a, b] = beat.caption, longest = Math.max(...['line', 'phoneLine'].filter((key) => beat[key]).map((key) => words(beat.title.text) + words(beat[key].text)));
     assert(b - a >= Math.max(4.3, 0.18 * longest) - 1e-9, `${beat.id}: ${(b - a).toFixed(2)} s for ${longest} words`);
@@ -132,6 +133,7 @@ test('One workpiece at a time: the seat, then the sheet that becomes it, then th
 test('Every word on the stage is the page\'s own, from the field it names', () => {
   const strings = stageStrings(TOUR); assert(strings.length >= 16);
   for (const { beat, field: slot, text, source } of strings) {
+    if (source.startsWith('fea:')) { assert.equal(beat, 'analysis'); assert.equal(text, FEA.strings[source.slice(4)]); continue; } // (the legend's own words)
     const value = field(source); assert.equal(typeof value, 'string', `${beat}/${slot}: ${source}`);
     assert(fold(value).includes(fold(text)), `${beat}/${slot}: "${text}" is in ${source}`);
     assert.match(source, /^(caseStudyData|projectData|caseStudySupplements)\.seat\./); assert(!/detailParagraphs/.test(source));
@@ -143,11 +145,35 @@ test('Every word on the stage is the page\'s own, from the field it names', () =
 
 test('It says no more than is recorded: no thickness, weld, rim, table or hand, no result; nothing of the Mk.8 shell; no private path', () => {
   const said = stageStrings(TOUR).map(({ text }) => text).join(' | '), made = roots.caseStudySupplements.seat.sections[1].items.map(({ label, value }) => `${label} ${value}`).join(' | ');
-  for (const text of [said, made]) assert(!/\b(thick(ness)?|gauge|inch(es)?|mm|weld(ed|ing)?s?(?! nuts)|dimpl\w*|flared?|rims?|CNC|gantry|by hand|brake|magnetic|kg|lb|MPa|FEA|Mk\.8|carbon)\b/i.test(text), text);
-  assert.match(beatOf('status').line.text, /^No numerical structural result or driver-fit trial is claimed\.$/);
+  const spoken = stageStrings(TOUR).filter(({ beat }) => beat !== 'analysis').map(({ text }) => text).join(' | '); // (the analysis: its own test, below)
+  for (const text of [spoken, made]) assert(!/\b(thick(ness)?|gauge|inch(es)?|mm|weld(ed|ing)?s?(?! nuts)|dimpl\w*|flared?|rims?|CNC|gantry|by hand|brake|magnetic|kg|lb|MPa|FEA|Mk\.8|carbon)\b/i.test(text), text);
+  assert.match(beatOf('status').line.text, /^In use for two years without a failure\.$/);
   // The sheet's thickness is not known: none of the tour's files, nor their names, nor their comments give one.
   const files = readdirSync(new URL('../../', import.meta.url)).filter((name) => /^(project-model-tour-(seat|plasma|sheet)|seat-sheet|studio-finishes-seat)/.test(name)); assert(files.length >= 7);
   for (const name of files) { const source = read(name); assert(!/thick(ness)?\W{1,3}\d|\d\s?(mm|in|")\s(thick|sheet\b)/i.test(source), name); assert(!/[A-Z]:[\\/]|Users[\\/]|drive\.google/.test(source), name); assert(!/[↗↖↘↙一-鿿]/.test(source), name); }
+});
+
+test('The analysis: the bare sheet, the simulated displacement of the asset, its load and its marks; two numbers and no other claim', () => {
+  const said = stageStrings(TOUR).filter(({ beat }) => beat === 'analysis').map(({ text }) => text).join(' | '), beat = beatOf('analysis');
+  assert.equal(beat.line.text, 'Simulated at about 1 g of straight-line acceleration, 778 N on the back: the back moves by up to 14.3 mm.');
+  assert(!/safety|margin|yield|stress|measured|test|driver|lb|kg|thick/i.test(said), said);
+  // The asset: every number of it is there, the legend ends at its largest value, and no point of the seat's own frame is outside the sheet.
+  const raw = gunzipSync(readFileSync(new URL(`../../${FEA.field.url}`, import.meta.url))); assert.equal(raw.toString('latin1', 0, 4), 'FEA1');
+  const size = raw.readUInt32LE(4), header = JSON.parse(raw.toString('utf8', 8, 8 + size)), n = header.vertexCount, m = header.triangleCount, first = 8 + size;
+  assert.deepEqual(header.fields.map(({ name }) => name), ['displacement']); assert.equal(raw.length, first + 6 * n + 3 * n + (4 - 3 * n % 4) % 4 + 2 * n + 12 * m);
+  assert.equal(header.fields[0].legendMaxMm.toFixed(1), FEA.strings.legendMax); assert.equal(FEA.legend.displacementMax.toFixed(1), FEA.strings.legendMax);
+  const values = first + 9 * n + (4 - 3 * n % 4) % 4; let most = 0, spot = 0; for (let i = 0; i < n; i++) { const v = raw.readUInt16LE(values + 2 * i); if (v > most) { most = v; spot = i; } } assert(most > 65300, `${most}`);
+  const point = (i) => [0, 1, 2].map((c) => header.position.offset[c] + raw.readUInt16LE(first + 6 * i + 2 * c) * header.position.scale[c]); assert(Math.hypot(...point(spot).map((v, c) => v - header.peak.point[c])) < 12 * MM, 'its peak, the lower back');
+  for (let i = 0; i < 3 * m; i += 997) assert(raw.readUInt32LE(values + 2 * n + 4 * i) < n);
+  const sheet = named('Seat sheet').position, low = [9, 9, 9], high = [-9, -9, -9]; for (let i = 0; i < sheet.length; i++) { low[i % 3] = Math.min(low[i % 3], sheet[i]); high[i % 3] = Math.max(high[i % 3], sheet[i]); }
+  for (let i = 0; i < n; i += 53) point(i).forEach((v, c) => assert(v > low[c] - 1e-4 && v < high[c] + 1e-4));
+  // The sheet stands alone from before the load comes until the field has gone; load, marks and legend stand still with the camera.
+  assert.deepEqual([...beat.field.clear.parts], ['Hip bead, left', 'Hip bead, right']);
+  for (let t = beat.overlays[0].draw[0]; t <= beat.field.out[1]; t += 0.05) assert.deepEqual(onStage(t).filter((name) => !name.startsWith('Hip bead')).sort(), ['Seat cut edges', 'Seat sheet'], `${t}`);
+  assert(beat.overlays.every(({ out }) => out[1] <= beat.field.out[1] + 1e-9) && beat.field.sweep[0] >= beat.overlays.find(({ kind }) => kind === 'support').draw[1]);
+  assert.equal(FEA.fixtures.length, 6); assert(FEA.loads.every(({ onto, dir }) => onto && Math.abs(Math.hypot(...dir) - 1) < 1e-6 && dir.every((v, k) => Math.abs(v + BACK_PLACE[2][k]) < 1e-9)), 'square to the back, away from the driver');
+  // The provenance: a simulation, and neither the sheet's thickness nor whose weight the load is.
+  const told = read(FEA.provenanceUrl); assert.match(told, /simulated, not measured/); assert(!/thick|gauge|\blbf?\b|\bkg\b|weigh|[A-Z]:[\\/]|Users/i.test(told));
 });
 
 test('The package opens on the ways that were checked for contact, and everything on those ways is a part of the package', () => {

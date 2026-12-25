@@ -1,0 +1,1460 @@
+{
+  "key": "javelin",
+  "package": {
+    "branch": "javelin-tour2",
+    "commit": "cb1491a643d493f29327c2c1fd181d4ec2c9dd89",
+    "manifest": "assets/studio-motion/javelin-20261223/manifest.458587c6f0049a17.json",
+    "sha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/javelin-20261223/javelin-wide-480.webp?v=63c27aa7119b"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/javelin-20261223/javelin-wide-960.webp?v=0cad9eac76e8"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/javelin-20261223/javelin-wide-1200.webp?v=e328848266c0"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/javelin-20261223/javelin-wide-1800.webp?v=19b3997b0f2f"
+      }
+    ],
+    "of": "already in the commit",
+    "ink": [
+      0.325,
+      0.1991,
+      0.675,
+      0.7986
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -11.288986206054682,
+        3.6383359432220437,
+        2.892053842544556
+      ],
+      "target": [
+        0.021946907043457028,
+        0.8106017112731932,
+        0.06432056427001964
+      ],
+      "up": [
+        0.2286649165404933,
+        0.971825284349536,
+        -0.05716618443164306
+      ],
+      "zoom": 1,
+      "frameWidth": 3.8319310336914083,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/javelin-20261223/geometry.4a49d966ac0ad6aa.bin.gz": "81ef55c1c3a7",
+      "assets/studio-motion/javelin-20261223/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/studio-motion/javelin-20261223/manifest.458587c6f0049a17.json": "f3798b0be605",
+      "assets/studio-motion/javelin-20261223/motion.2ebff6ebb8362b6f.bin.gz": "c72e12966f0b",
+      "studio-finish-worn-print-20261223.js": "b2448cde6054",
+      "studio-finishes-20261223.js": "c950217e0fe9",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "57512512ca8d",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900",
+    "placed": []
+  },
+  "arrival": {
+    "row": [
+      "cf9c568f25",
+      5,
+      "20261224-javelin"
+    ],
+    "why": "From the nose back: the nose with its cover and probe, the wings, the tail with its antenna, the motors with their leads, then the propellers.",
+    "loose": [],
+    "bytes": {
+      "900": 20616,
+      "1800": 28408
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -11.288986206054682,
+        3.6383359432220437,
+        2.892053842544556
+      ],
+      "target": [
+        0.021946907043457028,
+        0.8106017112731932,
+        0.06432056427001964
+      ],
+      "up": [
+        0.2286649165404933,
+        0.971825284349536,
+        -0.05716618443164306
+      ],
+      "zoom": 1,
+      "frameWidth": 3.8319310336914083,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/javelin-20261223/geometry.4a49d966ac0ad6aa.bin.gz": "81ef55c1c3a7",
+      "assets/studio-motion/javelin-20261223/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/studio-motion/javelin-20261223/manifest.458587c6f0049a17.json": "f3798b0be605",
+      "assets/studio-motion/javelin-20261223/motion.2ebff6ebb8362b6f.bin.gz": "c72e12966f0b",
+      "studio-finish-worn-print-20261223.js": "b2448cde6054",
+      "studio-finishes-20261223.js": "c950217e0fe9",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "57512512ca8d",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900",
+    "placed": []
+  },
+  "exhibit": {
+    "entry": {
+      "url": "models/room-current/javelin.1487c63debb3ef82.glb.gz",
+      "sha256": "1487c63debb3ef821fc333525c51cfd78ca6b8621860f32458ed4ebef33d2fe4",
+      "bytes": 264741,
+      "glbBytes": 729980,
+      "compression": "gzip",
+      "triangles": 23162,
+      "bounds": {
+        "min": [
+          -1.400634765625,
+          0,
+          -0.6468505859375
+        ],
+        "max": [
+          1.400634765625,
+          1.5047607421875,
+          0.6468505859375
+        ]
+      },
+      "frontYaw": 1.3258176636680326,
+      "source": {
+        "manifest": "assets/studio-motion/javelin-20261223/manifest.458587c6f0049a17.json",
+        "manifestSha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900",
+        "geometrySha256": "4a49d966ac0ad6aa63b0472bcaa85281093c7f91e9eb1aa5d642df264f7ef49a",
+        "initialMotionSha256": "d77850f2a898c5c1ba223cc21ebdec3d623d0082a7da75e42a32981d0cc34fee"
+      }
+    },
+    "published": {
+      "bytes": 377481,
+      "triangles": 23802
+    },
+    "meshes": 17,
+    "sourceTriangles": 213640,
+    "plainFinishes": [
+      "Black print, body",
+      "Black print, wings",
+      "Black print, tail",
+      "Black print, inside",
+      "Matt black",
+      "White stand",
+      "Camera bore",
+      "Black webbing",
+      "Black webbing, across",
+      "Webbing nap",
+      "Jig print",
+      "Black circuit board",
+      "Black pack wrap",
+      "Hook and loop",
+      "Grey metal case"
+    ],
+    "leftOut": 158,
+    "together": [
+      {
+        "parts": [
+          "nose_inside"
+        ],
+        "triangles": 44995,
+        "kept": 1279,
+        "error": 0.04374
+      },
+      {
+        "parts": [
+          "tail_inside"
+        ],
+        "triangles": 12248,
+        "kept": 487,
+        "error": 0.00823
+      },
+      {
+        "parts": [
+          "cover_inside"
+        ],
+        "triangles": 5642,
+        "kept": 282,
+        "error": 0.00583
+      },
+      {
+        "parts": [
+          "tail_deep"
+        ],
+        "triangles": 12459,
+        "kept": 372,
+        "error": 0.00689
+      },
+      {
+        "parts": [
+          "windings_top_left"
+        ],
+        "triangles": 9552,
+        "kept": 712,
+        "error": 0.11822
+      },
+      {
+        "parts": [
+          "windings_bottom_left"
+        ],
+        "triangles": 9552,
+        "kept": 712,
+        "error": 0.11822
+      },
+      {
+        "parts": [
+          "windings_bottom_right"
+        ],
+        "triangles": 9552,
+        "kept": 712,
+        "error": 0.11822
+      },
+      {
+        "parts": [
+          "windings_top_right"
+        ],
+        "triangles": 9552,
+        "kept": 712,
+        "error": 0.11822
+      }
+    ],
+    "heaviest": [
+      [
+        "tail",
+        2211
+      ],
+      [
+        "nose",
+        1481
+      ],
+      [
+        "nose_inside",
+        1279
+      ],
+      [
+        "wing_top_left",
+        772
+      ],
+      [
+        "wing_bottom_left",
+        772
+      ],
+      [
+        "wing_bottom_right",
+        772
+      ],
+      [
+        "wing_top_right",
+        772
+      ],
+      [
+        "windings_top_left",
+        712
+      ],
+      [
+        "windings_bottom_left",
+        712
+      ],
+      [
+        "windings_bottom_right",
+        712
+      ],
+      [
+        "windings_top_right",
+        712
+      ],
+      [
+        "cover",
+        680
+      ]
+    ],
+    "manifestSha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900",
+    "placed": [
+      "models/room-current/javelin.1487c63debb3ef82.glb.gz"
+    ]
+  },
+  "frames": {
+    "entry": {
+      "mode": "assembly",
+      "label": "Assembly view",
+      "width": 640,
+      "height": 427,
+      "poster": "assets/exploded/home-models-20261224/sd/javelin/000.webp?v=70b4fd16be85",
+      "frames": [
+        "assets/exploded/home-models-20261224/sd/javelin/000.webp?v=70b4fd16be85",
+        "assets/exploded/home-models-20261224/sd/javelin/001.webp?v=aa5437f16fcb",
+        "assets/exploded/home-models-20261224/sd/javelin/002.webp?v=9b392b5be5e7",
+        "assets/exploded/home-models-20261224/sd/javelin/003.webp?v=678bf644135a",
+        "assets/exploded/home-models-20261224/sd/javelin/004.webp?v=7571cf6378d7",
+        "assets/exploded/home-models-20261224/sd/javelin/005.webp?v=c810a614731e",
+        "assets/exploded/home-models-20261224/sd/javelin/006.webp?v=6c7ce5656d2b",
+        "assets/exploded/home-models-20261224/sd/javelin/007.webp?v=a657105e1977",
+        "assets/exploded/home-models-20261224/sd/javelin/008.webp?v=3e6f3ee36f3a",
+        "assets/exploded/home-models-20261224/sd/javelin/009.webp?v=3bec1f78de7c",
+        "assets/exploded/home-models-20261224/sd/javelin/010.webp?v=5ad445cad75e",
+        "assets/exploded/home-models-20261224/sd/javelin/011.webp?v=294d44a8b536",
+        "assets/exploded/home-models-20261224/sd/javelin/012.webp?v=3ea8cd602feb",
+        "assets/exploded/home-models-20261224/sd/javelin/013.webp?v=3265fd541374",
+        "assets/exploded/home-models-20261224/sd/javelin/014.webp?v=5b0485495903",
+        "assets/exploded/home-models-20261224/sd/javelin/015.webp?v=83d2902b64f8",
+        "assets/exploded/home-models-20261224/sd/javelin/016.webp?v=595096ff0cbf",
+        "assets/exploded/home-models-20261224/sd/javelin/017.webp?v=3659be04745b",
+        "assets/exploded/home-models-20261224/sd/javelin/018.webp?v=73737462c881",
+        "assets/exploded/home-models-20261224/sd/javelin/019.webp?v=e26eec2575de",
+        "assets/exploded/home-models-20261224/sd/javelin/020.webp?v=2d361cef9a7d",
+        "assets/exploded/home-models-20261224/sd/javelin/021.webp?v=cfd1b03bc7c1",
+        "assets/exploded/home-models-20261224/sd/javelin/022.webp?v=e66bdd635587",
+        "assets/exploded/home-models-20261224/sd/javelin/023.webp?v=38e0c65728bd",
+        "assets/exploded/home-models-20261224/sd/javelin/024.webp?v=4108bf8df183",
+        "assets/exploded/home-models-20261224/sd/javelin/025.webp?v=280cec725580",
+        "assets/exploded/home-models-20261224/sd/javelin/026.webp?v=9bb81ab2e093",
+        "assets/exploded/home-models-20261224/sd/javelin/027.webp?v=dbd19810c81a",
+        "assets/exploded/home-models-20261224/sd/javelin/028.webp?v=68ba2fd07b52",
+        "assets/exploded/home-models-20261224/sd/javelin/029.webp?v=309c00cdbb9e",
+        "assets/exploded/home-models-20261224/sd/javelin/030.webp?v=cc7689ddd140",
+        "assets/exploded/home-models-20261224/sd/javelin/031.webp?v=d05de6482805",
+        "assets/exploded/home-models-20261224/sd/javelin/032.webp?v=1246444545dc",
+        "assets/exploded/home-models-20261224/sd/javelin/033.webp?v=baf3042746fe",
+        "assets/exploded/home-models-20261224/sd/javelin/034.webp?v=cfe4726703d9",
+        "assets/exploded/home-models-20261224/sd/javelin/035.webp?v=11bdea006106",
+        "assets/exploded/home-models-20261224/sd/javelin/036.webp?v=9a6517ca37be",
+        "assets/exploded/home-models-20261224/sd/javelin/037.webp?v=acdd1b12fd3b",
+        "assets/exploded/home-models-20261224/sd/javelin/038.webp?v=ef2443805298",
+        "assets/exploded/home-models-20261224/sd/javelin/039.webp?v=4464f94d1bb6",
+        "assets/exploded/home-models-20261224/sd/javelin/040.webp?v=ea827790164a",
+        "assets/exploded/home-models-20261224/sd/javelin/041.webp?v=808e8a800d8d",
+        "assets/exploded/home-models-20261224/sd/javelin/042.webp?v=3c578ea4cd9b",
+        "assets/exploded/home-models-20261224/sd/javelin/043.webp?v=26a63b894beb",
+        "assets/exploded/home-models-20261224/sd/javelin/044.webp?v=6a4889e29725",
+        "assets/exploded/home-models-20261224/sd/javelin/045.webp?v=8213cfcf1f70",
+        "assets/exploded/home-models-20261224/sd/javelin/046.webp?v=1cead499c22d",
+        "assets/exploded/home-models-20261224/sd/javelin/047.webp?v=84c4e99f8ece",
+        "assets/exploded/home-models-20261224/sd/javelin/048.webp?v=5090f170bc52",
+        "assets/exploded/home-models-20261224/sd/javelin/049.webp?v=0388adac87f3",
+        "assets/exploded/home-models-20261224/sd/javelin/050.webp?v=ac5d1c4dc937",
+        "assets/exploded/home-models-20261224/sd/javelin/051.webp?v=ebacae88488f",
+        "assets/exploded/home-models-20261224/sd/javelin/052.webp?v=4160b791b4bb",
+        "assets/exploded/home-models-20261224/sd/javelin/053.webp?v=6ba409802d44",
+        "assets/exploded/home-models-20261224/sd/javelin/054.webp?v=44c362a6c0c2",
+        "assets/exploded/home-models-20261224/sd/javelin/055.webp?v=806e8fa84de4",
+        "assets/exploded/home-models-20261224/sd/javelin/056.webp?v=bb1045e22d84",
+        "assets/exploded/home-models-20261224/sd/javelin/057.webp?v=f35f033d27fc",
+        "assets/exploded/home-models-20261224/sd/javelin/058.webp?v=534a496cec76",
+        "assets/exploded/home-models-20261224/sd/javelin/059.webp?v=a598ac7a5933",
+        "assets/exploded/home-models-20261224/sd/javelin/060.webp?v=fc13a40da859",
+        "assets/exploded/home-models-20261224/sd/javelin/061.webp?v=8483c14b3854",
+        "assets/exploded/home-models-20261224/sd/javelin/062.webp?v=574bb549cc27",
+        "assets/exploded/home-models-20261224/sd/javelin/063.webp?v=0f59abe497bf",
+        "assets/exploded/home-models-20261224/sd/javelin/064.webp?v=790a46e5ba45",
+        "assets/exploded/home-models-20261224/sd/javelin/065.webp?v=2f606a4f88a3",
+        "assets/exploded/home-models-20261224/sd/javelin/066.webp?v=230b5e4f27d5",
+        "assets/exploded/home-models-20261224/sd/javelin/067.webp?v=dc96536f3cca",
+        "assets/exploded/home-models-20261224/sd/javelin/068.webp?v=05a8498b5dd1",
+        "assets/exploded/home-models-20261224/sd/javelin/069.webp?v=44479a6ed30a",
+        "assets/exploded/home-models-20261224/sd/javelin/070.webp?v=b773bec79e70",
+        "assets/exploded/home-models-20261224/sd/javelin/071.webp?v=9c7081a18b64",
+        "assets/exploded/home-models-20261224/sd/javelin/072.webp?v=74d40380b972",
+        "assets/exploded/home-models-20261224/sd/javelin/073.webp?v=3435f0c4479d",
+        "assets/exploded/home-models-20261224/sd/javelin/074.webp?v=09275119c127",
+        "assets/exploded/home-models-20261224/sd/javelin/075.webp?v=94f35132596d",
+        "assets/exploded/home-models-20261224/sd/javelin/076.webp?v=c34297870cfc",
+        "assets/exploded/home-models-20261224/sd/javelin/077.webp?v=6e86a46653df",
+        "assets/exploded/home-models-20261224/sd/javelin/078.webp?v=14fadb404001",
+        "assets/exploded/home-models-20261224/sd/javelin/079.webp?v=e9276de37ba1",
+        "assets/exploded/home-models-20261224/sd/javelin/080.webp?v=7b3f486f574f",
+        "assets/exploded/home-models-20261224/sd/javelin/081.webp?v=388038db467f",
+        "assets/exploded/home-models-20261224/sd/javelin/082.webp?v=521a9c190191",
+        "assets/exploded/home-models-20261224/sd/javelin/083.webp?v=d1ae659aa2dc",
+        "assets/exploded/home-models-20261224/sd/javelin/084.webp?v=752420ba2510",
+        "assets/exploded/home-models-20261224/sd/javelin/085.webp?v=329471b3bf6e",
+        "assets/exploded/home-models-20261224/sd/javelin/086.webp?v=a50abce88979",
+        "assets/exploded/home-models-20261224/sd/javelin/087.webp?v=f495f2a2bdb3",
+        "assets/exploded/home-models-20261224/sd/javelin/088.webp?v=89f4befc2b61",
+        "assets/exploded/home-models-20261224/sd/javelin/089.webp?v=510c2f0419d5",
+        "assets/exploded/home-models-20261224/sd/javelin/090.webp?v=56a2e79f8306",
+        "assets/exploded/home-models-20261224/sd/javelin/091.webp?v=bbfd8445a951",
+        "assets/exploded/home-models-20261224/sd/javelin/092.webp?v=e69267e33450",
+        "assets/exploded/home-models-20261224/sd/javelin/093.webp?v=88501c85beca",
+        "assets/exploded/home-models-20261224/sd/javelin/094.webp?v=e0027c29d534",
+        "assets/exploded/home-models-20261224/sd/javelin/095.webp?v=bd6c2e36e515",
+        "assets/exploded/home-models-20261224/sd/javelin/096.webp?v=01cded27b578",
+        "assets/exploded/home-models-20261224/sd/javelin/097.webp?v=7781d82232b2",
+        "assets/exploded/home-models-20261224/sd/javelin/098.webp?v=643714d571cd",
+        "assets/exploded/home-models-20261224/sd/javelin/099.webp?v=a101e80356f0",
+        "assets/exploded/home-models-20261224/sd/javelin/100.webp?v=a02619e3b4ce",
+        "assets/exploded/home-models-20261224/sd/javelin/101.webp?v=83d94357e511",
+        "assets/exploded/home-models-20261224/sd/javelin/102.webp?v=45809f5c373e",
+        "assets/exploded/home-models-20261224/sd/javelin/103.webp?v=7a3ccaa832ee",
+        "assets/exploded/home-models-20261224/sd/javelin/104.webp?v=25e3d69f752e",
+        "assets/exploded/home-models-20261224/sd/javelin/105.webp?v=88b71ceb85f0",
+        "assets/exploded/home-models-20261224/sd/javelin/106.webp?v=44d89064cddd",
+        "assets/exploded/home-models-20261224/sd/javelin/107.webp?v=8b4040399571",
+        "assets/exploded/home-models-20261224/sd/javelin/108.webp?v=5b4907a7331d",
+        "assets/exploded/home-models-20261224/sd/javelin/109.webp?v=a69b3d7c92c7",
+        "assets/exploded/home-models-20261224/sd/javelin/110.webp?v=d2a666a4c325",
+        "assets/exploded/home-models-20261224/sd/javelin/111.webp?v=3f6bfea41d70",
+        "assets/exploded/home-models-20261224/sd/javelin/112.webp?v=7b417c04414d",
+        "assets/exploded/home-models-20261224/sd/javelin/113.webp?v=a0bb3a1f5e7c",
+        "assets/exploded/home-models-20261224/sd/javelin/114.webp?v=0edd3659a8dd",
+        "assets/exploded/home-models-20261224/sd/javelin/115.webp?v=4ff4789d53b4",
+        "assets/exploded/home-models-20261224/sd/javelin/116.webp?v=c4ba98f5777d",
+        "assets/exploded/home-models-20261224/sd/javelin/117.webp?v=8e7ce55861b1",
+        "assets/exploded/home-models-20261224/sd/javelin/118.webp?v=38fdbaa3b207",
+        "assets/exploded/home-models-20261224/sd/javelin/119.webp?v=0f3fc3499879",
+        "assets/exploded/home-models-20261224/sd/javelin/120.webp?v=371dd7348fd5",
+        "assets/exploded/home-models-20261224/sd/javelin/121.webp?v=6428405593f4",
+        "assets/exploded/home-models-20261224/sd/javelin/122.webp?v=8b08e721a355",
+        "assets/exploded/home-models-20261224/sd/javelin/123.webp?v=7947c9819f40",
+        "assets/exploded/home-models-20261224/sd/javelin/124.webp?v=08cbef01ccce",
+        "assets/exploded/home-models-20261224/sd/javelin/125.webp?v=5e8628aa4778",
+        "assets/exploded/home-models-20261224/sd/javelin/126.webp?v=d03eb54d5ba9",
+        "assets/exploded/home-models-20261224/sd/javelin/127.webp?v=069c78655e5c",
+        "assets/exploded/home-models-20261224/sd/javelin/128.webp?v=b24f75322a33",
+        "assets/exploded/home-models-20261224/sd/javelin/129.webp?v=cf57d28e849a",
+        "assets/exploded/home-models-20261224/sd/javelin/130.webp?v=7b099878e6a4",
+        "assets/exploded/home-models-20261224/sd/javelin/131.webp?v=0be9d04f9bad",
+        "assets/exploded/home-models-20261224/sd/javelin/132.webp?v=29633cd384c6",
+        "assets/exploded/home-models-20261224/sd/javelin/133.webp?v=bf613bcceb36",
+        "assets/exploded/home-models-20261224/sd/javelin/134.webp?v=354281dfb1b4",
+        "assets/exploded/home-models-20261224/sd/javelin/135.webp?v=973c495f2f59",
+        "assets/exploded/home-models-20261224/sd/javelin/136.webp?v=b090522219cb",
+        "assets/exploded/home-models-20261224/sd/javelin/137.webp?v=5c36b425b8fa",
+        "assets/exploded/home-models-20261224/sd/javelin/138.webp?v=2a4c0c00694b",
+        "assets/exploded/home-models-20261224/sd/javelin/139.webp?v=6ac3c4de2110",
+        "assets/exploded/home-models-20261224/sd/javelin/140.webp?v=2407e986b7cf",
+        "assets/exploded/home-models-20261224/sd/javelin/141.webp?v=b542ceac29ea",
+        "assets/exploded/home-models-20261224/sd/javelin/142.webp?v=ac072f646b34",
+        "assets/exploded/home-models-20261224/sd/javelin/143.webp?v=a945d25c56a6",
+        "assets/exploded/home-models-20261224/sd/javelin/144.webp?v=a945d25c56a6",
+        "assets/exploded/home-models-20261224/sd/javelin/145.webp?v=a945d25c56a6",
+        "assets/exploded/home-models-20261224/sd/javelin/146.webp?v=a945d25c56a6",
+        "assets/exploded/home-models-20261224/sd/javelin/147.webp?v=a945d25c56a6",
+        "assets/exploded/home-models-20261224/sd/javelin/148.webp?v=a945d25c56a6",
+        "assets/exploded/home-models-20261224/sd/javelin/149.webp?v=a945d25c56a6"
+      ],
+      "provenance": "assets/exploded/home-models-20261224/sd/javelin/provenance.json",
+      "bytes": 1244710,
+      "chunks": [
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/000.bin?v=b209501dd919",
+          "bytes": 29842,
+          "frames": [
+            {
+              "index": 0,
+              "offset": 0,
+              "length": 7448
+            },
+            {
+              "index": 1,
+              "offset": 7448,
+              "length": 7460
+            },
+            {
+              "index": 2,
+              "offset": 14908,
+              "length": 7460
+            },
+            {
+              "index": 3,
+              "offset": 22368,
+              "length": 7474
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/001.bin?v=8b747255fb8c",
+          "bytes": 120878,
+          "frames": [
+            {
+              "index": 4,
+              "offset": 0,
+              "length": 7474
+            },
+            {
+              "index": 5,
+              "offset": 7474,
+              "length": 7480
+            },
+            {
+              "index": 6,
+              "offset": 14954,
+              "length": 7460
+            },
+            {
+              "index": 7,
+              "offset": 22414,
+              "length": 7516
+            },
+            {
+              "index": 8,
+              "offset": 29930,
+              "length": 7544
+            },
+            {
+              "index": 9,
+              "offset": 37474,
+              "length": 7562
+            },
+            {
+              "index": 10,
+              "offset": 45036,
+              "length": 7632
+            },
+            {
+              "index": 11,
+              "offset": 52668,
+              "length": 7588
+            },
+            {
+              "index": 12,
+              "offset": 60256,
+              "length": 7558
+            },
+            {
+              "index": 13,
+              "offset": 67814,
+              "length": 7548
+            },
+            {
+              "index": 14,
+              "offset": 75362,
+              "length": 7578
+            },
+            {
+              "index": 15,
+              "offset": 82940,
+              "length": 7542
+            },
+            {
+              "index": 16,
+              "offset": 90482,
+              "length": 7550
+            },
+            {
+              "index": 17,
+              "offset": 98032,
+              "length": 7612
+            },
+            {
+              "index": 18,
+              "offset": 105644,
+              "length": 7580
+            },
+            {
+              "index": 19,
+              "offset": 113224,
+              "length": 7654
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/002.bin?v=97d1229ef534",
+          "bytes": 122604,
+          "frames": [
+            {
+              "index": 20,
+              "offset": 0,
+              "length": 7626
+            },
+            {
+              "index": 21,
+              "offset": 7626,
+              "length": 7546
+            },
+            {
+              "index": 22,
+              "offset": 15172,
+              "length": 7476
+            },
+            {
+              "index": 23,
+              "offset": 22648,
+              "length": 7634
+            },
+            {
+              "index": 24,
+              "offset": 30282,
+              "length": 7852
+            },
+            {
+              "index": 25,
+              "offset": 38134,
+              "length": 7872
+            },
+            {
+              "index": 26,
+              "offset": 46006,
+              "length": 7826
+            },
+            {
+              "index": 27,
+              "offset": 53832,
+              "length": 7774
+            },
+            {
+              "index": 28,
+              "offset": 61606,
+              "length": 7788
+            },
+            {
+              "index": 29,
+              "offset": 69394,
+              "length": 7816
+            },
+            {
+              "index": 30,
+              "offset": 77210,
+              "length": 7892
+            },
+            {
+              "index": 31,
+              "offset": 85102,
+              "length": 7528
+            },
+            {
+              "index": 32,
+              "offset": 92630,
+              "length": 7338
+            },
+            {
+              "index": 33,
+              "offset": 99968,
+              "length": 7588
+            },
+            {
+              "index": 34,
+              "offset": 107556,
+              "length": 7444
+            },
+            {
+              "index": 35,
+              "offset": 115000,
+              "length": 7604
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/003.bin?v=cf1815481fb3",
+          "bytes": 122898,
+          "frames": [
+            {
+              "index": 36,
+              "offset": 0,
+              "length": 7560
+            },
+            {
+              "index": 37,
+              "offset": 7560,
+              "length": 7588
+            },
+            {
+              "index": 38,
+              "offset": 15148,
+              "length": 7670
+            },
+            {
+              "index": 39,
+              "offset": 22818,
+              "length": 7424
+            },
+            {
+              "index": 40,
+              "offset": 30242,
+              "length": 7868
+            },
+            {
+              "index": 41,
+              "offset": 38110,
+              "length": 7874
+            },
+            {
+              "index": 42,
+              "offset": 45984,
+              "length": 7842
+            },
+            {
+              "index": 43,
+              "offset": 53826,
+              "length": 7822
+            },
+            {
+              "index": 44,
+              "offset": 61648,
+              "length": 7864
+            },
+            {
+              "index": 45,
+              "offset": 69512,
+              "length": 7598
+            },
+            {
+              "index": 46,
+              "offset": 77110,
+              "length": 7596
+            },
+            {
+              "index": 47,
+              "offset": 84706,
+              "length": 7540
+            },
+            {
+              "index": 48,
+              "offset": 92246,
+              "length": 7590
+            },
+            {
+              "index": 49,
+              "offset": 99836,
+              "length": 7640
+            },
+            {
+              "index": 50,
+              "offset": 107476,
+              "length": 7686
+            },
+            {
+              "index": 51,
+              "offset": 115162,
+              "length": 7736
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/004.bin?v=96348bb1da50",
+          "bytes": 125858,
+          "frames": [
+            {
+              "index": 52,
+              "offset": 0,
+              "length": 7568
+            },
+            {
+              "index": 53,
+              "offset": 7568,
+              "length": 7966
+            },
+            {
+              "index": 54,
+              "offset": 15534,
+              "length": 7944
+            },
+            {
+              "index": 55,
+              "offset": 23478,
+              "length": 7900
+            },
+            {
+              "index": 56,
+              "offset": 31378,
+              "length": 7982
+            },
+            {
+              "index": 57,
+              "offset": 39360,
+              "length": 8010
+            },
+            {
+              "index": 58,
+              "offset": 47370,
+              "length": 7798
+            },
+            {
+              "index": 59,
+              "offset": 55168,
+              "length": 7712
+            },
+            {
+              "index": 60,
+              "offset": 62880,
+              "length": 7818
+            },
+            {
+              "index": 61,
+              "offset": 70698,
+              "length": 7684
+            },
+            {
+              "index": 62,
+              "offset": 78382,
+              "length": 7830
+            },
+            {
+              "index": 63,
+              "offset": 86212,
+              "length": 7820
+            },
+            {
+              "index": 64,
+              "offset": 94032,
+              "length": 7906
+            },
+            {
+              "index": 65,
+              "offset": 101938,
+              "length": 8060
+            },
+            {
+              "index": 66,
+              "offset": 109998,
+              "length": 7886
+            },
+            {
+              "index": 67,
+              "offset": 117884,
+              "length": 7974
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/005.bin?v=eac4ce43ae24",
+          "bytes": 132508,
+          "frames": [
+            {
+              "index": 68,
+              "offset": 0,
+              "length": 8288
+            },
+            {
+              "index": 69,
+              "offset": 8288,
+              "length": 8284
+            },
+            {
+              "index": 70,
+              "offset": 16572,
+              "length": 8332
+            },
+            {
+              "index": 71,
+              "offset": 24904,
+              "length": 8276
+            },
+            {
+              "index": 72,
+              "offset": 33180,
+              "length": 8146
+            },
+            {
+              "index": 73,
+              "offset": 41326,
+              "length": 8312
+            },
+            {
+              "index": 74,
+              "offset": 49638,
+              "length": 8412
+            },
+            {
+              "index": 75,
+              "offset": 58050,
+              "length": 8358
+            },
+            {
+              "index": 76,
+              "offset": 66408,
+              "length": 8414
+            },
+            {
+              "index": 77,
+              "offset": 74822,
+              "length": 8116
+            },
+            {
+              "index": 78,
+              "offset": 82938,
+              "length": 7968
+            },
+            {
+              "index": 79,
+              "offset": 90906,
+              "length": 8026
+            },
+            {
+              "index": 80,
+              "offset": 98932,
+              "length": 8306
+            },
+            {
+              "index": 81,
+              "offset": 107238,
+              "length": 8392
+            },
+            {
+              "index": 82,
+              "offset": 115630,
+              "length": 8452
+            },
+            {
+              "index": 83,
+              "offset": 124082,
+              "length": 8426
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/006.bin?v=203e2030418b",
+          "bytes": 137172,
+          "frames": [
+            {
+              "index": 84,
+              "offset": 0,
+              "length": 8414
+            },
+            {
+              "index": 85,
+              "offset": 8414,
+              "length": 8376
+            },
+            {
+              "index": 86,
+              "offset": 16790,
+              "length": 8458
+            },
+            {
+              "index": 87,
+              "offset": 25248,
+              "length": 8496
+            },
+            {
+              "index": 88,
+              "offset": 33744,
+              "length": 8524
+            },
+            {
+              "index": 89,
+              "offset": 42268,
+              "length": 8536
+            },
+            {
+              "index": 90,
+              "offset": 50804,
+              "length": 8598
+            },
+            {
+              "index": 91,
+              "offset": 59402,
+              "length": 8560
+            },
+            {
+              "index": 92,
+              "offset": 67962,
+              "length": 8622
+            },
+            {
+              "index": 93,
+              "offset": 76584,
+              "length": 8602
+            },
+            {
+              "index": 94,
+              "offset": 85186,
+              "length": 8626
+            },
+            {
+              "index": 95,
+              "offset": 93812,
+              "length": 8648
+            },
+            {
+              "index": 96,
+              "offset": 102460,
+              "length": 8654
+            },
+            {
+              "index": 97,
+              "offset": 111114,
+              "length": 8694
+            },
+            {
+              "index": 98,
+              "offset": 119808,
+              "length": 8700
+            },
+            {
+              "index": 99,
+              "offset": 128508,
+              "length": 8664
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/007.bin?v=e1f8a25c5aa3",
+          "bytes": 140926,
+          "frames": [
+            {
+              "index": 100,
+              "offset": 0,
+              "length": 8732
+            },
+            {
+              "index": 101,
+              "offset": 8732,
+              "length": 8718
+            },
+            {
+              "index": 102,
+              "offset": 17450,
+              "length": 8710
+            },
+            {
+              "index": 103,
+              "offset": 26160,
+              "length": 8714
+            },
+            {
+              "index": 104,
+              "offset": 34874,
+              "length": 8776
+            },
+            {
+              "index": 105,
+              "offset": 43650,
+              "length": 8754
+            },
+            {
+              "index": 106,
+              "offset": 52404,
+              "length": 8752
+            },
+            {
+              "index": 107,
+              "offset": 61156,
+              "length": 8796
+            },
+            {
+              "index": 108,
+              "offset": 69952,
+              "length": 8786
+            },
+            {
+              "index": 109,
+              "offset": 78738,
+              "length": 8838
+            },
+            {
+              "index": 110,
+              "offset": 87576,
+              "length": 8836
+            },
+            {
+              "index": 111,
+              "offset": 96412,
+              "length": 8826
+            },
+            {
+              "index": 112,
+              "offset": 105238,
+              "length": 8886
+            },
+            {
+              "index": 113,
+              "offset": 114124,
+              "length": 8916
+            },
+            {
+              "index": 114,
+              "offset": 123040,
+              "length": 8928
+            },
+            {
+              "index": 115,
+              "offset": 131968,
+              "length": 8958
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/008.bin?v=eb766ae0a87d",
+          "bytes": 145316,
+          "frames": [
+            {
+              "index": 116,
+              "offset": 0,
+              "length": 8948
+            },
+            {
+              "index": 117,
+              "offset": 8948,
+              "length": 8968
+            },
+            {
+              "index": 118,
+              "offset": 17916,
+              "length": 8946
+            },
+            {
+              "index": 119,
+              "offset": 26862,
+              "length": 8946
+            },
+            {
+              "index": 120,
+              "offset": 35808,
+              "length": 8990
+            },
+            {
+              "index": 121,
+              "offset": 44798,
+              "length": 9034
+            },
+            {
+              "index": 122,
+              "offset": 53832,
+              "length": 9010
+            },
+            {
+              "index": 123,
+              "offset": 62842,
+              "length": 9106
+            },
+            {
+              "index": 124,
+              "offset": 71948,
+              "length": 9084
+            },
+            {
+              "index": 125,
+              "offset": 81032,
+              "length": 9096
+            },
+            {
+              "index": 126,
+              "offset": 90128,
+              "length": 9114
+            },
+            {
+              "index": 127,
+              "offset": 99242,
+              "length": 9156
+            },
+            {
+              "index": 128,
+              "offset": 108398,
+              "length": 9238
+            },
+            {
+              "index": 129,
+              "offset": 117636,
+              "length": 9206
+            },
+            {
+              "index": 130,
+              "offset": 126842,
+              "length": 9242
+            },
+            {
+              "index": 131,
+              "offset": 136084,
+              "length": 9232
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/009.bin?v=a55f4f5c7536",
+          "bytes": 148172,
+          "frames": [
+            {
+              "index": 132,
+              "offset": 0,
+              "length": 9256
+            },
+            {
+              "index": 133,
+              "offset": 9256,
+              "length": 9244
+            },
+            {
+              "index": 134,
+              "offset": 18500,
+              "length": 9224
+            },
+            {
+              "index": 135,
+              "offset": 27724,
+              "length": 9264
+            },
+            {
+              "index": 136,
+              "offset": 36988,
+              "length": 9260
+            },
+            {
+              "index": 137,
+              "offset": 46248,
+              "length": 9258
+            },
+            {
+              "index": 138,
+              "offset": 55506,
+              "length": 9256
+            },
+            {
+              "index": 139,
+              "offset": 64762,
+              "length": 9256
+            },
+            {
+              "index": 140,
+              "offset": 74018,
+              "length": 9262
+            },
+            {
+              "index": 141,
+              "offset": 83280,
+              "length": 9284
+            },
+            {
+              "index": 142,
+              "offset": 92564,
+              "length": 9268
+            },
+            {
+              "index": 143,
+              "offset": 101832,
+              "length": 9268
+            },
+            {
+              "index": 144,
+              "offset": 111100,
+              "length": 9268
+            },
+            {
+              "index": 145,
+              "offset": 120368,
+              "length": 9268
+            },
+            {
+              "index": 146,
+              "offset": 129636,
+              "length": 9268
+            },
+            {
+              "index": 147,
+              "offset": 138904,
+              "length": 9268
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/javelin/010.bin?v=88e1c1b0c26e",
+          "bytes": 18536,
+          "frames": [
+            {
+              "index": 148,
+              "offset": 0,
+              "length": 9268
+            },
+            {
+              "index": 149,
+              "offset": 9268,
+              "length": 9268
+            }
+          ]
+        }
+      ],
+      "chunkVersion": 1,
+      "chunkBytes": 1244710,
+      "fps": 60
+    },
+    "what": "The four propellers run up and down on their motors, neighbours turning opposite ways; then the six cover screws come out, the cover lifts off the front bay and the front battery pack rises out of it, over the flight controller and its wiring. The airframe stands still.",
+    "motionSha256": "4de77bcfa57c95bfeaef551f3aac0f2765f2df320ff601a83c8e22f887bae986",
+    "union": [
+      0.2875,
+      0.1686,
+      0.6937,
+      0.815
+    ],
+    "zero": "the cover, byte for byte",
+    "motion": {
+      "largestChange": 2.781,
+      "atFrame": 44,
+      "first": 0.1093,
+      "last": 0,
+      "jumps": []
+    },
+    "windows": {
+      "wide": {
+        "published": {
+          "zoom": 1.35,
+          "cx": 0.5,
+          "cy": 0.49
+        },
+        "chosen": {
+          "zoom": 1.35,
+          "cy": 0.475,
+          "cx": 0.5
+        },
+        "largestThatFits": {
+          "zoom": 1.3,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "gapWithPublished": 0.0409,
+        "gap": 0.0274,
+        "size": {
+          "publishedCover": 0.51,
+          "newCover": 0.505,
+          "newWholePass": 0.565
+        }
+      },
+      "phone": {
+        "published": {
+          "zoom": 2.11,
+          "cx": 0.489,
+          "cy": 0.5
+        },
+        "chosen": {
+          "zoom": 2.08,
+          "cx": 0.489,
+          "cy": 0.49
+        },
+        "largestThatFits": {
+          "zoom": 2.11,
+          "cx": 0.491,
+          "cy": 0.492
+        },
+        "gapWithPublished": 0.0335,
+        "gap": 0.049,
+        "size": {
+          "publishedCover": 0.797,
+          "newCover": 0.778,
+          "newWholePass": 0.871
+        }
+      }
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -11.288986206054682,
+        3.6383359432220437,
+        2.892053842544556
+      ],
+      "target": [
+        0.021946907043457028,
+        0.8106017112731932,
+        0.06432056427001964
+      ],
+      "up": [
+        0.2286649165404933,
+        0.971825284349536,
+        -0.05716618443164306
+      ],
+      "zoom": 1,
+      "frameWidth": 3.8319310336914083,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/javelin-20261223/geometry.4a49d966ac0ad6aa.bin.gz": "81ef55c1c3a7",
+      "assets/studio-motion/javelin-20261223/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/studio-motion/javelin-20261223/manifest.458587c6f0049a17.json": "f3798b0be605",
+      "studio-finish-worn-print-20261223.js": "b2448cde6054",
+      "studio-finishes-20261223.js": "c950217e0fe9",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "57512512ca8d",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900",
+    "placed": [
+      "assets/exploded/home-models-20261224/sd/javelin/",
+      "assets/exploded/home-models-20261224/sd/chunks/javelin/"
+    ]
+  },
+  "lines": {
+    "row": [
+      "1fe613f4af65",
+      "af92157f17a4",
+      0.323,
+      0.677,
+      0.358,
+      0.639,
+      "assets/editorial/lines-20261224/"
+    ],
+    "fit": {
+      "linePixels": 12932,
+      "meanDistanceToCoverEdgePx": 0.254,
+      "medianDistanceToCoverEdgePx": 0,
+      "p90DistanceToCoverEdgePx": 1,
+      "shareWithin1PxOfCoverEdge": 0.9617,
+      "shareWithin2PxOfCoverEdge": 0.9818,
+      "silhouetteLinePixels": 5340,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.591,
+      "maskIoUWithCoverNonWhite": 0.9805,
+      "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
+    },
+    "bytes": [
+      15452,
+      6916
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -11.288986206054682,
+        3.6383359432220437,
+        2.892053842544556
+      ],
+      "target": [
+        0.021946907043457028,
+        0.8106017112731932,
+        0.06432056427001964
+      ],
+      "up": [
+        0.2286649165404933,
+        0.971825284349536,
+        -0.05716618443164306
+      ],
+      "zoom": 1,
+      "frameWidth": 3.8319310336914083,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/javelin-20261223/geometry.4a49d966ac0ad6aa.bin.gz": "81ef55c1c3a7",
+      "assets/studio-motion/javelin-20261223/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/studio-motion/javelin-20261223/manifest.458587c6f0049a17.json": "f3798b0be605",
+      "assets/studio-motion/javelin-20261223/motion.2ebff6ebb8362b6f.bin.gz": "c72e12966f0b",
+      "studio-finish-worn-print-20261223.js": "b2448cde6054",
+      "studio-finishes-20261223.js": "c950217e0fe9",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "57512512ca8d",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900",
+    "placed": [
+      "assets/editorial/lines-20261224/javelin.webp",
+      "assets/editorial/lines-20261224/javelin-600.webp"
+    ]
+  }
+}

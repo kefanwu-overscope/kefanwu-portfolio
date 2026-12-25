@@ -2,6 +2,19 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Five guided tours (vine robot, carbon seat, Javelin, LiDAR scanner, brake), with their homepage cards and studio exhibits · 2026-12-24
+
+Commit: this entry's own commit, parent dfafbe53 (the entry below); written before the push, so it holds no live result. The owner's words of 2026-12-24: "这些动画做好了之后都可以直接上线。" (these animations may all go live once they are done), "首页的模型也替换成你新建的" (replace the homepage's models with the ones you made too), and for the charts "你要像其他一样，就是做一个动画" (make an animation, like the others). They saw draft films, not the finished tours and cards; staging, cameras and wording are agent decisions they can change.
+
+- **Tours**, Design then Fabrication on both detail pages: vineRobot 14 beats, 132.9 s; carbonSeat 11, 105.9 s; javelin 12, 111.1 s; scanner 13, 120 s; brakeSim 10, 111.2 s. What is schematic: `tools/model-tour/README.md` and `tools/<vine-robot|carbon-seat|javelin|scanner|brake-front>-20261223/README.md`. `?story=classic` keeps the earlier models.
+- **Mk.7 seat, added the same evening** (the owner: "seat我之前做过fea可以加上…目前使用了2年仍然无故障", their earlier FEA may be added; in use for two years without a failure): a new Design step "Analysis", simulated displacement only (778 N on the back, about 1 g of straight-line acceleration, up to 14.3 mm; no strength margin); the tour is now 9 beats, 87.3 s. The status and the gallery caption (the owner's own study: 890 N, 15.67 mm) say so too.
+- **jA/Cket, added the same evening** (the owner: "可以用5秒左右在03/decision里面讲一下peltier的功能", about 5 s in step 03 on what a Peltier module does): step 03 opens one module and shows the current and the heat; still 13 beats, now 119.4 s, with one sentence and one record item on the page.
+- **Page text**: every change is listed in `tools/readability-tests/approved-edits-20261224-*.json`; `detailParagraphs` are untouched. The scanner page no longer names a teammate. The brake gets no new strength number; its published strength text stands, because its wording is the owner's to decide.
+- **Homepage and studio**: five new covers, card movements (camera held), line drawings and room exhibits from the tours' models, made with `tools/home-models-20261224/`.
+- **Cache label** `?v=home-20261224`; homepage manifest `manifest-white-20261225.json`; the detail manifest is unchanged. No published asset is overwritten.
+- **Open, for the owner.** Scanner: whether the switches' second leads go to 3.3 V (as drawn) or ground; whether the controller sat on a mini breadboard too (drawn so); which guide rod was out of parallel. Javelin: whether and where the Remote ID module is fitted; the packs' length; whether the propellers were off on the stand (drawn off). Brake: how the plate and the disc were held, whether both faces were ground, which versions had the wrong temperature.
+- **Not tested.** Real phones and touch, Safari, Firefox. The clearance sweeps are those of each tour's own branch; they were not run again on the joined tree.
+
 ## Three guided tours (AURA, jA/Cket, the Mk.7 seat), a seventeenth project, and new cards and exhibits for AURA and the seat · 2026-12-24
 
 Commit: this entry's own commit, parent e9f07ada; written before the push, so it holds no live result. The owner asked for the tours and for jA/Cket on 2026-12-23 and watched draft films on 2026-12-24. Their words that day: "Aura 的我很满意，你可以不用改了" (I am very satisfied with AURA's, you need not change it), "这些动画做好了之后都可以直接上线。" (these animations may all go live once they are done), "首页的模型也替换成你新建的" (replace the homepage's models with the ones you made too). jA/Cket's and the seat's tours were revised after the drafts, and the owner has not seen jA/Cket's page and card, or the new cards of AURA and the seat. How everything is done is an agent decision they can change.

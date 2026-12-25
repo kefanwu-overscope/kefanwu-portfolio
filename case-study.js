@@ -83,13 +83,22 @@
   const TOUR_PROJECTS = {
     // Two chapters (2026-12-15): Design, eight steps (twelve until machining-20261216, which drops goal, requirements, phasing and build); Fabrication, five (named How it was made until the navigator release).
     steering: { id: 'steering-20261203', steps: 13, chapters: [['Design', 8], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
-    vineRobot: { id: 'vineRobot-20261205', steps: 9, subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 }, solid: true },
+    // Two chapters (2026-12-24): Design, nine steps; Fabrication, five.
+    vineRobot: { id: 'vineRobot-20261223', module: '20261223', steps: 14, chapters: [['Design', 9], ['Fabrication', 5]], subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 }, solid: true },
     // Two chapters: Design (eight steps) and Fabrication (four).
     aura: { id: 'aura-20261223', module: '20261223', steps: 12, chapters: [['Design', 8], ['Fabrication', 4]], subject: 'swerve module', footprint: { x0: 0.220, x1: 0.780, y0: 0.178, y1: 0.821 } },
     // Two chapters: Design (seven steps) and Fabrication (six).
     jacket: { id: 'jacket-20261224', module: '20261224', steps: 13, chapters: [['Design', 7], ['Fabrication', 6]], subject: 'cooling module', footprint: { x0: 0.328, x1: 0.672, y0: 0.193, y1: 0.807 } },
-    // Two chapters: Design (four steps) and Fabrication (four).
-    seat: { id: 'seat-20261223', module: '20261223', steps: 8, chapters: [['Design', 4], ['Fabrication', 4]], subject: 'driver seat', footprint: { x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 } },
+    // Two chapters: Design (five steps) and Fabrication (four).
+    seat: { id: 'seat-20261223', module: '20261223', steps: 9, chapters: [['Design', 5], ['Fabrication', 4]], subject: 'driver seat', footprint: { x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 } },
+    // Two chapters (2026-12-24): Design, three steps; Fabrication, eight.
+    carbonSeat: { id: 'carbonSeat-20261223', module: '20261223', steps: 11, chapters: [['Design', 3], ['Fabrication', 8]], subject: 'seat shell', footprint: { x0: 0.333, x1: 0.667, y0: 0.182, y1: 0.818 } },
+    // Two chapters (2026-12-24): Design, seven steps; Fabrication, five (the bench test stands at its end).
+    javelin: { id: 'javelin-20261223', module: '20261223', steps: 12, chapters: [['Design', 7], ['Fabrication', 5]], subject: 'aircraft', footprint: { x0: 0.326, x1: 0.676, y0: 0.198, y1: 0.799 } },
+    // Two chapters: Design (nine steps) and Fabrication (four).
+    scanner: { id: 'scanner-20261223', module: '20261223', steps: 13, chapters: [['Design', 9], ['Fabrication', 4]], subject: 'LiDAR scanner', footprint: { x0: 0.2272, x1: 0.7717, y0: 0.1283, y1: 0.8758 } },
+    // Two chapters: Design (seven steps) and Fabrication (three).
+    brakeSim: { id: 'brakeSim-20261223', module: '20261223', steps: 10, chapters: [['Design', 7], ['Fabrication', 3]], subject: 'brake', footprint: { x0: 0.237, x1: 0.819, y0: 0.108, y1: 0.893 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
   const tourInfo = tourKey ? TOUR_PROJECTS[tourKey] : null;
@@ -207,9 +216,9 @@
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
   // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
-  const TOUR_COVERS = { aura: 'assets/editorial/aura-20261223/', seat: 'assets/editorial/seat-mk7-20261224/' };
+  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/brake-front-20261223/' };
   // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
-  const NEW_CARDS = ['aura', 'seat'];
+  const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim'];
   const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
   const coverFiles = (key) => {
     const coverDirectory = tourCover(key) ? TOUR_COVERS[key] : key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-assembly-20261223/' : key === 'jacket' ? 'assets/editorial/jacket-20261223/' : 'assets/editorial/white-20261011/';
@@ -406,12 +415,21 @@
       `<a class="text-link" href="${escape(source.href)}" target="_blank" rel="noopener">${linkText(escape(source.label))}<span class="sr-only"> (opens in a new tab)</span></a>`).join('')}</div>` : '';
   }
 
+  // Items with a line drawing of their own (the brake rotor's versions) stand side by side, in order, between the terms before
+  // and after them; a term may have small drawings under its words.
   function documentedDetails() {
-    return (supplement.sections || []).map((section) => `<details class="documented-detail" id="${escape(section.id)}">
-      <summary>${escape(section.title)}</summary>
-      <div class="source-detail-body"><dl class="documented-specs">${section.items.map((item) =>
-        `<div><dt>${escape(item.label)}</dt><dd>${escape(item.value)}</dd></div>`).join('')}</dl></div>
-    </details>`).join('');
+    const drawn = ({ src, alt }) => `<img src="${escape(src)}" alt="${escape(alt)}" width="194" height="194" loading="lazy" decoding="async">`;
+    const terms = (items) => (items.length ? `<dl class="documented-specs">${items.map((item) =>
+      `<div><dt>${escape(item.label)}</dt><dd>${escape(item.value)}${item.drawings ? `<span class="version-small">${item.drawings.map(drawn).join('')}</span>` : ''}</dd></div>`).join('')}</dl>` : '');
+    return (supplement.sections || []).map(({ id, title, items }) => {
+      const first = items.findIndex((item) => item.drawing), row = items.filter((item) => item.drawing);
+      const versions = row.length ? `<ol class="version-row">${row.map((item) =>
+        `<li id="${escape(item.id)}">${drawn(item.drawing)}<div><p class="version-name">${escape(item.label)}</p><p>${escape(item.value)}</p></div></li>`).join('')}</ol>` : '';
+      return `<details class="documented-detail" id="${escape(id)}">
+      <summary>${escape(title)}</summary>
+      <div class="source-detail-body">${row.length ? terms(items.slice(0, first)) + versions + terms(items.slice(first + row.length)) : terms(items)}</div>
+    </details>`;
+    }).join('');
   }
 
   function billOfMaterials() {
@@ -697,7 +715,7 @@
       poster.addEventListener('load', onDecoded, { once: true });
       poster.addEventListener('error', onDecoded, { once: true });
     }
-    import('./project-motion-arrival.js?v=tours-20261224').then(({ frameArrival }) => {
+    import('./project-motion-arrival.js?v=home-20261224').then(({ frameArrival }) => {
       if (done) return;
       claimed = true;
       stop();

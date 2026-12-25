@@ -1,0 +1,17 @@
+{
+  "package": { "branch": "brakeSim-tour2", "commit": "bbd0d2e6", "manifest": "assets/studio-motion/brake-front-20261223/manifest.a03860dc35a16b10.json" },
+  "published": { "cover": "assets/editorial/brake-front-20261223/brakeSim-wide-", "arrival": "assets/detail-drawing-20261224-brake/brakeSim.8daf817f98/" },
+  "arrival": {
+    "why": "From the disc outwards: disc, hub with its pins and clips, pads and pistons, caliper.",
+    "steps": [["group:rotor"], ["group:hub", "group:pins", "group:clips"], ["group:pad_outboard", "group:pad_inboard", "group:piston_outboard", "group:piston_inboard"], ["group:caliper_outboard", "group:caliper_inboard", "group:caliper_screws", "group:pad_pins"]]
+  },
+  "windows": { "phone": { "zoom": 1.52, "cx": 0.528, "cy": 0.498 } },
+  "lines": { "alpha_levels": 16 },
+  "exhibit": {
+    "together": [[["group:rotor"], 0.16, 0.0055], [["name:caliper_inboard"], 0.02, 0.02],
+      [["name:brake_pin_1"], 0.018, 0.2], [["name:brake_pin_2"], 0.018, 0.2], [["name:brake_pin_3"], 0.018, 0.2], [["name:brake_pin_4"], 0.018, 0.2], [["name:brake_pin_5"], 0.018, 0.2], [["name:brake_pin_6"], 0.018, 0.2]],
+    "parts": [[["group:hub"], 0.05], [["name:caliper_outboard"], 0.07]], "ratio": 0.02, "maxError": 0.02,
+    "leaveOut": ["group:caliper_screws", "group:pad_pins", "group:clips", "name^:piston", "name:bleed_screw"]
+  },
+  "alt": "Perforated cast-iron brake rotor on its hub, with the pads and caliper, before heating."
+}

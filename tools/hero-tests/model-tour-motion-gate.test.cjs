@@ -1,6 +1,6 @@
 // The shared tour engine's wait for a required source motion (project-model-tour-20261221.js), in Chrome.
 // No shipped tour needs its source motion now (vineRobot v2 poses the model itself: sourceMotion false),
-// but the engine keeps the path, so it is exercised here on a test-only variant: the vine module is served
+// but the engine keeps the path, so it is exercised here on a test-only variant: the earlier vine tour (earlier-vine.cjs) is served
 // patched by Playwright's route() in this test's own browser context only (sourceMotion true, a required
 // motion on its 'grow' channel); nothing on the site changes. The motion 9 s late (1440) and 40 s late
 // (390): the clock waits at 0 until it is in, then runs from 0 and the motion is sought through the beat;
@@ -28,7 +28,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const DESKTOP = { viewport: { width: 1440, height: 900 } };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 const URL_CS = "case-study.html?project=vineRobot";
-const MODULE = /project-model-tour-vineRobot-20261221\.js(\?|$)/;
+const { earlierVine } = require("./earlier-vine.cjs");
 const MOTION = /assets\/studio-motion\/vineRobot\/motion\.[0-9a-f]+\.bin\.gz/;
 // The test-only variant: the shipped module with its source motion required (its 'grow' channel seeks it).
 const SHIPPED = "sourceMotion: false,";
@@ -55,12 +55,10 @@ test("model tour engine: a tour that needs its source motion", { skip: chromium 
   const open = async (options, { motion } = {}) => {
     const ctx = await browser.newContext(options);
     let patched = 0;
-    await ctx.route(MODULE, async (route) => {
-      const response = await route.fetch();
-      const text = await response.text();
+    await earlierVine(ctx, (text) => {
       if (text.split(SHIPPED).length !== 2) throw new Error("the motion patch does not apply: the vine module no longer says 'sourceMotion: false,' once");
       patched++;
-      await route.fulfill({ response, body: text.replace(SHIPPED, NEEDS) });
+      return text.replace(SHIPPED, NEEDS);
     });
     if (motion) await ctx.route(MOTION, motion);
     const page = await ctx.newPage();

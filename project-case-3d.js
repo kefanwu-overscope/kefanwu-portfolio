@@ -35,10 +35,14 @@ function mount() {
   // (seven-tours-20261223) A project whose tour has a newer model than the pinned story and the room (assets/studio-motion/index.json): its own listing,
   // with the parts only its scenes need.
   const TOUR_MODELS = {
+    vineRobot: 'assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json',
     aura: 'assets/studio-motion/aura-20261223/sets-manifest.6d119418da212eaa.json',
     seat: 'assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json',
   };
   const ownModel = tourMode ? TOUR_MODELS[key] : undefined;
+  // The pinned story (?story=classic) keeps the model it was written for where the tour has a newer one (seven-tours-20261223).
+  const STORY_MODELS = { carbonSeat: 'assets/studio-motion/carbonSeat/manifest.0bf7f9454f6e0f98.json', javelin: 'assets/studio-motion/javelin/manifest.abd6d43cbbda460e.json', scanner: 'assets/studio-motion/scanner-color-20261024/manifest.a1cc555f640dade9.json', brakeSim: 'assets/studio-motion/brake-dr-20261005/manifest.e56b939e20fccf16.json' };
+  const storyModel = !tourMode && STORY_MODELS[key];
   const tourSteps = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen'][Number(host.dataset.tourSteps)] || host.dataset.tourSteps;
   let freeExploration = !scrollDriven && !tourMode, guidedProgress = 0, director = null;
   // Every other stage draws at the screen's density (project-stage-density-20261214.js), stepping back
@@ -362,7 +366,7 @@ function mount() {
     receiveStatus({ state: 'loading' });
     const current = () => ticket === generation && !disposed && !suspended;
     try {
-      const { createStudioInspector } = await import('./studio-inspector.js?v=tours-20261224');
+      const { createStudioInspector } = await import('./studio-inspector.js?v=home-20261224');
       if (!current() || signal.aborted) return;
       let pixelRatio = null;
       if (tourMode) {
@@ -396,9 +400,10 @@ function mount() {
         canvas,
         transparentBackground: false,
         backgroundColor: 0xffffff,
-        manifestUrl: ownModel ? () => ownModel : undefined,
-        // Match the re-framed AURA frames and covers shown on this page (its tour's model has a camera of its own).
-        derivativeFrames: !ownModel,
+        manifestUrl: ownModel || storyModel ? () => ownModel || storyModel : undefined,
+        // Match the re-framed AURA frames and covers shown on this page (its tour's model has a camera of its own;
+        // the scanner's framing is its newer model's, and its story's frames keep the older one's).
+        derivativeFrames: !ownModel && !(storyModel && key === 'scanner'),
         // Shader links must not stop what is on screen while the model loads (?warm=off: linked inside the first draw).
         warmPrograms: !/[?&]warm=off(&|$)/.test(window.location?.search || ''),
         holdDraw: () => Boolean(viewport.dataset.arrival),

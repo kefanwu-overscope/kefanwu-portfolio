@@ -1,0 +1,1473 @@
+{
+  "key": "vineRobot",
+  "package": {
+    "branch": "vine-full",
+    "commit": "4aacf68fb61ad637037b9d37b0d46ce0f7eca294",
+    "manifest": "assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json",
+    "sha256": "39bbfaf204eaa17bbfb8723ad6dad847161a2703d02ad564867bbedbdf917b53"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/home-models-20261224/vineRobot-wide-480.webp?v=446cd12ed83b"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/home-models-20261224/vineRobot-wide-960.webp?v=e2eca5c67f2e"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/home-models-20261224/vineRobot-wide-1200.webp?v=801162804de8"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/home-models-20261224/vineRobot-wide-1800.webp?v=a9952b22a87e"
+      }
+    ],
+    "of": "made here",
+    "ink": [
+      0.3328,
+      0.192,
+      0.6672,
+      0.8056
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -9.355234146118164,
+        5.735403060913082,
+        6.165333271026613
+      ],
+      "target": [
+        0.034247398376464844,
+        1.4579734802246092,
+        0.166498184204102
+      ],
+      "up": [
+        0.30201643560203034,
+        0.9335707977245284,
+        -0.19295501616240007
+      ],
+      "zoom": 1,
+      "frameWidth": 7.7704965913698585,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/vine-robot-20261223/geometry.682d30999d728b42.bin.gz": "dcb3daed9de0",
+      "assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json": "13a483baef90",
+      "assets/studio-motion/vineRobot/initial-motion.ec561d3317041e44.bin.gz": "1ecb8d23c15b",
+      "assets/studio-motion/vineRobot/motion.8bedc103188fd7b2.bin.gz": "eccb9c786873",
+      "studio-finishes-20261223.js": "c20b02750861",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "441e75f22c92",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "39bbfaf204eaa17bbfb8723ad6dad847161a2703d02ad564867bbedbdf917b53",
+    "placed": [
+      "assets/editorial/home-models-20261224/vineRobot-wide-480.webp",
+      "assets/editorial/home-models-20261224/vineRobot-wide-960.webp",
+      "assets/editorial/home-models-20261224/vineRobot-wide-1200.webp",
+      "assets/editorial/home-models-20261224/vineRobot-wide-1800.webp"
+    ]
+  },
+  "frames": {
+    "entry": {
+      "mode": "extension",
+      "label": "Vine extension",
+      "width": 640,
+      "height": 427,
+      "poster": "assets/exploded/home-models-20261224/sd/vineRobot/000.webp?v=bf00fd0d7c72",
+      "frames": [
+        "assets/exploded/home-models-20261224/sd/vineRobot/000.webp?v=bf00fd0d7c72",
+        "assets/exploded/home-models-20261224/sd/vineRobot/001.webp?v=bf00fd0d7c72",
+        "assets/exploded/home-models-20261224/sd/vineRobot/002.webp?v=bf00fd0d7c72",
+        "assets/exploded/home-models-20261224/sd/vineRobot/003.webp?v=bf00fd0d7c72",
+        "assets/exploded/home-models-20261224/sd/vineRobot/004.webp?v=d002a00f092f",
+        "assets/exploded/home-models-20261224/sd/vineRobot/005.webp?v=58ebe886dd37",
+        "assets/exploded/home-models-20261224/sd/vineRobot/006.webp?v=4305b4f0d4c6",
+        "assets/exploded/home-models-20261224/sd/vineRobot/007.webp?v=e06c52f8d649",
+        "assets/exploded/home-models-20261224/sd/vineRobot/008.webp?v=fa4dc31555a1",
+        "assets/exploded/home-models-20261224/sd/vineRobot/009.webp?v=6670aa3a5f99",
+        "assets/exploded/home-models-20261224/sd/vineRobot/010.webp?v=455221f6de6a",
+        "assets/exploded/home-models-20261224/sd/vineRobot/011.webp?v=3e406186ad07",
+        "assets/exploded/home-models-20261224/sd/vineRobot/012.webp?v=00be74c5ab53",
+        "assets/exploded/home-models-20261224/sd/vineRobot/013.webp?v=47deb571148e",
+        "assets/exploded/home-models-20261224/sd/vineRobot/014.webp?v=12bf995c7149",
+        "assets/exploded/home-models-20261224/sd/vineRobot/015.webp?v=08857229468d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/016.webp?v=21cbe6d72a0e",
+        "assets/exploded/home-models-20261224/sd/vineRobot/017.webp?v=39faaf27520f",
+        "assets/exploded/home-models-20261224/sd/vineRobot/018.webp?v=1250a90af6b6",
+        "assets/exploded/home-models-20261224/sd/vineRobot/019.webp?v=3277053275f6",
+        "assets/exploded/home-models-20261224/sd/vineRobot/020.webp?v=0fa92cdbc283",
+        "assets/exploded/home-models-20261224/sd/vineRobot/021.webp?v=51c7d4636b18",
+        "assets/exploded/home-models-20261224/sd/vineRobot/022.webp?v=e1076650f648",
+        "assets/exploded/home-models-20261224/sd/vineRobot/023.webp?v=6027f7548f30",
+        "assets/exploded/home-models-20261224/sd/vineRobot/024.webp?v=cc3f42cf796d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/025.webp?v=8dd585f83587",
+        "assets/exploded/home-models-20261224/sd/vineRobot/026.webp?v=4349b42c4e79",
+        "assets/exploded/home-models-20261224/sd/vineRobot/027.webp?v=dd0e6819ca24",
+        "assets/exploded/home-models-20261224/sd/vineRobot/028.webp?v=f18c8b0af064",
+        "assets/exploded/home-models-20261224/sd/vineRobot/029.webp?v=5a20a3439cfb",
+        "assets/exploded/home-models-20261224/sd/vineRobot/030.webp?v=fb0d6d9c70a1",
+        "assets/exploded/home-models-20261224/sd/vineRobot/031.webp?v=0a16932ef12c",
+        "assets/exploded/home-models-20261224/sd/vineRobot/032.webp?v=51dd265af80d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/033.webp?v=1b22e21ccccf",
+        "assets/exploded/home-models-20261224/sd/vineRobot/034.webp?v=01f94076cd8d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/035.webp?v=e51d46cc62b0",
+        "assets/exploded/home-models-20261224/sd/vineRobot/036.webp?v=5e497848ab4a",
+        "assets/exploded/home-models-20261224/sd/vineRobot/037.webp?v=42486c185fd4",
+        "assets/exploded/home-models-20261224/sd/vineRobot/038.webp?v=ecac7fc6095d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/039.webp?v=b1f2eabf34f3",
+        "assets/exploded/home-models-20261224/sd/vineRobot/040.webp?v=bacf579d39ec",
+        "assets/exploded/home-models-20261224/sd/vineRobot/041.webp?v=641f56a8e924",
+        "assets/exploded/home-models-20261224/sd/vineRobot/042.webp?v=819d7db96cb5",
+        "assets/exploded/home-models-20261224/sd/vineRobot/043.webp?v=3807bb78926d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/044.webp?v=eb9d85689408",
+        "assets/exploded/home-models-20261224/sd/vineRobot/045.webp?v=e8809a484dcd",
+        "assets/exploded/home-models-20261224/sd/vineRobot/046.webp?v=f0b1defcdf63",
+        "assets/exploded/home-models-20261224/sd/vineRobot/047.webp?v=d33479275515",
+        "assets/exploded/home-models-20261224/sd/vineRobot/048.webp?v=c51bbc42ebf1",
+        "assets/exploded/home-models-20261224/sd/vineRobot/049.webp?v=e35a6a9a5cd7",
+        "assets/exploded/home-models-20261224/sd/vineRobot/050.webp?v=2d398feb27e5",
+        "assets/exploded/home-models-20261224/sd/vineRobot/051.webp?v=73722ea02564",
+        "assets/exploded/home-models-20261224/sd/vineRobot/052.webp?v=ec3018bac3c9",
+        "assets/exploded/home-models-20261224/sd/vineRobot/053.webp?v=834a322311f5",
+        "assets/exploded/home-models-20261224/sd/vineRobot/054.webp?v=5871efdb0c78",
+        "assets/exploded/home-models-20261224/sd/vineRobot/055.webp?v=6617379a2f6e",
+        "assets/exploded/home-models-20261224/sd/vineRobot/056.webp?v=3317228dde55",
+        "assets/exploded/home-models-20261224/sd/vineRobot/057.webp?v=5d7728957987",
+        "assets/exploded/home-models-20261224/sd/vineRobot/058.webp?v=88631a0e6bed",
+        "assets/exploded/home-models-20261224/sd/vineRobot/059.webp?v=58c074d9ff4d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/060.webp?v=9018eb3c2194",
+        "assets/exploded/home-models-20261224/sd/vineRobot/061.webp?v=7ab6dd6bfe1a",
+        "assets/exploded/home-models-20261224/sd/vineRobot/062.webp?v=a7da078acea2",
+        "assets/exploded/home-models-20261224/sd/vineRobot/063.webp?v=e322e53a8096",
+        "assets/exploded/home-models-20261224/sd/vineRobot/064.webp?v=c50349409c71",
+        "assets/exploded/home-models-20261224/sd/vineRobot/065.webp?v=fbd012778de4",
+        "assets/exploded/home-models-20261224/sd/vineRobot/066.webp?v=52f74ae94217",
+        "assets/exploded/home-models-20261224/sd/vineRobot/067.webp?v=e88db2f080b3",
+        "assets/exploded/home-models-20261224/sd/vineRobot/068.webp?v=5eb197597cc5",
+        "assets/exploded/home-models-20261224/sd/vineRobot/069.webp?v=5baeb3de556d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/070.webp?v=34e7734505c8",
+        "assets/exploded/home-models-20261224/sd/vineRobot/071.webp?v=1c7b22aa2815",
+        "assets/exploded/home-models-20261224/sd/vineRobot/072.webp?v=ce30a61c20e8",
+        "assets/exploded/home-models-20261224/sd/vineRobot/073.webp?v=1634c0f1e16c",
+        "assets/exploded/home-models-20261224/sd/vineRobot/074.webp?v=4151d125496b",
+        "assets/exploded/home-models-20261224/sd/vineRobot/075.webp?v=dda7df1a3434",
+        "assets/exploded/home-models-20261224/sd/vineRobot/076.webp?v=8157dda849b0",
+        "assets/exploded/home-models-20261224/sd/vineRobot/077.webp?v=d2d4fc6d5ba2",
+        "assets/exploded/home-models-20261224/sd/vineRobot/078.webp?v=f0924969789e",
+        "assets/exploded/home-models-20261224/sd/vineRobot/079.webp?v=cd81d2174211",
+        "assets/exploded/home-models-20261224/sd/vineRobot/080.webp?v=343214acb29e",
+        "assets/exploded/home-models-20261224/sd/vineRobot/081.webp?v=58feb6a1fcc0",
+        "assets/exploded/home-models-20261224/sd/vineRobot/082.webp?v=89f34d66cab7",
+        "assets/exploded/home-models-20261224/sd/vineRobot/083.webp?v=7e3b8c0a26b4",
+        "assets/exploded/home-models-20261224/sd/vineRobot/084.webp?v=6ca61fdd0cdb",
+        "assets/exploded/home-models-20261224/sd/vineRobot/085.webp?v=8ed9dba5cd7c",
+        "assets/exploded/home-models-20261224/sd/vineRobot/086.webp?v=1a02841f616f",
+        "assets/exploded/home-models-20261224/sd/vineRobot/087.webp?v=eb71d0cc7558",
+        "assets/exploded/home-models-20261224/sd/vineRobot/088.webp?v=687f660dda35",
+        "assets/exploded/home-models-20261224/sd/vineRobot/089.webp?v=170fa041250c",
+        "assets/exploded/home-models-20261224/sd/vineRobot/090.webp?v=55231e7f5ce1",
+        "assets/exploded/home-models-20261224/sd/vineRobot/091.webp?v=3839ce2b6ee6",
+        "assets/exploded/home-models-20261224/sd/vineRobot/092.webp?v=587b99d5e7ab",
+        "assets/exploded/home-models-20261224/sd/vineRobot/093.webp?v=316192eba07d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/094.webp?v=f6afda5a9314",
+        "assets/exploded/home-models-20261224/sd/vineRobot/095.webp?v=bc2fff1261e4",
+        "assets/exploded/home-models-20261224/sd/vineRobot/096.webp?v=b79fe038f66a",
+        "assets/exploded/home-models-20261224/sd/vineRobot/097.webp?v=eb9c5b1ddae8",
+        "assets/exploded/home-models-20261224/sd/vineRobot/098.webp?v=9596766555a1",
+        "assets/exploded/home-models-20261224/sd/vineRobot/099.webp?v=954fb08c5c6c",
+        "assets/exploded/home-models-20261224/sd/vineRobot/100.webp?v=8a215a613221",
+        "assets/exploded/home-models-20261224/sd/vineRobot/101.webp?v=8826f958a2f1",
+        "assets/exploded/home-models-20261224/sd/vineRobot/102.webp?v=7a9fdf913ef3",
+        "assets/exploded/home-models-20261224/sd/vineRobot/103.webp?v=1c57952357d4",
+        "assets/exploded/home-models-20261224/sd/vineRobot/104.webp?v=d599f090beb2",
+        "assets/exploded/home-models-20261224/sd/vineRobot/105.webp?v=96ee596244a6",
+        "assets/exploded/home-models-20261224/sd/vineRobot/106.webp?v=b537ff4c7dbb",
+        "assets/exploded/home-models-20261224/sd/vineRobot/107.webp?v=3394160901b4",
+        "assets/exploded/home-models-20261224/sd/vineRobot/108.webp?v=2ec20e924b03",
+        "assets/exploded/home-models-20261224/sd/vineRobot/109.webp?v=6143c4ee51b7",
+        "assets/exploded/home-models-20261224/sd/vineRobot/110.webp?v=960cc8e09cdd",
+        "assets/exploded/home-models-20261224/sd/vineRobot/111.webp?v=0c1ab72aa452",
+        "assets/exploded/home-models-20261224/sd/vineRobot/112.webp?v=47c9d0975c97",
+        "assets/exploded/home-models-20261224/sd/vineRobot/113.webp?v=71cf85975966",
+        "assets/exploded/home-models-20261224/sd/vineRobot/114.webp?v=a5e9574d934b",
+        "assets/exploded/home-models-20261224/sd/vineRobot/115.webp?v=8da66d1871ce",
+        "assets/exploded/home-models-20261224/sd/vineRobot/116.webp?v=0a531ff2a8dc",
+        "assets/exploded/home-models-20261224/sd/vineRobot/117.webp?v=f967284a5e3e",
+        "assets/exploded/home-models-20261224/sd/vineRobot/118.webp?v=aff4c6fa2d62",
+        "assets/exploded/home-models-20261224/sd/vineRobot/119.webp?v=c1498b1e8870",
+        "assets/exploded/home-models-20261224/sd/vineRobot/120.webp?v=b61a9d1f9c2e",
+        "assets/exploded/home-models-20261224/sd/vineRobot/121.webp?v=3b88884f85e7",
+        "assets/exploded/home-models-20261224/sd/vineRobot/122.webp?v=af4e840d6d3c",
+        "assets/exploded/home-models-20261224/sd/vineRobot/123.webp?v=940007aeca30",
+        "assets/exploded/home-models-20261224/sd/vineRobot/124.webp?v=6173450a1f74",
+        "assets/exploded/home-models-20261224/sd/vineRobot/125.webp?v=e1e6bab7c67d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/126.webp?v=da187963148b",
+        "assets/exploded/home-models-20261224/sd/vineRobot/127.webp?v=8af197d875e5",
+        "assets/exploded/home-models-20261224/sd/vineRobot/128.webp?v=326ddd27d98e",
+        "assets/exploded/home-models-20261224/sd/vineRobot/129.webp?v=44d6aee2f26b",
+        "assets/exploded/home-models-20261224/sd/vineRobot/130.webp?v=70f09f8c3dd1",
+        "assets/exploded/home-models-20261224/sd/vineRobot/131.webp?v=dda2ef26d576",
+        "assets/exploded/home-models-20261224/sd/vineRobot/132.webp?v=345026eb272d",
+        "assets/exploded/home-models-20261224/sd/vineRobot/133.webp?v=0a1b70bfcc4c",
+        "assets/exploded/home-models-20261224/sd/vineRobot/134.webp?v=79c33c52c1cc",
+        "assets/exploded/home-models-20261224/sd/vineRobot/135.webp?v=7098514e1abe",
+        "assets/exploded/home-models-20261224/sd/vineRobot/136.webp?v=cfb524485ecc",
+        "assets/exploded/home-models-20261224/sd/vineRobot/137.webp?v=e8e46a4e1eb8",
+        "assets/exploded/home-models-20261224/sd/vineRobot/138.webp?v=65bd2c5978e1",
+        "assets/exploded/home-models-20261224/sd/vineRobot/139.webp?v=64e63f83ce62",
+        "assets/exploded/home-models-20261224/sd/vineRobot/140.webp?v=6bccde46a3ed",
+        "assets/exploded/home-models-20261224/sd/vineRobot/141.webp?v=91e1806b2823",
+        "assets/exploded/home-models-20261224/sd/vineRobot/142.webp?v=1e3d054856ea",
+        "assets/exploded/home-models-20261224/sd/vineRobot/143.webp?v=eb67fd9e4bc9",
+        "assets/exploded/home-models-20261224/sd/vineRobot/144.webp?v=eb67fd9e4bc9",
+        "assets/exploded/home-models-20261224/sd/vineRobot/145.webp?v=eb67fd9e4bc9",
+        "assets/exploded/home-models-20261224/sd/vineRobot/146.webp?v=eb67fd9e4bc9",
+        "assets/exploded/home-models-20261224/sd/vineRobot/147.webp?v=eb67fd9e4bc9",
+        "assets/exploded/home-models-20261224/sd/vineRobot/148.webp?v=eb67fd9e4bc9",
+        "assets/exploded/home-models-20261224/sd/vineRobot/149.webp?v=eb67fd9e4bc9"
+      ],
+      "provenance": "assets/exploded/home-models-20261224/sd/vineRobot/provenance.json",
+      "bytes": 1965130,
+      "chunks": [
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/000.bin?v=95f36fb72a0e",
+          "bytes": 50192,
+          "frames": [
+            {
+              "index": 0,
+              "offset": 0,
+              "length": 12548
+            },
+            {
+              "index": 1,
+              "offset": 12548,
+              "length": 12548
+            },
+            {
+              "index": 2,
+              "offset": 25096,
+              "length": 12548
+            },
+            {
+              "index": 3,
+              "offset": 37644,
+              "length": 12548
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/001.bin?v=d8ea3eded727",
+          "bytes": 201066,
+          "frames": [
+            {
+              "index": 4,
+              "offset": 0,
+              "length": 12550
+            },
+            {
+              "index": 5,
+              "offset": 12550,
+              "length": 12544
+            },
+            {
+              "index": 6,
+              "offset": 25094,
+              "length": 12544
+            },
+            {
+              "index": 7,
+              "offset": 37638,
+              "length": 12554
+            },
+            {
+              "index": 8,
+              "offset": 50192,
+              "length": 12546
+            },
+            {
+              "index": 9,
+              "offset": 62738,
+              "length": 12628
+            },
+            {
+              "index": 10,
+              "offset": 75366,
+              "length": 12542
+            },
+            {
+              "index": 11,
+              "offset": 87908,
+              "length": 12542
+            },
+            {
+              "index": 12,
+              "offset": 100450,
+              "length": 12630
+            },
+            {
+              "index": 13,
+              "offset": 113080,
+              "length": 12592
+            },
+            {
+              "index": 14,
+              "offset": 125672,
+              "length": 12530
+            },
+            {
+              "index": 15,
+              "offset": 138202,
+              "length": 12546
+            },
+            {
+              "index": 16,
+              "offset": 150748,
+              "length": 12596
+            },
+            {
+              "index": 17,
+              "offset": 163344,
+              "length": 12556
+            },
+            {
+              "index": 18,
+              "offset": 175900,
+              "length": 12584
+            },
+            {
+              "index": 19,
+              "offset": 188484,
+              "length": 12582
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/002.bin?v=d5d8bfe7fdad",
+          "bytes": 201386,
+          "frames": [
+            {
+              "index": 20,
+              "offset": 0,
+              "length": 12526
+            },
+            {
+              "index": 21,
+              "offset": 12526,
+              "length": 12558
+            },
+            {
+              "index": 22,
+              "offset": 25084,
+              "length": 12544
+            },
+            {
+              "index": 23,
+              "offset": 37628,
+              "length": 12614
+            },
+            {
+              "index": 24,
+              "offset": 50242,
+              "length": 12618
+            },
+            {
+              "index": 25,
+              "offset": 62860,
+              "length": 12648
+            },
+            {
+              "index": 26,
+              "offset": 75508,
+              "length": 12556
+            },
+            {
+              "index": 27,
+              "offset": 88064,
+              "length": 12544
+            },
+            {
+              "index": 28,
+              "offset": 100608,
+              "length": 12568
+            },
+            {
+              "index": 29,
+              "offset": 113176,
+              "length": 12566
+            },
+            {
+              "index": 30,
+              "offset": 125742,
+              "length": 12590
+            },
+            {
+              "index": 31,
+              "offset": 138332,
+              "length": 12644
+            },
+            {
+              "index": 32,
+              "offset": 150976,
+              "length": 12570
+            },
+            {
+              "index": 33,
+              "offset": 163546,
+              "length": 12600
+            },
+            {
+              "index": 34,
+              "offset": 176146,
+              "length": 12630
+            },
+            {
+              "index": 35,
+              "offset": 188776,
+              "length": 12610
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/003.bin?v=bd71bc486b34",
+          "bytes": 201640,
+          "frames": [
+            {
+              "index": 36,
+              "offset": 0,
+              "length": 12626
+            },
+            {
+              "index": 37,
+              "offset": 12626,
+              "length": 12574
+            },
+            {
+              "index": 38,
+              "offset": 25200,
+              "length": 12564
+            },
+            {
+              "index": 39,
+              "offset": 37764,
+              "length": 12604
+            },
+            {
+              "index": 40,
+              "offset": 50368,
+              "length": 12536
+            },
+            {
+              "index": 41,
+              "offset": 62904,
+              "length": 12554
+            },
+            {
+              "index": 42,
+              "offset": 75458,
+              "length": 12580
+            },
+            {
+              "index": 43,
+              "offset": 88038,
+              "length": 12638
+            },
+            {
+              "index": 44,
+              "offset": 100676,
+              "length": 12640
+            },
+            {
+              "index": 45,
+              "offset": 113316,
+              "length": 12642
+            },
+            {
+              "index": 46,
+              "offset": 125958,
+              "length": 12542
+            },
+            {
+              "index": 47,
+              "offset": 138500,
+              "length": 12656
+            },
+            {
+              "index": 48,
+              "offset": 151156,
+              "length": 12564
+            },
+            {
+              "index": 49,
+              "offset": 163720,
+              "length": 12584
+            },
+            {
+              "index": 50,
+              "offset": 176304,
+              "length": 12684
+            },
+            {
+              "index": 51,
+              "offset": 188988,
+              "length": 12652
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/004.bin?v=8d340fb5fa2f",
+          "bytes": 204742,
+          "frames": [
+            {
+              "index": 52,
+              "offset": 0,
+              "length": 12664
+            },
+            {
+              "index": 53,
+              "offset": 12664,
+              "length": 12688
+            },
+            {
+              "index": 54,
+              "offset": 25352,
+              "length": 12740
+            },
+            {
+              "index": 55,
+              "offset": 38092,
+              "length": 12676
+            },
+            {
+              "index": 56,
+              "offset": 50768,
+              "length": 12718
+            },
+            {
+              "index": 57,
+              "offset": 63486,
+              "length": 12764
+            },
+            {
+              "index": 58,
+              "offset": 76250,
+              "length": 12734
+            },
+            {
+              "index": 59,
+              "offset": 88984,
+              "length": 12826
+            },
+            {
+              "index": 60,
+              "offset": 101810,
+              "length": 12784
+            },
+            {
+              "index": 61,
+              "offset": 114594,
+              "length": 12826
+            },
+            {
+              "index": 62,
+              "offset": 127420,
+              "length": 12808
+            },
+            {
+              "index": 63,
+              "offset": 140228,
+              "length": 12926
+            },
+            {
+              "index": 64,
+              "offset": 153154,
+              "length": 12846
+            },
+            {
+              "index": 65,
+              "offset": 166000,
+              "length": 12934
+            },
+            {
+              "index": 66,
+              "offset": 178934,
+              "length": 12866
+            },
+            {
+              "index": 67,
+              "offset": 191800,
+              "length": 12942
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/005.bin?v=d828b98bd627",
+          "bytes": 209930,
+          "frames": [
+            {
+              "index": 68,
+              "offset": 0,
+              "length": 12962
+            },
+            {
+              "index": 69,
+              "offset": 12962,
+              "length": 12964
+            },
+            {
+              "index": 70,
+              "offset": 25926,
+              "length": 12970
+            },
+            {
+              "index": 71,
+              "offset": 38896,
+              "length": 13024
+            },
+            {
+              "index": 72,
+              "offset": 51920,
+              "length": 13044
+            },
+            {
+              "index": 73,
+              "offset": 64964,
+              "length": 13058
+            },
+            {
+              "index": 74,
+              "offset": 78022,
+              "length": 13090
+            },
+            {
+              "index": 75,
+              "offset": 91112,
+              "length": 13082
+            },
+            {
+              "index": 76,
+              "offset": 104194,
+              "length": 13086
+            },
+            {
+              "index": 77,
+              "offset": 117280,
+              "length": 13152
+            },
+            {
+              "index": 78,
+              "offset": 130432,
+              "length": 13164
+            },
+            {
+              "index": 79,
+              "offset": 143596,
+              "length": 13204
+            },
+            {
+              "index": 80,
+              "offset": 156800,
+              "length": 13230
+            },
+            {
+              "index": 81,
+              "offset": 170030,
+              "length": 13270
+            },
+            {
+              "index": 82,
+              "offset": 183300,
+              "length": 13294
+            },
+            {
+              "index": 83,
+              "offset": 196594,
+              "length": 13336
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/006.bin?v=b00096183daa",
+          "bytes": 215384,
+          "frames": [
+            {
+              "index": 84,
+              "offset": 0,
+              "length": 13350
+            },
+            {
+              "index": 85,
+              "offset": 13350,
+              "length": 13362
+            },
+            {
+              "index": 86,
+              "offset": 26712,
+              "length": 13390
+            },
+            {
+              "index": 87,
+              "offset": 40102,
+              "length": 13386
+            },
+            {
+              "index": 88,
+              "offset": 53488,
+              "length": 13430
+            },
+            {
+              "index": 89,
+              "offset": 66918,
+              "length": 13422
+            },
+            {
+              "index": 90,
+              "offset": 80340,
+              "length": 13482
+            },
+            {
+              "index": 91,
+              "offset": 93822,
+              "length": 13482
+            },
+            {
+              "index": 92,
+              "offset": 107304,
+              "length": 13498
+            },
+            {
+              "index": 93,
+              "offset": 120802,
+              "length": 13456
+            },
+            {
+              "index": 94,
+              "offset": 134258,
+              "length": 13498
+            },
+            {
+              "index": 95,
+              "offset": 147756,
+              "length": 13480
+            },
+            {
+              "index": 96,
+              "offset": 161236,
+              "length": 13516
+            },
+            {
+              "index": 97,
+              "offset": 174752,
+              "length": 13542
+            },
+            {
+              "index": 98,
+              "offset": 188294,
+              "length": 13560
+            },
+            {
+              "index": 99,
+              "offset": 201854,
+              "length": 13530
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/007.bin?v=1415c433ac0d",
+          "bytes": 217568,
+          "frames": [
+            {
+              "index": 100,
+              "offset": 0,
+              "length": 13570
+            },
+            {
+              "index": 101,
+              "offset": 13570,
+              "length": 13598
+            },
+            {
+              "index": 102,
+              "offset": 27168,
+              "length": 13590
+            },
+            {
+              "index": 103,
+              "offset": 40758,
+              "length": 13604
+            },
+            {
+              "index": 104,
+              "offset": 54362,
+              "length": 13596
+            },
+            {
+              "index": 105,
+              "offset": 67958,
+              "length": 13592
+            },
+            {
+              "index": 106,
+              "offset": 81550,
+              "length": 13622
+            },
+            {
+              "index": 107,
+              "offset": 95172,
+              "length": 13584
+            },
+            {
+              "index": 108,
+              "offset": 108756,
+              "length": 13610
+            },
+            {
+              "index": 109,
+              "offset": 122366,
+              "length": 13626
+            },
+            {
+              "index": 110,
+              "offset": 135992,
+              "length": 13602
+            },
+            {
+              "index": 111,
+              "offset": 149594,
+              "length": 13588
+            },
+            {
+              "index": 112,
+              "offset": 163182,
+              "length": 13596
+            },
+            {
+              "index": 113,
+              "offset": 176778,
+              "length": 13606
+            },
+            {
+              "index": 114,
+              "offset": 190384,
+              "length": 13600
+            },
+            {
+              "index": 115,
+              "offset": 203984,
+              "length": 13584
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/008.bin?v=a4f151a0470f",
+          "bytes": 217966,
+          "frames": [
+            {
+              "index": 116,
+              "offset": 0,
+              "length": 13598
+            },
+            {
+              "index": 117,
+              "offset": 13598,
+              "length": 13652
+            },
+            {
+              "index": 118,
+              "offset": 27250,
+              "length": 13614
+            },
+            {
+              "index": 119,
+              "offset": 40864,
+              "length": 13612
+            },
+            {
+              "index": 120,
+              "offset": 54476,
+              "length": 13614
+            },
+            {
+              "index": 121,
+              "offset": 68090,
+              "length": 13606
+            },
+            {
+              "index": 122,
+              "offset": 81696,
+              "length": 13616
+            },
+            {
+              "index": 123,
+              "offset": 95312,
+              "length": 13616
+            },
+            {
+              "index": 124,
+              "offset": 108928,
+              "length": 13622
+            },
+            {
+              "index": 125,
+              "offset": 122550,
+              "length": 13620
+            },
+            {
+              "index": 126,
+              "offset": 136170,
+              "length": 13648
+            },
+            {
+              "index": 127,
+              "offset": 149818,
+              "length": 13630
+            },
+            {
+              "index": 128,
+              "offset": 163448,
+              "length": 13622
+            },
+            {
+              "index": 129,
+              "offset": 177070,
+              "length": 13620
+            },
+            {
+              "index": 130,
+              "offset": 190690,
+              "length": 13652
+            },
+            {
+              "index": 131,
+              "offset": 204342,
+              "length": 13624
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/009.bin?v=2427009bd5ff",
+          "bytes": 218008,
+          "frames": [
+            {
+              "index": 132,
+              "offset": 0,
+              "length": 13642
+            },
+            {
+              "index": 133,
+              "offset": 13642,
+              "length": 13650
+            },
+            {
+              "index": 134,
+              "offset": 27292,
+              "length": 13632
+            },
+            {
+              "index": 135,
+              "offset": 40924,
+              "length": 13628
+            },
+            {
+              "index": 136,
+              "offset": 54552,
+              "length": 13626
+            },
+            {
+              "index": 137,
+              "offset": 68178,
+              "length": 13618
+            },
+            {
+              "index": 138,
+              "offset": 81796,
+              "length": 13620
+            },
+            {
+              "index": 139,
+              "offset": 95416,
+              "length": 13616
+            },
+            {
+              "index": 140,
+              "offset": 109032,
+              "length": 13620
+            },
+            {
+              "index": 141,
+              "offset": 122652,
+              "length": 13614
+            },
+            {
+              "index": 142,
+              "offset": 136266,
+              "length": 13622
+            },
+            {
+              "index": 143,
+              "offset": 149888,
+              "length": 13624
+            },
+            {
+              "index": 144,
+              "offset": 163512,
+              "length": 13624
+            },
+            {
+              "index": 145,
+              "offset": 177136,
+              "length": 13624
+            },
+            {
+              "index": 146,
+              "offset": 190760,
+              "length": 13624
+            },
+            {
+              "index": 147,
+              "offset": 204384,
+              "length": 13624
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/vineRobot/010.bin?v=c035b7aba207",
+          "bytes": 27248,
+          "frames": [
+            {
+              "index": 148,
+              "offset": 0,
+              "length": 13624
+            },
+            {
+              "index": 149,
+              "offset": 13624,
+              "length": 13624
+            }
+          ]
+        }
+      ],
+      "chunkVersion": 1,
+      "chunkBytes": 1965130,
+      "fps": 60
+    },
+    "what": "The cloth body turns itself inside out from the round outlet while the spool inside the pail lets it out. Growth, folds and the inner film are schematic.",
+    "motionSha256": "09154c666375c6227b4379ba7c3da68258865b7318720973acab2710461714de",
+    "union": [
+      0.225,
+      0.1874,
+      0.6719,
+      0.808
+    ],
+    "zero": "the cover, byte for byte",
+    "motion": {
+      "largestChange": 0.384,
+      "atFrame": 67,
+      "first": 0,
+      "last": 0,
+      "jumps": []
+    },
+    "windows": {
+      "wide": {
+        "published": {
+          "zoom": 1,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 1.38,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "gapWithPublished": 0.125,
+        "gap": 0.125,
+        "size": {
+          "publishedCover": 0.377,
+          "newCover": 0.37,
+          "newWholePass": 0.43
+        }
+      },
+      "phone": {
+        "published": {
+          "zoom": 2.07,
+          "cx": 0.452,
+          "cy": 0.5
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 2.03,
+          "cx": 0.448,
+          "cy": 0.498
+        },
+        "gapWithPublished": 0.0301,
+        "gap": 0.0301,
+        "size": {
+          "publishedCover": 0.78,
+          "newCover": 0.766,
+          "newWholePass": 0.89
+        }
+      }
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -9.355234146118164,
+        5.735403060913082,
+        6.165333271026613
+      ],
+      "target": [
+        0.034247398376464844,
+        1.4579734802246092,
+        0.166498184204102
+      ],
+      "up": [
+        0.30201643560203034,
+        0.9335707977245284,
+        -0.19295501616240007
+      ],
+      "zoom": 1,
+      "frameWidth": 7.7704965913698585,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/vine-robot-20261223/geometry.682d30999d728b42.bin.gz": "dcb3daed9de0",
+      "assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json": "13a483baef90",
+      "assets/studio-motion/vineRobot/initial-motion.ec561d3317041e44.bin.gz": "1ecb8d23c15b",
+      "assets/studio-motion/vineRobot/motion.8bedc103188fd7b2.bin.gz": "eccb9c786873",
+      "project-model-tour-vine-bamboo-20261223.js": "8a58d43d6206",
+      "project-model-tour-vine-bodies-20261223.js": "1e223abf38af",
+      "project-model-tour-vine-mounted-20261223.js": "660e578660d6",
+      "project-model-tour-vine-spool-20261223.js": "fe517ab6c206",
+      "project-model-tour-vineRobot-spool-20261223.js": "37b27ba8c890",
+      "studio-finishes-20261223.js": "c20b02750861",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "441e75f22c92",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "39bbfaf204eaa17bbfb8723ad6dad847161a2703d02ad564867bbedbdf917b53",
+    "placed": [
+      "assets/exploded/home-models-20261224/sd/vineRobot/",
+      "assets/exploded/home-models-20261224/sd/chunks/vineRobot/"
+    ]
+  },
+  "lines": {
+    "row": [
+      "da032e26e158",
+      "e87da6fd6f8d",
+      0.332,
+      0.668,
+      0.364,
+      0.614,
+      "assets/editorial/lines-20261224/"
+    ],
+    "fit": {
+      "linePixels": 15394,
+      "meanDistanceToCoverEdgePx": 0.443,
+      "medianDistanceToCoverEdgePx": 0,
+      "p90DistanceToCoverEdgePx": 1.4142135623730951,
+      "shareWithin1PxOfCoverEdge": 0.8881,
+      "shareWithin2PxOfCoverEdge": 0.9285,
+      "silhouetteLinePixels": 3348,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.534,
+      "maskIoUWithCoverNonWhite": 0.9934,
+      "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
+    },
+    "bytes": [
+      18614,
+      9804
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -9.355234146118164,
+        5.735403060913082,
+        6.165333271026613
+      ],
+      "target": [
+        0.034247398376464844,
+        1.4579734802246092,
+        0.166498184204102
+      ],
+      "up": [
+        0.30201643560203034,
+        0.9335707977245284,
+        -0.19295501616240007
+      ],
+      "zoom": 1,
+      "frameWidth": 7.7704965913698585,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/vine-robot-20261223/geometry.682d30999d728b42.bin.gz": "dcb3daed9de0",
+      "assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json": "13a483baef90",
+      "assets/studio-motion/vineRobot/initial-motion.ec561d3317041e44.bin.gz": "1ecb8d23c15b",
+      "assets/studio-motion/vineRobot/motion.8bedc103188fd7b2.bin.gz": "eccb9c786873",
+      "studio-finishes-20261223.js": "c20b02750861",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "441e75f22c92",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "39bbfaf204eaa17bbfb8723ad6dad847161a2703d02ad564867bbedbdf917b53",
+    "placed": [
+      "assets/editorial/lines-20261224/vineRobot.webp",
+      "assets/editorial/lines-20261224/vineRobot-600.webp"
+    ]
+  },
+  "arrival": {
+    "row": [
+      "9ed3a7510d",
+      5,
+      "home-20261224"
+    ],
+    "why": "From the inside out: the spool with its shaft and frame, the pail round them, the lid with its gasket and motor, the outlet with the tube's end, then the reinforcement and the feet.",
+    "loose": [],
+    "bytes": {
+      "900": 22758,
+      "1800": 33250
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -9.355234146118164,
+        5.735403060913082,
+        6.165333271026613
+      ],
+      "target": [
+        0.034247398376464844,
+        1.4579734802246092,
+        0.166498184204102
+      ],
+      "up": [
+        0.30201643560203034,
+        0.9335707977245284,
+        -0.19295501616240007
+      ],
+      "zoom": 1,
+      "frameWidth": 7.7704965913698585,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/vine-robot-20261223/geometry.682d30999d728b42.bin.gz": "dcb3daed9de0",
+      "assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json": "13a483baef90",
+      "assets/studio-motion/vineRobot/initial-motion.ec561d3317041e44.bin.gz": "1ecb8d23c15b",
+      "assets/studio-motion/vineRobot/motion.8bedc103188fd7b2.bin.gz": "eccb9c786873",
+      "studio-finishes-20261223.js": "c20b02750861",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "441e75f22c92",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "39bbfaf204eaa17bbfb8723ad6dad847161a2703d02ad564867bbedbdf917b53",
+    "placed": [
+      "assets/detail-drawing-home-20261224/vineRobot.9ed3a7510d/"
+    ]
+  },
+  "exhibit": {
+    "entry": {
+      "url": "models/room-current/vineRobot.ea16b27563441d53.glb.gz",
+      "sha256": "ea16b27563441d53f14ca5d0b06ed080c1a8689df0066748b6ae3e6e49e35b36",
+      "bytes": 193024,
+      "glbBytes": 526880,
+      "compression": "gzip",
+      "triangles": 17603,
+      "bounds": {
+        "min": [
+          -1.33795166015625,
+          0,
+          -0.986328125
+        ],
+        "max": [
+          1.33795166015625,
+          2.8045654296875,
+          0.986328125
+        ]
+      },
+      "frontYaw": 1.0022718051098825,
+      "source": {
+        "manifest": "assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json",
+        "manifestSha256": "39bbfaf204eaa17bbfb8723ad6dad847161a2703d02ad564867bbedbdf917b53",
+        "geometrySha256": "682d30999d728b427c8b229b14db81c681949661606c8900669e13ba8706fe78",
+        "initialMotionSha256": "ec561d3317041e44caabe1331945a76080a32c950b5c74763f9fc70d0a14cace"
+      }
+    },
+    "published": {
+      "bytes": 249710,
+      "triangles": 19240
+    },
+    "meshes": 16,
+    "sourceTriangles": 142555,
+    "plainFinishes": [
+      "Milky polypropylene pail",
+      "Bare aluminium, side plates",
+      "Bare aluminium, back plate",
+      "Bare aluminium, bottom plate",
+      "Blue printed lid",
+      "Orange lid gasket",
+      "Blue printed parts",
+      "Die-cast gearbox",
+      "Black coated fabric",
+      "Wound clear line"
+    ],
+    "leftOut": 9,
+    "together": [
+      {
+        "parts": [
+          "mat_glass_part_0"
+        ],
+        "triangles": 3416,
+        "kept": 1366,
+        "error": 0.00041
+      },
+      {
+        "parts": [
+          "mat_aero_part_4"
+        ],
+        "triangles": 4977,
+        "kept": 466,
+        "error": 0.01051
+      },
+      {
+        "parts": [
+          "outlet_tube_end"
+        ],
+        "triangles": 8544,
+        "kept": 756,
+        "error": 0.01993
+      },
+      {
+        "parts": [
+          "outlet_band"
+        ],
+        "triangles": 7920,
+        "kept": 554,
+        "error": 0.00506
+      },
+      {
+        "parts": [
+          "mat_aero_part_5"
+        ],
+        "triangles": 7228,
+        "kept": 288,
+        "error": 0.00747
+      },
+      {
+        "parts": [
+          "mat_printed_part_35",
+          "mat_brass_part_0"
+        ],
+        "triangles": 20752,
+        "kept": 1036,
+        "error": 0.00516
+      },
+      {
+        "parts": [
+          "mat_printed_part_30"
+        ],
+        "triangles": 14020,
+        "kept": 592,
+        "error": 0.00871
+      },
+      {
+        "parts": [
+          "mat_rubber_part_4"
+        ],
+        "triangles": 5416,
+        "kept": 278,
+        "error": 0.01486
+      },
+      {
+        "parts": [
+          "mat_rubber_part_2"
+        ],
+        "triangles": 6904,
+        "kept": 460,
+        "error": 0.01224
+      },
+      {
+        "parts": [
+          "mat_dark_part_0"
+        ],
+        "triangles": 6028,
+        "kept": 750,
+        "error": 0.02
+      }
+    ],
+    "heaviest": [
+      [
+        "lid_screws",
+        1552
+      ],
+      [
+        "mat_glass_part_0",
+        1366
+      ],
+      [
+        "Functional vine — growing outer wall, rolling tip, inner retu",
+        1280
+      ],
+      [
+        "mat_printed_part_36",
+        774
+      ],
+      [
+        "outlet_tube_end",
+        756
+      ],
+      [
+        "mat_dark_part_0",
+        750
+      ],
+      [
+        "mat_brass_part_0",
+        682
+      ],
+      [
+        "mat_aero_part_1",
+        642
+      ],
+      [
+        "converter_screws",
+        622
+      ],
+      [
+        "mat_printed_part_30",
+        592
+      ],
+      [
+        "outlet_band",
+        554
+      ],
+      [
+        "mat_aero_part_4",
+        466
+      ]
+    ],
+    "manifestSha256": "39bbfaf204eaa17bbfb8723ad6dad847161a2703d02ad564867bbedbdf917b53",
+    "placed": [
+      "models/room-current/vineRobot.ea16b27563441d53.glb.gz"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+ "status": "owner request of 2026-12-23: a guided tour for the carbon fiber seat. The owner said the mold was 3D-printed blocks joined together with the gaps filled with putty, that the resin was brushed on by hand and that a vacuum bag followed, and on 2026-12-24 that patches cut from leftover cloth were laid at the buttocks, about one every other ply; the wording is agent judgement.",
+ "date": "2026-12-24",
+ "why": "Two sentences described the old scroll animation and its ten layers; the tour draws twenty, one for each main ply, and ten local patches between them, whose number, sizes and places are schematic. A new supplement section, \"Fabrication\", carries the seven sentences the tour quotes for the making: mold, resin, patches and bag from what the owner said, cloth, demolding and trimming from their photographs of the build. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "recordNote"
+   ],
+   "from": "The scroll animation illustrates cloth placement; its visible layers do not count the actual laminate. The build uses 20 main plies plus 5–10 plies of local reinforcement patches. The record documents fabrication and design intent, without laminate coupon-test results.",
+   "value": "The tour illustrates how the shell was made; its layers are schematic. The build uses 20 main plies plus 5–10 plies of local reinforcement patches. The record documents fabrication and design intent, without laminate coupon-test results."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "carbonSeat",
+    "sections",
+    1
+   ],
+   "add": true,
+   "value": {
+    "id": "carbonSeat-fabrication-sequence",
+    "title": "Fabrication",
+    "items": [
+     {
+      "id": "carbonSeat-made-mold",
+      "label": "Mold",
+      "value": "The male mold was built from 3D-printed blocks joined together, with putty filling the gaps."
+     },
+     {
+      "id": "carbonSeat-made-cloth",
+      "label": "Cloth",
+      "value": "Twill cloth was draped over the back of the mold in separate pieces, left long past every edge."
+     },
+     {
+      "id": "carbonSeat-made-resin",
+      "label": "Resin",
+      "value": "Resin was brushed on by hand."
+     },
+     {
+      "id": "carbonSeat-made-patches",
+      "label": "Reinforcement",
+      "value": "Reinforcement patches cut from offcuts of the cloth were laid where the driver sits, about one every other ply."
+     },
+     {
+      "id": "carbonSeat-made-bag",
+      "label": "Vacuum bag",
+      "value": "The layup then went under a vacuum bag."
+     },
+     {
+      "id": "carbonSeat-made-demold",
+      "label": "Demolding",
+      "value": "Demolded with the cloth overhang still attached."
+     },
+     {
+      "id": "carbonSeat-made-trim",
+      "label": "Trimming",
+      "value": "Cut back to the final outline, with the side openings and edge notches."
+     }
+    ]
+   }
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "chapters",
+    2,
+    "paragraphs",
+    1
+   ],
+   "value": "Layup, cure, demolding, and trimming produced the cockpit component shown in the photographs. The tour’s 20 layers stand for the 20 main plies; the patches between them are schematic in number, size, and place."
+  }
+ ]
+}

@@ -33,6 +33,7 @@ const SIZES = {
   390: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
   320: { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
+const { earlierVine } = require("./earlier-vine.cjs");
 const STEERING = "case-study.html?project=steering", VINE = "project-3d.html?project=vineRobot";
 
 function startServer() {
@@ -102,8 +103,9 @@ const labels = (page) => page.evaluate(() => {
 test("tour timeline navigator", { skip: chromium ? false : "Playwright is not available (set PLAYWRIGHT_MODULE)" }, async (t) => {
   const server = await startServer();
   const browser = await chromium.launch({ channel: "chrome", headless: true, args: ARGS });
-  const open = async (size, url, extra = {}) => {
+  const open = async (size, url, extra = {}, prepare = null) => {
     const ctx = await browser.newContext({ ...SIZES[size], ...extra });
+    if (prepare) await prepare(ctx);
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
@@ -424,8 +426,8 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       await ctx.close();
     });
 
-    await t.test("vineRobot: one timeline of nine segments and nine sections, no chapter buttons; a click seeks; prev/next on a phone", async () => {
-      const { ctx, page, errors } = await open(1440, VINE);
+    await t.test("a tour without chapters (the earlier vine robot's): one timeline of nine segments and nine sections, no chapter buttons; a click seeks; prev/next on a phone", async () => {
+      const { ctx, page, errors } = await open(1440, VINE, {}, earlierVine);
       const nav = await page.evaluate(() => ({ chapters: document.querySelectorAll(".tour-chapter").length, groups: document.querySelectorAll(".tour-segments").length,
         segments: [...document.querySelectorAll(".tour-segment")].map((b) => b.getBoundingClientRect().width), names: [...document.querySelectorAll(".tour-segment")].map((b) => b.getAttribute("aria-label")),
         durations: window.__caseTour.timeline.beats.map((b) => b.duration), total: window.__caseTour.timeline.duration }));
@@ -440,7 +442,7 @@ test("tour timeline navigator", { skip: chromium ? false : "Playwright is not av
       assert.ok(Math.abs((await state(page)).t - timeUnder(tr, tr.left + tr.width * 0.6)) < tr.span / tr.width * 1.5 + 0.2);
       assert.deepEqual(errors, []);
       await ctx.close();
-      const phone = await open(390, VINE);
+      const phone = await open(390, VINE, {}, earlierVine);
       await phone.page.evaluate(() => window.__caseTour.pause());
       const was = (await state(phone.page)).beat;
       await phone.page.tap(".tour-next"); await sleep(200);

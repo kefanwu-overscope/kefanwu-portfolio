@@ -6,7 +6,7 @@
 // (project-model-tour-jacket-kit-20261224.js). Words on stage are the page's own, each with the field it is read from; the charts'
 // numbers are project-model-tour-jacket-data-20261224.js. What is recorded and what is schematic: tools/model-tour/README.md, "The
 // cooling module's tour".
-import { U, place, shift, ease, BLOCK, DRAWING, LAYOUT, PARTS, PLACE, AWAY, WATER, PROGRAM, SIGHT, COOLER, baseAt, cutterAt } from './project-model-tour-jacket-kit-20261224.js';
+import { U, place, shift, ease, BLOCK, DRAWING, LAYOUT, PARTS, PLACE, AWAY, WATER, PROGRAM, SIGHT, COOLER, PELTIER, OPEN_MODULE, baseAt, cutterAt } from './project-model-tour-jacket-kit-20261224.js';
 import { MODEL_RUNS, TEST_READINGS } from './project-model-tour-jacket-data-20261224.js';
 import { tools } from './project-model-tour-jacket-tools-20261224.js';
 import { createSheetCut, createCutParts, circleRing, turnOf, turned as turnedBy, SHEETS } from './project-model-tour-waterjet-20261223.js';
@@ -84,6 +84,7 @@ const times = ([ax, ay, az, aw], [bx, by, bz, bw]) => [aw * bx + ax * bw + ay * 
 const turned = ([x, y, z, w], [a, b, c]) => { const tx = 2 * (y * c - z * b), ty = 2 * (z * a - x * c), tz = 2 * (x * b - y * a); return [a + w * tx + y * tz - z * ty, b + w * ty + z * tx - x * tz, c + w * tz + x * ty - y * tx]; };
 // The cold-side fan's middle: flat under the fins, and upright beside them, where it stood first.
 const FAN = [[-30, -18, 71.825], [57.5, 64, 71.825]], ROTOR_TURN = -1;
+const OPENED = `Peltier module ${PELTIER.number}`;
 const rotors = { 'Radiator fan upper rotor': 1, 'Radiator fan lower rotor': 1, 'Cold fan rotor': 1 };
 // The twelve screws go in in opposite pairs; `drive` 0 to 6: how many pairs are in. Each is this far out and turns this often.
 const PAIRS = [[1, 7], [10, 4], [0, 6], [3, 9], [2, 8], [11, 5]], SCREW = { up: 46, thread: 11, turns: 5 };
@@ -97,9 +98,10 @@ export const RIG = Object.freeze({
   // open: the module apart, 0 to 1; stack: its heat path apart; away: -1 off to the left, 0 home, 1 off to the right; loopUp: the water loop over its
   // place, mm; layout, swing: 1 the earlier layout and its fan upright; fan: the module's fans, turns; filled: water in the hoses;
   // water, waterTail: the water line's two ends, mm; pale: that line gone over into the module's own pale water; drift, air: how far the streaks have run, mm, and the sizes of each kind;
+  // peltier: 1 while one Peltier module is the open one of the tour's own; lid: its upper plate over its place, mm; warm: the tints of its plates; current: how far the marks have run, mm;
   // cooler: the PC cooler, 1 left, 0 home, -1 right; the rest: the shop, the seal and the thermometer (the kit says what each does).
   channels: Object.freeze(['open', 'stack', 'away', 'loopUp', 'layout', 'swing', 'fan', 'filled', 'water', 'waterTail', 'pale', 'drift', 'driftSize', 'air', 'airSize', 'airBefore', 'hotSize', 'cooler', 'coolerOn', 'fans',
-    'coverOn', 'coverX', 'coverUp', 'baseOn', 'baseX', 'baseUp', 'ringOn', 'ringUp', 'ringIn', 'squeeze', 'section', 'drive', 'mill', 'spin', 'near', 'cut', 'vise', 'jaw', 'thermometer', 'jetClock', 'jetX', 'jetBed', 'jetBridge', 'jetHead', 'jetNear', 'jetPiece']),
+    'coverOn', 'coverX', 'coverUp', 'baseOn', 'baseX', 'baseUp', 'ringOn', 'ringUp', 'ringIn', 'squeeze', 'section', 'drive', 'mill', 'spin', 'near', 'cut', 'vise', 'jaw', 'thermometer', 'jetClock', 'jetX', 'jetBed', 'jetBridge', 'jetHead', 'jetNear', 'jetPiece', 'peltier', 'lid', 'warm', 'current', 'currentSize']),
   prepare(manifest) {
     if (manifest.project !== 'jacket') throw new Error('Jacket tour: not the cooling module.');
     const names = new Set(manifest.nodes.map((node) => node.name));
@@ -136,6 +138,7 @@ export const RIG = Object.freeze({
     if (c.baseOn > 0 && isRing(name)) return AWAY; // (between the plates, unseen)
     if (layout > 0 && isHose(name)) return AWAY; // (between the layouts the hoses are the tour's own)
     if (isWater(name) && !(c.filled > 0)) return AWAY;
+    if (c.peltier > 0 && name === OPENED) return AWAY; // (its two plates are the open one's)
     const move = pose.offset(GROUP.get(name) || 'fixed'), side = movesWithRadiator(name) ? LAYOUT.radiator : movesWithPump(name) ? LAYOUT.pump : 0;
     let position = add(part.position, add(move, shift([side * layout, 0, 0]))), quaternion = part.quaternion;
     if (name in rotors) quaternion = times(quaternion, about([0, 0, 1], ROTOR_TURN * 2 * Math.PI * c.fan));
@@ -225,24 +228,35 @@ const PLACES = [[-39, 92.825], [-39, 50.825], [-81, 92.825], [-81, 50.825]], WAR
 // The three layers named beside the stack's right-hand corner, from the picture's right (a view from 38 degrees to the left): x, y, z of each one's own corner.
 const HEAT_LINE = D('chapters[1].paragraphs[0]'), LAYERS = [['waterblock', 0, 99 + 56, 131.8], ['Peltier modules', -19, 87 + 24, 112.8], ['finned heatsink', -10, 66, 121.8]];
 const besideStack = (reach, short = (name) => name) => LAYERS.map(([name, x, y, z]) => { const c = Math.cos(38 * DEG), s = Math.sin(38 * DEG), far = (reach + (0 - x) * c + (131.8 - z) * s); return { points: [at(x + 1.5 * c, y, z + 1.5 * s), at(x + far * c, y, z + far * s)], side: 'right', label: text(short(name), HEAT_LINE) }; });
+// Then one of the four modules alone, open: heat into its lower plate, which lies on the heatsink, and out of the upper one, which lies under the waterblock.
+const [PX, PZ] = PELTIER.at, LOW = PELTIER.y[0] + 24, LID = 15, TOP = PELTIER.y[5] + 24 + LID, ONE = { fit: [], aim: at(PX, 118.5, PZ), span: mm(104, 65), phoneSpan: mm(66, 72), lens: 14 };
+const CLEARED = [...LOOP, ...N.outlet, ...N.duct, ...COLD_FAN, ...N.rails, ...N.coldScrews, ...N.divider], OTHERS = STACK.filter((name) => !name.startsWith(OPENED)), ROUND = MODULE.filter((name) => ![...CLEARED, ...STACK].includes(name)), INSIDE = [`${OPENED}: core`, `${OPENED}: pellets`];
+const INTO = [[-16, -13], [-13, 5], [-5, 17]], OUT_OF = [[-12, 12], [12, 12], [-12, -12], [12, -12]], HOW = D('chapters[1].paragraphs[0]');
+// (a name alone, by the arrows it speaks of: its own line is too short to see)
+const said = (label, where, side, from = null) => ({ kind: 'mark', type: 'path', tone: 'leader', weight: from ? 1 : 0.01, casing: 0, points: [from || where.map((v, k) => v + (k === 2 ? 1e-4 : 0)), where], side, label, draw: [6.9, 7.3], out: [10.3, 10.6] });
 const HEAT = {
   id: 'heat-path', eyebrow: 'Decisions',
   title: text('The hot side sets the design', D('chapters[1].title')),
   line: text('Four Peltier modules move heat from a finned heatsink on the cold side to a machined waterblock on the hot side.', HEAT_LINE),
-  leader: null, duration: 7, travel: [0, 0.001], caption: [0.6, 6.5], hold: 4,
+  again: { title: text('How a Peltier module works', S(0, 1, 'label')), line: text('Current through pairs of n- and p-type semiconductors takes up heat on one face and gives it off on the other.', HOW) },
+  leader: null, duration: 12.2, travel: [0, 0.001], caption: [0.5, 5.4], captionAgain: [5.7, 11.4], hold: 4,
   camera: { ...view(-36, 13), lens: 14, fit: [], aim: at(-60, 104, 72), span: mm(232, 196),
-    path: [{ t: 0.001, ...JOIN.heat }, { t: 2.0, ...view(-34, 14), aim: at(-60, 104, 72), span: mm(236, 200) }, { t: 5.2, ...view(-41, 12), aim: at(-60, 104, 72), span: mm(228, 194) }, { t: 7, ...JOIN.paths }] },
-  light: light(7, PAGE_LIGHT), pose: [], lines: [{ group: 'all', except: STACK }], fade: [0.2, 1.1],
-  clear: [{ parts: [...LOOP, ...N.outlet, ...N.duct, ...COLD_FAN, ...N.rails, ...N.coldScrews, ...N.divider], out: [0.2, 1.1], in: [6.1, 6.95] }],
-  overlays: [{ kind: 'mark', type: 'arrow', hide: true, lift: 0.02, weight: 2.6, head: 16, tone: WARM, stagger: 0.25, draw: [2.1, 3.6], out: [5.3, 5.7], items: PLACES.map(([x, z]) => ({ from: at(x, 86.5, z), to: at(x, z > 70 ? 131 : 124, z) })) },
-    { kind: 'mark', type: 'path', tone: 'leader', weight: 1, casing: 0, draw: [1.9, 2.4], out: [5.0, 5.4], items: besideStack(20), phone: { items: besideStack(8, (name) => name.replace('finned ', '')) } }, { kind: 'edge', top: false, foot: true, draw: [0.2, 0.7] }], // (into the next beat, till the camera has stepped back)
-  channels: channels(7, { stack: [[0, 0], [0.7, 0], [2.0, 1], [5.4, 1], [6.5, 0]] }),
+    path: [{ t: 0.001, ...JOIN.heat }, { t: 2.0, ...view(-34, 14), aim: at(-60, 104, 72), span: mm(236, 200) }, { t: 4.8, ...view(-40, 13), aim: at(-60, 104, 72), span: mm(229, 195) }, { t: 6.4, ...view(-34, 24), ...ONE }, { t: 10.5, ...view(-27, 25), ...ONE }, { t: 12.2, ...JOIN.paths }] },
+  light: light(12.2, PAGE_LIGHT), pose: [], lines: [{ group: 'all', except: [...STACK, ...OPEN_MODULE, 'Current'] }], fade: [0.2, 1.1],
+  clear: [{ parts: CLEARED, out: [0.2, 1.1], in: [11.4, 12.15] }, { parts: OTHERS, out: [4.8, 5.5], in: [10.95, 11.45] }, { parts: ROUND, out: [4.8, 5.5], in: [11.25, 11.95] }, { parts: INSIDE, out: [5.0, 5.7], in: [10.7, 11.1] }],
+  overlays: [{ kind: 'mark', type: 'arrow', hide: true, lift: 0.02, weight: 2.6, head: 16, tone: WARM, stagger: 0.25, draw: [2.1, 3.6], out: [4.6, 5.0], items: PLACES.map(([x, z]) => ({ from: at(x, 86.5, z), to: at(x, z > 70 ? 131 : 124, z) })) },
+    { kind: 'mark', type: 'path', tone: 'leader', weight: 1, casing: 0, draw: [1.9, 2.4], out: [4.5, 4.9], items: besideStack(20), phone: { items: besideStack(8, (name) => name.replace('finned ', '')) } }, { kind: 'edge', top: false, foot: true, draw: [0.2, 0.7] }, // (into the next beat, till the camera has stepped back)
+    { kind: 'mark', type: 'arrow', hide: true, weight: 2.4, head: 12, tone: WARM, stagger: 0.08, draw: [7.3, 8.0], out: [10.3, 10.6], items: INTO.map(([x, z]) => ({ from: at(PX + x, LOW - 13, PZ + z), to: at(PX + x, LOW - 1.2, PZ + z) })) },
+    { kind: 'mark', type: 'arrow', hide: true, weight: 2.4, head: 12, tone: WARM, stagger: 0.08, draw: [7.9, 8.6], out: [10.3, 10.6], items: OUT_OF.map(([x, z]) => ({ from: at(PX + x, TOP + 0.6, PZ + z), to: at(PX + x, TOP + 12.4, PZ + z) })) },
+    said(text('cold side', HOW), at(PX - 13, LOW - 14.5, PZ + 5), 'below'), said(text('hot side', HOW), at(PX, TOP + 18.5, PZ), 'above'), said(text('current', S(0, 1)), at(PX - 5, LOW - 6, PZ + 42), 'below', at(PX - 5, LOW + 0.8, PZ + 42))],
+  channels: channels(12.2, { stack: [[0, 0], [0.7, 0], [2.0, 1], [10.65, 1], [11.75, 0]], peltier: [[0, 0], [4.95, 0], [4.9505, 1], [11.15, 1], [11.1505, 0]], lid: [[0, 0], [5.8, 0], [6.8, LID], [10.1, LID], [10.75, 0]], warm: [[0, 0], [7.4, 0], [8.4, 1], [10.0, 1], [10.6, 0]],
+    current: [[0, 0], [6.0, 0], [11.0, 130, 'steady']], currentSize: [[0, 0], [6.7, 0], [7.0, 1], [10.0, 1], [10.25, 0]] }),
 };
 
 const PATHS = {
   id: 'paths', eyebrow: 'How it works',
-  title: text('Water loop', S(0, 1, 'label')), line: text('From the radiator to the pump, through the waterblock and back to the radiator.', S(0, 1)),
-  again: { title: text('Air path', S(0, 2, 'label')), line: text('A fan under the cold heatsink blows up into a printed duct, which leads the air along the fins to the round outlet.', S(0, 2)) },
+  title: text('Water loop', S(0, 2, 'label')), line: text('From the radiator to the pump, through the waterblock and back to the radiator.', S(0, 2)),
+  again: { title: text('Air path', S(0, 3, 'label')), line: text('A fan under the cold heatsink blows up into a printed duct, which leads the air along the fins to the round outlet.', S(0, 3)) },
   leader: null, duration: 10.8, travel: [0, 0.001], caption: [0.6, 5.1], captionAgain: [5.6, 10.4], hold: 3.4,
   camera: { ...view(20, 42), lens: 14, fit: MODULE, at: [2], margin: 1.02,
     path: [{ t: 0.001, ...JOIN.paths }, { t: 1.4, ...view(18, 42), at: [2] }, { t: 4.7, ...view(23, 41), at: [2] }, { t: 6.3, ...view(-20, 11), aim: at(-22, 30, 60), span: mm(446, 372) }, { t: 9.6, ...view(-26, 10), aim: at(-24, 30, 60), span: mm(442, 372) }, { t: 10.8, ...JOIN.model }] },
@@ -262,8 +276,8 @@ const EARLIER_DUCT = ['Earlier air duct'], EARLIER_BRACKET = slots('Earlier fan 
 const TRACE = 0.01;
 const SIZE = {
   id: 'size', eyebrow: 'Iteration',
-  title: text('Fan trade-off', S(0, 4, 'label')),
-  line: text('The cold-side fan first blew straight at the fins. Laid flat below them, it gives up some air speed for a smaller module that fits the backpack better.', S(0, 4)),
+  title: text('Fan trade-off', S(0, 5, 'label')),
+  line: text('The cold-side fan first blew straight at the fins. Laid flat below them, it gives up some air speed for a smaller module that fits the backpack better.', S(0, 5)),
   leader: null, duration: 7.5, travel: [0, 0.001], caption: [0.6, 7.1], hold: 2.6,
   camera: { ...JOIN.model, fit: [], aim: at(14, 12, 60), span: mm(410, 404), path: [{ t: 0.001, ...JOIN.model }, { t: 1.2, ...view(4, 8), aim: at(14, 12, 60), span: mm(412, 406) }, { t: 7.5, ...view(-3, 8), aim: at(14, 12, 60), span: mm(412, 406) }] },
   light: light(7.5, PAGE_LIGHT), pose: [], lines: [],
@@ -271,7 +285,7 @@ const SIZE = {
     { parts: EARLIER_DUCT, out: [-1, -0.5], floor: 0.34 }, { parts: [...EARLIER_DUCT, ...EARLIER_BRACKET], out: [-1, -0.5], in: [SWAP, 0.7] }, { parts: [...EARLIER_DUCT, ...EARLIER_BRACKET], out: [2.7, 3.1] }],
   overlays: [{ ...WIDTH, draw: [1.2, 1.8], out: [7.05, 7.4] },
     // (no figure while the line moves)
-    { kind: 'value', at: 'widthMiddle', offset: [0, 18], values: [[1.5, text('371 mm', S(0, 3))]], draw: [1.5, 1.8], out: [3.5, 3.7] }, { kind: 'value', at: 'widthMiddle', offset: [0, 18], values: [[4.9, text('310 mm', S(0, 3))]], draw: [4.9, 5.15], out: [7.05, 7.4] }],
+    { kind: 'value', at: 'widthMiddle', offset: [0, 18], values: [[1.5, text('371 mm', S(0, 4))]], draw: [1.5, 1.8], out: [3.5, 3.7] }, { kind: 'value', at: 'widthMiddle', offset: [0, 18], values: [[4.9, text('310 mm', S(0, 4))]], draw: [4.9, 5.15], out: [7.05, 7.4] }],
   channels: channels(7.5, { swing: [[0, 0], [SWAP, 0], [SWAP + 0.0005, 1], [3.1, 1], [4.3, 0]], layout: [[0, 0], [SWAP, 0], [SWAP + 0.0005, 1], [3.7, 1], [4.95, 0]], ...running(FAN_SPEED * 9.1, 7.5),
     air: [[0, 0], [3.2, 520, 'steady'], [7.5, 940, 'steady']], airBefore: [[0, 0], [0.9, 0], [1.4, 1], [2.55, 1], [2.95, 0]], airSize: [[0, 0], [4.7, 0], [5.3, 1], [7.0, 1], [7.4, 0]], drift: [[0, 500], [7.5, 847, 'steady']], driftSize: [[0, 1], [0.28, 0]] }),
 };

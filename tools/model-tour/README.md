@@ -1,5 +1,7 @@
 # Model tours: provenance and gates (steering 2026-12-03, v2 2026-12-04; shared engine and vine robot: files dated 20261205, built 2026-12-04)
 
+The LiDAR scanner's tour (files dated 20261223) has its own notes: `scanner-tour/README.md`.
+
 ## The steering tour of 2026-12-21: the opening, the Design beats, the finale
 
 All of it is the agents' work and choice (the owner asked for a stunning steering animation, gave a free hand and kept the
@@ -204,6 +206,7 @@ Marks in model space, a figure panel, one even colour on a part, a plain chart a
   the same before and after it loads), `material` (`machine`, `facing`, `arcLit`, `shader`, `envMapIntensity`: the
   options of the procedural parts' materials), `shadow` / `cast` / `receive`, `dissolve`, `renderOrder`, `unlined`, `group`
   (for veils and explode groups), `fades: false` when it never fades (saves its second program).
+- `opacity` from `rig.transform` counts for the rig's own parts and for a see-through wall of the package's (its film finish); the package's other parts are faded by `beat.clear`.
 - `beat.clear` does not take these names: fade them with `place`'s `opacity`. `pose.assets` (a Set of the files live now)
   lets a place or a chip differ with them. All of a part's meshes share one veil number; at most 253 parts in all.
 - **`finish`** gives a file's materials by name: `get(name, ao, source)` returns a material or null (the file's own).
@@ -228,6 +231,9 @@ Marks in model space, a figure panel, one even colour on a part, a plain chart a
 - `tour.seeThrough = [{ part, from }]`: a part that a `clear` turns see-through has its triangles sorted once, far to near
   along `from`, so its fade shows no cut-open flash as its depth writing goes. `tour.unshadowed = { parts, at }`: a part
   alone on the stage takes no shadow then (the shadow map's steps showed as bands across it in a macro).
+- `clear: [{ ..., dissolve: true }]` (scanner, 2026-12-24): the parts come and go as a grain of their own opaque material, not see-through, so a whole
+  machine never shows its insides on the way and does not jump when it is all there. Its copies are compiled with the others. The veil's own pass draws
+  such a part with the same holes; a part that is whitened and dissolves at once would get an outline at every hole, so no beat should ask for both.
 - An `angle` overlay with `wedge: true` fills its sector with a 13 % tint.
 - `tour.legendPicture: true` draws a legend's ramp as a 300-pixel picture of the same `rainbow()` under the bar's outline.
   The first gradient the page painted stalled the browser's GPU process for 110 to 150 ms in the middle of the first sweep.
@@ -243,16 +249,20 @@ Marks in model space, a figure panel, one even colour on a part, a plain chart a
 ## The sheet-cutting kit (files dated 20261223)
 
 A sheet cut along any 2D outline by an abrasive waterjet: the machine whole for a moment, then the cut. Or the same cut with
-no machine: a bright line, and the scrap falls. The AURA module's tour uses it for the three plates of its housing. It needed no change to
-the engine: it is a rig's procedural parts, one loaded file and two place functions.
+no machine: a bright line, and the scrap falls. Built for the vine robot's reinforcement (its aluminium side plate and its three steel brackets);
+the AURA module's tour uses it for the three plates of its housing. It needed no change to the engine: it is a rig's procedural parts, one loaded file
+and two place functions.
 
 | File | What it is |
 | --- | --- |
 | `project-model-tour-waterjet-20261223.js` | The cut: outlines, its clock, the sheet, the piece, what falls, water, jet and spray. No three.js |
 | `project-model-tour-waterjet-machine-20261223.js` | The machine as loaded parts, following the cut, or several cuts one after another |
 | `project-model-tour-aura-plates-20261223.js`, `project-model-tour-aura-sheet-20261223.js` | A use of it: three plates as outlines, and their scene |
+| `project-model-tour-vine-plate-20261223.js` | The far side plate of the vine robot's reinforcement as an outline, and where it lies in the model |
+| `project-model-tour-vine-brackets-20261223.js` | The three C-shaped brackets round the pail as outlines, and how one is laid on a sheet |
+| `project-model-tour-vine-sheets-20261223.js` | The beat of the vine robot's tour: both sheets, their cuts, the machine, times and cameras |
 | `assets/model-tour/waterjet-20261223/waterjet.glb.gz` | The machine, 204 KB (58,593 triangles, one occlusion map) |
-| `tools/model-tour/waterjet/waterjet.py` | The machine's generator |
+| `tools/model-tour/waterjet/` | `sample-tour.js` (that beat alone, 13.4 s), `shoot.cjs` (it in the real page), `waterjet.py` (the machine's generator) |
 
     const CUT = createSheetCut({ outline: [[x, y], ...], openings: [ring, { ring, kind: 'hole' | 'window' }], thickness: 6.35,
       sheet: { margin: 26 }, clock: { from: 0.3, to: 6 }, lift: { from: 6.12, to: 8.2, clear: 46, at: [0, 6, 96], turn: turnOf([1, 0, 0], 14) } });
@@ -313,19 +323,29 @@ the engine: it is a rig's procedural parts, one loaded file and two place functi
   short, and brings it down on to the first pierce (8 mm in 0.28 s otherwise).
 - **The jet in a close view.** `jet: { standoff: 4 }` with the machine's own `standoff: 4` lifts the nozzle, so that more of the jet shows (2.5 mm
   otherwise; give both the same), `jet: { wide: 1.6 }` draws it that much thicker; `spray: { size: 2.2, splash: 2.4 }` draws the drops at the cut
-  larger and adds the water thrown up round the jet's foot; `water: { tone, roughness }` is the tank's. All as before without them.
-- **To place a piece as the model's own part**, use an outline taken from that part in a flat frame, and give the frame back: the cut
-  piece and the part are then the same body in the same place (the AURA housing's plates: `sheetFrame`, and the room test that compares them).
+  larger and adds the water thrown up round the jet's foot; `water: { tone, roughness }` is the tank's. All as before without them. The vine tour uses them all.
+- **To place a piece as the model's own part**, use an outline taken from that part in a flat frame, and give the frame back
+  (`PLATE_IN_MODEL`): the cut piece and `mat_aero_part_6` are then the same body in the same place (within 0.03 mm in section);
+  so are the AURA housing's plates (`sheetFrame`, and the room test that compares them).
 
 What is schematic. The machine is drawn from outside, with no make, name or mark; what photographs do not show (its back, the inside of the head, the
 pump and the control, which stand apart) is left out or plain. The clamps are plain bar clamps, of the kind kept on such a tank's rim. The speed is a
 time lapse of a cut that takes minutes; the lead-ins, the kerf's width and the finishes are ours. What a scene adds to that is said with its tour.
 
+What is schematic in the vine robot's scene. The machine's settings, the order of the cuts, how the bolt holes were made, what size the sheets were and how the
+brackets were nested on theirs are not recorded: the holes are simply there when the scene comes to them. Nor is how the sheets were held: the
+clamps are plain bar clamps, of the kind kept on such a tank's rim. The cut runs at 0.7 m/s in the aluminium and 1.2 m/s in the steel, a time lapse of a cut that takes minutes. The lead-ins, the
+kerf's width and the finishes are ours. The plate's and the brackets' outlines and holes are the model's own. The steel disc of `?disc` in the
+sample is a test shape and none of the site's parts.
+
+    node tools/model-tour/waterjet/shoot.cjs <out> 1486x750 0.9,3.4,8,13               the beat in the page (PLAYWRIGHT_MODULE, Chrome)
+    node tools/model-tour/waterjet/shoot.cjs <out> 390x844x2 0:13.3667:30              its frames; a last word `bare` or `disc`: the other two;
+                                                                                   STILL=1 less motion, NOFILE=1 no machine file
     node --test tools/room-tests/model-tour-waterjet.test.mjs
 
 The tests hold the seek (any order, either way, the same numbers), any outline (either winding, a notch, 72 holes, a hole no wider than the jet, an
 inside corner it cannot follow), closed bodies, faces that add up to the bare sheet, nothing loose before it is cut, the head clear of the lifted piece and on
-its rails, arms that stay whole, and slugs that miss the slats. A scene's own sheet, its clamps and the head's way past them are in its tour's test
+its rails, arms that stay whole, and slugs that miss the slats. The vine robot's two sheets, their clamps and the head's way past them are held here too; another scene's own are in its tour's test
 (`model-tour-aura.test.mjs`). `waterjet.py` is run with the tour's shop kit (Blender 4.5, as the lathe's and the mill's), which is not in the
 repository; the file here is its source, to read.
 
@@ -2151,8 +2171,99 @@ How it is shown is an agent's choice throughout.
   ones are the plates with the base, the beads with what they join, the rod in the pool, and the torch with its own tungsten.
 
 # The cooling module's tour (jA/Cket, files dated 20261224; built 2026-12-24)
+# The brake rotor's tour (`project-model-tour-brakeSim-20261223.js`, 2026-12-24)
 
-Thirteen beats in two chapters, 114.2 s: Design (what it had to do, the way of the heat, water and air, its size, the thermal model, what the
+The front brake of the FSAE brake page, on the shared engine: two chapters, one stage. The brake is the package of
+`tools/brake-front-20261223/README.md`, which says what in it is read from CAD and what is drawn; its five disc versions and the surface
+grinder are that folder's kits. The versions, the waterjet and the grinder are beats of their own module, `project-model-tour-brake-making-20261223.js`; the two beats
+about heat, with their scale and their live curve, are `project-model-tour-brake-heat-20261223.js` (below). The waterjet and the cut are the sheet-cutting kit's, given the rotor's outline by
+`project-model-tour-brake-cut-20261223.js`. The arrows and the even colours are the shared drawing tools
+(`TOOLKIT-20261223.md`). `?story=classic` keeps the earlier story on the earlier model.
+
+| Step | What is shown | Its words come from |
+|---|---|---|
+| Result | the brake opens along its own axle, four of its parts are named, and it closes | `summary[1][1]`, the page's summary; the names from chapter 2 and "Calipers and pads" |
+| Goal | the disc turns, the pads close on it, it stands | chapter 1's title, `engineering.goal` |
+| Material | the disc alone, nearer: the light runs over the ground face and the cut rim | the glossary's "Rotor material", the model's details |
+| Thermal model | the disc is braked twice, the second time harder: it warms while the pads press, and cools when they let go; arrows for each | chapter 2, first paragraph |
+| Iterations | one disc, four of its versions, each with its mass and what became of it (6 s) | the supplement "Design iterations" |
+| Mass | the last version alone, turned in the light | the check "Rotor mass and inertia" |
+| Temperature | the simulation runs: speed, pads, colour and curve together, four brakings slowly, then all 22 laps | the check "Front-rotor working range"; the curve's names from chapter 2 and `summary[1][1]` |
+| Waterjet | the finished disc leaves; the machine whole with its uncut plate, then the plate: three holes one by one, the others as a time lapse, the inside, the rim; the disc comes out | the supplement "Fabrication", first line |
+| Grinding | the grinder whole on its floor, the disc laid on its magnetic table; then wheel, table and disc; the disc lifted off | the same, second line |
+| Status | the brake goes together, turns, is braked, and stands as on the cover | `summary[2][0]`; what is still ahead, from chapter 4's second paragraph |
+
+**A step to come: strength.** It has a seat after Temperature. `STRENGTH` in the module is `null` until its analysis is checked and on
+the page; a beat put there joins the tour by itself. It opens on the disc alone at `JOIN.disc` under the shop's light, and may end anywhere (the next beat's
+first camera key is `JOIN.disc`). With it `steps` and the first chapter's count in `case-study.js` (`TOUR_PROJECTS.brakeSim`) go up by one. The room test
+runs the tour with a stand-in there.
+
+**What is recorded.**
+- *From the design review's CAD:* the disc: outline, 72 holes, six seats, 4.75 mm (0.187 in, which is also the owner's word). The five
+  versions and their order.
+- *From the page:* every word and number on the stage, word for word, each with its field (`source`). Which way heat goes, in the thermal step.
+- *From the owner:* cut on a waterjet, then surface-ground.
+
+**What is schematic.**
+- *The brake:* the caliper's outside, the hub's barrel and more: the package's README. How it opens, and in what order.
+- *Braking:* how long the pads take, and outside the two beats about heat the disc's speed. The disc never turns faster than a tenth of a turn a second: faster, its rows of holes would flicker.
+- *The heat arrows:* where they stand. The losses' arrows show a direction only, no amounts; a braking's are longer for more heat (13 mm at 40 kJ, 28 mm at 60). They lie on the ring the linings sweep and start at a lining's two ends, where the pads rub; heat goes into the disc all along the lining.
+- *The colours of the warm parts:* a scale laid on the metal. The iron does not glow at these temperatures, and nowhere in the tour does it.
+- *The versions:* the change itself, a line that goes round the disc. No such rework took place; they were models. The words under each mass are taken out of that
+  version's own entry on the page. The fifth, the heavier fallback, is on the page and not in the tour: nothing is recorded against it but its weight.
+- *The waterjet:* the plate's size (292 by 252 mm), its four clamps and their places, how the rotor lies in it, the order of the cuts and their speed.
+  The first three holes are cut one by one; the other 69 are a time lapse, in which the head goes along the rows and each hole opens as it passes, where a real one goes round every hole.
+  Between two cuts the head goes slowly (`rapid` of each stage), so that it does not jump. The middle that is cut out stays lying on two slats, and ten holes' cut-outs, which lie over a slat, stay on it.
+  The dark in the plate's opening while the disc rises is drawn (`cut-shade`). That the disc
+  comes up by itself. The machine is of the kind that was used, with no make or name on it.
+- *The grinder:* a plain manual machine of no make, after how the one in the shop looks: cream body, deep blue tray, head and saddle, black folded cover, handwheels, a button box
+  and a lamp; their sizes, the number of folds and the soft shade on the floor are drawn. Close to the wheel its tray, saddle and floor are let go, which would stand before the disc or under it.
+  The disc lies on the grinder's own magnetic chuck, with nothing else to hold it: how it was held is not recorded.
+  It grinds dry and without sparks: neither a coolant nor sparks are recorded. The eight strokes are a time lapse, not a count; which way up the disc lay, how much came
+  off and how many passes it took are not recorded. The wheel's turning, 218 degrees a second, is far slower than life.
+
+**The two beats about heat** (`project-model-tour-brake-heat-20261223.js`). They draw one run of the owner's own endurance thermal model with the design review's inputs,
+thinned to `assets/model-tour/brake-heat-20261223/trace.js`; `provenance.json` beside it says from what, how closely, and how it was checked against the page's
+numbers (90.75 % of the time at 350 to 450 °C after three laps; 333 to 453 °C in the last lap) and against the review's published curve. The tool is
+`brake-tour/trace.py`; the run and its script are not in the repository. The review's figure stays in the page's gallery, untouched.
+- *What the colour is:* the model has one temperature for the whole rotor, so the disc wears one even colour from it, on one scale, 0 to 800 °C, the same in both beats; no hot spots and no
+  gradients, since the model has none. Everything else keeps its own metal: the model also gives the pads, the hub and the caliper a temperature, but the design review does not, so those are
+  neither shown nor in the published file.
+- *How the colour is laid on:* `withHeat` hands the toolkit a copy of its own even colour that leaves the metal's light and shade in (`ON_METAL`); that part of the toolkit's file is as it was (a mark that comes a second time in a beat can keep its name's place there now, `again`).
+- *How time runs:* `clock`. In the first beat, two brakings of the last lap (at 39.9 and 47.1 s of the lap) and the cooling after each. In the second, lap 1 from the first metre, cold:
+  four of its brakings take 0.8 s each in the picture (0.4 to 0.8 s in the run) and the stretches between them go by faster; then ever faster through the laps, by the logarithm of time, so
+  that the view opens at an even pace; and the last two brakings of lap 22 slowly again. The curve's window opens with it, from half a lap to all 22; the speed line and the shaded
+  brakings give their room to the curve as the laps get too narrow for them.
+- *While the laps race by* (more than 14 s of the run in one of ours) a braking would last two or three pictures. The pads then rest, and the parts' colours, the needle and the disc's
+  pace follow a soft mean over about half a second of film. The curve itself is drawn whole. Brakings that would be over sooner than the pads can close are on the curve only.
+- *The turning disc* goes at 1.42 degrees a second for each metre a second of the car, so 36 a second at 25 m/s: far slower than life (a wheel of 0.456 m turns about 6,280 degrees a second then). Two
+  holes of a row are 15 degrees apart; at 30 pictures a second the disc turns 1.2 between two of them, so it never seems to go backwards. It starts from rest, and it comes to a stand at the end of each beat, on a
+  sixth of a turn, for the picture's sake: the run does not stop there. It still turns through every braking that is shown and stands only when the pads are off.
+- *The pads' travel* is schematic. The caliper's halves stand 4 mm further out on either side in these two beats (`air`), so that the pads go 4.9 mm to the disc and not 0.9. They
+  close 0.24 s before a braking begins and are off 0.3 s after it.
+- *The curve's picture:* the dot is now, filled with the rotor's colour. Its numbers are the axes' own; the speed line has none, since the page names no speeds; its strip begins at a standing car. The dashed line is the end of the three warm-up laps that the 90.75 % leaves out.
+
+**Not said and not shown:** how many pins the car has, that the disc is fitted to the car, any thickness on the stage, makers' names, and any strength result.
+
+**While a machine's file is on its way, or never comes,** its step shows the disc alone: no plate that nothing holds, no hole without a nozzle, no wheel. The words stay, since they say no more than the page does.
+
+**Words that do not part at a line's end** (`whole`: "surface-ground", "warm-up", "rear-cooling"): the engine puts a joiner behind their hyphen as it writes them on the stage. The data keeps the page's own spelling.
+
+**Seeing it.** `node tools/model-tour/brake-tour/shoot.cjs <out> <WxH[xDPR]> <times>` (needs `PLAYWRIGHT_MODULE`) takes stills of the real page at `beat:seconds` or
+tour seconds, or `from:to:fps` with `FILM=1` for a film's frames, each by a seek.
+
+**Clearance.** `node tools/model-tour/brake-tour/clearance.mjs [--fps n] [--phone]`: every pair of shown parts, triangle against triangle, through the
+whole tour, but for the contacts the brake has at rest and the working ones (the wheel on the disc, the disc on its table, the plate on
+its slats, a clamp on the plate and over a slat). It ends with positive controls: the disc 1 mm along its axle, the grinder's wheel 1 mm lower, the cut disc 3 mm to the side as it comes out. The jet, the water, the falling
+hole slugs and the arrows are not in it; that the slugs fall between two slats is in the room test.
+
+**Tests.** `tools/room-tests/model-tour-brakeSim.test.mjs` (words, numbers, seeking, hand-overs, the cut, the strength step's seat, the iron's tone),
+`tools/room-tests/model-tour-brake-making.test.mjs` (the versions' words and how long they stand, the whole plate, the time lapse, the grinder whole) and
+`tools/hero-tests/model-tour-brakeSim.test.cjs` (in Chrome); for the two beats about heat `model-tour-brake-heat.test.mjs` and `.test.cjs` in the same folders.
+
+# The vine robot's new tour (`project-model-tour-vineRobot-20261223.js`, 2026-12-23): sample beats
+
+Thirteen beats in two chapters, 119.4 s: Design (what it had to do, the way of the heat, water and air, its size, the thermal model, what the
 model gave and where it stops) and Fabrication (cover, base, seal, assembly, the test, where it stands). It runs on the shared engine and
 renderer of 20261221. Its files:
 
@@ -2178,7 +2289,7 @@ halves of its second line, and the beat of the flows keeps "Estimated before the
 |---|---|---|
 | `result` | `summary[1]`, `description` | measured result |
 | `target` | `chapters[0].title`, `chapters[0].paragraphs[1]`; the box's label `engineering.constraints[1]` | requirement |
-| `heat-path` | `chapters[1].title`, `chapters[1].paragraphs[0]`; the three layers' names from the same sentence | design |
+| `heat-path` | `chapters[1].title`, `chapters[1].paragraphs[0]`; the three layers' names from the same sentence; then the label of `jacket-peltier` with the paragraph's second sentence | design; then how such a module works |
 | `paths` | `jacket-water-loop`, then `jacket-cold-air` | design; the lines show direction, not a computed flow |
 | `size` | `jacket-fan-tradeoff`; the two widths from `jacket-size`, each only while its line stands still | CAD |
 | `model` | `chapters[2].title` with `jacket-model-check`, then `jacket-model-tuned` | simulated against measured, with the tuning named |
@@ -2217,6 +2328,11 @@ temperature was read. Schematic:
 - **The water and the air** are lines and streaks along the hoses, the channels and the duct. Their speed, number and spacing mean nothing. Once
   filled the hoses stay full of the darker water; it goes over into the package's own pale water before the last picture, which is the cover.
 - **The arrows** in `heat-path` point the way the heat goes, in one warm colour. Their size means nothing.
+- **The open Peltier module** in `heat-path` (about 5 s from 5.6 s on) is one of the four at its own place and size, the front one on the left; everything else goes over into
+  the page. Its upper plate lifts 15 mm. A TEC1-12706 has 127 pairs, and so has the drawing: 254 blocks on 16 by 16 places, two left free for the leads. The size of
+  the blocks and strips and the way of the line across the plate are drawn, not measured; the darker blocks are the n-type. The current (blue marks) goes
+  from the red lead to the black one, down each n-type block and up each p-type one, so the lower plate, on the finned heatsink, takes up heat and the upper one,
+  under the waterblock, gives it off. The marks' speed and number, the arrows' size and the two plates' tints mean no figure.
 - **The PC liquid cooler** in `model` is a plain one: a processor's square, a cold plate, two hoses, a radiator with two fans. The two
   rings are the model's two temperatures (at the processor; coolant and radiator together), joined to each other and to the room's air.
 - **The waterjet** follows the kind of machine in the shop (its own notes say what is drawn). The sheet lies on the slats, held by four
@@ -2271,7 +2387,7 @@ temperature was read. Schematic:
 # The Mk.7 driver seat's tour (files dated 20261223; built 2026-12-24)
 
 `project-model-tour-seat-20261223.js` (beats, views) and `project-model-tour-seat-rig-20261223.js` (where every part is) on the shared engine,
-with the shared drawing tools for one beat. Eight beats in two chapters, Design (4) and Fabrication (4), 78.5 s. The seat, the sheet that folds
+with the shared drawing tools for one beat. Nine beats in two chapters, Design (5) and Fabrication (4), 87.3 s. The seat, the sheet that folds
 and the two machines are those of `tools/seat-mk7-20261224/README.md`; that file says what was measured, what was read from photographs and what
 is schematic on the parts themselves. The owner asked for the tour and said how the seat was made: cut out completely with a plasma cutter, then
 bent on a sheet metal bender. Everything else here is agent judgement.
@@ -2283,6 +2399,7 @@ It is the Mk.7 aluminum seat only; nothing of the Mk.8 carbon seat is in it.
 | Result | the finished seat opened, pads, strips, edging, screws and the plate under it, and closed again with its pads on | how far the parts stand apart |
 | Pads | the pads come off their strips; the back one goes on and comes off again | the order |
 | Side support | a line along each hip, then up each wing | the lines (16 mm beside the model's own edges) |
+| Analysis | the bare sheet; its fixtures, the load on its back, and the simulated displacement swept over its own surface | the shape is not drawn deformed; what was analysed: `assets/model-tour/seat-fea-20261224/provenance.json` |
 | Belts | two straps go down through the pan's openings and round the bar under it | the straps: 50 mm wide, plain, their way round the bar; no buckle, no hardware; the pan's four screws drawn up into the round plate for the view from below: the weld nuts the page names are not drawn, their kind is not recorded |
 | Cutting | the sheet on a slat table, the round holes and one belt opening cut already; the torch cuts the other belt opening, then the outline, faster, and lifts away; the rest of the sheet goes and the blank rises | all of the cutter: which one it was and whether a table or a hand moved it is not recorded, so what moves the torch is not drawn; the torch, its lead straight up out of the picture, the slat table, the size of the raw sheet and its ten hold-downs (how it was held is not recorded), the order and pace of the cuts, the width of the slot, the light and the sparks |
 | Bending | the blank goes into the bender; the clamp bar comes down; the leaf brings the pan up, a little past its angle and back; then lips, arches, hips and wings close in groups | which bender it was: the owner said only "sheet metal bender", and the one drawn, a plain magnetic brake without a name, is not confirmed; its column, feet, handles and short bar; the order of the bends, how far they spring back, that the other bends are shown without the machine |
@@ -2295,7 +2412,7 @@ one has formed rims round 14 holes and closed hip joints, as in the photographs;
 not answered: no picture shows it and no sentence names it.
 
 **Never said and never shown:** the sheet's thickness (not recorded: in no caption, file name or comment), any welding (the finished seat has the beads that close its hips, as in the photographs; how they were made is not recorded), how the rims were formed, what moved the
-torch (a table or a hand: only its tip, cup, body and lead are drawn), the weld nuts the page names (their kind and place are not recorded, so none is drawn), a brake's maker, a load, a mass, a fit.
+torch (a table or a hand: only its tip, cup, body and lead are drawn), the weld nuts the page names (their kind and place are not recorded, so none is drawn), a brake's maker, a mass, a fit, a strength margin. The one load is the analysis' 778 N.
 
 **One clock per step** (`CHANNELS` in the rig). A pose is worked out from the channels alone and its key lists every one of them, so a picture is
 the same from either side; the sparks are a function of the time. Every channel at 0 is the cover. `placeOfSheet` is the blank's one way from the
@@ -2317,6 +2434,7 @@ them and the words go on.
 
 - `project-model-tour-render-20261221.js`: a part of the tour that wears a finish of the model (`like`) can go white with its distance as a machine's part does (`machine: true`).
 - The same file: a rig that says `fades: true` also fades the model's own parts by the opacity its pose gives them (pads, trim, belts, sheet, frame); without it they are only there or not, as in the other tours.
+- The same file: a field asset may carry the displacement alone, and a load arrow may end on its face (`onto`) instead of standing off it.
 - `studio-finishes-20261223.js`, `studio-inspector.js`: the seat's own finishes are fetched only by a model that asks for one (`finishesFor`).
 - `case-study.js`, `project-motion-arrival.js`, `project-case-3d.js`: one line each in `TOUR_PROJECTS`, `TOUR_COVERS`, `TOUR_DRAWINGS` and `TOUR_MODELS`, as the AURA module's tour has them. The new seat, its cover and its
   line drawing are the tour's alone: `?story=classic`, the room, the home page's card and the "next case" picture on the page before keep the published ones.
@@ -2329,4 +2447,264 @@ node --test tools/hero-tests/model-tour-seat.test.cjs     (needs PLAYWRIGHT_MODU
 node tools/model-tour/seat-tour/clearance.mjs             (every tenth of a second: nothing runs into anything; --control: things put wrong must be heard of)
 node tools/model-tour/seat-tour/shoot.cjs <out dir> 1486x750,390x844x2 cutting:3,bending:5.6
 node tools/model-tour/seat-tour/play.cjs 390x844x3 <out.json> (frame times and bytes of one whole run)
+```
+# The vine robot's new tour (`project-model-tour-vineRobot-20261223.js`, 2026-12-23 and 24)
+
+The whole tour, fourteen beats in two chapters, 132.9 s. **Design:** the robot opening (Result), the body turning itself out (Goal), the spool and the
+strip (Spool), the lid's joint and two of the gaskets (Gaskets), the air line (Air line), the pail without its reinforcement (First vessel), the published
+analysis on the frame (Analysis), the three bodies on the one outlet (Converters, Bodies). **Fabrication:** a side plate and the three brackets cut on the
+waterjet (Waterjet), the reinforcement put round the pail (Assembly), the two fabric bodies (Three chambers, Bamboo), the robot again (Status).
+
+**The site plays it** since 2026-12-24, on the robot's new package (`tools/vine-robot-20261223/README.md`). The tour of 20261221 stays in the repository; the pinned
+story (`?story=classic`) keeps the older model. Its parts are modules of their own: the bodies and the sealer (`-vine-bodies-`, `-vine-bamboo-`), the sheets (`-vine-sheets-`,
+`-vine-plate-`, `-vine-brackets-`), the strip and the spool (`-vine-spool-`, `-vineRobot-spool-`), the gasket and the air line (`-vine-gasket-`, `-vine-air-`,
+`-vine-fittings-`), the published field's places and words (`-vine-fea-`). The module itself is the staging: the rig, the beats, the hand-overs.
+
+**Seeing it.** `node tools/model-tour/vine-sample/serve.cjs [port]` (4640) serves the site's files as they are. (The taller phone caption is kept by
+the tour's number of steps, `data-tour-steps="14"` in the tour's style sheet: a step more or fewer has to be written there too.) Open
+`/case-study.html?project=vineRobot` or `/project-3d.html?project=vineRobot`. `shoot.cjs <out> <WxH[xDPR]> <times>` (needs
+`PLAYWRIGHT_MODULE`) takes stills at `beat:seconds` or tour seconds, or `from:to:fps` with `FILM=1` for a film's frames, each by a seek; it looks at every beat once
+first, unless `FRESH=1`: then the page has been nowhere, as a visitor's has not. `play.cjs <WxH[xDPR]>`
+plays it from a fresh page and says how long the frames were, beat by beat; with `BACK=<step>` it seeks forward and then in a jumble and compares the pictures.
+
+**One table of channels** (`REST`): every channel and its value where a beat does not speak of it. `kept` keys all of them from a beat's first moment to its
+last, so nothing runs on from one beat into another by itself. A beat of another module is taken in by `later` (begun some time in, so that the view can come
+to it first) and `cutAt` (cut in two where everything stands still: the three bodies are one take with two captions).
+
+**No cuts that show.** One thing leaves to the left, the next comes in from the right, or the view goes on to it:
+- the cover's short end of vine and the body that the spool module draws, all the way in, are the same place: the body comes up over the other as the view turns, and then the
+  short end goes (`there`, `stub`, the beat's `clear`); at the end the other way about, as the view goes home. From the one to the other the round body is on the robot
+  whenever the robot is there, wound in, its cloth and its strip on the spool: also where it goes and comes back for the gaskets and the air line. *Only the first picture,
+  the opening and the last picture have the package's bare spool*, as the cover has;
+- the robot fades for the gaskets and comes back as one solid thing (`rig.solidFade`): its depth is laid down first, so no part shows through another and none goes before
+  the rest; the body on it goes with it (`solidFade` names what does). Its see-through wall alone lets through what stands in it. It goes as clear as the spool's beat had made it, and comes back milky;
+- where the outlet's gasket shows, the converter is drawn off by the bodies' module (`off`), 51 mm, with the body on it, so that the cloth and the strip follow from the spool;
+- the view back from the readout to all of the robot takes 2.1 s, 2.4 s on a phone: the lid's and the frame's many edges cross the whole picture there, and at twice that speed they flickered;
+- a slice of the lid's own edge stays in its place while the robot goes from round it; it opens there and shuts, and the robot comes back round it before its lid
+  lifts. While nothing but the slice is there the robot gets its frame back;
+- the view changes sides between the analysis and the converters while the stage is empty (the frame has left, the pail is not in yet): that is the only place where it has
+  to be, for one to four frames at 24 a second, by the window's shape;
+- where something larger than the picture runs out through its top or its foot, or crosses them on its way, the engine's own `edge` lets it go into the white there
+  (`edgesOff`, and the air line's, the gasket's and the waterjet's own);
+- the fabrics' beats stand on a bench of their own (`BENCH`): the robot goes over to it, and the bamboo body back from it, together with the view and by the
+  same way, in one thousandth of a second, which leaves the picture as it was;
+- the plate that was cut turns up onto its edge and stands; once the pail has come to stand before it, it is the model's own (`plateAt`, `PLATE_WAY.swap`); what is left of the frame closes in round the pail.
+- *Schematic:* in what order the reinforcement went together. It is not recorded, and no word or number on the stage says one.
+
+**What the tour does not show, on purpose:** the first vessel's bulge (its size is not recorded; it is shown bare, with the lid and the outlet it has now), a
+pressure test at 5 psi (there was none), how the brackets became blue (they leave the waterjet raw and are blue where they are fitted), the heights as marks (the
+words have them), and the page's requirements as a beat of their own (the last beat says the 5 psi and the 1.5 psi).
+
+**The robot opens** (`EXPLODE`). Every part leaves the way it comes off, last on first, and goes back the other way round.
+- *From the model:* every shape, place and screw hole; the directions are the parts' own (the converter's screws square to its
+  flange, which leans 1.6 degrees with the pail's wall).
+- *From the page:* the ring that takes the lid's screws stands behind the pail's flange, so it comes down off it; it cannot lift with the lid.
+- *Schematic:* the order and the distances. No order of assembly is recorded. The frame leaves in two groups because the side plates can only
+  move outward once the brackets' arms are off them.
+
+**The plate and the brackets** (`project-model-tour-vine-sheets-20261223.js`, `WATERJET`; 13.85 s). One look at the machine whole, 1.5 s, for both
+sheets, its head coming down; the plate's windows and outline cut from the aluminium, and the plate comes up; the same head goes to the steel in
+front of it, while the plate and what is left of its sheet are drawn off out of the picture, up over the tank's rim first, and cuts round the three brackets one after another; all three come up and part; the machine leaves, and the four raw parts stand
+alone. Each sheet is clamped to the slats at two opposite edges from the start. What the view is not on is away (`plate`, `rest`, `steel`).
+- *From the model:* the far side plate's outline, holes and windows (`project-model-tour-vine-plate-20261223.js`), and the outlines and nine holes of
+  each of the three brackets round the pail (`project-model-tour-vine-brackets-20261223.js`), from the package's own parts.
+- *From the page:* most of the reinforcement was waterjet-cut, in aluminium and A36 steel.
+- *From the owner:* the three brackets were cut on the waterjet too.
+- *Schematic:* the size and place of both sheets, the clamps, how the brackets are nested, the order of the cuts and that one follows the other in one sitting,
+  the speed, and that the parts come up by themselves. The machine is of the kind that was used, with no make or name on it.
+
+**The lid gasket and the air line**: what they show and leave out is in `VINE-GASKET-AIR-20261223.md`; **the strip, the spool and the three bodies on the
+outlet** in `VINE-SPOOL-20261223.md`.
+
+**The fabric bodies** (`CHAMBER_BEAT`, `BAMBOO_BEAT`). The bodies and the sealer, and what each of them shows and leaves out, are their own
+modules' (`VINE-BODIES-20261223.md`, `VINE-BAMBOO-20261223.md`). Here is only their staging: one bench, its sealer's jaws along x at the origin,
+the work in front of it. A body goes through the named places of a list (`CHAMBER_WAY`, `BAMBOO_WAY`), a channel running along it.
+- **Half, then the other half** (the owner, 2026-12-24). Both bodies are longer than the sealer's 400 mm bar, and the sealer is open at the end away from
+  its hinge. So a long line goes in with one half in the jaws and the rest out past the open end; the bar lifts, the body comes out, goes round end
+  for end, and the other half goes in; the two prints meet in the middle (each runs 6 mm past it). The cloth between the bamboo rods goes down
+  the same way, with the same tool: loose over the rods in the half that has not been in the jaws, on the tube in the half that has.
+- **Each kind of seam once** (the owner, 2026-12-24). Three-chamber body: one long line in its two halves, then the closed end once. Bamboo body: one
+  strip edge in its two halves. In between the body slides out at the open end, off to the right (`away`), and comes back (`back`) with its other line or edge
+  done: for one thousandth of a second it is not drawn at all, and there its progress goes on (`CHAMBER_ASIDE`, `BAMBOO_ASIDE`). The body's modules still have every
+  press (six and four) if a longer version is wanted; commit `deccd5e8` stages all ten, in 14 and 12 s.
+- **A seam appears only where the bar has just pressed.** The arm has no channel: how far down it is comes from the body's own progress
+  (`pressOf`), and the body's shape and marks change only inside a press, or while the body is out of the picture.
+- **No body fills on the bench.** Both leave sealed, flat and limp; they fill only on the robot, in the Design chapter.
+- *Views:* the three-chamber body whole, then close on its open mouth with its two loose sheets (held for about 1.7 s before the sealer
+  comes), then the sealer with the whole of its work. What leaves goes off to the left while the next comes in from the right close behind it
+  (`GONE`, `OFF`, `BY`): both are there for the first 1.35 s of a beat, and at no other time are two on stage. A part is only hidden once it is right out
+  of the widest picture, so nothing pops.
+- *From the owner:* one bar heat sealer for every seam, the two long inner ones and the cloth between the bamboo rods included; its open end, and half
+  first and then the other half; the white lines are marker lines, drawn before the sealing; the bamboo is held by long narrow strips sealed to the tube along
+  the rods' ends.
+- *Schematic:* the order of everything, which half and which inner sheet goes first, and how the body is turned (no word or number on the stage states
+  an order); one print across the end on the bench (the photographs show several; the body on the robot has two); how the straight bar gets the
+  cloth down between the rods (only the result is drawn); the three-chamber body's 570 mm, read off a photograph against the known widths in it; the bamboo body's 555 mm,
+  its twenty-two rods at their recorded spacing; the sealer (generic, no make); the rods' 185 mm and the tube's 514 mm, read from a photograph and worked out;
+  the strips' width and the line along which they are pressed; every ripple and fold; and that the work moves with nobody seen. Not shown: any
+  body's long seam, a count of seams, glow, smoke, hands.
+
+**The three-chamber body on the robot** (`project-model-tour-vine-mounted-20261223.js`, drawn by the spool's module).
+- *From the CAD:* the three-chamber converter: collar 6.25 by 3.5 in outside, 0.39 in corners, 0.25 in wall, 1.5 in long; the flange and its
+  screws are the round converter's. The funnel between them is drawn straight.
+- *From a photograph:* the body goes over the collar, and a pale wound band holds it there; the cloth gathers where it swells off the collar.
+- *From the page:* 80 mm, the unloaded reference height: its outline, all three lobes and the two inner sheets, is the body's own surface there.
+- *Schematic:* the growth: its speed, the folds at the tip and the length are drawn, not recorded.
+
+**Clearance.** `node tools/model-tour/clearance-motion.cjs --vine [--beat <id>]`: every pair of shown parts, 30 poses a second and at every
+key, against the whole robot's own contacts at frame 0 and the few working ones (`VINE_WORK`), with one or more positive controls a beat. How
+deep the work goes into the sealer, which is a working contact, is measured by `tools/room-tests/model-tour-vine-bamboo.test.mjs`.
+`--phone` runs it with the upright screen's ways. In Chrome: `tools/hero-tests/model-tour-vine-tour.test.cjs` (every hold at four sizes: words and labels in the
+stage, nothing that stands cut off; moments come to from other beats look the same; and a page that has only been played, nothing sought, shows what a page that has been
+everywhere shows).
+The ways differ by the window (`LAYOUT`: `UPRIGHT`, `STACKED`, `VERY_WIDE`): `tools/room-tests/model-tour-vine-layouts.test.mjs` runs the tour's and the
+bamboo body's tests again in four more windows, 390x844, 1000x1100, 844x390 and 2560x1080 (`vine-window.mjs` answers the media queries).
+
+# The carbon seat's tour (files dated 20261223; built 2026-12-24)
+
+`project-model-tour-carbonSeat-20261223.js` (beats, views, light) and `project-model-tour-carbonSeat-rig-20261223.js` (where every part is) on the
+shared engine, with the shared drawing tools for one beat; the local patches and the layup's clock are `project-model-tour-carbon-patches-20261224.js`.
+Eleven beats in two chapters, Design (3) and Fabrication (8), 105.9 s. The model and the parts of the making are the packages of `tools/carbon-seat-20261223/README.md`; that file says what was measured, what was read from
+photographs and what is schematic on the parts themselves. The owner asked for the tour and said how the shell was made (a mold of 3D-printed
+blocks joined together, the gaps filled with putty; resin brushed on by hand; reinforcement patches of leftover cloth laid at the buttocks, about one
+every other ply; then a vacuum bag). Everything else here is agent judgement.
+
+It is the Mk.8 carbon shell only; nothing of the Mk.7 aluminum seat is in it.
+
+| Beat | What it shows | Schematic in it |
+|---|---|---|
+| Result | the shell opened into its 20 main plies, and closed | **the even spacing of the opened plies** (25 mm); the patches move with them and are hidden by them from every side |
+| Goal | lines over the driver's side: the middle, then the hips and the shoulders | where the three lines lie (on the model's own surface) |
+| Tradeoff | the shell opened wide into three (ply 1, plies 2 and 3, plies 4 to 20), the first two patches between them | the way it opens; **the ten reinforcement patches**, here and in the layup: that offcuts were laid under the driver, about one every other ply, is the owner's; their number, outlines, sizes, places, frayed sides and thickness (0.25 mm each) are not recorded |
+| Mold | the finished shell leaves; 18 blocks go together; the mold turns over; its seams are filled | the blocks' order and ways, the cradle, the stand |
+| Cloth | side pieces, then one sheet, fall over the mold's back | one weave direction; how the cloth falls (a stored simulation; the end of the main sheet over the pan settles straighter than it was worked out, `quiet` in `tools/carbon-seat-20261223/poses.py`) |
+| Resin | the brush works five short rows and the wet goes on by itself over the rest | the brush (a plain flat one), its rows |
+| Layup | patch 1 is laid and brushed, plies 2 and 3 come down on it, and so on to patch 10 and ply 20, every round quicker than the one before | the patches (above); after which plies they lie; only the first one is brushed on stage, the others soak all over from the wet ply under them; the plies coming down as shaped sheets, not cut and laid by hand; that each piece is dry when it is laid; the pale line inside its frayed edge, which stays drier than the rest (about 4 mm) so that a wet piece can still be seen until the next ply covers it |
+| Bag | a lower film on the board, the upper film laid over once and drawn on; the gloss goes to satin inside it; the film is lifted off | the board; the two films' outline and folds (a stored simulation, taken from 0.3 s into its fall, `BAG_FROM`: before that the film is one smooth dome and reads as blown plastic); no pump, hose, gauge or breather is drawn, because none is recorded; that the change of gloss stands for the cure |
+| Demold | turned on to its back; the mold comes out towards the driver's side | that it was turned, and which way the mold came out |
+| Trim | a light line runs round the outline and the hip openings; what is outside it leaves | the line; no cutting tool is shown, because none is recorded; the order of the offcuts |
+| Status | the shell stands up again and turns to the cover's view | |
+
+**What holds the work** is the tour's own and stated nowhere on the page: a wooden cradle under the upright mold, a dark tube stand under it while cloth
+and plies go on (a photograph shows cloth on the mold on a dark stand with splayed tube legs; its size and ties here are made up), and a pale
+board under the bag and under the shell on its back. The board fades out round the work once the bag is gone.
+
+**Never said and never shown:** sanding, a pump, a pressure, a cure time or temperature, a ply angle, a load, a mass, a fit.
+
+**One clock per step** (`CHANNELS` in the rig). A pose is worked out from the channels alone, and its key lists every one of them, so a picture is
+the same from either side. `lay` is the layup's own clock in seconds (`layupAt`): plies, patches and brush at one moment. Cloth and film are taken from the package's stored poses: their clocks run from 0 to 1 while they come in, then 1 plus the
+seconds of the stored fall. `write` puts wet front, cure, folds, filled seams, trim line and stored shapes into the parts just before a picture is drawn, and
+only when the pose has changed. Both films always take the same moment; while the upper one sinks, the work rides up and down with the lower
+one, whose rim lies on the board (`RIM`, measured on the stored poses).
+
+**The making loads after the tour has started** (`ASSETS`, about 2.5 MB with its stored poses) and is read by
+`project-model-tour-package-20261223.js`, which is itself fetched only then. Until it is on the stage the finished shell stands alone where the page has it,
+through any beat of the Fabrication chapter, and the words go on: no cradle, stand or board, nothing cleared (`alone` in the rig's pose; only the package's own
+stand-ins keep the full pose, from which the renderer learns what it is waiting for). A step chosen before the package is there waits for it, up to 7 s and once,
+with the page's loading note; if it comes later than that, it goes on the stage as the next beat begins; if it never comes, or its request hangs, the shell stays
+to the end. (Until 2026-12-24 a package that became ready inside the chapter never went on the stage: every beat of it already shows its parts, and the
+renderer brings parts in only where they are not yet in the picture. The chapter then ran to its end round an empty stand.) The shell's own see-through copies and the rests' finishes are linked in the browser's idle time in the
+first beats (`precompile`, `deferParts`): without that the shell's fade at the start of `mold` held one picture up for a third of a second.
+
+**The stage's top edge.** In `plies`, `resin` and `layup` plies and brush go on above the stage; there its last 44 px (30 on a phone) fade to the page's white (the
+overlay of kind `edge`), so nothing ends in a straight line under the page's title. A ply is whole 0.06 s after it sets out: longer in between, it looks like a stiff shell of glass.
+
+**On narrow stages** the caption has room for three rows. `layup` puts the page's one sentence about the patches over its title and its line: cut from offcuts, where the
+driver sits, about one every other ply; `plies` takes a shorter sentence of the page.
+
+**The arrival's drawing** (`assets/detail-drawing-20261224-carbon-seat/`) shows the shell as the one body it is: the package keeps it in two halves only so that they can part
+when the mold comes out, and the drawing has no line where they meet.
+
+**Light.** Long, narrow strips, so the dark weave shows its bends without a white patch. While the plies stand wide apart the key light is low: at full
+strength every ply throws a hard edge over the patch under it, which reads as one piece more. The camera is slow or still while dry cloth is large in the picture: fast moves over fine twill shimmer. A part that has not
+begun is away, never shown at no strength: a layer at opacity 0 still cast its shadow into the finished shell (pinned in the room test).
+
+**Small additions to the shared files, all asked for by data, so that no other tour changes:**
+
+- `project-model-tour-assets-20261221.js`: a file's own `reader` (a package that is not a GLB).
+- `project-model-tour-render-20261221.js`: a part cleared from one beat no longer comes back for a picture in the next if its pose has it away; a fading part whose
+  soft edges are shares of a pixel's samples fades by its alpha; `assets.between`: a set of files that comes in the middle of a chapter which shows it all along goes on
+  the stage as the next beat begins; a beat's `clear` with `once`: the parts leave only once that file is on the stage.
+- `studio-finishes-20261223.js`, `studio-inspector.js`: the finishes of carbon, layers, wood and film are fetched only by a model that asks for one.
+- `case-study.js`, `project-motion-arrival.js`, `project-case-3d.js`: `module`, `TOUR_COVERS`, `TOUR_DRAWINGS`, `STORY_MODELS`, as the Javelin's tour has them.
+
+**Checks**
+
+```
+node --test tools/room-tests/model-tour-carbonSeat.test.mjs
+node --test tools/hero-tests/model-tour-carbonSeat.test.cjs     (needs PLAYWRIGHT_MODULE and Chrome; about 6 minutes)
+node tools/model-tour/carbon-tour/clearance.mjs                 (every tenth of a second: nothing runs into anything; about 40 minutes, most of it where the plies part; --beats layup,bag: only those; --control: things put wrong must be heard of)
+node tools/model-tour/carbon-tour/patches-clearance.mjs         (the layup's clock and the wide opening by themselves; --control as above)
+node tools/model-tour/carbon-tour/shoot.cjs <out dir> 1486x750,390x844x2 bag:3,trim:5.5
+node tools/model-tour/carbon-tour/play.cjs 390x844x3 <out.json> (frame times and bytes of one whole run)
+python tools/model-tour/carbon-tour/shimmer.py <frames dir> resin:48:53.6 (of a film shot with FILM=1 PNG=1: what no movement explains, in grey levels)
+```
+
+# The Javelin's tour (files dated 20261223; built 2026-12-24)
+
+`project-model-tour-javelin-20261223.js` on the shared engine, with the shared drawing tools for three beats. Twelve beats in two
+chapters, Design (7) and Fabrication (5). The model is the package of `tools/javelin-20261223/README.md`; that file says what is
+CAD, what was read from photographs and what is schematic on the aircraft itself. The owner asked for the tour; its staging is agent judgement.
+
+**Nothing has flown, and nothing here shows it flying.** The aircraft turns in place, about its own middle, on the empty page; there is
+no ground, sky, speed line or moving background. "Intended" stands beside the turn from upright to level for as long as it is on
+the page. On the stand only the bare motors turn, because no record says that propellers were fitted then; no thrust, current or speed is stated.
+
+| Beat | What it shows | Schematic in it |
+|---|---|---|
+| Result | the aircraft opened along the ways its parts really come apart, and closed again | |
+| Goal | the closed aircraft from the side | |
+| Concept | nose up, then over to level; two pale copies of earlier places; the arc the nose goes along, "Intended" | the time it takes, the pause upright |
+| Control | three pairs of rotors turn faster in turn, and the body tips the way their pull turns it | the arrows' lengths (more or less pull, no value), the angles (7 to 9 degrees), how slowly the rotors turn |
+| Shape | four parts named; a slice of a wing taken out | the slice: the wing's own outline at 61 to 67 mm out, with its two tube passages and the slot; no such piece was made |
+| Inside | cover off, packs in, the front bay's boards and the probe named; then the rear, its skins see-through: a speed controller in each wing root, the transmitter and its antenna in the tail; closed again | packs and boards, how the controllers lie in the roots, the leads' ways, the place of the small identification board beside the transmitter (drawn, not named on the stage); see the model's README |
+| Propellers | one propeller; ten points of the owner's screening | |
+| Airframe | the bare nose section: print lines in a raking light, then ribs and bosses | the light |
+| Tubes | the jig with a tube fed through it; two tubes into one wing quarter, which goes see-through | the jig's size, how far the tube is fed, the cut length; no cut is shown |
+| Assembly | quarters, nose and tail, cover, motors | the order: none is recorded |
+| Test | on the white stand, the strap laid over and tied; the motors turn | the free end's way as it is laid over; how slowly the motors turn |
+| Status | the strap off, the propellers on, back to the cover's pose | |
+
+Two soft shadows, under the stand and under the jig, let them rest on the white page; no table is drawn. The jig stands 45 mm further aft
+than in the package, clear of the wing quarter that follows it.
+
+**The tips are worked out, not looked up.** Every rotor pulls towards the nose. A faster upper pair turns the nose down, a faster
+starboard pair turns it to port, and a faster diagonal pair rolls the body against the way that pair turns (its drag). The
+room test does the sum again from where the motors sit. `TURNS`, which way each rotor goes round, is read from the photographed blades and
+is said nowhere on the page. Each run is a whole number of turns, so every rotor stops as it stood.
+
+**The chart** has the ten rows of the owner's saved screening script: pitch speed (10% slip assumed) against helical tip Mach at a forward
+speed of 300 km/h, for 8S. The aircraft has two 4S packs in parallel, so these numbers do not describe it; "Calculated" and "8S,
+10% slip assumed" stand on the chart for as long as it does, on phones too. A point goes hollow where the script's estimated motor speed
+is above that propeller's RPM limit. Two pairs of rows share a place: there a full point stands inside a hollow one. No propeller is named,
+picked out or linked to a use. The aim is 300 km/h, the script's limit Mach 0.80.
+
+**Words.** Every caption, part name and line name is the page's own, with its field beside it in the module. Under a phone's stage there is room for
+three short lines, so five beats show a shorter piece of the same sentence there. Words that stand on the stage only:
+"Intended", "Calculated", "8S, 10% slip assumed", "Tip Mach at 300 km/h", "Pitch speed, km/h", "Above RPM limit".
+
+**Small additions to the shared files, all asked for by the tour's own data, so that no other tour changes:**
+
+- `clear: [{ ..., paper: true }]`: a part that leaves goes to the page's white as a solid, its front hiding its inside, instead of see-through.
+- part labels: `inTurn: true` on the group (one after the other); `stand: [right, up]`, `phoneStand` on a name (where it stands from its point, in
+  the model's units on the picture; without room there it is placed as before).
+- `hold` on a group of part labels (as the AURA tour has it): a beat may show one group after another, never two at once, each placed for a moment of its own.
+- `rig.placed`: the model's nodes stand where their own transforms put them (one mesh used many times), so a view is fitted to that.
+- the chart: a point's third value is its size against the others; `hollow.label` says what hollow means.
+- `case-study.js`: `module` (a tour module's own date), `TOUR_COVERS` (a tour with its own cover); `project-motion-arrival.js`: `TOUR_DRAWINGS`;
+  `project-case-3d.js`: `STORY_MODELS` (`?story=classic` keeps the model its steps were written for).
+
+**Loading.** The rig asks for its parts' shaders, and those of their fading copies, between the first frames (`precompile`, `deferParts`,
+as steering's does); before that the first fade, the aircraft round the one wing, held the picture for 0.7 s on a cold cache. The four
+parts the tour builds itself (the slice, the closing strap, two shadows) are made then too; none of them is on the cover's picture. The
+stand, the strap and the jig are needed by later beats only, but they are about 63 KB of the 1.2 MB model package, so they come with it
+rather than in a file of their own: nothing is asked for after the start.
+
+**Checks**
+
+```
+node --test tools/room-tests/model-tour-javelin.test.mjs
+node --test tools/hero-tests/model-tour-javelin.test.cjs        (needs PLAYWRIGHT_MODULE and Chrome; about 5 minutes)
+node tools/model-tour/javelin-tour/clearance.mjs --fps 30       (every picture of the tour: no part cuts into another; --phone for a phone's timing)
+node tools/model-tour/javelin-tour/shoot.cjs <out dir> 1486x750 thrust:3.0,bench:5.5
 ```

@@ -69,11 +69,11 @@ const STEPS = {
   async lines() {
     await save('lines/beauty-1800.png', await capture(1800, 1200, { lossless: true }));
     await save('lines/beauty-1800.webp', await capture(1800, 1200));
-    return depthPasses({ ...last, settings: project.lines || {}, save });
+    return depthPasses({ ...last, settings: { ...project.lines, bodies: project.bodies }, save });
   },
   async arrival() {
     await save('arrival/cover-1800.png', await capture(1800, 1200, { lossless: true }));
-    return arrivalLayers({ ...last, arrival: project.arrival, width: 1800, height: 1200, save });
+    return arrivalLayers({ ...last, arrival: { ...project.arrival, bodies: project.bodies }, width: 1800, height: 1200, save });
   },
   // The room's light copy in the model's place, before the cover's camera and light: only to look at.
   async see() {

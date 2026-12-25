@@ -14,6 +14,9 @@ const index = JSON.parse(await readFile(new URL('../../assets/studio-motion/inde
 const manifests = Object.fromEntries(await Promise.all(Object.entries(index.projects).map(async ([key, entry]) => [key,
   JSON.parse(await readFile(new URL(`../../assets/studio-motion/${entry.manifest}`, import.meta.url), 'utf8')),
 ])));
+// (a project whose live model is its tour's: its readings and finishes belong to the model of its pinned story, project-case-3d.js STORY_MODELS)
+const stories = Function(`return ${/const STORY_MODELS = (\{.*?\});/.exec(await readFile(new URL('../../project-case-3d.js', import.meta.url), 'utf8'))[1]}`)();
+for (const [key, path] of Object.entries(stories)) manifests[key] = JSON.parse(await readFile(new URL(`../../${path}`, import.meta.url), 'utf8'));
 
 function compile(key, input) {
   const material = new THREE.MeshPhysicalMaterial({ color: new THREE.Color().fromArray(input.baseColor),

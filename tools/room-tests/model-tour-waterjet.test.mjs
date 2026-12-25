@@ -1,18 +1,18 @@
-// The sheet-cutting kit (project-model-tour-waterjet-20261223.js) and its machine: any outline, exact and reversible in time, nothing
-// loose before it is cut, nothing in the head's way. The real outlines are the AURA module's three plates (their scene, its clamps and the
-// head over it: model-tour-aura.test.mjs). tools/model-tour/README.md, "The sheet-cutting kit".
+// The sheet-cutting kit (project-model-tour-waterjet-20261223.js), its machine and its sample beat: any outline, exact and
+// reversible in time, nothing loose before it is cut, nothing in the head's way. tools/model-tour/README.md, "The sheet-cutting kit".
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
-import { createSheetCut, createCutParts, circleRing, roundedRect, ringArea, ringLength, insideRing, cleanRing, triangulate, sheetGeometry, pieceGeometry, slugGeometry, ribbonGeometry,
-  chance, turnOf, turned, dropsAt, SHEETS, FACE, BRIDGE, WALL, UNDER } from '../../project-model-tour-waterjet-20261223.js';
-import { waterjetMachine, WATERJET_ROOM } from '../../project-model-tour-waterjet-machine-20261223.js';
-import { HOUSING_PLATES, PLATE_THICKNESS } from '../../project-model-tour-aura-plates-20261223.js';
+import { createSheetCut, createCutParts, circleRing, roundedRect, ringArea, ringLength, insideRing, offsetRing, cleanRing, triangulate, sheetGeometry, pieceGeometry, slugGeometry, ribbonGeometry,
+  chance, turnOf, turned, dropsAt, clampSolids, CLAMP, SHEETS, FACE, BRIDGE, WALL, UNDER } from '../../project-model-tour-waterjet-20261223.js';
+import { readBufferView } from '../../studio-motion-runtime.js';
+import { waterjetMachine, basinAt, WATERJET_ROOM } from '../../project-model-tour-waterjet-machine-20261223.js';
+import { PLATE_OUTLINE, PLATE_WINDOWS, PLATE_HOLES, PLATE_THICKNESS, PLATE_IN_MODEL } from '../../project-model-tour-vine-plate-20261223.js';
 import { CUT as THREE_PLATES } from '../../project-model-tour-aura-sheet-20261223.js';
+import { BRACKETS, BRACKET_THICKNESS, BRACKET_UNIT } from '../../project-model-tour-vine-brackets-20261223.js';
+import { CUT as SHEET, STEEL, CLAMPS, STEEL_CLAMPS, KIT, STEEL_KIT, MACHINE, SHEET_FRAME, SHEET_BEAT, SHEET_LONG, placeSheetPart } from '../../project-model-tour-vine-sheets-20261223.js';
 
-// The plate with the most in it: the housing's motor side, one window, the bearing's large hole and six small ones.
-const [{ outline: PLATE_OUTLINE, openings: [WINDOW, ...PLATE_HOLES] }] = HOUSING_PLATES, PLATE_WINDOWS = [WINDOW];
 const root = new URL('../../', import.meta.url), text = (path) => readFile(new URL(path, root), 'utf8');
 const plate = (more = {}) => createSheetCut({ outline: PLATE_OUTLINE, openings: [...PLATE_HOLES, ...PLATE_WINDOWS], thickness: PLATE_THICKNESS, clock: { from: 0.3, to: 6 }, ...more });
 const ray = (r, n, wave = () => 0) => Array.from({ length: n }, (unused, i) => { const a = 2 * Math.PI * i / n; return [(r + wave(a)) * Math.cos(a), (r + wave(a)) * Math.sin(a)]; });
@@ -30,9 +30,10 @@ const CUTS = {
   'tight places': createSheetCut({ outline: [[0, 0], [120, 0], [120, 30], ...Array.from({ length: 7 }, (unused, k) => [45.5 - 0.5 * Math.sin(k * Math.PI / 12), 30.5 - 0.5 * Math.cos(k * Math.PI / 12)]), [45, 90], [0, 90]],
     openings: [roundedRect(-12, -0.75, 12, 0.75, 0.7).map(([x, y]) => [25 + 0.8 * x - 0.6 * y, 50 + 0.6 * x + 0.8 * y])] }),
   'no openings': createSheetCut({ outline: roundedRect(0, 0, 80, 50, 6) }),
-  // (several pieces in one sheet: two notches hooked into each other, all of it cut here; and the tour's three plates, their holes cut already)
+  // (several pieces in one sheet: two notches hooked into each other, all of it cut here; and the tour's three brackets, their holes cut already)
   'two nested': createSheetCut({ pieces: [{ outline: L, openings: [circleRing([20, 70], 3), roundedRect(10, 8, 30, 22, 3)] }, { outline: L.map(([x, y]) => [180 - x, 135 - y]), openings: [circleRing([160, 65], 3)], lift: { clear: 60 } }] }),
-  'three plates': THREE_PLATES,
+  'three brackets': STEEL,
+  "AURA's three plates": THREE_PLATES,
 };
 const times = (cut, n = 240) => Array.from({ length: n + 1 }, (unused, k) => cut.opens - 0.3 + (cut.lift.to + 0.6 - cut.opens) * k / n);
 const shuffled = (list) => list.map((v, k) => [chance(k, 9), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
@@ -84,7 +85,7 @@ test('The sheet, the piece and what falls fit together: one unbroken face before
   }
   // The finished edge is the outline that was given: the kerf comes out of the scrap.
   const { x, y } = CUTS.plate.box;
-  assert.ok([x, y].every((side, k) => Math.abs(side[1] - side[0] - (Math.max(...PLATE_OUTLINE.map((p) => p[k])) - Math.min(...PLATE_OUTLINE.map((p) => p[k])))) < 0.05));
+  assert.ok(Math.abs(x[1] - x[0] - 292.1) < 0.05 && Math.abs(y[1] - y[0] - 177.8) < 0.05);
   for (const loop of CUTS.plate.loops) for (const p of loop.far) assert.equal(insideRing(cleanRing(loop.kind === 'outline' ? PLATE_OUTLINE : loop.ring), p), loop.kind !== 'outline');
 });
 
@@ -115,7 +116,7 @@ test('The jet follows the cut without a jump, in order: holes, windows, then the
   for (const [name, cut] of Object.entries(CUTS)) {
     const last = cut.loops.at(-1);
     assert.equal(last.kind, 'outline'); assert.deepEqual(cut.loops.filter((loop) => loop.kind === 'outline').map((loop) => loop.piece), cut.pieces.map((unused, k) => k));
-    if (name === 'plate') assert.deepEqual(cut.loops.map((loop) => loop.kind), [...Array(6).fill('hole'), 'window', 'window', 'outline'], 'the two that leave a piece to fall come after the small ones');
+    if (name === 'plate') assert.deepEqual(cut.loops.map((loop) => loop.kind), [...Array(13).fill('hole'), ...Array(6).fill('window'), 'outline']);
     const fast = Math.max(...cut.stages.map((stage) => stage.speed || 0)) * 3.2 * 2;
     let was = cut.at(cut.opens - 0.1);
     for (let t = cut.opens - 0.1; t <= cut.closes + 0.2; t += 0.001) {
@@ -167,7 +168,7 @@ test('With no machine: the sheet, the piece, what falls and a bright line; no wa
   const bare = createCutParts(CUTS.plate, { machine: false, name: 'cloth' }), whole = createCutParts(CUTS.plate, {});
   assert.deepEqual(bare.parts.map((part) => part.name), ['cloth-sheet', 'cloth-piece', 'cloth-slugs', 'cloth-line']);
   assert.deepEqual(whole.parts.map((part) => part.name), ['cut-sheet', 'cut-piece', 'cut-slugs', 'cut-film', 'cut-water', 'cut-jet', 'cut-under', 'cut-spray']);
-  assert.deepEqual(createCutParts(THREE_PLATES, { name: 'steel', water: false }).parts.map((part) => part.name), ['steel-sheet', 'steel-piece-1', 'steel-piece-2', 'steel-piece-3', 'steel-film', 'steel-jet', 'steel-under', 'steel-spray']);
+  assert.deepEqual(createCutParts(STEEL, { name: 'steel', water: false }).parts.map((part) => part.name), ['steel-sheet', 'steel-piece-1', 'steel-piece-2', 'steel-piece-3', 'steel-film', 'steel-jet', 'steel-under', 'steel-spray']);
   assert.equal(bare.place('cut-sheet', 1), null); assert.equal(whole.has('cut-machine-tank'), false);
   for (const part of [...bare.parts, ...whole.parts]) { const mesh = part.build(); assert.ok(mesh.position.length && mesh.index.length, part.name); }
   assert.notEqual(SHEETS.aluminium.color, SHEETS.steel.color);
@@ -175,7 +176,7 @@ test('With no machine: the sheet, the piece, what falls and a bright line; no wa
 
 test('The head stands over its cut, comes down before the first pierce, and is out of the way of the piece that is lifted', () => {
   const FRAME = { origin: [1, 2, 3], x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], unit: 0.00661 };
-  const cut = plate({ done: 'holes', lift: { from: 6.12, to: 8.2, clear: 46, at: [0, 6, 96], turn: turnOf([1, 0, 0], 14) }, startAt: [70, 90], sheet: { x: [-122, 126], y: [-8, 246] } }); // (laid so that its window is over the gap between two slats)
+  const cut = plate({ done: 'holes', lift: { from: 6.12, to: 8.2, clear: 46, at: [0, 6, 96], turn: turnOf([1, 0, 0], 14) }, startAt: [70, 90] });
   const kit = createCutParts(cut, { frame: FRAME }), machine = waterjetMachine(kit, { shown: () => ({ bed: 1, bridge: 1, head: 1 }) });
   const { x, y } = cut.box, corners = [[x[0], y[0]], [x[1], y[0]], [x[0], y[1]], [x[1], y[1]]];
   for (const t of times(cut, 900)) {
@@ -208,6 +209,78 @@ test('The head stands over its cut, comes down before the first pierce, and is o
   assert.throws(() => waterjetMachine([kit, createCutParts(plate({ clock: { from: 6.1, to: 9 } }), { name: 'next' })]), /one sheet after the other/);
 });
 
+test('One head for two sheets: over each cut at its height, up between them, never through a sheet or what is lifted off it, and off the picture before the brackets come up', () => {
+  const point = (at) => at.map((v, k) => (v - SHEET_FRAME.origin[k]) / SHEET_FRAME.unit), seen = (name, t) => MACHINE.place(name, { channels: { cut: t, bed: 1, bridge: 1, head: 1, near: 1 } });
+  let was = null;
+  for (let t = 0; t <= SHEET_LONG; t += 0.005) {
+    const tip = MACHINE.tipAt(t), head = point(seen('cut-machine-head', t).position), jet = MACHINE.jetAt(t);
+    head.forEach((v, k) => assert.ok(Math.abs(v - tip[k]) < 1e-6));
+    assert.ok(tip[2] >= 4 - 1e-9, `the nozzle is in the sheet at ${t.toFixed(3)}`);
+    for (const cut of [SHEET, STEEL]) if (cut.at(t).jet > 0.05 && t >= cut.opens && t < cut.closes) { assert.ok(tip[2] < 4.5, `it cuts from ${tip[2].toFixed(2)} mm at ${t.toFixed(3)}`); assert.deepEqual(tip.slice(0, 2), cut.at(t).nozzle); assert.deepEqual(jet.nozzle, cut.at(t).nozzle); }
+    if (was) assert.ok(Math.hypot(...tip.map((v, k) => v - was[k])) < 0.005 * 3600, `the head jumps at ${t.toFixed(3)}`);
+    was = tip;
+    // (a lifted piece, if the nozzle is anywhere over it: under its end. The rest of the head: clearance-motion.cjs --vine)
+    for (const cut of [SHEET, STEEL]) cut.pieces.forEach(({ middle, box }, k) => {
+      const { middle: at, turn } = cut.pieceAt(t, k), high = Math.max(...[0, 1].flatMap((i) => [0, 1].map((j) => at[2] + turned(turn, [box.x[i] - middle[0], box.y[j] - middle[1], cut.thickness / 2])[2])));
+      const over = tip[0] > at[0] + box.x[0] - middle[0] && tip[0] < at[0] + box.x[1] - middle[0] && tip[1] > at[1] + box.y[0] - middle[1] && tip[1] < at[1] + box.y[1] - middle[1];
+      if (over && at[2] > middle[2] + 1e-6) assert.ok(tip[2] > high + 2, `piece ${k} meets the nozzle at ${t.toFixed(3)}`);
+    });
+  }
+  // The brackets, hooked together, part one over the other: wherever two of them lie over each other, there is more than a sheet between.
+  for (let t = STEEL.closes; t <= SHEET_LONG; t += 0.01) for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) {
+    const [a, b] = [i, j].map((k) => { const { middle: [x, y, z] } = STEEL.pieceAt(t, k), own = STEEL.pieces[k]; return { z, ring: own.outline.ring.map((p) => [p[0] + x - own.middle[0], p[1] + y - own.middle[1]]) }; });
+    if (Math.abs(a.z - b.z) < STEEL.thickness + 1) assert.ok(!a.ring.some((p) => insideRing(b.ring, p)) && !b.ring.some((p) => insideRing(a.ring, p)), `brackets ${i} and ${j} meet at ${t.toFixed(2)}`);
+  }
+  // Its caption leaves while the picture still moves; the clock runs with the beat.
+  assert.equal(SHEET_BEAT.duration, SHEET_LONG); assert.deepEqual(SHEET_BEAT.channels.cut, [[0, 0], [SHEET_LONG, SHEET_LONG, 'steady']]);
+  // The windows' slugs fall between two slats, with the machine where this scene has it.
+  for (const loop of SHEET.loops.filter((one) => one.kind === 'window')) for (const slat of WATERJET_ROOM.slats) assert.ok(Math.max(...loop.far.map((p) => p[0])) < slat + MACHINE.middle[0] - 1.3 || Math.min(...loop.far.map((p) => p[0])) > slat + MACHINE.middle[0] + 1.3);
+  const { basin, tone } = basinAt(MACHINE.middle); assert.equal(tone, '#3a3d3e', 'the tank holds the same dark grey water for every tour'); assert.ok(basin.x[0] < STEEL.sheet.x[0] && basin.x[1] > STEEL.sheet.x[1] && basin.y[0] < STEEL.sheet.y[0] && basin.y[1] > SHEET.sheet.y[1]);
+});
+
+// How far out the head reaches from the jet's line, by the height over the nozzle's end (the generator's own numbers, rounded up): its dark
+// plate, 139 mm up, is over every clamp while it cuts.
+const headOut = (h) => (h < 0 ? 0 : h < 30 ? 4.6 : h < 60 ? 10.5 : h < 92 ? 18 : h < 118 ? 19 : 140);
+// The nearest a clamp's boxes come to the head at a time, less what the head takes there: below 0 they meet.
+const clampRoom = (cut, clamps, tip) => Math.min(...clamps.flatMap((clamp) => clampSolids(cut, clamp).map(({ side, half, place }) => {
+  const corners = [Math.min(...side.map((p) => p[0])), Math.max(...side.map((p) => p[0]))].flatMap((o) => [-half, half].map((s) => place([o, 0], s))), high = Math.max(...side.map((p) => p[1])), h = high - tip[2];
+  if (h < 0) return Infinity;
+  const gap = [0, 1].map((k) => { const all = corners.map((p) => p[k]); return Math.max(Math.min(...all) - tip[k], 0, tip[k] - Math.max(...all)); });
+  return Math.hypot(...gap) - headOut(h);
+})));
+
+test('Both sheets are held before the jet touches them: clamps on two opposite sides, each on the sheet\'s own margin and on a slat, and the head never meets one', () => {
+  for (const [name, cut, clamps, kit] of [['cut', SHEET, CLAMPS, KIT], ['steel', STEEL, STEEL_CLAMPS, STEEL_KIT]]) {
+    assert.equal(clamps.length, 4); for (const [k, side] of [0, 1].flatMap((axis) => [-1, 1].map((sign) => [axis, sign]))) assert.ok([0, 2].includes(clamps.filter(({ out }) => Math.sign(out[k]) === side).length), `${name}: two on each of two opposite sides`);
+    for (const clamp of clamps) {
+      const [pad, , bar, foot] = clampSolids(cut, clamp), print = ({ side, half, place }, grow = 0) => [[Math.min(...side.map((p) => p[0])) - grow, -half - grow], [Math.max(...side.map((p) => p[0])) + grow, -half - grow], [Math.max(...side.map((p) => p[0])) + grow, half + grow], [Math.min(...side.map((p) => p[0])) - grow, half + grow]].map(([o, s]) => place([o, 0], s).slice(0, 2));
+      for (const [x, y] of print(pad)) assert.ok(x >= cut.sheet.x[0] - 1e-6 && x <= cut.sheet.x[1] + 1e-6 && y >= cut.sheet.y[0] - 1e-6 && y <= cut.sheet.y[1] + 1e-6, `${name}: a pad hangs over the edge`);
+      assert.equal(Math.min(...pad.side.map((p) => p[1])), 0, 'the pad lies on the sheet');
+      for (const { outline } of cut.pieces) { const near = print(pad, 3); assert.ok(!near.some((p) => insideRing(outline.far, p)) && !outline.far.some((p) => insideRing(near, p)), `${name}: a pad is on a piece or on the cut round it`); }
+      // (the bar goes down past the edge, off the sheet, and the foot is over a slat of the tank)
+      for (const [x, y] of print(bar)) assert.ok(x < cut.sheet.x[0] || x > cut.sheet.x[1] || y < cut.sheet.y[0] || y > cut.sheet.y[1], `${name}: a bar goes through the sheet`);
+      const xs = print(foot).map((p) => p[0] - MACHINE.middle[0]), middle = (Math.min(...xs) + Math.max(...xs)) / 2;
+      assert.ok(WATERJET_ROOM.slats.some((slat) => Math.abs(slat - middle) < 4), `${name}: a foot at ${middle.toFixed(1)} stands on nothing`);
+    }
+    // They are there whole, and still, from the scene's first moment (the steel's from when it is back in view) to the end of its cut.
+    const seen = (t) => placeSheetPart(`${name}-clamps`, { channels: Object.fromEntries(Object.entries(SHEET_BEAT.channels).map(([key, keys]) => { let i = 0; while (i + 1 < keys.length && keys[i + 1][0] <= t) i++; const [a, v] = keys[i], [b, w] = keys[i + 1] || [a + 1, v]; return [key, v + (w - v) * Math.min(1, (t - a) / (b - a))]; })) });
+    const at = seen(cut.opens - 0.04).position;
+    for (let t = cut.opens - 0.04; t < cut.closes + 0.05; t += 0.02) { const now = seen(t); assert.ok(now.visible && (now.opacity ?? 1) > 0.99, `${name}: the clamps are not there at ${t.toFixed(2)}`); assert.deepEqual(now.position, at); }
+    assert.ok(kit.parts.some((part) => part.name === `${name}-clamps`));
+  }
+  let least = Infinity;
+  for (let t = 0; t <= SHEET_LONG; t += 0.001) for (const [cut, clamps] of [[SHEET, CLAMPS], [STEEL, STEEL_CLAMPS]]) least = Math.min(least, clampRoom(cut, clamps, MACHINE.tipAt(t)));
+  assert.ok(least > 2, `the head comes within ${least.toFixed(1)} mm of a clamp`);
+  // (the measure does find a clamp that is in the way: one moved in on to the plate's own edge, and one the head would cross low)
+  const [x, y] = SHEET.at((SHEET.opens + SHEET.closes) / 2).nozzle; assert.ok(clampRoom(SHEET, [{ at: [x, y], out: [0, -1] }], [x, y, 4]) < 0);
+  assert.throws(() => clampSolids(SHEET, { at: [0, SHEET.sheet.y[1] - CLAMP.pad + 1], out: [0, 1] }), /whole pad on the sheet/);
+});
+
+test('The three brackets are cut round in the picture, one after another, from a sheet with only their holes in it', () => {
+  const rings = STEEL.loops.filter((loop) => loop.kind === 'outline'); assert.equal(rings.length, 3);
+  let was = STEEL.opens - 1e-9; for (const loop of rings) { assert.ok(loop.closes > was + 0.8, `a bracket is cut in ${(loop.closes - was).toFixed(2)} s`); was = loop.closes; }
+  assert.ok(STEEL.loops.filter((loop) => loop.kind !== 'outline').every((loop) => loop.closes === -Infinity)); assert.ok(SHEET_BEAT.channels.steel.some(([t, v]) => v === 1 && t > 1 && t <= STEEL.opens));
+});
 const machineMiddle = (cut) => [(cut.sheet.x[0] + cut.sheet.x[1]) / 2, (cut.sheet.y[0] + cut.sheet.y[1]) / 2];
 
 test('With the machine\'s file late or lost, nothing is left that only it could make: no water, no jet, the cut alone', () => {
@@ -235,12 +308,50 @@ test('The machine: its nodes are in the file, plain, of several materials, and c
   assert.equal(machine.assets.files.waterjet.scale, kit.frame.unit);
 });
 
-test('The kit is its own: no three.js, no clock, no chance but its own', async () => {
-  for (const file of ['project-model-tour-waterjet-20261223.js', 'project-model-tour-waterjet-machine-20261223.js', 'project-model-tour-aura-plates-20261223.js', 'project-model-tour-aura-sheet-20261223.js']) {
+test('The plate that is cut is the model\'s own part, in its own place', async () => {
+  const folder = new URL('assets/studio-motion/vineRobot/', root), manifest = JSON.parse(await readFile(new URL('manifest.b9a288a0d3a38c69.json', folder), 'utf8'));
+  const zipped = gunzipSync(await readFile(new URL(manifest.buffers.geometry.url, folder))), buffer = zipped.buffer.slice(zipped.byteOffset, zipped.byteOffset + zipped.byteLength);
+  const points = readBufferView(buffer, manifest.nodes.find((node) => node.name === PLATE_IN_MODEL.part).geometry.position), { origin, unit, x, y, z } = PLATE_IN_MODEL;
+  const rings = [PLATE_OUTLINE, ...PLATE_WINDOWS, ...PLATE_HOLES], used = new Set();
+  const off = (ring, [a, b]) => Math.min(...ring.map((p, i) => { const q = ring[(i + 1) % ring.length], d = [q[0] - p[0], q[1] - p[1]], u = Math.max(0, Math.min(1, ((a - p[0]) * d[0] + (b - p[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2))); return Math.hypot(a - p[0] - u * d[0], b - p[1] - u * d[1]); }));
+  let high = -Infinity, low = Infinity, on = 0;
+  for (let i = 0; i < points.length; i += 3) {
+    const d = [0, 1, 2].map((k) => (points[i + k] - origin[k]) / unit), at = [x, y, z].map((axis) => axis.reduce((sum, v, k) => sum + v * d[k], 0));
+    high = Math.max(high, at[2]); low = Math.min(low, at[2]);
+    const near = rings.map((ring) => off(ring, at)), least = Math.min(...near);
+    assert.ok(insideRing(offsetRing(PLATE_OUTLINE, 0.1), at), `a point of the part lies ${near[0].toFixed(2)} mm outside the plate`);
+    if (least < 0.1) { on++; used.add(near.indexOf(least)); }
+  }
+  assert.ok(Math.abs(high) < 0.05 && Math.abs(low + PLATE_THICKNESS) < 0.05, `its faces are at ${high.toFixed(3)} and ${low.toFixed(3)}`);
+  assert.equal(used.size, rings.length, 'an opening is not where the part has one'); assert.ok(on > 0.5 * points.length / 3);
+});
+
+test('The three brackets that are cut are the model\'s own parts: their outlines, their nine holes and their heights', async () => {
+  const folder = new URL('assets/studio-motion/vineRobot/', root), manifest = JSON.parse(await readFile(new URL('manifest.b9a288a0d3a38c69.json', folder), 'utf8'));
+  const zipped = gunzipSync(await readFile(new URL(manifest.buffers.geometry.url, folder))), buffer = zipped.buffer.slice(zipped.byteOffset, zipped.byteOffset + zipped.byteLength);
+  const off = (ring, [a, b]) => Math.min(...ring.map((p, i) => { const q = ring[(i + 1) % ring.length], d = [q[0] - p[0], q[1] - p[1]], u = Math.max(0, Math.min(1, ((a - p[0]) * d[0] + (b - p[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2))); return Math.hypot(a - p[0] - u * d[0], b - p[1] - u * d[1]); }));
+  assert.deepEqual(BRACKETS.map(({ part }) => part), ['mat_printed_part_18', 'mat_printed_part_19', 'mat_printed_part_20']);
+  for (const { part, top, outline, holes } of BRACKETS) {
+    const points = readBufferView(buffer, manifest.nodes.find((node) => node.name === part).geometry.position), rings = [outline, ...holes], used = new Set();
+    let high = -Infinity, low = Infinity, on = 0;
+    for (let i = 0; i < points.length; i += 3) {
+      const at = [0, 1, 2].map((k) => points[i + k] / BRACKET_UNIT); high = Math.max(high, at[2]); low = Math.min(low, at[2]);
+      const near = rings.map((ring) => off(ring, at)), least = Math.min(...near); used.add(near.indexOf(least));
+      if (least < 0.1) on += 1; else assert.ok(insideRing(outline, at) && !holes.some((ring) => insideRing(ring, at)) && [top, top - BRACKET_THICKNESS].some((z) => Math.abs(at[2] - z) < 0.05), `${part}: a point of it lies ${least.toFixed(2)} mm from every edge`);
+    }
+    // (flat, with straight walls: its points are on its outline or on the edge of a hole, but for a few that divide its two faces)
+    assert.ok(on > 0.95 * points.length / 3, part); assert.equal(used.size, 10, part); assert.equal(holes.length, 9);
+    assert.ok(Math.abs(high - top) < 0.05 && Math.abs(high - low - BRACKET_THICKNESS) < 0.05, `${part}: ${low.toFixed(2)} to ${high.toFixed(2)}`);
+  }
+});
+
+test('The kit is its own: no three.js, no clock, no chance but its own, and the sample is not part of the site', async () => {
+  for (const file of ['project-model-tour-waterjet-20261223.js', 'project-model-tour-waterjet-machine-20261223.js', 'project-model-tour-vine-plate-20261223.js', 'project-model-tour-vine-brackets-20261223.js', 'project-model-tour-vine-sheets-20261223.js']) {
     const source = await text(file);
     assert.doesNotMatch(source, /Math\.random|Date\.now|performance\.now|from 'three'/, file);
     assert.doesNotMatch(source, /[\u2197\u4e00-\u9fff]/, file);
     assert.doesNotMatch(source, /[^\S\r\n]+\r?$/m, file);
   }
-  for (const page of ['case-study.html', 'project-3d.html', 'index.html']) assert.doesNotMatch(await text(page), /waterjet-20261223/);
+  for (const page of ['case-study.html', 'project-3d.html', 'index.html']) assert.doesNotMatch(await text(page), /sample-tour|waterjet-20261223/);
+  assert.equal(PLATE_IN_MODEL.part, 'mat_aero_part_6');
 });

@@ -58,7 +58,8 @@ published   { cover: "<folder>/<key>-wide-", arrival: "<folder>/<key>.<tag>/" } 
 cover       { derivativeFrames: true }                              only where the tour's own cover was made with framed=1 (the scanner; AURA's old package)
 arrival     { why, steps: [[selectors], ...], plain: [selectors] }  the story's order; parts no step names come last
 lines       { quiet, plain, hide, glass, alpha_levels, ... }        tools/card-lines/lines.py, DEFAULTS; patterns on part names
-exhibit     { ratio, parts: [[[selectors], ratio], ...], together: [[[selectors], ratio, error, "reshade"?], ...], leaveOut, maxError,
+bodies      [[selectors], ...]                                      parts that are one body and only kept apart so that they can part: no line where they meet
+exhibit     { ratio, parts: [[[selectors], ratio], ...], together: [[[selectors], ratio, error, "reshade" or "rod"?], ...], leaveOut, maxError,
               materials: { "<name>": {...} }, budget: { bytes, triangles } }     exhibit.cjs says what each does
 windows     { wide: { zoom, cy }, phone: { zoom, cx, cy } }         the card's crop in home-20261120.css, where it has to change
 alt         the cover's alt text on the homepage, where the old one no longer fits
@@ -82,6 +83,8 @@ export default {
   },
 };
 ```
+
+A part can also wear a colour (`tint('#rrggbb', 0 to 1, light)`, the brake's disc as it warms): laid on its finish, light and shade stay; at 0 it is the finish itself. Not together with a fade.
 
 Lengths and axes are the package's own (z up). `t` runs from 0 to 1 over the pass; nothing may move at 0, because frame 0 is the cover. The camera belongs to
 the package and cannot be moved from here. Parts given to `pose` are drawn one by one, so a part keeps its finish, also while it fades.

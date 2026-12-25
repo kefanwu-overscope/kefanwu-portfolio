@@ -10,7 +10,7 @@ const params=new URLSearchParams(location.search),only=params.get('only')?.split
 const coverWidths=params.get('covers')?.split(',').map(Number)||[480,960,1800];
 if(!coverWidths.every(width=>Number.isInteger(width)&&width>0&&width%3===0))throw new Error('Cover widths must be multiples of 3');
 const source=params.get('source');
-const inspector=createStudioInspector({canvas,transparentBackground:false,backgroundColor:0xffffff,quality:'high',...(source?{manifestUrl:()=>source}:{})});
+const inspector=createStudioInspector({canvas,transparentBackground:false,backgroundColor:0xffffff,quality:'high',derivativeFrames:params.has('framed'),...(source?{manifestUrl:()=>source}:{})});
 const output=document.createElement('canvas'),ctx=output.getContext('2d',{alpha:false});
 const save=async(name,data)=>{const r=await fetch('/__qa/export/'+name,{method:'POST',body:data});if(!r.ok)throw new Error('Export write failed '+name);};
 async function capture(width,height){

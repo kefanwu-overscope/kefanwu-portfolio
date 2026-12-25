@@ -1,0 +1,299 @@
+{
+ "status": "owner request of 2026-12-23: for the brake rotor's tour the owner said how the rotor was made (cut on a waterjet, then surface-ground), asked for the design's versions to be shown, and gave the reasons two of them were dropped. The facts are the owner's or printed in the design reviews; the wording is agent judgement.",
+ "date": "2026-12-24",
+ "why": "The page still called cutting and grinding a next step. Two new supplement sections carry the tour's captions: the versions, each with a line drawing, and the two making steps. detailParagraphs stay as they are. The rotor was cut at 0.187 in, which the owner corrected themselves, and the new model has that thickness, so three remarks about a 5.08 mm display model were brought to it.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "brakeSim",
+    "summary"
+   ],
+   "from": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The design review reports 23% less mass and 19% less rotational inertia than Mk.7, with the front rotor predicted to spend 90.75% of the time after three warm-up laps at 350–450°C. Thermal modeling, structural FEA and reference fatigue analysis guide the design; fabrication and rear-rotor cooling remain the next steps.",
+   "value": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The design review reports 23% less mass and 19% less rotational inertia than Mk.7, with the front rotor predicted to spend 90.75% of the time after three warm-up laps at 350–450°C. Thermal modeling, structural FEA and reference fatigue analysis guide the design. The rotor has been waterjet-cut and ground; caliper rebuilding and rear-rotor cooling remain next steps."
+  },
+  {
+   "path": [
+    "projectData",
+    "brakeSim",
+    "details",
+    4,
+    "title"
+   ],
+   "from": "Fabrication and integration next steps",
+   "value": "Fabrication and next steps"
+  },
+  {
+   "path": [
+    "projectData",
+    "brakeSim",
+    "details",
+    4,
+    "points",
+    0
+   ],
+   "from": "Waterjet the rotor, surface-grind the friction faces, and rebuild the retained calipers.",
+   "value": "The rotor was cut on a waterjet, then surface-ground. The retained calipers still have to be rebuilt."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "summary",
+    2
+   ],
+   "from": [
+    "Status",
+    "Design review complete. Temperature, strength, and fatigue figures are predictions, not vehicle data."
+   ],
+   "value": [
+    "Status",
+    "Design review complete; rotor waterjet-cut and ground. Temperature, strength, and fatigue figures are predictions, not vehicle data."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "engineering",
+    "iteration"
+   ],
+   "from": "At the February 2026 review the Mk.8 rotor was still a fallback design: a “sure thing” derived from the Mk.7 rotor (30 holes per revolution) and intended to brake much like Mk.7 while the thermal model remained unvalidated. Further iteration with the thermal model led to the lighter 72-hole rotor in the later design review, which advances it to planned waterjet cutting and surface grinding, with caliper rebuilding and brake-line inspection still ahead. The cold rear rotor keeps airflow integration open; measured vehicle temperatures would complete the model-to-hardware comparison.",
+   "value": "At the February 2026 review the Mk.8 rotor was still a fallback design: a “sure thing” derived from the Mk.7 rotor (30 holes per revolution) and intended to brake much like Mk.7 while the thermal model remained unvalidated. Further iteration with the thermal model led to the lighter 72-hole rotor in the later design review. The rotor has since been waterjet-cut and surface-ground; caliper rebuilding and brake-line inspection are still ahead. The cold rear rotor keeps airflow integration open; measured vehicle temperatures would complete the model-to-hardware comparison."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    5
+   ],
+   "from": {
+    "id": "brakeSim-fabrication-next-steps",
+    "title": "Fabrication and integration next steps",
+    "items": [
+     {
+      "id": "brakeSim-fabrication",
+      "label": "Rotor and calipers",
+      "value": "Waterjet the rotor, surface-grind the friction faces and rebuild the retained calipers."
+     },
+     {
+      "id": "brakeSim-brake-lines",
+      "label": "Brake-line reuse",
+      "value": "Inspect Mk.6 components for reuse and consider CAD routing of the brake lines."
+     },
+     {
+      "id": "brakeSim-rear-cooling",
+      "label": "Rear thermal behavior",
+      "value": "The design review identifies cold rear rotors and asks the aerodynamics team to consider reducing rear airflow. This remains an integration question."
+     }
+    ]
+   },
+   "value": {
+    "id": "brakeSim-fabrication-next-steps",
+    "title": "Integration next steps",
+    "items": [
+     {
+      "id": "brakeSim-fabrication",
+      "label": "Calipers",
+      "value": "Rebuild the retained calipers."
+     },
+     {
+      "id": "brakeSim-brake-lines",
+      "label": "Brake-line reuse",
+      "value": "Inspect Mk.6 components for reuse and consider CAD routing of the brake lines."
+     },
+     {
+      "id": "brakeSim-rear-cooling",
+      "label": "Rear thermal behavior",
+      "value": "The design review identifies cold rear rotors and asks the aerodynamics team to consider reducing rear airflow. This remains an integration question."
+     }
+    ]
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    5
+   ],
+   "insert": true,
+   "value": {
+    "id": "brakeSim-design-iterations",
+    "title": "Design iterations",
+    "items": [
+     {
+      "id": "brakeSim-iteration-process",
+      "label": "Process",
+      "value": "Many rotor versions went into the MATLAB simulation, with some FEA and manufacturability analysis, before the final design."
+     },
+     {
+      "id": "brakeSim-iteration-reasons",
+      "label": "Why versions were dropped",
+      "value": "Versions were dropped because their temperature was wrong or because they were hard to make."
+     },
+     {
+      "id": "brakeSim-iteration-mk7",
+      "label": "Mk.7 rotor",
+      "value": "Starting point: 54 round holes in three rings. 1.39 lb, 11.55 lb·in².",
+      "drawing": {
+       "src": "assets/brake-iterations-20261224/mk7.svg",
+       "alt": "Line drawing of the Mk.7 rotor: 54 round holes, plain rim."
+      }
+     },
+     {
+      "id": "brakeSim-iteration-diamond",
+      "label": "Diamond pattern, November 2025",
+      "value": "190 openings in a diamond pattern, five rows. 1.09 lb, 9.58 lb·in². Not carried forward: it was hard to make, and the stress concentrations at the openings did not pass in FEA.",
+      "drawing": {
+       "src": "assets/brake-iterations-20261224/diamond.svg",
+       "alt": "Line drawing of a rotor with 190 openings in a diamond pattern."
+      }
+     },
+     {
+      "id": "brakeSim-iteration-540-holes",
+      "label": "540 small holes, November 2025",
+      "value": "540 round holes, 2.3 to 6.1 mm, in twelve rings. 1.03 lb, 8.99 lb·in². It ran coolest, but its holes were too small for the wheel speed sensor, which reads the rotor’s holes as an encoder.",
+      "drawing": {
+       "src": "assets/brake-iterations-20261224/540-holes.svg",
+       "alt": "Line drawing of a rotor with 540 small round holes."
+      }
+     },
+     {
+      "id": "brakeSim-iteration-fallback",
+      "label": "Fallback, January 2026",
+      "value": "60 round holes in two rings, based on the Mk.7 rotor. 1.24 lb, 10.88 lb·in². Later replaced by the lighter design review rotor.",
+      "drawing": {
+       "src": "assets/brake-iterations-20261224/fallback.svg",
+       "alt": "Line drawing of the fallback rotor: 60 round holes in two rings."
+      }
+     },
+     {
+      "id": "brakeSim-iteration-review",
+      "label": "Design review rotor, October 2026",
+      "value": "72 larger round holes in three rings, which the sensor can read and which take less time on the waterjet, and a shallow wave around the rim. 1.07 lb, 9.35 lb·in². The version taken forward.",
+      "drawing": {
+       "src": "assets/brake-iterations-20261224/design-review.svg",
+       "alt": "Line drawing of the design review rotor: 72 round holes and a wavy rim."
+      }
+     },
+     {
+      "id": "brakeSim-iteration-rear",
+      "label": "Rear rotors, November 2025",
+      "value": "Three rear patterns were modeled separately, from 1.16 lb down to 0.80 lb. The April 2026 simulation covered two of them and found both too cool.",
+      "drawings": [
+       {
+        "src": "assets/brake-iterations-20261224/rear-108-holes.svg",
+        "alt": "Line drawing of a rear rotor with 108 round holes."
+       },
+       {
+        "src": "assets/brake-iterations-20261224/rear-ellipses.svg",
+        "alt": "Line drawing of a rear rotor with slanted oval openings and a scalloped rim."
+       },
+       {
+        "src": "assets/brake-iterations-20261224/rear-234-holes.svg",
+        "alt": "Line drawing of a rear rotor with 234 round holes and a scalloped rim."
+       }
+      ]
+     },
+     {
+      "id": "brakeSim-iteration-simulation",
+      "label": "In the simulation",
+      "value": "The 540-hole version ran coolest of the three front rotors compared in November 2025. The thermal model changed before the design review, so earlier temperatures are not compared with its 90.75%."
+     },
+     {
+      "id": "brakeSim-iteration-making",
+      "label": "For making",
+      "value": "The narrowest metal between openings is 1.3 mm on the 540-hole version and 4.4 mm on the design review rotor, and the length of cut falls from 7.7 to 3.3 m in the CAD. In December 2025 the plan for the 540 holes was to cut the outline on a waterjet and mill the pattern."
+     }
+    ]
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    6
+   ],
+   "insert": true,
+   "value": {
+    "id": "brakeSim-fabrication-sequence",
+    "title": "Fabrication",
+    "items": [
+     {
+      "id": "brakeSim-made-waterjet",
+      "label": "Waterjet",
+      "value": "The rotor was cut on a waterjet."
+     },
+     {
+      "id": "brakeSim-made-ground",
+      "label": "Grinding",
+      "value": "After waterjet cutting, the rotor was surface-ground."
+     }
+    ]
+   }
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "cover",
+    "alt"
+   ],
+   "from": "Mk.8 scalloped cast-iron brake rotor with 72 through holes before illustrative heating.",
+   "value": "Mk.8 scalloped cast-iron brake rotor with 72 through holes."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    0,
+    "items",
+    5,
+    "value"
+   ],
+   "from": "The DR method slide states 25 track segments; the saved MATLAB implementation contains 26. The published thermal history uses a 4.7498 mm rotor thickness; the displayed native CAD uses 5.08 mm, matching the DR’s 0.2 in specification. The review’s temperature and mass results have not been recalculated from the displayed CAD. The DR text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated.",
+   "value": "The DR method slide states 25 track segments; the saved MATLAB implementation contains 26. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of the rotor as made and as drawn here; the DR text specifies 0.2 in. The review’s temperature and mass results have not been recalculated from the displayed CAD. The DR text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    2,
+    "items",
+    2,
+    "value"
+   ],
+   "from": "ASTM A48 Class 40 cast iron. The design review specifies a 3.75 in radius and 0.2 in thickness; the displayed native CAD has a 190.5 mm outer diameter and 5.08 mm thickness.",
+   "value": "ASTM A48 Class 40 cast iron. The design review specifies a 3.75 in radius and 0.2 in thickness; the rotor as made is 0.187 in (4.75 mm) thick. The model shown here has that thickness and a 190.5 mm outer diameter."
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "chapters",
+    2,
+    "paragraphs",
+    1
+   ],
+   "value": "The colder rear rotor leaves airflow integration open. The rotor as made is 0.187 in (4.75 mm) thick, the thickness of the saved thermal-study geometry; the model shown here has it too. The DR results have not been recomputed from the display CAD."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "chapters",
+    3,
+    "paragraphs",
+    1
+   ],
+   "value": "The rotor has been waterjet-cut and then surface-ground. Caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps."
+  }
+ ]
+}

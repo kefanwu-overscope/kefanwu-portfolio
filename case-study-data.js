@@ -385,7 +385,7 @@ window.caseStudyData = {
         "title": "Airframe and planned flight tests",
         "paragraphs": [
           "The airframe and CAD are complete, with electronics integrated. The April 2026 matrix marks 23 of 26 requirements met; cooling ducts, ArduPlane ecosystem control, and a stressed-skin composite wing remained unchecked.",
-          "Fail-safe behavior, thrust-mixing tuning, and flight testing following regulatory review remain next work. The animation illustrates intended flight; measured speed is still a separate milestone."
+          "The motors have been spun on a bench stand, but the aircraft has not flown. Fail-safe behavior, thrust-mixing tuning, and flight testing following regulatory review remain next work. The animation illustrates the intended flight sequence; measured speed is still a separate milestone."
         ],
         "detailParagraphs": [
           "The April 2026 matrix marks 23 of 26 requirements met, including pitot extension and thermal separation. Cooling ducts, ArduPlane ecosystem control, and a stressed-skin composite wing remained unchecked in that review.",
@@ -430,11 +430,11 @@ window.caseStudyData = {
           "Processed measurement"
         ]
       ],
-      "iteration": "The project changed both the motion architecture and the operating range in response to observed errors. The X axis ran unevenly near both ends of travel: the team traced it to the two horizontal M8 guide rods being slightly out of parallel because of 3D-printing tolerances, which raised resistance at the ends, and planned CNC-machined parts or a design with more tolerance. Unmanaged wiring made first-day faults hard to trace; the whole system was rewired over about three hours before debugging, and testing then went smoothly. Building the software in separate blocks, first a script that only read the LiDAR, then one that only moved a single stepper, then combining them step by step, made debugging much easier. A next version would replace the breadboard with a PCB; independent geometry checks would quantify full point-cloud accuracy."
+      "iteration": "The project changed both the motion architecture and the operating range in response to observed errors. The X axis ran unevenly near both ends of travel: the team traced it to the two horizontal M8 guide rods being slightly out of parallel because of 3D-printing tolerances, which raised resistance at the ends, and planned CNC-machined parts or a design with more tolerance. Unmanaged wiring made first-day faults hard to trace; the whole system was rewired over about three hours before debugging, and testing then went smoothly. Building the software in separate blocks, first a script that only read the LiDAR, then one that only moved a single stepper, then combining them step by step, made debugging much easier. A next version would replace the breadboards with a PCB; independent geometry checks would quantify full point-cloud accuracy."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/scanner-wide-1800.webp?v=ffd3ab3e99cd",
-      "alt": "LiDAR scanner with blue printed mounts, guide rods and a plywood base.",
+      "alt": "LiDAR scanner with acrylic side plates, blue printed mounts, a red emergency-stop cap and a plywood base.",
       "caption": "A Cartesian gantry for repeatable sensor positioning.",
       "kind": "Project CAD render",
       "srcset": "assets/editorial/neutral-20260915/scanner-wide-480.webp?v=0ac2fcfffca5 480w, assets/editorial/neutral-20260915/scanner-wide-960.webp?v=d6ba17ad1cb8 960w, assets/editorial/neutral-20260915/scanner-wide-1800.webp?v=ffd3ab3e99cd 1800w",
@@ -444,7 +444,7 @@ window.caseStudyData = {
     summary: [
       [
         "My role",
-        "Gantry design and assembly, LiDAR calibration, and electrical architecture with Jacob Likins."
+        "Circuit design. Gantry design and assembly and LiDAR calibration with a teammate."
       ],
       [
         "Result",
@@ -495,7 +495,7 @@ window.caseStudyData = {
         "title": "Gantry drive and electrical noise",
         "paragraphs": [
           "At start-up, Y homes to its limit switch first, then X, which sets the scan origin. Two NEMA 17 motors, commanded to the same position by the firmware, drive Y through the dual 235 mm M8 lead screws, guided by two M8 steel rods; a belt drives X, with DRV8825 drivers on the steppers.",
-          "Motor-rail capacitors, copper-lined packaging, and shielded sensor wiring reduced noise; the LiDAR wiring is also wrapped in aluminum shielding because the cables pass close to the power supply as the gantry moves. The emergency stop cuts motor voltage while retaining controller logic and test state."
+          "Motor-rail capacitors, a copper-foil wrap around the electronics box, and shielded sensor wiring reduced noise; the LiDAR wiring is also wrapped in aluminum shielding because the cables pass close to the power supply as the gantry moves. The emergency stop cuts motor voltage while retaining controller logic and test state."
         ],
         "detailParagraphs": [
           "Dual M8 lead screws and guide rods control Y travel; a belt drives X. NEMA 17 motors, DRV8825 drivers, and physical homing switches establish the raster path and its coordinate origin.",
@@ -569,11 +569,11 @@ window.caseStudyData = {
           "Reference prediction"
         ]
       ],
-      "iteration": "At the February 2026 review the Mk.8 rotor was still a fallback design: a “sure thing” derived from the Mk.7 rotor (30 holes per revolution) and intended to brake much like Mk.7 while the thermal model remained unvalidated. Further iteration with the thermal model led to the lighter 72-hole rotor in the later design review, which advances it to planned waterjet cutting and surface grinding, with caliper rebuilding and brake-line inspection still ahead. The cold rear rotor keeps airflow integration open; measured vehicle temperatures would complete the model-to-hardware comparison."
+      "iteration": "At the February 2026 review the Mk.8 rotor was still a fallback design: a “sure thing” derived from the Mk.7 rotor (30 holes per revolution) and intended to brake much like Mk.7 while the thermal model remained unvalidated. Further iteration with the thermal model led to the lighter 72-hole rotor in the later design review. The rotor has since been waterjet-cut and surface-ground; caliper rebuilding and brake-line inspection are still ahead. The cold rear rotor keeps airflow integration open; measured vehicle temperatures would complete the model-to-hardware comparison."
     },
     "cover": {
       "src": "assets/editorial/brake-dr-20261005/brakeSim-wide-1800.webp?v=8aba11208295",
-      "alt": "Mk.8 scalloped cast-iron brake rotor with 72 through holes before illustrative heating.",
+      "alt": "Mk.8 scalloped cast-iron brake rotor with 72 through holes.",
       "caption": "Rotor geometry connects braking heat storage with mass and inertia.",
       "kind": "Project CAD render",
       "srcset": "assets/editorial/brake-dr-20261005/brakeSim-wide-480.webp?v=1ff94cc7ef6c 480w, assets/editorial/brake-dr-20261005/brakeSim-wide-960.webp?v=52a14279cd8a 960w, assets/editorial/brake-dr-20261005/brakeSim-wide-1800.webp?v=8aba11208295 1800w",
@@ -592,7 +592,7 @@ window.caseStudyData = {
       ],
       [
         "Status",
-        "Design review complete. Temperature, strength, and fatigue figures are predictions, not vehicle data."
+        "Design review complete; rotor waterjet-cut and ground. Temperature, strength, and fatigue figures are predictions, not vehicle data."
       ]
     ],
     "chapters": [
@@ -635,7 +635,7 @@ window.caseStudyData = {
         "title": "Rotor mass and predicted temperature",
         "paragraphs": [
           "The design review reports 23% less mass and 19% less inertia than Mk.7. It predicts 90.75% front-rotor time at 350–450°C after three warm-up laps, above the 80% target.",
-          "The colder rear rotor leaves airflow integration open. Current display CAD is 5.08 mm thick; the saved thermal-study geometry is 4.7498 mm. The DR results have not been recomputed from the display CAD."
+          "The colder rear rotor leaves airflow integration open. The rotor as made is 0.187 in (4.75 mm) thick, the thickness of the saved thermal-study geometry; the model shown here has it too. The DR results have not been recomputed from the display CAD."
         ],
         "detailParagraphs": [
           "The Mk.8 design moves from 1.39 to 1.07 lb and from 11.55 to 9.35 lb·in² of rotational inertia: reductions of 23% and 19% relative to Mk.7. The review pairs ASTM A48 Class 40 cast iron with Wilwood GP200 calipers and BP28 pads.",
@@ -652,7 +652,7 @@ window.caseStudyData = {
         "title": "Strength and reference fatigue",
         "paragraphs": [
           "The DR reports a 2.455 factor of safety and 0.52 mm maximum deformation for its structural case. Fatigue outputs—5.561 equivalent 22 km endurances and 53.95% reference damage—remain reference predictions, not physical life or a demonstrated 66-lap pass.",
-          "Waterjet cutting, surface grinding, caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps."
+          "The rotor has been waterjet-cut and then surface-ground. Caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps."
         ],
         "detailParagraphs": [
           "The structural case uses 14.93 kN pad force from a 2 kN pedal load, 1,517.96 N·m torque and 450°C. The design review reports a 2.455 factor of safety and 0.52 mm maximum deformation.",
@@ -759,7 +759,7 @@ window.caseStudyData = {
         "label": "Design decisions",
         "title": "The hot side sets the design",
         "paragraphs": [
-          "Four Peltier modules move heat from a finned heatsink on the cold side to a machined waterblock on the hot side. They add their own electrical power as heat, so the cooling is limited by how well the hot side sheds all of it.",
+          "Four Peltier modules move heat from a finned heatsink on the cold side to a machined waterblock on the hot side. Current through pairs of n- and p-type semiconductors takes up heat on one face and gives it off on the other. The modules add their own electrical power as heat, so the cooling is limited by how well the hot side sheds all of it.",
           "Water runs through 16 channels in the waterblock, then to a radiator with two 120 mm fans. A third fan blows air along the cold fins to the outlet for the jacket."
         ],
         "detailParagraphs": [
@@ -1037,7 +1037,7 @@ window.caseStudyData = {
         "title": "Carbon layup and fabrication",
         "paragraphs": [
           "The fabricated shell uses EL2 resin and 3K, 200 g/m² twill: 20 main plies plus 5–10 local reinforcing plies.",
-          "Layup, cure, demolding, and trimming produced the cockpit component shown in the photographs. The animation’s 10 visual layers illustrate the process; they do not represent the physical ply count."
+          "Layup, cure, demolding, and trimming produced the cockpit component shown in the photographs. The tour’s 20 layers stand for the 20 main plies; the patches between them are schematic in number, size, and place."
         ],
         "detailParagraphs": [
           "I used Easy Composites EL2 resin and 3K, 200 g/m² twill cloth. The main layup has 20 plies, plus another 5–10 plies of small patches for local reinforcement.",
@@ -1064,7 +1064,7 @@ window.caseStudyData = {
         "note": "The trimmed support shell after curing."
       }
     ],
-    "recordNote": "The scroll animation illustrates cloth placement; its visible layers do not count the actual laminate. The build uses 20 main plies plus 5–10 plies of local reinforcement patches. The record documents fabrication and design intent, without laminate coupon-test results.",
+    "recordNote": "The tour illustrates how the shell was made; its layers are schematic. The build uses 20 main plies plus 5–10 plies of local reinforcement patches. The record documents fabrication and design intent, without laminate coupon-test results.",
     "next": "seat"
   },
   seat: {
@@ -1095,10 +1095,10 @@ window.caseStudyData = {
           "Project evidence"
         ],
         [
-          "Structural context",
-          "Retained seat-support analysis image",
-          "Supports discussion of the seat structure without attributing an unconfirmed numerical result.",
-          "Supporting analysis"
+          "Straight-line acceleration",
+          "Finite element analysis of the seat sheet, fixed at its pan bolt holes, its top edge and its two ears",
+          "Simulated at about 1 g of straight-line acceleration, 778 N on the back: the back moves by up to 14.3 mm.",
+          "Simulated"
         ]
       ],
       "iteration": "This case covers both designing the seat and making it: cut out with a plasma cutter, then bent on a sheet metal bender. The useful review compares the finished geometry and cockpit interfaces with the design intent; inspection and any rework are attributed only when confirmed."
@@ -1123,7 +1123,7 @@ window.caseStudyData = {
       ],
       [
         "Status",
-        "Built for Mk.7. No numerical structural result or driver-fit trial is claimed."
+        "Built for Mk.7. In use for two years without a failure."
       ]
     ],
     chapters: [
@@ -1181,7 +1181,7 @@ window.caseStudyData = {
         "title": "Design, fabrication, and supporting evidence",
         "paragraphs": [
           "The documented contribution is the Mk.7 seat’s design and fabrication, supported by CAD, cockpit context, and vehicle photographs. The original seat-support analysis image records related engineering work.",
-          "The build record establishes design and manufacturing responsibility. Numerical structural results and a detailed rework history still require their own confirmed evidence."
+          "The build record establishes design and manufacturing responsibility. The simulation gives a displacement, not a strength margin; a detailed rework history still requires its own evidence."
         ],
         "detailParagraphs": [
           "The delivered contribution is Mk.7 seat design and fabrication. The gallery combines the CAD, cockpit context, vehicle photographs, and the original seat-support analysis image.",
@@ -1189,7 +1189,7 @@ window.caseStudyData = {
         ],
         "image": 1,
         "evidence": "Support FEA",
-        "note": "Original supporting analysis image; no numerical result is reported."
+        "note": "Simulated displacement with 890 N on the back: 15.67 mm at most."
       }
     ],
     "next": "ansysCfd"

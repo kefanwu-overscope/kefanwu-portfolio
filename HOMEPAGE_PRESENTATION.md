@@ -1,5 +1,16 @@
 # Homepage presentation
 
+## Five cards with their tours' models: vine robot, brake, LiDAR scanner, Javelin, carbon seat · 2026-12-24
+
+Commit: this entry's own commit. The owner, 2026-12-24: "首页的模型也替换成你新建的" (replace the homepage's models with the ones you made too). The movements are agent decisions. Each is 150 frames at 60 a second with the camera held; frame 0 is the cover (`tools/home-models-20261224/projects/<key>/card.mjs`).
+
+- **Vine robot**: the cloth body turns itself out of the round outlet while the spool in the pail lets it out. The card keeps its published size.
+- **Brake**: the whole front brake, not the bare disc. The disc turns, the pads close, it warms in colour and cools.
+- **LiDAR scanner**: the head crosses, rises and comes home; clear side plates, red stop cap, copper-wrapped box.
+- **Javelin**: the propellers turn and stop, six screws come out, the cover lifts and the front battery pack rises. The aircraft stands still.
+- **Carbon seat**: the shell opens to its outermost ply and is built up again, ply by ply with the patches between.
+- New crops in `home-20261120.css`: Javelin and carbon seat (wide and phone), brake (phone). Manifest `manifest-white-20261225.json`.
+
 ## Seventeen projects: a new card at place 04, the studio tile one cell wide, AURA's and the seat's cards with their new models · 2026-12-24
 
 Commit: this entry's own commit, parent e9f07ada. The owner asked for the project, and on 2026-12-24 for new models on the homepage ("首页的模型也替换成你新建的"); every

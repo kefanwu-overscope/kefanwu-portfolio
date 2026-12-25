@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-24",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project pages (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage cards (tools/home-models-20261224/): transparent layers registered on each project's own cover.",
+ "projects": {
+  "vineRobot": {
+   "dir": "assets/detail-drawing-home-20261224/vineRobot.9ed3a7510d/",
+   "steps": 5,
+   "model": "assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json",
+   "cover": "assets/editorial/home-models-20261224/vineRobot-wide-1800.webp",
+   "why": "From the inside out: the spool with its shaft and frame, the pail round them, the lid with its gasket and motor, the outlet with the tube's end, then the reinforcement and the feet.",
+   "bytes": {
+    "900": 22758,
+    "1800": 33250
+   },
+   "files": {
+    "0-1800.webp": "5e9c7d25480c633f5b40f6d7d268d0b540bca8185892fb130e660b6bd41f7dd1",
+    "0-900.webp": "a5e7c00ffc51da1dafb146fdade552097ccb11765741e90f2a5961edcc82b5f1",
+    "1-1800.webp": "50009fd30e1c94b757eb2300d015ca5fa32d676f79a21c1ea433c9fa43b5a3dd",
+    "1-900.webp": "27cf52483725166c8f0e3312d20f3442580abd7fbda46d153a385132821e5b0f",
+    "2-1800.webp": "f93059e100ae1414fd5fa7277e64220ab85bd1fc0e66bbc5c62ba2d394123073",
+    "2-900.webp": "771535373f06c2beae05811fa96395d8a6187c27c3831c9a9af24f2886653246",
+    "3-1800.webp": "8dd14ea7f0fab198232a8aa171cae841976040159cadb081fc1e5c676d6eca9e",
+    "3-900.webp": "e756897ec4f18f1155c4017ec8b4a615d56143ec8a62027bfc0852c9d5bbbb51",
+    "4-1800.webp": "fde5ea644451a1352d77e516c972b62345c16c8e45bc5e7e72b03af14b906ed4",
+    "4-900.webp": "c76531e9d7576487ad04d09842c3d166abf9a954c0baaf55c7d0ce0a25d1f9d5"
+   }
+  }
+ }
+}

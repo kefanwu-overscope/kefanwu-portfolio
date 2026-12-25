@@ -11,16 +11,16 @@
       "sha256": "b9a288a0d3a38c6943fa423f0d910e44f14ed9db958cfb00c63f13f6870ddbbd"
     },
     "javelin": {
-      "manifest": "javelin/manifest.abd6d43cbbda460e.json",
-      "sha256": "abd6d43cbbda460eebaeb9b71f78841d4c9a5f3848e267d817e7b7a5e802b3f3"
+      "manifest": "javelin-20261223/manifest.458587c6f0049a17.json",
+      "sha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900"
     },
     "scanner": {
-      "manifest": "scanner-color-20261024/manifest.a1cc555f640dade9.json",
-      "sha256": "a1cc555f640dade9fa72cc82a2cc46d8f91d2cd60a379b4b03d1acef2785f5df"
+      "manifest": "scanner-20261223/manifest.2e67cf2ce1a9782d.json",
+      "sha256": "2e67cf2ce1a9782d5670c816f3c371f4cbcef1ca36ed785d06ae73f574460684"
     },
     "brakeSim": {
-      "manifest": "brake-dr-20261005/manifest.e56b939e20fccf16.json",
-      "sha256": "e56b939e20fccf168bd7bd75f8d9613ac695ec08f3add2444d227c6084d8d5ea"
+      "manifest": "brake-front-20261223/manifest.a03860dc35a16b10.json",
+      "sha256": "a03860dc35a16b107c31e3eb4bbfa7d3d00a1d3ccbe5cfe6b57c278afdd5b7ee"
     },
     "jacket": {
       "manifest": "jacket-20261223/manifest.664ed1690b242e1b.json",
@@ -31,8 +31,8 @@
       "sha256": "04a5825a491acd77d00ae0caa78caf677b381ec310eab9881eada95d78203f3d"
     },
     "carbonSeat": {
-      "manifest": "carbonSeat/manifest.0bf7f9454f6e0f98.json",
-      "sha256": "0bf7f9454f6e0f9806ee820478ef9710fdd0de6aeb69cc06a104b5489e9ff1b5"
+      "manifest": "carbon-seat-20261223/manifest.a76ca4e586db8c68.json",
+      "sha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30"
     },
     "seat": {
       "manifest": "seat/manifest.23366eabc26a4356.json",

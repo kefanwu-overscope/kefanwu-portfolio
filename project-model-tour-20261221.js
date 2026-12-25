@@ -33,10 +33,14 @@ const STALL_NOTE_MS = 300;
 // The projects with a tour, and their data modules (same directory; one module instance each).
 export const TOUR_MODULES = Object.freeze({
   steering: './project-model-tour-steering-20261221.js',
-  vineRobot: './project-model-tour-vineRobot-20261221.js',
+  vineRobot: './project-model-tour-vineRobot-20261223.js',
   aura: './project-model-tour-aura-20261223.js',
   jacket: './project-model-tour-jacket-20261224.js',
   seat: './project-model-tour-seat-20261223.js',
+  carbonSeat: './project-model-tour-carbonSeat-20261223.js',
+  javelin: './project-model-tour-javelin-20261223.js',
+  scanner: './project-model-tour-scanner-20261223.js',
+  brakeSim: './project-model-tour-brakeSim-20261223.js',
 });
 
 export const clamp01 = (value) => Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
@@ -646,6 +650,7 @@ export function stageStrings(tour) {
     for (const [name, words] of Object.entries(beat.again || {})) if (words) list.push({ beat: beat.id, field: `again:${name}`, ...words });
     for (const overlay of beat.overlays || []) {
       if (overlay.label) list.push({ beat: beat.id, field: `overlay:${overlay.kind}`, ...overlay.label });
+      for (const [k, [, value]] of (overlay.values || []).entries()) list.push({ beat: beat.id, field: `overlay:${overlay.kind}:value${k}`, ...value });
       for (const tick of overlay.ticks || []) list.push({ beat: beat.id, field: `overlay:${overlay.kind}:tick`, ...tick });
       for (const [name, label] of Object.entries(overlay.labels || {})) list.push({ beat: beat.id, field: `overlay:${overlay.kind}:${name}`, ...label });
       // A figure panel's figures: each one's label (its caption on the page).
@@ -680,7 +685,9 @@ const reducedQuery = () => (typeof matchMedia === 'function' ? matchMedia('(pref
 const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const two = (value) => String(value).padStart(2, '0');
 // A number keeps its unit, and a short parenthesis stays whole, when a caption wraps. On phones a pressure keeps its unit too (guides-20261222: their larger words wrap in more places).
-export const keepTogether = (value, onPhone = false) => String(value).replace(onPhone ? /(\d) (in|kg|mm|N·m|MPa|psi)\b/g : /(\d) (in|kg|mm|N·m)\b/g, '$1 $2').replace(/\(([^)]{1,16})\)/g, (match) => match.replace(/ /g, ' '));
+export const keepTogether = (value, onPhone = false, whole = []) => whole.reduce((said, words) => said.replaceAll(words, words.replace(/-(?=\S)/g, '-\u2060')), String(value)).replace(onPhone ? /(\d) (in|kg|mm|N·m|MPa|psi)\b/g : /(\d) (in|kg|mm|N·m)\b/g, '$1 $2').replace(/(\d) × (?=\d)/g, '$1 × ').replace(/\(([^)]{1,16})\)/g, (match) => match.replace(/ /g, ' '))
+  // (seven-tours-20261223: so do a range and a change from one number to another; and `whole`, the words of a tour's own (tour.whole) that do not part at their hyphen)
+  .replace(/(\d)–(?=\d)/g, '$1\u2060–\u2060').replace(/(\d) → (\d[\d.,]*)(?: (?=\S))?/g, (match) => match.replace(/ /g, '\u00a0'));
 const ICONS = {
   pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg>',
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.2 12.3 8l-6.8 4.8z"/></svg>',
@@ -1128,8 +1135,8 @@ export function mountTour(section, tour) {
       painted.caption = now.index; painted.phone = narrow; painted.then = Boolean(now.then); painted.second = Boolean(now.second);
       const beat = now.index < 0 ? null : wordsOf(timeline.beats[now.index], now.second), small = onPhone();
       captionParts[0].textContent = beat ? `${number(beat)} / ${beat.eyebrow}` : '';
-      captionParts[1].textContent = beat ? keepTogether((narrow && beat.phoneTitle ? beat.phoneTitle : beat.title).text, small) : '';
-      caption.querySelector('.tour-line-text').textContent = beat ? keepTogether((now.then ? (narrow && beat.then.phoneLine) || beat.then.line : narrow && beat.phoneLine ? beat.phoneLine : beat.line).text, small) : '';
+      captionParts[1].textContent = beat ? keepTogether((narrow && beat.phoneTitle ? beat.phoneTitle : beat.title).text, small, timeline.tour?.whole) : '';
+      caption.querySelector('.tour-line-text').textContent = beat ? keepTogether((now.then ? (narrow && beat.then.phoneLine) || beat.then.line : narrow && beat.phoneLine ? beat.phoneLine : beat.line).text, small, timeline.tour?.whole) : '';
       caption.querySelector('.tour-evidence').textContent = beat?.evidence ? beat.evidence.text : '';
       caption.dataset.beat = beat ? beat.id : '';
     }

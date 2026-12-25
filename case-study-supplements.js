@@ -137,9 +137,19 @@ window.caseStudySupplements = {
             "value": "Three DRV8825 drivers, each with a 100 µF VMOT capacitor; one 15 A fuse before the E-stop and three 2 A branch fuses."
           },
           {
+            "id": "SC-11",
+            "label": "Circuit",
+            "value": "Three DRV8825 drivers, each on its own mini breadboard, take STEP and DIR from the controller; the emergency stop cuts their 12 V while the controller stays live."
+          },
+          {
             "id": "SC-07",
             "label": "Power-up sequence",
             "value": "Because of how the E-stop and the 12 V-to-5 V converter are wired, the scanner has a fixed start-up order: E-stop engaged, supply on, controller on, E-stop released, then the start button. The order is needed to get correct sensor data."
+          },
+          {
+            "id": "SC-10",
+            "label": "Frame",
+            "value": "The side plates and the top frame are acrylic."
           }
         ]
       },
@@ -482,6 +492,17 @@ window.caseStudySupplements = {
             "value": "The script assumes 1300 KV, 8S voltage (29.6 V nominal / 33.6 V full) and a 0.85 loaded-RPM factor. It is a preliminary selection study, distinct from the parallel-4S configuration in the build record; its estimates are not measured flight performance."
           }
         ]
+      },
+      {
+        "id": "javelin-bench-test",
+        "title": "Bench test",
+        "items": [
+          {
+            "id": "javelin-bench-motor-test",
+            "label": "Motors",
+            "value": "The motors have been spun on a white bench stand; the aircraft has not flown."
+          }
+        ]
       }
     ]
   },
@@ -673,6 +694,22 @@ window.caseStudySupplements = {
             "value": "The second stage is a NITRA precision regulator with a documented 0–207 kPa range."
           }
         ]
+      },
+      {
+        "id": "vineRobot-body-fabrication",
+        "title": "Body fabrication",
+        "items": [
+          {
+            "id": "vineRobot-made-three-chamber",
+            "label": "Three-chamber body",
+            "value": "One outer loop with two inner partitions, heat-sealed from single-side TPU-coated fabric."
+          },
+          {
+            "id": "vineRobot-made-stick",
+            "label": "Stick-reinforced body",
+            "value": "Long, narrow fabric strips on either side of the bamboo, heat-sealed to the tube, hold the rods in place."
+          }
+        ]
       }
     ]
   },
@@ -757,7 +794,7 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-model-version",
             "label": "Track and geometry versions",
-            "value": "The DR method slide states 25 track segments; the saved MATLAB implementation contains 26. The published thermal history uses a 4.7498 mm rotor thickness; the displayed native CAD uses 5.08 mm, matching the DR’s 0.2 in specification. The review’s temperature and mass results have not been recalculated from the displayed CAD. The DR text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
+            "value": "The DR method slide states 25 track segments; the saved MATLAB implementation contains 26. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of the rotor as made and as drawn here; the DR text specifies 0.2 in. The review’s temperature and mass results have not been recalculated from the displayed CAD. The DR text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
           }
         ]
       },
@@ -789,7 +826,7 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-rotor-material",
             "label": "Rotor material",
-            "value": "ASTM A48 Class 40 cast iron. The design review specifies a 3.75 in radius and 0.2 in thickness; the displayed native CAD has a 190.5 mm outer diameter and 5.08 mm thickness."
+            "value": "ASTM A48 Class 40 cast iron. The design review specifies a 3.75 in radius and 0.2 in thickness; the rotor as made is 0.187 in (4.75 mm) thick. The model shown here has that thickness and a 190.5 mm outer diameter."
           },
           {
             "id": "brakeSim-sensing-retention",
@@ -841,13 +878,119 @@ window.caseStudySupplements = {
         ]
       },
       {
+        "id": "brakeSim-design-iterations",
+        "title": "Design iterations",
+        "items": [
+          {
+            "id": "brakeSim-iteration-process",
+            "label": "Process",
+            "value": "Many rotor versions went into the MATLAB simulation, with some FEA and manufacturability analysis, before the final design."
+          },
+          {
+            "id": "brakeSim-iteration-reasons",
+            "label": "Why versions were dropped",
+            "value": "Versions were dropped because their temperature was wrong or because they were hard to make."
+          },
+          {
+            "id": "brakeSim-iteration-mk7",
+            "label": "Mk.7 rotor",
+            "value": "Starting point: 54 round holes in three rings. 1.39 lb, 11.55 lb·in².",
+            "drawing": {
+              "src": "assets/brake-iterations-20261224/mk7.svg",
+              "alt": "Line drawing of the Mk.7 rotor: 54 round holes, plain rim."
+            }
+          },
+          {
+            "id": "brakeSim-iteration-diamond",
+            "label": "Diamond pattern, November 2025",
+            "value": "190 openings in a diamond pattern, five rows. 1.09 lb, 9.58 lb·in². Not carried forward: it was hard to make, and the stress concentrations at the openings did not pass in FEA.",
+            "drawing": {
+              "src": "assets/brake-iterations-20261224/diamond.svg",
+              "alt": "Line drawing of a rotor with 190 openings in a diamond pattern."
+            }
+          },
+          {
+            "id": "brakeSim-iteration-540-holes",
+            "label": "540 small holes, November 2025",
+            "value": "540 round holes, 2.3 to 6.1 mm, in twelve rings. 1.03 lb, 8.99 lb·in². It ran coolest, but its holes were too small for the wheel speed sensor, which reads the rotor’s holes as an encoder.",
+            "drawing": {
+              "src": "assets/brake-iterations-20261224/540-holes.svg",
+              "alt": "Line drawing of a rotor with 540 small round holes."
+            }
+          },
+          {
+            "id": "brakeSim-iteration-fallback",
+            "label": "Fallback, January 2026",
+            "value": "60 round holes in two rings, based on the Mk.7 rotor. 1.24 lb, 10.88 lb·in². Later replaced by the lighter design review rotor.",
+            "drawing": {
+              "src": "assets/brake-iterations-20261224/fallback.svg",
+              "alt": "Line drawing of the fallback rotor: 60 round holes in two rings."
+            }
+          },
+          {
+            "id": "brakeSim-iteration-review",
+            "label": "Design review rotor, October 2026",
+            "value": "72 larger round holes in three rings, which the sensor can read and which take less time on the waterjet, and a shallow wave around the rim. 1.07 lb, 9.35 lb·in². The version taken forward.",
+            "drawing": {
+              "src": "assets/brake-iterations-20261224/design-review.svg",
+              "alt": "Line drawing of the design review rotor: 72 round holes and a wavy rim."
+            }
+          },
+          {
+            "id": "brakeSim-iteration-rear",
+            "label": "Rear rotors, November 2025",
+            "value": "Three rear patterns were modeled separately, from 1.16 lb down to 0.80 lb. The April 2026 simulation covered two of them and found both too cool.",
+            "drawings": [
+              {
+                "src": "assets/brake-iterations-20261224/rear-108-holes.svg",
+                "alt": "Line drawing of a rear rotor with 108 round holes."
+              },
+              {
+                "src": "assets/brake-iterations-20261224/rear-ellipses.svg",
+                "alt": "Line drawing of a rear rotor with slanted oval openings and a scalloped rim."
+              },
+              {
+                "src": "assets/brake-iterations-20261224/rear-234-holes.svg",
+                "alt": "Line drawing of a rear rotor with 234 round holes and a scalloped rim."
+              }
+            ]
+          },
+          {
+            "id": "brakeSim-iteration-simulation",
+            "label": "In the simulation",
+            "value": "The 540-hole version ran coolest of the three front rotors compared in November 2025. The thermal model changed before the design review, so earlier temperatures are not compared with its 90.75%."
+          },
+          {
+            "id": "brakeSim-iteration-making",
+            "label": "For making",
+            "value": "The narrowest metal between openings is 1.3 mm on the 540-hole version and 4.4 mm on the design review rotor, and the length of cut falls from 7.7 to 3.3 m in the CAD. In December 2025 the plan for the 540 holes was to cut the outline on a waterjet and mill the pattern."
+          }
+        ]
+      },
+      {
+        "id": "brakeSim-fabrication-sequence",
+        "title": "Fabrication",
+        "items": [
+          {
+            "id": "brakeSim-made-waterjet",
+            "label": "Waterjet",
+            "value": "The rotor was cut on a waterjet."
+          },
+          {
+            "id": "brakeSim-made-ground",
+            "label": "Grinding",
+            "value": "After waterjet cutting, the rotor was surface-ground."
+          }
+        ]
+      },
+      {
         "id": "brakeSim-fabrication-next-steps",
-        "title": "Fabrication and integration next steps",
+        "title": "Integration next steps",
         "items": [
           {
             "id": "brakeSim-fabrication",
-            "label": "Rotor and calipers",
-            "value": "Waterjet the rotor, surface-grind the friction faces and rebuild the retained calipers."
+            "label": "Calipers",
+            "value": "Rebuild the retained calipers."
           },
           {
             "id": "brakeSim-brake-lines",
@@ -873,6 +1016,11 @@ window.caseStudySupplements = {
             "id": "jacket-heat-path",
             "label": "Heat path",
             "value": "From the air through the cold fins, the four Peltier modules and the waterblock into the water, then through the radiator to the room."
+          },
+          {
+            "id": "jacket-peltier",
+            "label": "How a Peltier module works",
+            "value": "Two ceramic plates hold small n- and p-type blocks, joined in pairs by copper strips. The current runs through all of them in turn."
           },
           {
             "id": "jacket-water-loop",
@@ -1374,6 +1522,47 @@ window.caseStudySupplements = {
             "id": "carbonSeat-local-reinforcement",
             "label": "Local reinforcement",
             "value": "Another 5–10 plies of small carbon-cloth patches in local areas, rather than across the entire shell."
+          }
+        ]
+      },
+      {
+        "id": "carbonSeat-fabrication-sequence",
+        "title": "Fabrication",
+        "items": [
+          {
+            "id": "carbonSeat-made-mold",
+            "label": "Mold",
+            "value": "The male mold was built from 3D-printed blocks joined together, with putty filling the gaps."
+          },
+          {
+            "id": "carbonSeat-made-cloth",
+            "label": "Cloth",
+            "value": "Twill cloth was draped over the back of the mold in separate pieces, left long past every edge."
+          },
+          {
+            "id": "carbonSeat-made-resin",
+            "label": "Resin",
+            "value": "Resin was brushed on by hand."
+          },
+          {
+            "id": "carbonSeat-made-patches",
+            "label": "Reinforcement",
+            "value": "Reinforcement patches cut from offcuts of the cloth were laid where the driver sits, about one every other ply."
+          },
+          {
+            "id": "carbonSeat-made-bag",
+            "label": "Vacuum bag",
+            "value": "The layup then went under a vacuum bag."
+          },
+          {
+            "id": "carbonSeat-made-demold",
+            "label": "Demolding",
+            "value": "Demolded with the cloth overhang still attached."
+          },
+          {
+            "id": "carbonSeat-made-trim",
+            "label": "Trimming",
+            "value": "Cut back to the final outline, with the side openings and edge notches."
           }
         ]
       }

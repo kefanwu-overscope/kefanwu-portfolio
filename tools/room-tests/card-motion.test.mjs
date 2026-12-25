@@ -128,7 +128,7 @@ test('The homepage reads the new manifest; the detail pages keep theirs; the new
   const index = read('index.html');
   // Both pages read the newest copies: steering's set with the bearings and cross screws (steering-assembly-20261223) and
   // the seventeenth project's frames (jacket-20261224); both are checked below.
-  assert.ok(index.includes('<script src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-white-20261224.json"></script>'));
+  assert.ok(index.includes('<script src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-white-20261225.json"></script>'));
   assert.ok(read('case-study.html').includes('<script defer src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-detail-white-20261224.json"></script>'));
   const rules = json('vercel.json').headers;
   const rule = rules.find((r) => r.source === '/assets/exploded/card-motion-20261203/:path*');

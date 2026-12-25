@@ -7,7 +7,12 @@
 //   node tools/model-tour/clearance-motion.cjs --made [--out <dir>] [--fps 30]
 //   node tools/model-tour/clearance-motion.cjs --beat <id> [--out <dir>] [--fps 30]
 //   node tools/model-tour/clearance-motion.cjs --kits [--phone] [--beat <id>] [--out <dir>] [--fps 12]
+//   node tools/model-tour/clearance-motion.cjs --vine [--beat <id>] [--out <dir>] [--fps 30]
 //
+// --vine (seven-tours-20261223): the vine robot's new tour (project-model-tour-vineRobot-20261223.js) on its new package, as
+// the page poses it: the explode groups, the loaded machine, the bodies and tools it generates, every pair of shown parts, at
+// --fps poses a second and at every key. It fails on a contact that is neither one of the whole robot's own at frame 0 nor
+// a working one (VINE_WORK). Positive controls: VINE_CONTROLS, each a part moved into its neighbour.
 // --kits (wow-20261222): the steering tour's Fabrication beats as a visitor sees them, with the loaded machines (TOUR.assets)
 // in place of the parts the tour builds itself, each file's nodes posed as the renderer poses them (--phone: the phone's files
 // and lanes). Every pair with a kit part in it is tested, by node; --made covers the rest. It fails on a contact that is not a
@@ -472,6 +477,8 @@ async function loadKits(steering) {
       holder.updateMatrixWorld(true);
     };
     const kit = { set, pose: null };
+    // (once at rest: a tour that never moves a file's own nodes would otherwise take its meshes without their nodes' scale, 16 to 64 times too large)
+    set(null);
     root.traverse((object) => {
       if (object.userData.mesh === undefined) return;
       for (const primitive of file.json.meshes[object.userData.mesh].primitives) {
@@ -876,7 +883,161 @@ async function madeMode() {
   process.exitCode = result.pass ? 0 : 1;
 }
 
+// ---------------------------------------------------------------- the vine robot's new tour (--vine)
+// Working contacts: what a part does its work on, or is held by.
+const VINE_WORK = new Set([
+  // the sheets on their slats, the pieces in the sheet they are cut from (the brackets, nested, never touch each other)
+  ['cut-machine-slats/wj-slats-body', 'cut-sheet'], ['cut-machine-slats/wj-slats-body', 'cut-piece'], ['cut-piece', 'cut-sheet'],
+  ['cut-machine-slats/wj-slats-body', 'steel-sheet'], ...[1, 2, 3].flatMap((k) => [['cut-machine-slats/wj-slats-body', `steel-piece-${k}`], [`steel-piece-${k}`, 'steel-sheet']]),
+  // the clamps on the margins of their sheets, each foot round the slat it stands on
+  ...['cut', 'steel'].flatMap((name) => [[`${name}-clamps`, `${name}-sheet`], ['cut-machine-slats/wj-slats-body', `${name}-clamps`]]),
+  // the inner sheets sealed to their loop; the bamboo on the tube, the strips over
+  // the rods and sealed to the tube; both bodies on the sealer's cloth and over its edge, and its arm on them while it presses
+  // (cloth against a tool, so contact is the work itself: how far it goes in, on its way there, pressed and on its way off, is measured by
+  // model-tour-vine-bamboo.test.mjs: 0.35 mm at the most, and 1.2 mm beside the bar's edge for the instant in which it comes down)
+  ['tour-chamber', 'tour-chamber-sheets'], ['tour-chamber', 'tour-sealer-base'],
+  ['tour-bamboo', 'tour-bamboo-rods'], ['tour-bamboo-rods', 'tour-bamboo-strips'], ['tour-bamboo', 'tour-bamboo-strips'], ['tour-bamboo-strips', 'tour-sealer-base'],
+  ['tour-bamboo', 'tour-sealer-base'], ['tour-bamboo-strips', 'tour-sealer-arm'], ['tour-chamber', 'tour-sealer-arm'], ['tour-chamber-sheets', 'tour-sealer-arm'],
+].map((pair) => pair.sort().join('|')));
+// And the robot's own beats: the bodies on the outlet with their strips and spool (each what holds it, what it is sewn to or lies in), the lid's
+// joint cut open, the air line's ends on the lid and through the wall.
+for (const pair of [
+  // the bodies on what they are drawn over, the clear band that holds one, the screws in the two blue converters' flanges
+  ['tour-reel-round', 'mat_aero_part_5'], ['tour-reel-round', 'outlet_band'], ['tour-reel-chamber', 'tour-reel-chamber-converter'], ['tour-reel-chamber', 'tour-reel-chamber-band'],
+  ['converter_screws', 'tour-reel-chamber-converter'], ['converter_screws', 'tour-reel-bamboo-converter'],
+  // one film drawn as two parts, where the second takes over from the first
+  ['tour-reel-flat-round', 'tour-reel-round'], ['tour-reel-chamber', 'tour-reel-flat-chamber'], ['tour-reel-bamboo', 'tour-reel-bamboo-tape'],
+  // the strip sewn to each body's inner end
+  ['tour-reel-flat-round', 'tour-reel-strip-round'], ['tour-reel-round', 'tour-reel-strip-round'], ['tour-reel-flat-chamber', 'tour-reel-strip-chamber'], ['tour-reel-chamber', 'tour-reel-strip-chamber'], ['tour-reel-bamboo-tape', 'tour-reel-strip-bamboo'], ['tour-reel-bamboo', 'tour-reel-strip-bamboo'],
+  // the rods on the tube under the cloth that holds them, on the body and folded into the tape
+  ['tour-reel-bamboo', 'tour-reel-bamboo-rods'], ['tour-reel-bamboo-cloth', 'tour-reel-bamboo-rods'], ['tour-reel-bamboo', 'tour-reel-bamboo-cloth'], ['tour-reel-bamboo-tape', 'tour-reel-bamboo-rods'], ['tour-reel-bamboo-cloth', 'tour-reel-bamboo-tape'],
+  // (the round body where it takes the cover's own short end's place, and gives it back: the one over the other)
+  ['Functional vine — growing outer wall, rolling tip, inner retu', 'tour-reel-round'], ['outlet_tube_end', 'tour-reel-round'],
+  // the joint: the threads in the mount, the pail's edge in its groove, the washers under the heads, the gasket in both parts' ridges
+  ['joint-mount', 'joint-screw-1'], ['joint-mount', 'joint-rim'], ['joint-screw-1', 'joint-washers-1'], ['joint-screw-2', 'joint-washers-2'], ['joint-gasket', 'joint-lid'], ['joint-gasket', 'joint-mount'],
+  ['joint-gasket', 'joint-rim'],
+  // (the block is a slice of the robot's own lid edge and stays there: each of its parts lies in the robot's, which is not in the picture while the block is looked at)
+  ...['joint-lid', 'joint-mount', 'joint-rim', 'joint-gasket', 'joint-screw-1', 'joint-screw-2', 'joint-washers-1', 'joint-washers-2'].flatMap((part) => ['mat_printed_part_36', 'mat_rubber_part_2', 'lid_screws', 'mat_aero_part_4', 'lid_mount_lower', 'mat_glass_part_0'].map((own) => [part, own])),
+  // (the second screw stands whole in the block, behind the cut: its hole is not drawn, as none of it can be seen)
+  ['joint-lid', 'joint-screw-2'], ['joint-mount', 'joint-screw-2'], ['joint-gasket', 'joint-screw-2'],
+  // the plate that was cut, standing where the model's own stands, on the pail's wall, until that takes its place
+  ['cut-piece', 'mat_glass_part_0'],
+  // the air line: the readout's arch stands on the lid, the two ports go through the pail's wall
+  ['air-robot-end', 'mat_printed_part_36'], ['air-robot-end', 'mat_glass_part_0'],
+]) VINE_WORK.add(pair.sort().join('|'));
+// Water, light and spray (not solid), and the slugs, which fall in the shader.
+const VINE_NOT_SOLID = /^(cut|steel)-(film|line|water|jet|under|spray|splash|slugs)$/;
+// The machine's own nodes stand on each other.
+const VINE_TOGETHER = [/^cut-machine-/];
+// { at (beat id and seconds), part (moved), shift (source units), hits (a part it must then touch) }
+const VINE_CONTROLS = [
+  { beat: 'result', time: 4.6, part: 'mat_printed_part_36', shift: [0, 0, 0.3], hits: 'mat_dark_part_0' },
+  { beat: 'result', time: 4.6, part: 'mat_aero_part_3', shift: [0, 0.5, 0], hits: 'mat_glass_part_0' },
+  { beat: 'waterjet', time: 4, part: 'cut-machine-head', shift: [0, 0, -0.03], hits: 'cut-sheet' },
+  { beat: 'waterjet', time: 8.45, part: 'cut-machine-head', shift: [0, 0, -0.03], hits: 'steel-sheet' },
+  { beat: 'waterjet', time: 12.4, part: 'steel-piece-3', shift: [0, 0, -0.106], hits: 'steel-piece-2' },
+  // (a clamp moved in from the edge to where the head cuts: the head runs into it)
+  { beat: 'waterjet', time: 4, part: 'cut-clamps', shift: [0.36, -0.17, 0], hits: 'cut-machine-head/wj-head-body' },
+  { beat: 'three-chamber', time: 4.5, part: 'tour-chamber', shift: [0, 0, 0.02], hits: 'tour-sealer-arm' },
+  { beat: 'bamboo', time: 4.4, part: 'tour-bamboo-rods', shift: [0, 0.2, 0], hits: 'tour-sealer-base' },
+  { beat: 'spool', time: 0.6, part: 'tour-reel-strip-round', shift: [0, -0.05, 0], hits: 'mat_aero_part_2' },
+  { beat: 'gasket', time: 4.7, part: 'joint-lid', shift: [0, 0, -0.03], hits: 'joint-mount' },
+  { beat: 'air', time: 6, part: 'air-robot-end', shift: [0, 0.06, 0], hits: 'mat_dark_part_0' },
+  { beat: 'bodies', time: 4.4, part: 'tour-reel-bamboo-tape', shift: [0, 0, 0.42], hits: 'mat_printed_part_35' },
+  { beat: 'assembly', time: 4.0, part: 'mat_aero_part_3', shift: [0, 0.5, 0], hits: 'mat_glass_part_0' },
+];
+async function vineMode() {
+  const T0 = Date.now(), FPS = Math.max(1, Number(arg('--fps', '30'))), ONE = arg('--beat', null);
+  OUT = path.resolve(arg('--out', path.join(TREE, '..', 'clearance-vine')));
+  if (process.argv.includes('--phone')) globalThis.matchMedia = () => ({ matches: true });
+  const load = (file) => import(pathToFileURL(path.join(TREE, file)).href), runtime = await load('studio-motion-runtime.js'), engine = await load('project-model-tour-20261221.js');
+  // (--tour <file>: another tour on the same package, a sample's, with its own working contacts and shifts, CLEARANCE = { work, controls })
+  const { TOUR, CLEARANCE = null } = await load(arg('--tour', 'project-model-tour-vineRobot-20261223.js')), rig = TOUR.rig, timeline = engine.buildTimeline(TOUR);
+  const dir = path.join(TREE, 'assets/studio-motion/vine-robot-20261223'), m = JSON.parse(fs.readFileSync(path.join(dir, '..', JSON.parse(fs.readFileSync(path.join(TREE, 'tools/vine-robot-20261223/current.json'), 'utf8')).manifest), 'utf8'));
+  // (its buffers' addresses are from the manifest's own folder)
+  const unzip = (file) => { const raw = zlib.gunzipSync(fs.readFileSync(path.join(dir, file))); return raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength); };
+  const geometry = unzip(m.buffers.geometry.url), initial = m.buffers.initialMotion ? unzip(m.buffers.initialMotion.url) : null, parts = [];
+  for (const n of m.nodes) {
+    const local = Float64Array.from(runtime.readBufferView(geometry, n.geometry.position)), idx = runtime.readBufferView(geometry, n.geometry.index), track = n.initialTracks?.deformationPosition;
+    if (track && initial) local.set(runtime.sampleLinear({ array: runtime.readBufferView(initial, track), frameMap: track.frameMap ? runtime.readBufferView(initial, track.frameMap) : null,
+      elementMap: track.elementMap ? runtime.readBufferView(initial, track.elementMap) : null, itemSize: track.itemSize || 3, valuesPerFrame: track.valuesPerFrame }, local.length, runtime.sampleSpan(0, 1), new Float32Array(local.length)));
+    parts.push({ name: n.name, position: [0, 0, 0], quaternion: [0, 0, 0, 1], local, idx, nT: idx.length / 3, wpos: new Float64Array(local.length), placed: '' });
+  }
+  for (const spec of rig.procedural) {
+    if (VINE_NOT_SOLID.test(spec.name) || (spec.instances && !spec.instancesAt) || spec.solid === false) continue;
+    // (many of one part, the bamboo's rods: one mesh of them all, each where the renderer's matrix puts it; those not out yet at a point)
+    if (spec.instances) {
+      const one = spec.build(), N = one.position.length / 3, idx = new Uint32Array(spec.instances * one.index.length), matrices = new Float32Array(16 * spec.instances);
+      for (let k = 0; k < spec.instances; k++) for (let i = 0; i < one.index.length; i++) idx[k * one.index.length + i] = k * N + one.index[i];
+      const positions = (pose, out) => { const count = spec.instancesAt(pose, matrices, null); out.fill(0); for (let k = 0; k < spec.instances; k++) { const m = 16 * Math.min(k, count - 1); if (count) for (let v = 0; v < N; v++) for (let c = 0; c < 3; c++) out[3 * (k * N + v) + c] = k < count ? matrices[m + c] * one.position[3 * v] + matrices[m + 4 + c] * one.position[3 * v + 1] + matrices[m + 8 + c] * one.position[3 * v + 2] + matrices[m + 12 + c] : matrices[m + 12 + c]; } return out; };
+      parts.push({ name: spec.name, spec: { vertices: spec.instances * N, changed: spec.changed, positions }, idx, nT: idx.length / 3, local: null, dynamic: true, wpos: null, placed: '' });
+      continue;
+    }
+    const built = spec.build?.(), idx = built ? built.index : spec.index(), local = built ? Float64Array.from(built.position) : null;
+    parts.push({ name: spec.name, spec, idx, nT: idx.length / 3, local, dynamic: !built, wpos: local ? new Float64Array(local.length) : null, placed: '' });
+  }
+  const kits = TOUR.assets ? await loadKits({ TOUR }) : { parts: [], live: null }; parts.push(...kits.parts);
+  const state = rig.prepare(m), channelsAt = (t) => Object.fromEntries(rig.channels.map((name) => [name, engine.channelAt(timeline, t, name)]));
+  const setPoints = (p, key, write) => { if (key === p.placed) return; write(); if (p.bvh) refit(p); else { p.pos = p.wpos; buildBVH(p); } p.placed = key; p.stamp = (p.stamp || 0) + 1; };
+  const place = (t, extra = null) => {
+    const pose = Object.assign(rig.pose(state, { wheel: 0, channels: channelsAt(t), t, channelsAt, assets: kits.live }), { assets: kits.live }), exploded = engine.explodeAt(timeline, t), shown = [];
+    for (const p of parts) {
+      const at = rig.transform(state, pose, p);
+      if (!at || at.visible === false || at.opacity <= 0.02 || at.fade?.presence <= 0.02) continue;
+      let position = at.position;
+      const moved = exploded && engine.explodeOffset(exploded, p.name);
+      if (moved) position = position.map((v, c) => v + moved[c]);
+      if (extra?.part === p.name) position = position.map((v, c) => v + extra.shift[c]);
+      if (p.kit) {
+        const w = kits.matrix({ ...at, position }, p);
+        setPoints(p, w.join(), () => { for (let v = 0; v < p.src.length; v += 3) for (let c = 0; c < 3; c++) p.wpos[v + c] = w[c] * p.src[v] + w[4 + c] * p.src[v + 1] + w[8 + c] * p.src[v + 2] + w[12 + c]; });
+      } else {
+        if (p.dynamic) {
+          const signature = `${p.spec.changed(pose)}`;
+          if (signature !== p.signature) { p.signature = signature; p.local = Float64Array.from(p.spec.positions(pose, new Float32Array(p.spec.vertices * 3))); p.wpos ||= new Float64Array(p.local.length); p.bvh = null; p.placed = ''; }
+        }
+        const [kx, ky, kz] = at.scale || [1, 1, 1];
+        setPoints(p, `${position}|${at.quaternion}|${kx},${ky},${kz}`, () => { for (let v = 0; v < p.local.length; v += 3) { rotQ(at.quaternion, p.local[v] * kx, p.local[v + 1] * ky, p.local[v + 2] * kz, p.wpos, v); for (let c = 0; c < 3; c++) p.wpos[v + c] += position[c]; } });
+      }
+      shown.push(p);
+    }
+    return shown;
+  };
+  const known = new Map(); // (a pair neither of whose parts has moved since is not tested again)
+  const contactsAt = (t, extra) => {
+    const shown = place(t, extra), out = [];
+    for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) {
+      const A = shown[i], B = shown[j], a = A.label || A.name, b = B.label || B.name;
+      if (A.name === B.name || VINE_TOGETHER.some((own) => own.test(A.name) && own.test(B.name))) continue;
+      const pair = [a, b].sort().join('|'), stamp = `${A.stamp}|${B.stamp}`, last = known.get(pair);
+      const tri = last?.stamp === stamp ? last.tri : collide(A, B).triPairs;
+      known.set(pair, { stamp, tri });
+      if (tri) out.push({ pair, triPairs: tri });
+    }
+    return out;
+  };
+  const rest = new Set(contactsAt(0).map((c) => c.pair)), working = new Set(CLEARANCE ? CLEARANCE.work.map((pair) => [...pair].sort().join('|')) : VINE_WORK), allowed = (pair) => rest.has(pair) || working.has(pair);
+  const beats = timeline.beats.filter((beat) => !ONE || beat.id === ONE), times = new Set();
+  for (const { start, end } of beats) { for (let t = start; t < end - 1e-9; t += 1 / FPS) times.add(+(t + 1e-6).toFixed(6)); for (const keys of [...Object.values(timeline.channels), ...Object.values(timeline.explode?.tracks || {})]) for (const [t] of keys) if (t >= start && t < end) times.add(+(t + 1e-6).toFixed(6)); }
+  const failures = [], touching = new Map(); let poses = 0;
+  for (const t of [...times].sort((a, b) => a - b)) {
+    poses += 1;
+    for (const c of contactsAt(engine.cutTime(timeline, t))) { touching.set(c.pair, (touching.get(c.pair) || 0) + 1); if (!allowed(c.pair)) failures.push({ beat: timeline.beats[engine.beatIndexAt(timeline, t)].id, time: +(t - timeline.beats[engine.beatIndexAt(timeline, t)].start).toFixed(3), ...c }); }
+  }
+  const controls = (CLEARANCE?.controls || VINE_CONTROLS).filter(({ beat }) => beats.some(({ id }) => id === beat)).map((control) => {
+    const hits = contactsAt(timeline.beats.find(({ id }) => id === control.beat).start + control.time, control).filter((c) => !allowed(c.pair) || c.pair.includes(control.hits));
+    return { ...control, seen: hits.some(({ pair }) => pair.includes(control.part) && pair.includes(control.hits)) };
+  });
+  const byPair = new Map(); for (const { pair, beat, time } of failures) { const key = `${beat}: ${pair}`, at = byPair.get(key) || { from: time, to: time, poses: 0 }; at.to = time; at.poses += 1; byPair.set(key, at); }
+  const result = { schema: 'model-tour-clearance-vine-v1', tour: TOUR.id, beats: beats.map(({ id }) => id), poses, parts: parts.length, restContacts: rest.size, working: [...touching].filter(([pair]) => !rest.has(pair) && working.has(pair)).map(([pair, count]) => ({ pair, poses: count })),
+    failureCount: failures.length, failures: Object.fromEntries(byPair), controls, pass: !failures.length && controls.length > 0 && controls.every(({ seen }) => seen), seconds: (Date.now() - T0) / 1000 };
+  fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'clearance-vine.json'), JSON.stringify(result, null, 1));
+  console.log(JSON.stringify(result, null, 1));
+  process.exitCode = result.pass ? 0 : 1;
+}
+
 (async () => {
+  if (process.argv.includes('--vine')) { await vineMode(); return; }
   if (process.argv.includes('--rig')) { await rigMode(); return; }
   if (process.argv.includes('--made') || process.argv.includes('--fatigue') || process.argv.includes('--beat') || process.argv.includes('--kits')) { await madeMode(); return; }
   const T0 = Date.now();

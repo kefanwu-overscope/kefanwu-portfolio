@@ -5,7 +5,7 @@
 // Two parts that already touch or cross in the cover's pose (the CAD's own contacts: screws in their holes, hoses on their fittings) are
 // left out while they stand as they do there. What is left is printed by pair, with its times and the longest line two surfaces share,
 // mm. Exit code 1 if a pair is not in MEANT below. The waterjet's machine is read from its file, its joints with itself are left out; drawn
-// water, air and chips are not solid, and what is less than half there at a moment (a part a beat has made see-through, such as the earlier air
+// water, air, current and chips are not solid, and what is less than half there at a moment (a part a beat has made see-through, such as the earlier air
 // duct, or one that is fading) is left out for that moment.
 import { gunzipSync } from 'node:zlib';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -20,12 +20,15 @@ const MEANT = [
   // (between the two layouts the screws of what slides stand in the board, and the hoses in their grips)
   // (the plain PC cooler's hoses on its two stubs; the machine's own joints; the sheet's clamps hook under the slats they stand on)
   [/^PC cold plate/, /^PC cooler hoses/], [/^sheet-machine/, /^sheet-machine/], [/^sheet-clamps/, /^sheet-machine-slats/],
+  // (the open Peltier module's inside takes the place of the package's plain filling behind a fade; its wires go on from the ends of the package's leads)
+  [/^Open Peltier module/, /^Peltier module 3: (core|pellets)/],
+  [/^Open Peltier module: (red|black) wire/, /^Peltier module 3 (red|black) lead/],
   [/screws/, /^Backboard/], [/^Hose between layouts/, /clamps|fitting/i], [/^Backboard/, /^Backboard, wider/],
 ];
 // --control: what is moved, by how much (mm: right, up, forward), and what it must then be found in; and pairs that meet on purpose and must be seen to.
 const NUDGED = [[/^Vise jaw, moving$/, [0, 0, -9], /^(Waterblock base|Base,)/], [/^Cover, threaded/, [0, -3, 0], /^Waterblock base/], [/^sheet-machine-head$/, [0, -14, 0], /^sheet-(sheet|piece|clamps)$/], [/^sheet-machine-slats$/, [0, 6, 0], /^sheet-(sheet|piece)$/]];
 const SEEN = [[/^Seal ring$/, /^Waterblock base: groove|^Base, groove/], [/^End mill$/, /^Base, still to cut/], [/^Spindle sleeve/, /^Spindle/]];
-const LOOSE = /^(Air|Water|Chips)\b|^sheet-(film|water|jet|under|spray|splash)/i, WATER = /^Water\b/; // (the water itself: not the waterblock, nor a hose whose name says where it leads)
+const LOOSE = /^(Air|Water|Chips|Current)\b|^sheet-(film|water|jet|under|spray|splash)/i, WATER = /^Water\b/; // (the water itself: not the waterblock, nor a hose whose name says where it leads)
 // The waterjet's machine: a node of its file is a part of the tour, its points in the file's own steps (16 to 64 a millimetre: the mesh's scale).
 function machine() {
   const { base, files, parts: specs } = TOUR.assets, text = readFileSync(new URL('project-model-tour-assets-20261221.js', root), 'utf8'), unpack = new Function(`return (${/export (function unpack[\s\S]*?\n\})/.exec(text)[1]})`)(); // (that module takes three from the page's import map)

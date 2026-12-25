@@ -9,11 +9,15 @@ import { applyPhotoPart, applyPhotoFinish } from '../../studio-photo-materials.j
 import { readBufferView } from '../../studio-motion-runtime.js';
 import { MeshoptSimplifier as simplify } from '../lod/vendor/meshopt_simplifier.mjs';
 import { Builder, readGLB, accessor, bounds } from '../lod/glb.mjs';
+import { ROOM_RATIOS, roomSlot } from '../vine-robot-20261223/room.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
-const OUTPUT = path.join(ROOT, 'models/room-current');
-const EVIDENCE = path.resolve(ROOT, '../.codex/room-exhibits-20260925');
+// A trial of one project: --only=<key> --source=<manifest, from assets/studio-motion/> --out=<folder>. Everything it writes goes there.
+const option = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3), TRIAL = option('out') && path.resolve(option('out'));
+assert(!(TRIAL || option('source')) || (TRIAL && option('source') && option('only')), 'A trial needs --only, --source and --out');
+const OUTPUT = TRIAL || path.join(ROOT, 'models/room-current');
+const EVIDENCE = TRIAL || path.resolve(ROOT, '../.codex/room-exhibits-20260925');
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const INDEX = readJSON(path.join(ROOT, 'assets/studio-motion/index.json'));
@@ -28,7 +32,7 @@ const NODE_RATIOS = { steering: [[/^bearing_\d_/, 0.35], [/^(cross_screw|lock_nu
 // home-models-20261224: one new model's own numbers, handed over by tools/home-models-20261224/exhibit.cjs: { ratio, nodes: { name: ratio },
 // maxError, source, round: { position, normal } }. Nothing is handed over in an ordinary run.
 const OWN = JSON.parse(process.env.ROOM_EXHIBIT_OWN || '{}');
-const ratioFor = (project, name) => OWN.nodes?.[name] ?? OWN.ratio ?? NODE_RATIOS[project]?.find(([pattern]) => pattern.test(name))?.[1] ?? RATIOS[project] ?? 0.1;
+const ratioFor = (project, name, finished) => OWN.nodes?.[name] ?? OWN.ratio ?? (finished ? ROOM_RATIOS : NODE_RATIOS[project])?.find(([pattern]) => pattern.test(name))?.[1] ?? RATIOS[project] ?? 0.1;
 // steel-20261216: the room places and scales an exhibit by the union of its meshes' bounding boxes
 // (experience.js placeRoot, non-precise Box3). When a finish splits one material bucket in two, the two
 // buckets are written as primitives of one mesh over one shared vertex buffer, so every mesh keeps the
@@ -66,7 +70,7 @@ function sourceMaterials(manifest, motion) {
       source[name] = value.length === 1 ? value[0] : value;
     }
     delete source.tracks; delete source.initialTracks; delete source.heat;
-    return source;
+    return source.finish ? roomSlot(source) : source; // (a slot that asks for a finish of its own: vine-robot-20261223)
   });
 }
 
@@ -177,7 +181,7 @@ function geometry(manifest, geometryBuffer, motion, materials) {
       const material = (node.materialIndices || [0])[group.materialIndex];
       assert.notEqual(material, undefined);
       const sourceIndex = indices.slice(group.start, group.start + group.count);
-      const part = reduce(streams, sourceIndex, ratioFor(manifest.project, node.name), material);
+      const part = reduce(streams, sourceIndex, ratioFor(manifest.project, node.name, manifest.materials.some((slot) => slot.finish)), material);
       part.sourceNode = node.name;
       parts.push(part);
       report.push({ name: node.name, material: materials[material].name, sourceTriangles: sourceIndex.length / 3, triangles: part.indices.length / 3, appearanceError: part.error });
@@ -267,6 +271,7 @@ fs.mkdirSync(OUTPUT, { recursive: true });
 fs.mkdirSync(EVIDENCE, { recursive: true });
 const summary = { schema: 'room-exhibits-v1', sourceRelease: INDEX.release, sourceIndexSha256: sha(fs.readFileSync(path.join(ROOT, 'assets/studio-motion/index.json'))), sample: 0, simplification: { maximumAppearanceError: MAX_ERROR, keepSourceVertices: true, lockBordersAndExtrema: true, seamPolicy: 'Permissive attribute-aware collapses retain source normal/color samples', normalWeight: 0.025, colorWeight: 1, minimumPrimitiveTriangles: SMALL_TRIANGLES, defaultTargetRatio: 0.1, ratios: RATIOS, nodeRatios: Object.fromEntries(Object.entries(NODE_RATIOS).map(([key, rules]) => [key, Object.fromEntries(rules.map(([pattern, ratio]) => [pattern.source, ratio]))])) }, projects: {} };
 const filter = process.argv.find(a => a.startsWith('--only='))?.slice(7);
+if (option('source')) INDEX.projects[filter] = { manifest: option('source'), sha256: sha(fs.readFileSync(path.join(ROOT, 'assets/studio-motion', option('source')))) };
 for (const [key, entry] of Object.entries(INDEX.projects)) {
   if (filter && key !== filter) continue;
   const manifestPath = path.join(ROOT, 'assets/studio-motion', entry.manifest), manifestBytes = fs.readFileSync(manifestPath);
@@ -322,7 +327,7 @@ for (const [key, entry] of Object.entries(INDEX.projects)) {
   console.log(JSON.stringify({ key, bytes: project.bytes, glbBytes: project.glbBytes, triangles, sourceTriangles: project.sourceVisibleTriangles, meshes: parts.length }));
 }
 const filename = filter ? `report-${filter}.json` : 'report.json';
-fs.writeFileSync(path.join(HERE, filename), JSON.stringify(summary, null, 2) + '\n');
+fs.writeFileSync(path.join(TRIAL || HERE, filename), JSON.stringify(summary, null, 2) + '\n');
 if (!filter) {
   const manifest = { schema: summary.schema, sourceRelease: summary.sourceRelease, sourceIndexSha256: summary.sourceIndexSha256, sample: 0, projects: Object.fromEntries(Object.entries(summary.projects).map(([key, project]) => [key, { url: project.url, sha256: project.sha256, bytes: project.bytes, glbBytes: project.glbBytes, compression: 'gzip', triangles: project.triangles, bounds: project.bounds, frontYaw: project.frontYaw, source: project.source }])) };
   fs.writeFileSync(path.join(OUTPUT, 'index.json'), JSON.stringify(manifest, null, 2) + '\n');

@@ -1,0 +1,109 @@
+{
+ "status": "owner request of 2026-12-24: the Mk.7 driver seat's FEA may be shown, and the seat has been in use for two years without a failure; the wording is agent judgement.",
+ "date": "2026-12-24",
+ "why": "The page said no numerical result was given. It now gives the simulated displacement at about 1 g of straight-line acceleration (assets/model-tour/seat-fea-20261224/provenance.json), says what the published analysis picture shows, and reports the two years of use. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "seat",
+    "summary"
+   ],
+   "from": "Designed and fabricated the 5052-H32 aluminum driver seat for the Mk.7 Formula SAE car. The project connects a perforated pan, back, and folded sides to their cockpit context; the supporting analysis image is retained without a numerical result.",
+   "value": "Designed and fabricated the 5052-H32 aluminum driver seat for the Mk.7 Formula SAE car. The project connects a perforated pan, back, and folded sides to their cockpit context; in a simulation of about 1 g of straight-line acceleration, 778 N on the back, the back moves by up to 14.3 mm."
+  },
+  {
+   "path": [
+    "projectData",
+    "seat",
+    "details",
+    3,
+    "points",
+    1
+   ],
+   "from": "No numerical seat-analysis result or driver-count validation is claimed here.",
+   "value": "Simulated at about 1 g of straight-line acceleration, 778 N on the back: the back moves by up to 14.3 mm."
+  },
+  {
+   "path": [
+    "projectData",
+    "seat",
+    "gallery",
+    1,
+    "caption"
+   ],
+   "from": "Seat analysis",
+   "value": "Seat analysis: simulated displacement with 890 N on the back, 15.67 mm at most"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "engineering",
+    "checks",
+    2,
+    0
+   ],
+   "from": "Structural context",
+   "value": "Straight-line acceleration"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "engineering",
+    "checks",
+    2,
+    1
+   ],
+   "from": "Retained seat-support analysis image",
+   "value": "Finite element analysis of the seat sheet, fixed at its pan bolt holes, its top edge and its two ears"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "engineering",
+    "checks",
+    2,
+    2
+   ],
+   "from": "Supports discussion of the seat structure without attributing an unconfirmed numerical result.",
+   "value": "Simulated at about 1 g of straight-line acceleration, 778 N on the back: the back moves by up to 14.3 mm."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "engineering",
+    "checks",
+    2,
+    3
+   ],
+   "from": "Supporting analysis",
+   "value": "Simulated"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "summary",
+    2,
+    1
+   ],
+   "from": "Built for Mk.7. No numerical structural result or driver-fit trial is claimed.",
+   "value": "Built for Mk.7. In use for two years without a failure."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "chapters",
+    3,
+    "note"
+   ],
+   "from": "Original supporting analysis image; no numerical result is reported.",
+   "value": "Simulated displacement with 890 N on the back: 15.67 mm at most."
+  }
+ ]
+}

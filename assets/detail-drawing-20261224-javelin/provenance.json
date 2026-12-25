@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-24",
+ "purpose": "Line layers for the Javelin's \"drawn, then built\" arrival on the project pages where its tour runs (project-motion-arrival.js, TOUR_DRAWINGS): one transparent layer per step, registered on the tour's own frame-0 cover.",
+ "why": "The tour's model is the aircraft with its rubbed prints, two-blade propellers and motors (assets/studio-motion/javelin-20261223/). The pinned story, ?story=classic, keeps its own model, cover and drawing in assets/detail-drawing-20261027/.",
+ "model": {
+  "manifest": "assets/studio-motion/javelin-20261223/manifest.458587c6f0049a17.json",
+  "sha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900"
+ },
+ "cover": "assets/editorial/javelin-20261223/javelin-wide-1800.webp",
+ "method": "The published drawing pipeline of 2026-10-27, as tools/home-models-20261224/make.cjs runs it (its step \"arrival\"), with room for more parts (255 rather than 127) and nothing else changed: visible outlines and folds of the live model at frame 0, 3600 x 2400, box filtered to 1800 and 900 px, lossless WebP. The bench stand, its strap and the tube jig are hidden at frame 0 and have no layer.",
+ "projects": {
+  "javelin": {
+   "dir": "assets/detail-drawing-20261224-javelin/javelin.cf9c568f25/",
+   "steps": 5,
+   "why": "From the nose back: the nose with its cover and probe, the wings, the tail with its antenna, the motors with their leads, then the propellers.",
+   "bytes": {
+    "900": 20616,
+    "1800": 28408
+   },
+   "files": {
+    "0-1800.webp": "8ed568da2b9e661d9e28f3ed1e55a6a0645264fbdc62ee6f78fa1caec24cdba4",
+    "0-900.webp": "a47f9219536cae1b9722ffe6fd099fc471094801f6454a0be804fdfe60193e36",
+    "1-1800.webp": "17be32ee619f5aa75ec92cd49d972c8532465cc53e43b88aaf6e8230e4070ea1",
+    "1-900.webp": "d536b309ff08866a561bbc89d1063d262397d357a0b4b53f04010ffb4fa9cd67",
+    "2-1800.webp": "4105557ed17f440359d2b28780687551be1821daf455ce643cf5351443370e13",
+    "2-900.webp": "5aa37dac83cb87183387f80087ab2865613cbf1d9ab1eea3c13ddbd19aad4267",
+    "3-1800.webp": "84068645eb4e808cf1c50f10e752a94948db22144f140ed09df6243a76a86d92",
+    "3-900.webp": "9236ce5bd804130a03e8ddfc31daceda5b1bebac853b6f602e300001b68d03e3",
+    "4-1800.webp": "9cad29afc898d11b9af79e08c28b7d63e30a4d43a9ed42f870a60396457142db",
+    "4-900.webp": "1419815785e23adff8f7adebf992b2c2cfc96d7e1fba595985496aee3f4c307c"
+   }
+  }
+ }
+}

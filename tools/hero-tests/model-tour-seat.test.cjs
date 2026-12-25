@@ -109,7 +109,7 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
       assert.equal((await tourState(page)).playing, true, "autoplay");
       await until(page, () => window.__caseTour?.getState().ended, 200000);
       const s = await tourState(page);
-      assert.ok(s.t === s.duration && s.duration > 70 && s.duration <= 82, `ended at ${s.t}`);
+      assert.ok(s.t === s.duration && s.duration > 78 && s.duration <= 90, `ended at ${s.t}`);
       await sleep(500);
       const last = await page.screenshot({ clip }), diff = await pixelDiff(page, first, last);
       assert.ok(last.equals(first) || same(diff), `the last frame is the first (${JSON.stringify(diff)})`);
@@ -130,14 +130,14 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
         const { ctx, page, errors } = await open(options, URL_CS);
         await ready(page);
         const beats = await page.evaluate(() => window.__caseTour.timeline.beats.map((b) => ({ id: b.id, leader: b.leader?.name || null })));
-        for (const index of [3, 7, 0, 5, 2, 6, 1, 4]) {
+        for (const index of [3, 7, 0, 5, 8, 2, 6, 1, 4]) {
           await page.evaluate((i) => window.__caseTour.seekBeat(i), index); await sleep(700);
           const beat = beats[index], s = await tourState(page), at = `${size} ${beat.id}`;
           assert.equal(s.caption, index); assert.equal(s.playing, false);
           const list = await labels(page);
           for (const label of list) ok(label.inside && label.size >= 11, `${at}: "${label.text}" ${JSON.stringify(label)}`);
           ok(overlaps(list) === null, `${at}: labels overlap ${overlaps(list)}`);
-          ok(list.length === 0, `${at}: no label is planned (${list.length})`);
+          const planned = beat.id === "analysis" ? 5 : 0; ok(list.length === planned, `${at}: ${planned} labels are planned (${list.length})`); // (the legend's three, the load's, the fixtures')
           if (beat.leader) { // the line ends on the part it names: a spot beside its point, from the eye, meets that part first
             const hit = await page.evaluate((name) => { const R = window.__caseTourRender, beat = window.__caseTour.timeline.beats.find((b) => b.id === name), narrow = getComputedStyle(document.querySelector(".tour-caption")).position !== "absolute", p = R.screenOf(beat.leader.name, (narrow && beat.leader.phonePoint) || beat.leader.point);
               return { parts: [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]].map(([x, y]) => R.pick(p.x + x, p.y + y)?.name || null), x: p.x, y: p.y }; }, beat.id);
@@ -168,7 +168,10 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
       await see("result", 3.7, [SHEET, pad, screw], [FOLD, strap, torch, bed, buckle]);
       await see("pads", 3.0, [SHEET, pad], [FOLD, strap, torch, bed]);
       await see("support", 4, [SHEET], [pad, FOLD, strap]);
+      await see("analysis", 5.6, [SHEET], [pad, FOLD, strap, bar, screw, "Hip bead, left"]);
+      const whole = await page.evaluate(() => window.__caseTourRender.fieldState()); assert.equal(whole.skinsVisible, 2, "the field, on the sheet and its edges");
       await see("belts", 7.4, [SHEET, strap, bar], [pad, FOLD, torch]);
+      assert.equal(await page.evaluate(() => window.__caseTourRender.fieldState().skinsVisible), 0, "and only there");
       await see("cutting", 3, [FOLD, raw, torch, table, "tour-point"], [SHEET, bed, strap, bar, screw]);
       await see("cutting", 11, [FOLD], [SHEET, raw, torch, "tour-point"]);
       await see("bending", 5, [FOLD, bed, head], [SHEET, table, raw, screw]);
@@ -206,7 +209,7 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
       await page.evaluate(() => window.__caseTour.pause());
       const grey = async () => page.evaluate(async (data) => { const image = new Image(); await new Promise((done) => { image.onload = done; image.src = `data:image/png;base64,${data}`; }); const c = document.createElement("canvas"); c.width = 195; c.height = Math.round(195 * image.naturalHeight / image.naturalWidth); const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(image, 0, 0, c.width, c.height);
         const p = g.getImageData(0, 0, c.width, c.height).data, now = new Float32Array(p.length / 4), was = window.__was; for (let i = 0; i < now.length; i++) now[i] = 0.3 * p[4 * i] + 0.59 * p[4 * i + 1] + 0.11 * p[4 * i + 2]; window.__was = now; return was ? now.reduce((sum, v, i) => sum + Math.abs(v - was[i]), 0) / now.length : 0; }, (await page.screenshot({ clip })).toString("base64"));
-      for (const [id, from, to] of [["result", 1.6, 2.8], ["pads", 5.6, 7.3], ["belts", 8.8, 9.6], ["mounting", 0, 1.4], ["status", 0, 2.4], ["status", 3.2, 4.2], ["status", 6.1, 9.0]]) {
+      for (const [id, from, to] of [["result", 1.6, 2.8], ["pads", 5.6, 7.3], ["analysis", 0, 1.4], ["analysis", 7.6, 8.8], ["belts", 8.8, 9.6], ["mounting", 0, 1.4], ["status", 0, 2.4], ["status", 3.2, 4.2], ["status", 6.1, 9.0]]) {
         await page.evaluate(() => { window.__was = null; }); const steps = [];
         for (let at = from; at < to; at += 1 / 30) { await page.evaluate((x) => { window.__caseTour.seekTime(x); return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))); }, beats[id] + at); steps.push([at, await grey()]); }
         for (let k = 3; k < steps.length - 2; k++) { const near = [k - 2, k - 1, k + 1, k + 2].map((i) => steps[i][1]).sort((a, b) => a - b), usual = (near[1] + near[2]) / 2; assert.ok(steps[k][1] < 3 * usual + 0.8, `${id} at ${steps[k][0].toFixed(2)}: the picture changes by ${steps[k][1].toFixed(2)} levels at once, by ${usual.toFixed(2)} around it`); }
@@ -221,16 +224,18 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
         await ready(page);
         const beats = await beatTimes(page), clip = await stageClip(page);
         await page.evaluate(() => window.__caseTour.pause());
-        for (const time of [beats.result + 2.4, beats.pads + 2.2, beats.support + 3.1, beats.belts + 4.6, beats.cutting + 3.1, beats.cutting + 7.4, beats.bending + 4.9, beats.bending + 10.4, beats.mounting + 4.3, beats.status + 2.9]) {
+        for (const time of [beats.result + 2.4, beats.pads + 2.2, beats.support + 3.1, beats.analysis + 5.6, beats.belts + 4.6, beats.cutting + 3.1, beats.cutting + 7.4, beats.bending + 4.9, beats.bending + 10.4, beats.mounting + 4.3, beats.status + 2.9]) {
           const shots = [], drawn = [];
           for (const away of [-2, 3]) { for (const at of [time + away, time]) { await page.evaluate((x) => window.__caseTour.seekTime(x), at); await sleep(400); } shots.push(await page.screenshot({ clip })); drawn.push(await page.evaluate(() => window.__drawn)); }
           const diff = await pixelDiff(page, ...shots);
           // (one picture may be further off, the pads half there on a phone, and only where the card was given the same draws to the last digit: from
           // those this machine's still gives edges seen through the fading pads one of two values, 1,000 to 1,700 of them, all but 5 by 1 or 2 levels
-          // and those by 7, the same way reached twice as much as from the other side)
+          // and those by 7, the same way reached twice as much as from the other side; 2026-12-24, ten times: up to 10 levels from the same side too)
           assert.ok(drawn[0]?.length > 0, "the draws were recorded");
-          const noise = options === PHONE && time === beats.result + 2.4 && isDeepStrictEqual(...drawn) && diff.max <= 8 && diff.changed <= diff.pixels * 0.0015;
-          assert.ok(shots[0].equals(shots[1]) || same(diff, 4) || noise, `${options.viewport.width} at ${time.toFixed(2)}: ${JSON.stringify(diff)}`);
+          const noise = options === PHONE && time === beats.result + 2.4 && isDeepStrictEqual(...drawn) && diff.max <= 16 && diff.changed <= diff.pixels * 0.0015;
+          // (the coloured sheet: reached again from the same side it also differs in 70 to 450 edge pixels, once in fourteen times by 23 levels, with the same draws)
+          const edges = time === beats.analysis + 5.6 && isDeepStrictEqual(...drawn) && diff.max <= 32 && diff.changed <= diff.pixels * 0.0005;
+          assert.ok(shots[0].equals(shots[1]) || same(diff, 4) || noise || edges, `${options.viewport.width} at ${time.toFixed(2)}: ${JSON.stringify(diff)}`);
         }
         assert.deepEqual(errors, []);
         await ctx.close();
@@ -297,7 +302,7 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
         await sleep(2500);
         const s = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, instructions: document.querySelector("#tour-instructions").textContent, steps: Number(document.querySelector(".case-tour").dataset.tourSteps),
           shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length, cover: document.querySelector(".tour-stage .card-media > img").currentSrc }));
-        assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the driver seat model, in two chapters, Design \(four steps\) and Fabrication \(four steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
+        assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the driver seat model, in two chapters, Design \(five steps\) and Fabrication \(four steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
         assert.match(s.cover, /seat-mk7-20261224\/seat-wide-/);
         assert.equal(requests.filter(({ url }) => /studio-motion\/seat/.test(url)).length, 0, "no model requests");
         assert.deepEqual(errors, []);

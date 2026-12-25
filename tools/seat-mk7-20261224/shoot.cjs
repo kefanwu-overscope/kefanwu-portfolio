@@ -17,7 +17,8 @@ const server = http.createServer((request, response) => {
   let file = own ? path.join(folder(own[1]), PACK ? (own[2].startsWith('manifest.') ? manifest : kits[own[2].split('.')[0]] || own[2]) : own[2]) : path.join(ROOT, at), body = null;
   if (at === '/assets/studio-motion/index.json') { const index = JSON.parse(fs.readFileSync(file)); index.projects.vineRobot = { manifest: `seat-mk7-20261224/${manifest}`, sha256: require('crypto').createHash('sha256').update(model).digest('hex') }; body = JSON.stringify(index); }
   if (own && own[2].startsWith('manifest.')) body = model;
-  if (/^\/project-model-tour-vineRobot-20261221\.js/.test(at)) file = path.join(__dirname, 'sample-tour.js');
+  if (/^\/project-model-tour-vineRobot-20261223\.js/.test(at)) file = path.join(__dirname, 'sample-tour.js');
+  if (at === '/project-case-3d.js') body = fs.readFileSync(file, 'utf8').replace(/\n +vineRobot: 'assets\/studio-motion\/vine-robot-[^\n]+/, '');
   if (!body && (!fs.existsSync(file) || !fs.statSync(file).isFile())) { response.writeHead(404); response.end(); return; }
   response.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
   response.end(body || fs.readFileSync(file));

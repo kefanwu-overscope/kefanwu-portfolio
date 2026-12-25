@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { matches } from './select.mjs';
 
 // The card's line sheet, first half: what stands where, with the cover's camera and pose, at four times 1200 x 800. The passes, their shaders and
 // their file format are those of tools/card-lines/render.js (2026-10-27), so tools/card-lines/lines.py draws the lines from them. No pixel of the
@@ -53,8 +54,8 @@ void main() {
   }
 }`;
 
-function layer({ renderer, scene, camera, nodes }, { width, height, ss, hide, glass }, wanted) {
-  const objects = [...new Set(nodes)], records = [], swaps = [], box = new THREE.Box3(), corner = new THREE.Vector3();
+function layer({ renderer, scene, camera, nodes }, { width, height, ss, hide, glass, bodies }, wanted) {
+  const objects = [...new Set(nodes)], records = [], swaps = [], box = new THREE.Box3(), corner = new THREE.Vector3(), numbers = [];
   let near = Infinity, far = -Infinity;
   camera.updateMatrixWorld(true);
   objects.forEach((object, index) => {
@@ -65,7 +66,11 @@ function layer({ renderer, scene, camera, nodes }, { width, height, ss, hide, gl
     const clear = glass.some((test) => test.test(object.name)), left = hide.some((test) => test.test(object.name));
     const hidden = Boolean(object.userData.presentationHidden) || materials.every((m) => m.visible === false) || opacity < .02 || left || (wanted === 'main' ? clear : !clear);
     const included = shown && !hidden;
-    records.push({ id: index + 1, name: object.name, group: object.userData.group || null, included, clear });
+    // (parts of one body, project.json's `bodies`, answer to the number of its first one: no line where they meet)
+    const part = { name: object.name, group: object.userData.group || '', materials: materials.map((m) => m.name) }, body = bodies.findIndex((selectors) => matches(selectors, part));
+    if (body >= 0) numbers[body] ??= index + 1;
+    const id = body < 0 ? index + 1 : numbers[body];
+    records.push({ id, name: object.name, group: object.userData.group || null, included, clear });
     if (!included) { swaps.push({ object, visible: object.visible, material: object.material }); object.visible = false; return; }
     if (!object.frustumCulled || object.geometry.boundingBox === null) object.geometry.computeBoundingBox();
     box.copy(object.geometry.boundingBox).applyMatrix4(object.matrixWorld);
@@ -75,7 +80,7 @@ function layer({ renderer, scene, camera, nodes }, { width, height, ss, hide, gl
     }
     const defines = carbon && object.geometry.attributes.attributeOpacity ? { USE_OPACITY: '' } : {};
     const line = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERTEX, fragmentShader: FRAGMENT, defines, side: materials[0].side,
-      uniforms: { partId: { value: index + 1 }, depthRange: { value: new THREE.Vector2() }, pass: { value: 0 } } });
+      uniforms: { partId: { value: id }, depthRange: { value: new THREE.Vector2() }, pass: { value: 0 } } });
     swaps.push({ object, visible: object.visible, material: object.material, line });
   });
   const pad = (far - near) * .02 + 1e-6, range = [near - pad, far + pad];
@@ -102,7 +107,7 @@ function layer({ renderer, scene, camera, nodes }, { width, height, ss, hide, gl
 
 export async function depthPasses({ save, settings, ...frame }) {
   const ss = 4, tests = (list) => (list || []).map((text) => new RegExp(text));
-  const options = { width: 1200 * ss, height: 800 * ss, ss, hide: tests(settings.hide), glass: tests(settings.glass) };
+  const options = { width: 1200 * ss, height: 800 * ss, ss, hide: tests(settings.hide), glass: tests(settings.glass), bodies: settings.bodies || [] };
   if (!frame.camera.isOrthographicCamera) throw new Error('The line sheet measures depth steps for a camera without perspective');
   const main = layer(frame, options, 'main');
   await save('lines/gbuffer-normal.rgba', main.buffers[0]); await save('lines/gbuffer-id.rgba', main.buffers[1]);

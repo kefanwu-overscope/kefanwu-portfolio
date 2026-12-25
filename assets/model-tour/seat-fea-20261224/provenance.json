@@ -1,0 +1,22 @@
+{
+ "schema": "model-tour-fea-provenance-v3",
+ "date": "2026-12-24",
+ "status": "simulated, not measured",
+ "file": "back-load-field.bin.gz",
+ "what": "The displacement of the Mk.7 driver seat's bare aluminum sheet with 778 N on its back, about 1 g of straight-line acceleration.",
+ "study": "The owner's saved seat study: its part, shell mesh (30,247 nodes, 14,662 six-node triangles), elastic constants (70 GPa, 0.33) and fixtures, large displacement on. The load is 778 N in all, spread evenly over the back's face, square to it and away from the driver.",
+ "held": "Three bolt holes in the pan, the top edge of the head tab and one edge of each ear.",
+ "leftOut": "Pads, trim, belts and frame. The hip joints are open in the study's part, and its holes are plain, without formed rims.",
+ "solver": "ANSYS MAPDL 2024 R1, on the saved study's own mesh and fixed nodes.",
+ "checks": {
+  "savedStudy": "At the saved study's own 890 N the same model gives 15.55 mm; the study's saved result is 15.67 mm, the largest value in assets/seat-fea.webp.",
+  "reaction": "The reactions add up to the load, 778 N.",
+  "linearity": "The result is not proportional to the load: displacement is large beside the sheet."
+ },
+ "result": { "largestDisplacementMm": 14.29, "where": "middle of the lower back" },
+ "notClaimed": "No strength margin: the stress peaks stand at sharp slit ends and a fixed bolt hole, and no stress is given here. No test of the seat.",
+ "drawnOn": "The surface of the tour's own sheet (part 'Seat sheet'), its flat faces divided further; every point takes the value at the nearest point of the study's surface, most within 1 mm and none more than 5 mm away (the formed rims). The colours are the common rainbow from 0 to the largest value; the shape is not drawn deformed.",
+ "format": "gzip of FEA1 | uint32 header length | JSON header (space-padded to 4) | uint16 positions | int8 normals (padded to 4) | uint16 displacement fraction | uint32 indices",
+ "frame": "the seat model's own frame (assets/studio-motion/seat-mk7-20261224)",
+ "builder": "built outside the repository"
+}

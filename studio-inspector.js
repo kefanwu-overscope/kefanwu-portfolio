@@ -5,10 +5,10 @@ import { createProjectResourceCache, fetchProjectBuffer, abortError } from './st
 import { clampProgress, readBufferView, createSampledMotion } from './studio-motion-runtime.js?v=page-integrated-20260930';
 import { applyPhotoFinish, applyPhotoPart } from './studio-photo-materials.js?v=steel-20261216';
 import { installSourceMaterial } from './studio-inspector-materials.js?v=refined-20260930';
-import { FILM_RENDER_ORDER, finishesFor, installStudioFinish } from './studio-finishes-20261223.js';
+import { FILM_RENDER_ORDER, filmOf, finishesFor, installStudioFinish } from './studio-finishes-20261223.js';
 import { fitCameraEnvelope } from './studio-inspector-camera.js';
 
-const RELEASE = 'tours-20261224';
+const RELEASE = 'home-20261224';
 const ASSET_ROOT = new URL('./assets/studio-motion/', import.meta.url);
 const WORLD_ROTATION = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 const toWorld = (point) => new THREE.Vector3().fromArray(point).applyQuaternion(WORLD_ROTATION);
@@ -182,6 +182,8 @@ function buildResource(key, manifest, geometryBuffer, motionBuffer, { initial = 
       const film = assigned.some(material => material.userData.source.finish?.film);
       object.receiveShadow = !film && assigned.some(material => !material.userData.source.unlit);
       if (film) object.renderOrder = FILM_RENDER_ORDER;
+      const behind = film && filmOf(assigned[0])?.before; // (a milky wall looks at what is drawn behind it)
+      if (behind) object.onBeforeRender = behind;
       object.userData.group = source.group;
       object.userData.sourceName = source.name;
       const transform = source.transform || {};
@@ -275,7 +277,8 @@ function buildResource(key, manifest, geometryBuffer, motionBuffer, { initial = 
 // Re-framed frame derivatives (assets/exploded/aura-reframe-20261022). A page
 // that shows those frames passes derivativeFrames:true so its live view keeps
 // the same composition; every other caller keeps the source framing.
-const derivativeFraming = Object.freeze({ aura: Object.freeze({ scale: 1.38, x: .5, y: .433 }) });
+// (scanner: its model of 2026-12-23 has a back fan and a hanging cable, and the camera, which fits the whole, would stand 3 % further off)
+const derivativeFraming = Object.freeze({ aura: Object.freeze({ scale: 1.38, x: .5, y: .433 }), scanner: Object.freeze({ scale: 1.033, x: .5, y: .5 }) });
 
 /**
  * Independent project workbench. The host hides/suspends its room renderer

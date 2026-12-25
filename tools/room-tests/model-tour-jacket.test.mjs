@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import { gunzipSync } from 'node:zlib';
 import { buildTimeline, cameraAt, channelAt, lineWeight, captionAt, captionWindows, overlayDraw, beatIndexAt, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
 import { TOUR, RIG, CUT, CLAMPS, JET, MODULE, screwAt, pairOf } from '../../project-model-tour-jacket-20261224.js';
-import { PARTS, BLOCK, DRAWING, U, place, SIGHT, PROGRAM, cutterAt, WATER, RING_AROUND, ringPoint } from '../../project-model-tour-jacket-kit-20261224.js';
+import { PARTS, BLOCK, DRAWING, U, place, SIGHT, PROGRAM, cutterAt, WATER, RING_AROUND, ringPoint, PELTIER } from '../../project-model-tour-jacket-kit-20261224.js';
 import { clampSolids, CLAMP, turned } from '../../project-model-tour-waterjet-20261223.js';
 import { WATERJET_ROOM } from '../../project-model-tour-waterjet-machine-20261223.js';
 import * as TOOLS from '../../project-model-tour-jacket-tools-20261224.js';
@@ -216,6 +216,19 @@ test('Made parts keep the shop drawing\'s numbers: block, ports, screws, sixteen
   const order = Array.from({ length: 12 }, (unused, k) => pairOf(k)); for (let pair = 0; pair < 6; pair++) { const [a, b] = order.flatMap((p, k) => (p === pair ? [k] : [])); const [p, q] = [DRAWING.coverHoles[a], DRAWING.coverHoles[b]]; assert(Math.hypot(p[0] + q[0] - 120, p[1] + q[1] - 120) < 0.7, `pair ${pair} faces each other`); }
   assert.equal(screwAt(0, -1).there, false); assert.equal(screwAt(0, 6).up, 0);
   assert(WATER.end > 600 && WATER.end < 720);
+});
+
+test('The open Peltier module: the size and the place of the module\'s own, 127 pairs in one line from the red lead to the black, cold below and hot above', () => {
+  const { size, y, places } = MODEL.PELTIER, { cells, tabs, block } = PELTIER, away = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  assert.deepEqual([...PELTIER.at], places[PELTIER.number - 1]); assert.equal(2 * PELTIER.half, size); assert(PELTIER.y[0] > y[0] && PELTIER.y.at(-1) < y[1] && PELTIER.y.every((v, k, a) => !k || v > a[k - 1]));
+  assert.equal(cells.length, 254); assert.equal(new Set([...cells, ...tabs].map((c) => c.map((v) => v.toFixed(2)).join())).size, 256, 'each block and each free place once');
+  const line = [tabs[0], ...cells, tabs[1]]; for (let k = 1; k < line.length; k++) assert(Math.abs(away(line[k], line[k - 1]) - 2.4) < 1e-9, `the line goes on to the next place at ${k}`);
+  assert(cells.every((c) => c.every((v) => Math.abs(v) + block / 2 < PELTIER.half)));
+  // Heat goes up: from the heatsink under the modules to the waterblock over them.
+  const beat = beatOf('heat-path'), height = (name) => { const v = PARTS.find((part) => part.name === name).build().position; let sum = 0; for (let k = 2; k < v.length; k += 3) sum += v[k]; return 3 * sum / v.length; };
+  assert(height('Open Peltier module: cold plate') < height('Open Peltier module: hot plate')); assert(MODEL.BLOCK.base[0] >= y[1]);
+  for (const mark of beat.overlays.filter((o) => o.type === 'arrow')) for (const { from, to } of mark.items) assert(to[2] > from[2]);
+  const named = (label) => beat.overlays.find((o) => o.label?.text === label).points[1][2]; assert(named('cold side') < named('hot side'));
 });
 
 test('The sheet is held while it is cut: four clamps on its margin, their feet on slats, clear of the head and of the cover', () => {

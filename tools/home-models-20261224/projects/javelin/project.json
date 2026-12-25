@@ -1,0 +1,17 @@
+{
+  "package": {"branch":"javelin-tour2","commit":"cb1491a6","manifest":"assets/studio-motion/javelin-20261223/manifest.458587c6f0049a17.json"},
+  "published": {"cover":"assets/editorial/javelin-20261223/javelin-wide-","arrival":"assets/detail-drawing-20261224-javelin/javelin.cf9c568f25/"},
+  "arrival": {
+    "why": "From the nose back: the nose with its cover and probe, the wings, the tail with its antenna, the motors with their leads, then the propellers.",
+    "steps": [["group:nose","group:cover","group:cover_screws","group:vent_shades","group:pitot","group:camera","group:gnss","group:airspeed_sensor","group^:pack_","group:flight_controller","group:power_board","group:power_leads","group:capacitor","group:receiver","group:inserts","group:nose_wiring"],["group^:wing_","group^:tubes_","group^:esc_"],["group:tail","group:tail_screws","group:antenna","group:transmitter","group:remote_id","group:tail_wiring"],["group^:motor_","group^:bell_","group^:leads_"],["group^:propeller_","group^:nut_"]]
+  },
+  "alt": "Javelin aircraft from the front, with its four wings and propellers.",
+  "windows": {"wide":{"zoom":1.35,"cy":0.475,"cx":0.5},"phone":{"zoom":2.08,"cx":0.489,"cy":0.49}},
+  "exhibit": {
+    "maxError": 0.02,
+    "ratio": 0.04,
+    "leaveOut": ["group^:tubes_","group^:esc_","group^:motor_screws_","group^:pack_","group:pack_straps","group:airspeed_sensor","group:flight_controller","group:power_board","group:power_leads","group:capacitor","group:gnss","group:receiver","group:remote_id","group:transmitter","group:inserts","group:nose_wiring","group:tail_wiring","name:antenna_stub","name:camera","name:camera_glass","name:battery_base","name:battery_retainer","name^:wing_inside","name^:wing_joints","name:cover_joint","name:vent_shades_back","name^:insulators","name^:bell_cuts","name^:cable_tie","name^:lead_sleeve","name^:washer"],
+    "parts": [[["group:cover_screws","group:tail_screws"],0.07],[["name^:shaft"],0.06],[["name^:motor_foot"],0.12],[["name:nose"],0.082],[["name:cover"],0.18],[["name:tail"],0.12],[["group^:wing_"],0.08],[["group^:propeller_"],0.07],[["name^:motor_base"],0.1],[["name^:bell_face"],0.09],[["name^:nut_"],0.05]],
+    "together": [[["name:nose_inside"],0.02,0.05],[["name:tail_inside"],0.04,0.05],[["name:cover_inside"],0.05,0.05],[["name:tail_deep"],0.03,0.05],[["name:windings_top_left"],0.03,0.12],[["name:windings_bottom_left"],0.03,0.12],[["name:windings_bottom_right"],0.03,0.12],[["name:windings_top_right"],0.03,0.12]]
+  }
+}

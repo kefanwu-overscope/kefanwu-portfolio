@@ -55,18 +55,18 @@ test('Every importer of a changed module carries its release label, and the inde
   // 2026-12-23: the index names another steering package (steering-assembly-20261223), so it is asked for by a new label, and so
   // are the inspector that asks and the module that imports it. One specifier each: a second one would be a second download.
   // 2026-12-24: the index has one more project (jacket-20261224), so all of these moved on together once more.
-  assert.match(inspector, /const RELEASE = 'tours-20261224';/);
+  assert.match(inspector, /const RELEASE = 'home-20261224';/);
   const page = read('project-3d.html'), controller = read('project-case-3d.js');
-  assert.match(page, /href="assets\/studio-motion\/index\.json\?v=tours-20261224"/);
-  assert.match(page, /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261224">/);
-  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tours-20261224'\)/);
+  assert.match(page, /href="assets\/studio-motion\/index\.json\?v=home-20261224"/);
+  assert.match(page, /<link rel="modulepreload" href="studio-inspector\.js\?v=home-20261224">/);
+  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=home-20261224'\)/);
   for (const file of ['project-case-3d.js', 'project-motion-story.js']) assert.match(read(file), /from '\.\/project-motion-labels\.js\?v=tours-20261224'/, file);
   assert.match(read('experience-exhibits.js'), /from '\.\/studio-photo-materials\.js\?v=steel-20261216'/);
   // 2026-12-23: the exhibit's catalogue changed (steering-assembly-20261223), so the chain that imports it has a newer label.
-  assert.match(read('experience.js'), /from "\.\/experience-exhibits\.js\?v=tours-20261224"/);
-  assert.match(read('experience-entry.js'), /import\('\.\/experience\.js\?v=tours-20261224'\)/);
+  assert.match(read('experience.js'), /from "\.\/experience-exhibits\.js\?v=home-20261224"/);
+  assert.match(read('experience-entry.js'), /import\('\.\/experience\.js\?v=home-20261224'\)/);
   const studio = read('experience.html');
-  for (const [ref, tag] of [['experience.js', 'tours-20261224'], ['experience-exhibits.js', 'tours-20261224'], ['studio-photo-materials.js', 'steel-20261216'], ['experience-entry.js', 'tours-20261224']]) {
+  for (const [ref, tag] of [['experience.js', 'home-20261224'], ['experience-exhibits.js', 'home-20261224'], ['studio-photo-materials.js', 'steel-20261216'], ['experience-entry.js', 'home-20261224']]) {
     assert.ok(studio.includes(`${ref}?v=${tag}`), ref);
     assert.ok(!new RegExp(`${ref.replace('.', '\\.')}\\?v=(?!${tag})`).test(studio), `${ref}: one tag only`);
   }

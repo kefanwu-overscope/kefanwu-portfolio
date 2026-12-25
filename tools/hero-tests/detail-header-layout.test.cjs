@@ -106,7 +106,7 @@ test("project pages: the homepage's header, and the layout sheet below the model
       });
     }
     await t.test("the story's own row and controls stand on the page's column, also past its 1440px", async () => {
-      for (const [width, height] of [[2000, 1000], [1600, 900], [1486, 750], [1024, 768], [390, 844]]) for (const url of ["case-study.html?project=scanner", "project-3d.html?project=ansysCfd"]) {
+      for (const [width, height] of [[2000, 1000], [1600, 900], [1486, 750], [1024, 768], [390, 844]]) for (const url of ["case-study.html?project=scanner&story=classic", "project-3d.html?project=ansysCfd"]) {
         const { ctx, page } = await open({ width, height }, url); await page.waitForSelector(".motion-story-footer", { state: "attached" });
         const at = await page.evaluate(() => { const box = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.right]; }; return { page: box(".case-summary"), head: box(".motion-story-heading"), foot: box(".motion-story-footer"), over: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
         for (const part of ["head", "foot"]) assert.ok(at[part].every((x, i) => Math.abs(x - at.page[i]) < 0.6), `${url} ${width}: ${JSON.stringify(at)}`);

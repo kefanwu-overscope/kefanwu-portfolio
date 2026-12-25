@@ -32,111 +32,111 @@
       }
     },
     "vineRobot": {
-      "url": "models/room-current/vineRobot.b71178f06ae275a8.glb.gz",
-      "sha256": "b71178f06ae275a8d7b4968a85f6448dbc0e08461901f4e9e07a10b78afa27d1",
-      "bytes": 249710,
-      "glbBytes": 500916,
+      "url": "models/room-current/vineRobot.ea16b27563441d53.glb.gz",
+      "sha256": "ea16b27563441d53f14ca5d0b06ed080c1a8689df0066748b6ae3e6e49e35b36",
+      "bytes": 193024,
+      "glbBytes": 526880,
       "compression": "gzip",
-      "triangles": 19240,
+      "triangles": 17603,
       "bounds": {
         "min": [
-          -1.3379242420196533,
+          -1.33795166015625,
           0,
-          -0.9862948060035706
+          -0.986328125
         ],
         "max": [
-          1.3379242420196533,
-          2.8000001907348633,
-          0.9862948060035706
+          1.33795166015625,
+          2.8045654296875,
+          0.986328125
         ]
       },
       "frontYaw": 1.0022718051098825,
       "source": {
-        "manifest": "assets/studio-motion/vineRobot/manifest.b9a288a0d3a38c69.json",
-        "manifestSha256": "b9a288a0d3a38c6943fa423f0d910e44f14ed9db958cfb00c63f13f6870ddbbd",
-        "geometrySha256": "8d935fced79b9afe6bcb5c5d48628b1b3fb9ff55a409d934d46144888f28a190",
+        "manifest": "assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json",
+        "manifestSha256": "39bbfaf204eaa17bbfb8723ad6dad847161a2703d02ad564867bbedbdf917b53",
+        "geometrySha256": "682d30999d728b427c8b229b14db81c681949661606c8900669e13ba8706fe78",
         "initialMotionSha256": "ec561d3317041e44caabe1331945a76080a32c950b5c74763f9fc70d0a14cace"
       }
     },
     "javelin": {
-      "url": "models/room-current/javelin.cef61a83518bd614.glb.gz",
-      "sha256": "cef61a83518bd614d623c33d8273dc30767144ef709afd59ca6e894032561446",
-      "bytes": 377481,
-      "glbBytes": 831344,
+      "url": "models/room-current/javelin.1487c63debb3ef82.glb.gz",
+      "sha256": "1487c63debb3ef821fc333525c51cfd78ca6b8621860f32458ed4ebef33d2fe4",
+      "bytes": 264741,
+      "glbBytes": 729980,
       "compression": "gzip",
-      "triangles": 23802,
+      "triangles": 23162,
       "bounds": {
         "min": [
-          -1.399999976158142,
+          -1.400634765625,
           0,
-          -0.648527204990387
+          -0.6468505859375
         ],
         "max": [
-          1.399999976158142,
-          1.524290919303894,
-          0.648527204990387
+          1.400634765625,
+          1.5047607421875,
+          0.6468505859375
         ]
       },
       "frontYaw": 1.3258176636680326,
       "source": {
-        "manifest": "assets/studio-motion/javelin/manifest.abd6d43cbbda460e.json",
-        "manifestSha256": "abd6d43cbbda460eebaeb9b71f78841d4c9a5f3848e267d817e7b7a5e802b3f3",
-        "geometrySha256": "83439295144c31a5547a3fd9a531f040ad8d52bbe686fd2b95b28797412dc676",
-        "initialMotionSha256": "c0592ed4ddf75a8fd122df9e79afc82adb57ee467d73104e8446f5c4ca9b2700"
+        "manifest": "assets/studio-motion/javelin-20261223/manifest.458587c6f0049a17.json",
+        "manifestSha256": "458587c6f0049a1748f1e17e720562d609fc934b1bb0f0321f1ba0111bd04900",
+        "geometrySha256": "4a49d966ac0ad6aa63b0472bcaa85281093c7f91e9eb1aa5d642df264f7ef49a",
+        "initialMotionSha256": "d77850f2a898c5c1ba223cc21ebdec3d623d0082a7da75e42a32981d0cc34fee"
       }
     },
     "scanner": {
-      "url": "models/room-current/scanner.fa233fb3c1c58551.glb.gz",
-      "sha256": "fa233fb3c1c585511ace7f5e34165bf068b58d8507371ba6bc39d4b18e717ff4",
-      "bytes": 332109,
-      "glbBytes": 662076,
+      "url": "models/room-current/scanner.776d168340b5a6ba.glb.gz",
+      "sha256": "776d168340b5a6ba87aa3315b5ab7c64e20650a28fcc0c253bc0bbcabc7d592b",
+      "bytes": 271566,
+      "glbBytes": 888380,
       "compression": "gzip",
-      "triangles": 21956,
+      "triangles": 21158,
       "bounds": {
         "min": [
-          -1.399999976158142,
+          -1.44964599609375,
           0,
-          -0.632110595703125
+          -0.669921875
         ],
         "max": [
-          1.399999976158142,
-          1.9335089921951294,
-          0.632110595703125
+          1.44964599609375,
+          1.989990234375,
+          0.669921875
         ]
       },
       "frontYaw": -0.5317240057171826,
       "source": {
-        "manifest": "assets/studio-motion/scanner-color-20261024/manifest.a1cc555f640dade9.json",
-        "manifestSha256": "a1cc555f640dade9fa72cc82a2cc46d8f91d2cd60a379b4b03d1acef2785f5df",
-        "geometrySha256": "7ea7d419e6703eeba93ae167c5e194b188490e617580cc23d68c1b984aa25356",
+        "manifest": "assets/studio-motion/scanner-20261223/manifest.2e67cf2ce1a9782d.json",
+        "manifestSha256": "2e67cf2ce1a9782d5670c816f3c371f4cbcef1ca36ed785d06ae73f574460684",
+        "geometrySha256": "80b1e8629fff78df353c48121bd9121c0d0baf65ebd69d400086ed17b08d9c3a",
         "initialMotionSha256": "d77850f2a898c5c1ba223cc21ebdec3d623d0082a7da75e42a32981d0cc34fee"
       }
     },
     "brakeSim": {
-      "url": "models/room-current/brakeSim.904b7ecb3f82b278.glb.gz",
-      "sha256": "904b7ecb3f82b2789a624072a34d170e007c1739edffdf99613c76054909c586",
-      "bytes": 89567,
-      "glbBytes": 199004,
+      "url": "models/room-current/brakeSim.a7c31c4b9a101575.glb.gz",
+      "sha256": "a7c31c4b9a101575c4bff38b2b56cd0e26236e5debb3c86fa01ed67713d6a01c",
+      "bytes": 87448,
+      "glbBytes": 218120,
       "compression": "gzip",
-      "triangles": 6768,
+      "triangles": 5751,
       "bounds": {
         "min": [
-          -0.03733333200216293,
+          -0.496826171875,
           0,
-          -1.399999976158142
+          -1.511474609375
         ],
         "max": [
-          0.03733333200216293,
-          2.799999952316284,
-          1.399999976158142
+          0.496826171875,
+          2.7999267578125,
+          1.511474609375
         ]
       },
       "frontYaw": -1.2924967077927758,
       "source": {
-        "manifest": "assets/studio-motion/brake-dr-20261005/manifest.e56b939e20fccf16.json",
-        "manifestSha256": "e56b939e20fccf168bd7bd75f8d9613ac695ec08f3add2444d227c6084d8d5ea",
-        "geometrySha256": "6ffd34bf4cf3d095e6b3bef6708b21a6705016c4a642ecb413419383fbbd28a6",
-        "initialMotionSha256": "4d6015c3dc9fc41f6ac8bf53c208a68863d149d965096d1729770f4a623ee11f"
+        "manifest": "assets/studio-motion/brake-front-20261223/manifest.a03860dc35a16b10.json",
+        "manifestSha256": "a03860dc35a16b107c31e3eb4bbfa7d3d00a1d3ccbe5cfe6b57c278afdd5b7ee",
+        "geometrySha256": "a122b08be8bd87390c66a60253f47660d5ace2813e7a2bfd061aa844f93cd7b8",
+        "initialMotionSha256": "d317a97606628f568af6c472359e353b5189a758ca455ec4cd826db875e185f0"
       }
     },
     "aura": {
@@ -167,30 +167,30 @@
       }
     },
     "carbonSeat": {
-      "url": "models/room-current/carbonSeat.f07a6d92671c19e2.glb.gz",
-      "sha256": "f07a6d92671c19e2b85e3a0ce0cfdd0d391698022970e00e1709e091fb821c61",
-      "bytes": 491244,
-      "glbBytes": 680740,
+      "url": "models/room-current/carbonSeat.d229204f424e3103.glb.gz",
+      "sha256": "d229204f424e3103be31eeb7cae8cfa316f450eea91ccf0fbec58c356c0910e7",
+      "bytes": 215698,
+      "glbBytes": 486684,
       "compression": "gzip",
-      "triangles": 20430,
+      "triangles": 19384,
       "bounds": {
         "min": [
-          -1.2723844051361084,
+          -1.2686767578125,
           0,
-          -1.399999976158142
+          -1.39764404296875
         ],
         "max": [
-          1.2723844051361084,
-          2.790069103240967,
-          1.399999976158142
+          1.2686767578125,
+          2.798583984375,
+          1.39764404296875
         ]
       },
       "frontYaw": -0.5317239837032438,
       "source": {
-        "manifest": "assets/studio-motion/carbonSeat/manifest.0bf7f9454f6e0f98.json",
-        "manifestSha256": "0bf7f9454f6e0f9806ee820478ef9710fdd0de6aeb69cc06a104b5489e9ff1b5",
-        "geometrySha256": "5edf2dc15233185131452b0233a914bc74ee51b04908a389be2a143f7f113ed0",
-        "initialMotionSha256": "21756c277d8ac56b947e4a857c4ace44d353eec086485b32376764c50022ccba"
+        "manifest": "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json",
+        "manifestSha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30",
+        "geometrySha256": "72f93d952183b9e81f82b6877051309a0ab8b4fa9855e9874ed90acc52202566",
+        "initialMotionSha256": "667927dde985cefd3e0462ae7babe722b2460e5902446afc1a66211fbecf21be"
       }
     },
     "seat": {

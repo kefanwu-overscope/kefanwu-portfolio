@@ -25,73 +25,73 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": -0.5667292443623301
   },
   "vineRobot": {
-    "url": "models/room-current/vineRobot.b71178f06ae275a8.glb.gz",
-    "bytes": 249710,
-    "triangles": 19240,
+    "url": "models/room-current/vineRobot.ea16b27563441d53.glb.gz",
+    "bytes": 193024,
+    "triangles": 17603,
     "bounds": {
       "min": [
-        -1.3379242420196533,
+        -1.33795166015625,
         0,
-        -0.9862948060035706
+        -0.986328125
       ],
       "max": [
-        1.3379242420196533,
-        2.8000001907348633,
-        0.9862948060035706
+        1.33795166015625,
+        2.8045654296875,
+        0.986328125
       ]
     },
     "frontYaw": 1.0022718051098825
   },
   "javelin": {
-    "url": "models/room-current/javelin.cef61a83518bd614.glb.gz",
-    "bytes": 377481,
-    "triangles": 23802,
+    "url": "models/room-current/javelin.1487c63debb3ef82.glb.gz",
+    "bytes": 264741,
+    "triangles": 23162,
     "bounds": {
       "min": [
-        -1.399999976158142,
+        -1.400634765625,
         0,
-        -0.648527204990387
+        -0.6468505859375
       ],
       "max": [
-        1.399999976158142,
-        1.524290919303894,
-        0.648527204990387
+        1.400634765625,
+        1.5047607421875,
+        0.6468505859375
       ]
     },
     "frontYaw": 1.3258176636680326
   },
   "scanner": {
-    "url": "models/room-current/scanner.fa233fb3c1c58551.glb.gz",
-    "bytes": 332109,
-    "triangles": 21956,
+    "url": "models/room-current/scanner.776d168340b5a6ba.glb.gz",
+    "bytes": 271566,
+    "triangles": 21158,
     "bounds": {
       "min": [
-        -1.399999976158142,
+        -1.44964599609375,
         0,
-        -0.632110595703125
+        -0.669921875
       ],
       "max": [
-        1.399999976158142,
-        1.9335089921951294,
-        0.632110595703125
+        1.44964599609375,
+        1.989990234375,
+        0.669921875
       ]
     },
     "frontYaw": -0.5317240057171826
   },
   "brakeSim": {
-    "url": "models/room-current/brakeSim.904b7ecb3f82b278.glb.gz",
-    "bytes": 89567,
-    "triangles": 6768,
+    "url": "models/room-current/brakeSim.a7c31c4b9a101575.glb.gz",
+    "bytes": 87448,
+    "triangles": 5751,
     "bounds": {
       "min": [
-        -0.03733333200216293,
+        -0.496826171875,
         0,
-        -1.399999976158142
+        -1.511474609375
       ],
       "max": [
-        0.03733333200216293,
-        2.799999952316284,
-        1.399999976158142
+        0.496826171875,
+        2.7999267578125,
+        1.511474609375
       ]
     },
     "frontYaw": -1.2924967077927758
@@ -115,19 +115,19 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.8726646259971647
   },
   "carbonSeat": {
-    "url": "models/room-current/carbonSeat.f07a6d92671c19e2.glb.gz",
-    "bytes": 491244,
-    "triangles": 20430,
+    "url": "models/room-current/carbonSeat.d229204f424e3103.glb.gz",
+    "bytes": 215698,
+    "triangles": 19384,
     "bounds": {
       "min": [
-        -1.2723844051361084,
+        -1.2686767578125,
         0,
-        -1.399999976158142
+        -1.39764404296875
       ],
       "max": [
-        1.2723844051361084,
-        2.790069103240967,
-        1.399999976158142
+        1.2686767578125,
+        2.798583984375,
+        1.39764404296875
       ]
     },
     "frontYaw": -0.5317239837032438

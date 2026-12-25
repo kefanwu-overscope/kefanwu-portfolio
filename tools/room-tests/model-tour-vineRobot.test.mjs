@@ -45,8 +45,7 @@ function snapshot(t) {
     overlays: (beat.overlays || []).map((overlay) => overlayDraw(overlay, t, beat)), field: fieldAt(timeline, t) };
 }
 
-test('The engine lists the vine robot tour; nine beats; every caption on screen long enough for its words', () => {
-  assert.equal(TOUR_MODULES.vineRobot, './project-model-tour-vineRobot-20261221.js');
+test('The earlier vine robot tour (20261221; the site plays the one of 20261223): nine beats; every caption on screen long enough for its words', () => {
   assert.equal(TOUR.key, 'vineRobot');
   assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'goal', 'requirements', 'build', 'test', 'fea', 'outlet', 'bodies', 'status']);
   assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Goal', 'Requirements', 'Build', 'Iteration', 'Analysis', 'Decisions', 'Validation', 'Status']);
@@ -321,7 +320,7 @@ test('The analysis: the saved study\'s field on the reinforcement, its legend an
   assert.equal(fea.leader, null, 'no leader on the field (its stress peak on the bottom plate sits on the fixed edges)');
 });
 
-test('The cover framing and the nine marks: case-study.js lists the tour with this footprint, steps and subject', async () => {
+test('The cover framing: case-study.js keeps this footprint for the vine robot', async () => {
   const source = await read('case-study.js');
   const table = source.slice(source.indexOf('  const TOUR_PROJECTS = {'), source.indexOf('  const tourKey = '));
   const fit = source.slice(source.indexOf('  function tourHomeFit('), source.indexOf('  function layoutTour()'));
@@ -329,7 +328,6 @@ test('The cover framing and the nine marks: case-study.js lists the tour with th
   vm.runInContext(`${table}\n${fit}\nglobalThis.projects = TOUR_PROJECTS; globalThis.fit = tourHomeFit;`, context);
   const entry = context.projects.vineRobot;
   assert.deepEqual({ ...entry.footprint }, { ...TOUR.footprint });
-  assert.deepEqual([entry.id, entry.steps, entry.subject], [TOUR.id, TOUR.beats.length, TOUR.subject]);
   for (const [width, height] of [[320, 250], [390, 280], [768, 420], [1425, 511]]) assert.deepEqual({ ...context.fit(width, height, entry.footprint) }, homeFit(width, height, TOUR.footprint));
   const css = await read('project-model-tour-20261221.css');
   // navigator-20261215: the nine numbered marks (one row of nine from 396 px, two rows of five and 88 px under it) became

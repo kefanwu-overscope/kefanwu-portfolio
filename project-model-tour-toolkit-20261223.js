@@ -168,7 +168,7 @@ function strings(beat) {
       for (const name of ['x', 'y']) { note(overlay.kind, name, item[name]?.label); for (const [value, label] of Object.entries(item[name]?.names || item[name]?.ticks?.names || {})) note(overlay.kind, `${name}:${value}`, label); }
       for (const [k, limit] of list(item.limits).entries()) note(overlay.kind, `limit${k}`, limit.label);
       for (const [k, tag] of list(item.tags).entries()) note(overlay.kind, `tag${k}`, tag);
-      note(overlay.kind, 'pick', item.pick?.label); note(overlay.kind, 'band', item.band?.label);
+      note(overlay.kind, 'hollow', item.hollow?.label); note(overlay.kind, 'pick', item.pick?.label); note(overlay.kind, 'band', item.band?.label);
     }
     note(overlay.kind, 'say', overlay.say);
   }
@@ -415,13 +415,14 @@ function director(context) {
         if (shape.fan) { const [c, ...arc] = shape.fan; for (const p of arc) for (const u of [0.25, 0.5, 0.75]) inked.push([mix(c[0], p[0], u), mix(c[1], p[1], u)]); }
       });
     });
-    const taken = standing(beat, narrow), leader = context.leaderAt(beat, camera, pose);
+    const taken = standing(beat, narrow), leader = context.leaderAt(beat, camera, pose), before = new Map();
     if (leader) { along(leader); const [x, y] = leader[leader.length - 1]; taken.push({ x0: x - 7, x1: x + 7, y0: y - 7, y1: y + 7 }); }
     uses[beat.index].forEach((overlayItem, k) => {
       if (overlayItem.kind !== 'mark') return;
       itemsOf(overlayItem, narrow).forEach((item, j) => {
         const shape = shapes.get(`${k}:${j}`);
         if (!item.label || !shape) return;
+        if (item.again && before.has(words(item.label))) { sides.set(`${k}:${j}`, before.get(words(item.label))); return; } // (the same mark once more, later in the beat: its name where it stood)
         const node = markNodes(`${beat.index}:${k}:${j}`).label;
         show(node, true); letter(node, words(item.label)); // (shown to be measured; the painting after this hides what is not on)
         const w = textWidth(node), first = item.side ? { right: [1, 0], left: [-1, 0], above: [0, -1], below: [0, 1] }[item.side] : shape.out;
@@ -430,7 +431,7 @@ function director(context) {
           8 * inked.reduce((sum, [x, y]) => sum + (x > box.x0 - 3 && x < box.x1 + 3 && y > box.y0 - 2 && y < box.y1 + 2 ? 1 : 0), 0);
         let best = null;
         for (const out of turns) { const box = labelBox(shape.anchor, out, w, limits), cost = clash(box); if (!best || cost < best.cost - 0.5) best = { out, box, cost }; if (!cost) break; } // (its own side first, then the nearest that is free)
-        taken.push(best.box); sides.set(`${k}:${j}`, best.out);
+        taken.push(best.box); sides.set(`${k}:${j}`, best.out); before.set(words(item.label), best.out);
       });
     });
     chosen.set(key, sides);
@@ -708,12 +709,17 @@ function director(context) {
       const [vx, vy] = item.points[pick.point], x = px(vx), y = py(vy);
       path('guides', picked > 0 ? `M${x.toFixed(1)} ${(y + 9).toFixed(1)}V${mix(y + 9, box.y + box.h, picked).toFixed(1)}M${(x - 9).toFixed(1)} ${y.toFixed(1)}H${mix(x - 9, box.x, picked).toFixed(1)}` : '', 'tour-plot-axis', picked);
     }
-    item.points.forEach(([vx, vy], i) => {
+    item.points.forEach(([vx, vy, big = 1], i) => { // (big: a point's size against the others, for two that share a place)
       const u = smooth((run - i) / 2), x = px(vx), y = py(vy), open = hollow.has(i) ? empty : 0;
-      circle(`ring-${i}`, x, y, 4.4 * u, 'fill:#fff;stroke:#0072bd;stroke-width:1.6px', u > 0 ? 1 : 0);
-      circle(`dot-${i}`, x, y, 4.4 * u * (1 - open), 'fill:#0072bd;stroke:none', u > 0 ? 1 : 0);
+      circle(`ring-${i}`, x, y, 4.4 * big * u, 'fill:#fff;stroke:#0072bd;stroke-width:1.6px', u > 0 ? 1 : 0);
+      circle(`dot-${i}`, x, y, 4.4 * big * u * (1 - open), 'fill:#0072bd;stroke:none', u > 0 ? 1 : 0);
       dots.push({ x, y, shown: u, open });
     });
+    // (hollow.label: what a hollow point means, beside a small one at the right end of the first row, there as the points turn hollow)
+    if (item.hollow?.label) {
+      const made = text('hollow-label', words(item.hollow.label), box.x + box.w, row, 'end', 'tour-plot-tick', empty); made.style.fill = INK.ink;
+      circle('hollow-key', box.x + box.w - textWidth(made) - 8, row - 4, 3.6, 'fill:#fff;stroke:#0072bd;stroke-width:1.6px', empty);
+    }
     if (pick) {
       const { x, y } = dots[pick.point];
       circle('pick', x, y, mix(4.4, 9, picked), 'fill:none;stroke:#111316;stroke-width:1.4px', picked);

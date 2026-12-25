@@ -24,7 +24,7 @@ let chromium = null;
 try { ({ chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright")); } catch (e) { /* skipped below */ }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const TOURS = { steering: "case-study.html?project=steering", vineRobot: "project-3d.html?project=vineRobot" };
-const EVIDENCE = { steering: ["ripple Calculated", "fea FEA", "stress FEA", "fatigue Estimate"], vineRobot: ["result Completed experiment", "test Tested, then simulated", "outlet Built + used"] };
+const EVIDENCE = { steering: ["ripple Calculated", "fea FEA", "stress FEA", "fatigue Estimate"], vineRobot: ["result Completed experiment", "vessel Tested, then simulated", "converters Built + used"] };
 
 function startServer() {
   const server = http.createServer((req, res) => {
@@ -114,7 +114,7 @@ test("the tours on phones", { skip: chromium ? false : "Playwright is not availa
         }
         assert.deepEqual(said, EVIDENCE[tour], "the kind of evidence");
         assert.equal(heights.size, 1, `${tour} ${width}x${height}: the stage keeps its height (${[...heights]})`);
-        assert.ok(leaders >= 5, `${leaders} leaders were measured`);
+        assert.ok(leaders >= (tour === "vineRobot" ? 2 : 5), `${leaders} leaders were measured`);
         const spare = -Math.max(...lasts);
         assert.ok(spare >= 10 && spare <= 14, `${tour} ${width}: the box holds the longest caption and ${spare} px more`);
         assert.deepEqual(errors, []);
@@ -134,7 +134,7 @@ test("the tours on phones", { skip: chromium ? false : "Playwright is not availa
         assert.ok(b.name.right <= b.previous.left + 0.5 && Math.abs(b.previous.right - b.next.left) < 0.5, `${at}: the name, then both arrows together`);
         for (const one of [b.play, b.previous, b.next].filter(Boolean)) near(one.top, b.name.top, "one row", 0.5);
         const chapters = Object.keys(b).filter((name) => /chapter/.test(name));
-        assert.equal(chapters.length, tour === "steering" ? 2 : 0);
+        assert.equal(chapters.length, 2);
         if (chapters.length) { near(b["chapter 1"].words.left, 20, "the first chapter's name on the margin"); assert.ok(b["chapter 2"].words.left - b["chapter 1"].words.right < 40 && b["chapter 2"].left >= b["chapter 1"].right, `${at}: the second beside it`); }
         assert.deepEqual(errors, []);
         await ctx.close();

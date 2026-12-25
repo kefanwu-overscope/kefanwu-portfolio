@@ -1,0 +1,1341 @@
+{
+  "key": "carbonSeat",
+  "package": {
+    "branch": "carbonSeat-tour2",
+    "commit": "b06d05274bdeb634b31d565094fef3072f7fe5ab",
+    "manifest": "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json",
+    "storedMotion": false,
+    "sha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/carbon-seat-20261223/carbonSeat-wide-480.webp?v=698f403105a8"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/carbon-seat-20261223/carbonSeat-wide-960.webp?v=989157482d69"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/carbon-seat-20261223/carbonSeat-wide-1200.webp?v=073d2342f7e2"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/carbon-seat-20261223/carbonSeat-wide-1800.webp?v=87473cda5c4e"
+      }
+    ],
+    "of": "already in the commit",
+    "ink": [
+      0.3328,
+      0.1803,
+      0.6672,
+      0.8197
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        5.537104606628418,
+        6.2204499244689915,
+        9.496232032775882
+      ],
+      "target": [
+        -0.03768730163574219,
+        1.4261293411254883,
+        0.01908397674560569
+      ],
+      "up": [
+        -0.20265238652933804,
+        0.9166490062782604,
+        -0.3445092299533372
+      ],
+      "zoom": 1,
+      "frameWidth": 8.733560940196403,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/carbon-seat-20261223/geometry.72f93d952183b9e8.bin.gz": "16854bbe1ba7",
+      "assets/studio-motion/carbon-seat-20261223/initial-motion.667927dde985cefd.bin.gz": "1d7f45c41b56",
+      "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json": "40f1c2c8f032",
+      "studio-finishes-20261223.js": "edceb12ee3d1",
+      "studio-finishes-carbon-20261223.js": "86a5ff4f3aa7",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "13567af037bc",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30",
+    "placed": []
+  },
+  "frames": {
+    "entry": {
+      "mode": "layup",
+      "label": "Carbon layup",
+      "width": 640,
+      "height": 427,
+      "poster": "assets/exploded/home-models-20261224/sd/carbonSeat/000.webp?v=f2dc33378cd9",
+      "frames": [
+        "assets/exploded/home-models-20261224/sd/carbonSeat/000.webp?v=f2dc33378cd9",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/001.webp?v=f2dc33378cd9",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/002.webp?v=f2dc33378cd9",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/003.webp?v=5ab3dcba3e71",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/004.webp?v=939cd850f413",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/005.webp?v=1761c1afbeb0",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/006.webp?v=55a2464f6bdc",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/007.webp?v=fd1577dabf88",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/008.webp?v=718c416202f0",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/009.webp?v=940e0ea38960",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/010.webp?v=a91d70af1f89",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/011.webp?v=b1d0e4f85eb7",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/012.webp?v=c814a2fde141",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/013.webp?v=ced399609e20",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/014.webp?v=be1d8e6a9936",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/015.webp?v=4c3a0e83b0e6",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/016.webp?v=91108a972227",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/017.webp?v=42f41ec12412",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/018.webp?v=509c8a1f123c",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/019.webp?v=e8f62f39ca7d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/020.webp?v=8a01cd7485aa",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/021.webp?v=dc484d907933",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/022.webp?v=33981b590c72",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/023.webp?v=c9a8d07a7f1d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/024.webp?v=488b83f1e7c7",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/025.webp?v=c8d09c1fa151",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/026.webp?v=1d201e44aa4e",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/027.webp?v=b6018ddb127f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/028.webp?v=3d93c9f2d195",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/029.webp?v=8668fa75a7d3",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/030.webp?v=475a6b9cbd5d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/031.webp?v=3009fb3d0357",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/032.webp?v=732a395bfcfb",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/033.webp?v=bce5fedc08ee",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/034.webp?v=aa84d95e2d8f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/035.webp?v=aa84d95e2d8f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/036.webp?v=aa84d95e2d8f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/037.webp?v=aa84d95e2d8f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/038.webp?v=aa84d95e2d8f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/039.webp?v=4ff648f5845d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/040.webp?v=b00cb7a4e36c",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/041.webp?v=655e26a3b467",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/042.webp?v=23a31f1a0aad",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/043.webp?v=d12baf2a91e9",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/044.webp?v=0d5a1370e30e",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/045.webp?v=8152ae983ef0",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/046.webp?v=4340ff7811f3",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/047.webp?v=254c6fdcc9b5",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/048.webp?v=e3af36e6d52d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/049.webp?v=11bf21eb8950",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/050.webp?v=6ef6eec6526c",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/051.webp?v=4637e7c18530",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/052.webp?v=65c5680e9d65",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/053.webp?v=769aee770839",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/054.webp?v=dfaee89597a7",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/055.webp?v=7d68dc7d57d7",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/056.webp?v=e31d558002fc",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/057.webp?v=5833ee540a94",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/058.webp?v=4c97ce0499b8",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/059.webp?v=8f5d068d5943",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/060.webp?v=fa226bf7be3c",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/061.webp?v=03cf18a91716",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/062.webp?v=3dfcb05c5de8",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/063.webp?v=b01217b35b83",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/064.webp?v=0179b1cffb44",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/065.webp?v=1896b6bcc35d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/066.webp?v=b0ce26efd3c8",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/067.webp?v=b3479b66b7a7",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/068.webp?v=392000e31227",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/069.webp?v=97ac10260e4a",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/070.webp?v=86f0cb185c3f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/071.webp?v=9ac5cd7d201f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/072.webp?v=8361c261ad8c",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/073.webp?v=c7599b7fef35",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/074.webp?v=f81f368757b8",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/075.webp?v=4f997f48cc04",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/076.webp?v=5b6ce0870a6f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/077.webp?v=7a51ccbd7b09",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/078.webp?v=6f8e9901dc28",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/079.webp?v=5fa344d12566",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/080.webp?v=6f980048fe4e",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/081.webp?v=821e7c813853",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/082.webp?v=be909d870caa",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/083.webp?v=db6aa6d50a8c",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/084.webp?v=2128f59f96cb",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/085.webp?v=aaf537472c7f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/086.webp?v=e54ecf43c043",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/087.webp?v=a29a4a18d745",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/088.webp?v=7c6a534827b2",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/089.webp?v=5ad3a7623d76",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/090.webp?v=6f0e4d48ddb1",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/091.webp?v=92f9be19eb9d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/092.webp?v=f4d1dd988be7",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/093.webp?v=d7a9409d697f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/094.webp?v=06000aa0f3e8",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/095.webp?v=23ee36958fb2",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/096.webp?v=f786133f5224",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/097.webp?v=ae6560aed1d1",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/098.webp?v=ed59230d34f5",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/099.webp?v=93b12fb00713",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/100.webp?v=0821ae9db8db",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/101.webp?v=22f39b278561",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/102.webp?v=e262ba09ab1d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/103.webp?v=4c4648566b65",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/104.webp?v=3e8f563404f2",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/105.webp?v=81ad76309596",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/106.webp?v=f4fedd51fea7",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/107.webp?v=c974a762747f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/108.webp?v=0f5289970dd2",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/109.webp?v=24a32dcc1b38",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/110.webp?v=367172e4941b",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/111.webp?v=9858234de5c4",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/112.webp?v=5979e9084bbe",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/113.webp?v=9fa9fa38edcc",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/114.webp?v=b8d4b23d1b14",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/115.webp?v=335a3ff1be3c",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/116.webp?v=6d99dac9a8b8",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/117.webp?v=70c0d35f789d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/118.webp?v=4cb1ac164264",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/119.webp?v=79d67b6b450b",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/120.webp?v=307a8c23e1da",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/121.webp?v=dda285824572",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/122.webp?v=be4ba9dadeab",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/123.webp?v=eec772bcd052",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/124.webp?v=d83bb80690f9",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/125.webp?v=6f393d16d2f0",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/126.webp?v=b5681a976314",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/127.webp?v=68abdba1c350",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/128.webp?v=aff7d75ee0ba",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/129.webp?v=a0624c02110d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/130.webp?v=1c812232e9b2",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/131.webp?v=82a62ec87c74",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/132.webp?v=663a71939a59",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/133.webp?v=b80f859a7b4a",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/134.webp?v=acd8187e430d",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/135.webp?v=cb1eb9a825db",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/136.webp?v=87450d8722e0",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/137.webp?v=265abf702baf",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/138.webp?v=9c55db2e8ec9",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/139.webp?v=54825d268438",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/140.webp?v=65739565e679",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/141.webp?v=23d0f8d678cb",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/142.webp?v=29c7cbb29f79",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/143.webp?v=a8eb52ba9d7f",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/144.webp?v=f0a67e53b70b",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/145.webp?v=b27cb220a1c0",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/146.webp?v=f2dc33378cd9",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/147.webp?v=f2dc33378cd9",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/148.webp?v=f2dc33378cd9",
+        "assets/exploded/home-models-20261224/sd/carbonSeat/149.webp?v=f2dc33378cd9"
+      ],
+      "provenance": "assets/exploded/home-models-20261224/sd/carbonSeat/provenance.json",
+      "bytes": 748890,
+      "chunks": [
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/000.bin?v=94196fba5f0c",
+          "bytes": 18592,
+          "frames": [
+            {
+              "index": 0,
+              "offset": 0,
+              "length": 4634
+            },
+            {
+              "index": 1,
+              "offset": 4634,
+              "length": 4634
+            },
+            {
+              "index": 2,
+              "offset": 9268,
+              "length": 4634
+            },
+            {
+              "index": 3,
+              "offset": 13902,
+              "length": 4690
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/001.bin?v=99241ff1e29c",
+          "bytes": 77992,
+          "frames": [
+            {
+              "index": 4,
+              "offset": 0,
+              "length": 4622
+            },
+            {
+              "index": 5,
+              "offset": 4622,
+              "length": 4518
+            },
+            {
+              "index": 6,
+              "offset": 9140,
+              "length": 4418
+            },
+            {
+              "index": 7,
+              "offset": 13558,
+              "length": 4394
+            },
+            {
+              "index": 8,
+              "offset": 17952,
+              "length": 4490
+            },
+            {
+              "index": 9,
+              "offset": 22442,
+              "length": 4530
+            },
+            {
+              "index": 10,
+              "offset": 26972,
+              "length": 4666
+            },
+            {
+              "index": 11,
+              "offset": 31638,
+              "length": 4790
+            },
+            {
+              "index": 12,
+              "offset": 36428,
+              "length": 4932
+            },
+            {
+              "index": 13,
+              "offset": 41360,
+              "length": 5046
+            },
+            {
+              "index": 14,
+              "offset": 46406,
+              "length": 5084
+            },
+            {
+              "index": 15,
+              "offset": 51490,
+              "length": 5236
+            },
+            {
+              "index": 16,
+              "offset": 56726,
+              "length": 5242
+            },
+            {
+              "index": 17,
+              "offset": 61968,
+              "length": 5274
+            },
+            {
+              "index": 18,
+              "offset": 67242,
+              "length": 5376
+            },
+            {
+              "index": 19,
+              "offset": 72618,
+              "length": 5374
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/002.bin?v=4e768c405753",
+          "bytes": 83494,
+          "frames": [
+            {
+              "index": 20,
+              "offset": 0,
+              "length": 5496
+            },
+            {
+              "index": 21,
+              "offset": 5496,
+              "length": 5578
+            },
+            {
+              "index": 22,
+              "offset": 11074,
+              "length": 5640
+            },
+            {
+              "index": 23,
+              "offset": 16714,
+              "length": 5686
+            },
+            {
+              "index": 24,
+              "offset": 22400,
+              "length": 5474
+            },
+            {
+              "index": 25,
+              "offset": 27874,
+              "length": 5406
+            },
+            {
+              "index": 26,
+              "offset": 33280,
+              "length": 5426
+            },
+            {
+              "index": 27,
+              "offset": 38706,
+              "length": 5382
+            },
+            {
+              "index": 28,
+              "offset": 44088,
+              "length": 5330
+            },
+            {
+              "index": 29,
+              "offset": 49418,
+              "length": 5208
+            },
+            {
+              "index": 30,
+              "offset": 54626,
+              "length": 5188
+            },
+            {
+              "index": 31,
+              "offset": 59814,
+              "length": 4948
+            },
+            {
+              "index": 32,
+              "offset": 64762,
+              "length": 4788
+            },
+            {
+              "index": 33,
+              "offset": 69550,
+              "length": 4700
+            },
+            {
+              "index": 34,
+              "offset": 74250,
+              "length": 4622
+            },
+            {
+              "index": 35,
+              "offset": 78872,
+              "length": 4622
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/003.bin?v=733a2ef899f7",
+          "bytes": 80878,
+          "frames": [
+            {
+              "index": 36,
+              "offset": 0,
+              "length": 4622
+            },
+            {
+              "index": 37,
+              "offset": 4622,
+              "length": 4622
+            },
+            {
+              "index": 38,
+              "offset": 9244,
+              "length": 4622
+            },
+            {
+              "index": 39,
+              "offset": 13866,
+              "length": 4772
+            },
+            {
+              "index": 40,
+              "offset": 18638,
+              "length": 5222
+            },
+            {
+              "index": 41,
+              "offset": 23860,
+              "length": 5554
+            },
+            {
+              "index": 42,
+              "offset": 29414,
+              "length": 5320
+            },
+            {
+              "index": 43,
+              "offset": 34734,
+              "length": 5228
+            },
+            {
+              "index": 44,
+              "offset": 39962,
+              "length": 5080
+            },
+            {
+              "index": 45,
+              "offset": 45042,
+              "length": 4850
+            },
+            {
+              "index": 46,
+              "offset": 49892,
+              "length": 5068
+            },
+            {
+              "index": 47,
+              "offset": 54960,
+              "length": 5262
+            },
+            {
+              "index": 48,
+              "offset": 60222,
+              "length": 5382
+            },
+            {
+              "index": 49,
+              "offset": 65604,
+              "length": 5230
+            },
+            {
+              "index": 50,
+              "offset": 70834,
+              "length": 5108
+            },
+            {
+              "index": 51,
+              "offset": 75942,
+              "length": 4936
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/004.bin?v=2dd14f80634f",
+          "bytes": 79564,
+          "frames": [
+            {
+              "index": 52,
+              "offset": 0,
+              "length": 4652
+            },
+            {
+              "index": 53,
+              "offset": 4652,
+              "length": 4552
+            },
+            {
+              "index": 54,
+              "offset": 9204,
+              "length": 4562
+            },
+            {
+              "index": 55,
+              "offset": 13766,
+              "length": 4558
+            },
+            {
+              "index": 56,
+              "offset": 18324,
+              "length": 4770
+            },
+            {
+              "index": 57,
+              "offset": 23094,
+              "length": 5226
+            },
+            {
+              "index": 58,
+              "offset": 28320,
+              "length": 5360
+            },
+            {
+              "index": 59,
+              "offset": 33680,
+              "length": 5266
+            },
+            {
+              "index": 60,
+              "offset": 38946,
+              "length": 5056
+            },
+            {
+              "index": 61,
+              "offset": 44002,
+              "length": 4894
+            },
+            {
+              "index": 62,
+              "offset": 48896,
+              "length": 5176
+            },
+            {
+              "index": 63,
+              "offset": 54072,
+              "length": 5346
+            },
+            {
+              "index": 64,
+              "offset": 59418,
+              "length": 5262
+            },
+            {
+              "index": 65,
+              "offset": 64680,
+              "length": 5168
+            },
+            {
+              "index": 66,
+              "offset": 69848,
+              "length": 4924
+            },
+            {
+              "index": 67,
+              "offset": 74772,
+              "length": 4792
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/005.bin?v=55b1395c8096",
+          "bytes": 80474,
+          "frames": [
+            {
+              "index": 68,
+              "offset": 0,
+              "length": 4680
+            },
+            {
+              "index": 69,
+              "offset": 4680,
+              "length": 4696
+            },
+            {
+              "index": 70,
+              "offset": 9376,
+              "length": 4948
+            },
+            {
+              "index": 71,
+              "offset": 14324,
+              "length": 5336
+            },
+            {
+              "index": 72,
+              "offset": 19660,
+              "length": 5270
+            },
+            {
+              "index": 73,
+              "offset": 24930,
+              "length": 5174
+            },
+            {
+              "index": 74,
+              "offset": 30104,
+              "length": 5000
+            },
+            {
+              "index": 75,
+              "offset": 35104,
+              "length": 5188
+            },
+            {
+              "index": 76,
+              "offset": 40292,
+              "length": 5316
+            },
+            {
+              "index": 77,
+              "offset": 45608,
+              "length": 5272
+            },
+            {
+              "index": 78,
+              "offset": 50880,
+              "length": 5054
+            },
+            {
+              "index": 79,
+              "offset": 55934,
+              "length": 4888
+            },
+            {
+              "index": 80,
+              "offset": 60822,
+              "length": 4770
+            },
+            {
+              "index": 81,
+              "offset": 65592,
+              "length": 4618
+            },
+            {
+              "index": 82,
+              "offset": 70210,
+              "length": 4954
+            },
+            {
+              "index": 83,
+              "offset": 75164,
+              "length": 5310
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/006.bin?v=c6113d7073f8",
+          "bytes": 80916,
+          "frames": [
+            {
+              "index": 84,
+              "offset": 0,
+              "length": 5182
+            },
+            {
+              "index": 85,
+              "offset": 5182,
+              "length": 5050
+            },
+            {
+              "index": 86,
+              "offset": 10232,
+              "length": 5220
+            },
+            {
+              "index": 87,
+              "offset": 15452,
+              "length": 5276
+            },
+            {
+              "index": 88,
+              "offset": 20728,
+              "length": 5152
+            },
+            {
+              "index": 89,
+              "offset": 25880,
+              "length": 4990
+            },
+            {
+              "index": 90,
+              "offset": 30870,
+              "length": 4724
+            },
+            {
+              "index": 91,
+              "offset": 35594,
+              "length": 4580
+            },
+            {
+              "index": 92,
+              "offset": 40174,
+              "length": 4974
+            },
+            {
+              "index": 93,
+              "offset": 45148,
+              "length": 5280
+            },
+            {
+              "index": 94,
+              "offset": 50428,
+              "length": 5144
+            },
+            {
+              "index": 95,
+              "offset": 55572,
+              "length": 5014
+            },
+            {
+              "index": 96,
+              "offset": 60586,
+              "length": 5212
+            },
+            {
+              "index": 97,
+              "offset": 65798,
+              "length": 5242
+            },
+            {
+              "index": 98,
+              "offset": 71040,
+              "length": 5022
+            },
+            {
+              "index": 99,
+              "offset": 76062,
+              "length": 4854
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/007.bin?v=53d48a3e3267",
+          "bytes": 80348,
+          "frames": [
+            {
+              "index": 100,
+              "offset": 0,
+              "length": 4774
+            },
+            {
+              "index": 101,
+              "offset": 4774,
+              "length": 5070
+            },
+            {
+              "index": 102,
+              "offset": 9844,
+              "length": 5274
+            },
+            {
+              "index": 103,
+              "offset": 15118,
+              "length": 5118
+            },
+            {
+              "index": 104,
+              "offset": 20236,
+              "length": 5210
+            },
+            {
+              "index": 105,
+              "offset": 25446,
+              "length": 5186
+            },
+            {
+              "index": 106,
+              "offset": 30632,
+              "length": 5068
+            },
+            {
+              "index": 107,
+              "offset": 35700,
+              "length": 4850
+            },
+            {
+              "index": 108,
+              "offset": 40550,
+              "length": 4700
+            },
+            {
+              "index": 109,
+              "offset": 45250,
+              "length": 4988
+            },
+            {
+              "index": 110,
+              "offset": 50238,
+              "length": 5196
+            },
+            {
+              "index": 111,
+              "offset": 55434,
+              "length": 4980
+            },
+            {
+              "index": 112,
+              "offset": 60414,
+              "length": 5094
+            },
+            {
+              "index": 113,
+              "offset": 65508,
+              "length": 5192
+            },
+            {
+              "index": 114,
+              "offset": 70700,
+              "length": 4934
+            },
+            {
+              "index": 115,
+              "offset": 75634,
+              "length": 4714
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/008.bin?v=55d5c1b71c7b",
+          "bytes": 79482,
+          "frames": [
+            {
+              "index": 116,
+              "offset": 0,
+              "length": 4994
+            },
+            {
+              "index": 117,
+              "offset": 4994,
+              "length": 5166
+            },
+            {
+              "index": 118,
+              "offset": 10160,
+              "length": 4852
+            },
+            {
+              "index": 119,
+              "offset": 15012,
+              "length": 5000
+            },
+            {
+              "index": 120,
+              "offset": 20012,
+              "length": 5070
+            },
+            {
+              "index": 121,
+              "offset": 25082,
+              "length": 4900
+            },
+            {
+              "index": 122,
+              "offset": 29982,
+              "length": 4814
+            },
+            {
+              "index": 123,
+              "offset": 34796,
+              "length": 5040
+            },
+            {
+              "index": 124,
+              "offset": 39836,
+              "length": 4970
+            },
+            {
+              "index": 125,
+              "offset": 44806,
+              "length": 4718
+            },
+            {
+              "index": 126,
+              "offset": 49524,
+              "length": 4896
+            },
+            {
+              "index": 127,
+              "offset": 54420,
+              "length": 4974
+            },
+            {
+              "index": 128,
+              "offset": 59394,
+              "length": 4838
+            },
+            {
+              "index": 129,
+              "offset": 64232,
+              "length": 4834
+            },
+            {
+              "index": 130,
+              "offset": 69066,
+              "length": 4988
+            },
+            {
+              "index": 131,
+              "offset": 74054,
+              "length": 5428
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/009.bin?v=dd77c7a3d899",
+          "bytes": 77882,
+          "frames": [
+            {
+              "index": 132,
+              "offset": 0,
+              "length": 5686
+            },
+            {
+              "index": 133,
+              "offset": 5686,
+              "length": 5620
+            },
+            {
+              "index": 134,
+              "offset": 11306,
+              "length": 5478
+            },
+            {
+              "index": 135,
+              "offset": 16784,
+              "length": 5306
+            },
+            {
+              "index": 136,
+              "offset": 22090,
+              "length": 5182
+            },
+            {
+              "index": 137,
+              "offset": 27272,
+              "length": 5052
+            },
+            {
+              "index": 138,
+              "offset": 32324,
+              "length": 4766
+            },
+            {
+              "index": 139,
+              "offset": 37090,
+              "length": 4538
+            },
+            {
+              "index": 140,
+              "offset": 41628,
+              "length": 4484
+            },
+            {
+              "index": 141,
+              "offset": 46112,
+              "length": 4418
+            },
+            {
+              "index": 142,
+              "offset": 50530,
+              "length": 4352
+            },
+            {
+              "index": 143,
+              "offset": 54882,
+              "length": 4460
+            },
+            {
+              "index": 144,
+              "offset": 59342,
+              "length": 4600
+            },
+            {
+              "index": 145,
+              "offset": 63942,
+              "length": 4672
+            },
+            {
+              "index": 146,
+              "offset": 68614,
+              "length": 4634
+            },
+            {
+              "index": 147,
+              "offset": 73248,
+              "length": 4634
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/010.bin?v=05e09d40a2e3",
+          "bytes": 9268,
+          "frames": [
+            {
+              "index": 148,
+              "offset": 0,
+              "length": 4634
+            },
+            {
+              "index": 149,
+              "offset": 4634,
+              "length": 4634
+            }
+          ]
+        }
+      ],
+      "chunkVersion": 1,
+      "chunkBytes": 748890,
+      "fps": 60
+    },
+    "what": "The finished shell opens at its outermost ply and is built up again on it: plies one after the other, with a small reinforcement patch over the seat pan after every second one, until the shell is whole.",
+    "motionSha256": "9e69833abe0065bd0160789ae99e041afd4a45312ea7aa64729cee9985db213c",
+    "union": [
+      0.3047,
+      0.1569,
+      0.6687,
+      0.8244
+    ],
+    "zero": "the cover, byte for byte",
+    "motion": {
+      "largestChange": 2.573,
+      "atFrame": 83,
+      "first": 0,
+      "last": 0,
+      "jumps": []
+    },
+    "windows": {
+      "wide": {
+        "published": {
+          "zoom": 1.16,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": {
+          "zoom": 1.24,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "largestThatFits": {
+          "zoom": 1.26,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "gapWithPublished": 0.0681,
+        "gap": 0.0497,
+        "size": {
+          "publishedCover": 0.437,
+          "newCover": 0.468,
+          "newWholePass": 0.499
+        }
+      },
+      "phone": {
+        "published": {
+          "zoom": 2.11,
+          "cx": 0.484,
+          "cy": 0.5
+        },
+        "chosen": {
+          "zoom": 2.05,
+          "cx": 0.484,
+          "cy": 0.479
+        },
+        "largestThatFits": {
+          "zoom": 2.04,
+          "cx": 0.487,
+          "cy": 0.491
+        },
+        "gapWithPublished": 0.017,
+        "gap": 0.0276,
+        "size": {
+          "publishedCover": 0.795,
+          "newCover": 0.774,
+          "newWholePass": 0.825
+        }
+      }
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        5.537104606628418,
+        6.2204499244689915,
+        9.496232032775882
+      ],
+      "target": [
+        -0.03768730163574219,
+        1.4261293411254883,
+        0.01908397674560569
+      ],
+      "up": [
+        -0.20265238652933804,
+        0.9166490062782604,
+        -0.3445092299533372
+      ],
+      "zoom": 1,
+      "frameWidth": 8.733560940196403,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/carbon-seat-20261223/geometry.72f93d952183b9e8.bin.gz": "16854bbe1ba7",
+      "assets/studio-motion/carbon-seat-20261223/initial-motion.667927dde985cefd.bin.gz": "1d7f45c41b56",
+      "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json": "40f1c2c8f032",
+      "studio-finishes-20261223.js": "edceb12ee3d1",
+      "studio-finishes-carbon-20261223.js": "86a5ff4f3aa7",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "13567af037bc",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30",
+    "placed": [
+      "assets/exploded/home-models-20261224/sd/carbonSeat/",
+      "assets/exploded/home-models-20261224/sd/chunks/carbonSeat/"
+    ]
+  },
+  "lines": {
+    "row": [
+      "08b334949d25",
+      "ddafad45c256",
+      0.332,
+      0.668,
+      0.375,
+      0.626,
+      "assets/editorial/lines-20261224/"
+    ],
+    "fit": {
+      "linePixels": 5265,
+      "meanDistanceToCoverEdgePx": 0.128,
+      "medianDistanceToCoverEdgePx": 0,
+      "p90DistanceToCoverEdgePx": 0,
+      "shareWithin1PxOfCoverEdge": 0.9764,
+      "shareWithin2PxOfCoverEdge": 0.9854,
+      "silhouetteLinePixels": 3583,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.594,
+      "maskIoUWithCoverNonWhite": 0.9937,
+      "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
+    },
+    "bytes": [
+      8768,
+      3858
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        5.537104606628418,
+        6.2204499244689915,
+        9.496232032775882
+      ],
+      "target": [
+        -0.03768730163574219,
+        1.4261293411254883,
+        0.01908397674560569
+      ],
+      "up": [
+        -0.20265238652933804,
+        0.9166490062782604,
+        -0.3445092299533372
+      ],
+      "zoom": 1,
+      "frameWidth": 8.733560940196403,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/carbon-seat-20261223/geometry.72f93d952183b9e8.bin.gz": "16854bbe1ba7",
+      "assets/studio-motion/carbon-seat-20261223/initial-motion.667927dde985cefd.bin.gz": "1d7f45c41b56",
+      "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json": "40f1c2c8f032",
+      "studio-finishes-20261223.js": "edceb12ee3d1",
+      "studio-finishes-carbon-20261223.js": "86a5ff4f3aa7",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "13567af037bc",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30",
+    "placed": [
+      "assets/editorial/lines-20261224/carbonSeat.webp",
+      "assets/editorial/lines-20261224/carbonSeat-600.webp"
+    ]
+  },
+  "exhibit": {
+    "entry": {
+      "url": "models/room-current/carbonSeat.d229204f424e3103.glb.gz",
+      "sha256": "d229204f424e3103be31eeb7cae8cfa316f450eea91ccf0fbec58c356c0910e7",
+      "bytes": 215698,
+      "glbBytes": 486684,
+      "compression": "gzip",
+      "triangles": 19384,
+      "bounds": {
+        "min": [
+          -1.2686767578125,
+          0,
+          -1.39764404296875
+        ],
+        "max": [
+          1.2686767578125,
+          2.798583984375,
+          1.39764404296875
+        ]
+      },
+      "frontYaw": -0.5317239837032438,
+      "source": {
+        "manifest": "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json",
+        "manifestSha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30",
+        "geometrySha256": "72f93d952183b9e81f82b6877051309a0ab8b4fa9855e9874ed90acc52202566",
+        "initialMotionSha256": "667927dde985cefd3e0462ae7babe722b2460e5902446afc1a66211fbecf21be"
+      }
+    },
+    "published": {
+      "bytes": 491244,
+      "triangles": 20430
+    },
+    "meshes": 3,
+    "sourceTriangles": 36288,
+    "plainFinishes": [
+      "Carbon twill, cured",
+      "Cut laminate",
+      "Carbon twill, one layer",
+      "Cut laminate, patch"
+    ],
+    "leftOut": 0,
+    "heaviest": [
+      [
+        "Shell, upper part",
+        13904
+      ],
+      [
+        "Shell, lower part",
+        5480
+      ]
+    ],
+    "manifestSha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30",
+    "placed": [
+      "models/room-current/carbonSeat.d229204f424e3103.glb.gz"
+    ]
+  },
+  "arrival": {
+    "row": [
+      "1c1eaef99e",
+      1,
+      "20261224-carbon-seat"
+    ],
+    "why": "One shell: drawn top to bottom, then built.",
+    "loose": [],
+    "bytes": {
+      "900": 7352,
+      "1800": 9596
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        5.537104606628418,
+        6.2204499244689915,
+        9.496232032775882
+      ],
+      "target": [
+        -0.03768730163574219,
+        1.4261293411254883,
+        0.01908397674560569
+      ],
+      "up": [
+        -0.20265238652933804,
+        0.9166490062782604,
+        -0.3445092299533372
+      ],
+      "zoom": 1,
+      "frameWidth": 8.733560940196403,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/carbon-seat-20261223/geometry.72f93d952183b9e8.bin.gz": "16854bbe1ba7",
+      "assets/studio-motion/carbon-seat-20261223/initial-motion.667927dde985cefd.bin.gz": "1d7f45c41b56",
+      "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json": "40f1c2c8f032",
+      "studio-finishes-20261223.js": "edceb12ee3d1",
+      "studio-finishes-carbon-20261223.js": "86a5ff4f3aa7",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "13567af037bc",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30",
+    "placed": []
+  }
+}

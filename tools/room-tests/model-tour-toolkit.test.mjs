@@ -20,7 +20,7 @@ const near = (a, b, by = 1e-6) => [a].flat().forEach((v, i) => assert(Math.abs(v
 const WIDE = { caption: 330, captionX: 64, gap: 50, gutter: 56, y: 24, height: 592 };
 
 test('the tools are opt-in: only a tour that asks for them loads them', () => {
-  assert.deepEqual(Object.keys(TOURS), ['aura', 'jacket', 'seat']);
+  assert.deepEqual(Object.keys(TOURS), ['aura', 'jacket', 'seat', 'carbonSeat', 'javelin', 'scanner', 'brakeSim']);
   for (const file of Object.values(TOUR_MODULES)) if (/project-model-tour-toolkit/.test(read(file))) assert(/\btoolkit\b/.test(read(file)));
   for (const name of ['case-study.js', 'project-case-3d.js', 'case-study.html', 'project-3d.html', 'project-model-tour-20261221.js', 'project-model-tour-render-20261221.js']) {
     assert(!/(?:import|from|src=)[^;\n]*project-model-tour-toolkit/.test(read(name)), `${name} loads the toolkit itself`);
@@ -81,6 +81,19 @@ test('a panel that takes the whole stage: white first, then the panel; the panel
 test('a still has the white and the panel on it from the same moment', () => {
   const item = { draw: [1, 2], out: [5, 6] };
   for (const t of [0.5, 0.99, 1, 1.2, 1.35, 3]) { const { white, item: own } = kit.wholeAt(item, t, true); assert.equal(white, kit.drawnAt(own.draw, t, true), `at ${t}`); assert.equal(white, t >= 1 ? 1 : 0, `at ${t}`); }
+});
+
+// (the tours of 2026-12-24 draw their charts and paste no picture; one that does is checked here)
+test('each file a figure names is there, in the size it gives', () => {
+  const size = (bytes) => { // (WebP, PNG and JPEG headers)
+    if (bytes.toString('latin1', 1, 4) === 'PNG') return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+    if (bytes.readUInt16BE(0) === 0xffd8) { let k = 2; while (!(bytes[k + 1] >= 0xc0 && bytes[k + 1] <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(bytes[k + 1]))) k += 2 + bytes.readUInt16BE(k + 2); return [bytes.readUInt16BE(k + 7), bytes.readUInt16BE(k + 5)]; }
+    const kind = bytes.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return [1 + bytes.readUIntLE(24, 3), 1 + bytes.readUIntLE(27, 3)];
+    if (kind === 'VP8L') { const b = bytes.readUInt32LE(21); return [1 + (b & 0x3fff), 1 + ((b >> 14) & 0x3fff)]; }
+    return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+  };
+  for (const [key, TOUR] of Object.entries(TOURS)) for (const beat of TOUR.beats) for (const item of beat.overlays || []) if (item.kind === 'figure') for (const own of [item, ...(item.phone?.src ? [{ ...item, ...item.phone }] : [])]) { assert.deepEqual(size(fs.readFileSync(new URL(`../../${own.src}`, import.meta.url))), [own.width, own.height], `${key}: ${own.src}`); }
 });
 
 test('a mark is drawn as the steering tour draws the same thing', () => {

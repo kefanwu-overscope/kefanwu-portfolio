@@ -7,12 +7,31 @@
 //                keeps every part's outline, so a plate full of holes, or a chain of loose links, stays heavy however low its ratio is; one part alone will do
 //                [selectors, ratio, error, 'reshade']   its shading is taken from the triangles that stay, by their size: a flat plate whose holes have bent
 //                rims would otherwise show the rims' shading in long streaks across the plate
+//                [selectors, ratio, error, 'rod']   puts a plain round bar of the part's own length and width in place of one part: a thread or a toothed wheel, too fine to be thinned
 //   materials: { '<name>': { baseColor, roughness, metalness, opacity, ... } }   how the room shows a finish it does not know
 // A see-through `film` wall becomes a plain thin sheet of its own tint; every other finish keeps its slot's colour, metalness and roughness.
 const crypto = require('crypto'), fs = require('fs'), path = require('path'), zlib = require('zlib'), { pathToFileURL } = require('url'), { spawnSync } = require('child_process');
 const { ROOT } = require('./lib/paths.cjs');
 const sha = (data) => crypto.createHash('sha256').update(data).digest('hex');
 const linear = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
+
+// A round bar along the longest side of a part's box, as long and as wide as the part.
+function rod(points, sides = 16) {
+  const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity], position = [], normal = [], index = [];
+  points.forEach((value, i) => { low[i % 3] = Math.min(low[i % 3], value); high[i % 3] = Math.max(high[i % 3], value); });
+  const size = high.map((value, i) => value - low[i]), w = size.indexOf(Math.max(...size)), u = (w + 1) % 3, v = (w + 2) % 3, radius = (size[u] + size[v]) / 4;
+  const add = (angle, end, across, along) => {
+    const at = [], way = [], c = Math.cos(angle), s = Math.sin(angle);
+    at[u] = (low[u] + high[u]) / 2 + radius * c * (along && across === 0 ? 0 : 1); at[v] = (low[v] + high[v]) / 2 + radius * s * (along && across === 0 ? 0 : 1); at[w] = end ? high[w] : low[w];
+    way[u] = along ? 0 : c; way[v] = along ? 0 : s; way[w] = along; position.push(...at); normal.push(...way); return position.length / 3 - 1;
+  };
+  for (let i = 0; i < sides; i++) {
+    const a = 2 * Math.PI * i / sides, b = 2 * Math.PI * (i + 1) / sides, p = add(a, 0, 1, 0), q = add(b, 0, 1, 0), r = add(b, 1, 1, 0), t = add(a, 1, 1, 0);
+    index.push(p, q, r, p, r, t);
+    index.push(add(0, 0, 0, -1), add(b, 0, 1, -1), add(a, 0, 1, -1), add(0, 1, 0, 1), add(a, 1, 1, 1), add(b, 1, 1, 1));
+  }
+  return { position: Float32Array.from(position), normal: Float32Array.from(normal), index: Uint32Array.from(index) };
+}
 
 // Thins each set of parts as one mesh and gives every part its own triangles back. No vertex moves; the outermost ones stay, so the size stays too.
 async function together(sets, manifest, part, matches, site, at) {
@@ -24,12 +43,26 @@ async function together(sets, manifest, part, matches, site, at) {
   const rest = zlib.gunzipSync(fs.readFileSync(path.join(site, at, manifest.buffers.initialMotion.url.split('?')[0]))), still = rest.buffer.slice(rest.byteOffset, rest.byteOffset + rest.byteLength);
   const first = (track) => { const from = (track.frameMap ? readBufferView(still, track.frameMap)[0] : 0) * track.valuesPerFrame; return Array.from(readBufferView(still, track).slice(from, from + track.valuesPerFrame)); };
   const place = (node) => JSON.stringify(['position', 'quaternion', 'scale'].map((track) => (node.initialTracks?.[track] ? first(node.initialTracks[track]) : node.transform?.[track] || null)?.map((value) => +value.toFixed(6))));
-  for (const [selectors, ratio, error = .002, shading] of sets) {
-    if (shading !== undefined && shading !== 'reshade') throw new Error(`exhibit.together ${JSON.stringify(selectors)}: "${shading}" is not a way to shade`);
+  for (const [selectors, ratio, error = .002, shape] of sets) {
+    const shading = shape === 'reshade';
+    if (shape !== undefined && !shading && shape !== 'rod') throw new Error(`exhibit.together ${JSON.stringify(selectors)}: "${shape}" is not known here`);
     const nodes = manifest.nodes.filter((node) => node.visible !== false && matches(selectors, part(node)));
     if (!nodes.length) throw new Error(`exhibit.together ${JSON.stringify(selectors)} finds no part`);
     const wrong = nodes.find((node) => done.has(node.name) || (node.geometry.groups || []).length > 1 || node.initialTracks?.deformationPosition || place(node) !== place(nodes[0]));
     if (wrong) throw new Error(`exhibit.together ${JSON.stringify(selectors)}: ${wrong.name} is named twice, has two finishes, changes its shape, or does not stand in the others' place`);
+    if (shape === 'rod') {
+      if (nodes.length > 1) throw new Error(`exhibit.together ${JSON.stringify(selectors)}: a rod stands for one part`);
+      const { geometry } = nodes[0], bar = rod(readBufferView(buffer, geometry.position)), put = (values, itemSize, componentType) => {
+        const bytes = Buffer.from(values.buffer), view = { byteOffset: end, count: values.length / itemSize, itemSize, componentType };
+        added.push(bytes); end += bytes.length; return view;
+      }, gap = (4 - end % 4) % 4;
+      added.push(Buffer.alloc(gap)); end += gap;
+      report.push({ parts: [nodes[0].name], triangles: (geometry.index || geometry.position).count / 3, kept: bar.index.length / 3, rod: true });
+      geometry.position = put(bar.position, 3, 'float32'); geometry.normal = put(bar.normal, 3, 'float32'); geometry.index = put(bar.index, 1, 'uint32');
+      if (geometry.uv) geometry.uv = put(new Float32Array(bar.position.length / 3 * 2), 2, 'float32');
+      if (geometry.groups) geometry.groups = [{ start: 0, count: bar.index.length, materialIndex: geometry.groups[0].materialIndex }];
+      done.set(nodes[0].name, 1); continue;
+    }
     const own = [], position = [], normal = [], index = []; let base = 0;
     for (const [number, { geometry }] of nodes.entries()) {
       const at = readBufferView(buffer, geometry.position), count = at.length / 3;
@@ -102,6 +135,9 @@ async function exhibit({ key, project, source, folder }) {
   source.copy([...source.files.keys()].filter((file) => /^(tools\/lod\/(glb\.mjs$|vendor\/)|vendor\/three\/0\.185\.0\/build\/|studio-(photo-materials|motion-runtime|steering-motion)\.js$)/.test(file)), site);
   fs.mkdirSync(path.join(site, 'tools/room-exhibits'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'tools/room-exhibits/export.mjs'), path.join(site, 'tools/room-exhibits/export.mjs'));
+  // What export.mjs loads beside its libraries: the vine robot's finishes in the room's plain terms (exhibits made before it came do without).
+  const plain = 'tools/vine-robot-20261223/room.mjs';
+  if (fs.existsSync(path.join(ROOT, plain))) { fs.mkdirSync(path.join(site, path.dirname(plain)), { recursive: true }); fs.copyFileSync(path.join(ROOT, plain), path.join(site, plain)); }
   const at = path.posix.dirname(given);
   source.copy(['geometry', 'initialMotion'].map((buffer) => path.posix.join(at, manifest.buffers[buffer].url.split('?')[0])), site);
   const joined = wish.together ? await together(wish.together, manifest, part, matches, site, at) : null;

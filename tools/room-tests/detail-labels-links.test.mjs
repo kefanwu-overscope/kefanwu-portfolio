@@ -101,7 +101,7 @@ test('In the three facts a number stays with its unit, pair and range, a dash wi
     jacket: ['four —', 'control design.', '6 minutes,', '96 W.', 'was seen.', 'was measured.'],
     aura: ['Engineer —', 'fabricated mounts.', '200 lb', 'payload target.', 'identified redesign.'],
     carbonSeat: ['project —', 'service access.', '20 main', '5–10', 'patch plies.', 'not reported.'],
-    seat: ['driver seat.', '5052-H32', 'car’s seat.', 'is claimed.'],
+    seat: ['driver seat.', '5052-H32', 'car’s seat.', 'a failure.'],
     materialTest: ['cross-section model.', '30 membrane', '11 bamboo', 'EI =', '0.672 ± 0.063 N·m².'],
     ansysCfd: ['project —', '11 observed', 'surface fidelity.'],
     pool: ['launcher project.', 'shot strength.', 'separate checks.'],

@@ -1,0 +1,40 @@
+{
+  "package": {"branch": "vine-full", "commit": "4aacf68f", "manifest": "assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json"},
+  "arrival": {
+    "why": "From the inside out: the spool with its shaft and frame, the pail round them, the lid with its gasket and motor, the outlet with the tube's end, then the reinforcement and the feet.",
+    "steps": [["group:spool_and_inner_frame & !name:mat_aero_part_0"], ["group:vessel"], ["group:lid_and_drive"], ["group:outlet", "name^:Functional vine"], ["group:near_reinforcement", "group:far_reinforcement", "group:base", "name:mat_aero_part_0"]]
+  },
+  "alt": "Vine robot: a milky pail under a blue lid in a frame of blue brackets, its black cloth body short on the round outlet.",
+  "exhibit": {
+    "ratio": 0.1,
+    "maxError": 0.03,
+    "leaveOut": ["name^:bracket_screws_", "name:spool_mount_screws", "name:mat_rubber_part_1", "name:mat_rubber_part_3", "name:mat_printed_part_31", "name:mat_printed_part_32", "name:mat_aero_part_7"],
+    "materials": {
+      "Milky polypropylene pail": {"baseColor": [0.7682, 0.807, 0.8228, 1], "opacity": 0.55, "transparent": true, "depthWrite": false, "roughness": 0.42},
+      "Bare aluminium, side plates": {"baseColor": [0.3419, 0.3564, 0.3613, 1], "metalness": 0.85, "roughness": 0.42},
+      "Bare aluminium, back plate": {"baseColor": [0.3419, 0.3564, 0.3613, 1], "metalness": 0.85, "roughness": 0.42},
+      "Bare aluminium, bottom plate": {"baseColor": [0.3419, 0.3564, 0.3613, 1], "metalness": 0.85, "roughness": 0.42},
+      "Wound clear line": {"baseColor": [0.2051, 0.2232, 0.2346, 1], "metalness": 0.45, "roughness": 0.34}
+    },
+    "parts": [
+      [["name:lid_screws"], 0.055],
+      [["name:converter_screws"], 0.045],
+      [["name^:Functional vine"], 0.035],
+      [["name:lid_mount_lower"], 0.08],
+      [["name:motor_can", "name:mat_rubber_part_0"], 0.3],
+      [["group:near_reinforcement & material^:Blue", "group:far_reinforcement & material^:Blue"], 0.3]
+    ],
+    "together": [
+      [["name:mat_glass_part_0"], 0.4, 0.004],
+      [["name:mat_aero_part_4"], 0.1, 0.02],
+      [["name:outlet_tube_end"], 0.07, 0.02],
+      [["name:outlet_band"], 0.07, 0.02],
+      [["name:mat_aero_part_5"], 0.04, 0.02],
+      [["name:mat_brass_part_0", "name:mat_printed_part_35"], 0.05, 0.02],
+      [["name:mat_printed_part_30"], 0.045, 0.02],
+      [["name:mat_rubber_part_4"], 0.05, 0.02],
+      [["name:mat_rubber_part_2"], 0.07, 0.02],
+      [["name:mat_dark_part_0"], 0.1, 0.02]
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "status": "owner request of 2026-12-24: the owner asked for the tour to show that every vine body has a black fabric strip pulled onto the spool in the middle of the pail, so that turning the spool draws the vine in or lets it out. The facts are the owner's; the sentence below is agent wording.",
+ "date": "2026-12-24",
+ "why": "The tour's spool beat is captioned with a line of page text, and no sentence of the page named the strip. Added as the last point of the outlet and drivetrain list, so no other index changes (never detailParagraphs or chapters). No width, material or fastening is written: none is recorded.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "vineRobot",
+    "details",
+    2,
+    "points",
+    3
+   ],
+   "add": true,
+   "value": "A black fabric strip ties each body's inner end to the internal spool, so turning the spool retracts or extends the vine."
+  }
+ ]
+}

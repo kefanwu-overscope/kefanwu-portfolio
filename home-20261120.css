@@ -268,12 +268,11 @@
    The window runs --under past its picture, over the 1px rule: room for the foot of the slider. */
 .white-home .project-card { --zoom: 1; --cx: .5; --cy: .5; --tall: 1; --under: 10px; --drop: 13px; }
 /* Six models that stood small beside their neighbours, tablets and up (phones have their own crops, below). At
-   these sizes no pose of their passes is cut. The seats stop short of the others' height: any larger and they dwarf
-   AURA beside them, whose own travel leaves no room to enlarge it. */
+   these sizes no pose of their passes is cut. */
 .white-home .project-card[data-project="steering"] { --zoom: 1.21; }
-.white-home .project-card[data-project="javelin"] { --zoom: 1.35; --cy: .49; }   /* a propeller passes under the preview's name */
+.white-home .project-card[data-project="javelin"] { --zoom: 1.35; --cy: .475; }   /* a propeller passes under the preview's name */
 .white-home .project-card[data-project="jacket"] { --zoom: 1.2; --cy: .445; }   /* it opens upwards */
-.white-home .project-card[data-project="carbonSeat"] { --zoom: 1.16; }
+.white-home .project-card[data-project="carbonSeat"] { --zoom: 1.24; }
 .white-home .project-card[data-project="seat"] { --zoom: 1.18; }
 .white-home .project-card[data-project="ftc"] { --zoom: 1.36; }
 .white-home .project-card .card-media { box-sizing: content-box; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under)); background: none; }
@@ -680,13 +679,13 @@
   }
   .white-home .project-card[data-project="steering"] { --zoom: 1.85; --cx: 0.495; --cy: 0.473; }
   .white-home .project-card[data-project="vineRobot"] { --zoom: 2.07; --cx: 0.452; --cy: 0.500; }
-  .white-home .project-card[data-project="brakeSim"] { --zoom: 1.52; --cx: 0.500; --cy: 0.498; }
+  .white-home .project-card[data-project="brakeSim"] { --zoom: 1.52; --cx: 0.528; --cy: 0.498; }
   .white-home .project-card[data-project="jacket"] { --zoom: 1.80; --cx: 0.500; --cy: 0.455; }
   .white-home .project-card[data-project="scanner"] { --zoom: 1.61; --cx: 0.498; --cy: 0.500; }
-  .white-home .project-card[data-project="javelin"] { --zoom: 2.11; --cx: 0.489; --cy: 0.500; }
+  .white-home .project-card[data-project="javelin"] { --zoom: 2.08; --cx: 0.489; --cy: 0.490; }
   .white-home .project-card[data-project="materialTest"] { --zoom: 1.65; --cx: 0.500; --cy: 0.501; }
   .white-home .project-card[data-project="aura"] { --zoom: 1.34; --cx: 0.517; --cy: 0.500; }
-  .white-home .project-card[data-project="carbonSeat"] { --zoom: 2.11; --cx: 0.484; --cy: 0.500; }
+  .white-home .project-card[data-project="carbonSeat"] { --zoom: 2.05; --cx: 0.484; --cy: 0.479; }
   .white-home .project-card[data-project="seat"] { --zoom: 1.69; --cx: 0.534; --cy: 0.515; }
   .white-home .project-card[data-project="ansysCfd"] { --zoom: 1.53; --cx: 0.444; --cy: 0.512; }
   .white-home .project-card[data-project="pool"] { --zoom: 1.73; --cx: 0.500; --cy: 0.500; }

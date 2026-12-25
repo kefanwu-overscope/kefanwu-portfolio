@@ -123,6 +123,7 @@ export function createAssets({ spec, wanted = [], renderer, dress, veiled, compi
       mesh.name = partSpec.name; mesh.castShadow = casts; mesh.receiveShadow = partSpec.shadow !== false && partSpec.receive !== false;
       mesh.matrixAutoUpdate = false; mesh.visible = false; mesh.userData.tourPart = true;
       if (partSpec.renderOrder) mesh.renderOrder = partSpec.renderOrder;
+      if (!source.frustumCulled) mesh.frustumCulled = false; // (its shape is written as it goes: its bounds are not the file's)
       if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
       const part = { name: partSpec.name, group: partSpec.group || partSpec.name, object: mesh, samples: [], castShadow: casts, spec: partSpec, signature: '', position: [0, 0, 0], quaternion: [0, 0, 0, 1], scale: [1, 1, 1],
         local: new THREE.Matrix4(), shown: true, node: source };
@@ -190,27 +191,29 @@ export function createAssets({ spec, wanted = [], renderer, dress, veiled, compi
   }
   function fetchModel(file, priority) {
     file.fetched = true; coming += 1;
-    const parts = spec.parts.filter((part) => part.file === file.id), bytes = fetchFile(new URL(file.file, base).href, abort.signal, priority);
+    const url = new URL(file.file, base).href, parts = spec.parts.filter((part) => part.file === file.id);
+    // (carbonSeat-tour, 2026-12-24: a file may bring its own reader, project-model-tour-package-20261223.js: { scene, bytes, steps })
+    const bytes = file.reader ? file.reader({ url, signal: abort.signal, priority }) : fetchFile(url, abort.signal, priority);
     bytes.catch(() => {}).then(() => { coming -= 1; if (!disposed) fetchNext(); });
     Promise.all([bytes, started, uploadReady]).then(([buffer]) => {
-      stats.bytes += buffer.byteLength;
-      add(`unpack ${file.id}`, () => { unpack(buffer); add(`parse ${file.id}`, () => {
-        loader.parse(buffer, '', (gltf) => {
-          if (disposed) return;
-          file.gltf = gltf;
-          let left = parts.length;
-          for (const partSpec of parts) add(`build ${partSpec.name}`, () => {
-            kits.push(build(file, partSpec));
-            if (--left) return;
-            // (the last step for a file, queued after all of its links: ready when every program is linked and every
-            // texture is there)
-            add(`ready ${file.id}`, () => {
-              const linked = Promise.race([Promise.all(file.links), new Promise((resolve) => setTimeout(resolve, LINK_WAIT_MS))]);
-              Promise.all([linked, ...file.images]).then(() => { if (!disposed && file.state === 'asked') { file.state = 'ready'; due(); } }, (error) => fail(file, error));
-            });
+      stats.bytes += buffer.byteLength ?? buffer.bytes;
+      const parsed = (gltf) => {
+        if (disposed) return;
+        file.gltf = gltf;
+        let left = parts.length;
+        for (const partSpec of parts) add(`build ${partSpec.name}`, () => {
+          kits.push(build(file, partSpec));
+          if (--left) return;
+          // (the last step for a file, queued after all of its links: ready when every program is linked and every
+          // texture is there)
+          add(`ready ${file.id}`, () => {
+            const linked = Promise.race([Promise.all(file.links), new Promise((resolve) => setTimeout(resolve, LINK_WAIT_MS))]);
+            Promise.all([linked, ...file.images]).then(() => { if (!disposed && file.state === 'asked') { file.state = 'ready'; due(); } }, (error) => fail(file, error));
           });
-        }, (error) => fail(file, error));
-      }); });
+        });
+      };
+      if (file.reader) { for (const [name, run] of buffer.steps) add(`${name} ${file.id}`, run); add(`read ${file.id}`, () => parsed(buffer)); return; }
+      add(`unpack ${file.id}`, () => { unpack(buffer); add(`parse ${file.id}`, () => { loader.parse(buffer, '', parsed, (error) => fail(file, error)); }); });
     }).catch((error) => fail(file, error));
   }
   fetchNext();

@@ -1,0 +1,133 @@
+{
+ "status": "owner request of 2026-12-23: for the scanner the owner said that the side plates and the top frame are acrylic, that the emergency-stop cap is red and that the electronics box is wrapped in copper foil as shielding, and that the homepage and the 3D views may change to this. On 2026-12-24 the owner said that the breadboards are mini ones, one for each stepper controller, and that the project's circuit is their design. The facts are the owner's; the wording is agent judgement.",
+ "date": "2026-12-24",
+ "why": "The page said the box was copper-lined, which reads as foil inside it; the foil is around it. The cover shows the frame and the stop cap as they are, so its text names them, and one hardware item gives the frame's material. detailParagraphs stay as they are. The circuit's own item (SC-11, between SC-04 and SC-07) says the boards, what the controller sends them and what the stop cuts; the role, one highlight and one detail say who designed the circuit. \"part\" edits change the named words of a longer text and nothing else in it. The teammate is no longer named: the site names no team mates.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "scanner",
+    "details",
+    2,
+    "points",
+    2
+   ],
+   "from": "Copper-lined the PETG enclosure and shielded LiDAR wiring to reduce power-supply and motor noise.",
+   "value": "Wrapped the PETG enclosure in copper foil as shielding, and shielded the LiDAR wiring, to reduce power-supply and motor noise."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "chapters",
+    2,
+    "paragraphs",
+    1
+   ],
+   "from": "Motor-rail capacitors, copper-lined packaging, and shielded sensor wiring reduced noise; the LiDAR wiring is also wrapped in aluminum shielding because the cables pass close to the power supply as the gantry moves. The emergency stop cuts motor voltage while retaining controller logic and test state.",
+   "value": "Motor-rail capacitors, a copper-foil wrap around the electronics box, and shielded sensor wiring reduced noise; the LiDAR wiring is also wrapped in aluminum shielding because the cables pass close to the power supply as the gantry moves. The emergency stop cuts motor voltage while retaining controller logic and test state."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "cover",
+    "alt"
+   ],
+   "from": "LiDAR scanner with blue printed mounts, guide rods and a plywood base.",
+   "value": "LiDAR scanner with acrylic side plates, blue printed mounts, a red emergency-stop cap and a plywood base."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "scanner",
+    "sections",
+    0,
+    "items",
+    5
+   ],
+   "add": true,
+   "value": {
+    "id": "SC-10",
+    "label": "Frame",
+    "value": "The side plates and the top frame are acrylic."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "scanner",
+    "sections",
+    0,
+    "items",
+    4
+   ],
+   "insert": true,
+   "value": {
+    "id": "SC-11",
+    "label": "Circuit",
+    "value": "Three DRV8825 drivers, each on its own mini breadboard, take STEP and DIR from the controller; the emergency stop cuts their 12 V while the controller stays live."
+   }
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "summary",
+    0,
+    1
+   ],
+   "part": true,
+   "from": "Gantry design and assembly, LiDAR calibration, and electrical architecture with Jacob Likins.",
+   "value": "Circuit design. Gantry design and assembly and LiDAR calibration with a teammate."
+  },
+  {
+   "path": [
+    "projectData",
+    "scanner",
+    "highlights",
+    2
+   ],
+   "part": true,
+   "from": "Owned LiDAR calibration, electrical architecture, and gantry mechanism design with teammate Jacob Likins.",
+   "value": "Designed the circuit; owned LiDAR calibration and gantry mechanism design with a teammate."
+  },
+  {
+   "path": [
+    "projectData",
+    "scanner",
+    "details",
+    0,
+    "points",
+    0
+   ],
+   "part": true,
+   "from": "and built the Arduino Nano ESP32 electrical system.",
+   "value": "and designed and built the Arduino Nano ESP32 electrical system."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "engineering",
+    "iteration"
+   ],
+   "part": true,
+   "from": "would replace the breadboard with a PCB",
+   "value": "would replace the breadboards with a PCB"
+  },
+  {
+   "path": [
+    "projectData",
+    "scanner",
+    "details",
+    0,
+    "points",
+    2
+   ],
+   "part": true,
+   "from": "Worked with teammate Jacob Likins on",
+   "value": "Worked with a teammate on"
+  }
+ ]
+}

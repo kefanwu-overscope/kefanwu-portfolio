@@ -79,6 +79,10 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 .tour-overlay .tour-arrow { fill: #111316; stroke: none; }
 .tour-dimension-label { font: 500 12.5px/1 "Inter", "Inter Fallback", sans-serif; letter-spacing: .01em; fill: #111316; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; font-variant-numeric: tabular-nums; }
 .tour-travel-label { font-size: 12.5px; fill: #30383f; }
+/* seven-tours-20261223: a quantity read under the picture (the brake rotor's versions). */
+.tour-reading-label, .tour-reading-value { font: 500 13px/1 "Inter", "Inter Fallback", sans-serif; fill: #5c6670; text-anchor: middle; }
+.tour-reading-value { font-size: 24px; font-weight: 600; letter-spacing: -.02em; fill: #111316; font-variant-numeric: tabular-nums; }
+.tour-reading-note { font: 600 15px/1 "Inter", "Inter Fallback", sans-serif; fill: #111316; text-anchor: middle; }
 .tour-travel-rate { font-size: 12.5px; fill: #5c6670; }
 /* The FEA beat's torque arrow: a little heavier than a dimension line, so it reads as a load. */
 .tour-overlay .tour-torque { stroke-width: 1.5; }
@@ -241,12 +245,12 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
   .case-tour .tour-beats { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
 }
 
-/* ---- a tour of nine steps (vineRobot v2): its captions' box holds one more line. (Its marks' rows went with
+/* ---- a tour of fourteen steps (the vine robot): its captions' box holds one more line. (Its marks' rows went with
    the marks, navigator-20261215: its controls are one 44 px row at every width.) ---- */
 @media (max-width: 899px), (max-aspect-ratio: 4/5) {
-  .case-tour[data-tour-steps="9"] .tour-caption { height: 126px; }
+  .case-tour[data-tour-steps="14"] .tour-caption { height: 126px; }
 }
-@media (max-width: 360px) { .case-tour[data-tour-steps="9"] .tour-caption { height: 144px; } }
+@media (max-width: 360px) { .case-tour[data-tour-steps="14"] .tour-caption { height: 144px; } }
 /* A tour waiting for its motion with the model on screen: a quiet status line at the stage's foot. */
 .case-tour .tour-wait { position: absolute; z-index: 5; left: var(--gutter); bottom: 10px; margin: 0; font: 400 12px/1.4 "Inter", "Inter Fallback", sans-serif; color: #5c6670; pointer-events: none; }
 .case-tour .tour-wait[hidden] { display: none; }
@@ -278,7 +282,7 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 @media (max-width: 700px) {
   /* As tall as the tour's longest caption, so the stage keeps its height from step to step. */
   .case-tour .tour-caption { height: 96px; }
-  .case-tour[data-tour-steps="9"] .tour-caption { height: 118px; }
+  .case-tour[data-tour-steps="14"] .tour-caption { height: 118px; }
   .case-tour .tour-eyebrow { display: none; }
   .case-tour .tour-title { font-size: 20px; line-height: 24px; letter-spacing: -.02em; }
   .case-tour .tour-line { margin-top: 6px !important; font-size: 15px; line-height: 22px; letter-spacing: -.015em; text-wrap: balance; }
@@ -297,8 +301,8 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 }
 /* Narrower, one sentence of each tour takes a line more (the ripple's under 365 px, the pail's stresses under 357 px; each box
    changes 3 px before that); at 320 px a step's name and a title need a little less width. */
-@media (max-width: 367px) { .case-tour:not([data-tour-steps="9"]) .tour-caption { height: 116px; } }
-@media (max-width: 359px) { .case-tour[data-tour-steps="9"] .tour-caption { height: 138px; } }
+@media (max-width: 367px) { .case-tour:not([data-tour-steps="14"]) .tour-caption { height: 116px; } }
+@media (max-width: 359px) { .case-tour[data-tour-steps="14"] .tour-caption { height: 138px; } }
 @media (max-width: 330px) {
   .case-tour .tour-title { letter-spacing: -.028em; }
   .case-tour .tour-current { font-size: 14px !important; }
@@ -310,3 +314,17 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 /* The cooling module's captions (jacket-20261224) are three lines on most phones, four on the narrower ones. */
 @media (max-width: 700px) { .case-tour[data-tour^="jacket"] .tour-caption { height: 110px; } }
 @media (max-width: 404px) { .case-tour[data-tour^="jacket"] .tour-caption { height: 130px; } }
+
+/* ---- the LiDAR scanner's tour (seven-tours-20261223): its longest phone captions take three lines, or two under a title of two. ---- */
+@media (max-width: 700px) { .case-tour[data-tour^="scanner"] .tour-caption { height: 116px; } }
+@media (max-width: 367px) { .case-tour[data-tour^="scanner"] .tour-caption { height: 136px; } }
+
+/* ---- the brake rotor's tour (seven-tours-20261223): its box is as tall as its own longest caption (the iterations' three lines; under
+   375 px one sentence takes a line more), measured from 320 to 899 px. ---- */
+@media (max-width: 899px), (max-aspect-ratio: 4/5) { .case-tour[data-tour^="brakeSim"] .tour-caption { height: 100px; } }
+@media (max-width: 700px) { .case-tour[data-tour^="brakeSim"] .tour-caption { height: 108px; } }
+@media (max-width: 379px) { .case-tour[data-tour^="brakeSim"] .tour-caption { height: 128px; } }
+/* The Javelin's printed parts take one line more under 383 px, the Mk.7 seat's analysis on every phone. */
+@media (max-width: 385px) { .case-tour[data-tour^="javelin"] .tour-caption { height: 116px; } }
+@media (max-width: 700px) { .case-tour[data-tour^="seat"] .tour-caption { height: 118px; } }
+@media (max-width: 359px) { .case-tour[data-tour^="seat"] .tour-caption { height: 138px; } }

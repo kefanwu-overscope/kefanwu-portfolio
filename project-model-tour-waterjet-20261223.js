@@ -185,7 +185,7 @@ export function triangulate(rings) {
 //   from: [x, y] (where the head is at first), clock: { from, to } (seconds: the first loop's start, the outline's end),
 //   done: how many loops are already cut when the clock starts, or 'holes',
 //   stages: [{ loops: [index in cutting order…] | 'holes' | 'windows' | 'outline', from, to, together }] in place of `clock`,
-//   rapid (the head's speed between loops, times its cutting speed), pierce (seconds), drop: { after, time, depth, tilt },
+//   rapid (the head's speed between loops, times its cutting speed; a stage may have its own), pierce (seconds), drop: { after, time, depth, tilt },
 //   lift: { from, to, clear, at: [x, y, z], turn: [x, y, z, w] } }.
 // Or several pieces nested in one sheet: `pieces: [{ outline, openings, lift }]` in place of `outline`, `openings` and `lift`. They
 // are one cut on one distance (all their holes, then their windows, then their outlines in the order given; `done` counts through all of
@@ -283,14 +283,14 @@ export function createSheetCut(spec) {
     }
     // (the ramps: the start and the end of each move, a share of it; a move's time is its length at speed, stretched by them)
     const hops = stage.loops.map((loop, k) => dist(k ? stage.loops[k - 1].middle[0] : at, loop.start));
-    const stretch = (ramp) => 1 / (1 - ramp), cutRamp = 0.07, hopRamp = 0.4;
-    const way = stage.loops.reduce((sum, loop, k) => sum + loop.length * stretch(cutRamp) + hops[k] * stretch(hopRamp) / rapid, 0);
+    const stretch = (ramp) => 1 / (1 - ramp), cutRamp = 0.07, hopRamp = 0.4, quick = stage.rapid ?? rapid;
+    const way = stage.loops.reduce((sum, loop, k) => sum + loop.length * stretch(cutRamp) + hops[k] * stretch(hopRamp) / quick, 0);
     const rest = pierce * stage.loops.length, speed = way / (stage.to - stage.from - rest);
     if (!(speed > 0)) throw new Error('Sheet cut: a stage is too short for its pierces.');
     let time = stage.from;
     stage.loops.forEach((loop, k) => {
       const start = k ? stage.loops[k - 1].middle[0] : at;
-      if (hops[k] > 1e-6) { const to = time + hops[k] * stretch(hopRamp) / rapid / speed; moves.push({ from: time, to, hop: [start, loop.start], distance, ramp: hopRamp }); time = to; }
+      if (hops[k] > 1e-6) { const to = time + hops[k] * stretch(hopRamp) / quick / speed; moves.push({ from: time, to, hop: [start, loop.start], distance, ramp: hopRamp }); time = to; }
       loop.opens = time;
       moves.push({ from: time, to: time + pierce, pierce: loop, distance, length: bite }); time += pierce; distance += bite;
       const to = k === stage.loops.length - 1 ? stage.to : time + loop.length * stretch(cutRamp) / speed;

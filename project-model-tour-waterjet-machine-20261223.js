@@ -33,17 +33,21 @@ float wjNoise( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0
 	float wjRust = smoothstep( 0.02, 0.5, wjSpot + 0.35 * wjRun + 0.004 * ( vWjS.z + 40.0 ) );
 	diffuseColor.rgb *= mix( vec3( 1.0 ), vec3( 0.95, 0.74, 0.58 ), 0.7 * wjRust ) * ( 1.0 + 0.28 * wjRun + 0.12 * wjNoise( wjAt * 1.7 ) ) * mix( 1.0, 1.9, smoothstep( 0.4, 0.8, vWjTop ) );`]] });
 
-// What moves over the bed comes and goes as a fine grain of itself (fixed in the picture, so nothing flickers): never metal seen
+// What moves over the bed goes as a fine grain of itself (fixed in the picture, so nothing flickers): never metal seen
 // through metal. By its presence, and by its distance from the pose's point between the pose's two lengths, so that the lines of a head
-// with nothing over it are lost on their way up and have no end.
+// with nothing over it are lost on their way up and have no end. The grain is an even one, four pixels by four with its finest step across two, so that a
+// picture drawn at twice the page's pixels shows a tone and no dots. A presence of 2 and more: as the machine first comes, all of it at once, it
+// comes up out of the page's white with no grain at all (presence - 2 of it).
 const VANISH = Object.freeze({ key: 'wj-vanish', fade: true, uniforms: {},
   vertexHead: 'varying vec3 vWjW;',
   vertex: [['#include <project_vertex>', '#include <project_vertex>\n\tvWjW = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;']],
   fragmentHead: 'uniform vec3 uTourFocus; uniform vec2 uTourRange; uniform float uTourPresence; varying vec3 vWjW;',
   fragmentStart: `
-	float wjLeft = uTourPresence * ( 1.0 - smoothstep( uTourRange.x, uTourRange.y, distance( vWjW, uTourFocus ) ) );
-	if ( fract( 52.9829189 * fract( dot( floor( gl_FragCoord.xy ), vec2( 0.06711056, 0.00583715 ) ) ) ) >= wjLeft ) discard;`,
-  fragment: [[/\}\s*$/, '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( 1.0 ), 0.4 * ( 1.0 - uTourPresence ) );\n}\n']] });
+	bool wjPlain = uTourPresence >= 1.5;
+	float wjHere = wjPlain ? uTourPresence - 2.0 : uTourPresence, wjLeft = ( wjPlain ? 1.0 : wjHere ) * ( 1.0 - smoothstep( uTourRange.x, uTourRange.y, distance( vWjW, uTourFocus ) ) );
+	vec2 wjPix = floor( gl_FragCoord.xy ), wjFine = mod( wjPix, 2.0 ), wjWide = mod( floor( wjPix / 2.0 ), 2.0 );
+	if ( ( 4.0 * ( 2.0 * abs( wjFine.x - wjFine.y ) + wjFine.y ) + 2.0 * abs( wjWide.x - wjWide.y ) + wjWide.y + 0.5 ) / 16.0 >= wjLeft ) discard;`,
+  fragment: [[/\}\s*$/, '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( 1.0 ), ( wjPlain ? 1.0 : 0.4 ) * ( 1.0 - wjHere ) );\n}\n']] });
 
 // The machine's room about the middle of what its nozzle reaches, mm: where a sheet can lie on the slats, how far the nozzle goes, where the
 // water stands, and the slats, on edge from front to back, by their x (an opening between two of them drops its slug clear of both).
@@ -71,6 +75,7 @@ function elbowOf([ax, ay], [bx, by], l, m) {
 //   finishes  the folder of shop-materials.js and its tiles
 //   shown     (pose) => { bed, bridge, head, fade, focus }: each 0 (gone) to 1: the tank and slats; what moves over them, which can go
 //             if a close view wants the head alone; the head;
+//             `plain`: as it first comes, all of it at once, by a plain fade out of the page's white (else what moves goes as a fine grain);
 //             and `fade`, [near, far] mm: the tank goes white with its distance from the sheet's middle, or from `focus` [x, y] on it
 //   standoff  how high the nozzle stands over the sheet while it cuts, mm (default 2.5; the kit's jet option takes the same)
 //   head      headUp's times and heights; `over`, how high it goes from one sheet to the next (default 60); `park`, [x, y], where it goes when
@@ -108,7 +113,7 @@ export function waterjetMachine(kit, options = {}) {
   const cabinet = (pose) => { const now = shown(pose), { bed = 1 } = now; return stand([middle[0], middle[1], low], bed, { opacity: 1, fade: reach(now, bed) }); };
   // What moves over the bed (it does not go white with its distance: near the cut it is over the view, and as a white shape it would hide
   // the bed behind it; a close view of the cut lets it go whole, `bridge`, and keeps the head).
-  const moving = (pose, at, more) => { const { bridge = 1 } = shown(pose); return stand(at, bridge, { fade: { ...CLEAR, presence: smooth(bridge) }, ...more }); };
+  const moving = (pose, at, more) => { const { bridge = 1, plain } = shown(pose); return stand(at, bridge, { fade: { ...CLEAR, presence: plain && bridge < 1 ? 2 + bridge : smooth(bridge) }, ...more }); };
   const tip = (pose) => tipAt(clock(pose));
   // The folding arms' links: each from its own pivot, x along it, z on the outside of the bend.
   const link = (pose, arm, second) => {
@@ -128,8 +133,8 @@ export function waterjetMachine(kit, options = {}) {
     'fold-d': (pose) => { const [x, y, z] = tip(pose); return moving(pose, [x, y, low + UPRIGHT.below], { scale: [1, 1, Math.max(0.05, (low + UPRIGHT.below - z - UPRIGHT.shoe) / UPRIGHT.drawn)] }); },
     // (as what is over it goes, the head's lines have nothing to run to: they are lost on their way up while it is still half there)
     head: (pose) => {
-      const { head: there = 1, bridge = 1 } = shown(pose), at = tip(pose), alone = Math.max(1e-3, clamp((1 - bridge) / 0.45));
-      return stand(at, there, { fade: { focus: point(at), near: lines[0] / alone * unit, far: lines[1] / alone * unit, presence: there } });
+      const { head: there = 1, bridge = 1, plain } = shown(pose), at = tip(pose), first = plain && there < 1, alone = first ? 1e-3 : Math.max(1e-3, clamp((1 - bridge) / 0.45));
+      return stand(at, there, { fade: { focus: point(at), near: lines[0] / alone * unit, far: lines[1] / alone * unit, presence: first ? 2 + there : there } });
     },
     mast: (pose) => moving(pose, tip(pose)),
     'link-a1': (pose) => link(pose, ARM_A, false), 'link-a2': (pose) => link(pose, ARM_A, true), 'link-b1': (pose) => link(pose, ARM_B, false), 'link-b2': (pose) => link(pose, ARM_B, true),

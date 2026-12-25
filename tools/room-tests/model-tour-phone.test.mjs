@@ -19,8 +19,8 @@ test('The phone block stands alone: every rule in it is inside a query of the pa
     rest = rest.slice(0, at) + rest.slice(end);
   }
   assert.equal(rest.trim(), '');
-  // (and after them the heights of two tours' own caption boxes: the AURA module's, seven-tours-20261223; the cooling module's, jacket-20261224)
-  assert.deepEqual(widths, [700, 367, 359, 330, 700, 367, 700, 404]);
+  // (and after them the heights of six tours' own caption boxes: the AURA module's, the cooling module's, the scanner's, the brake's, the Javelin's and the Mk.7 seat's)
+  assert.deepEqual(widths, [700, 367, 359, 330, 700, 367, 700, 404, 700, 367, 700, 379, 385, 700, 359]);
   assert.match(await read('case-study.css'), /@media \(max-width: 700px\) \{\s*(?:\/\*[^*]*\*\/\s*)?:root \{ --gutter: 20px;/, 'the page\'s own phone width');
   assert.match(await read('project-model-tour-20261221.js'), /const onPhone = \(\) => phone\(\) && window\.innerWidth <= 700;/, 'and the engine\'s');
 });
@@ -64,4 +64,5 @@ test('A leader asked for while the words are still rising starts where it does o
 test('On phones a pressure keeps its unit when a caption wraps; elsewhere captions wrap as before', () => {
   assert.equal(keepTogether('119.5 MPa peak stress; 5 psi, 9 lines, 27 mm', true), '119.5\u00a0MPa peak stress; 5\u00a0psi, 9 lines, 27\u00a0mm');
   assert.equal(keepTogether('119.5 MPa peak stress; 5 psi, 27 mm'), '119.5 MPa peak stress; 5 psi, 27\u00a0mm');
+  for (const phone of [false, true]) assert.equal(keepTogether('a 140 × 165 mm region, 3.3× the pressure', phone), 'a 140\u00a0×\u00a0165\u00a0mm region, 3.3× the pressure');
 });

@@ -1,11 +1,12 @@
 // The Mk.7 driver seat's model tour (seven-tours-20261223), on the shared engine (project-model-tour-20261221.js) and renderer.
-// Two chapters: Design (what the seat is, its pads, its side support, its belt openings) and Fabrication (cut out with a plasma cutter,
+// Two chapters: Design (what the seat is, its pads, its side support, its analysis, its belt openings) and Fabrication (cut out with a plasma cutter,
 // bent on a sheet metal bender, bolted in, finished).
 //
 // The rig is project-model-tour-seat-rig-20261223.js. Words on stage are the page's own, each with the field it is read from. What is
 // recorded, what is read from photographs and what is schematic: tools/model-tour/README.md, "The Mk.7 driver seat's tour", and tools/seat-mk7-20261224/README.md.
 import { toolkit } from './project-model-tour-toolkit-20261223.js'; // the lines along the hips and wings in the third beat
 import { ASSETS, MM, onPanel, RIG, TABLE_AT } from './project-model-tour-seat-rig-20261223.js';
+import { BACK_PLACE } from './project-model-tour-seat-fold-20261224.js';
 
 const DEG = Math.PI / 180;
 const text = (value, source) => Object.freeze({ text: value, source });
@@ -93,6 +94,42 @@ const SUPPORT = {
   ],
 };
 
+// ---- The analysis: the bare sheet with the load on its back, and the simulated displacement on the sheet's own surface. The asset and what was
+// analysed: assets/model-tour/seat-fea-20261224/provenance.json. The legend's end is the field's own maximum. ----
+const out = (axis) => axis.map((v) => -v), [, , BACK_UP] = BACK_PLACE, PAN_UP = onPanel('pan', [0, 0, 1 / MM]).map((v, i) => v - onPanel('pan', [0, 0, 0])[i]);
+export const FEA = Object.freeze({
+  provenanceUrl: 'assets/model-tour/seat-fea-20261224/provenance.json',
+  field: Object.freeze({ url: 'assets/model-tour/seat-fea-20261224/back-load-field.bin.gz', part: 'Seat sheet', fields: ['displacement'],
+    axial: Object.freeze({ from: [-1.4, 0, 0], to: [1.4, 0, 0], axis: [1, 0, 0] }), lift: 0.3 * MM }),
+  legend: Object.freeze({ displacementMax: 14.3 }),
+  strings: Object.freeze({ legend: 'Displacement (mm)', legendMin: '0', legendMax: '14.3', fixture: 'Fixed' }),
+  // The load acts square to the whole back, away from the driver; the arrows end on the back between its openings.
+  loads: Object.freeze([-75, 75].flatMap((u) => [110, 270, 430].map((v) => Object.freeze({ part: 'Seat sheet', at: onPanel('back', [u, v, 2]), dir: out(BACK_UP), onto: true })))),
+  // What the analysis held: three bolt holes in the pan, the top edge, an edge of each ear.
+  fixtures: Object.freeze([
+    ...[[0, -167.5], [44.9, -212.4], [-44.9, -212.4]].map(([u, v]) => Object.freeze({ part: 'Seat sheet', at: onPanel('pan', [u, v, 1]), normal: PAN_UP })),
+    Object.freeze({ part: 'Seat sheet', at: [1.388, 0, 1.977], normal: [0, 0, 1] }),
+    ...[-1, 1].map((side) => Object.freeze({ part: 'Seat sheet', at: [0.46, side * 1.02, 1.661], normal: [0, side, 0] })),
+  ]),
+});
+const fea = (key) => Object.freeze({ text: FEA.strings[key], source: `fea:${key}` });
+const LOADED = { ...view(-138, 26), points: SEAT, fit: [], margin: 1.12, lens: 18 };
+const ANALYSIS = {
+  id: 'analysis', eyebrow: 'Analysis',
+  title: text('Straight-line acceleration', `${PAGE}.engineering.checks[2][0]`),
+  line: text('Simulated at about 1 g of straight-line acceleration, 778 N on the back: the back moves by up to 14.3 mm.', `${PAGE}.engineering.checks[2][2]`),
+  leader: null, duration: 8.8, travel: [0, CUT], caption: [0.6, 7.4], hold: 5.6,
+  camera: { ...LOADED, legendBand: true, path: [{ t: CUT, ...JOIN.front, ...view(-160, 26), margin: 1.04 }, { t: 1.8, hold: 5.8, ...LOADED }, { t: 8.8, ...JOIN.front, ...view(-160, 26), margin: 1.04 }] },
+  pose: [], lines: [],
+  channels: run(8.8, { bare: [[0, 0], [0.9, 1], [7.7, 1], [8.6, 0]], frame: [[0, 0], [0.9, 1], [7.7, 1], [8.6, 0]], screws: [[0, 0], [1.1, 2], [7.6, 2], [8.7, 0]] }),
+  field: { part: FEA.field.part, sweep: [2.4, 3.6], out: [7.0, 7.5], clear: { parts: ['Hip bead, left', 'Hip bead, right'], out: [0.0, 0.9], in: [7.7, 8.6] } }, // (the study's sheet has its hip joints open)
+  overlays: [
+    { kind: 'support', label: fea('fixture'), points: FEA.fixtures, draw: [1.8, 2.4], out: [7.0, 7.5] },
+    { kind: 'loads', label: text('778 N on the back', `${PAGE}.engineering.checks[2][2]`), points: FEA.loads, draw: [2.0, 2.6], out: [7.0, 7.5], phoneBand: true },
+    { kind: 'legend', label: fea('legend'), ticks: [fea('legendMin'), fea('legendMax')], draw: [3.0, 3.5], out: [7.0, 7.5] },
+  ],
+};
+
 const BELTS = {
   id: 'belts', eyebrow: 'Belts',
   title: text('Anti-submarine belts', `${PAGE}.chapters[2].paragraphs[0]`),
@@ -154,7 +191,7 @@ const MOUNTING = {
 const STATUS = {
   id: 'status', eyebrow: 'Status',
   title: text('Built for Mk.7', `${PAGE}.summary[2][1]`),
-  line: text('No numerical structural result or driver-fit trial is claimed.', `${PAGE}.summary[2][1]`),
+  line: text('In use for two years without a failure.', `${PAGE}.summary[2][1]`),
   leader: null, duration: 9.4, travel: [0, CUT], caption: [1.2, 7.4], hold: 5.0,
   camera: { ...JOIN.front, path: [{ t: CUT, ...JOIN.mount, ...view(-152, 34) }, { t: 3.0, ...JOIN.pads, ...view(-176, 30) }, { t: 6.2, ...JOIN.pads, ...view(-168, 34) }] },
   returnHome: [6.4, 8.8],
@@ -168,7 +205,8 @@ export const TOUR = Object.freeze({
   parts: Object.freeze({}),
   // Where the seat stands in its 3:2 cover (measured on assets/editorial/seat-mk7-20261224/seat-wide-1800.webp, pixels darker than 245).
   footprint: Object.freeze({ x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 }),
-  chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: 4 }]),
-  beats: Object.freeze([RESULT, PADS, SUPPORT, BELTS, CUTTING, BENDING, MOUNTING, STATUS]),
+  chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: 5 }]),
+  field: FEA.field,
+  beats: Object.freeze([RESULT, PADS, SUPPORT, ANALYSIS, BELTS, CUTTING, BENDING, MOUNTING, STATUS]),
 });
 export default TOUR;

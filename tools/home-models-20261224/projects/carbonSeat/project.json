@@ -1,0 +1,8 @@
+{
+  "package": { "branch": "carbonSeat-tour2", "commit": "b06d0527", "manifest": "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json", "storedMotion": false },
+  "published": { "cover": "assets/editorial/carbon-seat-20261223/carbonSeat-wide-", "arrival": "assets/detail-drawing-20261224-carbon-seat/carbonSeat.1c1eaef99e/" },
+  "windows": { "wide": { "zoom": 1.24, "cx": 0.5, "cy": 0.5 }, "phone": { "zoom": 2.05, "cx": 0.484, "cy": 0.479 } },
+  "exhibit": { "ratio": 0.5, "maxError": 0.05 },
+  "bodies": [["group:shell"]],
+  "arrival": { "why": "One shell: drawn top to bottom, then built.", "steps": [["*"]] }
+}

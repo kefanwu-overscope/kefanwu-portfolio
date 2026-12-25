@@ -107,6 +107,26 @@ for (const { path, value, add } of fatigueEdits.edits) {
   assert(parent && (Array.isArray(parent) ? key === parent.length : !Object.hasOwn(parent, key)), `Steering fatigue addition is new: ${path.join('.')}`);
   parent[key] = plain(value);
 }
+// 2026-12-23 vine robot's new tour: how two of its fabric bodies were made, a new supplement section after the others (never
+// detailParagraphs or chapters; the owner described the making, the wording is agent judgement). Additions only.
+const vineMadeEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261223-vine.json'));
+assert(/^owner request/.test(vineMadeEdits.status), 'The vine making edits cite the owner request');
+for (const { path, value, add } of vineMadeEdits.edits) {
+  assert(add && path[0] === 'caseStudySupplements' && path[1] === 'vineRobot' && path[2] === 'sections' && path.length === 4, `Vine making edit is a new section of its own supplement: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  assert(Array.isArray(parent) && key === parent.length, `Vine making addition is new: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
+// 2026-12-24 vine robot's new tour: the black strip every body is wound in by, a new last point of the page's outlet and drivetrain list (never
+// detailParagraphs or chapters; the owner described it, the wording is agent judgement). An addition only.
+const vineStripEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261224-vine.json'));
+assert(/^owner request/.test(vineStripEdits.status), 'The vine strip edit cites the owner request');
+for (const { path, value, add } of vineStripEdits.edits) {
+  assert(add && path[0] === 'projectData' && path[1] === 'vineRobot' && path[2] === 'details' && path[4] === 'points' && path.length === 6, `Vine strip edit is a new point of a details list: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  assert(Array.isArray(parent) && key === parent.length, `Vine strip addition is new: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
 // polish-20261222, CFD pictures: chapters 01, 02 and 04 change picture (and 02, 04 their caption), the two chat-window
 // screenshots leave the gallery and the media sizes, and the crop of one of them joins. A chapter's picture fields
 // only, never its text; each edit names the exact baseline value it replaces or removes, "add" entries are new.
@@ -155,6 +175,16 @@ for (const { path, from, value, add } of seatEdits.edits) {
   assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Seat edit replaces the exact baseline value: ${path.join('.')}`);
   parent[key] = plain(value);
 }
+// 2026-12-24 the Mk.7 seat's analysis and its two years of use: the check row, the status row, the analysis picture's captions and the sentences that said there
+// was no numerical result. Each names the exact value it replaces; of the chapters only a picture's note.
+const seatFeaEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261224-seat-fea.json'));
+assert(/^owner request/.test(seatFeaEdits.status), 'The seat analysis edits cite the owner request');
+for (const { path, from, value } of seatFeaEdits.edits) {
+  assert(path[1] === 'seat' && !path.includes('detailParagraphs') && (!path.includes('chapters') || path.at(-1) === 'note'), `Seat analysis edit stays with the seat and out of the chapter archives: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Seat analysis edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
 // 2026-12-24 the seventeenth project, jA/Cket (jacket-20261224): the baseline has no record of it, so the whole project joins
 // it here, after the brake: project record, case study, supplement and media sizes. Its archive and its reading copy are pinned by
 // the file from this date on, as the other sixteen are by the baseline commit. Nothing of another project may stand in it.
@@ -171,6 +201,56 @@ for (const [name, value] of Object.entries(addition.caseStudyMedia)) {
   original.caseStudyMedia[name] = plain(value);
 }
 const newReading = new Map(original.caseStudyData[addition.key].chapters.map(chapter => { const reading = chapter.reading; delete chapter.reading; return [chapter.id, reading]; }));
+// 2026-12-24 the carbon seat's tour: one sentence of the record note, and one new supplement section, "Fabrication" (never detailParagraphs;
+// one sentence of a chapter's reading copy is checked below).
+const carbonEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261224-carbonSeat.json'));
+assert(/^owner request/.test(carbonEdits.status), 'The carbon seat edits cite the owner request');
+for (const { path, from, value, add } of carbonEdits.edits) {
+  assert(path[1] === 'carbonSeat' && !path.includes('chapters') && !path.includes('detailParagraphs'), `Carbon seat edit stays with the carbon seat and out of the chapter archives: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  if (add) { assert(Array.isArray(parent) && path.at(-2) === 'sections' && key === parent.length, `Carbon seat addition is a new last section: ${path.join('.')}`); parent.push(plain(value)); continue; }
+  assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Carbon seat edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
+// 2026-12-24 the Javelin's tour: what has and has not been done yet (the motors spun on a stand, nothing flown), and one new supplement
+// section, "Bench test" (never detailParagraphs; one sentence of a chapter's reading copy is checked below).
+const javelinEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261224-javelin.json'));
+assert(/^owner request/.test(javelinEdits.status), 'The Javelin edits cite the owner request');
+for (const { path, from, value, add } of javelinEdits.edits) {
+  assert(path[1] === 'javelin' && !path.includes('chapters') && !path.includes('detailParagraphs'), `Javelin edit stays with the Javelin and out of the chapter archives: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  if (add) { assert(Array.isArray(parent) && path.at(-2) === 'sections' && key === parent.length, `Javelin addition is a new last section: ${path.join('.')}`); parent.push(plain(value)); continue; }
+  assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Javelin edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
+// 2026-12-24 the scanner's tour: the copper foil is around the electronics box, not inside it; the cover's text names the acrylic plates and the
+// red stop cap; one hardware item gives the frame's material (the owner's facts of 2026-12-23); the circuit is the owner's design, with one mini
+// breadboard for each stepper driver (2026-12-24). Never detailParagraphs.
+const scannerEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261224-scanner.json'));
+assert(/^owner request/.test(scannerEdits.status), 'The scanner edits cite the owner request');
+for (const { path, from, value, add, insert, part } of scannerEdits.edits) {
+  assert(path[1] === 'scanner' && !path.includes('detailParagraphs'), `Scanner edit stays with the scanner and out of the archives: ${path.join('.')}`);
+  // (a chapter's reading copy is not the archive: its archive, detailParagraphs, is compared with the baseline below)
+  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value, `Scanner reading copy says what the edit says: ${path.join('.')}`); continue; }
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  // (an item put in between moves those after it one on; a "part" edit names the words it changes, once in their text)
+  if (insert) { assert(Array.isArray(parent) && key < parent.length && !parent.some(({ id }) => id === value.id), `Scanner item is new: ${path.join('.')}`); parent.splice(key, 0, plain(value)); continue; }
+  if (part) { assert.equal(parent?.[key]?.split(from).length, 2, `Scanner edit finds its words once: ${path.join('.')}`); parent[key] = parent[key].replace(from, () => value); continue; }
+  if (add) assert(Array.isArray(parent) && key === parent.length, `Scanner addition is new: ${path.join('.')}`);
+  else assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Scanner edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
+// 2026-12-24 the brake rotor's tour: the rotor has been cut and ground (sentences that called it a next step), and two new supplement
+// sections, its versions and its making (never detailParagraphs; two sentences of the chapters' reading copy are checked below).
+const brakeEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261224-brake.json'));
+assert(/^owner request/.test(brakeEdits.status), 'The brake edits cite the owner request');
+for (const { path, from, value, insert } of brakeEdits.edits) {
+  assert(path[1] === 'brakeSim' && !path.includes('chapters') && !path.includes('detailParagraphs'), `Brake edit stays with the brake and out of the chapter archives: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  if (insert) { assert(Array.isArray(parent) && path.at(-2) === 'sections' && key < parent.length, `Brake addition is a section before an existing one: ${path.join('.')}`); parent.splice(key, 0, plain(value)); continue; }
+  assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Brake edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
 const expandedChapters = new Set(refreshEdits.expandedChapters);
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
@@ -379,6 +459,9 @@ await check('17 projects / 68 chapter archives preserve the exact baseline parag
     }
     assert.deepEqual(after, before, `${key}: identities, labels, summaries, engineering checks, notes, images, covers, downloads and next route`);
   }
+  for (const { path, value } of brakeEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Brake reading copy: ${path.join('.')}`);
+  for (const { path, value } of javelinEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Javelin reading copy: ${path.join('.')}`);
+  for (const { path, value } of carbonEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Carbon seat reading copy: ${path.join('.')}`);
   assert.equal(chapterCount, 68);
   assert.equal(paragraphCount, 143);
   for (const name of ['projectData', 'caseStudySupplements', 'caseStudyMedia']) assert.deepEqual(current[name], original[name], `${name} preserved in full`);
@@ -405,9 +488,22 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // 2026-12-24 the AURA module's tour (new dated folders; tools/aura-20261223/README.md): the front swerve module, its cover and its line drawing.
     ['assets/studio-motion/aura-20261223/', 'assets/editorial/aura-20261223/', 'assets/detail-drawing-20261224-aura/'].some(prefix => name.startsWith(prefix)) ||
     // 2026-12-24 the Mk.7 seat's tour (new dated folders; tools/seat-mk7-20261224/README.md): its model, the two machines, cover and line drawing.
-    ['assets/studio-motion/seat-mk7-20261224/', 'assets/model-tour/seat-mk7-20261224/', 'assets/editorial/seat-mk7-20261224/', 'assets/detail-drawing-20261224-seat/'].some(prefix => name.startsWith(prefix)) ||
+    ['assets/studio-motion/seat-mk7-20261224/', 'assets/model-tour/seat-mk7-20261224/', 'assets/model-tour/seat-fea-20261224/', 'assets/editorial/seat-mk7-20261224/', 'assets/detail-drawing-20261224-seat/'].some(prefix => name.startsWith(prefix)) ||
+    // 2026-12-24 the brake rotor's tour (new dated folders; tools/brake-front-20261223/README.md): the front brake's model, the tour's
+    // rotor versions and surface grinder, and the line drawings of the versions.
+    ['assets/studio-motion/brake-front-20261223/', 'assets/model-tour/brake-front-20261223/', 'assets/brake-iterations-20261224/', 'assets/editorial/brake-front-20261223/', 'assets/detail-drawing-20261224-brake/'].some(prefix => name.startsWith(prefix)) ||
+    // 2026-12-24 the brake rotor's tour: the front brake's simulated temperatures over 22 laps, thinned (new dated folder).
+    name.startsWith('assets/model-tour/brake-heat-20261223/') ||
     // 2026-12-23 the sheet-cutting kit's machine: a plain abrasive waterjet (new dated folder).
     name.startsWith('assets/model-tour/waterjet-20261223/') ||
+    // 2026-12-24 the carbon seat's tour (new dated folders; tools/carbon-seat-20261223/README.md): its model and making, cover and line drawing.
+    ['assets/studio-motion/carbon-seat-20261223/', 'assets/editorial/carbon-seat-20261223/', 'assets/detail-drawing-20261224-carbon-seat/'].some(prefix => name.startsWith(prefix)) ||
+    // 2026-12-23 the vine robot's model as photographed: see-through pail, screws, motor (new dated folder; tools/vine-robot-20261223/README.md).
+    name.startsWith('assets/studio-motion/vine-robot-20261223/') ||
+    // 2026-12-24 the Javelin's tour (new dated folders; tools/javelin-20261223/README.md): its model, cover and line drawing.
+    ['assets/studio-motion/javelin-20261223/', 'assets/editorial/javelin-20261223/', 'assets/detail-drawing-20261224-javelin/'].some(prefix => name.startsWith(prefix)) ||
+    // 2026-12-24 the scanner's model and tour (new dated folders; tools/scanner-20261223/README.md, tools/model-tour/README.md).
+    ['assets/studio-motion/scanner-20261223/', 'assets/model-tour/scanner-20261223/', 'assets/editorial/scanner-20261223/', 'assets/detail-drawing-scanner-20261224/'].some(prefix => name.startsWith(prefix)) ||
     // polish-20261222: the CFD chapter 01 picture, a lossless crop of a screenshot already published (new dated folder).
     name === 'assets/ansys-cfd-20261222/task-list.webp' ||
     // guides-20261222: steps of the published leadership photograph and a render of the published rotor model (new dated folder).
@@ -460,7 +556,9 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     ['assets/editorial/lines-20261223/', 'assets/detail-drawing-20261223/'].some(prefix => name.startsWith(prefix)) ||
     name === 'models/room-current/steering.f96a09aaf3c75d73.glb.gz' ||
     // home-models-20261224: new models on the homepage and in the studio.
-    ['assets/editorial/home-models-20261224/', 'assets/exploded/home-models-20261224/', 'assets/editorial/lines-20261224/', 'assets/detail-drawing-home-20261224/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261224.json', 'models/room-current/aura.e85c650cb61022f2.glb.gz', 'models/room-current/seat.ad2622552b67c021.glb.gz'].includes(name);
+    ['assets/editorial/home-models-20261224/', 'assets/exploded/home-models-20261224/', 'assets/editorial/lines-20261224/', 'assets/detail-drawing-home-20261224/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261224.json', 'models/room-current/aura.e85c650cb61022f2.glb.gz', 'models/room-current/seat.ad2622552b67c021.glb.gz'].includes(name) ||
+    // home-models-20261225: new models on the homepage and in the studio.
+    ['assets/editorial/home-models-20261225/', 'assets/exploded/home-models-20261225/', 'assets/editorial/lines-20261225/', 'assets/detail-drawing-home-20261225/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261225.json', 'models/room-current/vineRobot.ea16b27563441d53.glb.gz', 'models/room-current/javelin.1487c63debb3ef82.glb.gz', 'models/room-current/scanner.776d168340b5a6ba.glb.gz', 'models/room-current/brakeSim.a7c31c4b9a101575.glb.gz', 'models/room-current/carbonSeat.d229204f424e3103.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 

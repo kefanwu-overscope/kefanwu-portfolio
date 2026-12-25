@@ -126,7 +126,7 @@ const projectData = {
       {
         "title": "Concept",
         "points": [
-          "Four-motor tail-sitter: vertical quadcopter takeoff, then a tip-over into forward flight.",
+          "Four-motor tail-sitter, designed to take off vertically like a quadcopter and then tip over into forward flight. Neither has been done yet.",
           "No flaps, ailerons, rudders, or servos: simpler mechanics require harder software, with all attitude control through motor mixing.",
           "The 300 km/h target drives every shape and material decision."
         ]
@@ -273,7 +273,7 @@ const projectData = {
     "kicker": "Formula SAE / Mk.7 / seat design & fabrication",
     "title": "Mk.7 driver seat",
     "image": "assets/cover-aluminum-seat.webp",
-    summary: "Designed and fabricated the 5052-H32 aluminum driver seat for the Mk.7 Formula SAE car. The project connects a perforated pan, back, and folded sides to their cockpit context; the supporting analysis image is retained without a numerical result.",
+    summary: "Designed and fabricated the 5052-H32 aluminum driver seat for the Mk.7 Formula SAE car. The project connects a perforated pan, back, and folded sides to their cockpit context; in a simulation of about 1 g of straight-line acceleration, 778 N on the back, the back moves by up to 14.3 mm.",
     "highlights": [
       "Designed and fabricated the Mk.7 driver seat.",
       "The Mk.7 seat geometry uses perforated panels and folded sides.",
@@ -311,7 +311,7 @@ const projectData = {
         "title": "Supporting record",
         "points": [
           "The gallery retains the original seat CAD and support-analysis image as project context.",
-          "No numerical seat-analysis result or driver-count validation is claimed here."
+          "Simulated at about 1 g of straight-line acceleration, 778 N on the back: the back moves by up to 14.3 mm."
         ]
       }
     ],
@@ -324,7 +324,7 @@ const projectData = {
       {
         "src": "assets/seat-fea.webp",
         "alt": "Seat support finite element analysis result",
-        "caption": "Seat analysis"
+        "caption": "Seat analysis: simulated displacement with 890 N on the back, 15.67 mm at most"
       },
       {
         "src": "assets/fsae-mk7-cockpit.webp",
@@ -419,7 +419,7 @@ const projectData = {
     "kicker": "Formula SAE / Brake design / Thermal & structural analysis",
     "title": "FSAE Racecar Brake",
     "image": "assets/editorial/brake-dr-20261005/brakeSim-wide-1800.webp?v=8aba11208295",
-    "summary": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The design review reports 23% less mass and 19% less rotational inertia than Mk.7, with the front rotor predicted to spend 90.75% of the time after three warm-up laps at 350–450°C. Thermal modeling, structural FEA and reference fatigue analysis guide the design; fabrication and rear-rotor cooling remain the next steps.",
+    "summary": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The design review reports 23% less mass and 19% less rotational inertia than Mk.7, with the front rotor predicted to spend 90.75% of the time after three warm-up laps at 350–450°C. Thermal modeling, structural FEA and reference fatigue analysis guide the design. The rotor has been waterjet-cut and ground; caliper rebuilding and rear-rotor cooling remain next steps.",
     "highlights": [
       "Reduced the design mass from 1.39 to 1.07 lb and rotational inertia from 11.55 to 9.35 lb·in²: 23% and 19% below Mk.7, respectively.",
       "Predicted 90.75% front-rotor time at 350–450°C after three warm-up laps, exceeding the 80% design target in the simulation.",
@@ -470,9 +470,9 @@ const projectData = {
         ]
       },
       {
-        "title": "Fabrication and integration next steps",
+        "title": "Fabrication and next steps",
         "points": [
-          "Waterjet the rotor, surface-grind the friction faces, and rebuild the retained calipers.",
+          "The rotor was cut on a waterjet, then surface-ground. The retained calipers still have to be rebuilt.",
           "Inspect the Mk.6 brake-line hardware for reuse and complete line routing and service access.",
           "Resolve the cold rear-rotor condition with the aerodynamics team. Vehicle measurements would then test the modeled thermal behavior."
         ]
@@ -612,7 +612,7 @@ const projectData = {
     highlights: [
       "Calibrated at 14 known distances, reducing stable-range error below 3 percent beyond roughly 30 cm.",
       "Captured 2,206 measurements over a 140 mm by 165 mm area of a small test object.",
-      "Owned LiDAR calibration, electrical architecture, and gantry mechanism design with teammate Jacob Likins.",
+      "Designed the circuit; owned LiDAR calibration and gantry mechanism design with a teammate.",
       "Built around Arduino Nano ESP32, DRV8825 drivers, NEMA 17 steppers, 12 V supply, and an emergency stop.",
       "Replaced a less accurate servo pan/tilt concept with a gantry for repeatable scan coordinates.",
       "Reduced sensor power-supply noise through shielding, copper foil, and wiring changes."
@@ -622,9 +622,9 @@ const projectData = {
       {
         title: "Role and system",
         points: [
-          "Designed and assembled the gantry, calibrated TFmini-S LiDAR, and built the Arduino Nano ESP32 electrical system.",
+          "Designed and assembled the gantry, calibrated TFmini-S LiDAR, and designed and built the Arduino Nano ESP32 electrical system.",
           "Raster motion pairs each distance reading with carriage position to plot the object's digital outline.",
-          "Worked with teammate Jacob Likins on repeatable motion and clean sensor data."
+          "Worked with a teammate on repeatable motion and clean sensor data."
         ]
       },
       {
@@ -640,7 +640,7 @@ const projectData = {
         points: [
           "Used a 12 V, 12.5 A motor supply, DRV8825 drivers, motor-rail capacitors, and fan cooling.",
           "Emergency stop cuts motor voltage while keeping Arduino logic alive, preserving state during safer testing.",
-          "Copper-lined the PETG enclosure and shielded LiDAR wiring to reduce power-supply and motor noise."
+          "Wrapped the PETG enclosure in copper foil as shielding, and shielded the LiDAR wiring, to reduce power-supply and motor noise."
         ]
       },
       {
@@ -785,6 +785,7 @@ const projectData = {
           "The hand-cut outlet is the robot's highest-stress region. It mounts from inside with wide flanges to increase both sealing contact area and area moment of inertia.",
           "Converters bolt to the fixed outlet through separate TPU gaskets, accommodating all three body types.",
           "Uneverted bodies wind onto an internal spool on two flanged ball bearings, DC-motor-driven through a McMaster 6133N114 flexible coupling and 8 mm steel shaft.",
+          "A black fabric strip ties each body's inner end to the internal spool, so turning the spool retracts or extends the vine.",
         ],
       },
       {

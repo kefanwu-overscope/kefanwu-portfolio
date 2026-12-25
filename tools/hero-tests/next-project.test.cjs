@@ -110,7 +110,7 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
       assert.equal(await page.evaluate(() => document.querySelector(".next-link").innerText.replace(/\s+/g, " ").trim().toLowerCase()), "next case / 12 pool sniper.");
       await ctx.close();
     });
-    for (const [size, url] of [[1486, "case-study.html?project=brakeSim"], [390, "project-3d.html?project=aura&story=classic"], [1486, "case-study.html?project=steering&story=classic"]]) {
+    for (const [size, url] of [[1486, "case-study.html?project=brakeSim&story=classic"], [390, "project-3d.html?project=aura&story=classic"], [1486, "case-study.html?project=steering&story=classic"]]) {
       await t.test(`${url} at ${size}: the hint is there before the first stage only`, async () => {
         const { ctx, page, errors } = await open(size, url);
         await page.waitForSelector(".case-motion-story.is-enhanced", { timeout: 30000 });

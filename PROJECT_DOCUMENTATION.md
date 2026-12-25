@@ -1,10 +1,14 @@
 # Portfolio Website Project Documentation
 
+## Vine robot, carbon seat, Javelin, LiDAR scanner and brake: guided tours · 2026-12-24
+
+Five more projects open with a tour of their own model, Design then Fabrication. The model, its sources and what is schematic are in `tools/<vine-robot|carbon-seat|javelin|scanner|brake-front>-20261223/README.md`; the staging is in `tools/model-tour/README.md`. New record sections: Javelin "Bench test" (the motors have been spun on a stand, nothing has flown), carbon seat "Fabrication", brake "Design iterations" and "Fabrication" (waterjet-cut, then surface-ground, 0.187 in). The scanner's record names its circuit as designed for the project, one mini breadboard for each driver, acrylic plates and the copper-foil wrap. The five homepage cards, their line drawings and the studio exhibits show the same models; older sections below describe the cards and models before this date.
+
 ## The seventeenth project: jA/Cket, a Peltier cooling module · 2026-12-24
 
 The owner asked for the project; it is the cooling module of a team's course project and stands at place 04, after the brake.
 Its key is `jacket`. Its page has the same parts as every other: brief, four chapters, evidence review, figures, technical
-record, live model, drawing-in, card with a 60-frame-a-second pass. Its first screen is a guided tour (thirteen beats, 114.2 s, Design and Fabrication), the fourth project with one; the pinned
+record, live model, drawing-in, card with a 60-frame-a-second pass. Its first screen is a guided tour (thirteen beats, 119.4 s, Design and Fabrication; step 03 also shows how a Peltier module works), the fourth project with one; the pinned
 story with its callouts is at `?story=classic`. What the tour draws without a record: `tools/model-tour/README.md`, "The cooling module's tour". There is no photograph: renders and two charts drawn from
 the numbers. The studio has no exhibit of it yet. Every count of projects in the pages, the filters and the tests is 17; the
 next links run brakeSim, jacket, scanner. Sources of the model: `tools/jacket-model-20261223/README.md`; of the page, its
@@ -13,8 +17,8 @@ charts and its frames, with the kinds of its numbers: `tools/jacket-page-2026122
 
 ## Mk.7 driver seat: a guided tour of how it is made up and made · 2026-12-24
 
-The seat's two detail pages open on a self-running model tour, on the engine steering, vineRobot and AURA use: 8 beats, 78.5 s, a
-Design and a Fabrication chapter. It is drawn from a new model of the seat, `assets/studio-motion/seat-mk7-20261224/`: the folded sheet
+The seat's two detail pages open on a self-running model tour, on the engine steering, vineRobot and AURA use: 9 beats, 87.3 s, a
+Design and a Fabrication chapter; the Design step "Analysis" shows a simulated displacement (778 N on the back), not a strength result. It is drawn from a new model of the seat, `assets/studio-motion/seat-mk7-20261224/`: the folded sheet
 after the CAD, what was put on it after photographs (sources: `tools/seat-mk7-20261224/README.md`). The same sheet lies flat on the cutting
 table, is bent, and stands as the seat. The plasma cutter and the bender are schematic, and the sheet's thickness, which the owner has
 not given, is stated nowhere. The homepage card and the studio exhibit show the same model; `?story=classic` keeps the earlier one. How it is done is an
@@ -396,7 +400,7 @@ backup integrity and publication status are recorded in
   1280×854 frames. Stage the original scene at 640×427 before the exact 2× output
   change to preserve projection. Detail models retain their existing 640 CSS-pixel
   maximum; increased pixel density does not enlarge the page layout.
-- Homepage cards use `assets/exploded/manifest.json` at 640×427. Fifteen existing
+- Homepage cards used `assets/exploded/manifest.json` at 640×427 (until the white theme; since 2026-12-24 `manifest-white-20261225.json`). Fifteen existing
   sequences and matching cover sets remain byte-for-byte unchanged. Education
   receives new continuous graphite staging in its responsive cover and both
   animation resolutions; its source camera, 26 components, materials and complete
@@ -487,7 +491,7 @@ The planned backup is `C:/Users/oc/Desktop/kefanwu-portfolio-backup-2026-09-13-c
 `release-metadata.json` and `deployment-verification.json` establish exact commit
 and online status when publication completes.
 
-All 16 project cards link to native case pages, with 16 editorial stories and 64
+All project cards (16 then, 17 since 2026-12-24) link to native case pages; there were 16 editorial stories and 64
 chapters. Each page retains the source gallery, image zoom, technical records and
 cyclic next-project navigation. The homepage project modal is removed.
 
@@ -559,7 +563,7 @@ The visual direction is white, quiet and precise (since 2026-10-11; the earlier 
 
 - Real race-car hero photo blended into white, with a sharp car/driver and a soft natural fade.
 - Minimal copy with strong technical nouns; readable type sizes.
-- The original 16-card project gallery with neutral 2 px animation sliders.
+- The 17-card project gallery; a card's model moves on mouse rest or a held finger, with a neutral 2 px slider.
 - Thin rules, restrained surfaces and small-radius UI; no purple and no decorative gradient blobs.
 - Project details inside native case pages with chapters, source records and image zoom.
 - No marketing-style hero cards or decorative gradient blobs.
@@ -590,8 +594,8 @@ Since 2026-12-04 there is no skills ticker above the hero name (removed at the o
 
 ### Selected Work
 
-The selected work grid links to all 16 native case pages. Preserve homepage order
-in case numbering and next-project navigation: Steering, Vine Robot, FSAE Racecar Brake, LiDAR Scanner, Javelin, Material Testing, AURA, Carbon Seat, Driver Seat, CFD, Pool Sniper, LineFollower, Smelly, Telecaster, Education, and FTC (order since 2026-10-13).
+The selected work grid links to all 17 native case pages. Preserve homepage order
+in case numbering and next-project navigation: Steering, Vine Robot, FSAE Racecar Brake, jA/Cket, LiDAR Scanner, Javelin, Material Testing, AURA, Carbon Seat, Driver Seat, CFD, Pool Sniper, LineFollower, Smelly, Telecaster, Education, and FTC (order since 2026-12-24).
 
 ### Flagship Program
 

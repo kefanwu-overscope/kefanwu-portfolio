@@ -1,0 +1,32 @@
+// Colours (sRGB) and surface of the bought parts inside the Javelin (onboard.mjs), read from the owner's photographs of the open bay, a bare speed
+// controller and the power board; what no photograph shows is marked assumed. parts.mjs puts these after its own slots.
+export const ONBOARD_SLOTS = [
+  { name: 'Rough motor centre', srgb: '#2e363b', metalness: 0.5, roughness: 0.72 },
+  { name: 'Black circuit board', srgb: '#15171b', metalness: 0, roughness: 0.5, clearcoat: 0.08, finish: { specular: 0.4 } },
+  { name: 'Blue circuit board', srgb: '#123a72', metalness: 0, roughness: 0.4, clearcoat: 0.3 },
+  { name: 'Gold pads', srgb: '#c9a055', metalness: 0.85, roughness: 0.36 },
+  { name: 'Solder', srgb: '#c9cccd', metalness: 0.9, roughness: 0.3 },
+  { name: 'Black chips', srgb: '#202225', metalness: 0, roughness: 0.55 },
+  { name: 'Brown capacitors', srgb: '#8b5f49', metalness: 0, roughness: 0.45 },
+  { name: 'Grey coil', srgb: '#85837f', metalness: 0.15, roughness: 0.62 },
+  { name: 'Cream plugs', srgb: '#d8d2c2', metalness: 0, roughness: 0.5 },
+  { name: 'Yellow plugs', srgb: '#dcae3c', metalness: 0, roughness: 0.48 },
+  { name: 'Brass inserts', srgb: '#c79d4d', metalness: 0.95, roughness: 0.3 },
+  { name: 'Red silicone lead', srgb: '#c22a20', metalness: 0, roughness: 0.42, clearcoat: 0.12 },
+  { name: 'Black silicone lead', srgb: '#1a1a1c', metalness: 0, roughness: 0.4, clearcoat: 0.12 },
+  { name: 'White wire', srgb: '#d9d7d2', metalness: 0, roughness: 0.5 },
+  { name: 'Purple wire', srgb: '#7a4b8f', metalness: 0, roughness: 0.5 },
+  { name: 'Green wire', srgb: '#1f7f78', metalness: 0, roughness: 0.5 },
+  { name: 'Blue wire', srgb: '#2b4da0', metalness: 0, roughness: 0.5 },
+  { name: 'Yellow wire', srgb: '#d0a63a', metalness: 0, roughness: 0.5 },
+  { name: 'Clear tubing', srgb: '#a3a8a6', metalness: 0, roughness: 0.28, clearcoat: 0.5 },
+  { name: 'Ceramic', srgb: '#b59c7c', metalness: 0, roughness: 0.6 },
+  { name: 'Silvered face', srgb: '#cfd1cf', metalness: 0.85, roughness: 0.42 },
+  { name: 'Black pack wrap', srgb: '#1c1d20', metalness: 0, roughness: 0.4, clearcoat: 0.18, finish: { specular: 0.55 } },
+  { name: 'Black shrink sleeve', srgb: '#141416', metalness: 0, roughness: 0.38, clearcoat: 0.25 },
+  { name: 'Dark red strip', srgb: '#6d1a1c', metalness: 0, roughness: 0.4, clearcoat: 0.3 },
+  { name: 'Hook and loop', srgb: '#1b1b1c', metalness: 0, roughness: 0.95, finish: { specular: 0.25 } },
+  { name: 'Capacitor sleeve', srgb: '#1d1a1f', metalness: 0, roughness: 0.3, clearcoat: 0.3 },
+  { name: 'Capacitor band', srgb: '#a9bfd0', metalness: 0, roughness: 0.32, clearcoat: 0.3 },
+  { name: 'Grey metal case', srgb: '#3f4448', metalness: 0.3, roughness: 0.72, finish: { specular: 0.3 } },   // assumed: no photograph shows the transmitter or the module; dark and dull, as the tail's openings are in the one from behind (a shinier case shone white through them)
+];

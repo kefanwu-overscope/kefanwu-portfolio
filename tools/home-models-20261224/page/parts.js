@@ -7,15 +7,16 @@ import { matches } from './select.mjs';
 //   pick(...).turn([ax, ay, az], radians, [x, y, z])  about an axis through that point (the origin when left out)
 //   pick(...).show(true | false)
 //   pick(...).fade(0 to 1)                          its finish stays; it drops no shadow while it is not whole
+//   pick(...).tint('#rrggbb', 0 to 1, light)       a colour laid on its finish, which keeps its light and shade; light: how light the bare finish stands (0 to 1)
 //   pick(...).box()                                 its own middle and size as the package holds it, for turning about: { center, size }
 export function createParts(nodes, manifest) {
   const all = manifest.nodes.map((source, index) => ({ object: nodes[index], name: source.name, group: source.group,
-    materials: (source.materialIndices || [0]).map((slot) => manifest.materials[slot]?.name || ''), pale: null, own: null }));
+    materials: (source.materialIndices || [0]).map((slot) => manifest.materials[slot]?.name || ''), pale: null, own: null, dyed: null }));
   if (new Set(nodes).size !== nodes.length) throw new Error('A posed model needs every part as its own mesh');
   const extra = new THREE.Matrix4(), turn = new THREE.Matrix4(), axis = new THREE.Vector3();
   const touched = new Map();
   const state = (part) => {
-    if (!touched.has(part)) touched.set(part, { matrix: new THREE.Matrix4(), visible: null, fade: 1 });
+    if (!touched.has(part)) touched.set(part, { matrix: new THREE.Matrix4(), visible: null, fade: 1, tint: null });
     return touched.get(part);
   };
   // A copy of a finish that can let light through. three's own copy leaves out how a finish draws itself, so that is carried over by hand.
@@ -24,6 +25,20 @@ export function createParts(nodes, manifest) {
     copy.onBeforeCompile = material.onBeforeCompile; copy.customProgramCacheKey = material.customProgramCacheKey;
     copy.transparent = true; copy.userData = material.userData;
     return copy;
+  };
+  // A copy of a finish that wears a colour, as the brake's tour colours its disc (project-model-tour-brake-heat-20261223.js, ON_METAL).
+  const coloured = (material) => {
+    const copy = material.clone(), uniforms = { uDye: { value: new THREE.Vector3() }, uDyeMix: { value: 0 }, uDyeLight: { value: .6 } };
+    copy.userData = material.userData;
+    copy.onBeforeCompile = (shader, renderer) => {
+      material.onBeforeCompile.call(copy, shader, renderer); Object.assign(shader.uniforms, uniforms);
+      shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec3 uDye;\nuniform float uDyeMix;\nuniform float uDyeLight;\nvoid main() {').replace(/\}\s*$/, `
+        float dyeLight = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722)) / uDyeLight;
+        vec3 dyed = mix(uDye * (0.42 + 0.58 * min(dyeLight, 1.0)), vec3(1.0), 0.42 * smoothstep(1.0, 1.5, dyeLight));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, dyed, uDyeMix);\n}\n`);
+    };
+    copy.customProgramCacheKey = () => `${material.customProgramCacheKey.call(material)}|dye`;
+    return { copy, uniforms };
   };
   const undo = () => {
     for (const part of touched.keys()) {
@@ -47,6 +62,7 @@ export function createParts(nodes, manifest) {
       },
       show(value) { for (const part of chosen) state(part).visible = Boolean(value); return handle; },
       fade(value) { for (const part of chosen) state(part).fade *= Math.max(0, Math.min(1, value)); return handle; },
+      tint(hex, amount, light = .6) { for (const part of chosen) state(part).tint = { rgb: [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255), amount: Math.max(0, Math.min(1, amount)), light }; return handle; },
       box() {
         const box = new THREE.Box3(), one = new THREE.Box3();
         for (const { object } of chosen) { object.geometry.computeBoundingBox(); box.union(one.copy(object.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().compose(object.position, object.quaternion, object.scale))); }
@@ -60,11 +76,18 @@ export function createParts(nodes, manifest) {
     pose(card, at) {
       undo();
       card.pose(at, { pick });
-      for (const [part, { matrix, visible, fade }] of touched) {
+      for (const [part, { matrix, visible, fade, tint }] of touched) {
         const { object } = part;
         part.own = { visible: object.visible, castShadow: object.castShadow, material: object.material };
         object.updateMatrix(); object.matrix.premultiply(matrix); object.matrixWorldNeedsUpdate = true;
         if (visible !== null) object.visible = visible;
+        if (tint?.amount > 0) {
+          if (fade < 1) throw new Error(`${part.name}: a tint and a fade at once`);
+          const own = [].concat(object.material);
+          part.dyed ??= own.map(coloured);
+          for (const { uniforms } of part.dyed) { uniforms.uDye.value.fromArray(tint.rgb); uniforms.uDyeMix.value = tint.amount; uniforms.uDyeLight.value = tint.light; }
+          object.material = Array.isArray(object.material) ? part.dyed.map(({ copy }) => copy) : part.dyed[0].copy;
+        }
         if (fade <= 0) object.visible = false;
         else if (fade < 1) {
           const own = [].concat(object.material);

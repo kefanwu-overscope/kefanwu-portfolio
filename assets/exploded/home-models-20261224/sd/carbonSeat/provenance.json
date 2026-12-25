@@ -1,0 +1,39 @@
+{
+  "project": "carbonSeat",
+  "revision": "home-models-20261224",
+  "what": "The finished shell opens at its outermost ply and is built up again on it: plies one after the other, with a small reinforcement patch over the seat pan after every second one, until the shell is whole.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/carbonSeat/card.mjs",
+  "motionSha256": "9e69833abe0065bd0160789ae99e041afd4a45312ea7aa64729cee9985db213c",
+  "sourceManifest": "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json",
+  "sourceManifestSha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30",
+  "camera": {
+    "position": [
+      5.537104606628418,
+      6.2204499244689915,
+      9.496232032775882
+    ],
+    "target": [
+      -0.03768730163574219,
+      1.4261293411254883,
+      0.01908397674560569
+    ],
+    "up": [
+      -0.20265238652933804,
+      0.9166490062782604,
+      -0.3445092299533372
+    ],
+    "zoom": 1,
+    "frameWidth": 8.733560940196403,
+    "frameAspect": 1.4988290398126465
+  },
+  "cover": "assets/editorial/carbon-seat-20261223/carbonSeat-wide-1800.webp?v=87473cda5c4e",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 748890,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

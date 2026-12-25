@@ -1,0 +1,52 @@
+{
+ "status": "owner request of 2026-12-23: a guided tour for the Javelin. The owner said the motors have been spun on a bench stand and that nothing has flown; the wording is agent judgement.",
+ "date": "2026-12-24",
+ "why": "One line read as if the aircraft had already taken off and turned over into forward flight, and one called the animation intended flight. Both now say what has and has not been done, and a new supplement section, \"Bench test\", carries the sentence the tour quotes for the motors on their stand. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "javelin",
+    "details",
+    0,
+    "points",
+    0
+   ],
+   "from": "Four-motor tail-sitter: vertical quadcopter takeoff, then a tip-over into forward flight.",
+   "value": "Four-motor tail-sitter, designed to take off vertically like a quadcopter and then tip over into forward flight. Neither has been done yet."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "javelin",
+    "sections",
+    3
+   ],
+   "add": true,
+   "value": {
+    "id": "javelin-bench-test",
+    "title": "Bench test",
+    "items": [
+     {
+      "id": "javelin-bench-motor-test",
+      "label": "Motors",
+      "value": "The motors have been spun on a white bench stand; the aircraft has not flown."
+     }
+    ]
+   }
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "javelin",
+    "chapters",
+    3,
+    "paragraphs",
+    1
+   ],
+   "value": "The motors have been spun on a bench stand, but the aircraft has not flown. Fail-safe behavior, thrust-mixing tuning, and flight testing following regulatory review remain next work. The animation illustrates the intended flight sequence; measured speed is still a separate milestone."
+  }
+ ]
+}

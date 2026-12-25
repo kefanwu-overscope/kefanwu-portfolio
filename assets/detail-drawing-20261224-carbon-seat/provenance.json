@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-24",
+ "purpose": "Line layer for the carbon seat's \"drawn, then built\" arrival on the project pages where its tour runs (project-motion-arrival.js, TOUR_DRAWINGS): one transparent layer, registered on the tour's own frame-0 cover.",
+ "why": "The tour's model is the smooth shell with its real weave (assets/studio-motion/carbon-seat-20261223/). The pinned story, ?story=classic, keeps its own model, cover and drawing in assets/detail-drawing-20261027/.",
+ "model": {
+  "manifest": "assets/studio-motion/carbon-seat-20261223/manifest.a76ca4e586db8c68.json",
+  "sha256": "a76ca4e586db8c68c703d6ed895b7d231decbfb2b49ecb85c48f9334243acb30"
+ },
+ "cover": "assets/editorial/carbon-seat-20261223/carbonSeat-wide-1800.webp",
+ "method": "The published drawing pipeline of 2026-10-27, with room for more parts (255 rather than 127) and two changes. The package keeps the shell in two halves, only so that they can part when the mold comes out; they are drawn as one body, so there is no line where they meet: the seat is one shell. And marks of 8 px or fewer with nothing beside them are left out (one, of 3 px, on the pan). Otherwise as before: visible outlines and folds of the live model at frame 0, 3600 x 2400, box filtered to 1800 and 900 px, lossless WebP.",
+ "projects": {
+  "carbonSeat": {
+   "dir": "assets/detail-drawing-20261224-carbon-seat/carbonSeat.1c1eaef99e/",
+   "steps": 1,
+   "why": "One moulded shell: drawn top to bottom, then built.",
+   "bytes": {
+    "900": 7346,
+    "1800": 9588
+   },
+   "registration": {
+    "meanAbs": 0.1643,
+    "p99": 3,
+    "max": 65
+   },
+   "files": {
+    "0-1800.webp": "458c535922c9fa3ff73861bc0c709109417d75b73df63747efecc298cc5e3d07",
+    "0-900.webp": "89136828587fdd3e295f7647707c791202cf3c929d8678c39e8c96c959115653"
+   }
+  }
+ },
+ "cover_note": "The cover was drawn from the package before the local patches (manifest.297806b1fc1853e8.json, never published). The two show the same outline: of 1800 x 1200 px, 40 single ones along it differ by more than 20 of 255, by 65 at the most."
+}
