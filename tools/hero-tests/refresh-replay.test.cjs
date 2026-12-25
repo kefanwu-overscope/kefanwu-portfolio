@@ -200,7 +200,7 @@ test("every refresh plays", { skip: !chromium && "Playwright not found (set PLAY
         assert.equal(r.state.arm, "now");
         const cards = await readGrid(page);
         assert.equal(cards.reason, "", `${step}: ${cards.reason}`);
-        assert.equal(cards.drawn, 16, `${step}: ${cards.phases.join(" ")}`);
+        assert.equal(cards.drawn, 15, `${step}: ${cards.phases.join(" ")}`);
       }
       assert.deepEqual(errors, []);
       await ctx.close();
@@ -409,7 +409,7 @@ test("every refresh plays", { skip: !chromium && "Playwright not found (set PLAY
         await heroDone(page);
         await page.waitForFunction(() => window.__cardDraw, null, { timeout: 8000 });
         assert.equal((await cardState(page)).reason, reason, JSON.stringify(c));
-        if (!reason) assert.equal((await readGrid(page)).drawn, 16, "Fast 3G reading: every card draws");
+        if (!reason) assert.equal((await readGrid(page)).drawn, 15, "Fast 3G reading: every card draws");
         assert.deepEqual(errors, []);
         await ctx.close();
       }

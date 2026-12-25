@@ -93,7 +93,7 @@ async function ready(page) {
   await page.waitForFunction(() => window.__heroDraw && window.__heroDraw.state === "done", null, { timeout: 15000 });
   await page.waitForFunction(() => {
     const qa = window.__cardDraw;
-    return qa && qa.enabled && Object.values(qa.cards).filter((c) => c.phase === "primed").length === 16;
+    return qa && qa.enabled && Object.values(qa.cards).filter((c) => c.phase === "primed").length === 15;
   }, null, { timeout: 15000 });
 }
 const stopKeyTop = (page, key, at = 0.3) => page.evaluate(([k, f]) => {
@@ -299,7 +299,7 @@ test("a fast scroll no longer loses a card's drawing", { skip: !chromium && "Pla
       await sleep(2000);
       const s = await state(page);
       const done = Object.entries(s.cards).filter(([, c]) => drew(c));
-      assert.equal(done.length, 16, line(s));
+      assert.equal(done.length, 15, line(s));
       for (const [k, c] of done) { assert.equal(c.plays, 1, `${k} drew once`); assert.equal(c.restarts, 0, `${k} never restarted`); }
       assert.deepEqual(errors, []);
       await ctx.close();

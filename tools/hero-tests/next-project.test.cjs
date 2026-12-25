@@ -110,24 +110,25 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
       assert.equal(await page.evaluate(() => document.querySelector(".next-link").innerText.replace(/\s+/g, " ").trim().toLowerCase()), "next case / 12 pool sniper.");
       await ctx.close();
     });
-    // Off the homepage since 2026-12-24 (owner), still open by its address: its page works without a place in the list.
-    await t.test("the CFD page has no number, and its links lead to the first project and to the project list", async () => {
-      for (const [size, url] of [[1486, "case-study.html?project=ansysCfd"], [390, "case-study.html?project=ansysCfd"], [1486, "project-3d.html?project=ansysCfd"], [390, "project-3d.html?project=ansysCfd"]]) {
+    // Off the homepage since 2026-12-24 and 2026-12-25 (owner), still open by their addresses: their pages work without a place in the list.
+    await t.test("the CFD page and Smelly have no number, and their links lead to the first project and to the project list", async () => {
+      for (const [size, url] of [[1486, "case-study.html?project=ansysCfd"], [390, "case-study.html?project=ansysCfd"], [1486, "project-3d.html?project=ansysCfd"], [390, "project-3d.html?project=ansysCfd"], [1486, "case-study.html?project=formlabs"], [390, "project-3d.html?project=formlabs"]]) {
+        const smelly = url.endsWith("formlabs"), key = url.split("=")[1];
         const { ctx, page, errors } = await open(size, url);
         const s = await page.evaluate(() => {
           const kicker = document.querySelector(".hero-kicker"), label = kicker.querySelector("span"), box = (e) => e.getBoundingClientRect();
           return { words: kicker.innerText.replace(/\s+/g, " ").trim().toLowerCase(), indent: box(label).left - box(document.querySelector("h1")).left, title: document.title, chapters: document.querySelectorAll(".chapter").length, body: document.body.innerText,
             next: document.querySelector(".next-link").innerText.replace(/\s+/g, " ").trim().toLowerCase(), back: document.querySelector(".nav-back").getAttribute("href"), over: document.documentElement.scrollWidth - innerWidth };
         });
-        assert.equal(s.words, "ansys fluent / pyfluent automation"); assert.ok(Math.abs(s.indent) < 3, `no gap where the number was: ${s.indent}`);
-        assert.doesNotMatch(s.body, /case \d+ \/|undefined/i); assert.match(s.title, /^Agent-based CFD/); assert.ok(s.chapters >= 3);
+        assert.equal(s.words, smelly ? "formlabs hackathon / mechanical hardware" : "ansys fluent / pyfluent automation"); assert.ok(Math.abs(s.indent) < 3, `no gap where the number was: ${s.indent}`);
+        assert.doesNotMatch(s.body, /case \d+ \/|undefined/i); assert.match(s.title, smelly ? /^Smelly/ : /^Agent-based CFD/); assert.ok(s.chapters >= 3);
         assert.equal(s.next, "next case / 01 mk.8 steering."); assert.equal(s.back, "index.html#work"); assert.ok(s.over <= 0, `${url} ${size}: ${s.over}`);
         await page.click(".nav-back"); await page.waitForURL("**/index.html#work", { timeout: 15000 });
-        assert.equal(await page.evaluate(() => document.querySelectorAll('a[href*="ansysCfd"], #project-ansysCfd').length), 0, "nothing on the homepage leads to it");
+        assert.equal(await page.evaluate((k) => document.querySelectorAll(`a[href*="${k}"], #project-${k}`).length, key), 0, "nothing on the homepage leads to it");
         assert.deepEqual(errors, []); await ctx.close();
       }
       const { ctx, page } = await open(1486, "case-study.html?project=lineFollower");
-      assert.match(await page.evaluate(() => document.querySelector(".hero-kicker").innerText), /case 11 \/ 16/i); await ctx.close();
+      assert.match(await page.evaluate(() => document.querySelector(".hero-kicker").innerText), /case 11 \/ 15/i); await ctx.close();
     });
     for (const [size, url] of [[1486, "case-study.html?project=brakeSim&story=classic"], [390, "project-3d.html?project=aura&story=classic"], [1486, "case-study.html?project=steering&story=classic"]]) {
       await t.test(`${url} at ${size}: the hint is there before the first stage only`, async () => {

@@ -1,5 +1,5 @@
 /* Editorial summaries for all seventeen standalone project pages.
-   A number is a place in the homepage list; ansysCfd is not in it (owner, 2026-12-24) and has none.
+   A number is a place in the homepage list; ansysCfd (owner, 2026-12-24) and formlabs (owner, 2026-12-25) are not in it and have none.
    Full galleries and technical records continue to come from project-data.js.
    Runtime animation covers override these fallback renders when available.
    Photographs and engineering plots remain unchanged in the shared galleries. */
@@ -1601,7 +1601,7 @@ window.caseStudyData = {
       }
     ],
     "recordNote": "The animation retains the documented source rack/pinion tooth overlap and illustrates pullback and release. It does not establish exact tooth contact, measured launch force, or user-test performance.",
-    "next": "formlabs"
+    "next": "telecaster"
   },
   lineFollower: {
     "number": "11",
@@ -1736,7 +1736,6 @@ window.caseStudyData = {
     "next": "pool"
   },
   formlabs: {
-    "number": "13",
     "title": "Smelly.",
     "label": "Formlabs hackathon / Mechanical hardware",
     deck: "Build the dispensing motion, then test its duty cycle.",
@@ -1858,10 +1857,10 @@ window.caseStudyData = {
         "note": "The integrated machine at the end of the sprint."
       }
     ],
-    "next": "telecaster"
+    "next": "steering"
   },
   telecaster: {
-    "number": "14",
+    "number": "13",
     "title": "Telecaster guitar.",
     "label": "CNC / Woodworking & electronics",
     deck: "Carry a raw walnut blank through a playable instrument.",
@@ -1986,7 +1985,7 @@ window.caseStudyData = {
     "next": "education"
   },
   education: {
-    "number": "15",
+    "number": "14",
     "title": "Guitar education kit.",
     "label": "STEAM hardware / User testing",
     deck: "Use student assembly to test the product requirements.",
@@ -2037,7 +2036,7 @@ window.caseStudyData = {
     summary: [
       [
         "My role",
-        "Individual project — kit hardware, instructions, cost exploration, and student/parent/educator research."
+        "Team project — designed and fabricated the education kit."
       ],
       [
         "Result",
@@ -2118,7 +2117,7 @@ window.caseStudyData = {
     "next": "ftc"
   },
   ftc: {
-    "number": "16",
+    "number": "15",
     "title": "FTC competition robot.",
     "label": "Pioneer Robotics / Team 12589",
     deck: "Make the scoring sequence work as one mechanism system.",

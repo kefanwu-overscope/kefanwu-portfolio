@@ -89,7 +89,7 @@ async function open(browser, base, opts = DESKTOP, query = "?draw=off", init = n
   page.on("requestfailed", settled);
   await page.goto(`${base}/index.html${query}`, { waitUntil: "load" });
   await page.waitForFunction(() => window.cardExplosions && window.cardExplosions.inspect
-    && document.querySelectorAll(".project-card.has-explode").length === 16, null, { timeout: 15000 });
+    && document.querySelectorAll(".project-card.has-explode").length === 15, null, { timeout: 15000 });
   return { ctx, page, errors, frames };
 }
 const resetLog = (page) => page.evaluate(() => { const l = window.__pv; l.wheels = 0; l.wheelsPrevented = 0; l.cards = {}; l.blank = 0; l.coverGone = 0; l.poseOverInk = 0; });
@@ -450,7 +450,7 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
         page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
         page.on("request", (r) => { if (FRAME_URL.test(r.url())) frames.push(r.url()); });
         await page.goto(`${base}/index.html?draw=off`, { waitUntil: "load" });
-        await page.waitForFunction(() => window.cardExplosions && document.querySelectorAll(".project-card.has-explode").length === 16, null, { timeout: 15000 });
+        await page.waitForFunction(() => window.cardExplosions && document.querySelectorAll(".project-card.has-explode").length === 15, null, { timeout: 15000 });
         await centre(page, "steering");
         const c = await card(page, "steering");
         await page.mouse.move(c.x - 30, c.y);
@@ -655,8 +655,8 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
       assert.equal(frames.length, 0, "and loaded nothing");
       assert.ok(page.url().includes("index.html"), "a moved touch is not a tap");
       // A vertical flick that starts on a card's picture scrolls the page and plays nothing.
-      await centre(page, "formlabs");
-      const f = await card(page, "formlabs");
+      await centre(page, "telecaster");
+      const f = await card(page, "telecaster");
       const y1 = await page.evaluate(() => scrollY);
       await touch(cdp, "touchStart", f.x, f.y);
       for (let i = 1; i <= 10; i += 1) { await sleep(16); await touch(cdp, "touchMove", f.x, f.y - i * 30); }

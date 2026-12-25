@@ -1,5 +1,18 @@
 # Homepage presentation
 
+## Fifteen projects, each with its year; Smelly's card is gone · 2026-12-25
+
+Commit: this entry's own commit, parent e9c25e3b. The owner, 2026-12-25: "主页去掉smelly" (take Smelly off the homepage) and "主页项目要标年份" (the homepage's projects need their year), with a year for each. The rest is agent decisions they can change. Where an older section says otherwise, this one holds.
+
+- **Order.** steering, vineRobot, brakeSim, jacket, scanner, javelin, materialTest, aura, carbonSeat, seat, lineFollower, pool (12), telecaster (13), education (14), ftc (15). "See the 15 projects", "Showing 15 of 15".
+- **Filters.** All 15, Motorsport 4, Robotics 7, Product 9, Analysis 6, Fabrication 13.
+- **Years.** 2026, 2026, 2026–2027, 2026, 2025, 2026–2027, 2026, 2025, 2025, 2024, 2025, 2025, 2023, 2025 in that order, and FTC 2022–2023 (its season; not in the owner's list). Kept in `index.html` only, read after the title and before the meta, and found by the search.
+- **Their place.** From 1181 px: the meta's own type, at the right end of its first line. The title's line has no room for a year at 1024 or 1100 px (it would run into three titles), and stands louder; below 1181 px the meta's line has none either beside "Pioneer Robotics FTC 12589", so there the year stands in the picture's empty top right corner, 13px, and on phones (to 600 px) on the number's line over the picture's right edge. One place for all cards at each width, tabular figures, no title or meta breaks for it. No pose of a card's pass reaches it from 601 px up, nor on phones at the row heights they have.
+- **Smelly** has no card or phone crop. Its page and studio exhibit stay without a number; an old `#project-formlabs` link opens the homepage at the top.
+- **Last row.** 15 cards leave no free cell in three columns, one in two: the studio tile is one cell wide from 601 to 1000 px, and `#studio` shows as its own section at every other width, and with a filter or a search.
+- **Education's meta** reads "Team project / Kit design & fabrication".
+- **Label.** `home-20261120.css` and `script.js` at `?v=years-20261228`; manifest unchanged, `manifest-white-20261227.json`.
+
 ## Two cards with their tours' models: LineFollower and material property testing · 2026-12-25
 
 Commit: this entry's own commit, parent fbc8bf4c. The owner's standing wish of 2026-12-24: "首页的模型也替换成你新建的" (replace the homepage's models with the ones you made too). The movements are agent decisions they can change. Each is 150 frames at 60 a second with the camera held; frame 0 is the cover (`tools/home-models-20261224/projects/<key>/card.mjs`). Order, filters and counts are as below.

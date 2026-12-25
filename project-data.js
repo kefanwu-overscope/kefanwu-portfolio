@@ -1205,13 +1205,13 @@ const projectData = {
     kicker: "Product design / education / user testing",
     title: "Guitar education kit",
     image: "assets/education-kit.webp",
-    summary: "Developed an affordable guitar-building kit around a roughly $100 cost goal and student assembly. A documented prototype cost about $80 to prepare; two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience.",
+    summary: "Designed and fabricated an affordable guitar-building kit in a team project, around a roughly $100 cost goal and student assembly. A documented prototype cost about $80 to prepare; two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience.",
     highlights: [
       "Targeted roughly $100 per kit to broaden access to hands-on engineering education.",
       "Used letter-coded screws, color-coded solderless wiring, preassembled shielding, and written instructions.",
-      "Tested with younger students, 8th/9th graders, parents, teachers, and community educators.",
+      "The team tested with younger students, 8th/9th graders, parents, teachers, and community educators.",
       "Older students assembled the kit in about 45 minutes and remained engaged.",
-      "Used feedback to raise challenge level, ease wiring concerns, and clarify instructions."
+      "The team used feedback to raise challenge level, ease wiring concerns, and clarify instructions."
     ],
     tools: ["User testing", "Market research", "3D printing", "Electronics", "Instruction design", "Product iteration"],
     details: [
@@ -1234,7 +1234,7 @@ const projectData = {
       {
         title: "Customer experiments",
         points: [
-          "Interviewed at least five children and parents; parent research compared the importance of the build experience and finished product in purchasing.",
+          "The team interviewed at least five children and parents; parent research compared the importance of the build experience and finished product in purchasing.",
           "Two 8-year-olds liked customization but found some wiring intimidating and wanted clearer tool and setup guidance.",
           "Two 15-year-old high schoolers found the challenge appropriate and assembled the kit in roughly 45 minutes.",
           "All Saints Church in Worcester expressed interest for its Afternoon Tunes charity music program."

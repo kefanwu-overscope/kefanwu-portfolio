@@ -59,7 +59,7 @@
     <link rel="stylesheet" href="exploded.css?v=media-polish-20261022" />
     <link rel="stylesheet" href="white-home-20261011.css?v=pen-20261110" />
     <link rel="stylesheet" href="site-tokens-20261120.css?v=guides-20261222" />
-    <link rel="stylesheet" href="home-20261120.css?v=tours-20261227" />
+    <link rel="stylesheet" href="home-20261120.css?v=years-20261228" />
     <script>document.documentElement.classList.add("js");</script>
     <!-- Hero line drawing (the inline hero pen: script#hero-pen-data and the engine after it): armed before first paint on every load and reload, with no session memory; off with ?draw=off or ?hero=photo, reduced motion, forced colors, no CSS masks, a #link other than #top (not on a reload: script#kw-scroll drops the fragment there and the page lands at the top), or Back/Forward (navigation type back_forward) (?hero=draw replays those two). An arrival through a held view transition (window.__vtBoot.hold: the wordmark or a home link from a detail page) lands at the top and plays (fix-r3). A tab hidden or prerendered at parse is marked data-hero-pen="wait" and keeps the photo; it arms on its first visible (data-hero-pen="late"), and the CSS failsafe and the 4 s timer start then. Intent (pointer, touch, wheel, key), pagehide, or a hidden tab before the engine has started (window.__heroDraw) drops the drawing at once, and so does 4 s without it (a failed or stalled script: the CSS failsafe has shown the photo by 3.3 s). -->
     <script>(function(){try{var d=document.documentElement,q=location.search,h=location.hash,r=/[?&]hero=draw(&|$)/.test(q),k="linear-gradient(#000,#000)",n=(performance.getEntriesByType("navigation")[0]||{}).type;if(/[?&](draw=off|hero=photo)(&|$)/.test(q)||matchMedia("(prefers-reduced-motion: reduce)").matches||matchMedia("(forced-colors: active)").matches||!(CSS.supports("mask-image",k)||CSS.supports("-webkit-mask-image",k))||(!r&&((h&&h!=="#top"&&n!=="reload")||n==="back_forward")))return;var c=d.classList,D=document,o={capture:!0,passive:!0},t=["pointerdown","touchstart","wheel","keydown","pagehide"],i,u=function(){if(!window.__heroDraw){c.remove("hero-draw");d.removeAttribute("data-hero-pen")}for(i=0;i<t.length;i++)removeEventListener(t[i],u,o);D.removeEventListener("visibilitychange",x);D.removeEventListener("prerenderingchange",x)},a=function(){c.add("hero-draw");setTimeout(u,4000)},x=function(){if(D.visibilityState==="visible"&&!D.prerendering){if(d.getAttribute("data-hero-pen")==="wait"){d.setAttribute("data-hero-pen","late");a()}}else if(c.contains("hero-draw")&&!window.__heroDraw)u()};for(i=0;i<t.length;i++)addEventListener(t[i],u,o);D.addEventListener("visibilitychange",x);D.addEventListener("prerenderingchange",x);if(D.visibilityState==="visible"&&!D.prerendering){d.setAttribute("data-hero-pen","now");a()}else d.setAttribute("data-hero-pen","wait")}catch(e){}})();</script>
@@ -91,20 +91,21 @@
           <h1 id="hero-title"><span>Kefan</span><span>Wu<span class="hero-period">.</span></span></h1>
           <div class="hero-lede">
           <div class="hero-copy"><p class="hero-imprint"><strong>Leading 30<br class="imprint-turn"> mechanical engineers</strong><span><span class="nowrap">Mechanical Lead</span>&nbsp;· <span class="nowrap">Olin Electric Motorsports</span></span></p><p class="hero-tagline">Race-car systems.<br class="hero-copy-turn"> Robotics. Real hardware.<br> Designed, built,<br class="hero-copy-split"> and tested.</p></div>
-                    <div class="hero-actions"><a class="button primary hero-projects" href="#project-directory">See the 16 projects <span class="kw-arrow-text" aria-hidden="true">↓</span></a><a class="button secondary studio-secondary" href="experience.html">Enter the 3D Studio</a><a class="text-link hero-resume" href="assets/kefan-wu-resume.pdf?v=8aef14b9d874" target="_blank" rel="noopener">Resume (PDF)</a></div>
+                    <div class="hero-actions"><a class="button primary hero-projects" href="#project-directory">See the 15 projects <span class="kw-arrow-text" aria-hidden="true">↓</span></a><a class="button secondary studio-secondary" href="experience.html">Enter the 3D Studio</a><a class="text-link hero-resume" href="assets/kefan-wu-resume.pdf?v=8aef14b9d874" target="_blank" rel="noopener">Resume (PDF)</a></div>
           </div>
         </div>
       </section>
 
       <section id="work" class="work-archive section-shell" aria-labelledby="work-title">
-        <div id="project-directory" class="section-head kw-section-head"><p class="kw-opener"><span class="kw-num">01</span><span class="kw-label">Projects</span><span class="kw-aside project-count is-idle" aria-live="polite" id="filter-status">Showing 16 of 16 projects</span></p><h2 id="work-title">Built to work.</h2></div>
-        <div class="archive-tools"><div class="filter-bar" role="group" aria-label="Filter projects"><button class="filter active" type="button" data-filter="all" aria-pressed="true">All<span class="filter-count"><span class="sr-only">, </span>16<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="motorsport" aria-pressed="false">Motorsport<span class="filter-count"><span class="sr-only">, </span>4<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="robotics" aria-pressed="false">Robotics<span class="filter-count"><span class="sr-only">, </span>8<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="product" aria-pressed="false">Product<span class="filter-count"><span class="sr-only">, </span>10<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="analysis" aria-pressed="false">Analysis<span class="filter-count"><span class="sr-only">, </span>6<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="fabrication" aria-pressed="false">Fabrication<span class="filter-count"><span class="sr-only">, </span>13<span class="sr-only"> projects</span></span></button></div><label class="project-search"><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects" autocomplete="off"></label></div>
+        <div id="project-directory" class="section-head kw-section-head"><p class="kw-opener"><span class="kw-num">01</span><span class="kw-label">Projects</span><span class="kw-aside project-count is-idle" aria-live="polite" id="filter-status">Showing 15 of 15 projects</span></p><h2 id="work-title">Built to work.</h2></div>
+        <div class="archive-tools"><div class="filter-bar" role="group" aria-label="Filter projects"><button class="filter active" type="button" data-filter="all" aria-pressed="true">All<span class="filter-count"><span class="sr-only">, </span>15<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="motorsport" aria-pressed="false">Motorsport<span class="filter-count"><span class="sr-only">, </span>4<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="robotics" aria-pressed="false">Robotics<span class="filter-count"><span class="sr-only">, </span>7<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="product" aria-pressed="false">Product<span class="filter-count"><span class="sr-only">, </span>9<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="analysis" aria-pressed="false">Analysis<span class="filter-count"><span class="sr-only">, </span>6<span class="sr-only"> projects</span></span></button><button class="filter" type="button" data-filter="fabrication" aria-pressed="false">Fabrication<span class="filter-count"><span class="sr-only">, </span>13<span class="sr-only"> projects</span></span></button></div><label class="project-search"><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects" autocomplete="off"></label></div>
         <div id="project-cards" class="project-grid">
         <article class="project-card" id="project-steering" data-category="motorsport analysis fabrication" data-project="steering">
           <div class="card-media card-media--contain card-media--render"><img src="assets/editorial/steering-assembly-20261223/steering-wide-960.webp?v=74d21082a838" srcset="assets/editorial/steering-assembly-20261223/steering-wide-480.webp?v=75e1e43519bf 480w, assets/editorial/steering-assembly-20261223/steering-wide-960.webp?v=74d21082a838 960w, assets/editorial/steering-assembly-20261223/steering-wide-1200.webp?v=fcded90e3187 1200w, assets/editorial/steering-assembly-20261223/steering-wide-1800.webp?v=7131a9900c45 1800w" sizes="(max-width: 600px) min(64vw, 308px), (max-width: 720px) calc((100vw - 60px) * 1.21 / 2), (max-width: 1000px) calc((100vw - 96px) * 1.21 / 2), (max-width: 1100px) calc((100vw - 128px) * 1.21 / 3), (max-width: 1568px) calc((100vw - 184px) * 1.21 / 3), 559px" width="1800" height="1200" alt="Steering wheel, column, universal joints and rack in their neutral position." loading="lazy" decoding="async" /></div>
           <span class="card-no" aria-hidden="true">01</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=steering">Mk.8 steering system</a></h3>
+            <p class="project-year">2026</p>
             <p class="project-meta"><span>Olin Electric Motorsports</span><span class="meta-sep">&nbsp;· </span><span>Design &amp; fabrication</span></p>
             <p class="project-sub">Closer driver reach; <b class="fig">0.9 kg</b> removed from the bearing cages.</p>
           </div>
@@ -114,7 +115,8 @@
           <span class="card-no" aria-hidden="true">02</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=vineRobot">Vine everting robot</a></h3>
-            <p class="project-meta"><span>Olin Vine Robotics Lab</span><span class="meta-sep">&nbsp;· </span><span>Research assistant · 2026</span></p>
+            <p class="project-year">2026</p>
+            <p class="project-meta"><span>Olin Vine Robotics Lab</span><span class="meta-sep">&nbsp;· </span><span>Research assistant</span></p>
             <p class="project-sub">Pressure-test failures drove reinforcement and a <span class="nowrap">45-run</span> study.</p>
           </div>
         </article>
@@ -125,6 +127,7 @@
           <span class="card-no" aria-hidden="true">03</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=brakeSim">FSAE Racecar Brake</a></h3>
+            <p class="project-year">2026–2027</p>
             <p class="project-meta"><span>Olin Electric Motorsports</span><span class="meta-sep">&nbsp;· </span><span>Individual project</span></p>
             <p class="project-sub">Design review: <b class="fig">23%</b> less rotor mass, <span class="keep"><b class="fig">19%</b> less</span> inertia.</p>
           </div>
@@ -134,6 +137,7 @@
           <span class="card-no" aria-hidden="true">04</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=jacket">jA/Cket cooling module</a></h3>
+            <p class="project-year">2026</p>
             <p class="project-meta"><span>Olin Mechanical Design</span><span class="meta-sep">&nbsp;· </span><span>Team of four, cooling lead</span></p>
             <p class="project-sub"><b class="fig">17°C</b> drop at the cold heatsink in about 6&nbsp;minutes, on a measured 96&nbsp;W.</p>
           </div>
@@ -143,6 +147,7 @@
           <span class="card-no" aria-hidden="true">05</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=scanner">LiDAR scanner</a></h3>
+            <p class="project-year">2025</p>
             <p class="project-meta"><span>Olin PIE</span><span class="meta-sep">&nbsp;· </span><span>Gantry &amp; calibration</span></p>
             <p class="project-sub">Gantry motion and calibration produced a <b class="fig nowrap">2,206-point</b> scan.</p>
           </div>
@@ -154,6 +159,7 @@
           <span class="card-no" aria-hidden="true">06</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=javelin">Javelin VTOL drone</a></h3>
+            <p class="project-year">2026–2027</p>
             <p class="project-meta"><span>Individual project</span><span class="meta-sep">&nbsp;· </span><span>Airframe &amp; integration</span></p>
             <div class="project-result">
               <p class="project-sub">A built VTOL airframe working toward a 300&nbsp;km/h target.</p>
@@ -168,6 +174,7 @@
           <span class="card-no" aria-hidden="true">07</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=materialTest">Material property testing</a></h3>
+            <p class="project-year">2026</p>
             <p class="project-meta"><span>Olin Vine Robotics Lab</span><span class="meta-sep">&nbsp;· </span><span>Instron testing</span></p>
             <p class="project-sub"><span class="nowrap">30 tensile</span> specimens and <span class="nowrap">11 rods</span> supplied measured stiffness.</p>
           </div>
@@ -179,6 +186,7 @@
           <span class="card-no" aria-hidden="true">08</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=aura">AURA swerve drive</a></h3>
+            <p class="project-year">2025</p>
             <p class="project-meta"><span>Autonomous luggage robot</span><span class="meta-sep">&nbsp;· </span><span>Mechanical Engineer</span></p>
             <p class="project-sub"><span class="nowrap">200 lb</span> payload target; <b class="fig">300 lb</b> carried in testing.</p>
           </div>
@@ -190,6 +198,7 @@
           <span class="card-no" aria-hidden="true">09</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=carbonSeat">Carbon fiber seat</a></h3>
+            <p class="project-year">2025</p>
             <p class="project-meta"><span>Olin Electric Motorsports</span><span class="meta-sep">&nbsp;· </span><span>Individual project</span></p>
             <p class="project-sub"><span class="nowrap">20-ply</span> 3K twill shell with local patch plies; cured, demolded and trimmed.</p>
           </div>
@@ -201,6 +210,7 @@
           <span class="card-no" aria-hidden="true">10</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=seat">Mk.7 driver seat</a></h3>
+            <p class="project-year">2024</p>
             <p class="project-meta"><span>Olin Electric Motorsports</span><span class="meta-sep">&nbsp;· </span><span>Design &amp; fabrication</span></p>
             <p class="project-sub">Designed and fabricated the Mk.7 seat in <span class="nowrap">5052-H32</span> aluminum.</p>
           </div>
@@ -212,6 +222,7 @@
           <span class="card-no" aria-hidden="true">11</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=lineFollower">LineFollower robot</a></h3>
+            <p class="project-year">2025</p>
             <p class="project-meta"><span>Olin PIE</span><span class="meta-sep">&nbsp;· </span><span>Two-person team</span></p>
             <p class="project-sub"><b class="fig">33.6%</b> lighter before the tail ballast; <span class="nowrap">18 s</span> lap against an <span class="nowrap">under-15 s</span> target.</p>
           </div>
@@ -223,28 +234,19 @@
           <span class="card-no" aria-hidden="true">12</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=pool">Pool Sniper</a></h3>
+            <p class="project-year">2025</p>
             <p class="project-meta"><span>Team project</span><span class="meta-sep">&nbsp;· </span><span>Cue &amp; cue-base fabrication</span></p>
             <p class="project-sub">Adjustable cue launcher, working after machining and fit revisions.</p>
-          </div>
-        </article>
-        <article class="project-card" id="project-formlabs" data-category="robotics product" data-project="formlabs">
-              <div class="card-media card-media--contain card-media--render">
-                <img src="assets/editorial/white-20261011/formlabs-wide-960.webp?v=8f81ab3db3d6" srcset="assets/editorial/white-20261011/formlabs-wide-480.webp?v=51912ea93fe5 480w, assets/editorial/white-20261011/formlabs-wide-960.webp?v=8f81ab3db3d6 960w, assets/editorial/white-20261022/formlabs-wide-1200.webp?v=a06ccd7fc65d 1200w, assets/editorial/white-20261011/formlabs-wide-1800.webp?v=f3012d350f39 1800w" sizes="(max-width: 600px) min(64vw, 308px), (max-width: 720px) calc((100vw - 60px) / 2), (max-width: 1000px) calc((100vw - 96px) / 2), (max-width: 1100px) calc((100vw - 128px) / 3), (max-width: 1568px) calc((100vw - 184px) / 3), 462px" width="1800" height="1200" alt="Smelly perfume mixer with its white structure and steel guide rods." loading="lazy" decoding="async" />
-              </div>
-          <span class="card-no" aria-hidden="true">13</span>
-          <div class="project-body">
-            <h3><a class="card-open" href="case-study.html?project=formlabs">Smelly</a></h3>
-            <p class="project-meta"><span>Formlabs hackathon</span><span class="meta-sep">&nbsp;· </span><span>Gantry &amp; actuator design</span></p>
-            <p class="project-sub">A <span class="nowrap">2.5-day</span> gantry build exposed an actuator <span class="nowrap">duty-cycle</span> limit.</p>
           </div>
         </article>
         <article class="project-card" id="project-telecaster" data-category="fabrication product" data-project="telecaster">
               <div class="card-media card-media--contain card-media--render">
                 <img src="assets/editorial/white-20261011/telecaster-wide-960.webp?v=a376bf44f447" srcset="assets/editorial/white-20261011/telecaster-wide-480.webp?v=3ac74b666541 480w, assets/editorial/white-20261011/telecaster-wide-960.webp?v=a376bf44f447 960w, assets/editorial/white-20261022/telecaster-wide-1200.webp?v=5405e12b45c3 1200w, assets/editorial/white-20261011/telecaster-wide-1800.webp?v=55ea248c3f8f 1800w" sizes="(max-width: 600px) min(64vw, 308px), (max-width: 720px) calc((100vw - 60px) / 2), (max-width: 1000px) calc((100vw - 96px) / 2), (max-width: 1100px) calc((100vw - 128px) / 3), (max-width: 1568px) calc((100vw - 184px) / 3), 462px" width="1800" height="1200" alt="Finished Telecaster-style guitar at the start of its full rotation." loading="lazy" decoding="async" />
               </div>
-          <span class="card-no" aria-hidden="true">14</span>
+          <span class="card-no" aria-hidden="true">13</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=telecaster">Telecaster guitar</a></h3>
+            <p class="project-year">2023</p>
             <p class="project-meta"><span>Individual project</span><span class="meta-sep">&nbsp;· </span><span>Woodworking &amp; electronics</span></p>
             <p class="project-sub">Raw walnut, CNC routing, and fixtures led to a playable guitar.</p>
           </div>
@@ -253,10 +255,11 @@
               <div class="card-media card-media--contain card-media--render">
                 <img src="assets/editorial/white-20261011/education-wide-960.webp?v=449bf5ed6e40" srcset="assets/editorial/white-20261011/education-wide-480.webp?v=939792ff0c0b 480w, assets/editorial/white-20261011/education-wide-960.webp?v=449bf5ed6e40 960w, assets/editorial/white-20261022/education-wide-1200.webp?v=de5029d11ca8 1200w, assets/editorial/white-20261011/education-wide-1800.webp?v=39802da7f47b 1800w" sizes="(max-width: 600px) min(64vw, 308px), (max-width: 720px) calc((100vw - 60px) / 2), (max-width: 1000px) calc((100vw - 96px) / 2), (max-width: 1100px) calc((100vw - 128px) / 3), (max-width: 1568px) calc((100vw - 184px) / 3), 462px" width="1800" height="1200" alt="Separated guitar education kit before assembly." loading="lazy" decoding="async" />
               </div>
-          <span class="card-no" aria-hidden="true">15</span>
+          <span class="card-no" aria-hidden="true">14</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=education">Guitar education kit</a></h3>
-            <p class="project-meta"><span>Individual project</span><span class="meta-sep">&nbsp;· </span><span>STEAM hardware</span></p>
+            <p class="project-year">2025</p>
+            <p class="project-meta"><span>Team project</span><span class="meta-sep">&nbsp;· </span><span>Kit design &amp; fabrication</span></p>
             <p class="project-sub">About $80 prototype cost; student trials shaped the kit.</p>
           </div>
         </article>
@@ -264,15 +267,16 @@
               <div class="card-media card-media--contain card-media--render">
                 <img src="assets/editorial/white-20261011/ftc-wide-960.webp?v=d8254c32f6cb" srcset="assets/editorial/white-20261011/ftc-wide-480.webp?v=747c9fc0f9a4 480w, assets/editorial/white-20261011/ftc-wide-960.webp?v=d8254c32f6cb 960w, assets/editorial/white-20261022/ftc-wide-1200.webp?v=b01045ce5b98 1200w, assets/editorial/white-20261011/ftc-wide-1800.webp?v=b3b02785c4f6 1800w" sizes="(max-width: 600px) min(64vw, 308px), (max-width: 720px) calc((100vw - 60px) * 1.36 / 2), (max-width: 1000px) calc((100vw - 96px) * 1.36 / 2), (max-width: 1100px) calc((100vw - 128px) * 1.36 / 3), (max-width: 1568px) calc((100vw - 184px) * 1.36 / 3), 628px" width="1800" height="1200" alt="Assembled FTC robot with an aluminum lift, red panels and mecanum wheels." loading="lazy" decoding="async" />
               </div>
-          <span class="card-no" aria-hidden="true">16</span>
+          <span class="card-no" aria-hidden="true">15</span>
           <div class="project-body">
             <h3><a class="card-open" href="case-study.html?project=ftc">FTC robot</a></h3>
-            <p class="project-meta"><span>Pioneer Robotics FTC 12589</span><span class="meta-sep">&nbsp;· </span><span><span class="nowrap">Senior Mechanical Engineer</span><span class="meta-turn">&nbsp;· </span><span class="nowrap">2022–23</span></span></p>
+            <p class="project-year">2022–2023</p>
+            <p class="project-meta"><span>Pioneer Robotics FTC 12589</span><span class="meta-sep">&nbsp;· </span><span>Senior Mechanical Engineer</span></p>
             <p class="project-sub">Cone-handling mechanisms for a Massachusetts Championship winning alliance.</p>
           </div>
         </article>
         <a class="studio-tile" href="experience.html">
-          <div class="studio-tile-preview"><img src="assets/studio-teaser-20261022/studio-1600.webp" srcset="assets/studio-teaser-20261022/studio-800.webp 800w, assets/studio-teaser-20261022/studio-1600.webp 1600w" sizes="(max-width: 1100px) calc((200vw - 172px) / 3), (max-width: 1568px) calc((200vw - 284px) / 3), 952px" alt="The interactive 3D studio: engineering project models on two lit display cabinets, with the résumé on the desk" width="1600" height="900" loading="lazy" decoding="async"></div>
+          <div class="studio-tile-preview"><img src="assets/studio-teaser-20261022/studio-1600.webp" srcset="assets/studio-teaser-20261022/studio-800.webp 800w, assets/studio-teaser-20261022/studio-1600.webp 1600w" sizes="(max-width: 720px) calc((100vw - 60px) * .6), calc((100vw - 96px) * .6)" alt="The interactive 3D studio: engineering project models on two lit display cabinets, with the résumé on the desk" width="1600" height="900" loading="lazy" decoding="async"></div>
           <h2 id="studio-tile-title">Step inside my workshop.</h2>
           <span class="studio-entry-cta">Enter the 3D Studio</span>
         </a>
@@ -347,7 +351,7 @@
       </div></section>
     </main>
     <footer class="site-footer"><div class="section-shell footer-grid"><p><span class="nowrap">© 2026 Kefan Wu</span><span class="footer-sep"> · </span><span class="nowrap">Olin College of Engineering</span>&nbsp;· <span class="nowrap">Needham, MA</span></p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div></footer>
-    <script src="script.js?v=notes-20261225"></script>
+    <script src="script.js?v=years-20261228"></script>
     <script src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-white-20261227.json"></script>
     <script type="text/plain" id="hero-pen-data">
 HP1 2200 1238 932 430.7 1758.5 927.6 20261107

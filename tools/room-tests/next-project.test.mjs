@@ -17,14 +17,14 @@ assert.match(renderer, /const tourCover = \(name\) => \(name === key \? Boolean\
 const files = vm.runInNewContext(`${renderer.match(/const (?:TOUR_COVERS|NEW_CARDS) = .*?;/g).join(' ')} const tourCover = (name) => NEW_CARDS.includes(name) && name in TOUR_COVERS; (${/const coverFiles = (\(key\) => \{[\s\S]*?\n  \});/.exec(renderer)[1]})`);
 const block = /<section class="next-section"[\s\S]*?<\/section>/.exec(renderer)[0];
 
-test('The sixteen next links make one loop, the page outside the list leads into it, and every next cover is on disk at all four widths', () => {
+test('The fifteen next links make one loop, the two pages outside the list lead into it, and every next cover is on disk at all four widths', () => {
   const seen = [];
   for (let key = keys[0]; !seen.includes(key); key = cases[key].next) seen.push(key);
-  assert.equal(seen.length, 16);
+  assert.equal(seen.length, 15);
   assert.deepEqual(seen.map((key) => cases[key].number), seen.map((_, i) => String(i + 1).padStart(2, '0')), 'The loop runs in case order');
-  // Off the homepage since 2026-12-24 (owner): no number, no page leads to it, and its own link starts the loop.
-  assert.deepEqual(keys.filter((key) => !seen.includes(key)), ['ansysCfd']);
-  assert.equal(cases.ansysCfd.number, undefined); assert.equal(cases.ansysCfd.next, seen[0]);
+  // Off the homepage since 2026-12-24 and 2026-12-25 (owner): no number, no page leads to them, and their own link starts the loop.
+  assert.deepEqual(keys.filter((key) => !seen.includes(key)).sort(), ['ansysCfd', 'formlabs']);
+  for (const key of ['ansysCfd', 'formlabs']) { assert.equal(cases[key].number, undefined); assert.equal(cases[key].next, seen[0]); }
   assert.equal(cases[seen.at(-1)].next, seen[0], 'The last project leads back to the first');
   for (const key of keys) {
     const { src, srcset } = files(key);

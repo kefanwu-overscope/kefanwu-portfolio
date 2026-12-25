@@ -91,8 +91,8 @@ test('Every picture is a render or a drawn chart, is on disk at the size the pag
 
 test('The page stands at place 04 in every list, with one name and one set of tags', async () => {
   const home = text('index.html'), order = [...home.matchAll(/<article class="project-card"[^>]*data-project="(\w+)"/g)].map((m) => m[1]);
-  const pages = [...order, 'ansysCfd']; // (the CFD project left the homepage on 2026-12-24: its page is listed last, without a number)
-  assert.equal(order.length, 16); assert.equal(order[3], 'jacket'); assert.deepEqual([page.number, caseStudyData.brakeSim.next, page.next], ['04', 'jacket', 'scanner']);
+  const pages = [...order, 'formlabs', 'ansysCfd']; // (Smelly left the homepage on 2026-12-25, the CFD project the day before: their pages are listed last, without a number)
+  assert.equal(order.length, 15); assert.equal(order[3], 'jacket'); assert.deepEqual([page.number, caseStudyData.brakeSim.next, page.next], ['04', 'jacket', 'scanner']);
   const card = /<article class="project-card" id="project-jacket"[\s\S]*?<\/article>/.exec(home)[0];
   assert.ok(card.includes(`<h3><a class="card-open" href="case-study.html?project=jacket">${project.title}</a></h3>`)); assert.ok(card.includes(`alt="${page.cover.alt}"`));
   globalThis.window = context.window; // studio-catalog.js derives its records from the page's own data
@@ -100,13 +100,13 @@ test('The page stands at place 04 in every list, with one name and one set of ta
   for (const file of ['case-study.html', 'project-3d.html']) {
     const html = text(file), links = [...html.matchAll(new RegExp(`<a href="${file}\\?project=(\\w+)">([^<]+) →</a>`, 'g'))]; assert.deepEqual(links.map((m) => m[1]), pages, `${file}: links without JavaScript`); assert.equal(links[3][2], project.title);
     const start = /\^\(([\w|]+)\)\$/.exec(html); if (start) assert.deepEqual(start[1].split('|'), pages, `${file}: covers that start early`);
-    assert.match(html, /k==="jacket"\?"jacket-20261223\/"/, file); assert.match(html, /sixteen engineering projects/); assert.doesNotMatch(html, /[Ss]eventeen/);
+    assert.match(html, /k==="jacket"\?"jacket-20261223\/"/, file); assert.match(html, /fifteen engineering projects/); assert.doesNotMatch(html, /[Ss]ixteen engineering|[Ss]eventeen/);
   }
   assert.deepEqual([...text('sitemap.xml').matchAll(/case-study\.html\?project=(\w+)</g)].map((m) => m[1]), pages);
   // The studio: the list of projects knows the case numbers, and no exhibit stands in the room yet.
   const studio = text('experience.js'), list = (name) => Function(`return ${new RegExp(`const ${name} = (\\[[^\\]]*\\]);`).exec(studio)[1]}`)();
-  assert.deepEqual(list('CASE_ORDER'), order); assert.deepEqual(list('UNNUMBERED'), ['ansysCfd']); assert.deepEqual([...list('PROJECT_ORDER')].sort(), pages.filter((k) => k !== 'jacket').sort());
-  assert.match(text('experience.html'), />16 exhibits\. Built to explore\.</); assert.match(text('experience.html'), />View all 16 projects</);
+  assert.deepEqual(list('CASE_ORDER'), order); assert.deepEqual(list('UNNUMBERED'), ['formlabs', 'ansysCfd']); assert.deepEqual([...list('PROJECT_ORDER')].sort(), pages.filter((k) => k !== 'jacket').sort());
+  assert.match(text('experience.html'), />16 exhibits\. Built to explore\.</); assert.match(text('experience.html'), />View all 15 projects</);
   for (const w of [480, 960, 1200, 1800]) { const file = `assets/editorial/jacket-20261223/jacket-wide-${w}.webp`, hash = createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex').slice(0, 12); assert.ok(card.includes(`${file}?v=${hash} ${w}w`), file); }
 });
 

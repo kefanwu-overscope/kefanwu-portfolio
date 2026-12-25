@@ -314,12 +314,12 @@ const realProjectCards = cards.filter((card) => !card.classList.contains("projec
 const filterStatus = document.getElementById("filter-status");
 const projectSearch = document.getElementById("project-search");
 const searchEmpty = document.querySelector(".search-empty");
-// The studio fills the two cells beside project 16 in three columns, only while every project is listed
+// The studio fills the one cell beside project 15 in two columns (three columns are full), only while every project is listed
 // and the search is empty; its own section takes over otherwise (home-20261120.css). It is not a card: it is
 // not counted or searched, it only fades with the cards that leave and enter.
 const studioTile = document.querySelector(".studio-tile");
 const studioSection = document.getElementById("studio");
-const besideCards = window.matchMedia("(min-width: 1001px)");
+const besideCards = window.matchMedia("(min-width: 601px) and (max-width: 1000px)");
 const gridItems = () => (studioTile && besideCards.matches ? [...cards, studioTile] : cards);
 
 // Filter motion (FLIP): cards that stay glide from where they were to their new places (a card

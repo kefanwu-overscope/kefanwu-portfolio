@@ -3379,10 +3379,10 @@ async function initScene(canvas) {
   // (case-study-data.js "number"). Keep the two orders in sync with the site.
   // jacket has no exhibit in the room yet: the list leaves it out and the others keep their case numbers.
   const CASE_ORDER = ["steering", "vineRobot", "brakeSim", "jacket", "scanner", "javelin", "materialTest",
-    "aura", "carbonSeat", "seat", "lineFollower", "pool", "formlabs", "telecaster",
+    "aura", "carbonSeat", "seat", "lineFollower", "pool", "telecaster",
     "education", "ftc"];
   // Exhibits that are not in the homepage's list and have no case number: last in the exhibit list, by name.
-  const UNNUMBERED = ["ansysCfd"];
+  const UNNUMBERED = ["formlabs", "ansysCfd"];
   let currentProjectKey = null;
   // set for the duration of a stepProject() → openPanel() call so openPanel
   // knows to cross-fade the content swap instead of hard-cutting it (the

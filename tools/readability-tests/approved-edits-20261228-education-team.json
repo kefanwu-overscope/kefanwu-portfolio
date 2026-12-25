@@ -1,0 +1,59 @@
+{
+ "status": "owner fact, 2026-12-25: the guitar education kit is a team project; the owner designed and fabricated the kit",
+ "date": "2026-12-25",
+ "why": "The page said individual project. The My role line and the summary say the owner's part; tests, interviews and their use are the team's. Who did which of those was not said. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "education",
+    "summary"
+   ],
+   "from": "Developed an affordable guitar-building kit around a roughly $100 cost goal and student assembly. A documented prototype cost about $80 to prepare; two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience.",
+   "value": "Designed and fabricated an affordable guitar-building kit in a team project, around a roughly $100 cost goal and student assembly. A documented prototype cost about $80 to prepare; two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience."
+  },
+  {
+   "path": [
+    "projectData",
+    "education",
+    "highlights",
+    2
+   ],
+   "from": "Tested with younger students, 8th/9th graders, parents, teachers, and community educators.",
+   "value": "The team tested with younger students, 8th/9th graders, parents, teachers, and community educators."
+  },
+  {
+   "path": [
+    "projectData",
+    "education",
+    "highlights",
+    4
+   ],
+   "from": "Used feedback to raise challenge level, ease wiring concerns, and clarify instructions.",
+   "value": "The team used feedback to raise challenge level, ease wiring concerns, and clarify instructions."
+  },
+  {
+   "path": [
+    "projectData",
+    "education",
+    "details",
+    2,
+    "points",
+    0
+   ],
+   "from": "Interviewed at least five children and parents; parent research compared the importance of the build experience and finished product in purchasing.",
+   "value": "The team interviewed at least five children and parents; parent research compared the importance of the build experience and finished product in purchasing."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "education",
+    "summary",
+    0,
+    1
+   ],
+   "from": "Individual project — kit hardware, instructions, cost exploration, and student/parent/educator research.",
+   "value": "Team project — designed and fabricated the education kit."
+  }
+ ]
+}

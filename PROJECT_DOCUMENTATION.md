@@ -1,5 +1,9 @@
 # Portfolio Website Project Documentation
 
+## Fifteen projects on the homepage, each with its year; the guitar education kit as a team project · 2026-12-25
+
+The owner's requests. `formlabs` (Smelly) left the homepage list as `ansysCfd` did: its page stays at both addresses without a number and leads on to steering, and its studio exhibit stays; the other 15 are numbered in homepage order. Each card carries its year (`index.html`, `.project-year`, the only place the years are kept). `education` is a team project; the owner designed and fabricated the kit. Details: `HOMEPAGE_PRESENTATION.md`, `AGENT_HANDOFF.md`.
+
 ## LineFollower and material property testing: guided tours; the course in the brake's tour · 2026-12-25
 
 Two more projects open with a tour of their own model, which makes eleven. `lineFollower` (Design, Fabrication): two generations in two weeks, a second car of 284 g before its tail wing, a wing that is ballast only, the circuit the owner designed and the sensors the owner selected. `materialTest` (Tension, Bending): the tensile and three-point-bending tests with the machine's own curves. Their models, sources and what is schematic are in `tools/line-follower-20261227/README.md`, `tools/material-test-20261227/README.md` and `tools/model-tour/material-tour/README.md`. The homepage cards, line drawings and studio exhibits show the same models. The brake tour's temperature step draws the Michigan 2024 endurance course beside the curve with the car on it (`project-model-tour-brake-track-20261227.js`, traced by `tools/model-tour/brake-tour/track.py`). Release notes: `AGENT_HANDOFF.md` (2026-12-25).
@@ -18,7 +22,7 @@ The owner asked for the project; it is the cooling module of a team's course pro
 Its key is `jacket`. Its page has the same parts as every other: brief, four chapters, evidence review, figures, technical
 record, live model, drawing-in, card with a 60-frame-a-second pass. Its first screen is a guided tour (thirteen beats, 119.4 s, Design and Fabrication; step 03 also shows how a Peltier module works), the fourth project with one; the pinned
 story with its callouts is at `?story=classic`. What the tour draws without a record: `tools/model-tour/README.md`, "The cooling module's tour". There is no photograph: renders and two charts drawn from
-the numbers. The studio has no exhibit of it yet. Every count of projects in the pages, the filters and the tests became 17 (16 since the entry above); the
+the numbers. The studio has no exhibit of it yet. Every count of projects in the pages, the filters and the tests became 17 (16 later that day, 15 since 2026-12-25); the
 next links run brakeSim, jacket, scanner. Sources of the model: `tools/jacket-model-20261223/README.md`; of the page, its
 charts and its frames, with the kinds of its numbers: `tools/jacket-page-20261224/README.md`. Release notes: `AGENT_HANDOFF.md`
 (2026-12-24).
@@ -602,8 +606,8 @@ Since 2026-12-04 there is no skills ticker above the hero name (removed at the o
 
 ### Selected Work
 
-The selected work grid links to all 17 native case pages. Preserve homepage order
-in case numbering and next-project navigation: Steering, Vine Robot, FSAE Racecar Brake, jA/Cket, LiDAR Scanner, Javelin, Material Testing, AURA, Carbon Seat, Driver Seat, LineFollower, Pool Sniper, Smelly, Telecaster, Education, and FTC (order since 2026-12-24); the CFD page has no number and leads on to Steering.
+The selected work grid links to 15 of the 17 native case pages. Preserve homepage order
+in case numbering and next-project navigation: Steering, Vine Robot, FSAE Racecar Brake, jA/Cket, LiDAR Scanner, Javelin, Material Testing, AURA, Carbon Seat, Driver Seat, LineFollower, Pool Sniper, Telecaster, Education, and FTC (order since 2026-12-25); the CFD page and Smelly have no number and lead on to Steering.
 
 ### Flagship Program
 
@@ -659,7 +663,7 @@ Before deployment, verify:
 - Detail previews stay within 640 CSS pixels and support forward/reverse wheel, touch and keyboard input.
 - Filters work for each category.
 - Mobile layout has no horizontal overflow.
-- Case numbers and next links follow the 16 homepage projects in order; the CFD page has no number.
+- Case numbers and next links follow the 15 homepage projects in order; the CFD page and Smelly have no number.
 - The hero action, highlighted navigation and workshop preview open the 3D Studio; the large preview follows all projects and precedes approach.
 - Animation startup retains an opaque source poster until a decoded frame is drawn; the stage keeps its 160 ms fade.
 - Contact links are correct.

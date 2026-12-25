@@ -309,6 +309,15 @@ for (const { path, from, value } of trackEdits.edits) {
   assert(parent && parent[path.at(-1)] === from, `Brake track edit replaces the exact baseline value: ${path.join('.')}`);
   parent[path.at(-1)] = value;
 }
+// 2026-12-25 the guitar education kit is a team project (owner): the My role line, and four sentences of the page's record in the team's voice.
+const teamEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261228-education-team.json'));
+assert(/^owner fact/.test(teamEdits.status), 'The education edits cite the owner');
+for (const { path, from, value } of teamEdits.edits) {
+  assert(path[1] === 'education' && !path.includes('detailParagraphs') && !path.includes('chapters'), `Education edit stays in its own summary and record: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
+  assert(parent && parent[path.at(-1)] === from, `Education edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[path.at(-1)] = value;
+}
 const expandedChapters = new Set([...refreshEdits.expandedChapters, ...lineEdits.expandedChapters]); // (the line follower's two, 2026-12-25: what its tour quotes; the same cap)
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
 const current = data(sources);
@@ -494,9 +503,9 @@ function galleryFor(key) { return [...(current.projectData[key].gallery || []), 
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
   assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
   assert.deepEqual(Object.keys(current.caseStudyData), keys);
-  // (owner, 2026-12-24: the CFD project is off the homepage; its page stays, without a number, and leads to the first project)
-  assert.equal(homepageOrder.length, 16);
-  assert.deepEqual([...homepageOrder, 'ansysCfd'].sort(), [...keys].sort());
+  // (owner, 2026-12-24 and 2026-12-25: the CFD project and Smelly are off the homepage; their pages stay, without a number, and lead to the first project)
+  assert.equal(homepageOrder.length, 15);
+  assert.deepEqual([...homepageOrder, 'formlabs', 'ansysCfd'].sort(), [...keys].sort());
   for (const key of keys) {
     const before = original.caseStudyData[key]; const after = plain(current.caseStudyData[key]);
     const position = homepageOrder.indexOf(key);
