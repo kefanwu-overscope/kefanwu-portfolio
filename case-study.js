@@ -104,10 +104,10 @@
     brakeSim: { id: 'brakeSim-20261223', module: '20261223', steps: 10, chapters: [['Design', 7], ['Fabrication', 3]], subject: 'brake', footprint: { x0: 0.237, x1: 0.819, y0: 0.108, y1: 0.893 } },
     // Two chapters: Design (twelve steps) and Fabrication (two).
     lineFollower: { id: 'lineFollower-20261227', module: '20261227', steps: 14, chapters: [['Design', 12], ['Fabrication', 2]], subject: 'line-following robot', footprint: { x0: 0.128, x1: 0.872, y0: 0.098, y1: 0.902 } },
-    // Two chapters: Design (eight steps) and Fabrication (seven).
-    pool: { id: 'pool-20261229', module: '20261229', steps: 15, chapters: [['Design', 8], ['Fabrication', 7]], subject: 'pool-cue launcher', footprint: { x0: 0.1, x1: 0.9, y0: 0.1, y1: 0.9 } },
-    // Two chapters: Design (six steps) and Fabrication (eight).
-    telecaster: { id: 'telecaster-20261229', module: '20261229', steps: 14, chapters: [['Design', 6], ['Fabrication', 8]], subject: 'electric guitar', footprint: { x0: 0.131, x1: 0.869, y0: 0.192, y1: 0.808 } },
+    // Two chapters: Design (seven steps) and Fabrication (seven).
+    pool: { id: 'pool-20261229', module: '20261229', steps: 14, chapters: [['Design', 7], ['Fabrication', 7]], subject: 'pool-cue launcher', footprint: { x0: 0.1, x1: 0.9, y0: 0.1, y1: 0.9 } },
+    // Two chapters: Design (six steps) and Fabrication (nine).
+    telecaster: { id: 'telecaster-20261229', module: '20261229', steps: 15, chapters: [['Design', 6], ['Fabrication', 9]], subject: 'electric guitar', footprint: { x0: 0.131, x1: 0.869, y0: 0.192, y1: 0.808 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
   const tourInfo = tourKey ? TOUR_PROJECTS[tourKey] : null;

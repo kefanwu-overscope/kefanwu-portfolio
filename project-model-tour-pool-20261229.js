@@ -1,5 +1,5 @@
 // Pool Sniper's model tour (2026-12-29), on the shared engine (project-model-tour-20261221.js) and renderer. Two chapters: Design (the launcher, what is
-// in it, the chain drive, the tubing, the hook and its trigger, two shots, the laser, the test sets) and Fabrication (the side plate by plasma and on the
+// in it, the chain drive, the tubing, the hook and its trigger, two shots, the laser) and Fabrication (the side plate by plasma and on the
 // waterjet, the bent top, the cue on the lathe, its base on the mill, both joined and the launcher closed round them, a shot). The rig is
 // project-model-tour-pool-rig-20261229.js, the live pictures project-model-tour-pool-live-20261229.js, what is made on the machines project-model-tour-pool-making-20261229.js. Words on stage
 // are the page's own, each with the field it is read from. What is recorded and what is illustrated: tools/pool-20261229/README.md.
@@ -15,7 +15,7 @@ const text = (value, source) => Object.freeze({ text: value, source });
 const view = (az, el) => ({ dir: [Math.sin(az * DEG) * Math.cos(el * DEG), -Math.cos(az * DEG) * Math.cos(el * DEG), Math.sin(el * DEG)] });
 const see = (az, el, at, wide, high, phone = null, more = {}) => ({ ...view(az, el), aim: poolAt(...at), span: [wide * U, high * U], margin: 1, lens: 14, ...(phone ? { phoneSpan: [phone[0] * U, phone[1] * U] } : {}), ...more });
 // (a group's name stands for all its parts; one that is a part by itself is its own)
-const GROUPS = Object.freeze({ clear: 'clear_through clear_face clear_edge clear_glint clear_line', side: 'side_plate', front: 'front_plate offset_plate front_standoffs', spacers: 'spacers spacer_screws', pinion: 'pinion sprocket_mount sprocket_rack pinion_screws shaft shaft_collars', motor_turns: 'sprocket_motor motor_hub motor_shaft', motor: 'motor_gearbox motor_can motor_cap motor_mount motor_screws motor_leads motor_leads_black', idler: 'idler_wheel idler_spacer idler_bolt idler_nut', rack: 'rack slide_inner latch_pin', slide: 'slide_outer', latches: 'latch_near latch_far', trigger: 'trigger_bar_1 trigger_frame_1 trigger_bar_2 trigger_frame_2 trigger_spacers trigger_screws_near trigger_screws_far', cue: 'cue cue_tip cue_base', tubes: 'tube_0 tube_1', battery: 'battery_box battery_screws', switch: 'switch_mount switch_screws switch_boot', rocker: 'rocker rocker_marks', laser: 'laser_mount laser_body laser_window', marks: 'mark_motor mark_rack', first_set: 'first_side first_front first_cue first_rack first_wheel first_latch first_bar', second_set: 'second_cue second_rack second_wheel second_mount second_motor_mount second_frame_near second_frame_far', vise: 'vise_fixed vise_plates parallels', vise_jaw: 'vise_jaw vise_plate_jaw vise_screw', end_mill: 'end_mill end_mill_shank collet spindle_nose', plasma_table: 'plate_slats plate_clamps', torch: 'torch torch_nozzle' }), names = (list) => [...new Set(list.flatMap((name) => (GROUPS[name] ? GROUPS[name].split(' ') : [name])))];
+const GROUPS = Object.freeze({ clear: 'clear_through clear_face clear_edge clear_glint clear_line', side: 'side_plate', front: 'front_plate offset_plate front_standoffs', spacers: 'spacers spacer_screws', pinion: 'pinion sprocket_mount sprocket_rack pinion_screws shaft shaft_collars', motor_turns: 'sprocket_motor motor_hub motor_shaft', motor: 'motor_gearbox motor_can motor_cap motor_mount motor_screws motor_leads motor_leads_black', idler: 'idler_wheel idler_spacer idler_bolt idler_nut', rack: 'rack slide_inner latch_pin', slide: 'slide_outer', latches: 'latch_near latch_far', trigger: 'trigger_bar_1 trigger_frame_1 trigger_bar_2 trigger_frame_2 trigger_spacers trigger_screws_near trigger_screws_far', cue: 'cue cue_tip cue_base', tubes: 'tube_0 tube_1', battery: 'battery_box battery_screws', switch: 'switch_mount switch_screws switch_boot', rocker: 'rocker rocker_marks', laser: 'laser_mount laser_body laser_window', marks: 'mark_motor mark_rack', vise: 'vise_fixed vise_plates parallels', vise_jaw: 'vise_jaw vise_plate_jaw vise_screw', end_mill: 'end_mill end_mill_shank collet spindle_nose', plasma_table: 'plate_slats plate_clamps', torch: 'torch torch_nozzle' }), names = (list) => [...new Set(list.flatMap((name) => (GROUPS[name] ? GROUPS[name].split(' ') : [name])))];
 const grain = (parts, out, back) => ({ parts: names(parts), out: out || [-0.2, -0.1], ...(back ? { in: back } : {}), dissolve: true });
 
 // ---- the channels, beat after beat: each starts from what the one before it left ----
@@ -51,7 +51,6 @@ const JOIN = Object.freeze({
   hook: see(-8, 9, [-80, 0, 38], 315, 160, [214, 190], { phoneShift: [44 * U, 0] }),
   shots: see(-6, 12, [-262, 0, 130], 1080, 470, [1060, 640]),
   laser: see(-38, 24, [-200, 0, 30], 860, 420, [720, 640]),
-  sets: see(-25, 24, [0, 0, 50], 520, 300, [470, 380]),
 });
 
 const GOAL = {
@@ -114,20 +113,12 @@ const LASER = {
   pose: [], lines: [], clear: [grain(['ball'], [0, 0.35], [0.6, 1.0])],
   channels: run(5.4, { chart: at(0.02, 1, 0), ghost: at(0.02, 0.5, 0), full: at(0.02, 1, 0), ball: at(0.45, 1 + ROLL, 1), rack: [[0, PULLED], [0.4, PULLED], [1.4, LOW], [1.6, CATCH], [1.85, REST.rack]], held: at(1.6, 0, 1), laser: [[0, 0], [1.9, 0], [3.1, 1]] }),
 };
-const PROTOTYPES = {
-  id: 'prototypes', eyebrow: 'Iteration', title: text('Two test-fit prototypes', `${PAGE}engineering.checks[2][1]`), line: text('The team built two test-fit prototypes to check that the sliding trigger, rack and pinion, chain drive, laser pointer and tubing launcher could be integrated in the small package.', `${PAGE}engineering.checks[2][2]`),
-  phoneLine: text('The team built two test-fit prototypes', `${PAGE}engineering.checks[2][2]`),
-  leader: null, duration: 7.2, travel: [0, CUT], caption: [0.6, 6.8], hold: 4.8,
-  camera: { ...JOIN.sets, path: [{ t: CUT, ...JOIN.laser, ...view(-46, 22) }, { t: 0.7, ...JOIN.laser, ...view(-44, 23) }, { t: 0.71, ...JOIN.sets, ...view(-34, 26), cut: true }, { t: 7.2, ...JOIN.sets, ...view(-20, 22) }] },
-  pose: [], lines: [], clear: [grain([...LAUNCHER, 'ball'], [0, 0.55], [5.0, 5.5]), grain(['first_set'], [2.6, 3.0], [0.75, 1.2]), grain(['second_set'], [4.6, 5.0], [3.0, 3.4])],
-  channels: run(7.2, { table: [[0, 1], [0.5, 0]], laser: [[0, 1], [0.4, 0]], ball: at(0.6, 1, 0), scene: flip(0, [0.65, SCENE.first], [3.0, SCENE.second], [5.0, SCENE.launcher]) }),
-};
 const PLATE = {
   id: 'plasma', eyebrow: 'Plasma', title: text('First plates', `${CUE_WORK}[5].label`), line: text('Early plasma-cut plates had poorly controlled tolerances.', `${CUE_WORK}[5].value`),
   leader: null, duration: 8.0, travel: [0, CUT], caption: [0.8, 7.5], hold: 5.0,
-  camera: { ...see(-14, 48, [0, 0, 2], 292, 200, [230, 270]), path: [{ t: CUT, ...JOIN.sets, ...view(-20, 22) }, { t: 0.55, ...JOIN.sets, ...view(-20, 22) }, { t: 0.56, ...see(-22, 40, [0, 0, 6], 340, 230, [250, 300]), cut: true }, { t: 4.9, ...see(-14, 48, [-14, 0, 6], 320, 214, [230, 270], { phoneShift: [14 * U, 0] }) }, { t: 6.2, ...see(-62, 42, [44, 26, 106], 150, 100, [96, 116]) }, { t: 8.0, ...see(-64, 42, [44, 26, 106], 144, 96, [94, 112]) }] },
-  pose: [], lines: [], clear: [grain(LAUNCHER, [0, 0.5]), grain(['torch'], [4.8, 5.1], [0.6, 1.0]), grain(['plasma_table'], null, [0.6, 1.0])],
-  channels: run(8.0, { scene: flip(0, [0.55, SCENE.plasma]), bed: [[0, 0], [0.56, 0], [1.0, 1]], piece: [[0, 0], [0.56, 0], [1.0, 1]], plasma: [[0, 0], [0.6, 0], [5.6, 5.0, 'steady']], torch: [[0, 40], [0.7, 40], [1.25, 0], [4.65, 0], [5.15, 260]], bolt: [[0, 0], [5.5, 0], [5.501, 0.01], [6.4, 1, 'stop'], [6.7, 0.93], [7.0, 1]] }),
+  camera: { ...see(-14, 48, [0, 0, 2], 292, 200, [230, 270]), path: [{ t: CUT, ...JOIN.laser, ...view(-46, 22) }, { t: 0.55, ...JOIN.laser, ...view(-45, 22) }, { t: 0.56, ...see(-22, 40, [0, 0, 6], 340, 230, [250, 300]), cut: true }, { t: 4.9, ...see(-14, 48, [-14, 0, 6], 320, 214, [230, 270], { phoneShift: [14 * U, 0] }) }, { t: 6.2, ...see(-62, 42, [44, 26, 106], 150, 100, [96, 116]) }, { t: 8.0, ...see(-64, 42, [44, 26, 106], 144, 96, [94, 112]) }] },
+  pose: [], lines: [], clear: [grain([...LAUNCHER, 'ball'], [0, 0.5]), grain(['torch'], [4.8, 5.1], [0.6, 1.0]), grain(['plasma_table'], null, [0.6, 1.0])],
+  channels: run(8.0, { scene: flip(0, [0.55, SCENE.plasma]), table: [[0, 1], [0.45, 0]], laser: [[0, 1], [0.35, 0]], ball: at(0.52, 1, 0), bed: [[0, 0], [0.56, 0], [1.0, 1]], piece: [[0, 0], [0.56, 0], [1.0, 1]], plasma: [[0, 0], [0.6, 0], [5.6, 5.0, 'steady']], torch: [[0, 40], [0.7, 40], [1.25, 0], [4.65, 0], [5.15, 260]], bolt: [[0, 0], [5.5, 0], [5.501, 0.01], [6.4, 1, 'stop'], [6.7, 0.93], [7.0, 1]] }),
 };
 const T = 8.6, MM = (...v) => v.map((n) => n * U);
 const JETTED = {
@@ -146,22 +137,21 @@ const BENT = {
   pose: [], lines: [], clear: [grain(['test_bolt'], [0, 0.35]), grain(['cover'], null, [0.5, 0.9]), grain(['clear'], null, [3.0, 3.6])],
   channels: run(4.8, { scene: flip(SCENE.jet, [0.45, SCENE.cover]), piece: [[0, 1], [0.4, 0]], bolt: at(0.35, 1, 0), bend1: [[0, 0], [1.1, 0], [1.75, 1]], bend2: [[0, 0], [1.75, 0], [2.4, 1]], bend3: [[0, 0], [2.4, 0], [3.05, 1]] }),
 };
-const [ax, ay, az] = LATHE.axis, BAR = [ax + LATHE.face + 78, ay, az];
+const [ax, ay, az] = LATHE.axis, BAR = [ax + LATHE.face + 104, ay, az]; // (from the chuck's jaws to the tailstock's barrel)
 const TURNED = {
-  id: 'cue', eyebrow: 'Lathe', title: text('Turning the cue', `${CUE_WORK}[2].label`), line: text('I turned the cue from solid 6061 aluminum on a lathe. Its far end had no support, so one diameter from end to end was the challenge.', `${CUE_WORK}[2].value`),
-  phoneLine: text('I turned the cue from solid 6061 aluminum on a lathe. Its far end had no support', `${CUE_WORK}[2].value`),
-  leader: null, duration: 11.4, travel: [0, CUT], caption: [0.6, 11.0], hold: 8.6,
-  camera: { ...see(-14, 22, BAR, 270, 150, [226, 220]), path: [{ t: CUT, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }, { t: 0.45, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }, { t: 0.46, ...see(-30, 26, BAR, 320, 190, [250, 250]), cut: true }, { t: 2.2, ...see(-14, 20, BAR, 262, 146, [222, 220]) }, { t: 5.0, ...see(-10, 14, BAR, 256, 142, [220, 216]) }, { t: 11.4, ...see(-6, 12, BAR, 250, 140, [218, 214]) }] },
-  pose: [], lines: [], clear: [grain(['cover'], [0, 0.4]), grain(['chuck', 'turning_tool'], null, [0.5, 0.9])],
-  channels: run(11.4, { scene: flip(SCENE.cover, [0.45, SCENE.lathe]), made: [[0, 0], [0.46, 0], [0.9, 1]], spin: [[0, 0], [0.9, 0], [10.9, 210, 'steady'], [11.4, 214, 'stop']], turn: [[0, 0], [1.2, 0], [4.9, 1, 'steady'], [7.0, 1], [7.05, 1.0005], [10.0, 2, 'steady']], back: [[0, 0], [4.95, 0], [7.0, 1], [7.05, 1], [7.051, 0]] }),
-  overlays: [pool(['gauge'], [5.0, 5.4], [10.9, 11.3])],
+  id: 'cue', eyebrow: 'Lathe', title: text('Turning the cue', `${CUE_WORK}[2].label`), line: text('I turned the cue from solid 6061 aluminum on a lathe. Keeping one diameter from end to end was the challenge.', `${CUE_WORK}[2].value`),
+  leader: null, duration: 8.6, travel: [0, CUT], caption: [0.6, 8.2], hold: 6.6,
+  camera: { ...see(-14, 22, BAR, 330, 184, [330, 262]), path: [{ t: CUT, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }, { t: 0.45, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }, { t: 0.46, ...see(-30, 26, BAR, 380, 226, [310, 300]), cut: true }, { t: 2.2, ...see(-14, 20, BAR, 326, 182, [330, 262]) }, { t: 8.6, ...see(-6, 13, BAR, 312, 174, [330, 262]) }] },
+  pose: [], lines: [], clear: [grain(['cover'], [0, 0.4]), grain(['chuck', 'tailstock', 'live_centre', 'turning_tool'], null, [0.5, 0.9])],
+  channels: run(8.6, { scene: flip(SCENE.cover, [0.45, SCENE.lathe]), made: [[0, 0], [0.46, 0], [0.9, 1]], spin: [[0, 0], [0.9, 0], [7.9, 147, 'steady'], [8.4, 151, 'stop']], back: [[0, 1], [0.95, 1], [1.3, 0], [5.5, 0], [6.1, 1]], turn: [[0, 0], [1.35, 0], [5.5, 1, 'steady']] }),
+  overlays: [pool(['gauge'], [5.6, 6.0], [8.0, 8.4])],
 };
 const BLOCK = [MILL.at[0], MILL.at[1] - 10, MILL.at[2] - 14];
 const MILLED = {
   id: 'base', eyebrow: 'Mill', title: text('Milling the cue base', `${CUE_WORK}[3].label`), line: text('I machined the aluminum cue base on a conversational mill.', `${CUE_WORK}[3].value`),
   leader: null, duration: 9.0, travel: [0, CUT], caption: [0.6, 8.6], hold: 6.0,
-  camera: { ...see(-24, 40, BLOCK, 158, 112, [126, 140]), path: [{ t: CUT, ...see(-6, 12, BAR, 250, 140, [218, 214]) }, { t: 0.45, ...see(-6, 12, BAR, 250, 140, [218, 214]) }, { t: 0.46, ...see(-34, 32, [0, -6, 70], 240, 170, [180, 210]), cut: true }, { t: 2.4, ...see(-26, 44, BLOCK, 170, 122, [134, 150]) }, { t: 9.0, ...see(-14, 48, BLOCK, 152, 110, [122, 138]) }] },
-  pose: [], lines: [], clear: [grain(['chuck', 'turning_tool'], [0, 0.4]), grain(['vise', 'vise_jaw'], null, [0.5, 0.9]), grain(['end_mill'], [8.0, 8.4], [0.5, 0.9])],
+  camera: { ...see(-24, 40, BLOCK, 158, 112, [126, 140]), path: [{ t: CUT, ...see(-6, 13, BAR, 312, 174, [330, 262]) }, { t: 0.45, ...see(-6, 13, BAR, 312, 174, [330, 262]) }, { t: 0.46, ...see(-34, 32, [0, -6, 70], 240, 170, [180, 210]), cut: true }, { t: 2.4, ...see(-26, 44, BLOCK, 170, 122, [134, 150]) }, { t: 9.0, ...see(-14, 48, BLOCK, 152, 110, [122, 138]) }] },
+  pose: [], lines: [], clear: [grain(['chuck', 'tailstock', 'live_centre', 'turning_tool'], [0, 0.4]), grain(['vise', 'vise_jaw'], null, [0.5, 0.9]), grain(['end_mill'], [8.0, 8.4], [0.5, 0.9])],
   channels: run(9.0, { scene: flip(SCENE.lathe, [0.45, SCENE.mill]), made: [[0, 1], [0.4, 0], [0.46, 0], [0.9, 1]], grip: [[0, 7], [0.9, 7], [1.4, 0]], seconds: [[0, 0], [9.0, 9.0, 'steady']], raise: [[0, 40], [1.2, 40], [1.8, 0], [7.8, 0], [8.4, 46]], mill: [[0, 0], [1.8, 0], [7.8, 1, 'steady']], rate: at(0.1, 1, 1 / 6) }),
 };
 const BONDED = {
@@ -180,7 +170,7 @@ const SHOOT = {
   returnHome: [6.9, 7.9], pose: [], lines: [], clear: [grain(['ball'], [5.7, 6.0], [0.4, 0.8])],
   channels: run(8.0, { table: [[0, 0], [0.3, 0], [1.2, 1], [5.6, 1], [6.5, 0]], ball: joined([[0, 0], [0.3, 0], [0.301, 1], [4.29, 1], [5.7, 1 + ROLL, 'stop'], [6.05, 1 + ROLL], [6.051, 0]]), laser: [[0, 0], [1.0, 0], [1.7, 1], [5.4, 1], [5.8, 0]], rocker: [[0, 0], [1.6, 0], [1.8, ROCK], [3.7, ROCK], [3.9, 0]],
     rack: joined([[0, REST.rack], [1.8, REST.rack], [3.7, PULLED]], LAST.rack), lift: joined([[0, 0]], LAST.lift), held: joined([[0, 1]], LAST.held), cue: joined([[0, PULLED + HOOK]], LAST.cue, [[6.9, FRONT], [7.0, REST.cue]]), bend1: at(0.05, 1, 0), bend2: at(0.05, 1, 0), bend3: at(0.05, 1, 0), plasma: at(0.05, now.plasma, 0), torch: at(0.05, now.torch, 0), jet: at(0.05, now.jet, 0), bed: at(0.05, 0, 1), piece: at(0.05, 0, 1), bridge: at(0.05, 0, 1), jetHead: at(0.05, 0, 1), jetNear: at(0.05, 1, 0),
-    turn: at(0.05, 2, 0), spin: at(0.05, now.spin, 0), back: at(0.05, 0, 0), mill: at(0.05, 1, 0), seconds: at(0.05, 9, 0), rate: at(0.05, now.rate, 1), raise: at(0.05, now.raise, 0) }),
+    turn: at(0.05, 1, 0), spin: at(0.05, now.spin, 0), back: at(0.05, 1, 0), mill: at(0.05, 1, 0), seconds: at(0.05, 9, 0), rate: at(0.05, now.rate, 1), raise: at(0.05, now.raise, 0) }),
 };
 
 // The beats are written at an easy pace and shown a little quicker: every moment of a beat times one number.
@@ -191,7 +181,7 @@ function paced(beat, by) {
 }
 const away = (parts, axis, distance) => ({ parts, axis, distance: distance * U });
 export const EXPLODE = Object.freeze({ whole: { stagger: 0.25, members: [away(['battery'], [0, -1, 0], 150), away(['clear'], [0, -1, 0], 92), away(['laser'], [0, 0, 1], 150), away(['cover'], [0, 0, 1], 104), away(['trigger'], [0, 0, 1], 52), away(['motor', 'switch', 'rocker'], [0, 1, 0], 130), away(['side'], [0, 1, 0], 70), away(['floor', 'slide'], [0, 0, -1], 40), away(['front'], [-1, 0, 0], 30)] } });
-const DESIGN = [GOAL, PACKAGE, DRIVE, TUBING, HOOKED, SHOTS, LASER, PROTOTYPES], FABRICATION = [PLATE, JETTED, BENT, TURNED, MILLED, BONDED, SHOOT];
+const DESIGN = [GOAL, PACKAGE, DRIVE, TUBING, HOOKED, SHOTS, LASER], FABRICATION = [PLATE, JETTED, BENT, TURNED, MILLED, BONDED, SHOOT];
 export const TOUR = Object.freeze({
   key: 'pool', id: 'pool-20261229', subject: 'pool-cue launcher', title: 'Pool Sniper',
   sourceMotion: false, rig: RIG, toolkit: withLive(toolkit), parts: {}, explode: EXPLODE, assets: Object.freeze({ ...JET_MACHINE.assets, sets: [['waterjet']], parts: JET_MACHINE.parts }),

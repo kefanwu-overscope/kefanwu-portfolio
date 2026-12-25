@@ -1,4 +1,4 @@
-// Pool Sniper's tour rig (2026-12-29): it poses the package assets/studio-motion/pool-20261229/ and draws the cloth, the laser's line and what is being
+// Pool Sniper's tour rig (2026-12-29): it poses the package assets/studio-motion/pool-20261230/ and draws the cloth, the laser's line and what is being
 // made (project-model-tour-pool-making-20261229.js). Millimetres in the launcher's frame (pool-frame-20261229.js); every pose is a function of the
 // channels alone. What is recorded, what is illustrated and what is schematic: tools/pool-20261229/README.md.
 import { BALL, BALL_AT, chainPins, clearing, CUE, FRONT, FULL, HOOK, IDLER, IDLER_SET, LASER, liftOf, MOTOR, OPEN, PIN, PINION, PIVOT, REST, turnOf, UNIT as U } from './pool-frame-20261229.js';
@@ -11,14 +11,14 @@ const turned = ([x, y, z, w], [a, b, c]) => { const u = 2 * (y * c - z * b), v =
 const about = ([x, y, z], a) => { const s = Math.sin(a / 2); return [x * s, y * s, z * s, Math.cos(a / 2)]; };
 const HOME = Object.freeze([0, 0, 0, 1]), HIDDEN = Object.freeze({ position: [0, 0, 0], quaternion: HOME, visible: false });
 
-// Which picture the stage holds: the launcher, one of the two test sets, or one piece being made.
-export const SCENE = Object.freeze({ launcher: 0, first: 1, second: 2, plasma: 3, jet: 4, cover: 5, lathe: 6, mill: 7, join: 8 });
+// Which picture the stage holds: the launcher, or one piece being made.
+export const SCENE = Object.freeze({ launcher: 0, plasma: 1, jet: 2, cover: 3, lathe: 4, mill: 5, join: 6 });
 export const RESTING = Object.freeze({ scene: 0,
   rack: REST.rack, held: 1, cue: REST.cue, lift: 0, idler: IDLER_SET, rocker: 0, // the mechanism; held: the hooks carry the cue, so it goes with the rack; lift: how far the trigger is up
   open: 0, near: 0, solo: 0, bare: 0, marks: 0, // the clear wall, cover, battery and laser off; the trigger's near half off; the drive and the rack alone; no side plate behind the mechanism; the painted turn marks
   ball: 0, table: 0, laser: 0, // the ball: 0 away, else how far it has gone plus 1 (mm); the cloth, the laser's line
   plasma: 0, torch: 0, jet: 0, bed: 1, bridge: 1, jetHead: 1, jetNear: 0, piece: 1, bolt: 0, // the two cuts' clocks (s); how high the torch hangs; the waterjet's machine; the bolt, 0 over its hole, 1 as far as it goes
-  bend1: 0, bend2: 0, bend3: 0, turn: 0, back: 0, spin: 0, // the cover's three corners; the lathe's cuts, its tool between them, its spindle
+  bend1: 0, bend2: 0, bend3: 0, turn: 0, back: 0, spin: 0, // the cover's three corners; the lathe's cut, how far its tool stands away from the bar, its spindle
   made: 1, ghost: 0, full: 0, phase: 0, chart: 0, // an earlier shot's pull (0 to 1), kept to compare; what the hook does now, for the words; the chart larger, further forward; made: how much is there of a piece on a machine
   mill: 0, seconds: 0, rate: 1, raise: 0, grip: 0, gap: 0, glue: 0 }); // the mill's cut (0 to 1), its clock, the cutter's height over it, the vise's opening; the cue in front of its base; the epoxy
 
@@ -55,23 +55,23 @@ const procedural = [
 ];
 
 // ---- who is on the stage ----
-const TOOL = Object.freeze({ torch: 'plasma', plasma_table: 'plasma', chuck: 'lathe', turning_tool: 'lathe', vise: 'mill', vise_jaw: 'mill', end_mill: 'mill', first_set: 'first', second_set: 'second' });
+const TOOL = Object.freeze({ torch: 'plasma', plasma_table: 'plasma', chuck: 'lathe', tailstock: 'lathe', live_centre: 'lathe', turning_tool: 'lathe', vise: 'mill', vise_jaw: 'mill', end_mill: 'mill' });
 const OFF_WHEN_OPEN = new Set(['clear', 'cover', 'battery', 'laser']), NEAR = new Set(['trigger_frame_2', 'trigger_bar_1', 'trigger_screws_near']);
 const DRIVING = new Set(['pinion', 'motor_turns', 'motor', 'idler', 'chain', 'rack', 'slide']);
 const MADE = Object.freeze({ lathe_bar: 'lathe', lathe_chip: 'lathe', mill_block: 'mill', mill_chips: 'mill' });
-const ALONG = about([0, 1, 0], Math.PI / 2), OVER = about([1, 0, 0], Math.PI), RETREAT = 26;
+const ALONG = about([0, 1, 0], Math.PI / 2), OVER = about([1, 0, 0], Math.PI), RETREAT = 26; // (how far the lathe's tool stands off when it does not cut)
 const free = (position, quaternion = HOME) => ({ position, quaternion, visible: true });
 // The bolt over its hole in either plate, wherever that plate is: the rough hole does not let it in.
 function boltAt(c) {
   const rough = c.scene === SCENE.plasma, kit = rough ? PLASMA_KIT : JET_KIT, plate = kit.place(rough ? 'plasma-piece' : 'jet-piece', rough ? c.plasma : c.jet, { all: 1, piece: 1, machine: true }), at = rough ? PLASMA_AT : JET_AT, deep = rough ? 13.95 : 0.1;
   const own = [BOLT_HOLE[0] - at[0], BOLT_HOLE[1] - at[1], mix(46, deep, c.bolt)], p = turned(plate.quaternion, own.map((v) => v * U)); return free(plate.position.map((v, k) => v + p[k]), plate.quaternion);
 }
-const toolAway = (c) => { const tip = toolTip(c.turn).map((v) => v / U); if (!(c.back > 0)) return tip; const start = toolTip(1.0001).map((v) => v / U), out = smooth(c.back / 0.25) * (1 - smooth((c.back - 0.75) / 0.25)), along = smooth((c.back - 0.2) / 0.6), from = toolTip(1).map((v) => v / U); return [mix(from[0], start[0], along), mix(from[1], start[1], along) - RETREAT * out, from[2]]; };
+const toolAway = (c) => { const [x, y, z] = toolTip(c.turn).map((v) => v / U); return [x, y - RETREAT * c.back, z]; };
 
 export const RIG = Object.freeze({
   channels: Object.freeze(Object.keys(RESTING)), reshape: Object.freeze(reshape), placed: true, deferParts: true, precompile: true,
   prepare(manifest) {
-    if (manifest.project !== 'pool' || !manifest.nodes.some(({ name }) => name === 'trigger_screws_near')) throw new Error('Pool Sniper tour: not the model of 2026-12-29.');
+    if (manifest.project !== 'pool' || !manifest.nodes.some(({ name }) => name === 'live_centre')) throw new Error('Pool Sniper tour: not the model of 2026-12-30.');
     return { parts: new Map(manifest.nodes.map(({ name, group, transform }) => { const { shift } = standing(group, PARTS_REST); return [name, { group, at: transform.position.map((v, k) => v / U - shift[k]) }]; })), groups: {} };
   },
   pose(state, { channels = {}, assets } = {}) { const c = { ...RESTING, ...channels }; return { channels: c, state: mechanism(c), key: Object.values(c).join(), ...(assets ? { assets } : {}) }; },
@@ -98,6 +98,8 @@ export const RIG = Object.freeze({
       if (scene !== SCENE[TOOL[group]]) return HIDDEN;
       if (group === 'torch') { const [x, y] = PLASMA.at(c.plasma).nozzle; return free(PLASMA_KIT.point([x, y, 3 + c.torch])); }
       if (group === 'chuck') return free(latheAt(0, 0, 0), times(about([1, 0, 0], c.spin), ALONG));
+      if (group === 'live_centre') return free(latheAt(LATHE.long - LATHE.seat, 0, 0), times(about([1, 0, 0], c.spin), ALONG)); // (its point sits in the bar's end and turns with it)
+      if (group === 'tailstock') return free(latheAt(LATHE.long - LATHE.seat, 0, 0));
       if (group === 'turning_tool') { const p = toolAway(c); return free(p.map((v) => v * U), OVER); }
       if (group === 'vise') return free(millAt(0, 0, 0)); if (group === 'vise_jaw') return free(millAt(0, -c.grip, 0));
       if (group === 'end_mill') { const t = mill().tool(c.mill); return free(millAt(t.x, t.y, t.z + c.raise), about([0, 0, 1], -c.seconds * 40)); }

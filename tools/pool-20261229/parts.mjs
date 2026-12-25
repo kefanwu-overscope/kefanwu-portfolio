@@ -5,8 +5,8 @@ import { BALL, chainPins, CUE, DRIVE, GAPS, IDLER, IDLER_SET, LASER, LINKS, MOTO
 import { linkPlace } from '../../pool-shapes-20261229.js';
 import { add, block, circle, compact, crease, cylinder, extrude, flip, frame, helical, inset, join, lathe, map, move, nut, place, ring, roundedRect, scale, socketScrew, TAU, tidy, tube, unit } from '../scanner-20261223/mesh.mjs';
 import { acrylic } from '../scanner-20261223/parts.mjs';
-import { shopChuck, shopTurningTool } from '../../project-model-tour-steering-machines-20261221.js';
-import { inPlace, printed, single } from './cad.mjs';
+import { shopChuck, shopLiveCentre, shopTailstock, shopTurningTool } from '../../project-model-tour-steering-machines-20261221.js';
+import { inPlace, single } from './cad.mjs';
 await simplify.ready;
 
 export function thin(mesh, ratio, error = 0.004) {
@@ -144,21 +144,8 @@ shown = false;
 put('mark_motor', 'marks', 'mark', along(flip(map(extrude([[10.2, -1.6], [17, -1.6], [17, 1.6], [10.2, 1.6]], [], 0, 0.3), ([x, z, y]) => [x, y, z])), [0, 0, 0], [0, 0, 1]).position ? flip(map(extrude([[11.4, -1.5], [16.4, -1.5], [16.4, 1.5], [11.4, 1.5]], [], 9.6 + DRIVE, 10.05 + DRIVE), ([x, z, y]) => [MOTOR.x + x, y, MOTOR.z + z])) : null, { at: [MOTOR.x, DRIVE, MOTOR.z] });
 put('mark_rack', 'marks', 'mark', flip(map(extrude([[26.6, -1.6], [32.4, -1.6], [32.4, 1.6], [26.6, 1.6]], [], 9.6 + DRIVE, 10.05 + DRIVE), ([x, z, y]) => [PINION.x + x, y, PINION.z + z])), { at: [PINION.x, DRIVE, PINION.z] });
 put('ball', 'ball', 'ball', lathe(Array.from({ length: 33 }, (unused, i) => { const a = -Math.PI / 2 + Math.PI * i / 32; return [Math.max(0, BALL.radius * Math.cos(a)), BALL.radius * Math.sin(a)]; }), 56), { angle: 60 });
-// (the first print set: a box of thick plates, a rack with two lugs, a large fine-toothed wheel; the CAD of the time gives the parts, not their places)
-const box = (name, to) => printed(`first/${name}`, to), set1 = (name, mesh) => put(`first_${name}`, 'first_set', 'blueSet', thin(mesh, 0.7));
-set1('side', box('HousingSideTOLERANCED', ([x, y, z]) => [x - 110, 34.5 - y, z + 0.3])); set1('front', box('HousingFrontTOLERANCED', ([x, y, z]) => [y - 110, 25 - x + 0 * y, z + 0.3]));
-set1('cue', box('Cue', ([x, y, z]) => [y - 212, x - 10, z + 6]));
-set1('rack', box('PINIONPARTFINAL', ([x, y, z]) => [x - 40, y - 12.9, z + 14])); set1('wheel', box('RackFINAL', ([x, y, z]) => [y + 65, x - 19, z + 38]));
-set1('latch', box('LatchTOLERANCED', ([x, y, z]) => [x - 62, y - 10, z + 14]));
-set1('bar', box('TriggerSlideTOLERANCED', ([x, y, z]) => [x - 100, y - 32, z + 14]));
-// (the second: the printed cue, rack, wheel and mounts, where the finished ones stand; the trigger's frames)
-const two = (name, to) => printed(`second/${name}`, to), set2 = (name, mesh) => put(`second_${name}`, 'second_set', 'blueSet', thin(mesh, 0.8));
-set2('cue', two('Cue', ([x, y, z]) => [y - 213, z - 17, x + 6.1])); set2('rack', two('RackPart', ([x, y, z]) => [x - 8, 38 - z - 5.9, y + 15.7]));
-set2('wheel', two('PinionPart', ([x, y, z]) => [126.9 + y, x - 5, 36.2 + z])); set2('mount', two('Sprocket_Mount', ([x, y, z]) => [123.7 + x, y + 5, 33 + z]));
-set2('motor_mount', two('Motor_Mount', ([x, y, z]) => [180 + x, y + 26, 33.4 + z]));
-set2('frame_near', two('Trigger_Structure_1', ([x, y, z]) => [x - 101.6, z - 35.4, 26 + y - 5])); set2('frame_far', two('Trigger_Structure_2', ([x, y, z]) => [98.2 - x, 28.4 + 7 - z, 26 + y - 5]));
 
-// ---- the lathe's chuck and tool (the steering tour's own machines, at this bar's size); the vise, its parallels and the end mill; the epoxy ----
+// ---- the lathe's chuck, tool, tailstock and live centre (the steering tour's own machines, at this bar's size); the vise, its parallels and the end mill; the epoxy ----
 const machine = (mesh, ratio) => { const k = 1 / 0.006125, m = { position: Array.from(mesh.position, (v) => v * k), index: Array.from(mesh.index) }, colour = mesh.color, normal = crease(m, 33);
   void normal; const flatNormal = Array.from({ length: m.position.length }, () => 0); for (let i = 0; i < m.index.length; i += 3) { const [a, b, c] = m.index.slice(i, i + 3), P = (n) => m.position.slice(3 * n, 3 * n + 3), u = P(b).map((v, j) => v - P(a)[j]), w = P(c).map((v, j) => v - P(a)[j]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; for (const v of [a, b, c]) for (let j = 0; j < 3; j++) flatNormal[3 * v + j] += n[j]; }
   for (let i = 0; i < flatNormal.length; i += 3) { const l = Math.hypot(flatNormal[i], flatNormal[i + 1], flatNormal[i + 2]) || 1; for (let j = 0; j < 3; j++) flatNormal[i + j] /= l; }
@@ -167,6 +154,12 @@ const machine = (mesh, ratio) => { const k = 1 / 0.006125, m = { position: Array
 const baked = (name, group, mesh) => put(name, group, 'machine', { position: mesh.position, index: mesh.index, normal: mesh.normal }, { done: true, color: mesh.color });
 baked('chuck', 'chuck', machine(shopChuck({ R: 40, L: 36, grip: 6.35, gripLength: 22, jaw: 20 }), 0.45));
 baked('turning_tool', 'turning_tool', machine(shopTurningTool({ up: -1, slide: false }), 0.5));
+{ // The tailstock and its live centre, both about the centre's point: x to the back, z up; the tailstock's front looks to the viewer, so it is mirrored.
+  const S = 0.55, QUILL = 40, scaled = (m, to) => ({ ...m, position: m.position.flatMap((v, i, all) => (i % 3 ? [] : to(all.slice(i, i + 3).map((n) => n * S)))), normal: m.normal.flatMap((v, i, all) => (i % 3 ? [] : to(all.slice(i, i + 3)))) });
+  baked('live_centre', 'live_centre', scaled(machine(shopLiveCentre({ quillLength: QUILL + 8 }), 0.7), (p) => p));
+  const tail = scaled(machine(shopTailstock({ k: 60, H: 110 }), 0.6), ([x, y, z]) => [-x, -z, y]), out = 33 + QUILL; // (its barrel's front, from the point)
+  tail.position = tail.position.map((v, i) => (i % 3 ? v : v + out * S)); baked('tailstock', 'tailstock', flip(tail));
+}
 { // (the mill's own axes: the block's side view lies flat, x along the cue, y up the launcher; z is the spindle's)
   const TOP = -19.4, REST = -36.5, LOW = -62; // (the block stands on the parallels and out of the jaws, so that the part is cut clear of them)
   put('vise_fixed', 'vise', 'vise', join(block([-50, 25, LOW], [50, 50, TOP], 0, 0.8), block([-50, -66, LOW - 12], [50, 50, LOW], 0, 0.8))); put('vise_jaw', 'vise_jaw', 'vise', block([-50, -48, LOW + 0.3], [50, -23, TOP], 0, 0.8));

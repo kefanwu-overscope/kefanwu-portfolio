@@ -23,9 +23,6 @@ test('The wide header takes the homepage\'s height, name and mark on this page\'
   assert.match(home, /\.site-header\.kw-rh:not\(\.is-scrolled\) \{\n  min-height: 72px;/, 'the homepage\'s own height');
   assert.match(css, /\.site-nav \{[^}]*min-height: calc\(var\(--header-height\) - 1px\); \}/, 'the row plus its 1px rule is the header');
   assert.match(css, /\.wordmark \{[^}]*gap: 12px; min-height: 44px; color: #111316; font: 600 16px\/20px "Inter"/);
-  assert.match(css, /\.brand-mark \{[^}]*width: 32px; height: 32px; background: #111316; color: #fff; font: 600 13px\/1 "Inter Tight"[^}]*letter-spacing: \.01em; \}/);
-  assert.doesNotMatch(css.match(/\.brand-mark \{[^}]*\}/)[0], /radius/, 'square');
-  assert.match(tokens, /\.brand-mark \{[^}]*width: 32px; height: 32px;[^}]*font: 600 13px\/1 var\(--kw-f-display\); letter-spacing: \.01em/, 'the mark it copies');
   // The left and right edges are the page's own column: .wrap, with no rule that moves the row off it.
   assert.match(css, /\.wrap \{ width: calc\(100% - var\(--gutter\) \* 2\); max-width: 1440px; margin-inline: auto; \}/);
   for (const page of ['case-study.html', 'project-3d.html']) assert.match(text(page), /<nav class="site-nav wrap" /, page);
@@ -73,26 +70,31 @@ test('A tour\'s first screen keeps the place it had under a 77px header', () => 
   assert.equal(Number(height), 77); assert.equal(HEADER + Number(pad), 77);
 });
 
-test('All five pages carry the same tab icon, drawn from the square ink mark', () => {
+test('All five pages carry the same tab icon, the hexagon with the K, and the same mark in their header', () => {
   const links = [
-    ['icon', 'icon-kw-20261222.ico', 'sizes="16x16 32x32 48x48"'], ['icon', 'icon-kw-20261222.svg', 'type="image/svg+xml"'], ['apple-touch-icon', 'apple-touch-icon-20261222.png', ''],
+    ['icon', 'icon-kw-20261230.ico', 'sizes="16x16 32x32 48x48"'], ['icon', 'icon-kw-20261230.svg', 'type="image/svg+xml"'], ['apple-touch-icon', 'apple-touch-icon-20261230.png', ''],
   ];
   for (const page of ['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html']) {
     const html = text(page), prefix = page === '404.html' ? '/' : '';    // the 404 page is served at any depth
     const found = [...html.matchAll(/<link rel="((?:apple-touch-)?icon)" href="([^"]+)"([^>]*?) ?\/?>/g)].map(([, rel, href, rest]) => [rel, href, rest.trim()]);
     assert.deepEqual(found, links.map(([rel, href, rest]) => [rel, prefix + href, rest]), page);
   }
-  const svg = text('icon-kw-20261222.svg');
-  assert.match(svg, /viewBox="0 0 32 32"/); assert.match(svg, /fill="#111316" d="M0 0h32v32H0z"/);
-  assert.doesNotMatch(svg, /<text|font-|stroke=|rx=/, 'outlines on a plain square: a tab icon cannot load the site\'s font');
-  const ico = bytes('icon-kw-20261222.ico');
+  const svg = text('icon-kw-20261230.svg');
+  assert.match(svg, /viewBox="0 0 64 64"/); const shapes = (s) => [...s.matchAll(/<path fill="([^"]+)" d="([^"]+)"/g)].map((m) => m.slice(1)), [[ink, hexagon], [paper, letter]] = shapes(svg); assert.deepEqual([ink, paper], ['#111316', '#fff']);
+  assert.doesNotMatch(svg, /<text|font-|stroke=|rx=|<rect/, 'two outlines and no square: a tab icon cannot load the site\'s font');
+  // In the header: the link's own colour, and the letter in the page's ground (Canvas: white, near-black in the studio's dark scheme, the reader's own ground in forced colours).
+  for (const page of ['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html']) {
+    const html = text(page), marks = [...html.matchAll(/<svg class="brand-hex"[\s\S]*?<\/svg>/g)].map(([m]) => m); assert.equal(marks.length, 1, page); assert.doesNotMatch(html, /class="brand-mark"/, page);
+    assert.deepEqual(shapes(marks[0]), [['currentColor', hexagon], ['Canvas', letter]], page); assert.match(marks[0], /width="28" height="32" viewBox="4 0 56 64" aria-hidden="true"/, page); assert.equal(/color-scheme:dark/.test(marks[0]), page === 'experience.html', page);
+  }
+  const ico = bytes('icon-kw-20261230.ico');
   assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 3]);
   const png = (data) => { assert.equal(data.toString('latin1', 1, 4), 'PNG'); return [data.readUInt32BE(16), data.readUInt32BE(20)]; };
   for (const [i, size] of [16, 32, 48].entries()) {
     const entry = 6 + i * 16;
     assert.equal(ico[entry], size); assert.deepEqual(png(ico.subarray(ico.readUInt32LE(entry + 12))), [size, size]);
   }
-  assert.deepEqual(png(bytes('apple-touch-icon-20261222.png')), [180, 180]);
+  assert.deepEqual(png(bytes('apple-touch-icon-20261230.png')), [180, 180]);
 });
 
 test('The layout sheet is linked last on both detail pages and stays below the model', () => {

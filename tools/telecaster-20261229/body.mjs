@@ -29,11 +29,15 @@ export class Skin {
     const own = normals || line.map((p, i) => normalAt(line, i, side)), at = (d) => { let i = s.findIndex((v) => v >= d - 1e-9); i = Math.max(1, i < 0 ? s.length - 1 : i); const f = (d - s[i - 1]) / (s[i] - s[i - 1] || 1), mix = (a, b) => a + (b - a) * f; return { p: [mix(line[i - 1][0], line[i][0]), mix(line[i - 1][1], line[i][1])], n: (() => { const m = [mix(own[i - 1][0], own[i][0]), mix(own[i - 1][1], own[i][1])], l = Math.hypot(...m) || 1; return [m[0] / l, m[1] / l, 0]; })() }; };
     let i = 0;
     const strip = (a, b) => { if (b > a) this.grid([z0, z1].map((z) => line.slice(a, b + 1).map((p, k) => [[p[0], p[1], z], [own[a + k][0], own[a + k][1], 0], bare]))); };
-    for (const hole of holes.slice().sort((a, b) => a[0][0] - b[0][0])) {
+    const spans = []; // the pieces of the wall round each hole; holes that share a piece are cut out of it together
+    for (const hole of holes.slice().sort((a, b) => Math.min(...a.map((p) => p[0])) - Math.min(...b.map((p) => p[0])))) {
       const from = Math.min(...hole.map((p) => p[0])) - 0.4, to = Math.max(...hole.map((p) => p[0])) + 0.4; let a = s.findLastIndex((v) => v <= from), b = s.findIndex((v) => v >= to);
       a = Math.max(0, a); if (b < 0) b = s.length - 1;
+      const before = spans.at(-1); if (before && a < before.b) { before.b = Math.max(before.b, b); before.own.push(hole); } else spans.push({ a, b, own: [hole] });
+    }
+    for (const { a, b, own: cut } of spans) {
       strip(i, a); i = b;
-      const span = s.slice(a, b + 1), outline = [...span.map((v) => [v, z0]), ...span.slice().reverse().map((v) => [v, z1])], { points, triangles } = triangulate(outline, [hole]), base = points.map(([d, z]) => { const { p, n } = at(d); return this.point([p[0], p[1], z], n, bare); });
+      const span = s.slice(a, b + 1), outline = [...span.map((v) => [v, z0]), ...span.slice().reverse().map((v) => [v, z1])], { points, triangles } = triangulate(outline, cut), base = points.map(([d, z]) => { const { p, n } = at(d); return this.point([p[0], p[1], z], n, bare); });
       for (const t of triangles) this.face(t.map((k) => base[k]));
     }
     strip(i, line.length - 1);

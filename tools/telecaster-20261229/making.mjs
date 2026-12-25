@@ -1,7 +1,7 @@
 // What the tour alone shows of the making: the seventeen strips with their layout, glue, clamps, the router and what it leaves, the template and
 // its laser, hand tools, masks, the spray can. The tools are plain shapes after the photographs' tools, with no maker's name; README.md says what is schematic.
 import * as F from '../../telecaster-frame-20261229.js';
-import { area, block, circle, cylinder, extrude, join, lathe, map, move, panScrew, place, ring, tube } from '../scanner-20261223/mesh.mjs';
+import { area, block, circle, cylinder, extrude, join, lathe, map, move, panScrew, place, ring, triangulate, tube } from '../scanner-20261223/mesh.mjs';
 import { Skin, meets } from './body.mjs';
 const { TOP, BACK } = F, ALONG_Y = [[1, 0, 0], [0, 0, -1], [0, 1, 0]];
 const meshOf = (skin) => ({ position: skin.position, normal: skin.normal, uv: skin.uv, index: skin.index }), bare = ({ position, normal, index }) => ({ position, normal, index });
@@ -9,11 +9,28 @@ const wound = (loop, sense) => (Math.sign(area(loop)) === sense ? loop : loop.sl
 const two = (n) => String(n).padStart(2, '0');
 
 export function making(put) {
+  // A strip with the wires' ways through it: a closed skin, each way's mouth an ellipse in both faces. On every mouth lies a cap, the wood that is still
+  // there before the drill comes (a part of its own, one for each way and strip).
+  const boredStrip = (n, lo, hi) => {
+    const skin = new Skin(), caps = [], [x0, x1] = F.BLANK, own = F.PREDRILLED.filter(([, strips]) => strips.includes(n)).map(([key]) => {
+      const bore = F.BORES[key], l = Math.hypot(bore.to[0] - bore.from[0], bore.to[1] - bore.from[1]), u = [(bore.to[0] - bore.from[0]) / l, (bore.to[1] - bore.from[1]) / l], back = { ...bore, from: [bore.from[0] - 200 * u[0], bore.from[1] - 200 * u[1]] };
+      return { key, ends: [lo, hi].map((y) => meets([[x0, y], [x1, y]], back, false)) };
+    });
+    for (const [k, y, N] of [[0, lo, [0, -1, 0]], [1, hi, [0, 1, 0]]]) { const { points, triangles } = triangulate([[x0, BACK], [x1, BACK], [x1, TOP], [x0, TOP]], own.map(({ ends }) => ends[k].points.map(([x, , z]) => [x, z]))), base = points.map(([x, z]) => skin.point([x, y, z], N, 0)); for (let i = 0; i < triangles.length; i += 3) skin.face(triangles.slice(i, i + 3).map((v) => base[v])); }
+    for (const [z, up] of [[TOP, 1], [BACK, -1]]) skin.flat([[x0, lo], [x1, lo], [x1, hi], [x0, hi]], [], z, up);
+    for (const [x, s] of [[x0, -1], [x1, 1]]) { const id = [[lo, BACK], [hi, BACK], [hi, TOP], [lo, TOP]].map(([y, z]) => skin.point([x, y, z], [s, 0, 0], 0)); skin.face([id[0], id[1], id[2]]); skin.face([id[0], id[2], id[3]]); }
+    for (const { key, ends } of own) {
+      skin.grid(ends.map((end) => [...end.points.map((p, i) => [p, end.inward[i], 0]), [end.points[0], end.inward[0], 0]]));
+      const cap = new Skin(); ends.forEach((end, k) => { const s = k ? 1 : -1, id = end.points.map(([x, y, z]) => cap.point([x, y + 0.04 * s, z], [0, s, 0], 0)), c = end.points.reduce((t, p) => t.map((v, i) => v + p[i] / end.points.length), [0, 0, 0]), mid = cap.point([c[0], c[1] + 0.04 * s, c[2]], [0, s, 0], 0); id.forEach((a, i) => cap.face([mid, a, id[(i + 1) % id.length]])); }); caps.push([key, cap]);
+    }
+    return { skin, caps };
+  };
   // the strips, each in its own place in the board, and on each its share of the marker's layout (the outline, the pockets, the middle)
   const lines = [[...F.ABOUT, F.ABOUT[0]], ...Object.values(F.POCKETS).map((p) => [...p.loop, p.loop[0]]), [[F.POCKET_END, 28], [F.POCKET_END, -28]], [[F.BLANK[0] + 6, 0], [F.BLANK[1] - 6, 0]]];
   for (let n = 0; n < F.STRIPS; n++) {
     const hi = F.STRIP_FROM - F.STRIP * n, lo = hi - F.STRIP, skin = new Skin(), w = 0.75;
-    put(`strip_${two(n + 1)}`, `strip_${n + 1}`, 'walnut', block([F.BLANK[0], lo, BACK], [F.BLANK[1], hi, TOP]));
+    if (F.PREDRILLED.some(([, strips]) => strips.includes(n + 1))) { const { skin: own, caps } = boredStrip(n + 1, lo, hi); put(`strip_${two(n + 1)}`, `strip_${n + 1}`, 'walnut', bare(own), { done: true }); for (const [key, cap] of caps) put(`whole_${key}_${n + 1}`, `strip_${n + 1}`, 'walnut', bare(cap), { done: true }); }
+    else put(`strip_${two(n + 1)}`, `strip_${n + 1}`, 'walnut', block([F.BLANK[0], lo, BACK], [F.BLANK[1], hi, TOP]));
     for (const line of lines) for (let i = 1; i < line.length; i++) {
       let [a, b] = [line[i - 1], line[i]]; if ((a[1] <= lo && b[1] <= lo) || (a[1] >= hi && b[1] >= hi)) { if (!(a[1] === b[1] && a[1] > lo && a[1] < hi)) continue; }
       const cut = (p, q) => { if (p[1] >= lo && p[1] <= hi) return p; const y = p[1] < lo ? lo : hi, t = (y - p[1]) / (q[1] - p[1]); return [p[0] + (q[0] - p[0]) * t, y]; }; [a, b] = [cut(a, b), cut(b, a)];
@@ -64,13 +81,11 @@ export function making(put) {
       outline.forEach((a, i) => { const b = outline[(i + 1) % outline.length], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d > 1e-6) { const N = [(b[1] - a[1]) / d, -(b[0] - a[0]) / d, 0]; skin.wall([a, b], BACK, TOP, { normals: [N, N] }); } });
       put(`offcut_${name}`, `offcut_${name}`, 'walnut', bare(skin), { done: true });
     } }
-  // plugs: the wood the hand drill takes, in the body's own grain: the strings' and the bridge's holes, the jack's, and the wires' two ways
+  // plugs: the wood the hand drill takes, in the body's own grain: the strings' and the bridge's holes, the jack's from the edge into the cavity
   { const skin = new Skin(); for (const [x, y, r] of [...F.STRING_HOLES.map((p) => [...p, 1.75]), ...F.BRIDGE_SCREWS.map((p) => [...p, 1.35])]) skin.flat(circle(x, y, r, 14), [], TOP + 0.02, 1); put('plug_strings', 'plugs', 'walnut', bare(skin), { done: true }); }
   const cap = (skin, line, bore, N, lift) => { const rings = [bore.r + 0.05, bore.r * 0.66, bore.r * 0.33, 0.01].map((r) => meets(line, { ...bore, r }, false).points.map(([x, y, z]) => [x + N[0] * lift, y + N[1] * lift, z])); skin.grid(rings.map((row) => [...row, row[0]].map((p) => [p, N, 0]))); };
   { const skin = new Skin(); cap(skin, F.EDGE, F.BORES.jack, [0.02, -1, 0], 0.03); put('plug_jack', 'plug_jack', 'walnut', bare(skin), { done: true }); }
   { const skin = new Skin(), closed = (l) => [...wound(l, 1), wound(l, 1)[0]];
-    for (const key of ['bridge', 'neck']) { const bore = F.BORES[key], d = Math.hypot(bore.to[0] - bore.from[0], bore.to[1] - bore.from[1]), u = [(bore.to[0] - bore.from[0]) / d, (bore.to[1] - bore.from[1]) / d]; cap(skin, closed(F.POCKETS.controls.loop), bore, [-u[0], -u[1], 0], 0.04);
-      const other = { ...bore, from: [bore.to[0] + u[0] * 4, bore.to[1] + u[1] * 4], to: bore.from }; void other; const far = wound(F.POCKETS[bore.between[1]].loop, 1), start = { ...bore, from: [bore.from[0] + u[0] * 14, bore.from[1] + u[1] * 14] }; cap(skin, closed(far), start, [u[0], u[1], 0], 0.04); }
     { const start = { ...F.BORES.jack, from: [-55, -150] }; cap(skin, closed(F.POCKETS.controls.loop), start, [0, 1, 0], 0.04); }
     put('plug_ways', 'plug_ways', 'walnut', bare(skin), { done: true }); }
   // the template: fibreboard with the pockets cut out, its edges browned by the laser; the sheet it comes from; the laser's nozzle
@@ -83,6 +98,7 @@ export function making(put) {
   // a hand drill's front end (its tip at z = 0, pointing down), with a thin twist bit or a wide one
   put('bit_small', 'bit_small', 'carbide', flutes(1.7, 72, 50, 15, 12, 40, 1.6), { angle: 45 });
   put('bit_large', 'bit_large', 'carbide', lathe([[0, 0], [2, 3], [2, 4], [10.8, 5], [11, 6], [11, 13], [4, 16], [4, 72], [0, 72]], 32), { angle: 30 });
+  put('bit_way', 'bit_way', 'carbide', flutes(4.6, 128, 100, 34, 18, 64, 5), { angle: 45 }); // (long enough for three strips at a slant)
   put('drill_chuck', 'drill', 'drillGrey', lathe([[0, 60], [6, 60], [14, 74], [20, 78], [20, 100], [18, 102], [0, 102]], 36));
   put('drill_body', 'drill', 'drillBody', join(lathe([[0, 102], [17, 102], [24, 110], [30, 128], [31, 205], [27, 214], [0, 216]], 36), place(block([-15, -19, 0], [15, 19, 118], 8, 3), [0, -20, 174], [[1, 0, 0], [0, 0, 1], [0, -1, 0]])));
   // the sanding block, its paper round the foot

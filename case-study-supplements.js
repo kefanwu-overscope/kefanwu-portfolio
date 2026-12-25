@@ -1452,7 +1452,7 @@ window.caseStudySupplements = {
           {
             "id": "pool-cue-turning",
             "label": "Turning the cue",
-            "value": "I turned the cue from solid 6061 aluminum on a lathe. Its far end had no support, so one diameter from end to end was the challenge."
+            "value": "I turned the cue from solid 6061 aluminum on a lathe. Keeping one diameter from end to end was the challenge."
           },
           {
             "id": "pool-cue-base-milling",
@@ -1725,7 +1725,7 @@ window.caseStudySupplements = {
           {
             "id": "telecaster-wiring-ways",
             "label": "Ways for the wires",
-            "value": "A slot cut from the front and holes drilled from the side carry the wires inside the body."
+            "value": "Holes drilled before the glue-up, a slot cut from the front and a hole from the side carry the wires inside the body."
           },
           {
             "id": "telecaster-one-body",
@@ -1744,6 +1744,11 @@ window.caseStudySupplements = {
             "value": "Seventeen numbered walnut strips cost less than one large blank."
           },
           {
+            "id": "telecaster-wire-holes",
+            "label": "Wire holes first",
+            "value": "The inner wire holes were drilled in the strips first: once they are glued, a drill cannot reach them."
+          },
+          {
             "id": "telecaster-glue-up",
             "label": "Glue-up",
             "value": "Titebond III and a night in the clamps make them one board."
@@ -1756,7 +1761,7 @@ window.caseStudySupplements = {
           {
             "id": "telecaster-own-template",
             "label": "Laser-cut template",
-            "value": "I laser-cut a template to check the pockets and to place the holes drilled by hand."
+            "value": "I laser-cut a template to check the pockets and to place the jack hole drilled from the side."
           },
           {
             "id": "telecaster-sanding",

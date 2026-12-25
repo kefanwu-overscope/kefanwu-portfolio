@@ -1,0 +1,231 @@
+{
+ "status": "owner request of 2026-12-25, after looking at both tours: Pool Sniper had no two test-fit prototypes, so every mention goes; the guitar's inner wire holes (cavity to pickups, and between the pickups and the slot) were drilled in the strips before the glue-up, because a drill cannot reach them afterwards, and without the template; the output-jack hole in the side was drilled later, with the template. The wording is agent judgement; the owner has not reviewed it.",
+ "date": "2026-12-25",
+ "why": "The lathe step no longer says that the cue's far end had no support, because the picture now shows one at the owner's wish. Each entry names the exact value it replaces; a row or an item that goes or comes in the middle of a list is given as the whole list. detailParagraphs stay as they are.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "pool",
+    "details",
+    3,
+    "points"
+   ],
+   "from": [
+    "Tight packaging required wire-length planning and fit checks to preserve routing and component access.",
+    "The team built two test-fit prototypes to check that the sliding trigger, rack and pinion, chain drive, laser pointer and tubing launcher could be integrated in the small package.",
+    "Switched from plasma-cut plates with uncontrolled tolerances to a waterjet-cut aluminum side plate for the final build.",
+    "Long cue machining required manual finishing; shop iteration brought the mechanism to working condition."
+   ],
+   "value": [
+    "Tight packaging required wire-length planning and fit checks to preserve routing and component access.",
+    "Switched from plasma-cut plates with uncontrolled tolerances to a waterjet-cut aluminum side plate for the final build.",
+    "Long cue machining required manual finishing; shop iteration brought the mechanism to working condition."
+   ]
+  },
+  {
+   "path": [
+    "projectData",
+    "telecaster",
+    "details",
+    1,
+    "points",
+    1
+   ],
+   "from": "Drilled the side wiring holes with the template after routing, and checked pockets before sanding and finishing.",
+   "value": "Pre-drilled the inner wire holes before the glue-up, drilled the jack hole with the template after routing, and checked pockets before sanding and finishing."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "pool",
+    "engineering",
+    "checks"
+   ],
+   "from": [
+    [
+     "Adjustable cue launch",
+     "Surgical tubing, rack pullback, and sliding release",
+     "Mechanism brought to working condition through shop iteration.",
+     "Working build"
+    ],
+    [
+     "Mechanical fit",
+     "Review early plasma-cut plates during assembly",
+     "The aluminum side plate changed to waterjet cutting after tolerance problems.",
+     "Process revision"
+    ],
+    [
+     "Integration",
+     "Two test-fit prototypes",
+     "The team built two test-fit prototypes to check that the sliding trigger, rack and pinion, chain drive, laser pointer and tubing launcher could be integrated in the small package.",
+     "Process iteration"
+    ],
+    [
+     "Cue and base geometry",
+     "Long cue machining, manual finishing, and conversational milling",
+     "Fabricated cue/base integrated with the loading mechanism.",
+     "Fabricated"
+    ],
+    [
+     "Accessible, repeatable shots",
+     "Laser aim and physical power adjustment in the prototype",
+     "These features implement the intended interaction; quantified shot and user outcomes remain open.",
+     "Intended use"
+    ]
+   ],
+   "value": [
+    [
+     "Adjustable cue launch",
+     "Surgical tubing, rack pullback, and sliding release",
+     "Mechanism brought to working condition through shop iteration.",
+     "Working build"
+    ],
+    [
+     "Mechanical fit",
+     "Review early plasma-cut plates during assembly",
+     "The aluminum side plate changed to waterjet cutting after tolerance problems.",
+     "Process revision"
+    ],
+    [
+     "Cue and base geometry",
+     "Long cue machining, manual finishing, and conversational milling",
+     "Fabricated cue/base integrated with the loading mechanism.",
+     "Fabricated"
+    ],
+    [
+     "Accessible, repeatable shots",
+     "Laser aim and physical power adjustment in the prototype",
+     "These features implement the intended interaction; quantified shot and user outcomes remain open.",
+     "Intended use"
+    ]
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    1,
+    "paragraphs",
+    1
+   ],
+   "from": "The wiring channels in the front face were cut directly on the ShopBot; the holes from the side were drilled afterwards, located with the template. Both came before sanding and finishing, while the body remained accessible.",
+   "value": "The inner wire holes were drilled in the strips before the glue-up, because a drill could not reach them in the finished board. The slot in the front face was cut directly on the ShopBot, and the output-jack hole in the side was drilled later, located with the template. All of it came before sanding and finishing, while the body remained accessible."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    0,
+    "items",
+    2,
+    "value"
+   ],
+   "from": "I turned the cue from solid 6061 aluminum on a lathe. Its far end had no support, so one diameter from end to end was the challenge.",
+   "value": "I turned the cue from solid 6061 aluminum on a lathe. Keeping one diameter from end to end was the challenge."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "telecaster",
+    "sections",
+    1,
+    "items",
+    3,
+    "value"
+   ],
+   "from": "A slot cut from the front and holes drilled from the side carry the wires inside the body.",
+   "value": "Holes drilled before the glue-up, a slot cut from the front and a hole from the side carry the wires inside the body."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "telecaster",
+    "sections",
+    2,
+    "items"
+   ],
+   "from": [
+    {
+     "id": "telecaster-strips",
+     "label": "Walnut strips",
+     "value": "Seventeen numbered walnut strips cost less than one large blank."
+    },
+    {
+     "id": "telecaster-glue-up",
+     "label": "Glue-up",
+     "value": "Titebond III and a night in the clamps make them one board."
+    },
+    {
+     "id": "telecaster-routing",
+     "label": "Routing",
+     "value": "Screws at the four corners hold the board while a ShopBot CNC router cuts the pockets and the outline."
+    },
+    {
+     "id": "telecaster-own-template",
+     "label": "Laser-cut template",
+     "value": "I laser-cut a template to check the pockets and to place the holes drilled by hand."
+    },
+    {
+     "id": "telecaster-sanding",
+     "label": "Sanding",
+     "value": "Rounded edges and sanding prepare the walnut for its finish."
+    },
+    {
+     "id": "telecaster-coats",
+     "label": "Finish coats",
+     "value": "A brown sealer, primer, sanding and white coats from spray cans took more than a week."
+    },
+    {
+     "id": "telecaster-fitting",
+     "label": "Hardware and electronics",
+     "value": "The bought neck, the Fender Deluxe Drive pickups and the controls go on after the finish."
+    }
+   ],
+   "value": [
+    {
+     "id": "telecaster-strips",
+     "label": "Walnut strips",
+     "value": "Seventeen numbered walnut strips cost less than one large blank."
+    },
+    {
+     "id": "telecaster-wire-holes",
+     "label": "Wire holes first",
+     "value": "The inner wire holes were drilled in the strips first: once they are glued, a drill cannot reach them."
+    },
+    {
+     "id": "telecaster-glue-up",
+     "label": "Glue-up",
+     "value": "Titebond III and a night in the clamps make them one board."
+    },
+    {
+     "id": "telecaster-routing",
+     "label": "Routing",
+     "value": "Screws at the four corners hold the board while a ShopBot CNC router cuts the pockets and the outline."
+    },
+    {
+     "id": "telecaster-own-template",
+     "label": "Laser-cut template",
+     "value": "I laser-cut a template to check the pockets and to place the jack hole drilled from the side."
+    },
+    {
+     "id": "telecaster-sanding",
+     "label": "Sanding",
+     "value": "Rounded edges and sanding prepare the walnut for its finish."
+    },
+    {
+     "id": "telecaster-coats",
+     "label": "Finish coats",
+     "value": "A brown sealer, primer, sanding and white coats from spray cans took more than a week."
+    },
+    {
+     "id": "telecaster-fitting",
+     "label": "Hardware and electronics",
+     "value": "The bought neck, the Fender Deluxe Drive pickups and the controls go on after the finish."
+    }
+   ]
+  }
+ ]
+}

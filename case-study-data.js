@@ -1491,12 +1491,6 @@ window.caseStudyData = {
           "Process revision"
         ],
         [
-          "Integration",
-          "Two test-fit prototypes",
-          "The team built two test-fit prototypes to check that the sliding trigger, rack and pinion, chain drive, laser pointer and tubing launcher could be integrated in the small package.",
-          "Process iteration"
-        ],
-        [
           "Cue and base geometry",
           "Long cue machining, manual finishing, and conversational milling",
           "Fabricated cue/base integrated with the loading mechanism.",
@@ -1939,7 +1933,7 @@ window.caseStudyData = {
         "title": "Body routing and wiring access",
         "paragraphs": [
           "ShopBot toolpaths cut the body outline, electronics pocket, and wiring channels. Hold-down planning kept the blank controlled while preserving access for those cuts.",
-          "The wiring channels in the front face were cut directly on the ShopBot; the holes from the side were drilled afterwards, located with the template. Both came before sanding and finishing, while the body remained accessible."
+          "The inner wire holes were drilled in the strips before the glue-up, because a drill could not reach them in the finished board. The slot in the front face was cut directly on the ShopBot, and the output-jack hole in the side was drilled later, located with the template. All of it came before sanding and finishing, while the body remained accessible."
         ],
         "detailParagraphs": [
           "ShopBot toolpaths routed the body outline, electronics pocket, and wiring channels. Hold-down planning had to preserve access for machining while controlling the blank.",

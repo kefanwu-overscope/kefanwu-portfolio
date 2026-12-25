@@ -7,7 +7,7 @@ import { CELLS, FINAL, GRID } from './pool-base-20261229.js';
 import { createSheetCut, createCutParts, turnOf, SHEETS } from './project-model-tour-waterjet-20261223.js';
 import { waterjetMachine, basinAt } from './project-model-tour-waterjet-machine-20261223.js';
 
-const TAU = 2 * Math.PI, clamp01 = (v) => Math.min(1, Math.max(0, v)), mix = (a, b, u) => a + (b - a) * u, smooth = (v) => { const u = clamp01(v); return u * u * (3 - 2 * u); };
+const TAU = 2 * Math.PI, clamp01 = (v) => Math.min(1, Math.max(0, v)), mix = (a, b, u) => a + (b - a) * u;
 const circle = (x, y, r, n = 32) => Array.from({ length: n }, (unused, i) => [x + r * Math.cos(TAU * i / n), y + r * Math.sin(TAU * i / n)]);
 const noise = (i, k = 0) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
 const UPRIGHT = typeof matchMedia === 'function' && matchMedia('(orientation: portrait), (max-width: 767px)').matches;
@@ -37,23 +37,20 @@ const ROOM = UPRIGHT ? [170, 290] : [190, 320], room = (near) => [mix(2400, ROOM
 export const JET_MACHINE = waterjetMachine(JET_KIT, { clock: (pose) => pose.channels.jet, middle: MIDDLE, standoff: STANDOFF, file: '../waterjet-20261223/waterjet.glb.gz', head: { start: 100, down: 0.8, away: 170, over: 60, park: UPRIGHT ? [600, 40] : [430, 220], leave: 0.9 },
   shown: ({ channels: c }) => ({ bed: c.bed, bridge: c.bridge, head: c.jetHead, fade: room(c.jetNear) }) });
 
-// ---- the cue on the lathe: the bar's radius by place and by what the tool has passed; the free end bends away, so the first cut leaves it thicker ----
-export const LATHE = Object.freeze({ face: -96, grip: 24, long: 166, axis: [0, 0, 64], raw: 6.35, last: 5, feeds: Object.freeze([[0, 1], [1, 2]]) }); // (turn channel: 0 to 1 the first cut, 1 to 2 the second)
-const LEFT = Object.freeze([0.95, 0]); // (how much is left on at the free end after each cut: shown larger than life)
-export const cutAt = (turn) => { const k = Math.min(1, Math.max(0, Math.ceil(turn) - 1)), u = clamp01(turn - k); return { k, u, x: mix(LATHE.long + 5, 24, u) }; }; // the tool's tip, from the chuck's face
-const after = (k, x) => LATHE.last + (k === 0 ? 0.35 : 0) + LEFT[k] * clamp01(x / LATHE.long) ** 2.2, before = (k, x) => (k === 0 ? LATHE.raw : after(0, x));
-export const radiusAt = (turn, x) => { if (turn <= 0 || x < 4) return LATHE.raw; const { k, x: tool } = cutAt(turn); return x > tool ? after(k, x) : before(k, x); };
-export const bendAt = (turn, x) => { const { k, u, x: a } = cutAt(turn); if (u <= 0 || u >= 1 || turn >= 2) return 0; const load = Math.min(a, LATHE.long), force = (k === 0 ? 1.5 : 0.35) * smooth(u / 0.04) * smooth((1 - u) / 0.04) / LATHE.long ** 3 / 2; return x < load ? force * x * x * (3 * load - x) : force * load * load * (3 * x - load); }; // a cantilever under a load at the tool
+// ---- the cue on the lathe: the bar's radius by place and by how far the tool has come; its far end runs on the tailstock's live centre ----
+export const LATHE = Object.freeze({ face: -96, grip: 24, long: 166, axis: [0, 0, 64], raw: 6.35, last: 5, start: 1.5, seat: 3 }); // (start: the tool begins so far past the bar's end; seat: how deep the centre's point sits in it)
+export const cutAt = (turn) => { const u = clamp01(turn); return { u, x: mix(LATHE.long + LATHE.start, 24, u) }; }; // the tool's tip, from the chuck's face (turn: 0 to 1, the one cut)
+export const radiusAt = (turn, x) => (turn > 0 && x >= 4 && x > cutAt(turn).x ? LATHE.last : LATHE.raw);
 const RINGS = 150, SIDES = 36, xs = Array.from({ length: RINGS }, (unused, i) => -LATHE.grip + (LATHE.long + LATHE.grip) * i / (RINGS - 1));
 const place = (x, y, z) => [(LATHE.axis[0] + LATHE.face + x) * U, (LATHE.axis[1] + y) * U, (LATHE.axis[2] + z) * U];
 const barIndex = () => { const out = []; for (let r = 0; r + 1 < RINGS + 2; r++) for (let s = 0; s < SIDES; s++) { const n = (s + 1) % SIDES, a = r * SIDES; out.push(a + s, a + SIDES + n, a + SIDES + s, a + s, a + n, a + SIDES + n); } return Uint32Array.from(out); };
-export const toolTip = (turn) => { const { x } = cutAt(turn), at = Math.min(x, LATHE.long); return place(x, bendAt(turn, at) - after(cutAt(turn).k, at), 0); };
+export const toolTip = (turn) => place(cutAt(turn).x, -LATHE.last, 0);
 const helix = { rings: 46, turns: 5.5 };
 const LATHE_PARTS = [
   { name: 'lathe_bar', vertices: (RINGS + 2) * SIDES, index: barIndex, material: { color: '#c9ccd0', roughness: 0.34, metalness: 0.86 }, changed: ({ channels: c }) => `${c.turn}`, positions({ channels: c }, out) {
     const { x: tool, u } = cutAt(c.turn), moving = c.turn > 0 && u > 0 && u < 1; // (the rings on both sides of the tool stand at the shoulder)
     let i = 0, near = 0; if (moving) near = xs.reduce((best, x, n) => (Math.abs(x - tool) < Math.abs(xs[best] - tool) ? n : best), 1);
-    for (let r = 0; r < RINGS + 2; r++) { const end = r < 1 || r > RINGS, n = Math.min(RINGS - 1, Math.max(0, r - 1)); let x = xs[n], q; if (moving && n === near) { x = Math.min(LATHE.long, tool); q = radiusAt(c.turn, x - 0.02); } else if (moving && n === near + 1) { x = Math.min(LATHE.long, tool + 0.5); q = radiusAt(c.turn, tool + 0.02); } else q = radiusAt(c.turn, x); if (end) q = 0.01; const b = bendAt(c.turn, Math.max(0, x)); for (let s = 0; s < SIDES; s++) { const a = TAU * s / SIDES; out.set(place(x, b + q * Math.cos(a), q * Math.sin(a)), 3 * i++); } } } },
+    for (let r = 0; r < RINGS + 2; r++) { const end = r < 1 || r > RINGS, n = Math.min(RINGS - 1, Math.max(0, r - 1)); let x = xs[n], q; if (moving && n === near) { x = Math.min(LATHE.long, tool); q = radiusAt(c.turn, x - 0.02); } else if (moving && n === near + 1) { x = Math.min(LATHE.long, tool + 0.5); q = radiusAt(c.turn, tool + 0.02); } else q = radiusAt(c.turn, x); if (end) q = 0.01; for (let s = 0; s < SIDES; s++) { const a = TAU * s / SIDES; out.set(place(x, q * Math.cos(a), q * Math.sin(a)), 3 * i++); } } } },
   { name: 'lathe_chip', vertices: 2 * 2 * helix.rings, material: { color: '#b4b8bd', roughness: 0.34, metalness: 0.8, side: 'double' }, index: () => { const out = []; for (let k = 0; k < 2; k++) for (let i = 0; i + 1 < helix.rings; i++) { const a = 2 * (k * helix.rings + i); out.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } return Uint32Array.from(out); }, changed: ({ channels: c }) => `${c.turn}`, positions({ channels: c }, out) {
     // (one curl grows at the tip while the one before it falls)
     const { u, x } = cutAt(c.turn), on = c.turn > 0 && u > 0.03 && x < LATHE.long, tip = toolTip(c.turn).map((v) => v / U), cycle = (LATHE.long - x) / 24;

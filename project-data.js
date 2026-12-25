@@ -1189,7 +1189,6 @@ const projectData = {
         title: "Build challenges",
         points: [
           "Tight packaging required wire-length planning and fit checks to preserve routing and component access.",
-          "The team built two test-fit prototypes to check that the sliding trigger, rack and pinion, chain drive, laser pointer and tubing launcher could be integrated in the small package.",
           "Switched from plasma-cut plates with uncontrolled tolerances to a waterjet-cut aluminum side plate for the final build.",
           "Long cue machining required manual finishing; shop iteration brought the mechanism to working condition."
         ]
@@ -1290,7 +1289,7 @@ const projectData = {
         "title": "CNC and post-processing",
         "points": [
           "ShopBot-routed the body outline, electronics pocket, and wiring channels.",
-          "Drilled the side wiring holes with the template after routing, and checked pockets before sanding and finishing.",
+          "Pre-drilled the inner wire holes before the glue-up, drilled the jack hole with the template after routing, and checked pockets before sanding and finishing.",
           "Laser-cut hole templates reduced hand-drilling errors after CNC work."
         ]
       },

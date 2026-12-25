@@ -42,7 +42,7 @@ function startServer() {
 const header = (page) => page.evaluate(async () => {
   await document.fonts.ready;
   const box = (r) => [r.left, r.top, r.width, r.height].map((v) => Math.round(v * 10) / 10);
-  const bar = document.querySelector(".site-header"), mark = bar.querySelector(".brand-mark"), s = getComputedStyle(mark), b = getComputedStyle(bar);
+  const bar = document.querySelector(".site-header"), mark = bar.querySelector(".brand-hex"), s = getComputedStyle(mark), b = getComputedStyle(bar);
   const words = document.createTreeWalker(mark.parentElement, NodeFilter.SHOW_TEXT); let name = null;
   for (let n = words.nextNode(); n; n = words.nextNode()) if (n.textContent.trim() === "Kefan Wu") { const r = document.createRange(); r.selectNodeContents(n); const q = getComputedStyle(n.parentElement); name = [...box(r.getBoundingClientRect()), q.fontSize, q.fontWeight, q.color]; }
   // The page's own column, and what stands on its two edges (a tour's first screen runs the window's width, title included).

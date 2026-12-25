@@ -44,12 +44,17 @@ export const POCKETS = { // (the order they are cut in here is ours)
   bridgePickup: { floor: TOP - 22, loop: round([[35.6, -38], [17, -22], [20.6, 26], [46.5, 38], [61, 23], [56, -24]], 6) },
   controls: { floor: TOP - 38, loop: stadium([47.5, -92.5], [-61.5, -92.5], 15.6, 12) },
 };
-// The drilled ways for the wires: [from, to] on their axis, radius, depth. The jack's goes in from the edge.
+// The drilled ways for the wires: [from, to] on their axis, radius, depth. The three inner ones were drilled in the strips before the glue-up
+// (the owner, 2026-12-25; their course from the pen marks on the board: one square across, two in line with the slot); the jack's goes in from the edge.
 export const BORES = {
   bridge: { from: [30, -92], to: [30, -20], z: 5.2, r: 4.76, between: ['controls', 'bridgePickup'] },
-  neck: { from: [47, -89.3], to: [86, -44], z: 7.6, r: 4.76, between: ['controls', 'slot'] },
+  neck: { from: [41.05, -89.3], to: [87, -40.89], z: 7.6, r: 4.76, between: ['controls', 'slot'] },
+  middle: { from: [122, -4.02], to: [146, 21.26], z: 9.6, r: 4.76, between: ['slot', 'neckPickup'] },
   jack: { from: [-55, -175], to: [-55, -95], z: -1, r: 11.1, between: ['edge', 'controls'] },
 };
+// The inner ways through the strips: which strips each crosses, in the drill's order, and how far along x its axis is at a height y.
+export const PREDRILLED = Object.freeze([['bridge', [13, 12, 11]], ['neck', [13, 12, 11]], ['middle', [9, 8]]]);
+export const wayAt = ({ from, to }, y) => from[0] + (to[0] - from[0]) * (y - from[1]) / (to[1] - from[1]);
 export const STRING_HOLES = Array.from({ length: 6 }, (unused, k) => [-15, 27 - 10.8 * k]);
 export const BRIDGE_SCREWS = [[-6, 32.4], [-6, 10.8], [-6, -10.8], [-6, -32.4]];
 export const NECK_SCREWS = [[190, 19], [190, -19], [228, 19], [228, -19]];

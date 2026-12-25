@@ -7,7 +7,6 @@ const METAL = { scale: 90, bumpStrength: 0.03, bumpDistance: 0.0004, roughnessVa
 export const SLOTS = Object.freeze({
   blue: { name: 'Blue printed part, layers across', srgb: '#20297f', roughness: 0.6, surface: PRINT, finish: { specular: 0.35, print: lines([0, 1, 0], '#1a226c') } },
   blueUp: { name: 'Blue printed part, layers upward', srgb: '#20297f', roughness: 0.6, surface: PRINT, finish: { specular: 0.35, print: lines([0, 0, 1], '#1a226c') } },
-  blueSet: { name: 'Blue printed part of a test set', srgb: '#20297f', roughness: 0.6, surface: PRINT, finish: { specular: 0.35 } },
   blackPrint: { name: 'Black printed laser mount', srgb: '#232528', roughness: 0.6, surface: PRINT, finish: { specular: 0.35, print: lines([0, 0, 1], '#1b1d1f') } },
   sheet: { name: 'Aluminum side plate', srgb: '#a3a8ad', roughness: 0.5, metalness: 0.72, surface: METAL },
   cutPlate: { name: 'Aluminum front plates and floor', srgb: '#a7acb1', roughness: 0.52, metalness: 0.7, surface: METAL },

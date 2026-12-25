@@ -224,12 +224,24 @@ for (const { path, from, value, add } of poolEdits.edits) {
 // quotes, two new supplement sections. Each names the exact value it replaces, or is a new last item; the archive keeps its words.
 const guitarEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261229-telecaster.json'));
 assert(/^owner request/.test(guitarEdits.status), 'The guitar edits cite the owner request');
+// The owner's corrections after both tours were live come on top of these (below); a reading copy they changed again is held against their words, not these.
+const fixEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261230-tour-fixes.json')), fixed = new Set(fixEdits.edits.map(({ path }) => path.join('.')));
 for (const { path, from, value, add } of guitarEdits.edits) {
   assert(path[1] === 'telecaster' && !path.includes('detailParagraphs'), `Guitar edit stays with the project and out of the archive: ${path.join('.')}`);
-  if (path[2] === 'chapters') { assert(['paragraphs', 'title'].includes(path[4]) && path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value, `Guitar reading copy says what the edit says: ${path.join('.')}`); continue; }
+  if (path[2] === 'chapters') { assert(['paragraphs', 'title'].includes(path[4]) && (fixed.has(path.join('.')) || path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value), `Guitar reading copy says what the edit says: ${path.join('.')}`); continue; }
   const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
   if (add) { assert(Array.isArray(parent) && key === parent.length, `Guitar addition is a new last item: ${path.join('.')}`); parent.push(plain(value)); continue; }
   assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Guitar edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[key] = plain(value);
+}
+// 2026-12-25 the owner's corrections of both tours: no test-fit prototypes, the cue's text without its free end, the guitar's inner wire holes drilled before the glue-up.
+// Each names the exact value it replaces (a whole list where an entry goes or comes in its middle); the archive keeps its words.
+assert(/^owner request/.test(fixEdits.status), 'The corrections cite the owner request');
+for (const { path, from, value } of fixEdits.edits) {
+  assert(['pool', 'telecaster'].includes(path[1]) && !path.includes('detailParagraphs'), `Correction stays with the two projects and out of the archive: ${path.join('.')}`);
+  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value, `Corrected reading copy says what the edit says: ${path.join('.')}`); continue; }
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Correction replaces the exact baseline value: ${path.join('.')}`);
   parent[key] = plain(value);
 }
 // 2026-12-24 the seventeenth project, jA/Cket (jacket-20261224): the baseline has no record of it, so the whole project joins
@@ -663,6 +675,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     ['assets/editorial/home-models-20261227/', 'assets/exploded/home-models-20261227/', 'assets/editorial/lines-20261227/', 'assets/detail-drawing-home-20261227/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261227.json', 'models/room-current/materialTest.3e99db4731e2c3a9.glb.gz', 'models/room-current/lineFollower.e2491e393d9cb7cb.glb.gz'].includes(name) ||
     // 2026-12-29 the guitar's tour (a new dated folder; tools/telecaster-20261229/README.md).
     name.startsWith('assets/studio-motion/telecaster-20261229/') ||
+    // 2026-12-30 both packages again (new dated folders), and the owner's corrections.
+    ['assets/studio-motion/pool-20261230/', 'assets/studio-motion/telecaster-20261230/'].some(prefix => name.startsWith(prefix)) || name === 'tools/readability-tests/approved-edits-20261230-tour-fixes.json' ||
     // home-models-20261229: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20261229/', 'assets/exploded/home-models-20261229/', 'assets/editorial/lines-20261229/', 'assets/detail-drawing-home-20261229/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261229.json', 'models/room-current/pool.8c500da3ffe0e1c1.glb.gz', 'models/room-current/telecaster.4a8519306e676ab6.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');

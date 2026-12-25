@@ -7,11 +7,12 @@ import { clamp01, mix, shapeAt, smooth, spot, widest } from './project-model-tou
 const word = (text, source) => Object.freeze({ text, source });
 export const WORDS = Object.freeze({
   half: word('Half', null), other: word('Half', null), twelfth: word('12th fret', null), seat: word('Bridge', null),
-  warm: word('Warm', null), bright: word('Bright', null), slot: word('Slot', null), holes: word('Drilled holes', null),
+  warm: word('Warm', null), bright: word('Bright', null), slot: word('Slot', null), holes: word('Drilled holes', null), jack: word('Jack hole', null),
 });
+const wayY = (key, x) => { const { from, to } = BORES[key]; return from[1] + (to[1] - from[1]) * (x - from[0]) / (to[0] - from[0]); }; // where a way's axis is, at a place along the strings
 export const PICKUPS = Object.freeze({ neck: 154.4, bridge: 38 }); // (the poles' middles, from the saddles, millimetres)
 const TONES = 6, share = (d) => Array.from({ length: TONES }, (unused, i) => Math.abs(Math.sin((i + 1) * Math.PI * d / SCALE))), HEARD = { neck: share(PICKUPS.neck), bridge: share(PICKUPS.bridge) };
-const SAYS = { numbers: [], halves: ['half', 'other', 'twelfth', 'seat'], swing: ['warm', 'bright'], ways: ['slot', 'holes'] };
+const SAYS = { numbers: [], halves: ['half', 'other', 'twelfth', 'seat'], swing: ['warm', 'bright'], ways: ['slot', 'holes', 'jack'] };
 export const live = (show, draw, out) => ({ kind: 'guitar', show, draw, out });
 const liveOf = (beat) => (beat.overlays || []).filter(({ kind }) => kind === 'guitar'), said = (item) => item.show.flatMap((name) => SAYS[name].map((key) => WORDS[key]));
 
@@ -62,7 +63,9 @@ function drawing(context) {
     }
     if (show.has('ways')) {
       const name = (key, at, to) => { const p = on(camera, at), q = on(camera, to), out = q[0] < p[0]; path(`way-${key}`, `M${xy(p)}L${xy(q)}`, a, line(INK, 1.4)); text(`way-${key}-name`, WORDS[key].text, q[0] + (out ? -7 : 7), q[1] + 5, out ? 'end' : 'start', 'tour-plot-title', a, big); };
-      name('slot', [104, -22, 5], [118, 78, 5]); const { from, to } = BORES.jack; name('holes', [from[0] + 6, mix(from[1], to[1], 0.62), 5], [from[0] + 74, from[1] - 14, 5]);
+      name('slot', [104, -22, 5], [118, 78, 5]); const { from, to } = BORES.jack; name('jack', [from[0] + 6, mix(from[1], to[1], 0.62), 5], [from[0] + 74, from[1] - 14, 5]);
+      // (one word for the inner ways, a line to two of them)
+      const label = narrow ? [124, -74, 5] : [152, -66, 5]; name('holes', [70, wayY('neck', 70), 5], label); path('way-holes-2', `M${xy(on(camera, [137, wayY('middle', 137), 5]))}L${xy(on(camera, label))}`, a, line(INK, 1.4));
     }
   }
   return {

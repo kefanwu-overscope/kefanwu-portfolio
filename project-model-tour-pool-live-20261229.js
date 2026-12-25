@@ -9,10 +9,10 @@ const word = (text, source = null) => Object.freeze({ text, source });
 export const ROLL = 470; // mm the ball goes after a full pull in the picture; a shorter pull by the square of it (an ideal spring)
 export const WORDS = Object.freeze({
   motor: word('Motor'), wheel: word('Pinion'), one: word('1 turn'), half: word('½ turn'), tensioner: word('Tensioner'), pull: word('Pull'), force: word('Force'), energy: word('Stored energy'), ideal: word('Idealized'),
-  hook: word('Hook'), bar: word('Cue bar'), trigger: word('Trigger'), short: word('Half pull'), long: word('Full pull'), thick: word('Thicker at the free end'), even: word('One diameter'),
+  hook: word('Hook'), bar: word('Cue bar'), trigger: word('Trigger'), short: word('Half pull'), long: word('Full pull'), even: word('One diameter'),
   phases: Object.freeze([word('The hook holds the cue'), word('The trigger lifts the hook'), word('The tubing fires the cue'), word('The motor runs the rack forward'), word('The hook catches the cue again')]),
 });
-const SAYS = { turns: ['motor', 'wheel', 'one', 'half'], tension: ['tensioner'], pull: ['pull', 'force', 'energy', 'ideal'], names: ['hook', 'bar', 'trigger'], phase: [], shots: ['short', 'long'], gauge: ['thick', 'even'] };
+const SAYS = { turns: ['motor', 'wheel', 'one', 'half'], tension: ['tensioner'], pull: ['pull', 'force', 'energy', 'ideal'], names: ['hook', 'bar', 'trigger'], phase: [], shots: ['short', 'long'], gauge: ['even'] };
 export const pool = (show, draw, out) => ({ kind: 'pool', show, draw, out });
 const liveOf = (beat) => (beat.overlays || []).filter(({ kind }) => kind === 'pool');
 const said = (item) => item.show.flatMap((name) => (name === 'phase' ? WORDS.phases : SAYS[name].map((key) => WORDS[key])));
@@ -60,10 +60,10 @@ function drawing(context) {
     if (show.has('phase') && c.phase > 0) { const now = Math.round(c.phase), [x0] = mm(-110, -10, 0), [x1] = mm(110, -10, 0), y = mm(0, -30, -8)[1] + (narrow ? 26 : 34); text('phase', WORDS.phases[now - 1].text, [clampTo((x0 + x1) / 2, 12, width - 12), Math.min(height - 12, y)], 'middle', a, { size: narrow ? 16 : 20, title: true, colour: now === 3 ? ORANGE : INK }); }
     if (show.has('shots')) for (const [key, pull, on, colour] of [['short', c.ghost, c.ghost > 0, ORANGE], ['long', 1, c.ghost > 0 && c.ball - 1 > ROLL * 0.97, BLUE]]) if (on) { const x = BALL_AT - ROLL * pull * pull, own = mm(x, 0, 0), y = own[1] + (narrow ? 26 : 34), [r] = mm(x + 28, 0, 0); if (key === 'short') path('short-ring', `M${xy([own[0] - (r - own[0]), own[1]])}a${(r - own[0]).toFixed(1)} ${((r - own[0]) * 0.4).toFixed(1)} 0 1 0 ${(2 * (r - own[0])).toFixed(1)} 0a${(r - own[0]).toFixed(1)} ${((r - own[0]) * 0.4).toFixed(1)} 0 1 0 ${(-2 * (r - own[0])).toFixed(1)} 0`, line(colour, 2.2), a); text(`${key}-name`, WORDS[key].text, [own[0], y], 'middle', a, { size: big, title: true, colour }); }
     if (show.has('gauge') && c.turn >= 1) {
-      // The first cut's diameter at the chuck, drawn along the bar: at the free end the bar is thicker than that. The second cut brings it to one diameter.
-      const even = c.turn >= 2, r = radiusAt(c.turn >= 2 ? 2 : 1, 27), side = (s, x, q) => project(camera, latheAt(x, 0, s * q)), level = a * (c.turn > 1.001 && c.turn < 2 ? 0.35 : 1), colour = even ? BLUE : ORANGE;
-      for (const s of [-1, 1]) { path(`guide-${s}`, `M${xy(side(s, 27, r + 0.25))}L${xy(side(s, LATHE.long + 10, r + 0.25))}`, line(even ? BLUE : '#30383f', 1.6, 'stroke-dasharray:6 5'), level); for (const [k, x] of [[0, 34], [1, LATHE.long - 5]]) { const q = radiusAt(even ? 2 : 1, x), own = side(s, x, q + 0.3); path(`jaw-${s}-${k}`, `M${xy([own[0] - 7, own[1]])}h14M${xy(own)}v${s > 0 ? -22 : 22}`, line(k || even ? colour : '#30383f', 2.4), level); } }
-      const [x, y] = side(1, LATHE.long - 5, 6); text('gauge-name', (even ? WORDS.even : WORDS.thick).text, [x, y - 34], narrow ? 'end' : 'middle', a * (even || c.turn <= 1.001 ? 1 : 0), { size: big, title: true, colour });
+      // The finished diameter, drawn along the bar from the chuck to its far end.
+      const r = radiusAt(1, 27), side = (s, x, q) => project(camera, latheAt(x, 0, s * q));
+      for (const s of [-1, 1]) { path(`guide-${s}`, `M${xy(side(s, 27, r + 0.25))}L${xy(side(s, LATHE.long + 4, r + 0.25))}`, line(BLUE, 1.6, 'stroke-dasharray:6 5'), a); for (const [k, x] of [[0, 34], [1, LATHE.long - 5]]) { const own = side(s, x, r + 0.3); path(`jaw-${s}-${k}`, `M${xy([own[0] - 7, own[1]])}h14M${xy(own)}v${s > 0 ? -22 : 22}`, line(BLUE, 2.4), a); } }
+      const [x, y] = side(1, (34 + LATHE.long - 5) / 2, 6); text('gauge-name', WORDS.even.text, [x, y - 34], 'middle', a, { size: big, title: true, colour: BLUE });
     }
 
   }

@@ -332,3 +332,8 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 @media (max-width: 385px) { .case-tour[data-tour^="javelin"] .tour-caption { height: 116px; } }
 @media (max-width: 700px) { .case-tour[data-tour^="seat"] .tour-caption { height: 118px; } }
 @media (max-width: 359px) { .case-tour[data-tour^="seat"] .tour-caption { height: 138px; } }
+
+/* ---- the guitar's tour (tour-fixes-20261225): fifteen steps, the caption's box as tall as for fourteen (three lines; four at 320 px). ---- */
+@media (max-width: 899px), (max-aspect-ratio: 4/5) { .case-tour[data-tour^="telecaster"] .tour-caption { height: 126px; } }
+@media (max-width: 700px) { .case-tour[data-tour^="telecaster"] .tour-caption { height: 118px; } }
+@media (max-width: 359px) { .case-tour[data-tour^="telecaster"] .tour-caption { height: 138px; } }

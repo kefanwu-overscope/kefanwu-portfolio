@@ -1,5 +1,11 @@
 # Homepage presentation
 
+## The contact line asks for a full-time position · 2026-12-25
+
+Commit: this entry's own commit, parent 58c8eb79. The one line under "What's next starts here." is the owner's own sentence of 2026-12-25: "Seeking a full-time position in mechanical engineering, vehicle systems, robotics, or manufacturing, starting Summer 2028." It replaces the Summer 2027 internship; no other place on the homepage names a date of availability. A no-break space keeps "Summer 2028" on one line.
+
+- **Mark and icon.** The header's "KW" square is now the owner's chosen hexagon with a K, 28 by 32 px, inline (`.brand-hex`), and the tab icon is the same drawing (`icon-kw-20261230.*`). This replaces "Mark and icon" further down.
+
 ## Pool Sniper's and the Telecaster's cards with their tours' models · 2026-12-25
 
 Commit: this entry's own commit, parent 114daa28. Order, numbers, years and filters are as in the entry below. Both cards keep the camera held, play 150 frames at 60 a second and have frame 0 as their cover.

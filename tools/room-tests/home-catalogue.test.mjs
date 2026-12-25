@@ -143,7 +143,9 @@ test('Section openers, no notes under headings, and the leadership spread after 
   assert.ok(html.indexOf('class="leadership"', grid) > html.indexOf('</section>', grid), 'never inside the grid section');
   // guides-20261222: the same photo in steps, since tablets now show it at full width (srcset and sizes stand before alt)
   assert.match(html, /<img src="assets\/fsae-mk7-shop\.webp"(?: srcset="[^"]+" sizes="[^"]+")? alt="[^"]+" width="1467" height="1100"/, 'the already-public Mk.7 photo, not the hero car or the team photo');
-  assert.equal((html.match(/Summer 2027/g) || []).length, 1, 'no new availability text');
+  // 2026-12-25, the owner's own sentence: a full-time position from Summer 2028, no internship any more.
+  // (Summer 2028 stays on one line)
+  const contact = html.replaceAll('Summer&nbsp;2028', 'Summer 2028'); assert.ok(contact.includes('<p>Seeking a full-time position in mechanical engineering, vehicle systems, robotics, or manufacturing, starting Summer 2028.</p>')); assert.equal((contact.match(/Summer 2028/g) || []).length, 1, 'the one line of availability'); assert.doesNotMatch(html, /Summer 2027|internship/i);
 });
 
 test('The live count has the size of the label line it stands on, and the 404 header the margins of the pages (guides-20261222)', () => {
@@ -241,7 +243,7 @@ test('Cache labels: the homepage requests each changed file with its release lab
 });
 
 // A file changed again by a later release asks by that release's label.
-test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224; notes-20261225; tours-20261227; years-20261228; tours-20261229)', () => {
+test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224; notes-20261225; tours-20261227; years-20261228; tours-20261229; tours-20261230)', () => {
   const pair = ['case-study.html', 'project-3d.html'], guides = {
     'home-20261120.css': ['index.html'], 'site-tokens-20261120.css': ['index.html', '404.html'], 'experience.css': ['experience.html'],
     'page-transitions-20261027.js': ['index.html', 'case-study.html', 'project-3d.html'],
@@ -266,9 +268,11 @@ test('Every page asks for each file a release changed by one label, the newest (
   // Pool Sniper's and the guitar's guided tours, their cards, covers and exhibits (tours-20261229).
   const both = { ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'case-study-supplements.js', 'project-case-3d.js'].map((f) => [f, pair])),
     'project-data.js': [...pair, 'experience.html'], 'home-20261120.css': ['index.html'], 'card-drawing-20261027.js': ['index.html'], 'experience-entry.js': ['experience.html'], 'experience.js': ['experience.html'], 'experience-exhibits.js': ['experience.html'] };
-  const newest = (file, label) => (file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
+  // The owner's corrections of those two tours (tours-20261230).
+  const fixes = { ...Object.fromEntries(['case-study.js', 'case-study-data.js', 'case-study-supplements.js', 'project-case-3d.js', 'project-model-tour-20261221.css'].map((f) => [f, pair])), 'project-data.js': [...pair, 'experience.html'] };
+  const newest = (file, label) => (file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
   const pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html'].map((f) => [f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')]));
-  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
     const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
     assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=${newest(file, label)}`] : [], `${page}: ${file}`);
   }
