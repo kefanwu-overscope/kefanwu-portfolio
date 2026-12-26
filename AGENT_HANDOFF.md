@@ -2,6 +2,13 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Guitar kit: the two trials told in order · 2026-12-25
+
+Parent `5da100ab`, label `tours-20270105`. Owner's words: the kit was tried with ages 8 and 9 and was too easy, it was then made harder, and grades 8 and 9 found the right difficulty.
+
+- `education-ink-20270103.js`: two rows, each with who built it, the time and what it showed; the second appears after the first one's finding. "Guided stringing" left the chart and stays in the page text.
+- Caption in `project-model-tour-education-20270103.js` and `case-study-supplements.js`; summary and one highlight in `project-data.js`. `detailParagraphs` unchanged.
+
 ## Vine's bamboo beat, less work per frame · 2026-12-25
 
 Parent `5a94ec37`. `project-model-tour-vine-bamboo-20261223.js` only, label `tours-20270104` in both detail import maps.

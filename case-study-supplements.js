@@ -1683,8 +1683,8 @@ window.caseStudySupplements = {
           },
           {
             "id": "education-trials",
-            "label": "More to build",
-            "value": "The first kit came with the neck fitted. Adding steps and written instructions kept students engaged."
+            "label": "Too easy, then the right level",
+            "value": "The first kit was too easy for ages 8 and 9. We added assembly steps, and the second was the right level for grades 8 and 9."
           },
           {
             "id": "education-print",

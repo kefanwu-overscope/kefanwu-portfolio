@@ -1204,12 +1204,12 @@ const projectData = {
     kicker: "Product design / education / user testing",
     title: "Guitar education kit",
     image: "assets/education-kit.webp",
-    summary: "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two children, ages 8 and 9, finished the first kit in about 10 minutes. One ninth grader and two eighth graders built the second kit in about 45 minutes. Feedback shifted the product toward an age-appropriate STEAM build experience.",
+    summary: "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two children, ages 8 and 9, finished the first kit in about 10 minutes, and it was too easy. We added assembly steps. One ninth grader and two eighth graders then built the second kit in about 45 minutes, and the difficulty was right. Feedback shifted the product toward an age-appropriate STEAM build experience.",
     highlights: [
       "Set a target price of $100 per kit to broaden access to hands-on engineering education.",
       "Used letter-coded screws, color-coded solderless wiring, preassembled shielding, and written instructions.",
       "The team ran two assembly trials and interviewed parents, teachers and community educators.",
-      "The second group fitted the neck themselves and remained engaged.",
+      "The first kit was too easy for ages 8 and 9. With more steps, the second was the right level for grades 8 and 9.",
       "The team used feedback to raise challenge level, ease wiring concerns, and clarify instructions."
     ],
     tools: ["User testing", "Market research", "3D printing", "Electronics", "Instruction design", "Product iteration"],

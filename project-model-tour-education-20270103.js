@@ -60,7 +60,7 @@ beat('neck','Setup','From body to strings','Secure the printed cover. In the sec
 beat('signal','Signal','From string to jack','The switch selects the pickups. An RC low-pass filter softens high frequencies as the tone knob turns.',9,5.9,
   [[1.7,view(-5,66,99,-43,26,341,344)],[8,view(0,74,95,-43,26,343,342)],[9,bench]],{
     swing:Array.from({length:33},(_,i)=>[1.65+i*.16,Math.sin(i*Math.PI/2)*Math.exp(-i*.055),'steady']),tone:r(4.2,7.3)});
-beat('trials','Trials','More to build','The first kit came with the neck fitted. Adding steps and written instructions kept students engaged.',8,5.5,
+beat('trials','Trials','Too easy, then the right level','The first kit was too easy for ages 8 and 9. We added assembly steps, and the second was the right level for grades 8 and 9.',8,5.5,
   [[1.4,view(-10,64,366,-207,0,1010,758)],[7,view(-10,64,366,-207,0,1010,758)],[8,bench]],{
     strung:off(.05,.58),bed:r(7.86,7.861),...many(kit+' neck '+fittings+' '+packets+' wires frontWire rearWire copper body',off(7.86,7.861))});
 beat('print','Printing','A printed body','We 3D printed the PLA body and gray circuit cover. Copper lines the pickup pockets.',7,5.6,

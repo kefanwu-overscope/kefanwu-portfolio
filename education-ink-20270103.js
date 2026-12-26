@@ -77,11 +77,14 @@ function drawing(context) {
       }
       if(beat.id==='trials'){
         const x=cx-extent/2;
-        for(const [i,s,time,duration] of [[0,'Ages 8 and 9','~10 min',10],[1,'Grades 8 and 9','~45 min',45],[2,'Guided stringing','~30 min',30]]){
-          const f=smooth((t-.6-i*1.2)/.8)*smooth((7-t)/.6),y=height*.58+i*Math.min(52,height*.135);
+        // The two trials in order: who built it and how long it took, then what that showed.
+        const row=Math.max(56,Math.min(84,height*.2)), under=mobile?31:37;
+        for(const [i,s,time,duration,verdict] of [[0,'First kit: ages 8 and 9','~10 min',10,'Too easy, so we added steps'],[1,'Second kit: grades 8 and 9','~45 min',45,'The right level']]){
+          const out=smooth((7-t)/.6),at=t-.6-i*2.2,f=smooth(at/.8)*out,y=height*.6+i*row,color=i===1?BLUE:'#526c85';
           label('trial'+i,s,x,y,f,INK,'start');label('duration'+i,time,x+extent,y,f,INK,'end');
           box('base'+i,x,y+9,extent,5,'#d9dde1',f);
-          box('bar'+i,x,y+9,extent*duration/45*f,5,i===1?BLUE:'#526c85',f);
+          box('bar'+i,x,y+9,extent*duration/45*f,5,color,f);
+          label('verdict'+i,verdict,x,y+under,smooth((at-1)/.7)*out,color,'start');
         }
       }
       if(beat.id==='signal'){

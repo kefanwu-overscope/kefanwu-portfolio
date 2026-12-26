@@ -70,7 +70,7 @@ for (const size of ["1440x900", "390x844x2", "768x1024", "320x568x2"]) test(`at 
       await go(page, t); const now = await seen(page), where = `${beat.id} ${(t - beat.start).toFixed(2)} s`;
       for (const word of now.told) { assert(word.size >= 11, `${where}: ${word.text} ${word.size} px`); assert(word.x0 >= -1 && word.x1 <= now.w + 1 && word.y0 >= -1 && word.y1 <= now.h + 1, `${where}: ${word.text} leaves the stage ${JSON.stringify(word)}`); for (const line of now.lines) assert(!meet(word, line), `${where}: ${word.text} on the caption`); }
       now.told.forEach((a, i) => now.told.slice(i + 1).forEach((b) => assert(!meet(a, b), `${where}: ${a.text} on ${b.text}`)));
-      if (beat.id === "trials" && t === beat.holdTime) assert.deepEqual(now.told.map(w => w.text), ["Ages 8 and 9", "~10 min", "Grades 8 and 9", "~45 min", "Guided stringing", "~30 min"]);
+      if (beat.id === "trials" && t === beat.holdTime) assert.deepEqual(now.told.map(w => w.text), ["First kit: ages 8 and 9", "~10 min", "Too easy, so we added steps", "Second kit: grades 8 and 9", "~45 min", "The right level"]);
       if (beat.id === "bags" && t === beat.holdTime) assert.deepEqual(now.told.map(w => w.text), ["1","2","A","B","C","D","E"]);
       kept.set(t, now.live);
     }

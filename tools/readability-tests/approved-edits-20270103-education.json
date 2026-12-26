@@ -1,5 +1,5 @@
 {
-  "status": "Owner corrections, 2026-12-25. Separate first and second builds. The guided stringing was part of the second session. Kit instructions and team report for the tour.",
+  "status": "Owner corrections, 2026-12-25. Separate first and second builds. The guided stringing was part of the second session. Kit instructions and team report for the tour. Later that day: the first kit was too easy for ages 8 and 9, it was made harder, and grades 8 and 9 found the right difficulty.",
   "edits": [
     {
       "path": ["caseStudyData","education","engineering","checks",1,1],
@@ -49,7 +49,7 @@
     {
       "path": ["projectData","education","summary"],
       "from": "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two 15-year-olds assembled the body in about 45 minutes, while younger users exposed wiring and instruction barriers. Feedback shifted the product toward an age-appropriate STEAM build experience.",
-      "value": "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two children, ages 8 and 9, finished the first kit in about 10 minutes. One ninth grader and two eighth graders built the second kit in about 45 minutes. Feedback shifted the product toward an age-appropriate STEAM build experience."
+      "value": "Designed and fabricated a guitar-building kit in a team project, around a $100 target price and student assembly. Two children, ages 8 and 9, finished the first kit in about 10 minutes, and it was too easy. We added assembly steps. One ninth grader and two eighth graders then built the second kit in about 45 minutes, and the difficulty was right. Feedback shifted the product toward an age-appropriate STEAM build experience."
     },
     {
       "path": ["projectData","education","highlights",2],
@@ -59,7 +59,7 @@
     {
       "path": ["projectData","education","highlights",3],
       "from": "Older students assembled the kit in about 45 minutes and remained engaged.",
-      "value": "The second group fitted the neck themselves and remained engaged."
+      "value": "The first kit was too easy for ages 8 and 9. With more steps, the second was the right level for grades 8 and 9."
     },
     {
       "path": ["projectData","education","details",2,"points",1],
@@ -119,8 +119,8 @@
           },
           {
             "id": "education-trials",
-            "label": "More to build",
-            "value": "The first kit came with the neck fitted. Adding steps and written instructions kept students engaged."
+            "label": "Too easy, then the right level",
+            "value": "The first kit was too easy for ages 8 and 9. We added assembly steps, and the second was the right level for grades 8 and 9."
           },
           {
             "id": "education-print",
