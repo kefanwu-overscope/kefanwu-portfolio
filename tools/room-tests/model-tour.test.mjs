@@ -586,7 +586,7 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
   }
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = await read(page);
-    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=tours-20270102">/, page);
+    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=tours-20270106">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
     assert.match(html, /case-study\.js\?v=tours-20270103/, page);
     assert.match(html, /project-case-3d\.js\?v=tours-20270103/, page);
@@ -631,7 +631,7 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
   // navigator-20261215: the timeline (tour-nav, tour-track, tour-segment(s), tour-section(s), tour-tip; on narrow stages
   // tour-step, tour-current, tour-list), the caption at its fixed top and the near-black focus ring.
   // seven-tours-20261223: tour-reading, a quantity read under the picture, and what is said of it (brakeSim's overlay kind 'reading').
-  for (const line of added.filter((l) => !relabelled(l))) assert(/data-tour-steps="14"|tour-reading-(label|value|note)|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-wedge|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
+  for (const line of added.filter((l) => !relabelled(l))) assert(/^\.tour-leader \{ display: none; \}|data-tour-steps="14"|tour-reading-(label|value|note)|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-wedge|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
   for (const beat of STEERING_TOUR.beats) for (const overlay of beat.overlays || []) assert(!['parts', 'loads', 'support'].includes(overlay.kind), `${beat.id}: steering has no ${overlay.kind} overlay`);
   assert.equal(STEERING_TOUR.motion, undefined, 'steering never waits for a motion (no tour-wait line)');
   assert.equal(STEERING_TOUR.sourceMotion, undefined, 'steering still fetches its source motion as before');

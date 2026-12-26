@@ -2,6 +2,14 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## No line from a caption to its part · 2026-12-25
+
+Parent `d40df4a2`, label `tours-20270106`, `project-model-tour-20261221.css` only. Owner's request, first for phones, then for computers too. This replaces the older rule that a caption has a moving leader.
+
+- `.tour-leader` is not displayed at any width, in all fifteen tours. The tour data keeps `leader`: the caption's and the part names' places still come from it, and the browser tests still check that it would end on its part.
+- Short lines beside part names in exploded views, and dimension lines, stay.
+- The "Loading the animation…" line stands above the picture on narrow stages; it used to run through the caption's last line.
+
 ## Guitar kit: the two trials told in order · 2026-12-25
 
 Parent `5da100ab`, label `tours-20270105`. Owner's words: the kit was tried with ages 8 and 9 and was too easy, it was then made harder, and grades 8 and 9 found the right difficulty.

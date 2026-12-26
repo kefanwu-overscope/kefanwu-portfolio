@@ -126,6 +126,8 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         assert.equal(s.t, beat.hold); assert.equal(s.playing, false); assert.equal(s.caption, index);
         assert.equal(await page.evaluate(() => document.querySelector(".tour-segment[aria-current=step]").dataset.beat), String(index));
         const hit = await page.evaluate(() => window.__caseTourRender.leaderHit());
+        // (owner, 2026-12-25: the line itself is not shown at any width; where it would end is still worked out, and checked)
+        assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".tour-leader")).display), "none", `${beat.id}: no line from the words to the part`);
         if (beat.leader) assert.equal(hit.hit, hit.target, `the leader ends on ${hit.target}`);
         else assert.equal(hit, null, `${beat.id}: no leader`);
       }
