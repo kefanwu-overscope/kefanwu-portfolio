@@ -2,6 +2,15 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Vine's bamboo beat, less work per frame · 2026-12-25
+
+Parent `5a94ec37`. `project-model-tour-vine-bamboo-20261223.js` only, label `tours-20270104` in both detail import maps.
+
+- The four strips keep their own state: a press rebuilds the two on its edge, the laying the front's two; the others and, while the body lies still, their placed points stay. Tube rings that lie the same keep their points.
+- `bambooSlab().all` bends a whole surface: each straight stretch of the section is a start and a slope worked out once a ring, the bend is worked out per point, and lines at the same tilt share a section. `at` and `rod` are unchanged.
+- Same picture: 2,163 poses against the published module (forward, then shuffled seeks), at most one unit in the last Float32 place.
+- Emulated phone (390 by 844 at 3x, CPU slowed four times, one machine): frames over 34 ms in the beat went from about 120 to about 32. No real phone was measured. What remains is mostly the bend, normals and driver work while the body slides to the sealer.
+
 ## The FTC robot at its true size · 2026-12-25
 
 Parent `f5b34dff`. The owner found the FTC robot not faithful enough and asked for the models and motion to be reviewed again. The robot is rebuilt from sizes measured on the team's CAD turntable (scale from the channel's 24 mm hole pitch) and compared with the build photographs and the recorded run. The rest is agent decisions; the owner has not reviewed this version.
