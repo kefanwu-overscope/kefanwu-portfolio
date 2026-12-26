@@ -271,7 +271,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
       });
     }
 
-    const LARGER = { steering: 1.21, jacket: 1.2, javelin: 1.35, carbonSeat: 1.24, seat: 1.18, ftc: 1.39, materialTest: 1.045 };
+    const LARGER = { steering: 1.21, jacket: 1.2, javelin: 1.35, carbonSeat: 1.24, seat: 1.18, ftc: 1.33, materialTest: 1.045 };
     await t.test("cards above 600px: seven larger models, the rule is the slider", async () => {
       for (const [name, opts] of [["640x900 touch", phone(640, 900, 2)], ["768x1024 touch", phone(768, 1024, 2)], ["1024x768", { viewport: { width: 1024, height: 768 } }], ["1440x900", { viewport: { width: 1440, height: 900 } }], ["2000x1000", { viewport: { width: 2000, height: 1000 } }]]) {
         const { ctx, page, errors } = await open(opts);

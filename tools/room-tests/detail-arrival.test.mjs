@@ -14,7 +14,9 @@ const allDrawings = [...Object.entries(drawings), ...Object.entries(tourDrawings
 const projects = Object.keys(Function(`return ${/const OCCUPANCY = (\{[\s\S]*?\});/.exec(text('project-motion-story.js'))[1]}`)());
 // One dated folder and record for all projects; steering has its own since it was drawn again (2026-12-23), and jacket came with one (2026-12-24).
 const folder = (date = '20261027') => `assets/detail-drawing-${date}/`;
-const provenance = (date) => JSON.parse(text(`${folder(date)}provenance.json`)).projects;
+// Published files never change, so a drawing added to a published folder brings its own record (provenance-<key>.json).
+const provenance = (date, key) => ['provenance.json', `provenance-${key}.json`].map((name) => folder(date) + name)
+  .filter((path) => existsSync(new URL(`../../${path}`, import.meta.url))).map((path) => JSON.parse(text(path)).projects[key]).find(Boolean);
 
 test('Every project has line layers for each story step, in both published widths', () => {
   assert.equal(projects.length, 17);
@@ -29,7 +31,7 @@ test('Every project has line layers for each story step, in both published width
 
 test('The provenance record matches the published layers byte for byte', () => {
   for (const [key, [tag, steps, date]] of allDrawings) {
-    const record = provenance(date)[key];
+    const record = provenance(date, key);
     assert(record, `${key} has a provenance record`);
     assert.equal(record.dir, `${folder(date)}${key}.${tag}/`);
     assert.equal(record.steps, steps);

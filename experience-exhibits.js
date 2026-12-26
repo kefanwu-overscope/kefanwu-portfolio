@@ -277,19 +277,19 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.5410520681182422
   },
   "ftc": {
-    "url": "models/room-current/ftc.47e2458305b9cbb8.glb.gz",
-    "bytes": 379210,
-    "triangles": 38668,
+    "url": "models/room-current/ftc.ebb7c2170353d991.glb.gz",
+    "bytes": 376088,
+    "triangles": 39178,
     "bounds": {
       "min": [
-        -1.3402099609375,
+        -1.35113525390625,
         0,
-        -0.759765625
+        -0.723876953125
       ],
       "max": [
-        1.3402099609375,
-        1.794189453125,
-        0.759765625
+        1.35113525390625,
+        1.674072265625,
+        0.723876953125
       ]
     },
     "frontYaw": -0.87

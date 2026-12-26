@@ -95,9 +95,10 @@ export function bambooBody(options = {}) {
 
   // How far between two rods (0 at a rod, 1 half way), for the film that swells between them, bare, in the middle of a face.
   const between = (s) => {
-    if (s <= first) return 0.55 * (1 - (s / first) ** 2);
-    if (s >= last) return 0.5 * Math.sin(Math.PI * clamp01((s - last) / set.tail));
-    const t = (s - first) / spacing, f = 2 * (t - Math.floor(t)) - 1; return 1 - f * f;
+    // (flat where it leaves a rod: straight up beside it, it would stand inside the round of the rod)
+    if (s <= first) return 0.55 * (1 - (s / first) ** 2) ** 1.5;
+    if (s >= last) return 0.5 * Math.sin(Math.PI * clamp01((s - last) / set.tail)) ** 1.5;
+    const t = (s - first) / spacing, f = 2 * (t - Math.floor(t)) - 1; return (1 - f * f) ** 1.5;
   };
   // The tube fills from its mouth.
   const fillAt = (s, fill) => smooth(1.3 * fill - 0.3 * clamp01(s / length));
@@ -169,8 +170,8 @@ export function bambooBody(options = {}) {
         tubeSection(u * (wide / quarter), ring.y, wide, point);
         let z = turnZ[i] * point[0];
         let y = point[1] + swell(s, u, stage.fill);
-        // (under the strips the filling tube keeps nearly a millimetre back from them, inward)
-        const back = filled > 0 ? Math.min(0.8 * ring.y, 0.9) * clamp01(20 * filled) * clamp01((s + 1) / 4) * clamp01((u - inner - 4) / 9) * clamp01((length + 8 - s) / 4) : 0;
+        // (under the strips the filling tube keeps nearly a millimetre back from them, inward, and a hair back from its rods)
+        const back = filled > 0 ? Math.min(0.8 * ring.y, mix(0.25, 0.9, clamp01((s + 1) / 4) * clamp01((u - inner - 4) / 9))) * clamp01(20 * filled) * clamp01((length + 8 - s) / 4) : 0;
         y -= back * Math.cos(ring.way) * Math.cos(point[2]); z -= turnZ[i] * back * Math.sin(point[2]);
         // (the open mouth: two layers, not one: they stand a little apart, and one was cut a little shorter)
         if (mouth > 0) y += 2.3 * mouth * smooth((58 - u) / 44) * (0.8 + 0.4 * wave(z / 37, 21));

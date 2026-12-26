@@ -10,11 +10,11 @@ const raw=parts(),state=RIG.prepare({nodes:raw}),bodies=raw.map(p=>({...p,positi
 const seated = new Set([
  'track:rail1','rail1:rail2','rail2:arm','track:kneeA','rail2:kneeB','kneeA:kneeB',
  'arm:claw','claw:jaw-1','claw:jaw1','mast:slide1','slide1:slide2','slide2:bucket',
- 'mast:winch','bucket:cup1','bucket:cup-1','belts:wheelFL','belts:wheelFR','belts:wheelRL','belts:wheelRR',
+ 'mast:winch','rail1:track','rail1:frame','track:frame','kneeA:frame','belts:wheelFL','belts:wheelFR','belts:wheelRL','belts:wheelRR',
  'frame:wheelFL','frame:wheelFR','frame:wheelRL','frame:wheelRR'
 ].map(x=>x.split(':').sort().join(':')));
 const pairs=pairsOf(bodies,(a,b)=>a.group!==b.group && ![a,b].some(x=>x.group.startsWith('rope')) &&
-  [a,b].some(x=>/^(guard|arm|jaw|cup|claw|cone|bucket|slide|rail|knee|winch|wheel)/.test(x.group)) &&
+  [a,b].some(x=>/^(guard|arm|jaw|claw|cone|bucket|slide|rail|knee|winch|wheel)/.test(x.group)) &&
   !seated.has([a.group,b.group].sort().join(':')));
 // Exact separating-axis rejection on the transformed local bounds before
 // building the more expensive per-pair motion keys of the triangle watcher.
@@ -25,8 +25,11 @@ const bounds=bodies.map(({position:p})=>{
  return {c:lo.map((x,i)=>(hi[i]+x)/2),half};
 });
 const count=Number(process.argv[2])||90;
+// An optional third argument, such as 2/6, takes every sixth pose from the second on, so several processes share the work.
+const [share,shares]=(process.argv[3]||'1/1').split('/').map(Number);let turn=0;
 const w=watcher(bodies);
 function scan(input,label,handPose){
+ if(turn++%shares!==share-1)return;
  const pose=RIG.pose(state,{channels:{...RESTING,field:1,...input}});
  if(handPose){pose.m=handPose;pose.j=joints(handPose);}
  const places=bodies.map((part,i)=>{

@@ -1,15 +1,9 @@
 import {writer} from '../seat-mk7-20261224/package.mjs';
 import {materialOf} from '../scanner-20261223/slots.mjs';
 import {robot} from './parts.mjs';
+import {finishes} from './finishes.mjs';
 import {U,transformOf,rest,units} from '../../project-model-tour-ftc-rig-20270102.js';
 
-const finishes={
-  black:['#191c20',.45],rubber:['#111316',.78],steel:['#777d85',.31,.77],alloy:['#acaeb0',.42,.65],
-  edge:['#42464b',.48,.56],dark:['#42474f',.47,.22],brass:['#ad7430',.38,.53],
-  red:['#91030a',.41,.18],white:['#cfc6b5',.57],fork:['#a6a198',.56],label:['#a1a1a0',.55],
-  wire:['#211f20',.56],roller:['#e3a40a',.54],yellow:['#dc8500',.5,.04],cone:['#ab050b',.43,.08],
-  green:['#14a048',.3],servo:['#626979',.43],tape:['#ae0905',.32]
-};
 export function parts(){
   const all=new Map();
   robot((group,slot,geom)=>{
@@ -37,16 +31,16 @@ export function manifestOf(){
       transform:{position:placed.position,quaternion:placed.quaternion,scale:placed.scale||[1,1,1]},tracks:{},initialTracks:{}});
     weight[name]=index.length/3;triangles+=weight[name];
   }
-  const az=.87,el=.42,x=Math.sin(az),y=-Math.cos(az),z=Math.sin(el),c=Math.cos(el),target=[.32,0,.83];
-  const camera={type:'orthographic',position:[x*c,y*c,z].map((a,i)=>a*12+target[i]),target,up:[-x*z,-y*z,c],orthoScale:4.85,sensorFit:'HORIZONTAL',aspect:1.5,fov:39.597755335771296,near:.1,far:100};
-  const bounds={min:[-.8,-.78,0],max:[1.85,.78,1.92],size:[2.65,1.56,1.92],center:[.525,0,.96]};
+  const az=.87,el=.42,x=Math.sin(az),y=-Math.cos(az),z=Math.sin(el),c=Math.cos(el),target=[-.112,.327,.664];
+  const camera={type:'orthographic',position:[x*c,y*c,z].map((a,i)=>a*12+target[i]),target,up:[-x*z,-y*z,c],orthoScale:4.1,sensorFit:'HORIZONTAL',aspect:1.5,fov:39.597755335771296,near:.1,far:100};
+  const bounds={min:[-.73,-.73,0],max:[1.98,.73,1.71],size:[2.71,1.46,1.71],center:[.625,0,.855]};
   const manifest={schema:'studio-motion-v1',project:'ftc',coordinates:'blender-z-up',quaternionOrder:'xyzw',colorSpace:'linear',sampleCount:1,duration:8,buffers:{},nodes,camera,bounds:{initial:bounds,motion:bounds},
     materials:Object.entries(finishes).map(([name,[srgb,roughness,metalness=0]])=>({
       ...materialOf({name:'FTC '+name,srgb,roughness,metalness}),
       ...(['red','cone','tape'].includes(name)?{ior:1.22}:{}),
       ...(name==='green'?{emissive:[.012,.64,.086],emissiveIntensity:.65}:{})
     })),
-    source:{pipeline:'tools/ftc-20270102/build.mjs',unitsPerMm:U,from:'Assembly photographs, turntable and autonomous run.'},
-    limitations:['Illustrative dimensions and rig. The cascade and unseen anchors are schematic.']};
+    source:{pipeline:'tools/ftc-20270102/build.mjs',unitsPerMm:U,from:'Sizes measured on the team\'s CAD turntable; colours, covers, tape and wiring from the build photographs and the autonomous run.'},
+    limitations:['Reconstruction. Measured to a few millimetres where the turntable shows the part; the string path, wiring, hidden fasteners and gear tooth counts are schematic.']};
   return {manifest,buffers:{geometry:geometry.bytes(),motion:Buffer.alloc(4),initialMotion:Buffer.alloc(4)},report:{nodes:nodes.length,weight,triangles}};
 }

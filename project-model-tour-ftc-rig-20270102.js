@@ -1,16 +1,26 @@
-// Local axes in illustrative millimeters: x to the intake, z up. Rigid poses only.
-export const U = .004;
+// Local axes in real millimeters: x to the intake, y to the left, z up from the floor. Rigid poses only.
+// Sizes are measured on the team's own CAD turntable (its camera was solved from the side panels, the scale from the
+// 24 mm hole pitch of the channel). The lift stands left of the centre, the intake and the ring share the plane y = C.
+export const U = .0031;
 const sin = Math.sin, cos = Math.cos, PI = Math.PI;
 export const ease = (x,a,b) => { const u=Math.max(0,Math.min(1,(x-a)/(b-a))); return u*u*(3-2*u); };
-export const extend = 320, arm = 145, baseX = 177, baseZ = 151, mast = PI/6;
-export const reach = 244, flip = 2.08;
-export const handX = baseX + arm*cos(flip)-67, handZ = baseZ + arm*sin(flip);
-export const wrist = [handX-131,0,handZ+42], upper = [-sin(mast),0,cos(mast)];
-export const poleX = wrist[0]-131+2*reach*upper[0], poleH = wrist[2]+2*reach*upper[2]-78;
-export const stackX = baseX+extend+arm+67;
+export const C = -30, extend = 430, arm = 214, hand = 113, up = 50, baseX = 270, baseZ = 147, mast = PI/6;
+export const reach = 226, flip = 2.05;
+// Two equal links a side: foot on the chassis, apex, foot on the bar that hangs from the slide.
+export const knee = 455, footX = -143, footZ = 98, toe = 15;
+export const handX = baseX + arm*cos(flip)-hand, handZ = baseZ + arm*sin(flip)-up;
+// The ring takes the turned cone nearer to its wide end than the claw does.
+export const seat = 62, wait = -.07;
+export const wrist = [-21,C,429], upper = [-sin(mast),0,cos(mast)];
+export const ring = [handX-wrist[0],0,handZ+seat-wrist[2]];
+export const poleX = wrist[0]-ring[0]+2*reach*upper[0], poleH = 851;
+export const stackX = baseX+extend+arm+hand;
 export const releases=[4.919767,8.484922,12.050067,15.648533,19.213678,22.778822];
-export const nest=21;
+// The cone's own zero is the plane in which the claw holds it.
+export const coneBase=100, coneTop=27, nest=31;
+const level0 = baseZ+up-coneBase, raise = 138;
 const correction = z=>arm-Math.sqrt(arm**2-z*z);
+export const wheelX=[171,-147], wheelY=165, gearX=87, pitch=19, forkTop=260, winch=[-62,100,138];
 export const at = (...p) => p.map(n=>n*U);
 export const plus = (p,q) => p.map((v,i)=>v+q[i]);
 const rotate = ([x,y,z],a) => [cos(a)*x-sin(a)*z,y,sin(a)*x+cos(a)*z];
@@ -19,55 +29,58 @@ export const travel = u=>upper.map(n=>n*u*reach);
 const step=(time,from,to)=>ease(time,from,to);
 // One cycle, from an open approach through the exchange, placement and reset.
 export function cycle(t,level=0) {
-  const lift=step(t,.537,.69)*(1-step(t,.932,1)), turn=step(t,.69,.777)*(1-step(t,.877,.959));
+  const lift=step(t,.537,.69)*(1-step(t,.88,1));
+  // The ring waits a little low, swings up around the turned cone, and later carries it over the pole.
+  const turn=wait*(1-step(t,.43,.47)+step(t,.905,.96))+step(t,.69,.777)*(1-step(t,.836,.905));
   const rail=step(t,0,.126)*(1-step(t,.275,.432));
-  const dip=Math.asin((level-58)/arm), rise=Math.asin((level+42)/arm);
+  const dip=Math.asin((level-level0)/arm), rise=Math.asin((level+raise-level0)/arm);
   const pull=step(t,.275,.44)*(1-step(t,.554,.678));
-  const swing=dip*step(t,.128,.165)*(1-step(t,.21,.275))+rise*(step(t,.21,.275)-step(t,.275,.44))+flip*pull;
+  // On a tall stack the arm rises before it arrives; on a low one it comes down over the cone.
+  const early=level>level0, swing=dip*(early?step(t,.05,.115):step(t,.128,.165))*(1-step(t,.21,.275))+rise*(step(t,.21,.275)-step(t,.275,.44))+flip*pull;
   const extra=correction(arm*sin(Math.min(swing,rise)))*step(t,.06,.13)*(1-step(t,.275,.34));
   const roll=PI*step(t,.294,.427)*(1-step(t,.554,.678));
-  const open=1-step(t,.17,.205)+step(t,.47,.505);
-  // Fold the empty catch before it returns past the inclined guide.
-  const catchOpen=1-step(t,.442,.47)+step(t,.778,.806)-step(t,.865,.893)+step(t,.957,.986);
-  return {rail,swing,roll,open,lift,turn,catchOpen,extra};
+  const open=1-step(t,.17,.205)+.5*step(t,.47,.505)+.5*step(t,.6,.66);
+  return {rail,swing,roll,open,lift,turn,extra};
 }
-export const rest={rail:0,swing:0,roll:0,open:1,lift:0,turn:0,catchOpen:1};
+export const rest={rail:0,swing:0,roll:0,open:1,lift:0,turn:wait};
 export function joints(m) {
-  const base=[baseX+(m.rail*extend+(m.extra||0)),0,baseZ];
-  const end=plus(plus(base,rotate([arm,0,0],m.swing)),rotate([67,0,0],m.roll));
-  const axle=plus(wrist,travel(2*m.lift)), deposit=plus(axle,rotate([131,0,0],PI*m.turn));
-  const midX=(-136+base[0])/2;
-  const kneeZ=120+Math.sqrt(355**2-((base[0]+136)/2)**2);
-  return {base,end,axle,deposit,midX,kneeZ,angle:Math.atan2(kneeZ-120,midX+136)};
+  const base=[baseX+(m.rail*extend+(m.extra||0)),C,baseZ];
+  const joint=plus(base,rotate([arm,0,0],m.swing)), end=plus(joint,rotate([hand,0,up],m.roll));
+  const axle=plus(wrist,travel(2*m.lift)), deposit=plus(axle,rotate(ring,PI*m.turn));
+  const span=base[0]+toe-footX;
+  return {base,joint,end,axle,deposit,midX:footX+span/2,kneeZ:footZ+Math.sqrt(knee**2-(span/2)**2),angle:Math.acos(span/2/knee)};
 }
 export function held(t,m,level=0,landed=0) {
   const j=joints(m);
-  if(t<.205)return {p:[stackX,0,93+level],a:0};
+  if(t<.205)return {p:[stackX,C,coneBase+level],a:0};
   if(t<=.478)return {p:j.end,a:m.roll};
-  const p=plus(j.deposit,rotate([0,0,-42],PI*m.turn));
+  const p=plus(j.deposit,rotate([0,0,-seat],PI*m.turn));
   if(t<.806)return {p,a:PI*(1+m.turn)};
-  const z=wrist[2]+2*reach*upper[2]+42;
-  return {p:[poleX,0,z-(z-98-landed)*Math.min(1,((t-.806)/.19)**2)],a:2*PI};
+  // Out of the ring it drops onto the fork, which holds it round the pole. The descending lift draws the fork away
+  // sideways, and the cone slides on down the pole.
+  const fork=l=>forkTop+.4+2*reach*l*upper[2], top=wrist[2]-ring[2]+2*reach*upper[2]+seat-coneBase, bare=.913;
+  const z=t<bare?Math.max(fork(m.lift),top-(top-fork(1))*((t-.806)/.056)**2)
+    :fork(1-ease(bare,.88,1))+(6+landed-fork(1-ease(bare,.88,1)))*Math.min(1,((t-bare)/(.998-bare))**2);
+  return {p:[poleX,C,z+coneBase],a:2*PI};
 }
 export function transformOf(group,m,j=joints(m)) {
   const pose=(p,a=0,b=0,scale)=>({position:at(...p),quaternion:axes(a,b),visible:true,...(scale?{scale}:{})});
-  if(group==='kneeA')return pose([-136,0,120],j.angle);
+  if(group==='kneeA')return pose([footX,0,footZ],j.angle);
   if(group==='kneeB')return pose([j.midX,0,j.kneeZ],-j.angle);
   if(group==='rail1')return pose([(m.rail*extend+(m.extra||0))/2,0,0]);
   if(group==='rail2')return pose([(m.rail*extend+(m.extra||0)),0,0]);
   if(group.startsWith('rope')){
     const {p,length}=ropeSpec(Number(group.at(-1)),m);
-    return pose(p,mast,0,[1,1,length/350]);
+    return pose(p,mast,0,[1,1,length/400]);
   }
   if(group==='arm')return pose(j.base,m.swing);
   if(group==='claw')return pose(j.end,m.roll);
   if(group==='slide1')return pose(travel(m.lift));
   if(group==='slide2')return pose(travel(2*m.lift));
-  if(group==='winch')return pose([-117,-24,120],-m.lift*reach/17);
+  if(group==='winch')return pose(winch,-m.lift*reach/17);
   if(group==='bucket')return pose(j.axle,m.turn*PI);
   for(const side of [-1,1]){
-    if(group==='jaw'+side)return pose(plus(j.end,rotate([-67,side*17,0],m.roll)),m.roll,side*m.open*.51);
-    if(group==='cup'+side)return pose(plus(j.deposit,rotate([-71,side*18,0],m.turn*PI)),m.turn*PI,side*m.catchOpen*.63);
+    if(group==='jaw'+side)return pose(plus(j.end,rotate([-gearX,side*pitch,0],m.roll)),m.roll,side*m.open*.43);
   }
   return pose([0,0,0]);
 }
@@ -81,12 +94,14 @@ export function sequence(t){
   const duration=index<6?(releases[index]-start)/.806:1;
   return {index,phase:index===6?1:Math.max(0,Math.min(1,(t-start)/duration))};
 }
+// A point of the inclined lift: x across the stack of slides (front face 181), y across the robot, z along the slide.
+export const lean=(x,y,z)=>[x*cos(mast)-z*sin(mast),y,x*sin(mast)+z*cos(mast)];
 // Free legs of a cascaded reeving: outer return to the intermediate carriage,
 // intermediate sheave to fixed anchor and to the last carriage.
 export const ropeSpec=(i,m)=>{
   const d=m.lift*reach;
-  const [s,e,y,x]=[[68,-221+d,104,-21],[68+d,-236,89,-21],[68+d,-230+2*d,89,-35]][i];
-  return {p:plus(wrist,[x*cos(mast)-.5*e,y,x*.5+cos(mast)*e]),length:s-e};
+  const [s,e,y,x]=[[528,122+d,86,125],[502+d,150,88,146],[502+d,122+2*d,88,165]][i];
+  return {p:lean(x,y,e),length:s-e};
 };
 // Assembly order, read as a continuous step count. The two early views
 // match the bare chassis and the extended intake before the outer links.
@@ -94,7 +109,7 @@ export const units={frame:1,motors:2,belts:3,track:3.44,guard:3.94,
   rope0:4.35,rope1:4.35,rope2:4.35,mast:4.35,slide1:4.35,slide2:4.35,winch:4.35,
   rail1:4.65,rail2:4.65,arm:5,claw:5.41,'jaw1':5.41,'jaw-1':5.41,
   wheelFL:6,wheelFR:6,wheelRL:6,wheelRR:6,kneeA:6.34,kneeB:6.34,
-  bucket:6.85,cup1:6.85,'cup-1':6.85,electronics:7.13,loom:7.44,panels:8};
+  bucket:6.85,electronics:7.13,loom:7.44,panels:8};
 export const RIG={
   placed:true,deferParts:true, warmHidden:true,precompile:true,fades:true,channels:Object.keys(RESTING),
   prepare(manifest){return {groups:{},names:new Map(manifest.nodes.map(n=>[n.name,n.group]))}},
@@ -106,7 +121,7 @@ export const RIG={
     // recording is closing the lift on the preloaded cone before it appears.
     if(c.sequence&&index===0){
       // The first cone is already in the lift at the start of the recording.
-      m.swing=0;m.roll=0;m.open=1;m.extra=0;m.catchOpen=1-c.sequence*(1-m.catchOpen);
+      m.swing=0;m.roll=0;m.open=1;m.extra=0;m.turn=wait+(m.turn-wait)*c.sequence;
     }
     const j=joints(m);
     return {channels:c,m,j,index,phase,level,key:Object.values(c).join('|'),poses:{}};
@@ -121,11 +136,11 @@ export const RIG={
       if(g==='pole')out={...fixed};
       else if(c.stack&&n>0){
         if(n>=5)return hide;
-        out={position:at(stackX,0,93+(4-n)*nest),quaternion:axes(0),visible:true};
+        out={position:at(stackX,C,coneBase+(4-n)*nest),quaternion:axes(0),visible:true};
       }
       else if(!c.sequence&&n>0)return hide;
-      else if(n<pose.index)out={position:at(poleX,0,98+n*nest),quaternion:axes(0),visible:true};
-      else if(n>pose.index)out={position:at(stackX,0,93+(5-n)*nest),quaternion:axes(0),visible:true};
+      else if(n<pose.index)out={position:at(poleX,C,coneBase+6+n*nest),quaternion:axes(0),visible:true};
+      else if(n>pose.index)out={position:at(stackX,C,coneBase+(5-n)*nest),quaternion:axes(0),visible:true};
       else {
         const {p,a}=held(pose.phase,m,pose.level,n*nest);
         out={position:at(...p),quaternion:axes(a),visible:true};
@@ -135,8 +150,8 @@ export const RIG={
     }else{
       out=transformOf(g,m,j);
       if(g.startsWith('wheel')&&c.spin){
-        const x=g[5]==='F'?141:-141,y=g[6]==='L'?-166:166;
-        const pivot=[x,y,48]; out.position=at(...plus(pivot,rotate([-x,-y,-48],c.spin)));out.quaternion=axes(c.spin);
+        const x=wheelX[g[5]==='F'?0:1];
+        out.position=at(...plus([x,0,48],rotate([-x,0,-48],c.spin)));out.quaternion=axes(c.spin);
       }
       const fade=Math.max(
         g==='panels'?c.panels:0,
@@ -151,11 +166,11 @@ export const RIG={
         const u=ease(amount,step-(step<3.1?.78:.41),step);
         if(!u)return hide;
         // Lower the rigid U-shaped cover with its brackets and screws.
-        if(g==='panels'){out.opacity=1;out.position[2]+=U*82*(1-u);}
+        if(g==='panels'){out.opacity=1;out.position[2]+=U*105*(1-u);}
         else out.opacity=ease(u,0,.45);
         // The screws travel with each component. The claw approaches
         // along the intake axis. The guard drops onto the channel.
-        if(g.startsWith('wheel'))out.position[1]+=U*(g.endsWith('L')?-1:1)*65*(1-u);
+        if(g.startsWith('wheel'))out.position[1]+=U*(g.endsWith('L')?1:-1)*80*(1-u);
         if(g==='guard')out.position[2]+=U*41*(1-u);
         if(step===5.41)out.position[0]+=U*65*(1-u);
         if(step===6.85)out.position[1]-=U*32*(1-u);

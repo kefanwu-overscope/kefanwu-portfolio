@@ -1,0 +1,39 @@
+{
+  "project": "ftc",
+  "revision": "home-models-20270103",
+  "what": "The intake closes, turns over toward the lift, comes back and opens.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/ftc/card.mjs",
+  "motionSha256": "db19b37a1d55e24ddbcb4237a0b97773b8acff94dfeff4a08a353267ef93ad29",
+  "sourceManifest": "assets/studio-motion/ftc-20270103/manifest.6ecae8e2f606416f.json",
+  "sourceManifestSha256": "6ecae8e2f606416f6e3c479fa49f3f0003b14f66b30e61e195edd9d1b0442a8c",
+  "camera": {
+    "position": [
+      8.262803589903818,
+      5.557125436714843,
+      6.73840786445541
+    ],
+    "target": [
+      -0.11200000000000002,
+      0.6640000000000001,
+      -0.3269999999999999
+    ],
+    "up": [
+      -0.3116631136480596,
+      0.9130889403123084,
+      -0.2629347650474211
+    ],
+    "zoom": 1,
+    "frameWidth": 4.8866342554950215,
+    "frameAspect": 1.5
+  },
+  "cover": "assets/editorial/home-models-20270103/ftc-wide-1800.webp?v=029eda944613",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 2080496,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

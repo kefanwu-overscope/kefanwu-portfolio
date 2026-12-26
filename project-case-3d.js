@@ -41,7 +41,7 @@ function mount() {
     telecaster: 'assets/studio-motion/telecaster-20261230/manifest.d671f3929fee3392.json',
     lineFollower: 'assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json',
     pool: 'assets/studio-motion/pool-20261230/manifest.9b4a764cc55d6b09.json',
-    ftc: 'assets/studio-motion/ftc-20270102/manifest.ebb66323a3a7b120.json',
+    ftc: 'assets/studio-motion/ftc-20270103/manifest.6ecae8e2f606416f.json',
     seat: 'assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json',
   };
   const ownModel = tourMode ? TOUR_MODELS[key] : undefined;

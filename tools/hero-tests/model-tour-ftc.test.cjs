@@ -47,7 +47,7 @@ for (const size of ["1440x900", "390x844x3", "768x1024", "320x568x2"]) test(`at 
       kept.set(t, now.live);
     }
     for (const t of [...kept.keys()].reverse()) { await go(page, t); assert.equal((await seen(page)).live, kept.get(t), `${t.toFixed(2)} s, reached backwards`); }
-    const labels={reach:'kneeB',grip:'jaw1',exchange:'claw',cascade:'slide1',drive:'wheelFL',base:'motors',rails:'rail2'};
+    const labels={reach:'kneeB',grip:'jaw1',exchange:'claw',cascade:'slide1',drive:'wheelFR',base:'motors',rails:'rail2'};
     for (const [id,group] of Object.entries(labels)) {
       const beat=beats.find(b=>b.id===id);
       await go(page,beat.holdTime);

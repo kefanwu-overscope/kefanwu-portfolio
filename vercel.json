@@ -6,6 +6,15 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
+      "source": "/assets/studio-motion/ftc-20270103/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/assets/studio-motion/ftc-20270102/:path*",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
@@ -2328,6 +2337,15 @@
     {"source": "/assets/exploded/home-models-20270103/:path*", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
     {"source": "/assets/editorial/lines-20270103/:path*", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
     {"source": "/assets/detail-drawing-home-20270103/:path*", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
-    {"source": "/models/room-current/education.73369d95069a827c.glb.gz", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]}
+    {"source": "/models/room-current/education.73369d95069a827c.glb.gz", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
+    {
+      "source": "/models/room-current/ftc.ebb7c2170353d991.glb.gz",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }

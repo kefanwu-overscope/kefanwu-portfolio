@@ -1,5 +1,9 @@
 # Homepage presentation
 
+## The FTC card at the robot's true size · 2026-12-25
+
+Card 15 has a new cover, 150 frames, line drawing, arrival layers and studio exhibit, made from the robot rebuilt to its measured size. The card shows the claw close, turn over, come back and open. Its picture is 1.33 times the window on wide screens and 1.83 times on phones. The homepage reads `assets/exploded/manifest-white-20270103.json`. This supersedes the FTC settings below; the order, the years and the other fourteen cards are unchanged.
+
 ## Guitar education kit and FTC robot · 2026-12-26
 
 Cards 14 and 15 are the guitar education kit and the FTC robot. Each has its own tour model, white cover, 150 frames, matching line drawing, registered arrival layers and a lightweight exhibit in the studio. The timeline starts at the cover pose. The kit keeps its dark blue printed body and clear pickguard. The robot has silver channels, red panels and yellow rollers. Its clip belongs inside the case study only.

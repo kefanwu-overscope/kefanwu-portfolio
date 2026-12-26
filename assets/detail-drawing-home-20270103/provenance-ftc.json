@@ -1,0 +1,29 @@
+{
+ "date": "2027-01-03",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project pages (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage cards (tools/home-models-20261224/): transparent layers registered on each project's own cover.",
+ "projects": {
+  "ftc": {
+   "dir": "assets/detail-drawing-home-20270103/ftc.b293e18f1f/",
+   "steps": 5,
+   "model": "assets/studio-motion/ftc-20270103/manifest.6ecae8e2f606416f.json",
+   "cover": "assets/editorial/home-models-20270103/ftc-wide-1800.webp",
+   "why": "Frame, motors and belt drive, then the slide assemblies, intake and panels.",
+   "bytes": {
+    "900": 41164,
+    "1800": 60868
+   },
+   "files": {
+    "0-1800.webp": "49c10ac6bfed100ee6e92cec86abda3f95009345e7afbdc59f5013809f387ea6",
+    "0-900.webp": "94fa73c60766adbb8be884f20e1873ed73c1383355b1bf0880fd6ed9540d734c",
+    "1-1800.webp": "ed6513c4bcddb22f8791c570a674618e6da4bb8829d3e1c7f5f7ed6cbf632e4f",
+    "1-900.webp": "a05e44bc09eb9eeec4870c39b582e897c9c2aa649d250ae07975ad36e565271b",
+    "2-1800.webp": "45d9d429c538c4fa1781227fc6a7f4ca1a62a1bbb58f72e74d664e4a64376e6f",
+    "2-900.webp": "8a8a4a100169e817da001724ed7d5bbf8eacc46f2ddef9bd316c25ef478df398",
+    "3-1800.webp": "063a117d74ce1082a04076d5a43bee4ce33c79e8eec3fc5f0c4c32e5742d6cd7",
+    "3-900.webp": "1eff220f2233e004aa820acc569c982196997c6300cf5f3bf2e9756452db966d",
+    "4-1800.webp": "13ac1139cd6604cd342d03fc65f738b774da84ca1bb28e6c54017e30546db3a3",
+    "4-900.webp": "11f8bc4f9cc9e22a95756751041f8a0707a2ff5a8d6328a1baea4712e750562c"
+   }
+  }
+ }
+}

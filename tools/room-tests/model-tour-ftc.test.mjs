@@ -5,9 +5,9 @@ import {buildTimeline, channelAt, tourConflicts} from '../../project-model-tour-
 import {gearProfile} from '../ftc-20270102/grip.mjs';
 import {pattern} from '../ftc-20270102/channel.mjs';
 import {TOUR} from '../../project-model-tour-ftc-20270102.js';
-import {U,RIG,cycle,held,joints,ropeSpec,releases,sequence,poleX,upper,reach} from '../../project-model-tour-ftc-rig-20270102.js';
+import {U,RIG,cycle,held,joints,ropeSpec,releases,sequence,poleX,upper,reach,seat,knee,footX,footZ} from '../../project-model-tour-ftc-rig-20270102.js';
 const read=f=>readFileSync(new URL('../../'+f,import.meta.url),'utf8');
-const file=/ftc: '(assets\/studio-motion\/ftc-20270102\/manifest\.\w+.json)'/.exec(read('project-case-3d.js'))[1];
+const file=/ftc: '(assets\/studio-motion\/ftc-20270103\/manifest\.\w+.json)'/.exec(read('project-case-3d.js'))[1];
 const manifest=JSON.parse(read(file)), state=RIG.prepare(manifest), timeline=buildTimeline(TOUR);
 const poseAt=t=>RIG.pose(state,{channels:Object.fromEntries(RIG.channels.map(n=>[n,channelAt(timeline,t,n)]))});
 test('FTC: the sequence clock counts the releases in the authorized recording',()=>{
@@ -43,15 +43,15 @@ test('FTC: both ends are the cover and seeks do not retain a previous pose',()=>
 test('FTC: taut return line, rigid folding arms, matched handoff and upright deposit',()=>{
   for(let k=0;k<=600;k++){
     const t=k/600,m=cycle(t),j=joints(m),p=held(t,m);
-    assert.ok(Math.abs(Math.hypot(j.midX+136,j.kneeZ-120)-355)<1e-7);
-    assert.ok(Math.abs(ropeSpec(1,m).length+ropeSpec(2,m).length-602)<1e-7);
+    assert.ok(Math.abs(Math.hypot(j.midX-footX,j.kneeZ-footZ)-knee)<1e-7);
+    assert.ok(Math.abs(ropeSpec(1,m).length+ropeSpec(2,m).length-732)<1e-7);
     assert.ok(Math.abs(j.axle[2]-joints(cycle(0)).axle[2]-upper[2]*2*reach*m.lift)<1e-7);
-    if(t>=.442 && t<=.5)assert.ok(Math.hypot(...j.end.map((v,i)=>v-j.deposit[i]+(i===2?42:0)))<1e-7);
+    if(t>=.4701 && t<=.5)assert.ok(Math.hypot(...j.end.map((v,i)=>v-j.deposit[i]+(i===2?seat:0)))<1e-7);
     if(t>=.806)assert.ok(Math.abs(p.p[0]-poleX)<1e-6&&Math.abs(p.a-Math.PI*2)<1e-6);
   }
 });
 test('FTC: the gear flanks mesh without crossing through a full tooth pitch',()=>{
-  for(const pitch of [17,18]){
+  for(const pitch of [19]){
     const profiles=[-1,1].map(side=>gearProfile(pitch,side));
     for(let i=0;i<=128;i++){
       const a=Math.PI*2/32*i/128,c=Math.cos(a),s=Math.sin(a);
@@ -73,16 +73,16 @@ test('FTC: the gear flanks mesh without crossing through a full tooth pitch',()=
   }
 });
 test('FTC: webs and returns have a repeating bore pattern and real interior walls',()=>{
-  for(const [length,width] of [[360,30],[360,58],[216,30],[216,42],[296,32],[32,31]]){
+  for(const [length,width] of [[456,48],[244,48],[372,48],[48,48],[96,44],[42,42]]){
     const holes=pattern(length,width);
-    assert.equal(holes.filter(h=>h[2]>6).length,Math.floor((length+1)/32));
+    assert.equal(holes.filter(h=>h[2]>6).length,Math.max(1,Math.floor((length+1)/24)-1));
     for(let i=0;i<holes.length;i++){
       const [x,y,r]=holes[i];
       assert.ok(Math.abs(x)+r<length/2&&Math.abs(y)+r<width/2);
       for(const [a,b,s] of holes.slice(i+1))assert.ok(Math.hypot(a-x,b-y)>r+s);
     }
   }
-  for(const name of ['frame_edge','mast_edge','arm_edge','claw_edge','wheelFL_roller','guard_black','loom_red','loom_wire','slide2_fork']){
+  for(const name of ['frame_edge','mast_edge','arm_edge','claw_edge','wheelFL_roller','guard_black','loom_tape','loom_wire','slide2_fork']){
     assert.ok(manifest.nodes.some(n=>n.name===name&&n.geometry.index.count>0),name);
   }
 });

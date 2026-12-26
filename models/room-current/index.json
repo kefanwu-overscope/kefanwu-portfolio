@@ -410,29 +410,29 @@
       }
     },
     "ftc": {
-      "url": "models/room-current/ftc.47e2458305b9cbb8.glb.gz",
-      "sha256": "47e2458305b9cbb8871d0208786e132092ae60cea198c685904005317ed9aef5",
-      "bytes": 379210,
-      "glbBytes": 1268060,
+      "url": "models/room-current/ftc.ebb7c2170353d991.glb.gz",
+      "sha256": "ebb7c2170353d9914aca12f597bc678dbfb6bbfdbe7973f11d4cebdf9c47144d",
+      "bytes": 376088,
+      "glbBytes": 1327152,
       "compression": "gzip",
-      "triangles": 38668,
+      "triangles": 39178,
       "bounds": {
         "min": [
-          -1.3402099609375,
+          -1.35113525390625,
           0,
-          -0.759765625
+          -0.723876953125
         ],
         "max": [
-          1.3402099609375,
-          1.794189453125,
-          0.759765625
+          1.35113525390625,
+          1.674072265625,
+          0.723876953125
         ]
       },
       "frontYaw": -0.87,
       "source": {
-        "manifest": "assets/studio-motion/ftc-20270102/manifest.ebb66323a3a7b120.json",
-        "manifestSha256": "ebb66323a3a7b1208ab0cc3f2cb399b42b715ac35598f2604f7f12a65b7a3d79",
-        "geometrySha256": "6aa1dfae371852c1c9a19f81be33ec42d214e984c3dcd137e3ba81a59d2fb321",
+        "manifest": "assets/studio-motion/ftc-20270103/manifest.6ecae8e2f606416f.json",
+        "manifestSha256": "6ecae8e2f606416f6e3c479fa49f3f0003b14f66b30e61e195edd9d1b0442a8c",
+        "geometrySha256": "9be8d0aba96a61f097f53941c8e3f869708690a432f355464bd28f1de65d6fb4",
         "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
       }
     }

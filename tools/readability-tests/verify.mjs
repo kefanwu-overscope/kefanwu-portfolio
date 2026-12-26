@@ -747,7 +747,7 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // 2026-12-29 the guitar's tour (a new dated folder; tools/telecaster-20261229/README.md).
     name.startsWith('assets/studio-motion/telecaster-20261229/') ||
     // 2026-12-30 both packages again (new dated folders), and the owner's corrections.
-    ['assets/studio-motion/ftc-20270102/', 'assets/ftc-practice-20270102/'].some(prefix=>name.startsWith(prefix)) ||
+    ['assets/studio-motion/ftc-20270103/', 'assets/studio-motion/ftc-20270102/', 'assets/ftc-practice-20270102/'].some(prefix=>name.startsWith(prefix)) ||
     /^assets\/pool-stills-20261231\/(launcher|before|after)-(640|1280)\.webp$/.test(name) ||
     ['assets/studio-motion/pool-20261230/', 'assets/studio-motion/telecaster-20261230/'].some(prefix => name.startsWith(prefix)) || name === 'tools/readability-tests/approved-edits-20261230-tour-fixes.json' ||
     name.startsWith('assets/studio-motion/education-20270103/') ||
@@ -756,7 +756,9 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // home-models-20270103: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20270103/', 'assets/exploded/home-models-20270103/', 'assets/editorial/lines-20270103/', 'assets/detail-drawing-home-20270103/'].some(prefix => name.startsWith(prefix)) ||
     // home-models-20270102: new models on the homepage and in the studio.
-    ['assets/editorial/home-models-20270102/', 'assets/exploded/home-models-20270102/', 'assets/editorial/lines-20270102/', 'assets/detail-drawing-home-20270102/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270102.json', 'models/room-current/education.73369d95069a827c.glb.gz', 'models/room-current/ftc.47e2458305b9cbb8.glb.gz'].includes(name);
+    ['assets/editorial/home-models-20270102/', 'assets/exploded/home-models-20270102/', 'assets/editorial/lines-20270102/', 'assets/detail-drawing-home-20270102/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270102.json', 'models/room-current/education.73369d95069a827c.glb.gz', 'models/room-current/ftc.47e2458305b9cbb8.glb.gz'].includes(name) ||
+    // home-models-20270103: new models on the homepage and in the studio.
+    ['assets/editorial/home-models-20270103/', 'assets/exploded/home-models-20270103/', 'assets/editorial/lines-20270103/', 'assets/detail-drawing-home-20270103/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270103.json', 'models/room-current/ftc.ebb7c2170353d991.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 

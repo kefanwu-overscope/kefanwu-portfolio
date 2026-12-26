@@ -1,22 +1,20 @@
 import * as T from '../../vendor/three/0.185.0/build/three.module.js';
 
-// The repeating cell on the web and both returns. Keep the central bore,
-// eight satellite bores and the staggered rows at the seams of the cells.
-// Layout in drawing units, inferred from the base and claw close-ups.
-export function pattern(length,width,keep=[],pitch=32){
-  const holes=[...keep],n=Math.floor((length+1)/pitch);
+// The hole pattern of the team's channel, measured on the CAD: one 14 mm bore every 24 mm, eight 4 mm holes on a
+// 24 mm circle around it (the two on the centre line are shared with the neighbours) and pairs along both edges.
+export function pattern(length,width,keep=[],pitch=24){
+  const holes=[...keep],n=Math.max(1,Math.floor((length+1)/pitch)-1);
   function hole(x,y,r){
-    if(Math.abs(x)+r>length/2-.8||Math.abs(y)+r>width/2-.8)return;
-    if(!holes.some(([a,b,c])=>(x-a)**2+(y-b)**2<(r+c+1)**2))holes.push([x,y,r]);
+    if(Math.abs(x)+r>length/2-1||Math.abs(y)+r>width/2-1)return;
+    if(!holes.some(([a,b,c])=>(x-a)**2+(y-b)**2<(r+c+.6)**2))holes.push([x,y,r]);
   }
   for(let i=0;i<n;i++){
     const x=(i-(n-1)*.5)*pitch;
-    hole(x,0,6.65);
-    for(let k=0;k<8;k++)hole(x+11.3*Math.cos(k*Math.PI/4),11.3*Math.sin(k*Math.PI/4),1.94);
-    for(const d of [-1,1]){
-      for(const y of [-12,-4,4,12])hole(x+16*d,y,1.88);
-      for(const a of [-12,-4,4,12])hole(x+a,16*d,1.88);
-      for(const a of [-8,0,8,16])hole(x+a,23*d,1.94);
+    if(width>30)hole(x,0,7);
+    for(const s of [-1,1]){
+      if(width<=30){for(const d of [-8,0,8])hole(x+d,s*Math.max(0,width/2-6)*(width>20?1:0),2);continue;}
+      hole(x+12*s,0,2);hole(x,12*s,2);
+      for(const d of [-1,1]){hole(x+8.5*d,8.5*s,2);hole(x+12+5*d,17*s,2);hole(x-12+5*d,17*s,2);}
     }
   }
   return holes;
@@ -29,7 +27,7 @@ export function perforated(emit,group,centre,u,v,w,h,t,holes){
   const normal=new T.Vector3().crossVectors(new T.Vector3(...u),new T.Vector3(...v)).toArray();
   const rect=[[-w,-h],[w,-h],[w,h],[-w,h]].map(([x,y])=>new T.Vector2(x/2,y/2));
   const loops=holes.map(([x,y,r])=>{
-    const n=r>3?20:10;
+    const n=r>3?20:8;
     return Array.from({length:n},(_,i)=>new T.Vector2(x+r*Math.cos(i*2*Math.PI/n),y-r*Math.sin(i*2*Math.PI/n)));
   });
   const faces=T.ShapeUtils.triangulateShape(rect,loops),points=[rect,...loops].flat(),N=points.length;

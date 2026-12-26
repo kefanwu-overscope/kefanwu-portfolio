@@ -121,7 +121,7 @@
     formlabs: ["6c3b232ab44b", "9b08a092188e", 0.182, 0.818, 0.331, 0.701],
     telecaster: ["21b168e51fb7", "9df70fe73950", 0.13, 0.87, 0.281, 0.72, "assets/editorial/lines-20261229/"],
     education: ["a3cab3e78929", "fbf995883641", 0.15, 0.85, 0.221, 0.688, "assets/editorial/lines-20270103/"],
-    ftc: ["d2d92f7fc5e2", "e04de3b38e6f", 0.253, 0.71, 0.345, 0.604, "assets/editorial/lines-20270102/"],
+    ftc: ["d090f6907f96", "f0a99721fbb3", 0.255, 0.745, 0.397, 0.648, "assets/editorial/lines-20270103/"],
   };
 
   const WIPE_MS = 600;                        // lines ink in

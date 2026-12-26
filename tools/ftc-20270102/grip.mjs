@@ -22,48 +22,39 @@ export function gearProfile(pitch,side) {
   return points;
 }
 
-// Rounded palm, narrowing into a constant-section circular jaw. Flip the
-// profile across its joint for the second finger, preserving the face winding.
-export function finger(add,bolt,side,catcher){
-  const g=(catcher?'cup':'jaw')+side,pitch=catcher?18:17,x=catcher?71:67;
-  const inner=catcher?42.9:31.4,outer=catcher?53:41.35;
-  const low=catcher?-6.85:-1.15,high=catcher?10.25:14;
-  const a=rad(catcher?157:153),b=rad(catcher?36:17);
+// One printed finger: a rounded root with two screws, a waist, then half of the ring. The second finger is the first
+// turned over about its own axis, so the faces keep their winding. Red tape lines the grip and wraps it at intervals.
+export function finger(add,bolt,side,{pitch,x,inner=33.2,outer=47.5,low=-9,high=10}){
+  const g='jaw'+side,a=rad(150),b=rad(14),root=15;
   const on=(r,t)=>[x+r*Math.cos(t),r*Math.sin(t)-pitch];
   const addPlate=(s,shape,lo,hi,bevel=0)=>{
     const data=new T.ExtrudeGeometry(shape,{depth:hi-lo-2*bevel,bevelEnabled:bevel>0,bevelThickness:bevel,
-      bevelSize:bevel,bevelSegments:2,curveSegments:16}).translate(0,0,lo+bevel);
+      bevelSize:bevel,bevelSegments:2,curveSegments:18}).translate(0,0,lo+bevel);
     if(side<0)data.rotateX(Math.PI).translate(0,0,hi+lo);
     add(g,s,data);
   };
-  const ring=(r1,r2,lo,hi,start,end,slot)=>{
+  const arc=(r1,r2,lo,hi,start,end,slot)=>{
     const h=new T.Shape();
-    h.moveTo(...on(r1,start));
-    h.absarc(x,-pitch,r1,start,end,true);
-    h.lineTo(...on(r2,end));h.absarc(x,-pitch,r2,end,start,false);
-    h.closePath();addPlate(slot,h,lo,hi);
+    h.moveTo(...on(r1,start));h.absarc(x,-pitch,r1,start,end,true);
+    h.lineTo(...on(r2,end));h.absarc(x,-pitch,r2,end,start,false);h.closePath();addPlate(slot,h,lo,hi);
   };
-  const h=new T.Shape(),root=catcher?10.6:12.55;
+  const h=new T.Shape(),[ix,iy]=on(inner,a),[ox,oy]=on(outer,a);
   h.moveTo(0,-root);
-  const [ix,iy]=on(inner,a),[ox,oy]=on(outer,a);
-  h.bezierCurveTo(ix*.8,-root,ix-6,iy-9,ix,iy);
+  h.bezierCurveTo(ix*.55,-root,ix-9,iy-9,ix,iy);
   h.absarc(x,-pitch,inner,a,b,true);
-  const mid=(outer+inner)/2;
-  h.absarc(...on(mid,b),(outer-inner)/2,b-Math.PI,b,false);
+  h.absarc(...on((outer+inner)/2,b),(outer-inner)/2,b-Math.PI,b,false);
   h.absarc(x,-pitch,outer,b,a,false);
-  h.bezierCurveTo(ox-5,oy-8,ox-10,root,0,root);
+  h.bezierCurveTo(ox-6,oy-7,ox-12,root,0,root);
   h.absarc(0,0,root,Math.PI/2,Math.PI*1.5,false);
-  const hub=new T.Path();hub.absarc(0,0,3.9,0,tau,true);h.holes.push(hub);
-  addPlate('white',h,low,high,.52);
-  ring(catcher?41.52:30.04,inner+.06,low+.25,high-.25,a,b,'tape');
-  for(const angle of (catcher?[133,70]:[131,65,26])){
-    const width=rad(catcher?3.6:4.2),t=rad(angle);
-    ring(inner-.26,outer+.78,low-.24,high+.24,t+width,t-width,'tape');
+  addPlate('white',h,low,high,.9);
+  arc(inner-1.2,inner+.05,low+.3,high-.3,a,b,'tape');
+  for(const angle of [140,108,76,44,20]){
+    const w=rad(4.4),t=rad(angle);
+    arc(inner-1.6,outer+.8,low-.5,high+.5,t+w,t-w,'tape');
   }
-  const gear=new T.Shape(gearProfile(pitch,side).map(p=>new T.Vector2(...p)));
-  const shaft=new T.Path();shaft.absarc(0,0,4,0,tau,true);gear.holes.push(shaft);
-  addPlate(catcher?'white':'dark',gear,catcher?-10.65:-9,low);
-  // Bearing and paired socket heads, on the broad face of the printed root.
-  add(g,'steel',new T.CylinderGeometry(3.7,3.7,high+10,24).rotateX(Math.PI/2).translate(0,0,(high-10)/2));
-  for(const d of [-1,1])bolt(g,[d*6.8,0,high],undefined,2.12);
+  const gear=new T.Shape(gearProfile(pitch,side).map(p=>new T.Vector2(...p))),shaft=new T.Path();
+  shaft.absarc(0,0,4,0,tau,true);gear.holes.push(shaft);
+  addPlate('dark',gear,-17,low);
+  add(g,'steel',new T.CylinderGeometry(4,4,high+24,20).rotateX(Math.PI/2).translate(0,0,(high-24)/2));
+  for(const d of [-1,1])bolt(g,[d*7.4,d*side*2,high],undefined,3);
 }

@@ -1708,13 +1708,13 @@ window.caseStudySupplements = {
   "ftc": {
     "gallery": [
       {
-        "src": "assets/editorial/home-models-20270102/ftc-wide-1800.webp?v=2ab26fd14c53",
+        "src": "assets/editorial/home-models-20270103/ftc-wide-1800.webp?v=029eda944613",
         "alt": "Assembled FTC robot with an aluminum lift, red panels and mecanum wheels.",
         "caption": "The FTC robot's drivetrain and cone-handling mechanism."
       }
     ],
     "media": {
-      "assets/editorial/home-models-20270102/ftc-wide-1800.webp?v=2ab26fd14c53": {
+      "assets/editorial/home-models-20270103/ftc-wide-1800.webp?v=029eda944613": {
         "kind": "cad",
         "width": 1800,
         "height": 1200

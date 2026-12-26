@@ -2,6 +2,15 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The FTC robot at its true size · 2026-12-25
+
+Parent `f5b34dff`. The owner found the FTC robot not faithful enough and asked for the models and motion to be reviewed again. The robot is rebuilt from sizes measured on the team's CAD turntable (scale from the channel's 24 mm hole pitch) and compared with the build photographs and the recorded run. The rest is agent decisions; the owner has not reviewed this version.
+
+- Same module names (`project-model-tour-ftc-20270102.js`, `-rig-`), beats and durations; new package `assets/studio-motion/ftc-20270103/`, new cameras and callouts, two corrected captions (Transfer, Deposit). The cone is turned over into the ring on the lift, turned upright over the pole, and slides out as the lift comes down. Clearance: 64,382 sampled poses, no contacts (`tools/ftc-20270102/check.mjs`). See `tools/model-tour/ftc-tour/README.md`.
+- New cover, 150 card frames, line sheet, arrival drawing and studio exhibit under `…-20270103`; the homepage reads `manifest-white-20270103.json`. The kit's assets share those folders and are untouched. The earlier FTC files stay.
+- `project-model-tour-vine-bamboo-20261223.js`: the filled film leaves each rod on a flatter curve and stands 0.25 mm back from it, so rods no longer show through the wall in the material tests' last scene (least gap 0.10 mm). Rod places and the 82 mm height are unchanged.
+- Labels `tours-20270103` on the changed runtime files in both detail import maps, the homepage and the studio.
+
 ## Joint model tours and playback · 2026-12-26
 
 All fifteen homepage cards now lead to guided model tours. FTC follows the six-cone autonomous run, with the approved silent clip in chapter 02. It loads near the viewport, autoplays muted once and respects reduced motion and data saver. The robot uses lighter satin aluminum and the red cover drops into place as a rigid assembly. The guitar kit distinguishes the two student trials, the pre-fitted and student-fitted necks, and the additional guided stringing time. Keep the participants and school anonymous.

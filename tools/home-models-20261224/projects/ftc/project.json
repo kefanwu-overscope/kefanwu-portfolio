@@ -1,8 +1,9 @@
 {
   "package": {
-    "branch": "tour",
+    "branch": "ftc-rebuild",
+    "commit": "d3006b6fd7e8d651cd2c9b0f83e84710bb4c08b0",
     "storedMotion": false,
-    "manifest": "assets/studio-motion/ftc-20270102/manifest.ebb66323a3a7b120.json"
+    "manifest": "assets/studio-motion/ftc-20270103/manifest.6ecae8e2f606416f.json"
   },
   "arrival": {
     "why": "Frame, motors and belt drive, then the slide assemblies, intake and panels.",
@@ -40,9 +41,7 @@
         "group:claw",
         "group:jaw1",
         "group:jaw-1",
-        "group:bucket",
-        "group:cup1",
-        "group:cup-1"
+        "group:bucket"
       ],
       [
         "group:panels"
@@ -52,24 +51,26 @@
   "lines": {
     "alpha_levels": 16
   },
+  "smaller": { "share": 0.94, "why": "The real robot is longer than the earlier model, its intake reaches ahead of the chassis; the crop still shows all of it." },
   "exhibit": {
-    "ratio": 0.105,
+    "ratio": 0.115,
     "together": [
-      [["name:frame_alloy","name:frame_edge"],0.067,0.065],
-      [["name:mast_alloy","name:mast_edge"],0.32,0.04],
+      [["name:slide2_alloy","name:slide2_edge"],0.5,0.045],
+      [["name:frame_alloy","name:frame_edge"],0.2,0.065],
+      [["name:mast_alloy","name:mast_edge"],0.23,0.04],
       [["name:arm_alloy","name:arm_edge"],0.36,0.04],
       [["name:rail2_alloy","name:rail2_edge"],0.24,0.04],
       [["name:claw_alloy","name:claw_edge"],0.38,0.04]
     ],
     "maxError": 0.045,
     "parts": [
-      [["name:panels_red","name:electronics_black","name:kneeB_red","name:kneeA_white","name:slide2_fork"],1],
-      [["name^:jaw","name^:cup","name^:wheel","name^:arm","name:kneeA_dark","name:kneeB_dark"],0.25],
+      [["name:panels_red","name:panels_cover","name:electronics_black","name:slide2_fork","name:kneeB_tape","name:kneeA_tape","name:frame_tape","name:arm_black"],1],
+      [["name^:jaw","name^:wheel","name:bucket_white","name:track_alloy","name:rail1_alloy","name:slide1_alloy"],0.3],
       [["name:frame_alloy","name:frame_edge"],0.095],
-      [["name:loom_red","name:loom_wire"],0.15]
+      [["name^:loom"],0.15]
     ],
     "leaveOut": [
-      "name:frame_steel","group:belts","name:wheelFL_steel","name:wheelFR_steel","name:wheelRL_steel","name:wheelRR_steel","name:rail2_dark","name:motors_edge"
+      "name:frame_steel","group:belts","name:wheelFL_steel","name:wheelFR_steel","name:wheelRL_steel","name:wheelRR_steel","name:motors_edge","name:motors_brass","name:winch_wire","name:rail2_steel"
     ],
     "budget": {
       "bytes": 491894,
@@ -80,12 +81,12 @@
   "alt": "FTC robot with an inclined lift, folding black links and a geared intake.",
   "windows": {
     "wide": {
-      "zoom": 1.39, "cx": 0.5, "cy": 0.5
+      "zoom": 1.33, "cx": 0.5, "cy": 0.5
     },
     "phone": {
-      "zoom": 1.97,
-      "cx": 0.481,
-      "cy": 0.482
+      "zoom": 1.83,
+      "cx": 0.502,
+      "cy": 0.506
     }
   }
 }
