@@ -66,9 +66,9 @@ const RESULT = {
 
 const PADS = {
   id: 'pads', eyebrow: 'Pads',
-  title: text('Removable foam seat pads', `${PAGE}.chapters[2].paragraphs[1]`),
-  line: text('Removable foam seat pads adjust each driver’s head position and line of sight, so drivers of different heights can use the same seat.', `${PAGE}.chapters[2].paragraphs[1]`),
-  phoneLine: text('Removable foam seat pads adjust each driver’s head position and line of sight', `${PAGE}.chapters[2].paragraphs[1]`),
+  title: text('Removable foam seat pads', 'caseStudySupplements.seat.sections[2].items[4].value'),
+  line: text('Removable foam seat pads adjust each driver’s head position and line of sight, so drivers of different heights can use the same seat.', 'caseStudySupplements.seat.sections[2].items[4].value'),
+  phoneLine: text('Removable foam seat pads adjust each driver’s head position and line of sight', 'caseStudySupplements.seat.sections[2].items[4].value'),
   leader: null, duration: 7.4, travel: [0, CUT], caption: [0.5, 6.6], hold: 3.5,
   camera: { ...JOIN.pads, path: [{ t: CUT, ...JOIN.pads, ...view(-136, 21) }, { t: 3.6, ...JOIN.pads }, { t: 7.4, ...JOIN.front, ...view(-150, 17) }] },
   pose: [], lines: [],
@@ -82,8 +82,8 @@ const both = (points, turns) => [1, -1].map((side) => ({ points: points.map(([x,
 const SUPPORT = {
   id: 'support', eyebrow: 'Side support',
   title: text('Stiffer side support', `${PAGE}.chapters[1].paragraphs[1]`),
-  line: text('Mk.6 drivers reported sliding around in the seat, so the Mk.7 design review proposed angling the seat’s side walls inward; the seat also carries flanges along the hip area for stiffer side support.', `${PAGE}.chapters[1].paragraphs[1]`),
-  phoneLine: text('The seat also carries flanges along the hip area for stiffer side support.', `${PAGE}.chapters[1].paragraphs[1]`),
+  line: text('Mk.6 drivers reported sliding around in the seat, so the Mk.7 design review proposed angling the seat’s side walls inward; the seat also carries flanges along the hip area for stiffer side support.', 'caseStudySupplements.seat.sections[2].items[3].value'),
+  phoneLine: text('The seat also carries flanges along the hip area for stiffer side support.', 'caseStudySupplements.seat.sections[2].items[3].value'),
   leader: { phone: 'left', name: 'Seat sheet', point: [0.1, 0.79, 0.752] }, duration: 7.8, travel: [0, CUT], caption: [0.4, 7.2], hold: 4.9,
   camera: { ...JOIN.front, path: [{ t: CUT, ...JOIN.front, ...view(-150, 17) }, { t: 2.6, ...JOIN.front }, { t: 7.8, ...JOIN.front, ...view(-160, 26), margin: 1.04 }] },
   pose: [], lines: [],
@@ -132,9 +132,9 @@ const ANALYSIS = {
 
 const BELTS = {
   id: 'belts', eyebrow: 'Belts',
-  title: text('Anti-submarine belts', `${PAGE}.chapters[2].paragraphs[0]`),
-  line: text('On Mk.6 the seat had no opening for the anti-submarine belts, so they wrapped around the side of the seat; the Mk.7 seat pan has an opening for them, and their mounting points moved to a dedicated chassis bar under the driver.', `${PAGE}.chapters[2].paragraphs[0]`),
-  phoneLine: text('Their mounting points moved to a dedicated chassis bar under the driver.', `${PAGE}.chapters[2].paragraphs[0]`),
+  title: text('Anti-submarine belts', 'caseStudyData.seat.chapters[0].paragraphs[0]'),
+  line: text('On Mk.6 the seat had no opening for the anti-submarine belts, so they wrapped around the side of the seat; the Mk.7 seat pan has an opening for them, and their mounting points moved to a dedicated chassis bar under the driver.', 'caseStudySupplements.seat.sections[2].items[4].value'),
+  phoneLine: text('Their mounting points moved to a dedicated chassis bar under the driver.', 'caseStudySupplements.seat.sections[2].items[4].value'),
   leader: { phone: 'left', name: 'Cross tube, under', point: onPanel('pan', [-141, -240, -30]) }, duration: 9.6, travel: [0, CUT], caption: [0.4, 8.7], hold: 7.4,
   camera: { ...JOIN.below, path: [{ t: CUT, ...JOIN.front, ...view(-160, 26), margin: 1.04 }, { t: 2.5, ...JOIN.above }, { t: 4.0, ...JOIN.above, ...view(-169, 44) }, { t: 5.9, ...JOIN.below, ...view(-169, -25) }, { t: 9.6, ...JOIN.below, ...view(-161, -29) }] },
   pose: [], lines: [],
@@ -160,7 +160,7 @@ const CUTTING = {
 
 const BENDING = {
   id: 'bending', eyebrow: 'Bending',
-  title: text('Folded side panels', `${PAGE}.engineering.constraints[0]`),
+  title: text('Folded side panels', 'caseStudyData.seat.engineering.checks[0][2]'),
   line: text('Then bent on a sheet metal bender.', `${MADE}[1].value`),
   leader: null, duration: 13.4, travel: [0, CUT], caption: [0.8, 11.6], hold: 5.6,
   camera: { ...JOIN.bender, path: [{ t: CUT, ...JOIN.blank }, { t: 1.6, ...JOIN.bender }, { t: 7.7, ...JOIN.bender, ...view(-156, 20) }, { t: 9.7, ...JOIN.folded, ...view(-158, 18) }, { t: 13.4, ...JOIN.folded, ...view(-146, 22) }] },
@@ -176,8 +176,8 @@ const BENDING = {
 const MOUNTING = {
   id: 'mounting', eyebrow: 'Mounting',
   title: text('Seat and vehicle interfaces', `${PAGE}.chapters[2].title`),
-  line: text('The seat bolts to the chassis at multiple points through weld nuts, an approach carried over from Mk.6 to reduce the tools and handling needed to remove and reinstall it.', `${PAGE}.chapters[2].paragraphs[0]`),
-  phoneLine: text('The seat bolts to the chassis at multiple points through weld nuts', `${PAGE}.chapters[2].paragraphs[0]`),
+  line: text('The seat bolts to the chassis at multiple points through weld nuts, an approach carried over from Mk.6 to reduce the tools and handling needed to remove and reinstall it.', 'caseStudySupplements.seat.sections[2].items[4].value'),
+  phoneLine: text('The seat bolts to the chassis at multiple points through weld nuts', 'caseStudySupplements.seat.sections[2].items[4].value'),
   leader: null, duration: 10.8, travel: [0, CUT], caption: [0.9, 9.9], hold: 5.0,
   camera: { ...JOIN.mount, path: [{ t: CUT, ...JOIN.folded, ...view(-146, 22) }, { t: 2.2, ...JOIN.mount, ...view(-146, 34) }, { t: 3.6, ...JOIN.screws }, { t: 5.3, ...JOIN.screws, ...view(-162, 46) }, { t: 6.7, ...JOIN.mount, ...view(-150, 34) }, { t: 10.8, ...JOIN.mount, ...view(-152, 34) }] },
   pose: [], lines: [],

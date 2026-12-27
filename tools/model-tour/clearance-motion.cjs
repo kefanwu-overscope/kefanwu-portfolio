@@ -407,6 +407,10 @@ const MADE_NOT_SOLID = new Set(['made-chips', 'made-coil', 'made-arc-glow', 'mad
 // heads and nuts on its flats (the shanks clear the hole walls); that seat is their working contact.
 const FATIGUE_WORK = [...['fatigue-screw-upper', 'fatigue-screw-lower', 'fatigue-nut-upper', 'fatigue-nut-lower'].map((name) => [name, 'mat_steel_part_11']),
   ['fatigue-screw-upper', 'fatigue-nut-upper'], ['fatigue-screw-lower', 'fatigue-nut-lower']].map((pair) => pair.sort().join('|'));
+// The screws beat (--beat shear, steering-goals-20261227) shows the joint whole: the same screws through the pinion's shank as well, whose cross
+// holes are 3.175 mm in the CAD, so an M4 shank meets their edges, as the assembly's own cross screws do at rest. The room test of the
+// fatigue beat checks that the pinion is home whenever a screw reaches it.
+const SHEAR_WORK = ['fatigue-screw-upper', 'fatigue-screw-lower'].map((name) => [name, 'mat_steel_part_20'].sort().join('|'));
 const rotQ = (q, x, y, z, out, o) => { const [qx, qy, qz, qw] = q; const tx = 2 * (qy * z - qz * y), ty = 2 * (qz * x - qx * z), tz = 2 * (qx * y - qy * x);
   out[o] = x + qw * tx + qy * tz - qz * ty; out[o + 1] = y + qw * ty + qz * tx - qx * tz; out[o + 2] = z + qw * tz + qx * ty - qy * tx; };
 // (wow-20261222, --kits) The loaded machines' own joints (a table on its knee, a clamp on its screw, the hose on the torch) and
@@ -531,7 +535,7 @@ async function madeMode() {
   if (!fatigueBeat) throw new Error(`no beat ${ONE || 'fatigue'}`);
   const chapter = timeline.chapters[1], from = FATIGUE || ONE ? fatigueBeat.start : timeline.beats[chapter.first].start, to = FATIGUE || ONE ? fatigueBeat.end : timeline.duration;
   const sweptBeats = FATIGUE || ONE ? [fatigueBeat] : timeline.beats.slice(chapter.first);
-  const WORK = FATIGUE ? FATIGUE_WORK : ONE ? [...MADE_WORK, ...FATIGUE_WORK] : MADE_WORK;
+  const WORK = FATIGUE ? FATIGUE_WORK : ONE ? [...MADE_WORK, ...FATIGUE_WORK, ...(ONE === 'shear' ? SHEAR_WORK : [])] : MADE_WORK;
   // (machining-20261216: the pose takes the tour's time, for the turning cutter and drill and the dabbing rod)
   const channelsAt = (t) => Object.fromEntries(STEERING_RIG.channels.map((name) => [name, engine.channelAt(timeline, t, name)]));
   const poseAt = (t) => STEERING_RIG.pose(state, { wheel: engine.wheelAt(timeline, t), channels: channelsAt(t), t, channelsAt, ...(kits ? { assets: kits.live } : {}) });

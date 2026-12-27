@@ -104,7 +104,7 @@ const GOAL = {
 
 const SERVO = {
   id: 'servo', eyebrow: 'Decision',
-  title: text('Servo pan/tilt', `${WORD}chapters[0].paragraphs[0]`),
+  title: text('Servo pan/tilt', 'caseStudySupplements.scanner.sections[2].items[1].value'),
   line: text('Replaced a less accurate servo pan/tilt concept with a gantry for repeatable scan coordinates.', 'projectData.scanner.highlights[4]'),
   leader: null, duration: 8, travel: [0, CUT], caption: [0.9, 6.9], hold: 3.0,
   camera: { ...JOIN.drive,
@@ -144,7 +144,7 @@ const axisMark = (name, from, to, side, at) => ({ kind: 'mark', type: 'path', po
 const HOMING = {
   id: 'homing', eyebrow: 'Homing',
   title: text('Repeatable scan coordinates', `${WORD}engineering.checks[1][0]`),
-  line: text('At start-up, Y homes to its limit switch first, then X, which sets the scan origin.', `${WORD}chapters[2].paragraphs[0]`),
+  line: text('At start-up, Y homes to its limit switch first, then X, which sets the scan origin.', 'caseStudySupplements.scanner.sections[1].items[2].value'),
   leader: null, duration: 7.5, travel: [0, CUT], caption: [0.7, 6.8], hold: 6.0,
   camera: { ...JOIN.stop,
     path: [{ t: CUT, ...JOIN.homing }, { t: 2.6, ...JOIN.stop, ...view(-25, 16) }, { t: 5.0, ...JOIN.stop, ...view(-20, 17) }, { t: 7.5, ...JOIN.stop }] },
@@ -166,7 +166,7 @@ const STANDS = [[0, 0], [0.5, 0], [1.2, 1], [10.8, 1], [11.4, 0]];
 const CALIBRATION = {
   id: 'calibration', eyebrow: 'Calibration',
   title: text('Distance calibration and working range', `${WORD}chapters[1].title`),
-  line: text('Calibration reduced percentage error across the measured range, most of all below 30 cm, and after calibration the error was below 3% beyond 30 cm.', `${WORD}chapters[1].paragraphs[0]`),
+  line: text('Calibration reduced percentage error across the measured range, most of all below 30 cm, and after calibration the error was below 3% beyond 30 cm.', 'caseStudySupplements.scanner.sections[2].items[2].value'),
   phoneLine: text('Below roughly 3% distance error in the stable range beyond about 30 cm.', `${WORD}engineering.checks[0][2]`),
   evidence: text('Measured calibration', `${WORD}engineering.checks[0][3]`),
   leader: null, duration: 11.5, travel: [0, CUT], fade: [0.7, 1.5], caption: [1.1, 10.9], hold: 10.2, // (the machine has just come back whole: it stands for a second before it goes pale)
@@ -194,7 +194,7 @@ const RASTER_BEAT = {
 const RECONSTRUCTION = {
   id: 'reconstruction', eyebrow: 'Result data',
   title: text('Measured samples and reconstruction', `${WORD}chapters[3].title`),
-  line: text('The scan reconstructs the test object’s outline; the interpolated 300 × 300 grid does not increase the number of measurements.', `${WORD}engineering.checks[2][2]`),
+  line: text('The scan reconstructs the test object’s outline; the interpolated 300 × 300 grid does not increase the number of measurements.', 'caseStudySupplements.scanner.sections[2].items[5].value'),
   phoneLine: text('The scan reconstructs the test object’s outline.', `${WORD}engineering.checks[2][2]`),
   evidence: text('Processed measurement', `${WORD}engineering.checks[2][3]`),
   leader: null, duration: 8, travel: [0, CUT], caption: [0.8, 7.2], hold: 5.0,
@@ -241,9 +241,9 @@ const rodLine = (y, more) => ({ kind: 'mark', type: 'path', on: 'cross_rod_low',
 const rodGap = (x) => ({ from: cad([x, RODS.low, RODS.z]), to: cad([x, skew(x), RODS.z]) });
 const TOLERANCE = {
   id: 'tolerance', eyebrow: 'Tolerance',
-  title: text('X axis ran unevenly near both ends of travel', `${WORD}engineering.iteration`),
-  line: text('The team traced it to the two horizontal M8 guide rods being slightly out of parallel because of 3D-printing tolerances.', `${WORD}engineering.iteration`),
-  phoneLine: text('Guide rods being slightly out of parallel because of 3D-printing tolerances.', `${WORD}engineering.iteration`),
+  title: text('X axis ran unevenly near both ends of travel', 'caseStudySupplements.scanner.sections[2].items[6].value'),
+  line: text('The team traced it to the two horizontal M8 guide rods being slightly out of parallel because of 3D-printing tolerances.', 'caseStudySupplements.scanner.sections[2].items[6].value'),
+  phoneLine: text('Guide rods being slightly out of parallel because of 3D-printing tolerances.', 'caseStudySupplements.scanner.sections[2].items[6].value'),
   leader: null, duration: 6.8, travel: [0, CUT], caption: [0.9, 6.3], hold: 3.6,
   camera: { ...view(1, 9), aim: cad([244, 222, 146]), span: mm(430, 190), margin: 1, lens: 14, phoneSpan: mm(400, 200),
     path: [

@@ -83,7 +83,7 @@
   // pinned scroll story (a QA switch). Every other project keeps it.
   const TOUR_PROJECTS = {
     // Two chapters (2026-12-15): Design, eight steps (twelve until machining-20261216, which drops goal, requirements, phasing and build); Fabrication, five (named How it was made until the navigator release).
-    steering: { id: 'steering-20261203', steps: 13, chapters: [['Design', 8], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
+    steering: { id: 'steering-20261203', steps: 15, chapters: [['Design', 10], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
     // Two chapters (2026-12-24): Design, nine steps; Fabrication, five.
     vineRobot: { id: 'vineRobot-20261223', module: '20261223', steps: 14, chapters: [['Design', 9], ['Fabrication', 5]], subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 }, solid: true },
     // Two chapters: Design (eight steps) and Fabrication (four).

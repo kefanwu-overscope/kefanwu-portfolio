@@ -11,7 +11,7 @@ The FTC robot's tour, mechanism assumptions and autonomous run (20270102) are in
 
 All of it is the agents' work and choice (the owner asked for a stunning steering animation, gave a free hand and kept the
 white background). The words, the numbers, the FEA fields, their colours and legends, and the ripple plots are the released
-ones. Fabrication's five beats are documented in their own sections. The tour runs 118.3 s: Design 50.2 s (seven beats),
+ones. Fabrication's five beats are documented in their own sections. The tour ran 118.3 s: Design 50.2 s (seven beats; since 2026-12-27 126.3 s, Design 58.2 s and nine beats, next section),
 then the five making beats (58.45 s) and the validation beat (9.65 s), which moved from the end of Design to the end of the tour.
 One rule for every hand-over (2026-12-22): what is finished leaves by a side of the stage, not up under the page's headline,
 and the next thing is on its way in before the stage is empty (or within a tenth of a second). (The two finished shafts over the
@@ -54,6 +54,37 @@ lathes do go out by the top, at the right, as the view goes down to the machine,
   seated at frame 0 nor a working one (screws in their holes, nuts on their screws, the mount's beads). It also lists seated
   pairs that cross in clearly more places on the way than seated (the pinion in the shaft's end as the wheel turns, as before).
 - Tests: `tools/room-tests/model-tour-choreography.test.mjs`.
+
+### The two goals: free play and the sheared screws (2026-12-27, `steering-goals-20261227`)
+
+The owner asked for both. Two Design beats more, 13.35 s together; the tour is 126.3 s (was 118.3) and Design 58.2 s in nine beats (was 50.2 in
+seven). The other Design beats gave 5.35 s back: result 8.1 s (was 10; the wheel's turn at its end moved to the free-play beat), bends 5.75 (5.9),
+ripple 5.4 (6.4), displacement 5.65 (5.8), stress 5.4 (5.6), fatigue 7.25 (8.45; its screws are already in from the beat before), final hardware
+7.3 (8.05). Their words, numbers and fields are unchanged; every caption still has at least 4.3 s and 0.18 s a word.
+
+**Free play** (`freeplay`, second beat, 6.95 s). From behind the wheel it rocks through 5 degrees, 10, 2 and 1 while the rack stands still; a dial
+over the wheel has a mark each degree. For the last two the view closes in on the wheel's top, where 1 degree can be read. Then the wheel turns on
+and the rack goes with it. The channel `play` (degrees each way) is how much of the wheel's turn the rig's rack does not follow; it is 0 in every
+other beat.
+
+- Owner's facts: the goal was within 2 degrees; Mk.7 had 5 when new and 10 after some driving; Mk.8 measures about 1.
+- The angles are at their true size. They are drawn as the whole range from end to end; the owner did not say whether they are that or each way.
+- The Mk.8 model stands in for Mk.7 (not modelled); the labels say which car each reading is of.
+- Where in the column the play sits was not said. The wheel and all its shafts rock together and the rack does not: the difference is inside the
+  rack's housing, out of sight. That is a way to show it, not a finding.
+- The tempo of the rocking is the tour's. How and where the play was measured was not said, so the page does not say either.
+
+**The sheared screws** (`shear`, before the fatigue beat, 6.4 s). The pinion goes into the lower shaft, the two screws through both; opposed arrows
+are the torque on the two parts, and a blue line at each screw's head side is where the screw passes from one part into the other (the bore, radius
+7.94 mm). Then the screws and the pinion come out, the view goes to a flat, outlined, and the screws seat on the flats again.
+
+- Owner's facts: on Mk.7 the two screws in the lower steering shaft sheared; Mk.8 has M4 screws and flats for them on the lower shaft.
+- The joint shown is Mk.8's throughout. No broken screw is drawn and nothing slips: the Mk.7 screws' size and shape, the number of drives and the
+  load at the failure were not said. The arrows have no value.
+- The flats are the CAD's own (part 11: four, 9.995 mm from the axis, 26.9 mm long) and were in the published and the fine mesh already. No mesh,
+  picture or other asset was added.
+- The screws are the fatigue beat's drawn ones (not in the CAD). Through the pinion they meet the edges of its 3.175 mm cross holes, as the
+  assembly's own cross screws do; `clearance-motion.cjs --beat shear` allows that one pair.
 
 ### The bearings and the cross screws (2026-12-23, `steering-assembly-20261223`)
 

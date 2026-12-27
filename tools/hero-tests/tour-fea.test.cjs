@@ -178,12 +178,12 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
         assert.ok(!item(name) && await page.evaluate((n) => window.__caseTourRender.partVisible(n), name), `${name} on the way off, whole: ${JSON.stringify(item(name))}`);
       }
       assert.ok(["mat_steel_part_19", "mat_printed_part_2"].every((name) => item(name)?.hidden), "the rack is off already");
-      // (2026-12-15, the fatigue beat: the field fades at the stress beat's end (5.25 to 5.55 s) but the parts stay off through
-      // the fatigue beat; at its end the shaft comes back from its 0.3 ghost, 7.55 to 8.05 s, and the hardware beat slides the rest on.)
-      await seekTime(page, "stress", 5.4);
+      // (2026-12-15, the fatigue beat: the field fades at the stress beat's end (5.1 to 5.35 s) but the parts stay off through
+      // the fatigue beat; at its end the shaft comes back from its 0.3 ghost, 6.55 to 7.05 s, and the hardware beat slides the rest on.)
+      await seekTime(page, "stress", 5.22);
       const fadingField = await page.evaluate(() => window.__caseTourRender.fieldState());
       assert.ok(fadingField.mix > 0 && fadingField.mix < 1 && fadingField.cleared.length >= 18 && fadingField.cleared.every((item) => item.hidden), "the field fades; the parts stay off");
-      await seekTime(page, "fatigue", 7.8);
+      await seekTime(page, "fatigue", 6.8);
       const back = await page.evaluate(() => window.__caseTourRender.fieldState());
       const shaft = back.cleared.find((item) => item.part === "mat_steel_part_11"), rest = back.cleared.filter((item) => item !== shaft);
       assert.ok(shaft && !shaft.hidden && shaft.opacity > 0.3 && shaft.opacity < 1 && rest.length >= 18 && rest.every((item) => item.hidden), `the shaft turns whole again at the fatigue beat's end: ${JSON.stringify(back.cleared.slice(0, 3))}`);

@@ -213,7 +213,7 @@ const EDGES = [[[0, 0, 1], [1, 0, 1]], [[0, 0, 1], [0, 1, 1]], [[0, 0, 1], [0, 0
 const TARGET = {
   id: 'target', eyebrow: 'Goal',
   title: text('A backpack to cool a jacket’s air', D('chapters[0].title')),
-  line: text('The cooling module had to take air from 30 to 20°C within 20 minutes and remove at least 100 W of heat.', D('chapters[0].paragraphs[1]')),
+  line: text('The cooling module had to take air from 30 to 20°C within 20 minutes and remove at least 100 W of heat.', 'caseStudySupplements.jacket.sections[4].items[0].value'),
   leader: null, duration: 6, travel: [0, 0.001], caption: [0.4, 5.65], hold: 3.6,
   camera: { ...view(30, 17), fit: [], aim: at(-15, 25, 73), span: mm(470, 452), lens: 12,
     path: [{ t: 0.001, ...JOIN.target }, { t: 1.5, ...view(29, 17), aim: at(-15, 25, 73), span: mm(476, 456) }, { t: 4.9, ...view(33, 16), aim: at(-15, 25, 73), span: mm(470, 452) }, { t: 6, ...JOIN.heat }] },
@@ -238,7 +238,7 @@ const HEAT = {
   id: 'heat-path', eyebrow: 'Decisions',
   title: text('The hot side sets the design', D('chapters[1].title')),
   line: text('Four Peltier modules move heat from a finned heatsink on the cold side to a machined waterblock on the hot side.', HEAT_LINE),
-  again: { title: text('How a Peltier module works', S(0, 1, 'label')), line: text('Current through pairs of n- and p-type semiconductors takes up heat on one face and gives it off on the other.', HOW) },
+  again: { title: text('How a Peltier module works', S(0, 1, 'label')), line: text('Current through pairs of n- and p-type semiconductors takes up heat on one face and gives it off on the other.', 'caseStudySupplements.jacket.sections[4].items[1].value') },
   leader: null, duration: 12.2, travel: [0, 0.001], caption: [0.5, 5.4], captionAgain: [5.7, 11.4], hold: 4,
   camera: { ...view(-36, 13), lens: 14, fit: [], aim: at(-60, 104, 72), span: mm(232, 196),
     path: [{ t: 0.001, ...JOIN.heat }, { t: 2.0, ...view(-34, 14), aim: at(-60, 104, 72), span: mm(236, 200) }, { t: 4.8, ...view(-40, 13), aim: at(-60, 104, 72), span: mm(229, 195) }, { t: 6.4, ...view(-34, 24), ...ONE }, { t: 10.5, ...view(-27, 25), ...ONE }, { t: 12.2, ...JOIN.paths }] },

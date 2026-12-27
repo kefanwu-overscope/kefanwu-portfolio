@@ -24,7 +24,7 @@ const chapter = timeline.chapters[1], FROM = timeline.beats[chapter.first].start
 const MADE = timeline.beats.slice(chapter.first).filter((beat) => beat.id.startsWith('made-')), FINALE = timeline.beats.at(-1);
 // The making channels (2026-12-15: the rig's sixth, 'fatigue', shows the Design chapter's fatigue beat's screws only in
 // that beat: tools/room-tests/model-tour-fatigue.test.mjs).
-const CHANNELS = STEERING_RIG.channels.filter((name) => name !== 'fatigue');
+const CHANNELS = STEERING_RIG.channels.filter((name) => !['fatigue', 'play'].includes(name)); // (the Design chapter's own: the cross screws, the wheel's free play)
 const MM = 0.006125;
 const channelsAt = (t) => Object.fromEntries(CHANNELS.map((name) => [name, channelAt(timeline, t, name)]));
 const catalog = JSON.parse(await read('assets/studio-motion/index.json'));
@@ -44,7 +44,7 @@ function picture(t) {
 }
 
 test('Five making beats, each a line of the page\'s Fabrication supplement, in the order the parts were made', () => {
-  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['Fabrication', 7, 12, 6]);
+  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['Fabrication', 9, 14, 6]);
   assert.deepEqual(MADE.map((beat) => [beat.id, beat.eyebrow]), [['made-lathe-shaft', 'Lathe'], ['made-mill-shaft', 'Mill'], ['made-lathe-cage', 'Lathe'], ['made-weld-inserts', 'TIG'], ['made-weld-mount', 'TIG']]);
   assert.deepEqual(MADE.map((beat) => +beat.duration.toFixed(9)), [13.5, 12.55, 14.1, 8.8, 9.5]); // (steering-process-20261222: they were 12.9, 12.25, 12.6, 10.2 and 8.1)
   const section = data.window.caseStudySupplements.steering.sections[4];

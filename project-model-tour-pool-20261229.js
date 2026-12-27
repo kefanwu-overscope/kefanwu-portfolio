@@ -76,7 +76,7 @@ const DRIVE = {
   overlays: [pool(['tension'], [1.5, 1.9], [3.7, 4.0]), pool(['turns'], [4.1, 4.4], [10.5, 10.9])],
 };
 const TUBING = {
-  id: 'tubing', eyebrow: 'Energy', title: text('Tubing', `${LOADING}[3].label`), line: text('Surgical tubing stores energy as a chain-driven rack and pinion pull back the cue.', `${PAGE}chapters[1].paragraphs[0]`),
+  id: 'tubing', eyebrow: 'Energy', title: text('Tubing', `${LOADING}[3].label`), line: text('Surgical tubing stores energy as a chain-driven rack and pinion pull back the cue.', 'caseStudySupplements.pool.sections[2].items[2].value'),
   leader: null, duration: 8.0, travel: [0, CUT], caption: [0.6, 7.6], hold: 5.0,
   camera: { ...JOIN.pull, path: [{ t: CUT, ...JOIN.drive, ...view(-2, 5) }, { t: 1.8, ...JOIN.pull }, { t: 8.0, ...JOIN.pull, ...view(-12, 11) }] },
   pose: [], lines: [], clear: [grain(LAUNCHER.filter((name) => !DRIVING.includes(name) && !COVERS.includes(name) && name !== 'trigger'), null, [0.3, 0.9]), grain(['trigger'], null, [0.3, 0.9])],
@@ -96,8 +96,8 @@ const HOOKED = {
 };
 const ONE = shot({ t: 3.0, from: HALF, back: 3.9, home: 4.6 }), OPEN_CLEAR = (out, back) => grain([...COVERS, ...NEAR, 'side', 'switch', 'rocker'], out, back);
 const SHOTS = {
-  id: 'shots', eyebrow: 'Shot strength', title: text('Tubing storage and trigger position', `${PAGE}chapters[1].title`), line: text('The trigger latch holds the cue and can be released at any point along the loading track, so the release position sets the shot.', `${PAGE}chapters[1].paragraphs[0]`),
-  phoneLine: text('The trigger latch holds the cue and can be released at any point along the loading track', `${PAGE}chapters[1].paragraphs[0]`),
+  id: 'shots', eyebrow: 'Shot strength', title: text('Tubing storage and trigger position', `${PAGE}chapters[1].title`), line: text('The trigger latch holds the cue and can be released at any point along the loading track, so the release position sets the shot.', 'caseStudySupplements.pool.sections[2].items[2].value'),
+  phoneLine: text('The trigger latch holds the cue and can be released at any point along the loading track', 'caseStudySupplements.pool.sections[2].items[2].value'),
   leader: null, duration: 9.6, travel: [0, CUT], caption: [1.6, 9.1], hold: 7.0,
   camera: { ...JOIN.shots, path: [{ t: CUT, ...JOIN.hook }, { t: 1.7, ...JOIN.shots, stop: true }, { t: 9.6, ...JOIN.shots }] },
   pose: [], lines: [], clear: [OPEN_CLEAR(null, [0.4, 0.9]), grain(['ball'], [4.6, 4.85], [4.95, 5.2])],

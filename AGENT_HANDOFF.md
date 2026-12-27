@@ -2,6 +2,18 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The copy below the animation reads as a short design review · 2026-12-27
+
+Commit: this release. Parent `f1c33eaa`, label `copy-20270109`. Owner's request and approval (audit and sample in `releases/copy-review-20261227/`).
+
+- **Pages.** steering, brakeSim and seat rewritten; vineRobot, jacket, scanner, javelin, materialTest, aura, lineFollower, pool and education cut down. carbonSeat, telecaster and ftc unchanged. Same sections and pictures, no layout code.
+- **Order.** Brief (goal, limits), requirements, decisions, build, validation, results, then one lesson and one next step. Each fact once in the chapters and once in the table.
+- **Record.** Every sentence that left a page stands word for word in a new last section, "Design review notes", of `case-study-supplements.js`. `detailParagraphs` unchanged.
+- **Tours.** Existing captions unchanged; the source paths of those that quoted a changed sentence point to the record.
+- **New facts, owner's words.** Steering free play: goal within 2°, about 1° measured; Mk.7 had 5° when new and 10° after some driving. The two lower-shaft screws sheared on Mk.7; Mk.8 uses M4 screws on flats. How and where the free play was measured, and the Mk.7 screw size, are not known: do not write them. 5052-H32 was chosen because it is easy to bend. The 45 vine runs were made to validate the group's deformation model; whether it passed was not said.
+- **Steering tour.** Two new Design beats, `freeplay` (the wheel's play against a still rack, rig channel `play`) and `shear` (the lower shaft joint and its M4 screws on the CAD's flats); 126.3 s in 15 beats, was 118.3 s in 13. No assets were added. The degrees are drawn as the total range and the play is shown between the shafts and the rack, neither of which the owner said; the Mk.8 model stands in for Mk.7. See `tools/model-tour/README.md`, "The two goals".
+- **Tests.** `approved-edits-20270109-copy.json` lists every change with the published value it replaces; earlier approved wording is held against the copy published before this change.
+
 ## One worst-case fatigue life for the brake rotor · 2026-12-27
 
 Commit: this release. Parent `d299988a`, label `rotor-v3-20270108`. Owner's request. It supersedes the wording and the fatigue maps of the entry below.

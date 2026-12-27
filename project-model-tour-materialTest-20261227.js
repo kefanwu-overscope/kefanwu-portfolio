@@ -67,8 +67,8 @@ const RESULT = {
 };
 const DIRECTIONS = {
   id: 'directions', eyebrow: 'Requirements',
-  title: text('Fabric directionality', `${WORD}engineering.constraints[1]`),
-  line: text('TPU-coated woven fabric required MD, TD, and 45° specimens.', `${WORD}chapters[0].paragraphs[1]`),
+  title: text('Fabric directionality', 'caseStudySupplements.materialTest.sections[4].items[0].value'),
+  line: text('TPU-coated woven fabric required MD, TD, and 45° specimens.', 'caseStudySupplements.materialTest.sections[4].items[1].value'),
   leader: null, duration: 6, travel: [0, CUT], fade: [0, 0.8], caption: [0.9, 5.4], hold: 4.8,
   camera: { ...BENCH, path: [{ t: CUT, ...BENCH }, { t: 6, ...BENCH, ...view(-4, 60) }] },
   pose: [], lines: [], clear: [{ parts: [...MACHINE, 'strip'], out: GONE }],
@@ -87,7 +87,7 @@ const LENGTH = SPECIMENS['MD-1'].gauge;
 const GAUGE = {
   id: 'gauge', eyebrow: 'Method',
   title: text('Tensile procedure and modulus fitting', `${WORD}chapters[1].title`),
-  line: text('Before each tensile test, the initial jaw-to-jaw separation was measured with a digital caliper', `${WORD}chapters[1].paragraphs[1]`),
+  line: text('Before each tensile test, the initial jaw-to-jaw separation was measured with a digital caliper', 'caseStudySupplements.materialTest.sections[4].items[2].value'),
   leader: null, duration: 6.5, travel: [0, CUT], fade: [0, 0.8], caption: [0.9, 5.8], hold: 4.8,
   camera: { ...GAUGED, path: [{ t: CUT, ...GAUGED, ...view(54, 10) }, { t: 6.5, ...GAUGED, ...view(62, 9) }] },
   pose: [], lines: [],
@@ -106,7 +106,7 @@ const MD = {
 const THREE = {
   id: 'three', eyebrow: 'Result',
   title: text('Directional stiffness and fit limits', `${WORD}chapters[2].title`),
-  line: text('Fabric stiffness measured 76.30 MPa in MD, 69.89 MPa in TD, and 41.78 MPa at 45°, supporting an orthotropic description.', `${WORD}chapters[2].paragraphs[0]`),
+  line: text('Fabric stiffness measured 76.30 MPa in MD, 69.89 MPa in TD, and 41.78 MPa at 45°, supporting an orthotropic description.', 'caseStudySupplements.materialTest.sections[4].items[3].value'),
   leader: null, duration: 10, travel: [0, CUT], caption: [0.7, 9.6], hold: 9.3,
   camera: { panel: 'tests', ...PULLED, path: [{ t: CUT, ...PULLED }, { t: 10, ...PULL }] },
   pose: [], lines: [], clear: [alone(), { parts: ['strip'], out: [0.1, 0.5], in: [1.2, 1.6] }, { parts: ['strip'], out: [4.8, 5.2], in: [5.9, 6.3] }],
@@ -151,7 +151,7 @@ const SETUP = {
 const STIFFNESS = {
   id: 'stiffness', eyebrow: 'Result',
   title: text('Bamboo bending stiffness', `${WORD}chapters[3].title`),
-  line: text('Eleven rods tested over a 73.37 mm span gave 81.7 ± 7.7 N/mm stiffness and EI = 0.672 ± 0.063 N·m²', `${WORD}chapters[3].paragraphs[0]`),
+  line: text('Eleven rods tested over a 73.37 mm span gave 81.7 ± 7.7 N/mm stiffness and EI = 0.672 ± 0.063 N·m²', 'caseStudySupplements.materialTest.sections[4].items[4].value'),
   leader: null, duration: 8, travel: [0, 1.3], caption: [0.9, 7.5], hold: 7.2,
   camera: { ...WIDE, ...NEAR, path: [{ t: CUT, ...FIXED }, { t: 1.3, ...NEAR }, { t: 8, ...NEAR }] },
   pose: [], lines: [], clear: [{ parts: [...HELD, 'strip'], out: GONE }, { parts: [...BEHIND, ...UNDER], out: [0.1, 0.9] }],
@@ -172,7 +172,7 @@ const FAILURE = {
 const INPUTS = {
   id: 'inputs', eyebrow: 'Outcome',
   title: text('Material measurements.', `${WORD}title`),
-  line: text('Separate tensile and bending tests supplied the membrane and bamboo stiffness inputs used directly by the vine cross-section model', `${WORD}chapters[0].paragraphs[0]`),
+  line: text('Separate tensile and bending tests supplied the membrane and bamboo stiffness inputs used directly by the vine cross-section model', 'caseStudySupplements.materialTest.sections[4].items[1].value'),
   leader: null, duration: 7, travel: [0, CUT], fade: [0, 0.8], caption: [0.9, 6.1], hold: 4.0,
   camera: { ...VINE, path: [{ t: CUT, ...VINE }, { t: 4.6, ...VINE, ...view(-20, 17) }] },
   returnHome: [4.7, 6.8],

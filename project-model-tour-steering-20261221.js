@@ -13,6 +13,7 @@
 // are listed in the release records (releases/model-tour-v2-20261203/candidate-record.json and the
 // 2026-12-03 records before it; releases/model-tours-all-20261204/engine/candidate-record.json for the move).
 import { clamp01, wheelAt, beatIndexAt } from './project-model-tour-20261221.js';
+import { toolkit, arcPoints } from './project-model-tour-toolkit-20261223.js';
 // realism-20261217: the machines as a shop shows them (the shaft's lathe so far; its parts, look and occlusion)
 import { shopChuck, shopTurningTool, shopHeadstock, shopBed, shopSaddle, shopTailstock, shopLiveCentre, shopWrap, SHOP_MATERIAL, SHOP_COLOURS, FINISH,
   shopChip, chipBounds, chipPoint, chipLength, chipTintIndex, CHIP_SHADER, CARRIAGE_TOPS, BED,
@@ -2353,7 +2354,9 @@ const CHANNELS = Object.freeze(['lathe', 'mill', 'cage', 'weld', 'mount', 'fatig
   // (its second round: how far what stands away from the cut has gone into the page's white: receding and castingFade below)
   'workOnly', 'latheChange', 'recede',
   // (guides-polish-20261222: how far off its work each of the lathes' tools is: OFF below)
-  'toolOff', 'quillOff', 'barOff']);
+  'toolOff', 'quillOff', 'barOff',
+  // (steering-goals-20261227: the free play, half its range in degrees, that the wheel turns through before the rack moves: FREE_PLAY)
+  'play']);
 // ---- the work leads (steering-process-20261222; agent decisions on the owner's words: show the process, not the machine) ----
 // The machining beats open on a look at the machine and are then about the work: with the channel workOnly at 1 the lathe's headstock, bed,
 // saddle and tailstock are not drawn, only the chuck and its jaws, the live centre, the tools in their holders and post. It changes to 1 at
@@ -3971,6 +3974,8 @@ export const STEERING_RIG = Object.freeze({
   // machining-20261216: and the tour's time, whether it is held still, and the channels at any time (the chips).
   pose(state, { wheel, channels, t = 0, still = false, channelsAt = null }) {
     const pose = rigPose(state.axes, state.bend0, wheel * Math.PI / 180);
+    // (steering-goals-20261227: the rack follows only what the wheel turns past the free play)
+    if (channels?.play > 0) pose.rack = rackUnits((wheel - Math.max(-channels.play, Math.min(channels.play, wheel))) * Math.PI / 180);
     if (channels) {
       Object.assign(pose, { channels, key: madeKey(channels), t, still, channelsAt });
       // (stage 2: the shaft between the U-joints turned under the torch while its seams are laid, insertRollAt)
@@ -4681,9 +4686,9 @@ const ARRIVALS = Object.freeze({
 // whole pieces along the shaft's axis: the rack onto its pinion end, and onto the other end the bearing cage with its bearing, then all
 // that is above the shaft, from the lower joint to the wheel. The cross screws come beside the pinion and go in once it is home.
 const REBUILD = Object.freeze({
-  rack: { parts: [...RACK_END, ...FASTENERS], axis: vScale(AXES.lower, -1), far: 620, at: [0.2, 1.3] },
-  bearing: { parts: ON_SHAFT, axis: AXES.lower, far: 700, at: [0.25, 1.4] },
-  column: { parts: ABOVE_SHAFT, axis: AXES.lower, far: 1000, at: [0.4, 1.85] },
+  rack: { parts: [...RACK_END, ...FASTENERS], axis: vScale(AXES.lower, -1), far: 620, at: [0.1, 1.05] },
+  bearing: { parts: ON_SHAFT, axis: AXES.lower, far: 700, at: [0.2, 1.25] },
+  column: { parts: ABOVE_SHAFT, axis: AXES.lower, far: 1000, at: [0.3, 1.55] },
 });
 const arriving = (list, prefix, value) => Object.fromEntries(Object.entries(list).map(([name, spec]) => [`${prefix}-${name}`, value(spec)]));
 const arrivalGroup = ({ parts, axis, far }) => Object.freeze({ stagger: 0, members: [{ parts, axis, distance: far * MM }] });
@@ -4694,7 +4699,7 @@ const arrivalKeys = ({ at }) => [[0, 0], [0, 1], [at[0], 1], [at[1], 0]];
 const FINE_IN = 0.8;
 function fineAt(t, timeline) {
   const of = (id) => timeline.beats.find((beat) => beat.id === id)?.start ?? Infinity;
-  for (const [from, to] of [[of('result') + 0.7, of('hardware') + 7.9], [of(FINALE) + 0.3, of(FINALE) + 9.35]]) {
+  for (const [from, to] of [[of('result') + 0.7, of('hardware') + 7.15], [of(FINALE) + 0.3, of(FINALE) + 9.35]]) {
     if (t <= from || t >= to) continue;
     const u = Math.min(1, (t - from) / FINE_IN, (to - t) / FINE_IN);
     return Math.round(8 * u * u * (3 - 2 * u)) / 8;
@@ -4710,6 +4715,39 @@ const TOUR_ASSETS = Object.freeze({ base: './assets/model-tour/steering-machines
   sets: Object.freeze([Object.freeze(['chuck', 'lathe', 'tools']), Object.freeze(['mill', 'millWide']), Object.freeze(['weld'])]),
   files: Object.freeze({ ...MACHINING_BASE, ...WELD_KIT.files }),
   parts: Object.freeze([...MACHINING_PARTS(), ...WELD_KIT.parts]) });
+// ---- The two goals (steering-goals-20261227) ----
+// Free play, in the owner's numbers: Mk.7 had 5 degrees when new and 10 after some driving; the goal for Mk.8 was within 2; about 1 is
+// measured. They did not say whether that is the whole range or each way: it is drawn as the whole range. The Mk.8 model stands in for
+// Mk.7, which is not modelled. Where in the column the play sits was not said either: the wheel and its shafts turn and the rack stands still
+// (the difference is inside the rack's housing, out of sight). The angles are drawn at their true size.
+export const FREE_PLAY = Object.freeze({ new: 5, driven: 10, goal: 2, measured: 1 });
+const free = (value, key) => ({ text: value, source: `freeplay:${key}` });
+// The dial, in the plane of the wheel's face toward the driver, round the upper shaft's axis: a mark each degree, longer ones at 0 and 5.
+const DIAL_UP = Object.freeze([0, -0.20791, 0.97815]), DIAL_AT = Object.freeze([0.020633, 1.281242, 2.273585]);
+export const DIAL = Object.freeze({ centre: DIAL_AT, axis: AXES.upper, up: DIAL_UP, arc: 0.93, reach: 6 });
+const dialPoint = (radius, degrees = 0) => { const a = degrees * DEG, side = vCross(DIAL.axis, DIAL_UP); return vAdd(DIAL_AT, vAdd(vScale(DIAL_UP, radius * Math.cos(a)), vScale(side, radius * Math.sin(a)))); };
+const DIAL_COMB = Object.freeze(Array.from({ length: 2 * DIAL.reach + 1 }, (unused, k) => k - DIAL.reach).flatMap((d) => [dialPoint(DIAL.arc, d), dialPoint(DIAL.arc - (d % 5 ? 0.03 : 0.06), d), dialPoint(DIAL.arc, d)]));
+const playRange = (total, label, draw, out, more = {}) => ({ kind: 'mark', type: 'wedge', at: DIAL_AT, from: dialPoint(DIAL.arc + 0.045), axis: DIAL.axis, degrees: [-total / 2, total / 2], label, side: 'above', draw, out, ...more });
+// The lower shaft's joint with the pinion, whose shank is inside it: the two cross screws are cut, if they are, where they pass from the one
+// into the other, at the bore (radius 7.94 mm). Nothing slips and nothing is drawn broken: how the Mk.7 screws looked, and their size, was not
+// said, and the joint shown is Mk.8's. The four flats are the CAD's own (FLAT; the published and the fine mesh have them).
+const JOINT = MADE_FRAMES.shaft, BORE = 7.937;
+const joint = (value, key) => ({ text: value, source: `joint:${key}` });
+// (marked where the two heads' ends of the screws cross it: a line along the shaft, tangent to the bore)
+const SHEAR_PLANES = Object.freeze(FATIGUE_SCREWS.map(({ centre, axis }) => { const at = vAdd(centre, vScale(axis, -BORE * MM)); return { points: [vAdd(at, vScale(JOINT.u, 6 * MM)), vAdd(at, vScale(JOINT.u, -6 * MM))] }; }));
+const seenFrom = (screw, along) => { const [a, b] = FATIGUE_SCREWS.map(({ axis }) => vScale(axis, -1)); return vNorm(vAdd(vAdd(vScale(a, Math.cos(screw * DEG)), vScale(b, Math.sin(screw * DEG))), vScale(JOINT.u, Math.tan(along * DEG)))); };
+const SHEAR_VIEW = seenFrom(45, 24), FLAT_VIEW = seenFrom(24, 16);
+// A torque's arrow round the shaft: over the side toward the eye, its head there (way: 1 or -1).
+const roundJoint = (s, radius, way) => { const eye = Math.atan2(vDot(SHEAR_VIEW, JOINT.e2), vDot(SHEAR_VIEW, JOINT.e1)); return arcPoints(JOINT.point(s), JOINT.point(s, radius, eye - way * 150 * DEG), JOINT.u, way * 200, 60); };
+const boxAlong = (from, to, radius) => [from, to].flatMap((s) => [0, 90, 180, 270].map((a) => JOINT.point(s, radius, a * DEG)));
+// The flat the upper screw's head sits on: its outline, a little off its face, from its lower long edge, near the shaft's end, round to there.
+const FLAT_LOW = 1;
+const FLAT_EDGE = (() => {
+  const { axis } = FATIGUE_SCREWS[0], n = vScale(axis, -1), side = vNorm(vCross(JOINT.u, n)), half = Math.sqrt(FLAT.radius ** 2 - FLAT.distance ** 2);
+  const at = (s, w) => vAdd(JOINT.point(s), vScale(vAdd(vScale(n, FLAT.distance + 0.03), vScale(side, w * half)), MM));
+  return [at(4.5, FLAT_LOW), at(FLAT.length, FLAT_LOW), at(FLAT.length, -FLAT_LOW), at(0.4, -FLAT_LOW), at(0.4, FLAT_LOW), at(4.5, FLAT_LOW)];
+})();
+
 export const STEERING_TOUR = Object.freeze({
   assets: TOUR_ASSETS,
   key: 'steering',
@@ -4720,6 +4758,10 @@ export const STEERING_TOUR = Object.freeze({
   rig: STEERING_RIG,
   explode: Object.freeze({ apart: Object.freeze({ stagger: APART_STAGGER, members: OPENING_APART }), bare: Object.freeze({ stagger: 0, members: BARE }), cross: CROSS,
     'aside-wheel': Object.freeze({ stagger: 0, members: [ASIDE.wheel] }), 'aside-rack': Object.freeze({ stagger: 0, members: [ASIDE.rack] }),
+    // (steering-goals-20261227: the pinion on its own, into the lower shaft and out of it along the shaft)
+    // (out again only a little way, going into the white as it leaves: farther, it would pass behind the words)
+    pinion: Object.freeze({ stagger: 0, members: [{ parts: S(20), axis: vScale(AXES.lower, -1), distance: 260 * MM }] }),
+    'pinion-off': Object.freeze({ stagger: 0, members: [{ parts: S(20), axis: vScale(AXES.lower, -1), distance: 20 * MM }] }),
     ...arriving(REBUILD, 'back', arrivalGroup), ...arriving(ARRIVALS, 'on', arrivalGroup) }),
   geometry: Object.freeze({ bends: bendGeometry, rack: rackGeometry, fea: feaGeometry, size: sizeGeometry, outline: outlineGeometry }),
   // Camera fit extras (camera.extra): the drafting's own points.
@@ -4736,6 +4778,7 @@ export const STEERING_TOUR = Object.freeze({
   screwField: Object.freeze({ url: FATIGUE_FIELD_URL, part: FEA_RESULT.part, fields: ['vonMises'], axial: FATIGUE_SWEEP, lift: 0,
     // wow-20261221: drawn after the see-through shaft, so its colours are the legend's and not seen through grey.
     over: true }),
+  toolkit,
   plots: Object.freeze({ ripple: Object.freeze({ RIPPLE, speedRatio, speedRatioAt, parula, thetas: RIPPLE_THETA_DEG, traceAt: rippleTraceAt }) }),
   fine: FINE, legendPicture: true,
   // (the lower shaft, from the moment the rest has left it to their return)
@@ -4759,47 +4802,75 @@ export const STEERING_TOUR = Object.freeze({
     {
       id: 'result', eyebrow: 'Result',
       title: text('Wheel 3.5 in closer to the driver', 'caseStudyData.steering.summary[1][1]'),
-      line: text('Reduced bearing-cage mass by 0.9 kg relative to Mk.7.', 'caseStudyData.steering.chapters[0].paragraphs[0]'),
+      line: text('Reduced bearing-cage mass by 0.9 kg relative to Mk.7.', 'caseStudySupplements.steering.sections[6].items[2].value'),
       // The plate's upper corner on the caption's side: the leader passes over the column and crosses none of it.
       leader: { phone: 'left', name: 'mat_printed_part_10', point: [-0.645, 1.178, 2.55] },
       // (2026-12-15, T2: every caption on screen at least 4.3 s and 0.18 s a word)
       // wow-20261221: the assembly comes apart and goes together before the words: 3.8 s longer.
-      duration: 10.0, travel: [0.2, 1.4], caption: [5.2, 9.65], hold: 7.4,
-      camera: { early: true, ...orbit(-33, 14), fit: ['wheel_and_upper_shaft', 'middle_shaft_and_yokes', 'lower_shaft_and_yoke', RACK_GROUP], margin: 1.28, lens: 26, drift: { arc: 5, push: 0.02, from: 5.4 },
+      // steering-goals-20261227: 8.1 s, was 10: it opens and closes a fifth faster, and the wheel's turn at its end is the free-play beat's.
+      duration: 8.1, travel: [0.2, 1.3], caption: [3.75, 8.05], hold: 6.0,
+      camera: { early: true, ...orbit(-33, 14), fit: ['wheel_and_upper_shaft', 'middle_shaft_and_yokes', 'lower_shaft_and_yoke', RACK_GROUP], margin: 1.28, lens: 26, drift: { arc: 5, push: 0.02, from: 4.05 },
         path: [
           { t: 0.2, full: true, ...orbit(-57.5, 24.7), margin: 1.08, at: [0], lens: 0 },
-          { t: 1.45, full: true, ...orbit(-51.5, 24.4, 32), margin: 0.98, at: [1.6], lens: 8, phone: { ...orbit(-54, 20), aim: { name: 'mat_printed_part_10', point: [0, 0.95, 2.45] }, at: [1.9], span: 3.0, margin: 1 } },
-          { t: 2.6, full: true, ...orbit(-46, 24, 50), margin: 1.14, at: [2.9], lens: 12, phone: { ...orbit(-51, 17), aim: { name: 'mat_steel_part_12', point: [0.02, -0.14, 1.73] }, span: 3.0, margin: 1 } },
-          { t: 3.35, full: true, ...orbit(-43, 23, 53), margin: 1.12, at: [2.9], lens: 12, phone: { ...orbit(-48, 15), aim: { name: 'mat_steel_part_11', point: [0.0206, -0.85, 0.6] }, span: 3.2, margin: 1 } },
-          { t: 5.7 },
+          { t: 1.25, full: true, ...orbit(-51.5, 24.4, 32), margin: 0.98, at: [1.3], lens: 8, phone: { ...orbit(-54, 20), aim: { name: 'mat_printed_part_10', point: [0, 0.95, 2.45] }, at: [1.55], span: 3.0, margin: 1 } },
+          { t: 2.0, full: true, ...orbit(-46, 24, 50), margin: 1.14, at: [2.15], lens: 12, phone: { ...orbit(-51, 17), aim: { name: 'mat_steel_part_12', point: [0.02, -0.14, 1.73] }, span: 3.0, margin: 1 } },
+          { t: 2.5, full: true, ...orbit(-43, 23, 53), margin: 1.12, at: [2.15], lens: 12, phone: { ...orbit(-48, 15), aim: { name: 'mat_steel_part_11', point: [0.0206, -0.85, 0.6] }, span: 3.2, margin: 1 } },
+          { t: 4.3 },
         ] },
-      light: { softbox: [[0.35, 0], [1.5, 1]], sheen: [[0.3, 1]], roll: [[0.3, 62], [1.3, 62], [9.6, -62]], key: [[0.35, 1], [1.5, 0.5]], fill: [[0.35, 1], [1.5, 0.65]], sky: [[0.35, 1], [1.5, 0.65]] },
-      explode: { apart: [[0.4, 0], [2.5, 1], [3.2, 1], [5.35, 0]], cross: [[0.4, 0], [1.5, 1], [4.3, 1], [5.35, 0]] },
-      // Whole, it works: the wheel turns the joints and the rack, and stays turned for the next beat (there the yokes' ears
-      // stand open to the side view, and no gap shows in the joints).
-      pose: [[8.5, 0], [9.95, -45]], lines: [],
+      light: { softbox: [[0.35, 0], [1.5, 1]], sheen: [[0.3, 1]], roll: [[0.3, 62], [1.3, 62], [8.0, -62]], key: [[0.35, 1], [1.5, 0.5]], fill: [[0.35, 1], [1.5, 0.65]], sky: [[0.35, 1], [1.5, 0.65]] },
+      explode: { apart: [[0.35, 0], [2.0, 1], [2.3, 1], [3.9, 0]], cross: [[0.35, 0], [1.2, 1], [3.1, 1], [3.9, 0]] },
+      pose: [], lines: [],
+    },
+    {
+      // steering-goals-20261227: the main goal, the free play. From the driver's seat the wheel rocks through each range in turn, at its
+      // true size, and the rack below it stands still; then the last degree is taken up and the rack goes with the wheel.
+      id: 'freeplay', eyebrow: 'Goal',
+      title: text('The main goal was steering free play within 2°.', 'caseStudyData.steering.engineering.goal'),
+      phoneTitle: text('Steering free play within 2°', 'caseStudyData.steering.engineering.goal'),
+      line: text('Mk.7 had 5° when new and 10° after some driving.', 'caseStudyData.steering.chapters[0].paragraphs[0]'),
+      leader: null,
+      duration: 6.95, travel: [0, 1.1], caption: [0.7, 6.75], hold: 5.2,
+      // (the whole steering for the two of Mk.7, then close on the wheel's top and the dial, where 1 degree reads, and out again for the turn)
+      camera: { glide: true, ...orbit(82, 18), fit: 'all', points: [dialPoint(1.42)], margin: 1.02, lens: 14,
+        path: [
+          { t: 1.1, hold: 1.9 },
+          { t: 3.6, hold: 1.95, points: [dialPoint(1.08, -21), dialPoint(1.08, 21), dialPoint(0.33)], margin: 1.02 },
+          { t: 6.3 },
+        ] },
+      light: { softbox: [[0, 1]], sheen: [[0, 1], [1, 0.6]], roll: [[0, -62], [6.8, 62]] },
+      channels: { play: [[0, 0], [1.1, 5], [4.4, 5], [4.6, 0.5], [5.95, 0.5], [6.9, 0]] },
+      pose: [[1.12, 0], [1.3, -2.5], [1.65, 2.5], [2.0, -2.5], [2.4, 5], [2.85, -5], [3.35, 1], [3.7, -1], [4.05, 1], [4.4, -0.5], [4.7, 0.5], [5.0, -0.5], [5.3, 0.5], [5.6, -0.5], [5.85, -0.5], [6.9, -45]],
+      lines: [],
+      overlays: [
+        { kind: 'mark', type: 'path', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [0.7, 1.1], out: [5.7, 6.0] },
+        { kind: 'mark', type: 'path', points: [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [0.8, 1.1], out: [5.7, 6.0] },
+        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [1.2, 1.6], [2.0, 2.2]),
+        playRange(FREE_PLAY.driven, free('Mk.7 after some driving, 10°', 'driven'), [2.2, 2.55], [3.1, 3.3]),
+        playRange(FREE_PLAY.goal, free('Goal, 2°', 'goal'), [3.35, 3.7], [5.7, 6.0]),
+        playRange(FREE_PLAY.measured, free('Measured, about 1°', 'measured'), [4.45, 4.8], [5.7, 6.0], { from: dialPoint(0.72), side: 'right' }),
+      ],
     },
     {
       id: 'bends', eyebrow: 'Decisions',
       title: text('U-joint angles and phasing', 'caseStudyData.steering.chapters[1].title'),
-      line: text('I set both bends to 27.5°, the smallest angle the physical constraints allowed.', 'caseStudyData.steering.chapters[1].paragraphs[0]'),
+      line: text('I set both bends to 27.5°, the smallest angle the physical constraints allowed.', 'caseStudyData.steering.chapters[1].paragraphs[1]'),
       leader: { phone: 'elbow-right', name: 'mat_steel_part_4', point: [0.0206, -0.4388, 1.4757] },
-      duration: 5.9, travel: [0, 1.8], caption: [1.05, 5.52], hold: 4.35,
+      duration: 5.75, travel: [0, 1.8], caption: [0.95, 5.42], hold: 4.35,
       // Side elevation, close on the two joints and their centre lines, which run across the stage (wow-20261221: it showed
       // the whole column, a third of this size); the camera comes round onto the exact elevation as the angles are drawn.
       camera: { glide: true, ...orbit(0, 0, 18), fit: S(9, 6, 3, 10, 12, 7, 4, 5, 8), margin: 1.06, extra: 'bends', drift: { arc: -8 }, phone: { ...orbit(0, 0), margin: 1.08 } },
       // (the strips softer and the room lower than the opening's, so the yokes' lightest faces stay off the page's white)
-      light: { roll: [[0.6, -62], [5.7, 62]], sheen: [[0, 1], [1.6, 0.5]], environment: [[0, 1], [1.6, 0.82]] },
+      light: { roll: [[0.6, -62], [5.6, 62]], sheen: [[0, 1], [1.6, 0.5]], environment: [[0, 1], [1.6, 0.82]] },
       explode: { 'aside-wheel': [[0.1, 0], [1.5, 1]], 'aside-rack': [[0.1, 0], [1.5, 1]] },
       clear: [{ parts: OFF_STAGE, out: [1.5, 1.51] }],
-      pose: [[0, -45], [5.9, -45]],
+      pose: [[0, -45], [5.75, -45]],
       lines: [],
       overlays: [
         // (machining-20261216: out with the angles; they were carried into the phasing beat, which the tour no longer has)
-        { kind: 'centerlines', draw: [1.85, 2.65], out: [5.45, 5.75] },
-        { kind: 'angle', at: 'joint1', wedge: true, label: text('27.5°', 'caseStudyData.steering.chapters[1].paragraphs[0]'), draw: [2.4, 3.1], out: [5.45, 5.75] },
-        { kind: 'angle', at: 'joint2', wedge: true, label: text('27.5°', 'caseStudyData.steering.chapters[1].paragraphs[0]'), draw: [2.6, 3.3], out: [5.45, 5.75] },
-        { kind: 'angle', at: 'apex', wedge: true, label: text('55°', 'caseStudyData.steering.chapters[1].paragraphs[0]'), draw: [3.2, 3.9], out: [5.45, 5.75] },
+        { kind: 'centerlines', draw: [1.85, 2.65], out: [5.35, 5.65] },
+        { kind: 'angle', at: 'joint1', wedge: true, label: text('27.5°', 'caseStudyData.steering.chapters[1].paragraphs[1]'), draw: [2.4, 3.1], out: [5.35, 5.65] },
+        { kind: 'angle', at: 'joint2', wedge: true, label: text('27.5°', 'caseStudyData.steering.chapters[1].paragraphs[1]'), draw: [2.6, 3.3], out: [5.35, 5.65] },
+        { kind: 'angle', at: 'apex', wedge: true, label: text('55°', 'caseStudySupplements.steering.sections[6].items[3].value'), draw: [3.2, 3.9], out: [5.35, 5.65] },
       ],
     },
     {
@@ -4814,16 +4885,16 @@ export const STEERING_TOUR = Object.freeze({
       line: text('The 3° misalignment / 3° phasing case reaches a 1.032 maximum speed ratio.', 'caseStudyData.steering.engineering.checks[1][2]'),
       evidence: text('Calculated', 'caseStudyData.steering.engineering.checks[1][3]'),
       leader: null,
-      duration: 6.4, travel: [0, 1.7], caption: [0.95, 5.8], hold: 4.15,
+      duration: 5.4, travel: [0, 1.6], caption: [0.8, 5.1], hold: 3.55,
       // A three-quarter view (the removed goal beat's), where the wheel's turn reads (the side elevation shows the plate edge-on).
       camera: { glide: true, dir: [0.80, -0.44, 0.36], fit: [...ABOVE_SHAFT, ...S(11)], margin: 1.04, panel: 'ripple', lens: 20, drift: { arc: -9 } },
-      explode: { 'aside-wheel': [[0, 1], [1.25, 0]], 'aside-rack': [[0, 1], [1.25, 0]], bare: [[6.4, 0]], cross: [[5.72, 0], [6.4, 1]] },
+      explode: { 'aside-wheel': [[0, 1], [1.25, 0]], 'aside-rack': [[0, 1], [1.25, 0]], bare: [[5.4, 0]], cross: [[4.85, 0], [5.4, 1]] },
       clear: [{ parts: OFF_STAGE, out: [-1, 0] }],
-      light: { roll: [[0.8, 62], [5.3, -50]], environment: [[5.5, 0.82], [6.4, 1]], softbox: [[5.5, 1], [6.4, 0]], key: [[5.5, 0.5], [6.4, 1]], fill: [[5.5, 0.65], [6.4, 1]], sky: [[5.5, 0.65], [6.4, 1]] },
-      pose: [[0, -45], [1.8, -45], [4.0, 45], [4.3, 45], [5.7, 0]],
+      light: { roll: [[0.8, 62], [4.6, -50]], environment: [[4.6, 0.82], [5.4, 1]], softbox: [[4.6, 1], [5.4, 0]], key: [[4.6, 0.5], [5.4, 1]], fill: [[4.6, 0.65], [5.4, 1]], sky: [[4.6, 0.65], [5.4, 1]] },
+      pose: [[0, -45], [1.65, -45], [3.45, 45], [3.65, 45], [4.83, 0]],
       lines: [],
       overlays: [
-        { kind: 'ripple', draw: [0.9, 1.8], out: [5.85, 6.25],
+        { kind: 'ripple', draw: [0.85, 1.65], out: [5.0, 5.35],
           labels: {
             surfaceTitle: plot('Ripple (peak-to-peak), γ = 3°', 'surfaceTitle'),
             beta1: plot('β_1 (deg)', 'beta1'), beta2: plot('β_2 (deg)', 'beta2'),
@@ -4846,7 +4917,7 @@ export const STEERING_TOUR = Object.freeze({
       // Under a narrow stage it comes in from the right, to the same rim's right side: the legend stands at the upper left
       // there, and on a short phone the end is level with its bar (2026-12-22).
       leader: { phone: 'right', name: 'mat_steel_part_11', point: rimPoint(24), phonePoint: rimPoint(156) },
-      duration: 5.8, travel: [0, 1.5], caption: [0.9, 5.62], hold: 4.0,
+      duration: 5.65, travel: [0, 1.5], caption: [0.8, 5.52], hold: 4.0,
       // (navigator-20261215: framed on the analysed shaft and its drafting only, not on the lower yoke and the two
       // housings it framed before; the yoke leaves in this beat, so the shaft sat low and small under an empty band)
       camera: { glide: true, dir: [1, -0.25, 0.2], up: SHAFT_LEAN, fit: ['mat_steel_part_11'], margin: 1.22, extra: 'fea', phone: { up: [0, 0, 1] } },
@@ -4858,7 +4929,7 @@ export const STEERING_TOUR = Object.freeze({
       overlays: [
         { kind: 'torque', label: fea('100 N·m', 'torque'), draw: [1.65, 2.4], out: null },
         { kind: 'fixture', label: fea('Fixed', 'fixture'), phoneSide: -1, draw: [1.75, 2.5], out: null },
-        { kind: 'legend', label: fea('Displacement (mm)', 'legend'), ticks: [fea('0', 'legendMin'), fea('0.0842', 'legendMax')], draw: [2.45, 3.0], out: [5.45, 5.75] },
+        { kind: 'legend', label: fea('Displacement (mm)', 'legend'), ticks: [fea('0', 'legendMin'), fea('0.0842', 'legendMax')], draw: [2.45, 3.0], out: [5.35, 5.6] },
       ],
     },
     {
@@ -4873,16 +4944,42 @@ export const STEERING_TOUR = Object.freeze({
       evidence: fea('FEA', 'kind'),
       // The hottest node on the camera's side: the edge of the upper fixed cross hole.
       leader: { phone: 'elbow-right', name: 'mat_steel_part_11', point: [0.08126, -0.93205, 0.44605] },
-      duration: 5.6, travel: null, caption: [0.2, 5.25], hold: 3.3,
+      duration: 5.4, travel: null, caption: [0.15, 5.2], hold: 3.3,
       camera: { same: true },
       pose: [],
       lines: [],
       clear: [{ except: [FEA_RESULT.part], out: [-1, 0] }],
-      field: { part: FEA_RESULT.part, stress: [0.0, 1.0], out: [5.25, 5.55] },
+      field: { part: FEA_RESULT.part, stress: [0.0, 1.0], out: [5.1, 5.35] },
       overlays: [
-        { kind: 'torque', label: fea('100 N·m', 'torque'), draw: null, out: [5.25, 5.55] },
-        { kind: 'fixture', label: fea('Fixed', 'fixture'), phoneSide: -1, draw: null, out: [5.25, 5.55] },
-        { kind: 'legend', label: fea('Von Mises stress (MPa)', 'stressLegend'), ticks: [fea('0', 'legendMin'), fea('272', 'stressLegendMax')], draw: [0.2, 0.75], out: [5.25, 5.55] },
+        { kind: 'torque', label: fea('100 N·m', 'torque'), draw: null, out: [5.1, 5.35] },
+        { kind: 'fixture', label: fea('Fixed', 'fixture'), phoneSide: -1, draw: null, out: [5.1, 5.35] },
+        { kind: 'legend', label: fea('Von Mises stress (MPa)', 'stressLegend'), ticks: [fea('0', 'legendMin'), fea('272', 'stressLegendMax')], draw: [0.2, 0.75], out: [5.1, 5.35] },
+      ],
+    },
+    {
+      // steering-goals-20261227: the second goal, the two cross screws. The pinion's shank comes into the shaft and the screws go in through
+      // both; the torque in the one and against it in the other loads the screws across where they pass from the one into the other. Then it
+      // comes apart: the flat the upper screw's head sits on is seen by itself, and both screws go back onto their flats.
+      id: 'shear', eyebrow: 'Screws',
+      title: text('On Mk.7 the two screws in the lower steering shaft sheared.', 'caseStudyData.steering.chapters[0].paragraphs[0]'),
+      line: text('Mk.8 uses M4 screws seated on flats machined into the lower shaft.', 'caseStudyData.steering.chapters[2].paragraphs[1]'),
+      phoneLine: text('Mk.8 uses M4 screws seated on flats', 'caseStudyData.steering.chapters[2].paragraphs[1]'), // (a phone's words are three lines at most)
+      leader: null,
+      duration: 6.4, travel: [0, 1.0], caption: [0.7, 6.25], hold: 2.4,
+      camera: { glide: true, dir: FLAT_VIEW, up: lean(FLAT_VIEW, 6), fit: [], points: boxAlong(-2, 40, 13), margin: 1.05, phone: { up: FATIGUE_VIEW.up },
+        path: [
+          { t: 1.0, hold: 2.45, dir: SHEAR_VIEW, up: lean(SHEAR_VIEW, 6), points: boxAlong(-36, 40, 16), margin: 1.02, phone: { up: FATIGUE_VIEW.up, margin: 1.04 } },
+          { t: 4.2, phone: { up: FATIGUE_VIEW.up } },
+        ] },
+      pose: [], lines: [],
+      clear: [{ except: [FEA_RESULT.part, ...S(20)], out: [-1, 0] }, { parts: [FEA_RESULT.part], out: [0.3, 0.95], floor: 0.3, in: [2.95, 3.4] }, { parts: S(20), out: [3.3, 3.56] }],
+      explode: { pinion: [[0, 1], [0.85, 0]], 'pinion-off': [[3.6, 0], [3.95, 1]] }, // (it fades where it is: sliding away it ran under the words)
+      channels: { fatigue: [[0.85, 0], [1.65, 1], [2.95, 1], [3.6, 0], [4.8, 0], [5.8, 1]] },
+      overlays: [
+        { kind: 'mark', type: 'path', points: roundJoint(33, 16, 1), heads: 'end', hide: true, draw: [1.5, 2.0], out: [2.7, 2.95] },
+        { kind: 'mark', type: 'path', points: roundJoint(-21, 21, -1), heads: 'end', hide: true, draw: [1.5, 2.0], out: [2.7, 2.95] },
+        { kind: 'mark', type: 'path', items: SHEAR_PLANES, tone: 'blue', weight: 1.8, casing: 1, label: joint('Shear plane', 'shearPlane'), labelOn: 1, side: 'left', phone: { labelOn: 0, side: 'right' }, draw: [1.75, 2.15], out: [2.7, 2.95] },
+        { kind: 'mark', type: 'path', points: FLAT_EDGE, tone: 'blue', weight: 1.6, hide: true, lift: 0.01, label: joint('Flat', 'flat'), side: 'above', phone: { side: 'left' }, draw: [4.1, 4.5], out: [6.0, 6.25] },
       ],
     },
     {
@@ -4898,18 +4995,20 @@ export const STEERING_TOUR = Object.freeze({
       phoneLine: estimate('About 5 endurance events for the two M4 class 12.9 cross screws', 1),
       evidence: estimate('Estimate', 4),
       leader: null,
-      duration: 8.45, travel: [0, 1.6], caption: [1.1, 6.95], hold: 5.5,
+      // (steering-goals-20261227: 7.25 s, was 8.45: the screws are in their holes already as it begins)
+      duration: 7.25, travel: [0, 0.8], caption: [0.45, 6.3], hold: 4.3,
       // Narrow stages: the upright shaft runs off the stage's top, so the legend takes a band at its foot ('bottom'),
       // under the shaft's pinion end, and stands clear of the model.
       camera: { glide: true, dir: FATIGUE_VIEW.dir, up: SCREWS_LEVEL, fit: [], points: FATIGUE_VIEW.points, margin: 1.02, legendBand: 'bottom', phone: { up: FATIGUE_VIEW.up, margin: 1.08 } },
       pose: [],
       lines: [],
       // The shaft stays alone, and turns see-through (0.3) as the screws come in.
-      clear: [{ except: [FEA_RESULT.part], out: [-1, 0] }, { parts: [FEA_RESULT.part], out: [0.6, 1.4], floor: 0.3, in: [7.55, 8.05] }],
-      channels: { fatigue: [[0.7, 0], [2.1, 1], [7.15, 1], [8.25, 0]] },
-      screwField: { sweep: [2.1, 3.1], out: [6.85, 7.15] },
+      clear: [{ except: [FEA_RESULT.part], out: [-1, 0] }, { parts: [FEA_RESULT.part], out: [0.05, 0.75], floor: 0.3, in: [6.55, 7.05] }],
+      channels: { fatigue: [[0, 1], [6.3, 1], [7.2, 0]] },
+      explode: { 'pinion-off': [[0, 1], [0, 0]] },
+      screwField: { sweep: [0.85, 1.75], out: [6.0, 6.3] },
       overlays: [
-        { kind: 'legend', key: 'fatigue', label: fatigue('Von Mises stress (MPa)', 'legend'), ticks: [fatigue('0', 'legendMin'), fatigue('1,100+', 'legendMax')], draw: [2.75, 3.35], out: [6.6, 6.9] },
+        { kind: 'legend', key: 'fatigue', label: fatigue('Von Mises stress (MPa)', 'legend'), ticks: [fatigue('0', 'legendMin'), fatigue('1,100+', 'legendMax')], draw: [1.45, 2.0], out: [5.8, 6.1] },
       ],
     },
     {
@@ -4917,21 +5016,22 @@ export const STEERING_TOUR = Object.freeze({
       title: text('NARRco rack', 'projectData.steering.details[4].points[1]'),
       line: text('4.0 in of rack travel per pinion revolution (4.0 in/rev).', 'caseStudySupplements.steering.sections[3].items[2].value'),
       leader: { name: 'mat_steel_part_23', point: [-1.2579, -1.1424, 0.2652] },
-      duration: 8.05, travel: [0, 1.1], caption: [2.2, 7.91], hold: 5.4,
-      camera: { glide: true, ...orbit(-84, -3), fit: 'all', margin: 1.06, extra: 'rack', drift: { arc: -8, from: 2.2 }, phone: { margin: 1.1 },
+      // (steering-goals-20261227: 7.3 s, was 8.05: it closes up sooner)
+      duration: 7.3, travel: [0, 1.0], caption: [1.55, 7.26], hold: 4.8,
+      camera: { glide: true, ...orbit(-84, -3), fit: 'all', margin: 1.06, extra: 'rack', drift: { arc: -8, from: 1.7 }, phone: { margin: 1.1 },
         path: [
-          { t: 1.1, full: true, ...orbit(-18, 8, 60), fit: 'all', at: [3.2], margin: 1.0, phone: { ...orbit(-50, 0), margin: 1.1 } },
-          { t: 2.6 },
+          { t: 1.0, full: true, ...orbit(-18, 8, 60), fit: 'all', at: [2.7], margin: 1.0, phone: { ...orbit(-50, 0), margin: 1.1 } },
+          { t: 2.2 },
         ] },
-      light: { softbox: [[0, 0], [1.2, 1], [6.9, 1], [7.9, 0]], sheen: [[0, 1]], roll: [[0, -60], [0.6, -60], [7.45, 60]], key: [[0, 1], [1.2, 0.5], [6.9, 0.5], [7.9, 1]], fill: [[0, 1], [1.2, 0.65], [6.9, 0.65], [7.9, 1]], sky: [[0, 1], [1.2, 0.65], [6.9, 0.65], [7.9, 1]] },
-      explode: { bare: [[0, 1], [0, 0]], ...arriving(REBUILD, 'back', arrivalKeys), cross: [[0, 1], [1.2, 1], [2.15, 0], [7.4, 0], [8.05, 1]] },
-      pose: [[3.5, 0], [4.6, -45], [6.1, -45], [7.2, 0]],
+      light: { softbox: [[0, 0], [1.2, 1], [6.3, 1], [7.25, 0]], sheen: [[0, 1]], roll: [[0, -60], [0.6, -60], [6.85, 60]], key: [[0, 1], [1.2, 0.5], [6.3, 0.5], [7.25, 1]], fill: [[0, 1], [1.2, 0.65], [6.3, 0.65], [7.25, 1]], sky: [[0, 1], [1.2, 0.65], [6.3, 0.65], [7.25, 1]] },
+      explode: { bare: [[0, 1], [0, 0]], ...arriving(REBUILD, 'back', arrivalKeys), cross: [[0, 1], [0.95, 1], [1.66, 0], [6.65, 0], [7.3, 1]] },
+      pose: [[2.9, 0], [4.0, -45], [5.5, -45], [6.55, 0]],
       lines: [],
       overlays: [
-        { kind: 'dimension', label: text('17.4 in', 'caseStudySupplements.steering.sections[3].items[1].value'), draw: [2.7, 3.6], out: [7.55, 7.9] },
+        { kind: 'dimension', label: text('17.4 in', 'caseStudySupplements.steering.sections[3].items[1].value'), draw: [2.2, 3.0], out: [6.9, 7.2] },
         // Derived from the confirmed rate (0.5 in = 45/360 x 4.0 in): shown only phrased so, and
         // listed for the owner (record.json flags).
-        { kind: 'travel', label: { text: '0.5 in at 45° (4.0 in/rev)', derived: '45/360 x 4.0 in/rev', source: 'caseStudySupplements.steering.sections[3].items[2].value' }, draw: [4.6, 4.95], out: [6.1, 6.4] },
+        { kind: 'travel', label: { text: '0.5 in at 45° (4.0 in/rev)', derived: '45/360 x 4.0 in/rev', source: 'caseStudySupplements.steering.sections[3].items[2].value' }, draw: [4.0, 4.35], out: [5.5, 5.8] },
       ],
     },
     // ---- Fabrication (2026-12-15; named How it was made until the navigator release) ----
@@ -5205,7 +5305,7 @@ export const STEERING_TOUR = Object.freeze({
     },
   ]),
   // Two chapters on one stage: the design story, then how the parts were made.
-  chapters: Object.freeze([Object.freeze({ id: 'design', label: 'Design', from: 0 }), Object.freeze({ id: 'made', label: 'Fabrication', from: 7 })]),
+  chapters: Object.freeze([Object.freeze({ id: 'design', label: 'Design', from: 0 }), Object.freeze({ id: 'made', label: 'Fabrication', from: 9 })]),
 });
 
 

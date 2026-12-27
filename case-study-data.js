@@ -11,22 +11,22 @@ window.caseStudyData = {
     deck: "Improve driver reach without compromising the steering path.",
     description: "A Mk.7-to-Mk.8 redesign connecting cockpit packaging, U-joint kinematics, shaft sizing, and personally fabricated hardware.",
     engineering: {
-      "goal": "Improve steering reach and reduce column mass while keeping a precise, serviceable path from wheel to rack.",
+      "goal": "The main goal was steering free play within 2°. The second was a lower steering shaft whose screws do not shear.",
       "constraints": [
-        "Cockpit template, dashboard space, driver ingress, and chassis clearance; the design goals also called for minimal slop and backlash, a new bearing-cage mount, a column package under 50 mm wide, and better driver ergonomics.",
-        "Joint angles, shaft torsion, bearing stiffness, and available shop processes."
+        "Bring the wheel closer to the driver and cut column mass.",
+        "Clear the dashboard, the chassis, the suspension, and the driver’s legs."
       ],
       "checks": [
         [
-          "Driver reach and mass",
-          "Mk.7-to-Mk.8 geometry and component comparison",
-          "Wheel 3.5 in closer; bearing cages 0.9 kg lighter.",
-          "Built revision"
+          "Steering free play",
+          "Goal: within 2°",
+          "About 1°. Mk.7 had 5° when new.",
+          "Measured"
         ],
         [
           "Smooth torque transmission",
           "U-joint angle and yoke-phasing model",
-          "Matched 27.5° bends cancel ideal speed variation; the 3° misalignment / 3° phasing case reaches a 1.032 maximum speed ratio.",
+          "The 3° misalignment / 3° phasing case reaches a 1.032 maximum speed ratio.",
           "Calculated"
         ],
         [
@@ -40,9 +40,11 @@ window.caseStudyData = {
           "Fabrication, installation, and use",
           "Installed system has run without reported issues.",
           "Observed operation"
-        ]
+        ],
+    ["Lower-shaft screws","Redesigned after the two Mk.7 screws sheared","M4 screws on machined flats.","Built revision"],
+    ["Driver reach and mass","Mk.7-to-Mk.8 geometry and component comparison","Wheel 3.5 in closer; bearing cages 0.9 kg lighter.","Built revision"]
       ],
-      "iteration": "Mk.7 packaging informed the closer wheel and lighter cages. The column was then refined through successive design reviews, from November 2025 to the 9 February 2026 Delta review: the bearing support began as a weld-on steel cage with two bearings and became the V2 layout, an upper cage plus a lower cage with a single bearing, and the rack joint changed from a press fit with a grade 12.9 M3 bolt to a friction joint checked against the required bolt preload. The model also exposes the remaining sensitivity: joint alignment and phasing matter as much as nominal shaft strength. Next step: measure steering input and output motion with encoders and run a torque–twist test, so the predicted ripple and shaft twist can be checked against measurements."
+      "iteration": "Joint alignment and phasing matter as much as shaft strength. Next step: measure steering input and output with encoders, to check the predicted ripple."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/steering-wide-1800.webp?v=1dc33b0efc43",
@@ -60,8 +62,8 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "0.9 kg less bearing-cage mass than Mk.7. Wheel 3.5 in closer to the driver.",
-        "0.9 kg"
+        "About 1° of measured steering free play, against 5° on Mk.7 when new. Wheel 3.5 in closer to the driver.",
+        "About 1°"
       ],
       [
         "Status",
@@ -72,10 +74,10 @@ window.caseStudyData = {
       {
         "id": "constraint",
         "label": "Requirements",
-        "title": "Driver reach and cockpit clearance",
+        "title": "Free play and sheared screws on Mk.7",
         "paragraphs": [
-          "The Mk.8 revision moved the wheel 3.5 inches closer to the driver and reduced bearing-cage mass by 0.9 kg relative to Mk.7.",
-          "As steering lead in the Cockpit subteam, I wrote the system’s requirements document. It required the column to turn steering-wheel motion into wheel motion, to achieve Ackermann geometry together with the front-knuckle steering arms, to minimize steering force, to mount through brackets welded to the chassis, and to stay clear of the suspension and the driver’s legs. Cockpit-template clearance, dashboard space, ingress, and hardware access then set the shaft path before sizing."
+          "Mk.7 had 5° when new and 10° after some driving. That made the car unpleasant to drive. On Mk.7 the two screws in the lower steering shaft sheared.",
+          "I was steering lead in the Cockpit subteam and wrote the requirements for the new column."
         ],
         "detailParagraphs": [
           "The Mk.8 column had to improve driver reach while preserving the cockpit template, dashboard space, ingress, and access to the hardware. Those interfaces constrained the steering path before shaft sizes were chosen.",
@@ -90,8 +92,8 @@ window.caseStudyData = {
         "label": "Decisions",
         "title": "U-joint angles and phasing",
         "paragraphs": [
-          "In the ideal model of two U-joints in series, speed ripple cancels only when both bend angles are equal (θ₁ = θ₂) and yoke phasing is minimized. I set both bends to 27.5°, the smallest angle the physical constraints allowed. Mk.7 used 30° per joint: 60° between the input and output axes, against 55° on Mk.8.",
-          "The sensitivity case predicts a 1.032 maximum speed ratio with 3° misalignment and 3° phase error, so clearance alone could not determine the layout. The shaft section stayed at Mk.7’s 0.75 in outside diameter and 0.53 in bore, because the bore is set by the NARRco rack and spline-joint interfaces."
+          "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+          "I set both bends to 27.5°, the smallest angle the physical constraints allowed."
         ],
         "detailParagraphs": [
           "A bent U-joint introduces rotational speed variation. I compared shaft angles and yoke phasing, choosing matched bends around 27.5° to cancel that variation in the ideal paired-joint model.",
@@ -104,10 +106,10 @@ window.caseStudyData = {
       {
         "id": "build",
         "label": "Build",
-        "title": "Fabricated column and rack interfaces",
+        "title": "Bearing cages, screws, and fabrication",
         "paragraphs": [
-          "I fabricated every steering part, waterjet-cutting rack mounts, lathe-turning shafts, and TIG-welding the chassis integration. V2 uses an upper cage and a single-bearing lower cage. It retains the sensor mount and tolerance for misalignment and unexpected loads, while reducing mass and lowering the center of mass relative to V1.",
-          "Because the bearing cages are welded to the chassis, the welding plan called for steel-shielded bearings, skip and short stitch welds, and pauses between welds to limit warping. The built assembly uses M4 fasteners and a NARRco rack: 17.4 inches between heim-joint attachment bolts and 4.0 inches of travel per pinion revolution."
+          "A single bearing cage was lighter, but it could add slop. Two cages tolerated imperfection but were heavier. The V2 layout keeps two, with only one bearing in the lower one.",
+          "Mk.8 uses M4 screws seated on flats machined into the lower shaft. I made every steering part: waterjet-cut rack mounts, lathe-turned shafts, and TIG-welded mounts on the chassis."
         ],
         "detailParagraphs": [
           "I waterjet-cut rack mounts, lathe-turned shafts, and TIG-welded the chassis integration. Removing bearing-cage material traded mass against stiffness; critical fasteners and preload-aware retention addressed play at the interfaces.",
@@ -122,8 +124,8 @@ window.caseStudyData = {
         "label": "Validation",
         "title": "Shaft sizing and operation",
         "paragraphs": [
-          "The installed steering system has run without reported issues. Before fabrication, a calculated 50 N·m worst-case torque from tire friction and Ackermann geometry guided hand torsion sizing and FEA.",
-          "Operation supports the installation result; joint ripple and shaft-load predictions remain model outputs, without instrumented verification."
+          "Peak tire friction and Ackermann geometry gave a calculated worst-case torque of 50 N·m. I sized each shaft by hand and checked it in FEA before making it.",
+          "Free play is now within the goal. Mk.8 measures about 1°."
         ],
         "detailParagraphs": [
           "Peak tire friction and Ackermann geometry produced a calculated worst-case torque of 50 N·m. I sized each shaft in torsion by hand and cross-checked it in FEA before fabricating the assembly.",
@@ -134,7 +136,6 @@ window.caseStudyData = {
         "note": "Hand calculations and FEA informed shaft sizing."
       }
     ],
-    recordNote: 'The original notes include wheel-orientation and column-posture figures without specifying both angle references. The overview emphasizes the documented 3.5-inch reach change.',
     next: 'vineRobot'
   },
   vineRobot: {
@@ -144,16 +145,16 @@ window.caseStudyData = {
     deck: "A pressurized rig for testing soft vine robots with interchangeable bodies.",
     description: "A soft-robot pressure vessel revised after deformation and drivetrain failures, then used for a 45-run cross-section study.",
     engineering: {
-      "goal": "Evert interchangeable vine bodies and measure how cross-section, pressure, and contact load change their shape.",
+      "goal": "Our group builds a model that predicts how soft vines of different shapes deform under pressure and load. It needed a test rig and test data to validate it.",
       "constraints": [
-        "34 kPa (5 psi) design pressure, about 3.3× the 1.5 psi (10.3 kPa) maximum working pressure; bodies up to 571 mm circumference; more than 15 daily swaps targeted.",
-        "Limited sheet-metal tooling and budget, visible eversion, and sealing against printed surfaces."
+        "5 psi design pressure, about 3.3× the 1.5 psi maximum working pressure.",
+        "Frequent body swaps, visible eversion, and limited sheet-metal tooling and budget."
       ],
       "checks": [
         [
           "Pressure containment",
           "Initial physical test and subsequent reinforcement FEA",
-          "First vessel held 1.2 psi with substantial deformation. Reinforcement at 500 lbf per face predicts 1.475 mm displacement and 119.5 MPa peak stress; this FEA, not a pressure test, backs the 5 psi design pressure.",
+          "First vessel held 1.2 psi with substantial deformation. Reinforcement at 500 lbf per face predicts 1.475 mm displacement and 119.5 MPa peak stress.",
           "Tested, then simulated"
         ],
         [
@@ -175,7 +176,7 @@ window.caseStudyData = {
           "Completed experiment"
         ]
       ],
-      "iteration": "Observed wall deformation, coupling release, spool-joint failure, and leaks determined the reinforcement work. The reinforced vessel is designed for 5 psi on the strength of FEA; it has not been pressure-tested at 5 psi, and the research runs stay at or below the 1.5 psi maximum working pressure."
+      "iteration": "The first pressure test decided the reinforcement. The 5 psi design pressure rests on FEA; the vessel has not been pressure-tested at 5 psi."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/vineRobot-wide-1800.webp?v=883f0f7423bf",
@@ -206,8 +207,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Interchangeable vine bodies",
         "paragraphs": [
-          "The platform supplied validation data for the team’s CAD and simulation tool, which predicts how a proposed vine cross-section deforms under internal pressure and external load. Uses such as eldercare, where a vine grows beneath a patient to support them, often call for non-circular cross-sections. The platform accepted bodies up to 571 mm circumference, with frequent swaps between three cross-sections.",
-          "A transparent 19 L polypropylene pail provided visible eversion and flat mounting faces within the available tooling and budget. The vessel is designed for 34 kPa (5 psi), about 3.3× the 1.5 psi maximum working pressure; choosing the pail also introduced a stiffness problem exposed by the first pressure test."
+          "I built the rig around a transparent pail. It shows the vine as it everts, gives flat faces for mounting, and fit the budget.",
+          "One fixed outlet takes a different converter for each of the three body shapes."
         ],
         "detailParagraphs": [
           "The lab needed circular, three-partition, and stick-reinforced vine bodies for deformation research. The platform targeted 34 kPa (5 psi), accepted body circumferences up to 571 mm, and needed frequent swaps without hiding eversion faults.",
@@ -222,8 +223,8 @@ window.caseStudyData = {
         "label": "Decisions",
         "title": "Lid, seals, and drive supports",
         "paragraphs": [
-          "A flange-gripping bolted mount replaced the stock lid’s inadequate support, carrying the calculated blow-off load in tension. Because hot glue had failed on the earlier jar prototype, the pail build used bolted joints with TPU gaskets instead of hot glue; the TPU 85A gaskets conform to the printed surfaces.",
-          "A fixed outlet stiffens the cut wall while interchangeable converters change body geometry. Separate spool bearings carry weight and vine tension; a flexible coupling accommodates motor alignment."
+          "Hot glue had failed on the earlier jar prototype, so I used bolted joints with soft TPU gaskets that conform to the printed surfaces.",
+          "The stock lid gave too little support, so a bolted mount grips the pail’s flange."
         ],
         "detailParagraphs": [
           "The stock snap lid could not support the drive hardware or pressure load. A bolted mount grips behind the pail flange, carrying the calculated blow-off load in tension; printed TPU 85A gaskets conform to the FDM surfaces.",
@@ -238,8 +239,8 @@ window.caseStudyData = {
         "label": "Iteration",
         "title": "Pressure failures and reinforcement",
         "paragraphs": [
-          "The pail held 1.2 psi, about 1.7 times the 0.71 psi at which a thin-wall hand calculation predicted wall yield, yet that was only about a quarter of the 5 psi design pressure. It also deformed substantially, the coupling released, the spool connection failed, and leaks appeared.",
-          "That set the reinforcement strategy: external structure carries the pressure load, and the polypropylene wall only seals. I added four 6.35 mm 6061-T6 plates, an aluminum lid, and three C-shaped A36 brackets while retaining viewing cutouts. FEA at 500 lbf per face predicts 1.475 mm displacement and 119.5 MPa peak stress; it does not establish physical 5 psi containment."
+          "The first vessel held 1.2 psi. But the pail deformed, the coupling released, and leaks appeared.",
+          "So I moved the pressure load to an external structure: aluminum plates, an aluminum lid, and three steel brackets. The pail wall now only seals."
         ],
         "detailParagraphs": [
           "The first vessel held 1.2 psi with substantial deformation, compared with a 0.71 psi thin-wall hand estimate. The coupling released, the vine-to-spool connection failed, and leaks appeared: pressure retention alone did not describe the complete system.",
@@ -254,8 +255,8 @@ window.caseStudyData = {
         "label": "Validation",
         "title": "Force measurement and 45-run study",
         "paragraphs": [
-          "The experiment completed 36 loaded conditions and nine unloaded baselines. A scale beneath the vine set transmitted force within ±0.05 kg of target, accounting for friction that made applied weight unreliable.",
-          "Before the main matrix, loaded tests at a constant 7.2 lbf on the square block, at 0.23 to 0.4 psi, showed no mechanical failure or obvious leaks. The scanner struggled where the body meets the floor, so a fabric-wrapped round tube resting on the floor was scanned in the rig as a qualitative check; it gave a reliable result, though not a calibrated accuracy figure. Scans then captured deformation for the prediction model."
+          "The 45-run experiment was made to validate the group’s model: 36 loaded conditions and nine unloaded baselines.",
+          "A scale under the vine measured the force that reached it, because friction made the applied weight unreliable. Scans captured each deformed shape."
         ],
         "detailParagraphs": [
           "I ran 36 loaded conditions plus nine unloaded baselines. A scale directly below the body measured the transmitted force because friction in the guide bearings made applied weight an unreliable proxy; the procedure set load within ±0.05 kg of target.",
@@ -290,7 +291,7 @@ window.caseStudyData = {
         [
           "Propeller suitability",
           "MATLAB screening of 10 candidates for RPM, pitch speed, and tip Mach",
-          "Three propeller types serve low-speed tests, routine operation, and top-speed attempts; screening assumes 8S and 10% slip.",
+          "Three propeller types selected; screening assumes 8S and 10% slip.",
           "Calculated selection"
         ],
         [
@@ -306,7 +307,7 @@ window.caseStudyData = {
           "Open verification"
         ]
       ],
-      "iteration": "The next design gate is controlled flight and fail-safe evidence. Propeller analysis must use the tested battery configuration before calculated pitch speeds can inform a flight-performance claim."
+      "iteration": "The next gate is controlled flight and fail-safe evidence. The propeller analysis must use the tested battery configuration before it can support a speed claim."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/javelin-wide-1800.webp?v=0a01908c1725",
@@ -337,8 +338,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Differential-thrust flight control",
         "paragraphs": [
-          "Four-motor differential thrust replaces flaps, ailerons, rudders, and servos in Javelin’s intended vertical-takeoff and forward-flight sequence. Fewer mechanical control surfaces make motor mixing responsible for attitude control.",
-          "A 26-item requirements matrix guided packaging and system decisions, pairing each listed requirement with the design decision that answers it: stall prevention with an airspeed sensor, anti-spark connection with standardized XT90-S connectors, battery removal with a quick-release body, and regulatory compliance with an integrated Remote ID module. The 300 km/h speed remains a design target, separate from demonstrated flight performance."
+          "Javelin is designed to take off vertically and then fly forward. Four motors control it by differential thrust, with no flaps, ailerons, rudders, or servos.",
+          "I turned the goal into a 26-item requirements matrix and gave each requirement a design decision."
         ],
         "detailParagraphs": [
           "Javelin is designed to take off vertically and transition into forward flight. Removing flaps, ailerons, rudders, and servos reduces mechanical complexity but makes four-motor differential-thrust mixing responsible for attitude control.",
@@ -353,8 +354,8 @@ window.caseStudyData = {
         "label": "Decisions",
         "title": "Airframe geometry and materials",
         "paragraphs": [
-          "The airframe combines a Von Karman ogive nose, swept wing, NACA-0008 stabilizers, and motor fairings to pursue low drag. Its center-of-gravity and center-of-pressure relationship supports the intended stability strategy.",
-          "PPA-CF serves stiff, heat-exposed structure; ASA permits RF transmission; PC-FR serves flame-retardant parts. Carbon tubes reinforce the wing and tail, with a dedicated cutting jig."
+          "For low drag I combined an ogive nose, a swept wing, and motor fairings.",
+          "I matched each printed material to its job: PPA-CF for stiff, heat-exposed structure, ASA where radio signals must pass, and PC-FR for flame-retardant parts. Carbon tubes reinforce the wing and tail."
         ],
         "detailParagraphs": [
           "The low-drag design uses a Von Karman ogive nose, swept wing, thin NACA-0008 stabilizers, and streamlined motor fairings. The center-of-gravity / center-of-pressure relationship is part of the intended stability strategy.",
@@ -369,8 +370,8 @@ window.caseStudyData = {
         "label": "Integration",
         "title": "Powertrain and electronics integration",
         "paragraphs": [
-          "The BOM lists four T-Motor F90 KV1300 motors, four Foxeer Reaper 80A F4 128k ESCs and two CNHL 4S 130C LiPo packs; the matrix answers its ‘reaching high speed’ requirement by connecting the two 4S packs in parallel, which keeps the powertrain at 14.8 V. XT90-S connectors manage inrush, and the BOM designates 10 AWG silicone wire as the high-voltage wire, in line with the matrix decision to run high- and low-voltage cables separately to minimize EMI.",
-          "Three propeller types support testing, routine use, and speed attempts. MATLAB screened 10 candidates using an 8S / 10% slip assumption, a separate configuration from the built power system."
+          "Two battery packs in parallel feed four motors at 14.8 V. High- and low-voltage cables run separately to minimize EMI.",
+          "I screened 10 propellers in MATLAB and chose three types, for testing, routine use, and speed attempts."
         ],
         "detailParagraphs": [
           "Four T-Motor F90 motors use tractor propellers. Parallel 4S packs retain 14.8 V, and XT90-S connectors manage connection inrush. The Matek H743-WING, airspeed sensor, GPS/compass, radio, and FPV system share the airframe with separated high- and low-voltage routes.",
@@ -385,8 +386,8 @@ window.caseStudyData = {
         "label": "Review",
         "title": "Airframe and planned flight tests",
         "paragraphs": [
-          "The airframe and CAD are complete, with electronics integrated. The April 2026 matrix marks 23 of 26 requirements met; cooling ducts, ArduPlane ecosystem control, and a stressed-skin composite wing remained unchecked.",
-          "The motors have been spun on a bench stand, but the aircraft has not flown. Fail-safe behavior, thrust-mixing tuning, and flight testing following regulatory review remain next work. The animation illustrates the intended flight sequence; measured speed is still a separate milestone."
+          "The airframe is complete, with electronics integrated. The motors have been spun on a bench stand, but the aircraft has not flown.",
+          "300 km/h is still a design target."
         ],
         "detailParagraphs": [
           "The April 2026 matrix marks 23 of 26 requirements met, including pitot extension and thermal separation. Cooling ducts, ArduPlane ecosystem control, and a stressed-skin composite wing remained unchecked in that review.",
@@ -409,7 +410,7 @@ window.caseStudyData = {
       "goal": "Reconstruct an object’s geometry by pairing each LiDAR distance reading with a known scanner position.",
       "constraints": [
         "Two-week build using TFmini-S LiDAR, available motors, and an Arduino Nano ESP32.",
-        "Sensor instability below about 30 cm, motor noise, and mechanical coordinate repeatability."
+        "Unstable readings below about 30 cm, motor noise, and repeatable coordinates."
       ],
       "checks": [
         [
@@ -427,11 +428,11 @@ window.caseStudyData = {
         [
           "Usable reconstruction",
           "Coordinate mapping, cubic interpolation, and Gaussian filtering",
-          "The scan reconstructs the test object’s outline; the interpolated 300 × 300 grid does not increase the number of measurements.",
+          "The scan reconstructs the test object’s outline.",
           "Processed measurement"
         ]
       ],
-      "iteration": "The project changed both the motion architecture and the operating range in response to observed errors. The X axis ran unevenly near both ends of travel: the team traced it to the two horizontal M8 guide rods being slightly out of parallel because of 3D-printing tolerances, which raised resistance at the ends, and planned CNC-machined parts or a design with more tolerance. Unmanaged wiring made first-day faults hard to trace; the whole system was rewired over about three hours before debugging, and testing then went smoothly. Building the software in separate blocks, first a script that only read the LiDAR, then one that only moved a single stepper, then combining them step by step, made debugging much easier. A next version would replace the breadboards with a PCB; independent geometry checks would quantify full point-cloud accuracy."
+      "iteration": "The X axis ran unevenly near both ends because 3D-printing tolerances left its guide rods slightly out of parallel. Next version: CNC-machined parts, a PCB, and independent geometry checks."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/scanner-wide-1800.webp?v=ffd3ab3e99cd",
@@ -463,8 +464,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Cartesian scan coordinates",
         "paragraphs": [
-          "The two-week build replaced a servo pan/tilt concept with a Cartesian gantry, giving each distance reading a controlled raster coordinate. On the first test day the servo pan/tilt proved less accurate than expected, with angular error above 10°.",
-          "Angular sweeping also made measured distances inconsistent, which would have needed software compensation, and it was poorly suited to capturing detail at object edges, so the team moved to a gantry that translates the sensor in X and Y for more precise positioning. The gantry traded structural complexity for repeatability; pan/tilt remained an option for wider coverage at lower precision."
+          "Our first scanner turned the sensor on two servos. On the first test day its angular error was above 10°.",
+          "So we replaced it with a gantry that moves the sensor in X and Y. Every distance then has a known position."
         ],
         "detailParagraphs": [
           "The scanner needed a known location for every distance reading. During the two-week build, we replaced a less accurate servo pan/tilt concept with a Cartesian gantry for controlled raster coordinates.",
@@ -479,8 +480,8 @@ window.caseStudyData = {
         "label": "Calibration",
         "title": "Distance calibration and working range",
         "paragraphs": [
-          "A linear correction fitted to 14 ruler-measured distances was validated by a second round of measurements. Calibration reduced percentage error across the measured range, most of all below 30 cm, and after calibration the error was below 3% beyond 30 cm.",
-          "The TFmini-S datasheet indicates accurate distances without external calibration, but bench tests with a cardboard target showed noticeable errors. Readings were inconsistent between 10 and 30 cm, where the calibration plot changes slope, and consistent and accurate beyond 100 cm, so the test object was placed about 30 cm from the scanner, at the near edge of the range treated as stable. The check covers the sensor, not the full reconstruction."
+          "Next we calibrated the sensor against 14 ruler-measured distances and checked it with a second round. After calibration the error was below 3% beyond 30 cm.",
+          "Closer readings were inconsistent, so we placed the object about 30 cm away."
         ],
         "detailParagraphs": [
           "I measured 14 known distances with a ruler and fitted a TFmini-S correction curve in MATLAB. Readings below about 30 cm were less stable, so sensor placement kept the intended scan within the more reliable range.",
@@ -495,8 +496,8 @@ window.caseStudyData = {
         "label": "Integration",
         "title": "Gantry drive and electrical noise",
         "paragraphs": [
-          "At start-up, Y homes to its limit switch first, then X, which sets the scan origin. Two NEMA 17 motors, commanded to the same position by the firmware, drive Y through the dual 235 mm M8 lead screws, guided by two M8 steel rods; a belt drives X, with DRV8825 drivers on the steppers.",
-          "Motor-rail capacitors, a copper-foil wrap around the electronics box, and shielded sensor wiring reduced noise; the LiDAR wiring is also wrapped in aluminum shielding because the cables pass close to the power supply as the gantry moves. The emergency stop cuts motor voltage while retaining controller logic and test state."
+          "Two motors drive Y through lead screws, and a belt drives X. At start-up both axes home to limit switches, which sets the scan origin.",
+          "I designed the circuit. Capacitors, copper foil, and shielded wiring reduce noise, and the emergency stop cuts motor voltage while the controller stays on."
         ],
         "detailParagraphs": [
           "Dual M8 lead screws and guide rods control Y travel; a belt drives X. NEMA 17 motors, DRV8825 drivers, and physical homing switches establish the raster path and its coordinate origin.",
@@ -511,8 +512,8 @@ window.caseStudyData = {
         "label": "Validation",
         "title": "Measured samples and reconstruction",
         "paragraphs": [
-          "The scanner captured 2,206 readings across 140 × 165 mm, pairing each distance with carriage position and demonstrating the complete motion, acquisition, calibration, and reconstruction chain. The test object, about 2.25 in (57 mm) in radius, combines sharp corners with a circular outer boundary, so a single scan exercised both small edge features and curvature.",
-          "Contour plots with light and strong Gaussian filtering were compared on the interpolated 300 × 300 grid; filtering smoothed surface irregularities, which is a presentation choice and adds no measured samples. Sensor calibration alone does not establish full point-cloud accuracy."
+          "The complete scanner captured 2,206 readings across 140 × 165 mm and reconstructed the test object.",
+          "The sensor is calibrated, but the accuracy of the full point cloud has not been independently checked."
         ],
         "detailParagraphs": [
           "The scanner captured 2,206 distance readings across a 140 × 165 mm region. Each reading was paired with carriage position, demonstrating the complete motion, acquisition, calibration, and reconstruction chain.",
@@ -534,9 +535,9 @@ window.caseStudyData = {
     "engineering": {
       "goal": "Reduce rotor mass and rotational inertia while keeping the front rotor at 350–450°C for at least 80% of endurance after warm-up.",
       "constraints": [
-        "Two independent hydraulic circuits, simultaneous wheel lock, chassis clearance and reuse of serviceable Mk.6 hardware.",
-        "Simple rotor geometry, ASTM A48 Class 40 cast iron, Wilwood GP200 calipers and BP28 pads.",
-        "Repeated braking across the endurance cycle, limited convection validation, and a rear rotor that remains colder than desired."
+        "Two independent hydraulic circuits, simultaneous wheel lock, and chassis clearance.",
+        "Simple rotor geometry in ASTM A48 Class 40 cast iron.",
+        "Commercial calipers and pads, and serviceable Mk.6 parts."
       ],
       "checks": [
         [
@@ -553,14 +554,14 @@ window.caseStudyData = {
         ],
         [
           "Cooling-model plausibility",
-          "Reproduce the component and cooling-curve conditions of the cited MIT study",
+          "Comparison with the cited MIT study",
           "Radiation and conduction compared with the reference; convection remained outside the validation.",
           "Reference comparison"
         ],
         [
           "Strength on a normal lap",
-          "FEA of braking heat and pad load on a settled lap, based on test-day results and on the worst case",
-          "Lowest factor of safety. Based on test-day results: 2.95. Based on the worst case: 1.19 (perfect driving, 2,450 N of downforce at 65 mph, the design target).",
+          "FEA of braking heat and pad load on a settled lap",
+          "Lowest factor of safety: 2.95 based on test-day results, 1.19 based on the worst case.",
           "Calculated"
         ],
         [
@@ -570,7 +571,7 @@ window.caseStudyData = {
           "Calculated"
         ]
       ],
-      "iteration": "At the February 2026 review the Mk.8 rotor was still a fallback design: a “sure thing” derived from the Mk.7 rotor (30 holes per revolution) and intended to brake much like Mk.7 while the thermal model remained unvalidated. Further iteration with the thermal model led to the lighter 72-hole rotor in the later design review. V3 followed from strength and fatigue on a normal lap: wider pocket corners lower the peak stress, and 60 holes in three sizes keep it light. Caliper rebuilding and brake-line inspection are still ahead. The cold rear rotor keeps airflow integration open; measured vehicle temperatures would complete the model-to-hardware comparison."
+      "iteration": "The thermal model led to a lighter rotor; strength and fatigue then shaped V3. Next steps: rear-rotor airflow, caliper rebuilding, brake-line inspection, and measured vehicle temperatures."
     },
     "cover": {
       "src": "assets/editorial/brake-dr-20261005/brakeSim-wide-1800.webp?v=8aba11208295",
@@ -602,8 +603,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Rotor thermal requirements",
         "paragraphs": [
-          "Rotor mass and inertia could fall only while meeting a thermal target: 350–450°C for at least 80% of endurance after warm-up. That band supports the BP28 pad’s target friction coefficient of 0.47–0.48.",
-          "Calipers, pads, the master cylinder, brake lines and fittings are commercial parts selected for the car; the design work concentrates on the rotor geometry and the brake temperature model behind it. Manufacturable geometry, two independent hydraulic circuits, simultaneous wheel lock, chassis clearance, and reuse of serviceable Mk.6 parts constrain the redesign."
+          "The 350–450°C band supports the pad’s target friction coefficient of 0.47–0.48. A lighter rotor had to stay in that band.",
+          "My work was the rotor geometry and the brake temperature model behind it."
         ],
         "detailParagraphs": [
           "The design starts with a temperature requirement: keep the front rotor at 350–450°C for at least 80% of endurance after warm-up. That range supports the BP28 pad’s target friction coefficient of 0.47–0.48. Mass and rotational inertia should fall while the geometry stays practical to make.",
@@ -618,8 +619,8 @@ window.caseStudyData = {
         "label": "Thermal model",
         "title": "Thermal model and validation limits",
         "paragraphs": [
-          "The 22-lap simulation tracks braking heat through lumped rotor, pad, hub, and caliper nodes. Michigan 2024 track segments set heat input; convection, radiation, and conduction provide cooling.",
-          "On/off braking excludes trail braking, aerodynamic drag, and regeneration. In spring 2026 the team’s car had no brake-temperature sensor, so the model could not be calibrated against track data; the February 2026 review presented it as unvalidated. The later design review compared only its radiation and conduction behavior with a published MIT FSAE brake study; convection remains outside that validation, and endurance performance is not measured."
+          "The model simulates 22 laps on the Michigan 2024 track. Braking puts heat in; convection, radiation, and conduction take it out.",
+          "I compared radiation and conduction with a published MIT FSAE brake study. Convection is not validated, and endurance temperatures are not measured."
         ],
         "detailParagraphs": [
           "Track segments from Michigan 2024 turn speed changes and braking demand into heat input. Separate lumped rotor, pad, hub and caliper nodes store heat; speed-dependent convection, radiation and conduction to adjacent components remove it. The design-review plot spans 22 simulated laps.",
@@ -635,8 +636,8 @@ window.caseStudyData = {
         "label": "Design result",
         "title": "Rotor mass and predicted temperature",
         "paragraphs": [
-          "V3 has 22% less mass and 21% less inertia than Mk.7. The endurance model predicts 94.2% front-rotor time at 350–450°C after three warm-up laps, above the 80% target.",
-          "The colder rear rotor leaves airflow integration open. V3 is 0.187 in (4.75 mm) thick, and its mass, inertia and thermal prediction are calculated from the CAD outline shown here."
+          "Each version went through the model. Some were dropped because their temperature was wrong, others because they were hard to make.",
+          "V3 has 22% less mass than Mk.7, and its front rotor is predicted to spend 94.2% of the time in the band after three warm-up laps. Wider pocket corners lower the peak stress."
         ],
         "detailParagraphs": [
           "The Mk.8 design moves from 1.39 to 1.07 lb and from 11.55 to 9.35 lb·in² of rotational inertia: reductions of 23% and 19% relative to Mk.7. The review pairs ASTM A48 Class 40 cast iron with Wilwood GP200 calipers and BP28 pads.",
@@ -652,8 +653,8 @@ window.caseStudyData = {
         "label": "Checks & next steps",
         "title": "Strength and worst-case fatigue life",
         "paragraphs": [
-          "One lap is based on test-day results, the other on the worst case, assuming perfect driving conditions and 2,450 N of downforce. That is the design target at 65 mph. Both take the braking heat and the pad load of a settled lap. Worst-case fatigue life: 15 endurance events of 22 km each. Calculated, not measured.",
-          "Rotors are waterjet-cut, then surface-ground. Caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps."
+          "I calculated a normal lap twice: based on test-day results, and based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, the design target at 65 mph.",
+          "The table gives both results and the worst-case fatigue life. They are calculated, not measured."
         ],
         "detailParagraphs": [
           "The structural case uses 14.93 kN pad force from a 2 kN pedal load, 1,517.96 N·m torque and 450°C. The design review reports a 2.455 factor of safety and 0.52 mm maximum deformation.",
@@ -680,7 +681,7 @@ window.caseStudyData = {
         }
       }
     ],
-    "recordNote": "Results are for V3, the current rotor design. Mass and inertia are design comparisons; temperature, strength and fatigue figures are calculated, not measured. Methods and limits are recorded below.",
+    "recordNote": "Results are for V3, the current rotor design. Mass and inertia are design comparisons; temperature, strength and fatigue figures are calculated, not measured.",
     "next": "jacket"
   },
   jacket: {
@@ -698,13 +699,13 @@ window.caseStudyData = {
       "checks": [
         [
           "Cold heatsink temperature",
-          "Infrared thermometer aimed at the heatsink through the outlet, full loop, one reading every 30 seconds.",
+          "Infrared thermometer aimed at the heatsink through the outlet.",
           "23°C at the start, below 7°C from minute 4 to the end at 6.5 minutes.",
           "Measured"
         ],
         [
           "Electrical power, at most 120 W",
-          "Programmable power supply, with the Peltier modules, pump and three fans running.",
+          "Programmable power supply, everything running.",
           "96 W.",
           "Measured"
         ],
@@ -727,7 +728,7 @@ window.caseStudyData = {
           "Target"
         ]
       ],
-      "iteration": "The first test ran before the water loop was connected, and the hot side reached about 125°C. The module could not keep running that way; the second test ran with the loop connected."
+      "iteration": "The first test ran without the water loop, and the hot side reached about 125°C, so the module cannot run without it. Next step: measure the temperature and the flow of the air."
     },
     "cover": {
       "src": "assets/editorial/jacket-20261223/jacket-wide-1800.webp",
@@ -758,8 +759,7 @@ window.caseStudyData = {
         "label": "Goal & requirements",
         "title": "A backpack to cool a jacket’s air",
         "paragraphs": [
-          "jA/Cket is a backpack and a jacket: the backpack is built to blow cooled or heated air into the jacket. Four students built it in a Mechanical Design course, and I led the cooling module.",
-          "The cooling module had to take air from 30 to 20°C within 20 minutes and remove at least 100 W of heat. The limits were 120 W of electrical power, no leakage and a 350 × 350 × 200 mm envelope."
+          "jA/Cket is a backpack built to blow cooled or heated air into a jacket. Four students built it in a Mechanical Design course, and I led the cooling module."
         ],
         "detailParagraphs": [
           "The backpack carries the cooling module, a heating module, one 12 V battery and the controls. Two flexible hoses carry the air to the jacket, one from the cold side and one from the hot side. The resistive heating module is the work of teammates.",
@@ -775,8 +775,8 @@ window.caseStudyData = {
         "label": "Design decisions",
         "title": "The hot side sets the design",
         "paragraphs": [
-          "Four Peltier modules move heat from a finned heatsink on the cold side to a machined waterblock on the hot side. Current through pairs of n- and p-type semiconductors takes up heat on one face and gives it off on the other. The modules add their own electrical power as heat, so the cooling is limited by how well the hot side sheds all of it.",
-          "Water runs through 16 channels in the waterblock, then to a radiator with two 120 mm fans. A third fan blows air along the cold fins to the outlet for the jacket."
+          "Four Peltier modules move heat from a finned heatsink on the cold side to a machined waterblock on the hot side. They add their own electrical power as heat, so the cooling is limited by how well the hot side sheds it.",
+          "So water carries that heat to a radiator with two fans. A third fan blows air along the cold fins to the jacket."
         ],
         "detailParagraphs": [
           "The modules are TEC1-12706 parts, 40 × 40 × 3.6 mm each, set two by two. The waterblock has a base and a cover, each 120 × 120 × 10 mm. The base has 16 channels, 3 mm wide and 6 mm deep, and a groove for the O-ring that seals it to the cover. Twelve M3 screws close the cover, and two G1/4 ports in it carry the water.",
@@ -792,8 +792,8 @@ window.caseStudyData = {
         "label": "Thermal model",
         "title": "A thermal model validated on a PC cooler",
         "paragraphs": [
-          "I had built a thermal model of a PC liquid cooler and validated it on real hardware: one Core Ultra 9 285K at four power settings, drawing 76 to about 265 W. It has two energy balances, one for the heat source and one for the coolant and radiator, solved in MATLAB.",
-          "I tuned the model to match: I adjusted its thermal resistance and set an offset by hand for each run. With the offsets, it ended within 3.2°C of the measured maximum; without them it came out 1.5 to 27°C too hot. It was then used beside energy balances to size the jacket’s water loop. There I assumed a different thermal resistance, so its figures for the jacket are estimates that the validation does not cover. The model describes only how the hot side sheds heat, not the Peltier modules."
+          "To size the water loop, I used a thermal model I had built for a PC liquid cooler and validated on one Core Ultra 9 285K at four power settings.",
+          "With an offset set by hand for each run, it ended within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot. For the jacket I assumed a different thermal resistance, so those figures are estimates."
         ],
         "detailParagraphs": [
           "The model comes from my final project in a thermodynamics course in December 2025, on a 240 mm liquid cooler and a Core Ultra 9 285K. One temperature stands for the processor and one for the coolant and radiator together. Two thermal resistances link them to each other and to the room air. Their total was tuned against the three lower-power runs; the fourth was meant as the prediction, and it was given an offset too.",
@@ -809,8 +809,8 @@ window.caseStudyData = {
         "label": "Build & test",
         "title": "Machined, sealed and tested",
         "paragraphs": [
-          "I machined the waterblock on the waterjet and the CNC mill, assembled the module, filled the loop with water and ran the tests. An infrared thermometer aimed at the cold heatsink read 23°C at the start and below 7°C from minute four until the test ended at 6.5 minutes.",
-          "The module drew 96 W, measured with a programmable power supply, and no leak was seen in any orientation tried. What is left to measure is the temperature and the flow of the air."
+          "I machined the waterblock on the waterjet and the CNC mill, assembled the module, and ran the tests. The cold heatsink started at 23°C and read below 7°C from minute four.",
+          "The module drew a measured 96 W, and no leak was seen."
         ],
         "detailParagraphs": [
           "The cover was cut on the waterjet, and its two ports are threaded for the hose fittings. The base took about two hours on the CNC mill, because the channels are deep. The loop did not leak on its first assembly. What mattered was the O-ring groove, a fill point at the highest position and patience in getting the air out.",
@@ -834,8 +834,7 @@ window.caseStudyData = {
       "goal": "Drive and steer a luggage robot under a 200 lb payload using two compact front modules.",
       "constraints": [
         "Drive and steering chains, shafts, bearings, and mounts must clear one another throughout wheel motion.",
-        "Loaded steering torque, chain engagement, fabrication access, and controller feedback.",
-        "An early team requirement bounded the package: the robot had to fit through a 38-inch-wide campus doorway and move at walking pace."
+        "The robot had to fit through a 38-inch-wide campus doorway and move at walking pace."
       ],
       "checks": [
         [
@@ -859,11 +858,11 @@ window.caseStudyData = {
         [
           "Drive response",
           "MY1016Z motors, 9:16 reduction, and shaft encoders",
-          "Roughly 1 m/s² remains the drivetrain design target; the encoders were intended to supply speed/displacement feedback, but the Raspberry Pi missed pulses at full wheel speed.",
+          "Roughly 1 m/s² remains the design target; the Raspberry Pi missed encoder pulses at full wheel speed.",
           "Intended performance"
         ]
       ],
-      "iteration": "Payload testing met the original carrying objective, but steering speed and chain engagement remained coupled. Below 1600 steps the chain slipped quickly, and the team noted that 1600 steps instead of 200 makes steering eight times slower, on top of the 18:80 reduction. Steering was open-loop, so a skip or an off-center wheel could not be detected or corrected; steering lagged the responsive drive, and in autonomous following, fast or side-to-side movement by the user could make the cart lose the person. This is why DC steering motors with absolute encoders are the identified redesign."
+      "iteration": "The payload goal was met, but steering speed and chain engagement remained coupled. The identified redesign is DC steering motors with absolute encoders."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/aura-wide-1800.webp?v=6033855dcc5f",
@@ -895,8 +894,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Front-wheel swerve packaging",
         "paragraphs": [
-          "The front-wheel swerve layout combines traction and steering around a 200 lb payload target. My scope covered the motors, chains, sprockets, shafts, bearings, and mounts needed for those two motions.",
-          "Front-wheel swerve was chosen over front-wheel steering with rear-wheel drive, which would have reduced maneuverability and made traction harder to keep. Steering each front wheel independently also let the wheel angles approach Ackermann behavior, with one wheel steering less than the other to reduce loaded scrub; the cost was a harder packaging and integration problem that later forced several parts to be rethought."
+          "We chose front-wheel swerve over rear-wheel drive with front steering, which would have reduced maneuverability and made traction harder to keep.",
+          "I was responsible for both modules: motors, chains, sprockets, shafts, bearings, and mounts."
         ],
         "detailParagraphs": [
           "Project AURA began with a 200 lb payload target. My scope was the front-wheel swerve mechanics: combining traction and steering while accommodating motors, sprockets, chains, shafts, bearings, and mounts.",
@@ -911,8 +910,8 @@ window.caseStudyData = {
         "label": "Tradeoffs",
         "title": "Chain reduction and steering response",
         "paragraphs": [
-          "Chain skipping shaped the steering drive. Space was tight around the MY1016Z drive motors, so the steering steppers were first mounted at the robot’s corners, driving through a 10-tooth sprocket; there they were unstable and left the sprockets too close together to tension the chain, and with the large difference in sprocket sizes and the short center distance the chain skipped.",
-          "Moving the steppers toward the center, at the cost of a slightly smaller maximum steering angle, and redesigning the mount for an 18-tooth driving sprocket set farther away gave enough sprocket spacing to tension the chain and reduced skipping; the final steering reduction is 18:80. Raising the step setting from 200 to 1600 reduced skipping further but slowed steering."
+          "The first steering drive skipped its chain. The sprockets were too close together to tension it.",
+          "Moving the motors toward the center and fitting an 18-tooth sprocket farther away reduced skipping. A finer step setting reduced it further but slowed steering."
         ],
         "detailParagraphs": [
           "Each NEMA 23 steering stepper uses an 18:80 sprocket reduction, exchanging steering speed for torque. MY1016Z 24 V drive motors use a separate 9:16 ratio, keeping the traction and steering choices distinct.",
@@ -927,8 +926,8 @@ window.caseStudyData = {
         "label": "Iteration",
         "title": "Fabricated mounts and clearance",
         "paragraphs": [
-          "The drivetrain was kept as compact as possible to minimize steering resistance, which left little room for the wheel, wheel mount and wheel sprocket; the chain interfered with bolts in that space and broke. After testing several sprocket spacers, the thinnest one that cleared was kept, and shorter bolts were used to mount the drivetrain, freeing space for the rotating parts.",
-          "Before the steel parts were waterjet-cut and welded, the drivetrain was built as a 3D-printed subassembly to test the fit, and the motor mount was slotted so the chain could be tensioned. Quarter-inch A36 steel provided strong, weldable housings and motor mounts suited to the available waterjet, TIG-welding, and painting processes."
+          "Space around the wheel was tight, and the chain hit bolts and broke. The thinnest spacer that cleared and shorter bolts made room.",
+          "We 3D-printed the drivetrain first to test the fit, then waterjet-cut and welded the steel parts."
         ],
         "detailParagraphs": [
           "Quarter-inch A36 steel provided strong, weldable wheel housings and motor mounts that could be OMAX-waterjetted, TIG-welded, and painted using available shop processes.",
@@ -943,8 +942,8 @@ window.caseStudyData = {
         "label": "Validation",
         "title": "Payload test and steering limits",
         "paragraphs": [
-          "The robot carried 300 lb in testing, exceeding its 200 lb target; roughly 1 m/s² acceleration remains a design target. Shaft-mounted LPD3806 encoders were intended to provide speed and displacement feedback, but at full wheel speed the Raspberry Pi missed encoder pulses, so measured distance and speed undercounted.",
-          "Steering was open-loop: with no steering encoder, only the stepper’s commanded step count, a skip or an off-center wheel could not be detected or corrected. Slower steering persisted after the chain-skipping improvements, so the team identified DC steering motors with absolute encoders as a future architecture to evaluate."
+          "The robot carried 300 lb in testing, above its 200 lb target.",
+          "Steering stayed slow. It also had no encoder, so a skipped step could not be detected or corrected."
         ],
         "detailParagraphs": [
           "The robot carried 300 lb in testing, exceeding the initial 200 lb target. LPD3806 encoders on the 3/8-inch front shafts provide speed and displacement feedback; the roughly 1 m/s² acceleration figure remains a design target.",
@@ -1090,25 +1089,24 @@ window.caseStudyData = {
     deck: "An aluminum driver seat for the team's Formula SAE car, designed and made by me.",
     description: "A design-and-fabrication project connecting the Mk.7 seat’s folded-panel geometry to the surrounding vehicle package.",
     engineering: {
-      "goal": "Design and produce the Mk.7 driver seat for the vehicle build.",
+      "goal": "Design and make a Mk.7 driver seat that holds the driver in place, comes out easily, and fits drivers of all sizes.",
       "constraints": [
-        "5052-H32 aluminum; perforated pan and back with folded side panels.",
+        "Drivers from the 5th-percentile female to the 95th-percentile male.",
         "The surrounding chassis and cockpit hardware define the installation space.",
-        "Easy removal: the Mk.7 cockpit binder listed it as a seat goal, tied to accumulator installation.",
-        "The cockpit was specified to fit drivers from the 5th-percentile female to the 95th-percentile male; removable foam padding lets drivers of different heights adjust their position in the seat quickly."
+        "Easy removal, for accumulator installation."
       ],
       "checks": [
         [
-          "Seat design and fabrication",
-          "Confirmed personal responsibility for the Mk.7 seat",
-          "The seat was designed and fabricated for Mk.7.",
+          "Seat fabrication",
+          "Plasma cutter and sheet metal bender",
+          "Perforated pan and back with folded side panels.",
           "Design + fabrication scope"
         ],
         [
-          "Geometry and interfaces",
-          "Seat CAD viewed with cockpit and vehicle photographs",
-          "Pan, back, folded sides, and surrounding chassis are available for inspection.",
-          "Project evidence"
+          "Use in the car",
+          "In use for two years",
+          "No failure.",
+          "Observed in use"
         ],
         [
           "Straight-line acceleration",
@@ -1117,7 +1115,7 @@ window.caseStudyData = {
           "Simulated"
         ]
       ],
-      "iteration": "This case covers both designing the seat and making it: cut out with a plasma cutter, then bent on a sheet metal bender. The useful review compares the finished geometry and cockpit interfaces with the design intent; inspection and any rework are attributed only when confirmed."
+      "iteration": "Drivers’ reports on Mk.6 shaped the side support, and the belt opening fixed a Mk.6 problem. The simulation gives a displacement, not a strength margin."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/seat-wide-1800.webp?v=ad9330bcc20e",
@@ -1146,10 +1144,10 @@ window.caseStudyData = {
       {
         "id": "constraint",
         "label": "Requirements",
-        "title": "Mk.7 seat design and fabrication",
+        "title": "Driver support and fit",
         "paragraphs": [
-          "I designed and made the Mk.7 driver seat for the Formula SAE car in 5052-H32 aluminum: a perforated pan and back with folded side panels. The Mk.7 cockpit binder listed easy removal as a seat goal, tied to accumulator installation, alongside supporting the driver and fitting drivers of all sizes.",
-          "Seat geometry drew on a team mock-cockpit study: 20 team members of different heights and builds sat in an adjustable cockpit rig, giving data on preferred seat angle, visibility, steering-wheel height, and knee and elbow room. The study confirmed that the car should keep a relaxed driving position and set the location of the sub-belt bar. It was a pre-design ergonomics study, not a fit trial of the finished seat."
+          "Mk.6 drivers reported sliding around in the seat. It had no opening for the anti-submarine belts, so they wrapped around its side.",
+          "Before the design, 20 team members sat in an adjustable cockpit rig. The study confirmed a relaxed driving position and set the location of the sub-belt bar."
         ],
         "detailParagraphs": [
           "My responsibility was designing and making the 5052-H32 aluminum driver seat for the Mk.7 Formula SAE car. The seat geometry includes a perforated pan and back with folded side panels.",
@@ -1162,10 +1160,10 @@ window.caseStudyData = {
       {
         "id": "fit",
         "label": "Fabrication",
-        "title": "The seat in the cockpit",
+        "title": "Cut and bent from aluminum sheet",
         "paragraphs": [
-          "The Mk.7 seat design became a physical cockpit component, retaining the folded sides and perforated surfaces visible in the design record.",
-          "Mk.6 drivers reported sliding around in the seat, so the Mk.7 design review proposed angling the seat’s side walls inward; the seat also carries flanges along the hip area for stiffer side support. The cockpit photograph places the finished seat beside the surrounding frame and controls."
+          "I chose 5052-H32 aluminum because it is easy to bend. I cut the seat out with a plasma cutter, then bent it on a sheet metal bender.",
+          "Folded sides and flanges along the hips give stiffer side support."
         ],
         "detailParagraphs": [
           "The work translated the Mk.7 seat geometry into the physical cockpit component. The folded sides and perforated surfaces are the principal features visible in the design record.",
@@ -1180,8 +1178,8 @@ window.caseStudyData = {
         "label": "Interfaces",
         "title": "Seat and vehicle interfaces",
         "paragraphs": [
-          "The seat bolts to the chassis at multiple points through weld nuts, an approach carried over from Mk.6 to reduce the tools and handling needed to remove and reinstall it; the multiple bolted points also restrain bending of the sheet and make the seat stronger. On Mk.6 the seat had no opening for the anti-submarine belts, so they wrapped around the side of the seat; the Mk.7 seat pan has an opening for them, and their mounting points moved to a dedicated chassis bar under the driver.",
-          "The seat works with a purchased six-point FIA racing harness whose anti-submarine straps pass through that opening to the chassis bar. Removable foam seat pads adjust each driver’s head position and line of sight, so drivers of different heights can use the same seat."
+          "The seat bolts to the chassis through weld nuts, which reduces the tools needed to take it out.",
+          "The anti-submarine belts now pass through an opening in the pan to a bar under the driver. Removable foam pads adjust the seat to each driver."
         ],
         "detailParagraphs": [
           "The seat occupies space shared with chassis tubes, steering hardware, and other cockpit components. Those neighboring parts explain why the seat shape and its installation context belong in the same review.",
@@ -1194,10 +1192,10 @@ window.caseStudyData = {
       {
         "id": "validation",
         "label": "Review",
-        "title": "Design, fabrication, and supporting evidence",
+        "title": "Simulation and two years of use",
         "paragraphs": [
-          "The documented contribution is the Mk.7 seat’s design and fabrication, supported by CAD, cockpit context, and vehicle photographs. The original seat-support analysis image records related engineering work.",
-          "The build record establishes design and manufacturing responsibility. The simulation gives a displacement, not a strength margin; a detailed rework history still requires its own evidence."
+          "I simulated about 1 g of straight-line acceleration, 778 N on the back. The back moves by up to 14.3 mm.",
+          "The seat has been in use for two years without a failure."
         ],
         "detailParagraphs": [
           "The delivered contribution is Mk.7 seat design and fabrication. The gallery combines the CAD, cockpit context, vehicle photographs, and the original seat-support analysis image.",
@@ -1220,7 +1218,7 @@ window.caseStudyData = {
       "goal": "Measure the membrane and rod stiffness used by the cross-section model instead of assuming literature values.",
       "constraints": [
         "Available grips require an adapted 100 mm gauge length for membrane tests.",
-        "Fabric directionality, sample scatter, fitting-window curvature, and irregular bamboo geometry."
+        "Directional fabric and irregular bamboo geometry."
       ],
       "checks": [
         [
@@ -1232,7 +1230,7 @@ window.caseStudyData = {
         [
           "Repeatability and fit quality",
           "Group scatter and least-squares fit review",
-          "Coefficients of variation 4.0% (MD), 3.5% (TD), 2.4% (45°) and 5.0% (LDPE); on-axis fabric R² 0.992 (MD) and 0.993 (TD), with lower 45° and LDPE fits.",
+          "Coefficients of variation 2.4% to 5.0%; on-axis fabric R² 0.992 (MD) and 0.993 (TD).",
           "Statistical check"
         ],
         [
@@ -1244,11 +1242,11 @@ window.caseStudyData = {
         [
           "Rod geometry interpretation",
           "Confirmed 5.79–6.33 mm diameter range",
-          "Historical E conversion requires rechecking; measured stiffness and EI remain usable independently of that convention.",
+          "Historical E conversion requires rechecking; stiffness and EI do not depend on it.",
           "Review finding"
         ]
       ],
-      "iteration": "Pilot tests supported treating LDPE as direction-independent, while fabric required three directions. The diameter review keeps the rod result at the measured stiffness / derived EI level until the historical E conversion is corrected."
+      "iteration": "Fabric needed three directions; LDPE could be treated as direction-independent. Next step: correct the historical E conversion."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/materialTest-wide-1800.webp?v=068925b08a8d",
@@ -1279,8 +1277,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Material inputs for deformation modeling",
         "paragraphs": [
-          "Separate tensile and bending tests supplied the membrane and bamboo stiffness inputs used directly by the vine cross-section model, reducing reliance on generic material assumptions.",
-          "TPU-coated woven fabric required MD, TD, and 45° specimens. Pilot tests supported treating LDPE film as direction-independent; bamboo reinforcement needed a separate bending measurement."
+          "The vine model needs measured stiffness for two materials: the coated fabric of the body and the bamboo that reinforces it.",
+          "The fabric is woven, so I tested it in three directions: MD, TD, and 45°. LDPE film served as a second membrane."
         ],
         "detailParagraphs": [
           "The vine cross-section model takes membrane stiffness and bamboo bending stiffness directly. Using generic material values would carry those assumptions into every predicted deformation.",
@@ -1295,8 +1293,8 @@ window.caseStudyData = {
         "label": "Method",
         "title": "Tensile procedure and modulus fitting",
         "paragraphs": [
-          "Thirty specimens compared fabric direction and LDPE: seven MD, seven TD, eight 45°, and eight film samples. The ASTM D882-based procedure adapted the nominal 250 mm gauge length to 100 mm for the available grips.",
-          "Before each tensile test, the initial jaw-to-jaw separation was measured with a digital caliper and recorded as that specimen’s gauge length (99.79–100.26 mm). Width and thickness were measured on every specimen and multiplied to give its cross-sectional area (2.39–5.47 mm²). Strain-rate-based speeds and controlled conditions supported comparison, and least-squares modulus fits used explicit strain windows."
+          "I tested 30 membrane specimens in tension, following ASTM D882 with the gauge length adapted to 100 mm for our grips.",
+          "I measured the gauge length, width, and thickness of every specimen before its test."
         ],
         "detailParagraphs": [
           "The 30 tensile specimens included seven MD, seven TD, eight 45° fabric, and eight LDPE samples. The ASTM D882-based procedure used a 100 mm gauge length adapted from the nominal 250 mm to fit the available grips, with speeds following the strain-rate rule.",
@@ -1311,8 +1309,8 @@ window.caseStudyData = {
         "label": "Validation",
         "title": "Directional stiffness and fit limits",
         "paragraphs": [
-          "Fabric stiffness measured 76.30 MPa in MD, 69.89 MPa in TD, and 41.78 MPa at 45°, supporting an orthotropic description. Solving the plane-stress orthotropic relation through the three measured mean moduli gives the uniaxial modulus at any in-plane angle, with its minimum near 46°.",
-          "Coefficients of variation were 4.0% (MD), 3.5% (TD), 2.4% (45°) and 5.0% (LDPE). On-axis fits reached R² 0.992 (MD) and 0.993 (TD), while curvature reduced R² to 0.967 for 45° fabric and 0.950 for LDPE, limiting confidence in a single fitted modulus."
+          "The fabric measured 76.30 MPa in MD, 69.89 MPa in TD, and 41.78 MPa at 45°. From these three values I calculated the modulus at any angle.",
+          "The 45° and LDPE fits are less certain, because their curves are less straight."
         ],
         "detailParagraphs": [
           "The fabric measured 76.30 MPa in MD, 69.89 MPa in TD, and 41.78 MPa at 45°. The much softer off-axis response supports an orthotropic description; the fitted directional curve has a minimum near 46°.",
@@ -1327,8 +1325,8 @@ window.caseStudyData = {
         "label": "Result & review",
         "title": "Bamboo bending stiffness",
         "paragraphs": [
-          "Eleven rods tested over a 73.37 mm span gave 81.7 ± 7.7 N/mm stiffness and EI = 0.672 ± 0.063 N·m², and every linear fit had R² above 0.999. Bending stiffness varied more from rod to rod than the membrane groups did: 9.4% across the eleven bamboo rods.",
-          "The measured 5.79–6.33 mm dimensions are diameters. The historical modulus conversion needs that convention rechecked, so bending stiffness EI remains the primary model input."
+          "I tested the bamboo in bending. Eleven rods gave EI = 0.672 ± 0.063 N·m², which goes into the model.",
+          "An older modulus value needs its diameter convention rechecked, so I report no modulus."
         ],
         "detailParagraphs": [
           "Eleven rods selected for straightness were tested over a 73.37 mm span. Linear force–deflection fits gave 81.7 ± 7.7 N/mm stiffness, with R² above 0.999 for every rod; the central-load beam relation gives EI = 0.672 ± 0.063 N·m².",
@@ -1339,7 +1337,7 @@ window.caseStudyData = {
         "note": "Force–deflection data for all eleven tested bamboo rods."
       }
     ],
-    "recordNote": "The tensile gauge length was adapted to the available grips; the rod tests use a documented repeatable fixture and fitting procedure. The animated deformation is illustrative. The original per-rod EI / E plot is retained as a historical calculation: with 5.79–6.33 mm confirmed as diameter, its E conversion requires review. No corrected modulus is reported; force–deflection stiffness and EI remain the direct bending-test results.",
+    "recordNote": "The animated deformation is illustrative.",
     "next": "aura"
   },
   ansysCfd: {
@@ -1489,8 +1487,7 @@ window.caseStudyData = {
       "goal": "Reduce the need for a traditional pool stance and striking motion while keeping aim and shot strength under user control.",
       "constraints": [
         "Compact packaging, adequate pullback force, cue alignment, and accessible physical controls.",
-        "Plate tolerances, long-part machining, wire routing, and component access.",
-        "At concept review the team named its biggest risks: the rubber tubing breaking or deforming after use, too little motor torque, the motor overheating, a housing that might not be strong enough, and the need to keep the launcher small and portable."
+        "Plate tolerances, long-part machining, and wire routing."
       ],
       "checks": [
         [
@@ -1518,7 +1515,7 @@ window.caseStudyData = {
           "Observed in play"
         ]
       ],
-      "iteration": "Poor plate fit led to a manufacturing-process change. Once the launcher worked, we played pool with it: beginners and people with hand disabilities did noticeably better than with a standard cue. Shot repeatability is the next thing to measure."
+      "iteration": "Poor plate fit led to a manufacturing-process change. Next step: measure shot repeatability."
     },
     "cover": {
       "src": "assets/editorial/home-models-20261229/pool-wide-1800.webp?v=25d816836476",
@@ -1549,8 +1546,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Adjustable cue power and aiming",
         "paragraphs": [
-          "The launcher started from a local need: pool is one of the most popular games at Olin, but it is not beginner-friendly, especially for people with disabilities or eye conditions. The team set out to build a shooter that could make the shot without any pool experience, with laser alignment and a physical release setting to choose shot direction and strength.",
-          "The compact team mechanism aims to provide break-shot power. My documented contribution was the cue and cue base."
+          "Pool is one of the most popular games at Olin, but it is not beginner-friendly, especially for people with disabilities or eye conditions. Our team built a launcher that needs no pool experience.",
+          "I made the cue and the cue base."
         ],
         "detailParagraphs": [
           "The launcher is intended for beginners and users who find traditional cue stance, sighting, or striking difficult. It aims to provide break-shot power and adjustable strength within a compact package.",
@@ -1565,8 +1562,8 @@ window.caseStudyData = {
         "label": "Decisions",
         "title": "Tubing storage and trigger position",
         "paragraphs": [
-          "Surgical tubing stores energy as a chain-driven rack and pinion pull back the cue. The trigger latch holds the cue and can be released at any point along the loading track, so the release position sets the shot.",
-          "The motor drives the pinion through a chain drive whose ratio was chosen to give enough torque to load the cue; an adjustable tensioner reduces chain skipping. The bottom slider supports the rack against tubing tension, and laser aiming and switch actuation connect the mechanism to the player’s controls."
+          "Surgical tubing stores the energy. A motor pulls the cue back through a chain, a pinion, and a rack.",
+          "The trigger can release the cue at any point along the track, so the release position sets the shot. A laser shows the direction."
         ],
         "detailParagraphs": [
           "Surgical tubing stores energy during cue pullback. A rack and pinion load the cue through a chain-and-sprocket drive, while a sliding trigger selects the release position.",
@@ -1581,8 +1578,8 @@ window.caseStudyData = {
         "label": "Iteration",
         "title": "Waterjet fit and cue machining",
         "paragraphs": [
-          "At concept review the team planned a process for each part: CNC milling for the sprocket mounts, 3D printing for the rack and pinion, waterjet cutting and CNC for the trigger parts, and the lathe for the latch pins. Plasma-cut parts, however, could not hold the hole and joint tolerances the crowded mechanism needed, even after hours of sanding and angle grinding, so the team switched those parts to the waterjet, which cuts far more accurately.",
-          "To keep the long cue’s diameter consistent, I learned long-part lathe techniques for holding tight tolerances from the shop assistants, while a conversational mill handled the intricate cue base. Wire lengths and routing also had to clear the moving assembly."
+          "Our first plates were plasma-cut and could not hold the tolerances, even after hours of sanding and grinding. We switched to the waterjet, which cuts far more accurately.",
+          "I turned the long cue on a lathe, where the challenge was one consistent diameter, and machined the base on a conversational mill."
         ],
         "detailParagraphs": [
           "Early plasma-cut plates had poorly controlled tolerances. The final build used waterjet parts to improve fit, changing the manufacturing route in response to assembly problems.",
@@ -1597,8 +1594,8 @@ window.caseStudyData = {
         "label": "Review",
         "title": "Working prototype and user tests",
         "paragraphs": [
-          "Shop iteration produced a working cue-loading and release prototype with laser aiming and adjustable shot strength; the launcher was working 48 hours before the project deadline.",
-          "We played pool with it in the pool room. Beginners and people with hand disabilities played noticeably better with the Pool Sniper than with a standard cue, and they enjoyed the game more. This is what we saw in play; shot repeatability has not been measured."
+          "The launcher worked 48 hours before the deadline, and we played pool with it.",
+          "Beginners and people with hand disabilities played noticeably better than with a standard cue, and they enjoyed the game more. This is what we saw in play."
         ],
         "detailParagraphs": [
           "Shop iteration brought the launcher to working condition. That result establishes the cue-loading and release mechanism as a physical prototype, with laser aiming and adjustable shot strength built into the interaction.",
@@ -1611,7 +1608,7 @@ window.caseStudyData = {
         "pairCaption": "Before the shot, and just after."
       }
     ],
-    "recordNote": "The animation follows the launcher’s CAD and illustrates pullback and release. It does not establish exact tooth contact or measured launch force.",
+    "recordNote": "The animation follows the launcher’s CAD and illustrates pullback and release.",
     "next": "telecaster"
   },
   lineFollower: {
@@ -1624,7 +1621,7 @@ window.caseStudyData = {
       "goal": "Complete a Spa-Francorchamps-inspired line course in under 15 seconds.",
       "constraints": [
         "Two-week build, compact packaging, sharp turns, and accessible wiring for repeated tuning.",
-        "Sensor coverage, mass, available battery power, and the balance between forward speed and steering correction."
+        "Sensor coverage, mass, and available battery power."
       ],
       "checks": [
         [
@@ -1652,7 +1649,7 @@ window.caseStudyData = {
           "Tested configuration"
         ]
       ],
-      "iteration": "Track problems drove wider sensing, lighter hardware, and a tunable controller. The 18 s result gives a clear remaining gap: improve speed through the course while retaining reliable sharp-turn detection."
+      "iteration": "Track problems drove wider sensing, lighter hardware, and a tunable controller. Next step: more speed through the course with reliable sharp-turn detection."
     },
     "cover": {
       "src": "assets/editorial/home-models-20261227/lineFollower-wide-1800.webp?v=149205fcc6d6",
@@ -1684,8 +1681,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Lap target and corner detection",
         "paragraphs": [
-          "The two-week project targeted a lap below 15 seconds on a Spa-Francorchamps-inspired course. Sharp-turn detection had to support that whole-course goal alongside straight-line speed.",
-          "An Arduino Mega, motor drivers, battery, and two-wheel drivetrain fit within a small chassis, with access retained for sensor and controller tuning."
+          "A fast lap needs speed on the straights and reliable detection of sharp turns.",
+          "We built two cars in two weeks. I selected the sensors and designed the circuit."
         ],
         "detailParagraphs": [
           "The two-week build targeted a lap below 15 seconds on a Spa-Francorchamps-inspired course. An Arduino Mega, motor drivers, battery, and two-wheel drive had to fit within a small chassis and remain accessible for tuning.",
@@ -1700,8 +1697,8 @@ window.caseStudyData = {
         "label": "Iteration",
         "title": "Battery mass and service access",
         "paragraphs": [
-          "We built two generations in two weeks, and the second is much lighter. Battery and chassis changes reduced total mass from 428 g to 284 g before the tail wing, a documented 33.6% reduction. The battery alone changed from 157 g to 37.85 g. The smaller LiHV pack traded battery capacity for lower mass on a short course.",
-          "The second car was so light that its rear wheels lost grip, so we added a tail wing of about 35 g, printed solid in PETG. The wing is ballast only and has no aerodynamic effect. Short wires and accessible connectors retained sensor and drivetrain service access."
+          "The first car weighed 428 g. Changes to the battery and chassis brought the second to 284 g before its tail wing, 33.6% less.",
+          "It was so light that its rear wheels lost grip, so we added the wing as ballast, about 35 g. It has no aerodynamic effect."
         ],
         "detailParagraphs": [
           "The battery changed from a 157 g, 12 V / 3000 mAh Li-ion unit to a 37.85 g, 11.4 V / 450 mAh LiHV unit. With the chassis redesign, total mass fell from 428 g to 284 g, a documented 33.6% reduction.",
@@ -1716,8 +1713,8 @@ window.caseStudyData = {
         "label": "Sensing & control",
         "title": "Sensor coverage and feedback tuning",
         "paragraphs": [
-          "8 mm sensor spacing replaced 4 mm for wider sharp-turn coverage. Fourteen channels form two arrays mounted 6 mm above the floor. White tape read 80 to 270 on the 0 to 1023 scale; the grey and black floor read about 700 to 900.",
-          "Off-center feedback separates base and steering speeds: an outermost sensor detects a sharp turn, while the inner 12 follow ordinary curves. With the tape in the gap between the arrays, no sensor sees it and both wheels run at base speed; the further it moves to one side, the more the wheel speeds differ. At a sharp turn the car turns in three fixed steps: until the outer sensor loses the tape, until it sees it again, then until an inner sensor finds it. Serial Kp adjustment shortened controller tuning."
+          "We widened the sensor spacing from 4 to 8 mm to cover sharp turns.",
+          "The inner 12 of the 14 sensors follow ordinary curves; an outermost one detects a sharp turn. We adjusted the gain over serial, which shortened tuning."
         ],
         "detailParagraphs": [
           "I compared 4 mm and 8 mm sensor spacing, choosing 8 mm to expand line-detection coverage in sharp turns. Fourteen channels form two seven-sensor arrays, mounted 6 mm above the floor.",
@@ -1732,8 +1729,7 @@ window.caseStudyData = {
         "label": "Validation",
         "title": "18-second lap and remaining gap",
         "paragraphs": [
-          "The best recorded lap was 18 seconds, demonstrating an integrated robot while missing the under-15-second goal.",
-          "The next iteration needs more course speed while retaining reliable corner detection. Separately, 100 N chassis FEA predicts 1.29 mm deformation; that structural result does not establish track performance."
+          "The best recorded lap was 18 seconds. We did not reach the target of under 15."
         ],
         "detailParagraphs": [
           "The best recorded lap was 18 seconds. This demonstrated a working integrated robot and a successful controller configuration, but it did not meet the original under-15-second goal.",
@@ -2004,8 +2000,8 @@ window.caseStudyData = {
     engineering: {
       "goal": "Offer a hands-on guitar kit at a target price of $100 that students can assemble into a working instrument while learning engineering concepts.",
       "constraints": [
-        "Class-session feasibility, first-time builders, sound and playability, durability, and affordable preparation.",
-        "Age-dependent confidence, unfamiliar wiring, and the work intentionally completed before students receive the kit."
+        "First-time builders, class-session length, durability, and affordable preparation.",
+        "Unfamiliar wiring, and the work done before students receive the kit."
       ],
       "checks": [
         [
@@ -2017,7 +2013,7 @@ window.caseStudyData = {
         [
           "Student assembly time",
           "Two children, ages 8 and 9, then one ninth grader and two eighth graders at a high school",
-          "The first build took about 10 minutes with the neck fitted beforehand. The second took about 45 minutes with students fitting the neck. Guided stringing took about 30 more minutes.",
+          "First kit: about 10 minutes, neck already fitted. Second kit: about 45 minutes, plus about 30 for guided stringing.",
           "Small user trials"
         ],
         [
@@ -2033,7 +2029,7 @@ window.caseStudyData = {
           "Exploratory research"
         ]
       ],
-      "iteration": "Feedback favored the STEAM experience and a clearer age fit. Wiring guidance, instructions, and challenge level became design inputs; preparation and guided stringing must remain visible when evaluating classroom time and cost."
+      "iteration": "The first kit was too easy for ages 8 and 9; the second suited grades 8 and 9. Next step: broader classroom trials, because these groups were small."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/education-wide-1800.webp?v=b73dd2720c2e",
@@ -2064,8 +2060,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Kit target price and preparation time",
         "paragraphs": [
-          "The kit's target price is $100. Preparing a functional kit took 3–5 hours, making preparation labor part of the delivery model.",
-          "The second version was designed for junior high students. Sound, durability, engineering learning, and classroom feasibility shape the assembly experience."
+          "The kit has a $100 target price. Preparing a functional one took 3–5 hours, so preparation is part of the cost.",
+          "It also had to fit a class session and still sound and play well."
         ],
         "detailParagraphs": [
           "The kit targets middle and high school students assembling working hardware while learning engineering concepts. A $100 target price was intended to broaden access, with sound, durability, and class-session feasibility shaping the product.",
@@ -2080,8 +2076,8 @@ window.caseStudyData = {
         "label": "Tradeoffs",
         "title": "Coded assembly and preadjustment",
         "paragraphs": [
-          "Letter-coded screws, color-coded solderless wiring, and preassembled shielding reduce unfamiliar operations. Preadjusted neck, bridge, and pickups support playability after assembly.",
-          "Those choices make the first build more approachable but move work into preparation. The remaining design question is which student tasks provide useful learning and which mainly add frustration or setup risk."
+          "We made assembly simpler with letter-coded screws, color-coded solderless wiring, and preassembled shielding.",
+          "That moves work into preparation. The open question was which steps teach something and which only frustrate."
         ],
         "detailParagraphs": [
           "Letter-coded screws match the instructions. Color-coded solderless wiring and preassembled copper shielding reduce unfamiliar operations, while the neck, bridge, and pickups are pre-adjusted for playability.",
@@ -2096,8 +2092,8 @@ window.caseStudyData = {
         "label": "Testing",
         "title": "Age-group trials and classroom timing",
         "paragraphs": [
-          "Two children, ages 8 and 9, finished the first kit in about 10 minutes. All of the tests took place with the parents' consent. The neck was already fitted, and the children were bored. We added assembly steps, labeled bags and written instructions.",
-          "At a high school, one ninth grader and two eighth graders fitted the neck themselves and finished the second build in about 45 minutes. Guided stringing took about 30 more minutes. Difficulty adjusting the neck and string height led us to preadjust the hardware."
+          "So we tested it. Two children, ages 8 and 9, finished the first kit in about 10 minutes and were bored. We added assembly steps and written instructions.",
+          "Then one ninth grader and two eighth graders built the second kit in about 45 minutes and fitted the neck themselves. Setup was hard for them, so we now preadjust the hardware."
         ],
         "detailParagraphs": [
           "Two children, ages 8 and 9, finished the first kit in about 10 minutes with the neck already fitted. One ninth grader and two eighth graders at a high school found the challenge appropriate and assembled the second kit, including the neck, in about 45 minutes.",
@@ -2112,8 +2108,7 @@ window.caseStudyData = {
         "label": "Iteration",
         "title": "Feedback and next classroom trials",
         "paragraphs": [
-          "Feedback favored a STEAM building experience, prioritizing clearer instructions, less intimidating wiring, appropriate challenge, and durability.",
-          "Interest interviews were positive for 10 of 14 parents and 7 of 8 children. These small exploratory groups guide the next design questions; broader classroom trials are needed to assess repeatable timing and usability."
+          "Feedback favored a STEAM building experience and asked for clearer instructions and less intimidating wiring."
         ],
         "detailParagraphs": [
           "The feedback favored a STEAM building experience over a cheap-instrument proposition. Clearer instructions, reduced wiring concerns, and an appropriate challenge level became the priorities; teachers and community educators also emphasized durability.",
@@ -2124,7 +2119,7 @@ window.caseStudyData = {
         "note": "The guitar concept developed alongside the assembly and teaching experience."
       }
     ],
-    "recordNote": "The price is a target and the assembly time describes two older testers, not a general classroom benchmark. The animation includes documented display-fit adjustments of about 2.319 mm at the neck and pickup front plate, plus a floor lift; these are illustration clearances, not manufacturing tolerances.",
+    "recordNote": "The price is a target, and the 45-minute assembly time describes three older testers, not a general classroom benchmark.",
     "next": "ftc"
   },
   ftc: {

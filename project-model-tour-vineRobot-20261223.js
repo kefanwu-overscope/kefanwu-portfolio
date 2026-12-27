@@ -373,8 +373,8 @@ const GOAL_LONG = 5.5, [SPOOL_KIT, BODIES_KIT] = VINE_BEATS.beats, SPOOL_FROM = 
 const GOAL = {
   // The view comes round to the outlet, where the body turns itself out toward the reader, and goes on round it to its side.
   id: 'goal', eyebrow: 'Goal',
-  title: text('Evert interchangeable vine bodies', 'caseStudyData.vineRobot.engineering.goal'),
-  line: text('Measure how cross-section, pressure, and contact load change their shape.', 'caseStudyData.vineRobot.engineering.goal'),
+  title: text('Evert interchangeable vine bodies', 'caseStudySupplements.vineRobot.sections[3].items[0].value'),
+  line: text('Measure how cross-section, pressure, and contact load change their shape.', 'caseStudySupplements.vineRobot.sections[3].items[0].value'),
   leader: null, duration: GOAL_LONG, travel: [0, 1.2], caption: [0.95, 5.3], hold: 4,
   camera: { ...view(-120, 14), lens: 18, fit: [], aim: place(-170, 0, 210), span: mm(700, 470), margin: 1,
     path: [
@@ -454,7 +454,7 @@ const VESSEL = {
 };
 // The analysis: the frame alone (what the study had of it), its field swept up from the fixed edges, then the stress wiped over it, as published. The pail goes off to the left as the frame comes in from the right.
 const fea = (value, key) => ({ text: value, source: `fea:${key}` });
-const ANALYSIS_LINE = text('FEA at 500 lbf per face predicts 1.475 mm displacement and 119.5 MPa peak stress; it does not establish physical 5 psi containment.', 'caseStudyData.vineRobot.chapters[2].paragraphs[1]');
+const ANALYSIS_LINE = text('FEA at 500 lbf per face predicts 1.475 mm displacement and 119.5 MPa peak stress; it does not establish physical 5 psi containment.', 'caseStudySupplements.vineRobot.sections[3].items[4].value');
 const ANALYSIS = {
   id: 'fea', eyebrow: 'Analysis',
   title: text('Reinforcement FEA', 'projectData.vineRobot.details[3].points[3]'), line: ANALYSIS_LINE, phoneLine: ANALYSIS_LINE,
@@ -465,7 +465,7 @@ const ANALYSIS = {
   field: { part: FEA.field.part, sweep: [3.0, 4.2], stress: [6.4, 7.4], out: [10.3, 10.8] },
   overlays: [
     edgesOff([0.4, 0.6], [1.4, 1.6]), edgesOff([10.85, 11], [11.44, 11.5]),
-    { kind: 'loads', label: text('500 lbf per face', 'caseStudyData.vineRobot.chapters[2].paragraphs[1]'), points: FEA.loads, draw: [3.1, 3.9], out: [10.3, 10.8], phoneBand: true },
+    { kind: 'loads', label: text('500 lbf per face', 'caseStudyData.vineRobot.engineering.checks[0][2]'), points: FEA.loads, draw: [3.1, 3.9], out: [10.3, 10.8], phoneBand: true },
     { kind: 'support', label: fea(FEA.strings.fixture, 'fixture'), points: FEA.fixtures, draw: [3.2, 4.0], out: [10.3, 10.8] },
     { kind: 'legend', key: 'displacement', label: fea(FEA.strings.legend, 'legend'), ticks: [fea('0', 'legendMin'), fea(FEA.strings.legendMax, 'legendMax')], draw: [4.0, 4.6], out: [6.2, 6.5] },
     { kind: 'legend', key: 'stress', label: fea(FEA.strings.stressLegend, 'stressLegend'), ticks: [fea('0', 'legendMin'), fea(FEA.strings.stressLegendMax, 'stressLegendMax')], draw: [6.6, 7.1], out: [10.3, 10.8] },
@@ -481,7 +481,7 @@ const CONVERTERS = {
   id: 'converters', eyebrow: 'Converters',
   title: text('Fixed outlet with replaceable converters', 'caseStudyData.vineRobot.engineering.checks[1][1]'),
   phoneTitle: text('Replaceable converters', 'caseStudyData.vineRobot.engineering.checks[1][1]'),
-  line: text('A fixed outlet stiffens the cut wall while interchangeable converters change body geometry.', 'caseStudyData.vineRobot.chapters[1].paragraphs[1]'),
+  line: text('A fixed outlet stiffens the cut wall while interchangeable converters change body geometry.', 'caseStudySupplements.vineRobot.sections[3].items[3].value'),
   evidence: text('Built + used', 'caseStudyData.vineRobot.engineering.checks[1][3]'),
   leader: null, duration: CHANGE, travel: [0, 0.001], caption: [1.5, CHANGE - 0.35], hold: 4.2,
   camera: { ...TAKE.camera, path: [{ ...TAKE_PATH[0], t: 0.001 }, ...TAKE_PATH.filter(({ t }) => t > 1.2 && t < CHANGE - 0.5), AT_CHANGE] },
@@ -515,7 +515,7 @@ const ASSEMBLY = {
   // The plate that was cut turns upright and stands; the bare pail comes to it, and the rest of the frame closes in round them; the screws go home.
   id: 'assembly', eyebrow: 'Assembly',
   title: text('Reinforced build', 'projectData.vineRobot.gallery[6].caption'),
-  line: text('External structure carries the pressure load, and the polypropylene wall only seals.', 'caseStudyData.vineRobot.chapters[2].paragraphs[1]'),
+  line: text('External structure carries the pressure load, and the polypropylene wall only seals.', 'projectData.vineRobot.details[3].points[1]'),
   leader: null, duration: ASSEMBLY_LONG, travel: [0, 0.001], caption: [2.0, 7.95], hold: 7.3,
   camera: { ...CHAMBER_FROM, lens: 16, fit: [], margin: 1,
     path: [

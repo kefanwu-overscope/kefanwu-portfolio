@@ -310,8 +310,8 @@ const NOSE_ARC = arcPoints(CENTRE, add(CENTRE, [0, 0, 287 * MM]), [0, 1, 0], -84
 const SEQUENCE = {
   id: 'sequence', eyebrow: 'Concept',
   title: text('Four-motor tail-sitter', `${DATA}.details[0].points[0]`),
-  line: text('Four-motor differential thrust replaces flaps, ailerons, rudders, and servos in Javelin’s intended vertical-takeoff and forward-flight sequence.', `${PAGE}.chapters[0].paragraphs[0]`),
-  phoneLine: text('Four-motor differential thrust replaces flaps, ailerons, rudders, and servos', `${PAGE}.chapters[0].paragraphs[0]`),
+  line: text('Four-motor differential thrust replaces flaps, ailerons, rudders, and servos in Javelin’s intended vertical-takeoff and forward-flight sequence.', 'caseStudySupplements.javelin.sections[4].items[0].value'),
+  phoneLine: text('Four-motor differential thrust replaces flaps, ailerons, rudders, and servos', 'caseStudySupplements.javelin.sections[4].items[0].value'),
   leader: null, duration: 9.5, travel: [0, 0.001], caption: [1.6, 8.9], hold: 7.6,
   camera: { ...JOIN.upright, path: [{ t: 0.001, ...JOIN.upright }, { t: 8.0, ...view(-80, 8), aim: CENTRE, span: mm(670, 625), phoneSpan: mm(630, 630), lens: 12 }, { t: 9.5, ...JOIN.rotors }] },
   ghosts: [{ at: [2.6, 4.75], parts: OUTSIDE, out: [7.9, 8.7] }],
@@ -349,18 +349,18 @@ const WING_VIEW = { ...SHAPE_VIEW, aim: at(118, -76, -58), span: mm(240, 158), p
 const SHAPE = {
   id: 'shape', eyebrow: 'Shape',
   title: text('Aerodynamics and structure', `${DATA}.details[1].title`),
-  line: text('The airframe combines a Von Karman ogive nose, swept wing, NACA-0008 stabilizers, and motor fairings to pursue low drag.', `${PAGE}.chapters[1].paragraphs[0]`),
-  phoneLine: text('Von Karman ogive nose, swept wing, NACA-0008 stabilizers, and motor fairings', `${PAGE}.chapters[1].paragraphs[0]`),
+  line: text('The airframe combines a Von Karman ogive nose, swept wing, NACA-0008 stabilizers, and motor fairings to pursue low drag.', 'caseStudySupplements.javelin.sections[4].items[1].value'),
+  phoneLine: text('Von Karman ogive nose, swept wing, NACA-0008 stabilizers, and motor fairings', 'caseStudySupplements.javelin.sections[4].items[1].value'),
   leader: null, duration: 8.2, travel: [0, 0.001], caption: [0.7, 7.0], hold: 2.6,
   camera: { ...JOIN.shape, path: [{ t: 0.001, ...JOIN.shape }, { t: 3.4, ...SHAPE_VIEW, fit: AIRCRAFT, at: [0.1], margin: 1.03, lens: 16 }, { t: 4.6, ...WING_VIEW }, { t: 6.5, ...WING_VIEW }, { t: 7.8, ...JOIN.open }, { t: 8.2, ...JOIN.open }] },
   light: light(8.2, SHOP), pose: [], lines: [],
   // (the one quarter's own propeller and nut go see-through: as white paper they would lie over its motor)
   clear: [{ parts: propeller(ONE), out: [3.2, 3.75], in: [7.2, 8.0] }, { parts: AIRCRAFT.filter((name) => !name.includes(ONE[0])), out: [3.2, 3.75], in: [7.2, 8.0], paper: true }],
   overlays: [{ kind: 'parts', inTurn: true, draw: [0.7, 2.0], out: [3.1, 3.4], items: [
-    { label: text('Von Karman ogive nose', `${PAGE}.chapters[1].paragraphs[0]`), part: 'nose', point: at(-195, -17.9, 4.2), stand: mm(3, -58), phoneStand: mm(3, -75), phone: true },
+    { label: text('Von Karman ogive nose', 'caseStudySupplements.javelin.sections[4].items[1].value'), part: 'nose', point: at(-195, -17.9, 4.2), stand: mm(3, -58), phoneStand: mm(3, -75), phone: true },
     { label: text('swept wing', `${PAGE}.chapters[1].paragraphs[0]`), part: 'wing_bottom_left', point: at(93.5, -62.3, -58.8), stand: mm(55, 0), phone: true },
     { label: text('motor fairings', `${PAGE}.chapters[1].paragraphs[0]`), part: 'wing_bottom_left', point: at(56.8, -103.3, -87.6), stand: mm(62, -20), phoneStand: mm(34, -40), phone: true },
-    { label: text('NACA-0008 stabilizers', `${PAGE}.chapters[1].paragraphs[0]`), part: 'tail', point: at(235.3, -1.1, 60.6), stand: mm(42, 10), phoneStand: mm(-6, 75), phone: true },
+    { label: text('NACA-0008 stabilizers', 'caseStudySupplements.javelin.sections[4].items[1].value'), part: 'tail', point: at(235.3, -1.1, 60.6), stand: mm(42, 10), phoneStand: mm(-6, 75), phone: true },
   ] }],
   channels: channels(8.2, { slice: [[3.8, 0], [4.9, 1], [6.3, 1], [7.1, 0]], face: [[4.2, 0], [5.1, 1], [6.1, 1], [6.8, 0]] }),
 };
@@ -437,8 +437,8 @@ const PROPELLERS = {
 const PRINTED = {
   id: 'printed', eyebrow: 'Airframe',
   title: text('Function-matched 3D-printed materials', `${DATA}.highlights[2]`),
-  line: text('PPA-CF serves stiff, heat-exposed structure; ASA permits RF transmission; PC-FR serves flame-retardant parts.', `${PAGE}.chapters[1].paragraphs[1]`),
-  phoneLine: text('PPA-CF serves stiff, heat-exposed structure; ASA permits RF transmission', `${PAGE}.chapters[1].paragraphs[1]`),
+  line: text('PPA-CF serves stiff, heat-exposed structure; ASA permits RF transmission; PC-FR serves flame-retardant parts.', 'caseStudySupplements.javelin.sections[4].items[1].value'),
+  phoneLine: text('PPA-CF serves stiff, heat-exposed structure; ASA permits RF transmission', 'caseStudySupplements.javelin.sections[4].items[1].value'),
   leader: null, duration: 8, travel: [0, 0.001], caption: [0.7, 7.3], hold: 5.6,
   camera: { ...JOIN.nose, path: [{ t: 0.001, ...JOIN.nose }, { t: 3.2, ...view(-46, 14), aim: at(-66, 0, -5), span: mm(320, 160), phoneSpan: mm(310, 240), lens: 18 }, { t: 5.6, ...view(-74, 52), aim: at(-64, 0, -6), span: mm(330, 170), phoneSpan: mm(290, 220), lens: 18 }, { t: 6.3, ...view(-76, 53), aim: at(-64, 0, -6), span: mm(330, 170), phoneSpan: mm(290, 220), lens: 18 }, { t: 7.2, ...JOIN.jig }, { t: 8, ...JOIN.jig }] },
   light: light(8, { ...SHOP, sheen: [[0, 0], [1.0, 1], [6.0, 1], [7.2, 0]], roll: [[0, 0], [1.0, -50], [5.6, 40], [7.2, 0]], environment: [[0, 1.1], [3.6, 1.1], [5.2, 1.9], [6.3, 1.9], [7.0, 1.1]] }), pose: [], lines: [],
@@ -449,7 +449,7 @@ const PRINTED = {
 const TUBES = {
   id: 'tubes', eyebrow: 'Tubes',
   title: text('Designed a dedicated tube-cutting jig.', `${DATA}.details[1].points[2]`),
-  line: text('Carbon tubes reinforce the wing and tail, with a dedicated cutting jig.', `${PAGE}.chapters[1].paragraphs[1]`),
+  line: text('Carbon tubes reinforce the wing and tail, with a dedicated cutting jig.', 'caseStudySupplements.javelin.sections[4].items[1].value'),
   leader: null, duration: 10, travel: [0, 0.001], caption: [0.8, 9.3], hold: 7.4,
   camera: { ...JOIN.jig, path: [{ t: 0.001, ...JOIN.jig }, { t: 2.4, ...view(-56, 27), aim: at(-50, -40, -104), span: mm(280, 124), phoneSpan: mm(230, 170), lens: 18 }, { t: 3.6, ...JOIN.quarter }, { t: 8.8, ...view(-68, 25), aim: at(92, -104, -104), span: mm(230, 178), phoneSpan: mm(190, 190), lens: 18 }, { t: 10, ...JOIN.quarter }] },
   light: light(10, SHOP), pose: [], lines: [],
@@ -460,7 +460,7 @@ const TUBES = {
 const ASSEMBLY = {
   id: 'assembly', eyebrow: 'Assembly',
   title: text('Integrated hardware', `${PAGE}.engineering.checks[2][0]`),
-  line: text('The airframe and CAD are complete, with electronics integrated.', `${PAGE}.chapters[3].paragraphs[0]`),
+  line: text('The airframe and CAD are complete, with electronics integrated.', 'caseStudySupplements.javelin.sections[4].items[3].value'),
   leader: null, duration: 9, travel: [0, 0.001], caption: [1.0, 8.3], hold: 6.6,
   camera: { ...JOIN.bare, path: [{ t: 0.001, ...JOIN.quarter }, { t: 0.8, ...view(-60, 22), fit: wing(), at: [0.5], margin: 1.18, lens: 17 }, { t: 2.0, ...view(-59, 21), fit: BARE, at: [1.8], margin: 1.02, lens: 16 }, { t: 7.6, ...view(-52, 20), fit: BARE, at: [8], margin: 1.06, lens: 16 }, { t: 9, ...JOIN.stand }] },
   light: light(9, SHOP), pose: [], lines: [],

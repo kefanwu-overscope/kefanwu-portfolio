@@ -342,11 +342,11 @@ const STEERING_BEAT = {
 
 const ITERATION = {
   id: 'iteration', eyebrow: 'Iteration',
-  title: text('Chain skipping shaped the steering drive.', 'caseStudyData.aura.chapters[1].paragraphs[0]'), phoneTitle: text('Chain skipping', 'caseStudyData.aura.chapters[1].paragraphs[0]'),
-  line: text('With the large difference in sprocket sizes and the short center distance the chain skipped.', 'caseStudyData.aura.chapters[1].paragraphs[0]'),
+  title: text('Chain skipping shaped the steering drive.', 'caseStudySupplements.aura.sections[5].items[2].value'), phoneTitle: text('Chain skipping', 'caseStudySupplements.aura.sections[1].items[1].value'),
+  line: text('With the large difference in sprocket sizes and the short center distance the chain skipped.', 'caseStudySupplements.aura.sections[5].items[2].value'),
   leader: null, duration: 12, travel: [0, 0.001], caption: [1.2, 5.8], captionAgain: [6.3, 11.7], hold: 4.0,
-  then: { line: text('Redesigning the mount for an 18-tooth driving sprocket set farther away gave enough sprocket spacing to tension the chain and reduced skipping; the final steering reduction is 18:80.', 'caseStudyData.aura.chapters[1].paragraphs[1]'),
-    phoneLine: text('An 18-tooth driving sprocket set farther away gave enough sprocket spacing to tension the chain and reduced skipping', 'caseStudyData.aura.chapters[1].paragraphs[1]') },
+  then: { line: text('Redesigning the mount for an 18-tooth driving sprocket set farther away gave enough sprocket spacing to tension the chain and reduced skipping; the final steering reduction is 18:80.', 'caseStudySupplements.aura.sections[5].items[2].value'),
+    phoneLine: text('An 18-tooth driving sprocket set farther away gave enough sprocket spacing to tension the chain and reduced skipping', 'caseStudySupplements.aura.sections[5].items[2].value') },
   camera: { ...view(-92, 62), lens: 14, fit: STEERING_SET, margin: 1.04, at: [1.15, 2.6, 7.1, 10.5],
     path: [
       { t: 0.001, ...view(-94, 63), ...ABOVE, at: [0] },
@@ -395,8 +395,8 @@ const LOWER = ['housing', 'axle', 'axle_bearings', 'drive_sprocket', 'wheel', 'e
 const GAP = {
   id: 'clearance', eyebrow: 'Clearance',
   title: text('Mechanical clearance', 'caseStudyData.aura.engineering.checks[2][0]'),
-  line: text('After testing several sprocket spacers, the thinnest one that cleared was kept, and shorter bolts were used to mount the drivetrain, freeing space for the rotating parts.', 'caseStudyData.aura.chapters[2].paragraphs[0]'),
-  phoneLine: text('After testing several sprocket spacers, the thinnest one that cleared was kept', 'caseStudyData.aura.chapters[2].paragraphs[0]'),
+  line: text('After testing several sprocket spacers, the thinnest one that cleared was kept, and shorter bolts were used to mount the drivetrain, freeing space for the rotating parts.', 'caseStudySupplements.aura.sections[5].items[3].value'),
+  phoneLine: text('After testing several sprocket spacers, the thinnest one that cleared was kept', 'caseStudySupplements.aura.sections[5].items[3].value'),
   leader: null, duration: 8, travel: [0, 0.001], caption: [1.6, 7.1], hold: 4.4,
   camera: { ...view(-84, 0), lens: 16, fit: [], aim: at(-60, -20, 84), span: mm(300, 192), phoneSpan: mm(248, 261), margin: 1, phone: { aim: at(-34, -20, 84) },
     path: [
@@ -421,7 +421,7 @@ const MOTOR_GEAR = ['Motor can', 'Motor end cap', 'Gear case', 'Gear case screws
 const FIT = {
   id: 'test-fit', eyebrow: 'Test fit',
   title: text('Build iteration', 'caseStudyData.aura.engineering.checks[2][3]'),
-  line: text('Before the steel parts were waterjet-cut and welded, the drivetrain was built as a 3D-printed subassembly to test the fit', 'caseStudyData.aura.chapters[2].paragraphs[1]'),
+  line: text('Before the steel parts were waterjet-cut and welded, the drivetrain was built as a 3D-printed subassembly to test the fit', 'caseStudySupplements.aura.sections[5].items[3].value'),
   leader: null, duration: 7.5, travel: [0, 0.001], caption: [1.1, 6.9], hold: 4.0,
   camera: { ...view(-134, 20), lens: 14, fit: RUNS, at: [3.4], margin: 1.12,
     path: [

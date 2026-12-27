@@ -14,10 +14,10 @@ const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8
 const catalog = JSON.parse(await read('assets/studio-motion/index.json'));
 const steeringNames = new Set(JSON.parse(await read(`assets/studio-motion/${catalog.projects.steering.manifest}`)).nodes.map((node) => node.name));
 
-test('Steering: the shaft alone on the stage in the two FEA beats and the fatigue beat: the rest slides off along it, is hidden out there, and comes back the same way', () => {
+test('Steering: the shaft alone on the stage in the two FEA beats, the screws beat (with the pinion) and the fatigue beat: the rest slides off along it, is hidden out there, and comes back the same way', () => {
   const timeline = buildTimeline(STEERING_TOUR), of = (id) => timeline.beats.find((beat) => beat.id === id);
-  const ripple = of('ripple'), fea = of('fea'), stress = of('stress'), fatigue = of('fatigue'), hardware = of('hardware');
-  assert.deepEqual([stress.index, fatigue.index, hardware.index], [1, 2, 3].map((k) => fea.index + k));
+  const ripple = of('ripple'), fea = of('fea'), stress = of('stress'), shear = of('shear'), fatigue = of('fatigue'), hardware = of('hardware');
+  assert.deepEqual([stress.index, shear.index, fatigue.index, hardware.index], [1, 2, 3, 4].map((k) => fea.index + k));
   const offset = (name, t) => Math.hypot(...(explodeOffset(explodeAt(timeline, t), name, null) || [0])) / 0.006125;
   assert.ok(steeringNames.has(FEA_RESULT.part));
   // What the ripple beat shows above the shaft slides off as that beat ends, and is out (then hidden) before the camera has

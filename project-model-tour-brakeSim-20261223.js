@@ -180,7 +180,7 @@ const JOIN = Object.freeze({
 });
 
 // The opened brake's parts by their names on the page: where each leader ends (the model's own units, on a face seen all the while) and which way it goes.
-const NODES = 'caseStudyData.brakeSim.chapters[1].paragraphs[0]';
+const NODES = 'caseStudySupplements.brakeSim.sections[8].items[2].value';
 const NAMES = Object.freeze([
   { label: text('Rotor', NODES), part: 'rotor_face_outboard', point: [0.035, -0.067, 2.761], phone: true },
   { label: text('Hub', NODES), part: 'hub_ends', point: [0.432, -0.159, 1.7007], phone: true, way: [165, 165] },
@@ -286,7 +286,7 @@ const mapped = ({ key, label, source, scale = source, ticks, name, results, on, 
 const FEA = {
   id: 'strength', eyebrow: 'Strength',
   title: text('Strength on a normal lap', `${CHECK}[3][0]`),
-  line: text('One lap is based on test-day results, the other on the worst case, assuming perfect driving conditions and 2,450 N of downforce', 'caseStudyData.brakeSim.chapters[3].paragraphs[0]'),
+  line: text('One lap is based on test-day results, the other on the worst case, assuming perfect driving conditions and 2,450 N of downforce', 'caseStudySupplements.brakeSim.sections[8].items[4].value'),
   evidence: text('Calculated', `${CHECK}[3][3]`),
   leader: null, duration: 9.4, travel: [0, 0.001], caption: [0.9, 8.8], hold: 3.8,
   camera: { ...MAPPED, fit: [], margin: 1, legendBand: true, path: [{ t: 0.001, ...JOIN.disc, legendBand: false }, { t: 1.3, ...MAPPED, hold: 8.0 }, { t: 9.4, ...MAPPED }] },
@@ -294,7 +294,7 @@ const FEA = {
   field: { part: 'rotor_face_outboard', sweep: [1.35, 2.35], stress: [4.9, 5.7], out: [8.9, 9.3] },
   overlays: mapped({ key: 'strength', label: 'Factor of safety', source: `${MAPS}[0].evidence`, scale: `${MAPS}[0].note`, ticks: ['6+', '1'], name: text('Lowest factor of safety', `${CASES}.rows[3][0]`), on: 1.9, off: 8.75, results: [
     [0, text('2.95', `${CHECK}[3][2]`), [text('Based on test-day results', `${CASES}.head[1]`)]],
-    [5.3, text('1.19', `${CHECK}[3][2]`), [text('Based on the worst case', `${CASES}.head[2]`), text('Perfect driving, 2,450 N of downforce', `${CHECK}[3][2]`)]],
+    [5.3, text('1.19', `${CHECK}[3][2]`), [text('Based on the worst case', `${CASES}.head[2]`), text('Perfect driving, 2,450 N of downforce', 'caseStudySupplements.brakeSim.sections[8].items[6].value')]],
   ] }),
   channels: channels(9.4, { ...ALONE }),
 };
@@ -319,7 +319,7 @@ const FIELD = (name, fields) => Object.freeze({ url: `assets/model-tour/brake-v3
 const STATUS = {
   id: 'status', eyebrow: 'Status',
   title: text('Status', 'caseStudyData.brakeSim.summary[2][0]'),
-  line: text('Caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps.', 'caseStudyData.brakeSim.chapters[3].paragraphs[1]'),
+  line: text('Caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps.', 'caseStudySupplements.brakeSim.sections[8].items[4].value'),
   leader: null, duration: 10.4, travel: [0, 0.001], caption: [1.0, 8.6], hold: 6.0,
   camera: { ...view(-15, 15), lens: 8, fit: BRAKE, at: [9], margin: 1.12,
     path: [

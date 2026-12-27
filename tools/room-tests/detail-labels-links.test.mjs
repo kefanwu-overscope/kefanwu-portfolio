@@ -71,7 +71,7 @@ const source = /\n  const VALUE = [\s\S]*?\n  const summaryRows = editorial\.sum
 const summary = (editorial) => vm.runInNewContext(`${source}\nsummaryRows`, { editorial, escape });
 
 test('Six results open with their figure; the other eleven keep their sentence', () => {
-  const FIGURES = { steering: '0.9 kg', brakeSim: '22%', jacket: '17°C', scanner: '2,206', aura: '300 lb', lineFollower: '33.6%' };
+  const FIGURES = { steering: 'About 1°', brakeSim: '22%', jacket: '17°C', scanner: '2,206', aura: '300 lb', lineFollower: '33.6%' };
   assert.equal(Object.keys(pages).length, 17);
   for (const [key, editorial] of Object.entries(pages)) {
     assert.deepEqual([...editorial.summary].map(([label]) => label), ['My role', 'Result', 'Status'], key);

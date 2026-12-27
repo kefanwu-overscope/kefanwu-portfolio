@@ -20,14 +20,14 @@ test('The opening: apart in order from frame 0, a moment open, all but closed as
   assert.deepEqual(tourConflicts(timeline), []);
   const beat = of('result');
   assert.equal(explodeAt(timeline, 0), null, 'frame 0 is the cover'); assert.equal(explodeAt(timeline, 0.35), null);
-  const open = names.filter((name) => far(name, 2.85) > 5);
+  const open = names.filter((name) => far(name, 2.15) > 5);
   assert(open.length > 40, `${open.length} parts leave their places`);
   // the last to go is the first to come back, each a little after its neighbour
   const starts = open.map((name) => { let t = 0.35; while (far(name, t) < 0.2) t += 0.01; return +t.toFixed(2); });
   assert(new Set(starts).size > 8, 'one after another'); assert(Math.max(...starts) < 1.7);
   for (const name of names) assert(far(name, beat.caption[0]) < 10, `${name}: ${far(name, beat.caption[0]).toFixed(2)} mm from its place as the words come`);
   for (const name of names) assert(far(name, beat.leaderIn) < 1, `${name}: whole as the leader comes`);
-  assert.equal(wheelAt(timeline, 2.85), 0);
+  assert.equal(wheelAt(timeline, 2.15), 0);
   // (the first picture, and the tour's start, wait for no view of this beat: they frame the page's own parts and say so)
   const own = new Set([...names, ...groups.values()]), views = timeline.extraKeys.filter((extra) => extra.beat === beat.index).map((extra) => extra.camera);
   assert(views.length >= 4 && views.every((view) => view.early && view.fit.every((name) => own.has(name))));

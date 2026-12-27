@@ -107,7 +107,7 @@ const ON_METAL = `float heatLight = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0
 const FAST = [9.9, 13.8]; // (s of the live beat: between them the run's laps go by faster than the point on the course)
 const PRESS = [13, 28]; // (a braking's arrows, mm long: 40 kJ and 60 kJ)
 export function heatBeats({ text, at, mm, view, light, channels, pageLight, join, faceOn, massEnd, parts, brake, mount, caliperAll, alone, stopped }) {
-  const page = 'caseStudyData.brakeSim', chapter = `${page}.chapters[1].paragraphs[0]`, DEG = Math.PI / 180;
+  const page = 'caseStudyData.brakeSim', chapter = 'caseStudySupplements.brakeSim.sections[8].items[2].value', DEG = Math.PI / 180;
   const ringAt = (r, degrees, x = 0) => at(x, r * Math.cos(degrees * DEG), r * Math.sin(degrees * DEG)), ghosted = [...parts.caliperOut, 'caliper_screws'];
   const tints = (time, draw, out) => [{ parts: parts.rotor, ramp: HEAT.ramp, range: HEAT.range, value: worn(time, 'rotor'), draw, out }];
   const scale = (draw, out) => ({ kind: 'heat', label: text('Temperature', `${page}.chapters[2].title`), labels: { band: text('350–450°C', `${page}.engineering.checks[1][2]`) }, band: [350, 450], draw, out });

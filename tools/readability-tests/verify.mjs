@@ -32,6 +32,16 @@ function data(source) {
   return plain(context.window);
 }
 const original = data(oldSources);
+// The site as published before the 2026-12-27 copy change (below): the reading copy it replaced is put back, so that every earlier approved wording is still held
+// against what was published then; the new wording is checked with the chapters.
+const copyEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270109-copy.json'));
+assert(/^owner approval/.test(copyEdits.status), 'The copy edits cite the owner approval');
+const published = data(sources);
+for (const { path, from } of [...copyEdits.reading, ...copyEdits.titles]) {
+  assert(path[0] === 'caseStudyData' && path[2] === 'chapters' && path.length === 5 && ['paragraphs', 'title'].includes(path[4]), `Copy change is a chapter's reading copy or title: ${path.join('.')}`);
+  path.slice(0, -1).reduce((node, key) => node?.[key], published)[path.at(-1)] = plain(from);
+}
+for (const { path, from, add } of copyEdits.edits) if (!add) path.slice(0, -1).reduce((node, key) => node?.[key], published)[path.at(-1)] = plain(from);
 // Owner-approved content edits since the baseline (2026-10-22): first-screen My role / Result / Status
 // summaries, card-matching project names, AURA title, Mk.7 seat role, Vine design-pressure wording and
 // lineFollower attribution. Edits never touch chapter archives and only replace existing baseline fields.
@@ -192,7 +202,7 @@ assert(/^owner request/.test(carbonStatusEdits.status), 'The carbon seat status 
 for (const { path, from, value } of carbonStatusEdits.edits) {
   assert(path[1] === 'carbonSeat' && !path.includes('detailParagraphs'), `Carbon status edit stays with the seat and out of the archive: ${path.join('.')}`);
   // (the baseline has the archive in a chapter's place: its reading copy is held to the edit itself)
-  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value, `Carbon status reading copy says what the edit says: ${path.join('.')}`); continue; }
+  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], published[path[0]]) === value, `Carbon status reading copy says what the edit says: ${path.join('.')}`); continue; }
   const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
   assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Carbon status edit replaces the exact baseline value: ${path.join('.')}`);
   parent[key] = plain(value);
@@ -203,7 +213,7 @@ const lineEdits = JSON.parse(await read('tools/readability-tests/approved-edits-
 assert(/^owner request/.test(lineEdits.status), 'The line follower edits cite the owner request');
 for (const { path, from, value, add } of lineEdits.edits) {
   assert(path[1] === 'lineFollower' && !path.includes('detailParagraphs'), `Line follower edit stays with the project and out of the archive: ${path.join('.')}`);
-  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value, `Line follower reading copy says what the edit says: ${path.join('.')}`); continue; }
+  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], published[path[0]]) === value, `Line follower reading copy says what the edit says: ${path.join('.')}`); continue; }
   const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
   if (add) { assert(Array.isArray(parent) && key === parent.length, `Line follower addition is a new last item: ${path.join('.')}`); parent.push(plain(value)); continue; }
   assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Line follower edit replaces the exact baseline value: ${path.join('.')}`);
@@ -228,7 +238,7 @@ assert(/^owner request/.test(guitarEdits.status), 'The guitar edits cite the own
 const fixEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20261230-tour-fixes.json')), fixed = new Set(fixEdits.edits.map(({ path }) => path.join('.')));
 for (const { path, from, value, add } of guitarEdits.edits) {
   assert(path[1] === 'telecaster' && !path.includes('detailParagraphs'), `Guitar edit stays with the project and out of the archive: ${path.join('.')}`);
-  if (path[2] === 'chapters') { assert(['paragraphs', 'title'].includes(path[4]) && (fixed.has(path.join('.')) || path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value), `Guitar reading copy says what the edit says: ${path.join('.')}`); continue; }
+  if (path[2] === 'chapters') { assert(['paragraphs', 'title'].includes(path[4]) && (fixed.has(path.join('.')) || path.slice(1).reduce((node, key) => node?.[key], published[path[0]]) === value), `Guitar reading copy says what the edit says: ${path.join('.')}`); continue; }
   const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
   if (add) { assert(Array.isArray(parent) && key === parent.length, `Guitar addition is a new last item: ${path.join('.')}`); parent.push(plain(value)); continue; }
   assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Guitar edit replaces the exact baseline value: ${path.join('.')}`);
@@ -239,7 +249,7 @@ for (const { path, from, value, add } of guitarEdits.edits) {
 assert(/^owner request/.test(fixEdits.status), 'The corrections cite the owner request');
 for (const { path, from, value } of fixEdits.edits) {
   assert(['pool', 'telecaster'].includes(path[1]) && !path.includes('detailParagraphs'), `Correction stays with the two projects and out of the archive: ${path.join('.')}`);
-  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value, `Corrected reading copy says what the edit says: ${path.join('.')}`); continue; }
+  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], published[path[0]]) === value, `Corrected reading copy says what the edit says: ${path.join('.')}`); continue; }
   const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
   assert(parent && JSON.stringify(parent[key]) === JSON.stringify(from), `Correction replaces the exact baseline value: ${path.join('.')}`);
   parent[key] = plain(value);
@@ -301,7 +311,7 @@ assert(/^owner request/.test(scannerEdits.status), 'The scanner edits cite the o
 for (const { path, from, value, add, insert, part } of scannerEdits.edits) {
   assert(path[1] === 'scanner' && !path.includes('detailParagraphs'), `Scanner edit stays with the scanner and out of the archives: ${path.join('.')}`);
   // (a chapter's reading copy is not the archive: its archive, detailParagraphs, is compared with the baseline below)
-  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]) === value, `Scanner reading copy says what the edit says: ${path.join('.')}`); continue; }
+  if (path[2] === 'chapters') { assert(path[4] === 'paragraphs' && path.slice(1).reduce((node, key) => node?.[key], published[path[0]]) === value, `Scanner reading copy says what the edit says: ${path.join('.')}`); continue; }
   const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
   // (an item put in between moves those after it one on; a "part" edit names the words it changes, once in their text)
   if (insert) { assert(Array.isArray(parent) && key < parent.length && !parent.some(({ id }) => id === value.id), `Scanner item is new: ${path.join('.')}`); parent.splice(key, 0, plain(value)); continue; }
@@ -327,7 +337,7 @@ const weekEdits = JSON.parse(await read('tools/readability-tests/approved-edits-
 assert(/^owner correction/.test(weekEdits.status), 'The scanner duration edits cite the owner correction');
 for (const { path, from, value, archive } of weekEdits.edits) {
   assert(path[1] === 'scanner' && from !== value && from.replace(/one-week/i, 'two-week').replace('in one week', 'in two weeks').toLowerCase() === value.toLowerCase(), `Only the scanner's duration changes: ${path.join('.')}`);
-  assert.equal(path.slice(1).reduce((node, key) => node?.[key], data(sources)[path[0]]), value, `The page says two weeks: ${path.join('.')}`);
+  assert.equal(path.slice(1).reduce((node, key) => node?.[key], published[path[0]]), value, `The page says two weeks: ${path.join('.')}`);
   if (path[2] === 'chapters' && !archive) { assert.equal(path[4], 'paragraphs', 'Scanner reading copy'); continue; }
   assert.equal(Boolean(archive), path[4] === 'detailParagraphs', `An archive edit says so: ${path.join('.')}`);
   // (the baseline keeps a chapter's archive as its paragraphs)
@@ -381,7 +391,7 @@ assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 8
 const current = data(sources);
 const ftcPlay = JSON.parse(await read('tools/readability-tests/approved-edits-20270102-ftc.json'));
 for (const { path, from, value } of ftcPlay.edits) {
-  assert.deepEqual(path.reduce((obj,k)=>obj[k],current.caseStudyData.ftc),value);
+  assert.deepEqual(path.reduce((obj,k)=>obj[k],published.caseStudyData.ftc),value);
   if (path[0] === 'chapters') { assert.deepEqual(path,['chapters',3,'paragraphs',1]); continue; }
   assert.equal(path[0],'engineering');
   const record=path.slice(0,-1).reduce((obj,k)=>obj[k],original.caseStudyData.ftc);
@@ -399,7 +409,7 @@ const play = JSON.parse(await read('tools/readability-tests/approved-edits-20270
 expandedChapters.add('pool/iteration');
 for (const { path, from, value } of play.edits) {
   assert.equal(path[1], 'pool');
-  assert.deepEqual(path.reduce((obj, key) => obj[key], current), value, path.join('.'));
+  assert.deepEqual(path.reduce((obj, key) => obj[key], published), value, path.join('.'));
   if (path[4] === 'paragraphs') continue; // reading copy has no equivalent in the archive baseline
   if (path[4] === 'detailParagraphs') {
     assert.deepEqual(path.slice(2), ['chapters', 3, 'detailParagraphs', 1]);
@@ -413,7 +423,7 @@ const kit = JSON.parse(await read('tools/readability-tests/approved-edits-202701
 expandedChapters.add('education/testing');
 for (const {path, from, value, add} of kit.edits) {
   assert.equal(path[1], 'education');
-  assert.deepEqual(path.reduce((o,k) => o[k], current), value, path.join('.'));
+  assert.deepEqual(path.reduce((o,k) => o[k], published), value, path.join('.'));
   if (path[4] === 'paragraphs') continue;
   if (add) assert.deepEqual(path, ['caseStudySupplements','education','sections',4]);
   if (path[4] === 'detailParagraphs') {
@@ -629,6 +639,16 @@ for (const { path, from, value } of worstCaseEdits.reading) { const entry = roto
 const rotorReading = new Set(rotorEdits.reading.map(({ path }) => path.join('.')));
 for (const { path } of rotorEdits.reading) assert(path[1] === 'brakeSim' && path[2] === 'chapters' && ['paragraphs', 'title'].includes(path[4]));
 
+// 2026-12-27 the page copy as a short design review, 12 projects (owner's approval; copy-20270109), after every edit above: goals, constraints, results and closing
+// lines, and the reading copy and three titles of their chapters. What the page no longer says stands in a new last section, "Design review notes"; the archive keeps its words.
+for (const { path, from, value, add, remove } of copyEdits.edits) {
+  assert(!path.includes('detailParagraphs') && !path.includes('chapters'), `Copy edit stays out of the archives: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original), key = path.at(-1);
+  if (add) { assert(Array.isArray(parent) && path.at(-2) === 'sections' && key === parent.length && value.title === 'Design review notes', `Copy addition is a new last section: ${path.join('.')}`); parent.push(plain(value)); continue; }
+  assert.deepEqual(parent[key], from, `Copy edit replaces the exact published value: ${path.join('.')}`);
+  if (remove) delete parent[key]; else parent[key] = plain(value);
+}
+
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
   assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
   assert.deepEqual(Object.keys(current.caseStudyData), keys);
@@ -649,16 +669,17 @@ await check('17 projects / 68 chapter archives preserve the exact baseline parag
       assert.deepEqual(chapter.detailParagraphs, old.paragraphs, `${key}/${old.id}: verbatim engineering archive`);
       assert(chapter.paragraphs.length >= 1 && chapter.paragraphs.length <= 2, `${key}/${old.id}: one or two compact paragraphs`);
       assert(chapter.paragraphs.every(text => typeof text === 'string' && text.trim()), `${key}/${old.id}: no empty reading copy`);
-      if (key === addition.key) { assert.deepEqual(chapter.paragraphs, newReading.get(old.id), `${key}/${old.id}: reading copy as added`); assert.equal(chapter.title, old.title, `${key}/${old.id}: title as added`); }
+      const now = copyEdits.reading.find(({ path }) => path[1] === key && path[3] === index); if (now) assert.deepEqual(chapter.paragraphs, now.value, `${key}/${old.id}: reading copy as approved`);
+      if (key === addition.key) { assert.deepEqual(now.from, newReading.get(old.id), `${key}/${old.id}: reading copy as added`); assert.equal(chapter.title, old.title, `${key}/${old.id}: title as added`); }
       const reading = chapter.paragraphs.join(' ').length;
       assert(reading < old.paragraphs.join(' ').length || (expandedChapters.has(`${key}/${old.id}`) && reading <= refreshEdits.readingCap), `${key}/${old.id}: first reading is shorter (or a listed 2026-11-20 expansion within the cap)`);
       chapter.title = old.title; chapter.paragraphs = old.paragraphs; delete chapter.detailParagraphs;
     }
     assert.deepEqual(after, before, `${key}: identities, labels, summaries, engineering checks, notes, images, covers, downloads and next route`);
   }
-  for (const { path, value } of [...[...brakeEdits.reading, ...design.reading].filter(({ path }) => !rotorReading.has(path.join('.'))), ...rotorEdits.reading]) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Approved reading copy: ${path.join('.')}`);
-  for (const { path, value } of javelinEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Javelin reading copy: ${path.join('.')}`);
-  for (const { path, value } of carbonEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Carbon seat reading copy: ${path.join('.')}`);
+  for (const { path, value } of [...[...brakeEdits.reading, ...design.reading].filter(({ path }) => !rotorReading.has(path.join('.'))), ...rotorEdits.reading]) assert.equal(path.reduce((node, key) => node?.[key], published), value, `Approved reading copy: ${path.join('.')}`);
+  for (const { path, value } of javelinEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], published), value, `Javelin reading copy: ${path.join('.')}`);
+  for (const { path, value } of carbonEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], published), value, `Carbon seat reading copy: ${path.join('.')}`);
   assert.equal(chapterCount, 68);
   assert.equal(paragraphCount, 143);
   for (const name of ['projectData', 'caseStudySupplements', 'caseStudyMedia']) assert.deepEqual(current[name], original[name], `${name} preserved in full`);
