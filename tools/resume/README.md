@@ -19,7 +19,10 @@ the PDF changes; it is the complete, non-interactive accessible text equivalent.
 Do not infer new dates, rewrite targets as measured results, or silently edit
 the downloadable document while updating this visual surface.
 
-The current preview is 201,388 bytes. It uses about 20.5 MiB of RGBA pixels,
+On 2026-12-27 one phrase changed (AURA, about 400 lb tested): source `WEBSITE/releases/resume-payload-20261227/resume-source.html`, exported with
+Playwright's `page.pdf` (`preferCSSPageSize`, `printBackground`, `tagged`), preview by pdf.js 5.6.205 on a plain 2D canvas.
+
+The current preview is 148,336 bytes. It uses about 20.5 MiB of RGBA pixels,
 roughly 27.4 MiB with mipmaps; this is a fidelity tradeoff, not a GPU-memory
 reduction. One texture and one reader image are retained, and the old repeated
 character-range layout/rasterization is removed. Add an immutable Vercel cache

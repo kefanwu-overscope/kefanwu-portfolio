@@ -785,7 +785,9 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // 2026-10-22: corrected public résumé, its desk preview, and new dated presentation variants.
     ['assets/kefan-wu-resume.pdf', 'assets/resume/manifest.json', 'assets/resume/resume.bcce93bcc67b1ae9.webp', 'assets/resume/resume.6e2237ad0f315510.webp',
       // 2026-10-23: seat wording aligned to the Job App October résumé.
-      'assets/resume/resume.89405880a231552a.webp'].includes(name) ||
+      'assets/resume/resume.89405880a231552a.webp',
+      // 2026-12-27: AURA's tested payload, about 400 lb.
+      'assets/resume/resume.8bbc82c4da6cfe17.webp'].includes(name) ||
     ['assets/exploded/manifest-white-20261022.json', 'assets/exploded/manifest-detail-white-20261022.json'].includes(name) ||
     // 2026-10-24: scanner recolour pilot repoints its studio-motion source manifest
     // and the room catalogue to the recoloured scanner exhibit.

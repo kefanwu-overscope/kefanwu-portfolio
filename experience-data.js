@@ -30,6 +30,6 @@ export const RESUME = {
   contact: [
     { label: "kwu@olin.edu",           href: "mailto:kwu@olin.edu" },
     { label: "LinkedIn",               href: "https://www.linkedin.com/in/kefan-wu-olin/" },
-    { label: "Download resume (PDF)",  href: "assets/kefan-wu-resume.pdf?v=8aef14b9d874" },
+    { label: "Download resume (PDF)",  href: "assets/kefan-wu-resume.pdf?v=c11b1c3b3de1" },
   ],
 };

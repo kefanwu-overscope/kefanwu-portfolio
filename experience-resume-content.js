@@ -1,8 +1,8 @@
 /* Accessible text equivalent of the canonical printed résumé.
- * Source: assets/kefan-wu-resume.pdf (rebuilt 2026-10-22, updated 2026-10-23; seat wording aligned to the Job App October résumé 2026-10-23), checked against its extracted text.
- * PDF SHA-256: 8AEF14B9D874BC846B23F14B7A226220FA9784501E28DE8E0F6C6C4F3D038138 (links use ?v=8aef14b9d874)
- * Page preview: assets/resume/resume.89405880a231552a.webp
- *   (SHA-256 89405880A231552AB601747F9F80C98BE3DDC3ED2EB3E5CCDBC004FE8633EF7D; see assets/resume/manifest.json)
+ * Source: assets/kefan-wu-resume.pdf (rebuilt 2026-10-22, updated 2026-10-23; seat wording aligned to the Job App October résumé 2026-10-23; AURA payload 2026-12-27), checked against its extracted text.
+ * PDF SHA-256: C11B1C3B3DE1D25C2CC1956F03795624FD88B533AF59C5EBF4984ED29AFD2ED2 (links use ?v=c11b1c3b3de1)
+ * Page preview: assets/resume/resume.8bbc82c4da6cfe17.webp
+ *   (SHA-256 8BBC82C4DA6CFE17ED9C073B424FC095EC7753B8099D6BD077588CFFF350B123; see assets/resume/manifest.json)
  * Keep this text synchronized with the PDF-derived page image. Dates, targets,
  * measurements, and wording are preserved from that source, not inferred.
  * The caller supplies screen-reader-only styling; this contains no controls.
@@ -51,7 +51,7 @@ const researchPoints = [
 ];
 
 const auraPoints = [
-  "Designed front swerve-drive modules for an autonomous luggage robot: 200 lb target, 300 lb tested. NEMA 23 steppers via 18:80 chain steering reduction, 24 V MY1016Z DC drive motors via a 9:16 sprocket ratio.",
+  "Designed front swerve-drive modules for an autonomous luggage robot: 200 lb target, about 400 lb tested. NEMA 23 steppers via 18:80 chain steering reduction, 24 V MY1016Z DC drive motors via a 9:16 sprocket ratio.",
   "Diagnosed and fixed chain skip, backlash, and shaft misalignment in durability, impact, and load tests",
   "Waterjet-cut 0.25 in A36 steel wheel housings and motor mounts on an OMAX; TIG-welded the assemblies",
 ];

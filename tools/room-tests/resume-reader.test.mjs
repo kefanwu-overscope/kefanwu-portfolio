@@ -351,7 +351,7 @@ test('Reader keeps native PDF actions and the complete non-interactive accessibl
   assert.equal((accessible.match(/<h3>/g) || []).length, 4);
   assert.equal((accessible.match(/<li>/g) || []).length, 16);
   assert(!/<(?:a|button|input|select|textarea|iframe)\b/i.test(accessible));
-  assert(accessible.includes('200 lb target, 300 lb tested.'));
+  assert(accessible.includes('200 lb target, about 400 lb tested.'));
   assert(accessible.includes('300 km/h design target'));
   assert(accessible.includes('22 km, sub-30-minute endurance design target'));
   h.reader.dispose();

@@ -2,6 +2,15 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The résumé says about 400 lb for AURA too · 2026-12-27
+
+Commit: this release. Parent `27d2f5b2`, label `resume-20270114`.
+
+- **Why.** The page said about 400 lb, the public résumé PDF and the studio's copy of it 300 lb. The owner approved the change.
+- **Change.** One phrase of the PDF: "200 lb target, about 400 lb tested." Everything else on the page renders identically. Exported by Chrome (tagged) from `../releases/resume-payload-20261227/resume-source.html`; Author, Subject and Keywords copied from the previous file.
+- **Files.** `assets/kefan-wu-resume.pdf` SHA-256 `c11b1c3b3de1d25c2cc1956f03795624fd88b533af59c5ebf4984ed29afd2ed2`, links `?v=c11b1c3b3de1`. Desk picture `assets/resume/resume.8bbc82c4da6cfe17.webp` (pdf.js in Chrome, lossless), with its immutable rule. The studio's text and tests follow.
+- **Not changed.** The résumé still says 23% and 2.455 for the brake rotor. The application résumés in the Job App project were not touched.
+
 > Three branches from `6ee20da8` are released together: the three entries below. Labels: `aura-20270113`, `jacket-20270113`, `pace-20270112`; the files that AURA and another branch changed (`case-study.js`, `case-study-data.js`) have `whole-20270113`.
 
 ## AURA's whole robot opens its tour, a race car ends it; about 400 lb; shorter captions · 2026-12-27
