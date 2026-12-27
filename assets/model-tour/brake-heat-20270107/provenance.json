@@ -1,0 +1,47 @@
+{
+ "schema": "model-tour-heat-provenance-v1",
+ "date": "2026-12-27",
+ "asset": {
+  "file": "trace.js",
+  "bytes": 14249,
+  "sha256": "c35d841303c2f68728dfefe047173d0651f4cf12d0650dec9577ce6953564af9",
+  "format": "pairs: ms since the pair before, change since the pair before (temperatures in 0.1 °C, speed in 0.01 m/s for one lap); BRAKING: [from s, to s, kJ] in the lap",
+  "builder": "tools/model-tour/brake-tour/trace.py"
+ },
+ "source": {
+  "run": "the owner's own endurance thermal model (MATLAB) with the V3 rotor: metal volume 69,062 mm3 and cooled area 43,320 mm2 from the CAD outline, everything else as in the design review: 22 laps of 61.81 s, a step of about 9 ms, front brake",
+  "columns": "front rotor temperature; for one lap (every lap is driven alike) speed, braking power and brake on or off",
+  "model": "lumped: one temperature for the whole rotor (the model's pad, hub and caliper temperatures are not published here)",
+  "notPublished": "the script and the full run are not in this repository",
+  "kind": "a simulation, not a measurement"
+ },
+ "checked": {
+  "shareOfTheRunIn350To450After3Laps_percent": {
+   "run": 94.19,
+   "thisFile": 94.18,
+   "page": 94.2
+  },
+  "lastLapRotor_C": {
+   "run": [
+    340.4,
+    457.8
+   ],
+   "thisFile": [
+    340.4,
+    457.8
+   ]
+  },
+  "sameModelDesignReviewRotor_percent": 90.75
+ },
+ "thinning": {
+  "rule": "both ends and every one of a column's own peaks and troughs are points; between them as many as keep the straight lines this near to every sample of the run",
+  "furthestFromTheRun": {
+   "rotor_C": 0.23,
+   "speed_m_s": 0.035
+  },
+  "points": {
+   "rotor": 1744,
+   "speedOneLap": 131
+  }
+ }
+}

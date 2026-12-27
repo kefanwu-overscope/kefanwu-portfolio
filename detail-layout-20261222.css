@@ -108,3 +108,20 @@
   .version-row p { margin-top: 4px; }
   .version-small img { width: 72px; height: 72px; }
 }
+
+/* The brake rotor's two cases (rotor-v3-20270107): one table, then the maps in pairs; on a phone the maps stand one under the other. */
+.chapter-cases .chapter-figure { --media-padding: 0px; max-width: 1120px; width: 100%; }
+.cases-table { width: 100%; max-width: 1120px; border-collapse: collapse; margin-bottom: 18px; font-size: 17px; line-height: 1.45; }
+.cases-table :is(th, td) { padding: 13px 20px 13px 0; border-top: 1px solid rgba(17, 19, 22, .14); text-align: left; vertical-align: top; font-weight: 400; }
+.cases-table thead th { border-top: 0; font-weight: 600; }
+.cases-table tbody th { width: 25%; font-weight: 600; }
+.cases-table td { width: 37.5%; font-variant-numeric: tabular-nums; }
+.cases-name { display: none; }
+@media screen and (max-width: 720px) {
+  .cases-table, .cases-table :is(tbody, tr, th, td) { display: block; width: auto; }
+  .cases-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cases-table tr { padding: 14px 0; border-top: 1px solid rgba(17, 19, 22, .14); }
+  .cases-table tbody :is(th, td) { width: auto; padding: 0 0 6px; border: 0; }
+  .cases-name { display: block; font-size: 14px; color: #5a6470; }
+  .chapter-cases .shot-pair { grid-template-columns: 1fr; }
+}

@@ -4,7 +4,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { buildTimeline, beatIndexAt, cameraAt, captionAt, channelAt, explodeAt, explodeOffset, keepTogether, lightAt, overlayDraw, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
 import * as MODULE from '../../project-model-tour-brakeSim-20261223.js';
 import { CLAMPED, CUT, CUTTING, MIDDLE, OVER, ROTOR, rotorRings, SHEET, SLATS } from '../../project-model-tour-brake-cut-20261223.js';
@@ -32,7 +34,7 @@ const snapshot = (t) => { const beat = timeline.beats[beatIndexAt(timeline, t)];
   return round({ camera: cameraAt(timeline, t), channels: channelsAt(t), placement: placement(t).map(([name, { position, quaternion, visible, opacity }]) => [name, position, quaternion, visible, opacity]), caption: captionAt(timeline, t), light: lightAt(timeline, t), explode: explodeAt(timeline, t),
     overlays: beat.overlays.map((overlay) => overlayDraw(overlay, t, beat)) }); };
 
-const DESIGN = ['result', 'goal', 'material', 'thermal-model', 'versions', 'mass', 'thermal-result'], FABRICATION = MODULE.FABRICATION_IDS;
+const DESIGN = ['result', 'goal', 'material', 'thermal-model', 'versions', 'mass', 'thermal-result', 'strength', 'fatigue'], FABRICATION = MODULE.FABRICATION_IDS;
 
 test('The engine lists the brake tour; two chapters; every caption stands long enough for its words', () => {
   assert.equal(TOUR_MODULES.brakeSim, './project-model-tour-brakeSim-20261223.js');
@@ -45,9 +47,9 @@ test('The engine lists the brake tour; two chapters; every caption stands long e
     assert(b - a >= Math.max(4.3, 0.18 * longest) - 1e-9, `${beat.id}: ${(b - a).toFixed(2)} s for ${longest} words`);
     assert(beat.holdTime > a + 0.6 && beat.holdTime < b - 0.3, `${beat.id}: its still picture shows the words whole`);
   }
-  // The owner's wish: five to six seconds, one caption.
+  // The owner's wish: five to six seconds, one caption (half a second more since V3 is the fifth disc).
   const versions = beatOf('versions');
-  assert(versions.duration >= 5 && versions.duration <= 6 && !versions.phoneLine && !versions.captionAgain);
+  assert(versions.duration >= 5 && versions.duration <= 6.5 && !versions.phoneLine && !versions.captionAgain);
   assert.deepEqual(tourConflicts(timeline), []);
 });
 
@@ -124,9 +126,10 @@ test('Words of the tour that do not part at their hyphen: each stands in a capti
   for (const line of lines) assert.equal(keepTogether(line, false, TOUR.whole).replaceAll('-\u2060', '-'), keepTogether(line));
 });
 
-test('It keeps silent about what is not settled: the old strength numbers, pins and thicknesses, makers and other people\'s analyses', () => {
+test('It keeps silent about what is not settled: the design review\'s strength numbers, pins and thicknesses, makers and other people\'s analyses', () => {
   const said = [...stageStrings(TOUR).map(({ text }) => text), ...TOUR.beats.map(({ eyebrow }) => eyebrow), ...TOUR.beats.flatMap(({ overlays = [] }) => overlays.map(({ say }) => say?.text || ''))].join(' | ');
-  assert(!/2\.455|0\.52|factor of safety|von mises|deformation|equivalent life/i.test(said), 'no strength result');
+  assert(!/107,000|7,700|about 150|100,000|2\.455|0\.52|5\.56|53\.95|90\.75|von mises|deformation|equivalent life|82\.8/i.test(said), 'none of the design review\'s strength results, no lap time beside the logged power');
+  assert(!/not (yet )?(been )?(cut|made|tested|fitted)|was (cut|surface-ground|fitted|tested)/i.test(said), 'the method, and nothing about which disc was cut (owner, 2026-12-27)');
   assert(!/\b(three|four|five|six|\d+)[- ](brake )?pins?\b|\bpins?\b/i.test(said), 'nothing about pins');
   assert(!/\d\s?mm\b|0\.1\d+ in\b|thick/i.test(said), 'no thickness'); assert(!/october|fitted to the car|on the car/i.test(said));
   assert(!/[↗↖↘↙一-鿿]/.test(said));
@@ -135,14 +138,14 @@ test('It keeps silent about what is not settled: the old strength numbers, pins 
   for (const [, file] of source.matchAll(/['"](assets\/[^'"]+)['"]/g)) assert(existsSync(new URL(`../../${file}`, import.meta.url)), file);
 });
 
-test('The waterjet cuts the rotor itself: its outline, seventy-two holes and seats; the plate is clamped; what falls goes between the slats', () => {
+test('The waterjet cuts the rotor itself: its outline, sixty holes and seats; the plate is clamped; what falls goes between the slats', () => {
   // The outline is the one the model was made from.
-  const own = rotorRings(), model = rings('design-review'), far = (a, b) => { assert.equal(a.length, b.length); return Math.max(...a.map(([x, y], i) => Math.hypot(x - b[i][0], y - b[i][1]))); };
+  const own = rotorRings(), model = rings('v3'), far = (a, b) => { assert.equal(a.length, b.length); return Math.max(...a.map(([x, y], i) => Math.hypot(x - b[i][0], y - b[i][1]))); };
   assert(far(own.outer, model.outer) < 1e-9); assert(far(own.inner, model.bore) < 1e-9); own.openings.forEach((ring, k) => assert(far(ring, model.openings[k]) < 1e-9));
-  assert.equal(own.openings.length, 72); assert.equal(CUT.thickness, THICKNESS); assert.equal(ROTOR.thickness, THICKNESS);
+  assert.equal(own.openings.length, 60); assert.equal(CUT.thickness, THICKNESS); assert.equal(ROTOR.thickness, THICKNESS);
   // Every hole, then the inside, then the rim, while the view stands on the plate; the disc leaves only when it is cut out.
   const beat = beatOf('waterjet'), cut = CUT.loops;
-  assert.equal(CUT.done, 0, 'the plate comes in whole'); assert.deepEqual(cut.map(({ kind }) => kind), [...Array(72).fill('hole'), 'window', 'outline']);
+  assert.equal(CUT.done, 0, 'the plate comes in whole'); assert.deepEqual(cut.map(({ kind }) => kind), [...Array(60).fill('hole'), 'window', 'outline']);
   for (const loop of cut) assert(loop.opens >= CUTTING.first[0] && loop.closes <= CUTTING.rim[1] + 1e-9);
   for (let t = 0; t < beat.duration; t += 0.02) { const c = channelsAt(beat.start + t); if (c.piece > 0) assert(Math.abs(c.cut - t) < 0.002, 'the cut runs with the clock'); if (t > 0.61 && t < CUTTING.rim[1]) assert(c.out === 0, `the disc lies in its plate at ${t}`); }
   // The head goes at a pace the eye can follow: over the disc's whole width no faster than in 0.45 s, and in the time lapse no faster than in 0.35.
@@ -152,16 +155,16 @@ test('The waterjet cuts the rotor itself: its outline, seventy-two holes and sea
   assert.equal(CLAMPED.length, 4); assert.deepEqual([...new Set(CLAMPED.map(({ out }) => out.join()))].sort(), ['0,-1', '0,1']);
   for (const { at: [x, y] } of CLAMPED) { assert(Math.hypot(x, y) > ROTOR.outside + 40); assert(SHEET.x[0] + 11 < x && x < SHEET.x[1] - 11 && Math.abs(y) + 10 <= SHEET.y[1]); assert(SLATS.some((slat) => Math.abs(slat - x) < 0.5)); }
   SLATS.forEach((slat) => assert(Math.abs(((slat - MIDDLE[0]) / 76.2 - 0.5) % 1) < 1e-6, 'a slat of the machine'));
-  // What is cut out of a hole falls between two slats, or lies over one (ten of them) and stays on it; none goes down through a slat. The first three, cut in
+  // What is cut out of a hole falls between two slats, or lies over one (nine of them) and stays on it; none goes down through a slat. The first three, cut in
   // front of the reader, fall. The middle is wider than the way between two slats and stays lying on two of them.
-  for (const [k, { kind, centre: [x], index }] of cut.entries()) if (kind === 'hole') { const near = Math.min(...SLATS.map((slat) => Math.abs(slat - x))); if (OVER.includes(index)) assert(near < ROTOR.hole + 1.6 && k > 2); else assert(near > ROTOR.hole + 1.6 + 1, `a slug at ${x}`); }
-  assert.equal(OVER.length, 10); assert.equal(cut.find(({ kind }) => kind === 'window').index, 72); const under = SLATS.filter((slat) => Array.from({ length: 220 }, (unused, k) => (k - 110) / 2).filter((y) => insideRing(own.inner, [slat, y])).length / 2 > 12);
+  for (const [k, { kind, centre: [x, centreY], index }] of cut.entries()) if (kind === 'hole') { const r = Math.hypot(own.openings[index][0][0] - x, own.openings[index][0][1] - centreY), near = Math.min(...SLATS.map((slat) => Math.abs(slat - x))); if (OVER.includes(index)) assert(near < r + 1.6 && k > 2); else assert(near > r + 1.6 + 1, `a slug at ${x}`); }
+  assert.equal(OVER.length, 9); assert.equal(cut.find(({ kind }) => kind === 'window').index, 60); const under = SLATS.filter((slat) => Array.from({ length: 220 }, (unused, k) => (k - 110) / 2).filter((y) => insideRing(own.inner, [slat, y])).length / 2 > 12);
   assert.equal(under.length, 2); assert(under[0] < -20 && under[1] > 20, 'the middle lies on a slat at either side');
 });
 
 test('The versions beat changes one number, the mass, by the page\'s own list, and only while its discs are there', () => {
   const beat = beatOf('versions'), reading = beat.overlays.find(({ kind }) => kind === 'reading'), list = roots.caseStudySupplements.brakeSim.sections.find(({ id }) => id === 'brakeSim-design-iterations').items;
-  assert.deepEqual(MASSES.map(([, { text }]) => text), ['1.39 lb', '1.09 lb', '1.03 lb', '1.07 lb']);
+  assert.deepEqual(MASSES.map(([, { text }]) => text), ['1.39 lb', '1.09 lb', '1.03 lb', '1.07 lb', '1.09 lb']);
   MASSES.forEach(([, { text, source }]) => assert(list.some(({ value }) => value === field(source) && value.includes(text)), text));
   assert.equal(reading.needs, 'rotor-versions'); assert(LIVE.has(reading.needs));
   // Each number belongs to the disc that is more than half there when it changes.
@@ -171,19 +174,26 @@ test('The versions beat changes one number, the mass, by the page\'s own list, a
   assert(PARTS.rotor.every((name) => without.includes(name)));
 });
 
-test('The strength step has its seat after the temperature: with a beat in it the tour still runs without a conflict or a jump', () => {
-  assert.equal(MODULE.STRENGTH, null);
-  const last = beatOf('thermal-result');
-  const standIn = { ...TOUR.beats.find(({ id }) => id === 'mass'), id: 'strength', eyebrow: 'Strength' };
-  const longer = buildTimeline(tourWith(standIn));
-  assert.deepEqual(longer.beats.map(({ id }) => id), [...DESIGN, 'strength', ...FABRICATION]);
-  assert.deepEqual(longer.chapters.map(({ label, count }) => [label, count]), [['Design', DESIGN.length + 1], ['Fabrication', FABRICATION.length]]);
-  assert.deepEqual(tourConflicts(longer), []);
-  // The disc alone, at rest, under the thermal beat's last light: the same just before the seat and just after it.
-  const ends = channelsAt(last.end - 0.001), starts = channelsAt(longer.beats[8].start + 0.001, longer);
-  for (const name of ['disc', 'caliper', 'mount', 'off']) assert.equal(ends[name], 1, name);
-  for (const name of ['disc', 'caliper', 'mount']) assert.equal(starts[name] > 0 || name === 'disc', true, name);
-  assert.equal(TOUR.chapters[1].from, DESIGN.length);
+test('Strength and fatigue: two cases on one still disc, the analysis\' own values, one scale; both cases of each result whole; the tour runs without them too', () => {
+  const [fea, life] = MODULE.STRENGTH; assert.deepEqual([fea.id, life.id], ['strength', 'fatigue']);
+  const without = buildTimeline(tourWith(null)), old = DESIGN.filter((id) => !['strength', 'fatigue'].includes(id));
+  assert.deepEqual(without.beats.map(({ id }) => id), [...old, ...FABRICATION]); assert.deepEqual(tourConflicts(without), []); assert.equal(TOUR.chapters[1].from, DESIGN.length);
+  const told = JSON.parse(read('assets/model-tour/brake-v3-20270107/provenance.json'));
+  for (const [beat, key, slot, lows] of [[fea, 'field', 'strength', [2.95, 1.19]], [life, 'screwField', 'life', [107000, 150]]]) {
+    if (slot === 'life') assert.deepEqual([beat.overlays.at(-1).values.map(([, value]) => value.text), beat.overlays[0].ticks.map(({ text }) => text)], [['15', '15'], ['100 million+', '15']]);
+    const own = beatOf(beat.id), spec = TOUR[key], file = readFileSync(new URL(`../../${spec.url}`, import.meta.url)), raw = gunzipSync(file), length = raw.readUInt32LE(4), head = JSON.parse(raw.subarray(8, 8 + length)), n = head.vertexCount;
+    assert.equal(told.files[`${slot}.bin.gz`].sha256, createHash('sha256').update(file).digest('hex')); assert.equal(raw.subarray(0, 4).toString(), 'FEA1');
+    const start = 8 + length + 6 * n + 4 * Math.ceil(3 * n / 4), at = (k, i) => raw.readUInt16LE(start + 2 * (k * n + i)) / 65535, [A, B] = head.fields;
+    // the reddest place of each case is the number under the disc
+    [A, B].forEach(({ safe, low }, k) => { const worst = safe - (safe - low) * Math.max(...Array.from({ length: n }, (unused, i) => at(k, i))), value = slot === 'life' ? 10 ** worst : worst; assert(Math.abs(value / lows[k] - 1) < 0.04, `${slot} ${k + 1}: ${value}`); });
+    assert.deepEqual([A.safe, A.low], [B.safe, B.low]);
+    // every node on the outboard face, inside the rim and outside the hub's opening
+    const { offset, scale } = head.position; for (let i = 0; i < n; i += 7) { const [x, y, z] = [0, 1, 2].map((c) => offset[c] + raw.readUInt16LE(8 + length + 2 * (3 * i + c)) * scale[c]), r = Math.hypot(y, z - MID[2]) / MM; assert(Math.abs(x / MM - ROTOR.thickness / 2) < 1e-3 && r > 40 && r < ROTOR.outside + 0.1, `node ${i}: ${r}`); }
+    const reading = beat.overlays.find(({ kind }) => kind === 'reading'), legends = beat.overlays.filter(({ kind }) => kind === 'legend');
+    assert.equal(legends.length, 2); assert.deepEqual(legends[0].ticks, legends[1].ticks);
+    assert(reading.values[1][0] > beat[key].stress[0] && reading.values[1][0] < beat[key].stress[1], 'the number changes while the second case comes on');
+    for (const t of [0, 0.2, 0.5, 0.9]) for (const name of ['disc', 'caliper', 'mount']) assert.equal(channelsAt(own.start + t * (own.end - own.start) + 0.001)[name], 1, name);
+  }
 });
 
 test('The disc is a neutral grey: ground iron light, its cut rim and hole walls dark, and the page\'s model says the same', () => {

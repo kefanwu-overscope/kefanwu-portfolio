@@ -63,10 +63,10 @@ test('Every importer of a changed module carries its release label, and the inde
   for (const file of ['project-case-3d.js', 'project-motion-story.js']) assert.match(read(file), /from '\.\/project-motion-labels\.js\?v=tours-20261224'/, file);
   assert.match(read('experience-exhibits.js'), /from '\.\/studio-photo-materials\.js\?v=steel-20261216'/);
   // 2026-12-23: the exhibit's catalogue changed (steering-assembly-20261223), so the chain that imports it has a newer label.
-  assert.match(read('experience.js'), /from "\.\/experience-exhibits\.js\?v=tours-20270103"/);
-  assert.match(read('experience-entry.js'), /import\('\.\/experience\.js\?v=tours-20270103'\)/);
+  assert.match(read('experience.js'), /from "\.\/experience-exhibits\.js\?v=rotor-v3-20270107"/);
+  assert.match(read('experience-entry.js'), /import\('\.\/experience\.js\?v=rotor-v3-20270107'\)/);
   const studio = read('experience.html');
-  for (const [ref, tag] of [['experience.js', 'tours-20270103'], ['experience-exhibits.js', 'tours-20270103'], ['studio-photo-materials.js', 'steel-20261216'], ['experience-entry.js', 'tours-20270103']]) {
+  for (const [ref, tag] of [['experience.js', 'rotor-v3-20270107'], ['experience-exhibits.js', 'rotor-v3-20270107'], ['studio-photo-materials.js', 'steel-20261216'], ['experience-entry.js', 'rotor-v3-20270107']]) {
     assert.ok(studio.includes(`${ref}?v=${tag}`), ref);
     assert.ok(!new RegExp(`${ref.replace('.', '\\.')}\\?v=(?!${tag})`).test(studio), `${ref}: one tag only`);
   }

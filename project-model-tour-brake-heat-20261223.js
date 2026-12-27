@@ -3,11 +3,11 @@
 // and channels (heatBeats) and puts withHeat round its toolkit; nothing else asks for this file.
 //
 // The disc's colour, every step of the curve and the disc's own pace come from the owner's own endurance model run, thinned:
-// assets/model-tour/brake-heat-20261223/ (trace.js, provenance.json; the tool: tools/model-tour/brake-tour/trace.py). The model has one
+// assets/model-tour/brake-heat-20270107/ (V3 in the same model since rotor-v3-20270107; trace.js, provenance.json; the tool: tools/model-tour/brake-tour/trace.py). The model has one
 // temperature for the whole rotor, so the disc wears one even colour; pads, hub and caliper keep the metal's (their temperatures are not in the review).
 // What is schematic (the pads' travel, the pace of the turning disc, how time runs): tools/model-tour/README.md, "The brake rotor's tour".
 // Everything here is a function of the tour's time alone.
-import { BRAKING, LAP, LAPS, ROTOR, SPEED } from './assets/model-tour/brake-heat-20261223/trace.js';
+import { BRAKING, LAP, LAPS, ROTOR, SPEED } from './assets/model-tour/brake-heat-20270107/trace.js';
 import { drawnAt, leftAt, rampColour, tintAt } from './project-model-tour-toolkit-20261223.js';
 import { alongLine, drive, LONG, paintTrack, segmentAt, toldAt, trackRoom, wordsOf } from './project-model-tour-brake-track-20261227.js';
 
@@ -157,7 +157,7 @@ export function heatBeats({ text, at, mm, view, light, channels, pageLight, join
   const long = 19.6, live = {
     id: 'thermal-result', eyebrow: 'Temperature',
     title: text('Front-rotor working range', `${page}.engineering.checks[1][0]`),
-    line: text('90.75% of time at 350–450°C after three warm-up laps, against an 80% target.', 'caseStudySupplements.brakeSim.sections[3].items[1].value'),
+    line: text('94.2% of time at 350–450°C after three warm-up laps, against an 80% target.', 'caseStudySupplements.brakeSim.sections[3].items[1].value'),
     evidence: text('Simulated', `${page}.engineering.checks[1][3]`),
     leader: null, duration: long, travel: [0, 0.001], caption: [0.8, 18.5], hold: 16.6,
     camera: { ...view(48, 24), lens: 12, fit: brake, at: [5], margin: 1.14, panel: 'live',
@@ -173,7 +173,7 @@ export function heatBeats({ text, at, mm, view, light, channels, pageLight, join
       scale([2.2, 2.6], [17.4, 17.7]),
       { kind: 'live', time: laps, car, told: (t) => toldAt(t, { rest: [9.65, 10.05], back: [13.8, 14.1], over: [15.8, 16.1] }), words: wordsOf((t) => doingAt(laps.at(t)), 2.0, final[1][2]), band: [350, 450], label: text('Front rotor', `${page}.summary[1][1]`), draw: [2.2, 3.0], out: [17.3, 17.75],
         labels: { band: text('350–450°C', `${page}.engineering.checks[1][2]`), braking: text('Braking', `${page}.chapters[1].detailParagraphs[0]`), cornering: text('Cornering', 'caseStudySupplements.brakeSim.sections[0].items[2].value'), straight: text('Straight', 'caseStudySupplements.brakeSim.sections[0].items[5].value'), course: text('Michigan 2024 endurance course', 'caseStudySupplements.brakeSim.sections[0].items[5].value'), laps: text('Simulated laps', `${page}.chapters[1].detailParagraphs[0]`), late: text('After three warm-up laps', `${page}.summary[1][1]`) },
-        say: text('The design-review result covers 22 simulated laps, with the first three laps excluded from the working-temperature assessment.', 'caseStudySupplements.brakeSim.sections[0].items[0].value') },
+        say: text('The thermal result covers 22 simulated laps, with the first three laps excluded from the working-temperature assessment.', 'caseStudySupplements.brakeSim.sections[0].items[0].value') },
     ],
     // (the disc turns slowly on after the last braking and comes to a stand only when the pads are off: it is never heated while it stands)
     // (the caliper comes and goes past the stage's edge on a wide stage: it is there only once, and only while, it is inside)

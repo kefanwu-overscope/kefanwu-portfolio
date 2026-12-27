@@ -1,6 +1,7 @@
-// The front rotor's outline and its four earlier versions, from numbers. Millimetres, in the disc's own plane, a mounting seat
+// The front rotor's outline (V3, whose numbers are the site's own module) and its five earlier versions, from numbers. Millimetres, in the disc's own plane, a mounting seat
 // at angle 0 (on +u). Every shape is written as its sizes, read off the versions' own CAD (README.md says how closely it fits).
 import { arc, circle, clean, polar, rounded } from './solids.mjs';
+import { rotorRings } from '../../project-model-tour-brake-outline-20270107.js';
 
 export const THICKNESS = 4.75;            // 0.187 in: the plate the disc was cut from
 export const OUTSIDE = 95.25;             // 7.5 in across
@@ -27,6 +28,7 @@ export const VERSIONS = Object.freeze([
     .map(([radius, r], k) => row(radius, r, 45, k % 2 ? 4 : 0)) },
   { id: 'fallback', label: '60-hole fallback', bore: { side: 16, toe: 0, fillet: 5.08, pocket: 57.404 }, holes: [row(75, 4.5, 30, 6), row(86, 4.5, 30, 0)] },
   { id: 'design-review', label: 'Design review rotor', waves: true, bore: { side: 13.6828, toe: 2.38, fillet: 2.38, pocket: 52.1439 }, holes: [row(61.8, 5.08, 24, 0), row(73.4, 5.08, 24, 7.5), row(85, 5.08, 24, 0)] },
+  { id: 'v3', label: 'V3', outline: rotorRings },
 ]);
 export const version = (id) => VERSIONS.find((v) => v.id === id);
 
@@ -54,6 +56,7 @@ function boreRing(bore, seatStep, arcStep) {
 // A version as rings: { outer, bore, openings }. detail: facets to a hole (circle steps by radius), to a seat, round the rim.
 export function rings(id, { hole = (r) => (r > 4 ? 40 : r > 2 ? 20 : 14), seatStep = 5, arcStep = 4, rim = 480, round = 180, corner = 25 } = {}) {
   const v = version(id), openings = [];
+  if (v.outline) { const own = v.outline(); return { outer: own.outer, bore: own.inner, openings: own.openings }; } // (its own facets)
   for (const { radius, r, count, phase } of v.holes || []) for (let k = 0; k < count; k++) { const angle = phase + 360 * k / count; openings.push(circle(polar(radius, angle), r, hole(r), angle * D)); }
   for (const { count, phase, r, corners } of v.openings || []) for (let k = 0; k < count; k++) openings.push(rounded(corners.map(([radius, angle]) => [...polar(radius, angle + phase + 360 * k / count), r]), corner));
   return { outer: v.waves ? cosine(rim) : circle([0, 0], OUTSIDE, round), bore: boreRing(v.bore, seatStep, arcStep), openings };

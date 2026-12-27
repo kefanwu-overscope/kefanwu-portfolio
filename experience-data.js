@@ -15,7 +15,7 @@ export const RESUME = {
     "Mechanical engineering student leading 30 mechanical engineers at Olin Electric Motorsports, building tested hardware across motorsport, robotics, and fabrication — from load cases and CAD to machined, welded, and validated parts.",
   highlights: [
     "Mechanical Lead directing 30 mechanical engineers across 4 subteams on an 85 kW FSAE electric racecar, from design reviews to fabrication and vehicle integration.",
-    "Cut brake rotor mass 23% and inertia 19% at a 2.455 design-review factor of safety; steering on matched 27.5° dual U-joints with bearing cages 0.9 kg lighter.",
+    "Cut brake rotor mass 22% and inertia 21% against Mk.7, with calculated strength and fatigue life; steering on matched 27.5° dual U-joints with bearing cages 0.9 kg lighter.",
     "Summer research at the Olin Vine Robotics Lab: a pressure-vessel robot designed for 5 psi by FEA (3.3x its 1.5 psi max working pressure), plus 30 ASTM D882 tensile tests feeding a deformation model.",
     "Comfortable from kinematics and FEA/CFD to lathe, waterjet, CNC, TIG, and composites.",
   ],

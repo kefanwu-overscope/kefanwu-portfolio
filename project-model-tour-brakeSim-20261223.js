@@ -2,12 +2,12 @@
 // Two chapters: Design (what the rotor has to do, its iron, its heat, its versions, the results of the design review) and
 // Fabrication (waterjet, surface grinder, and the brake it belongs to).
 //
-// It poses the front brake's package (assets/studio-motion/brake-front-20261223/) itself, and after its first frame fetches the
+// It poses the front brake's package (assets/studio-motion/brake-front-20270107/) itself, and after its first frame fetches the
 // rotor's versions and the shop's machines (tour.assets). Words on stage are the page's own, each with the field it is read from.
 // What is recorded, what is read from photographs and what is schematic: tools/model-tour/README.md, "The brake rotor's tour".
 //
-// The strength beat has a seat after the thermal result (STRENGTH): null until its new analysis is checked and on the page. The beats on
-// either side start and end so that the tour runs the same with it and without it (tools/room-tests/model-tour-brakeSim.test.mjs).
+// The strength and the fatigue beat (rotor-v3-20270107) stand after the thermal result (STRENGTH): V3 on a normal lap in two cases. The beats on
+// either side start and end so that the tour runs the same with them and without them (tools/room-tests/model-tour-brakeSim.test.mjs).
 import { rotorVersions } from './project-model-tour-brake-rotor-20261223.js';
 import { toolkit } from './project-model-tour-toolkit-20261223.js';
 import { CUTTING, rotorCut } from './project-model-tour-brake-cut-20261223.js';
@@ -59,7 +59,7 @@ const add = (a, b) => a.map((v, k) => v + b[k]), mix = (a, b, u) => a.map((v, k)
 // A part of the disc or round it, turned with the disc about its middle, which stands `to`.
 const placed = (part, { quaternion, to }) => ({ position: add(turned(quaternion, part.position.map((v, k) => v - MID[k])), to), quaternion: times(quaternion, part.quaternion) });
 
-// ---- The rotor's five versions, the plate it is cut from, and the surface grinder (loaded parts) ----
+// ---- The rotor's six versions, the plate it is cut from, and the surface grinder (loaded parts) ----
 const live = (pose, file) => Boolean(pose.assets?.has(file));
 const VERSIONS = rotorVersions({ order: SHOWN_VERSIONS, shown: (pose) => ({ at: pose.channels.version || 0, opacity: pose.channels.versions > 0 ? 1 : 0 }) });
 const WATERJET = rotorCut({ mm: MM, middle: MID, upright: UPRIGHT, shown: (c) => ({ bed: c.tank || 0, bridge: c.bridge || 0, head: c.nozzle || 0, near: c.close || 0, piece: c.piece || 0 }) });
@@ -188,7 +188,7 @@ const NAMES = Object.freeze([
 ]);
 const RESULT = {
   id: 'result', eyebrow: 'Result',
-  title: text('23% less rotor mass and 19% less inertia than Mk.7', 'caseStudyData.brakeSim.summary[1][1]'),
+  title: text('22% less rotor mass and 21% less inertia than Mk.7', 'caseStudyData.brakeSim.summary[1][1]'),
   line: text('Designed a lighter Mk.8 brake rotor around its endurance temperature range.', 'projectData.brakeSim.summary'),
   leader: null, duration: 10, travel: [0.2, 1.7], caption: [1.5, 9.2], hold: 4.6,
   camera: { early: true, ...view(47, 16), fit: BRAKE, at: [4.6], margin: 1.06, lens: 14,
@@ -253,27 +253,64 @@ const MASS_END = { ...view(-46, 22), aim: at(0, 0, 0), span: mm(196, 212), lens:
 const MASS = {
   id: 'mass', eyebrow: 'Mass',
   title: text('Rotor mass and inertia', 'caseStudyData.brakeSim.engineering.checks[0][0]'),
-  line: text('Mass: 1.39 → 1.07 lb (−23%). Inertia: 11.55 → 9.35 lb·in² (−19%).', 'caseStudyData.brakeSim.engineering.checks[0][2]'),
-  evidence: text('DR design comparison', 'caseStudyData.brakeSim.engineering.checks[0][3]'),
-  leader: null, duration: 7.5, travel: [0, 0.001], caption: [0.7, 6.9], hold: 4,
+  line: text('Mass: 1.39 → 1.09 lb (−22%). Inertia: 11.55 → 9.13 lb·in² (−21%).', 'caseStudyData.brakeSim.engineering.checks[0][2]'),
+  evidence: text('Design comparison', 'caseStudyData.brakeSim.engineering.checks[0][3]'),
+  leader: null, duration: 6.5, travel: [0, 0.001], caption: [0.7, 5.9], hold: 4,
   camera: { ...view(-34, 20), lens: 14, fit: [], aim: at(0, 0, 0), span: mm(200, 206), margin: 1,
     path: [
       { t: 0.001, ...FACE_ON },
       { t: 2.0, ...view(-30, 17), aim: at(0, 0, 0), span: mm(200, 210), lens: 13 },
-      { t: 7.5, ...MASS_END },
+      { t: 6.5, ...MASS_END },
     ] },
-  light: light(7.5, { ...SHOP_LIGHT, sheen: [[0, 0], [1.6, 1]], roll: [[0, 0], [1.6, 52], [7.4, -44]] }),
+  light: light(6.5, { ...SHOP_LIGHT, sheen: [[0, 0], [1.6, 1]], roll: [[0, 0], [1.6, 52], [6.4, -44]] }),
   pose: [], lines: [],
-  channels: channels(7.5, { ...ALONE }),
+  channels: channels(6.5, { ...ALONE }),
 };
 
 // The two beats about heat, both from the owner's own endurance model run: the thermal model after the material, and the temperature over the 22 laps
 // (project-model-tour-brake-heat-20261223.js).
 const { heatIn: MODEL, live: THERMAL } = heatBeats({ text, at, mm, view, light, channels, pageLight: PAGE_LIGHT, join: JOIN, faceOn: FACE_ON, massEnd: MASS_END, parts: PARTS, brake: BRAKE, mount: MOUNT, caliperAll: CALIPER_ALL, alone: ALONE, stopped: STOPPED });
 
-// The seat of the strength beat: a beat here (disc alone at its start, the thermal beat's last view; it may end anywhere, the next
-// beat opens on the machine) joins the tour, and TOUR_PROJECTS in case-study.js counts one step more in Design.
-export const STRENGTH = null;
+// Strength and fatigue life of V3 on a normal lap, each for two cases on one disc: Case 1 comes on, Case 2 wipes over it, on one colour scale. The
+// fields are the analysis' own values at its own nodes on the outboard face (assets/model-tour/brake-v3-20270107/, tools/brake-v3-20270107/). The
+// disc stands still; both beats have one view, so that the four maps are seen in the same place. Words and numbers are the page's.
+const CHECK = 'caseStudyData.brakeSim.engineering.checks', CASES = 'caseStudyData.brakeSim.chapters[3].cases', MAPS = 'caseStudyData.brakeSim.chapters[3].maps';
+const MAPPED = { ...view(-3, 2), lens: 8, aim: at(0, 0, UPRIGHT ? -52 : -34), span: mm(214, 272), phoneSpan: mm(206, 300) };
+const CASE = [text('Case 1, driven like Mk.7', `${CASES}.head[1]`), text('Case 2, driven like Mk.8', `${CASES}.head[2]`)];
+// (one beat's two legends in turn, and the lowest value of the case shown, under the disc)
+const mapped = ({ key, label, source, scale = source, ticks, name, lowest, more, on, change, off }) => [
+  ...CASE.map((unused, k) => ({ kind: 'legend', key: `${key}${k + 1}`, label: text(label, source), ticks: ticks.map((tick) => text(tick, scale)), draw: k ? [change, change + 0.01] : [on, on + 0.5], out: k ? [off, off + 0.3] : [change - 0.01, change] })),
+  { kind: 'reading', at: at(0, 0, UPRIGHT ? -113 : -109), label: name, values: lowest.map((value, k) => [k ? change : 0, value]), labels: { case1: CASE[0], case2: CASE[1], more1: more[0], more2: more[1] }, notes: [[0, ['case1', 'more1']], [change, ['case2', 'more2']]], draw: [on, on + 0.4], out: [off, off + 0.3] },
+];
+const FEA = {
+  id: 'strength', eyebrow: 'Strength',
+  title: text('Strength on a normal lap', `${CHECK}[3][0]`),
+  line: text('Case 1 is a normal lap driven like Mk.7. Case 2 is a normal lap driven like Mk.8, with motor power limited to 65 kW.', 'caseStudyData.brakeSim.chapters[3].paragraphs[0]'),
+  evidence: text('Calculated', `${CHECK}[3][3]`),
+  leader: null, duration: 9.4, travel: [0, 0.001], caption: [0.9, 8.8], hold: 3.8,
+  camera: { ...MAPPED, fit: [], margin: 1, legendBand: true, path: [{ t: 0.001, ...JOIN.disc, legendBand: false }, { t: 1.3, ...MAPPED, hold: 8.0 }, { t: 9.4, ...MAPPED }] },
+  light: light(9.4, { ...PAGE_LIGHT, softbox: [[0, 1], [1.2, 0]], environment: [[0, 1.1], [1.2, 1]] }), pose: [], lines: [],
+  field: { part: 'rotor_face_outboard', sweep: [1.35, 2.35], stress: [4.9, 5.7], out: [8.9, 9.3] },
+  overlays: mapped({ key: 'strength', label: 'Factor of safety', source: `${MAPS}[0].evidence`, scale: `${MAPS}[0].note`, ticks: ['6+', '1'], name: text('Lowest factor of safety', `${CASES}.rows[3][0]`),
+    lowest: [text('2.95', `${CHECK}[3][2]`), text('1.19', `${CHECK}[3][2]`)], more: [text('2.95 at 2.0 kW braking power, 2.07 at 2.75 kW', `${CHECK}[3][2]`), text('Motor power limited to 65 kW: 1.19 at 4.9 kW', `${CHECK}[3][2]`)], on: 1.9, change: 5.3, off: 8.75 }),
+  channels: channels(9.4, { ...ALONE }),
+};
+const LIFE = {
+  id: 'fatigue', eyebrow: 'Fatigue',
+  title: text('Fatigue life', `${CHECK}[4][0]`),
+  line: text('Stress history of the same two laps, counted to the first crack', `${CHECK}[4][1]`),
+  evidence: text('Calculated', `${CHECK}[4][3]`),
+  leader: null, duration: 8.6, travel: [0, 0.001], caption: [0.4, 7.7], hold: 2.9,
+  camera: { ...MAPPED, fit: [], margin: 1, legendBand: true, path: [{ t: 0.001, ...MAPPED }, { t: 0.01, ...MAPPED, hold: 7.5 }, { t: 8.6, ...JOIN.disc, legendBand: false }] },
+  light: light(8.6, { ...PAGE_LIGHT, softbox: [[0, 0], [7.55, 0], [8.5, 1]], environment: [[0, 1], [7.55, 1], [8.5, 1.1]] }), pose: [], lines: [],
+  screwField: { sweep: [0.3, 1.3], stress: [4.1, 4.9], out: [7.1, 7.5] },
+  overlays: mapped({ key: 'life', label: 'Endurance events to the first crack, log scale', source: `${MAPS}[1].note`, ticks: ['100 million+', '15'], name: text('Minimum fatigue life', `${CHECK}[4][2]`),
+    lowest: [text('15', `${CHECK}[4][2]`), text('15', `${CHECK}[4][2]`)], more: [text('endurance events of 22 km each', `${CHECK}[4][2]`), text('endurance events of 22 km each', `${CHECK}[4][2]`)], on: 0.8, change: 4.5, off: 7.0 }),
+  channels: channels(8.6, { ...ALONE }),
+};
+export const STRENGTH = Object.freeze([FEA, LIFE]);
+// (the sweep runs across the disc from the left)
+const FIELD = (name) => Object.freeze({ url: `assets/model-tour/brake-v3-20270107/${name}.bin.gz`, part: 'rotor_face_outboard', fields: ['displacement', 'vonMises'], axial: Object.freeze({ from: at(0, -96, 0), to: at(0, 96, 0), axis: [0, 1, 0] }), lift: 0.4 * MM });
 
 const STATUS = {
   id: 'status', eyebrow: 'Status',
@@ -294,14 +331,14 @@ const STATUS = {
     spin: [[0, -120], [3.3, -120], [4.3, TURN / 2 - 120, 'start'], [6.8, TURN / 2 - 30, 'steady'], [7.4666667, 0, 'stop']] }),
 };
 
-// The whole tour, with or without a strength beat.
+// The whole tour, with or without the strength beats.
 const DESIGN = [RESULT, GOAL, MATERIAL, MODEL, MAKING.versions, MASS, THERMAL], FABRICATION = [MAKING.waterjet, MAKING.grinding, STATUS];
 export const FABRICATION_IDS = Object.freeze(FABRICATION.map(({ id }) => id));
 export function tourWith(strength) {
-  const design = [...DESIGN, ...(strength ? [strength] : [])];
+  const design = [...DESIGN, ...(strength || [])];
   return Object.freeze({
     key: 'brakeSim', id: 'brakeSim-20261223', subject: 'brake', title: 'FSAE Racecar Brake', whole: Object.freeze(['surface-ground', 'warm-up', 'rear-cooling']),
-    sourceMotion: false, rig: RIG, toolkit: withHeat(toolkit), assets: ASSETS, explode: EXPLODE, parts: {},
+    sourceMotion: false, rig: RIG, toolkit: withHeat(toolkit), assets: ASSETS, explode: EXPLODE, parts: {}, field: FIELD('strength'), screwField: FIELD('life'), legendPicture: true,
     footprint: Object.freeze({ x0: 0.237, x1: 0.819, y0: 0.108, y1: 0.893 }),
     chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: design.length }]),
     beats: Object.freeze([...design, ...FABRICATION]),

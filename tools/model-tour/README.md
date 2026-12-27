@@ -2198,10 +2198,12 @@ about heat, with their scale and their live curve, are `project-model-tour-brake
 | Grinding | the grinder whole on its floor, the disc laid on its magnetic table; then wheel, table and disc; the disc lifted off | the same, second line |
 | Status | the brake goes together, turns, is braked, and stands as on the cover | `summary[2][0]`; what is still ahead, from chapter 4's second paragraph |
 
-**A step to come: strength.** It has a seat after Temperature. `STRENGTH` in the module is `null` until its analysis is checked and on
-the page; a beat put there joins the tour by itself. It opens on the disc alone at `JOIN.disc` under the shop's light, and may end anywhere (the next beat's
-first camera key is `JOIN.disc`). With it `steps` and the first chapter's count in `case-study.js` (`TOUR_PROJECTS.brakeSim`) go up by one. The room test
-runs the tour with a stand-in there.
+**Strength and fatigue (V3, 2026-12-27).** Two steps after Temperature, in `STRENGTH`: factor of safety, then fatigue life, each for Case 1 (a normal lap
+driven like Mk.7) and Case 2 (driven like Mk.8, motor power limited to 65 kW). One still disc, seen from outboard as the wheel would show it; Case 1 comes on
+from the left and Case 2 wipes over it on the same scale (6 or more to 1; 100 million events or more to 15, logarithmic). Each beat has its own field file,
+`field` and `screwField`; the format's slots `displacement` and `vonMises` hold Case 1 and Case 2. The files are the analysis' values at its own nodes on
+the front face (`assets/model-tour/brake-v3-20270107/`, made by `tools/brake-v3-20270107/fields.mjs`; the page's pictures by `maps.cjs` there). Every
+result carries both braking powers of Case 1. The tour also runs without the two steps (room test).
 
 **What is recorded.**
 - *From the design review's CAD:* the disc: outline, 72 holes, six seats, 4.75 mm (0.187 in, which is also the owner's word). The five
@@ -2227,9 +2229,9 @@ runs the tour with a stand-in there.
   It grinds dry and without sparks: neither a coolant nor sparks are recorded. The eight strokes are a time lapse, not a count; which way up the disc lay, how much came
   off and how many passes it took are not recorded. The wheel's turning, 218 degrees a second, is far slower than life.
 
-**The two beats about heat** (`project-model-tour-brake-heat-20261223.js`). They draw one run of the owner's own endurance thermal model with the design review's inputs,
-thinned to `assets/model-tour/brake-heat-20261223/trace.js`; `provenance.json` beside it says from what, how closely, and how it was checked against the page's
-numbers (90.75 % of the time at 350 to 450 °C after three laps; 333 to 453 °C in the last lap) and against the review's published curve. The tool is
+**The two beats about heat** (`project-model-tour-brake-heat-20261223.js`). Since 2026-12-27 they draw V3 in the owner's own endurance thermal model (its metal volume and cooled area, the design review's other inputs),
+thinned to `assets/model-tour/brake-heat-20270107/trace.js`; `provenance.json` beside it says from what, how closely, and how it was checked against the page's
+numbers (94.2 % of the time at 350 to 450 °C after three laps; 340 to 458 °C in the last lap; the design review's rotor: 90.75 % and 333 to 453 °C) and against the review's published curve. The tool is
 `brake-tour/trace.py`; the run and its script are not in the repository. The review's figure stays in the page's gallery, untouched.
 - *What the colour is:* the model has one temperature for the whole rotor, so the disc wears one even colour from it, on one scale, from the model's ambient temperature (23 °C) to 800 °C, the same in both beats; no hot spots and no
   gradients, since the model has none. Everything else keeps its own metal: the model also gives the pads, the hub and the caliper a temperature, but the design review does not, so those are
@@ -2290,7 +2292,7 @@ numbers (90.75 % of the time at 350 to 450 °C after three laps; 333 to 453 °C 
   - *The word* is the model's: braking, else the kind of its segment. A stretch under 0.16 s of film goes with its neighbours, so that the word never flickers. The speed beside it is the run's, in km/h.
   - The lowest panel (a 320 px phone) has one row less: the word stands in the name's place, and the name comes when the word goes.
 
-**Not said and not shown:** how many pins the car has, that the disc is fitted to the car, any thickness on the stage, makers' names, and any strength result.
+**Not said and not shown:** how many pins the car has, that the disc is fitted to the car, any thickness on the stage, makers' names, and the design review's strength and fatigue results.
 
 **While a machine's file is on its way, or never comes,** its step shows the disc alone: no plate that nothing holds, no hole without a nozzle, no wheel. The words stay, since they say no more than the page does.
 
@@ -2304,7 +2306,7 @@ whole tour, but for the contacts the brake has at rest and the working ones (the
 its slats, a clamp on the plate and over a slat). It ends with positive controls: the disc 1 mm along its axle, the grinder's wheel 1 mm lower, the cut disc 3 mm to the side as it comes out. The jet, the water, the falling
 hole slugs and the arrows are not in it; that the slugs fall between two slats is in the room test.
 
-**Tests.** `tools/room-tests/model-tour-brakeSim.test.mjs` (words, numbers, seeking, hand-overs, the cut, the strength step's seat, the iron's tone),
+**Tests.** `tools/room-tests/model-tour-brakeSim.test.mjs` (words, numbers, seeking, hand-overs, the cut, the strength and fatigue steps, the iron's tone),
 `tools/room-tests/model-tour-brake-making.test.mjs` (the versions' words and how long they stand, the whole plate, the time lapse, the grinder whole) and
 `tools/hero-tests/model-tour-brakeSim.test.cjs` (in Chrome); for the two beats about heat `model-tour-brake-heat.test.mjs` and `.test.cjs` in the same folders.
 

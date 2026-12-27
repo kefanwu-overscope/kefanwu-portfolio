@@ -164,7 +164,7 @@ export function check({ folder, fine = 60, open = 48, turn = 180, passes = 12 } 
   const failures = [], ok = (value, message) => { if (!value) failures.push(message); }, report = {};
   const where = (kind, name) => (folder ? path.join(folder, fs.readdirSync(folder).find((f) => f.startsWith(kind))) : path.join(ROOT, name));
   // 1. files
-  const files = { package: where('manifest', `assets/studio-motion/${PACKAGE}`), versions: where('rotor-versions', `assets/model-tour/brake-front-20261223/${VERSIONS_FILE}`), grinder: where('surface-grinder', `assets/model-tour/brake-front-20261223/${GRINDER_FILE}`) };
+  const files = { package: where('manifest', `assets/studio-motion/${PACKAGE}`), versions: where('rotor-versions', `assets/model-tour/brake-front-20270107/${VERSIONS_FILE}`), grinder: where('surface-grinder', `assets/model-tour/brake-front-20270107/${GRINDER_FILE}`) };
   for (const [kind, file] of Object.entries(files)) ok(path.basename(file).includes(sha(fs.readFileSync(file)).slice(0, 16)), `${kind}: its name is not its hash`);
   const brake = readPackage(files.package), versions = readKit(files.versions), machine = readKit(files.grinder), { manifest, parts } = brake;
   report.package = { file: path.basename(files.package), nodes: parts.length, groups: [...new Set(parts.map((p) => p.group))], triangles: parts.reduce((s, p) => s + p.index.length / 3, 0), bytes: Object.values(manifest.buffers).reduce((s, b) => s + b.compressedBytes, 0) };
@@ -177,7 +177,7 @@ export function check({ folder, fine = 60, open = 48, turn = 180, passes = 12 } 
 
   // 3. the disc
   const measure = ({ position }) => { const b = boxOf(position); let r = 0; for (let i = 0; i < position.length; i += 3) r = Math.max(r, Math.hypot(position[i + 1], position[i + 2])); return { thicknessMm: round(b[3] - b[0], 3), outsideRadiusMm: round(r, 3) }; };
-  report.disc = { package: measure(disc), versions: Object.fromEntries(ROTOR_VERSIONS.map((id) => [id, measure(versions[`rotor-${id}`])])), samePackageAndFile: round(Math.abs(report.solids.disc - report.solids['rotor-design-review']), 2) };
+  report.disc = { package: measure(disc), versions: Object.fromEntries(ROTOR_VERSIONS.map((id) => [id, measure(versions[`rotor-${id}`])])), samePackageAndFile: round(Math.abs(report.solids.disc - report.solids['rotor-v3']), 2) };
   for (const [id, m] of Object.entries({ package: report.disc.package, ...report.disc.versions })) ok(Math.abs(m.thicknessMm - THICKNESS) < 0.012 && Math.abs(m.outsideRadiusMm - OUTSIDE) < 0.02, `${id}: ${JSON.stringify(m)}`);
   ok(report.disc.samePackageAndFile < 5, 'the package and the versions file hold different discs');
   ok(VERSIONS.map((v) => v.id).join() === ROTOR_VERSIONS.join(), 'the versions and their order');

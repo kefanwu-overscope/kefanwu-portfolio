@@ -79,9 +79,9 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": -0.5317240057171826
   },
   "brakeSim": {
-    "url": "models/room-current/brakeSim.4e588eb7b052c8cc.glb.gz",
-    "bytes": 87399,
-    "triangles": 5751,
+    "url": "models/room-current/brakeSim.53bc59225fa81851.glb.gz",
+    "bytes": 118607,
+    "triangles": 7301,
     "bounds": {
       "min": [
         -0.496826171875,

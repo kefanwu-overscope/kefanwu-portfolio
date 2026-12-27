@@ -76,7 +76,7 @@ const FLOOR = Object.freeze({ key: 'brake-grinder-floor', fade: true, uniforms: 
 //   side    1: the first stroke begins with the disc at the operator's right; -1: at the left
 //   frame   where the magnetic table's middle stands in the model's units, and its units a millimetre: by default so that the disc
 //           lies at the model's own middle
-export function surfaceGrinder({ shown, name = 'grinder', base = './assets/model-tour/brake-front-20261223/', manifest = `./assets/studio-motion/${PACKAGE}`, wait = 4000, passes = PASSES, side = 1, frame = { origin: [0, 0, FRAME.origin[2] - DISC.thickness / 2 * FRAME.unit], unit: FRAME.unit } } = {}) {
+export function surfaceGrinder({ shown, name = 'grinder', base = './assets/model-tour/brake-front-20270107/', manifest = `./assets/studio-motion/${PACKAGE}`, wait = 4000, passes = PASSES, side = 1, frame = { origin: [0, 0, FRAME.origin[2] - DISC.thickness / 2 * FRAME.unit], unit: FRAME.unit } } = {}) {
   if (typeof shown !== 'function') throw new Error('Surface grinder: shown(pose) says how far the work is.');
   const { unit } = frame, point = (at) => at.map((v, k) => frame.origin[k] + v * unit), focus = point([0, 0, DISC.thickness]), still = [0, 0, 0, 1];
   const about = (a, degrees) => { const half = degrees * Math.PI / 360; return [a[0] * Math.sin(half), a[1] * Math.sin(half), a[2] * Math.sin(half), Math.cos(half)]; };
@@ -100,7 +100,7 @@ export function surfaceGrinder({ shown, name = 'grinder', base = './assets/model
   const disc = (s) => ({ position: point([s.x, s.y, DISC.thickness / 2]), quaternion: LYING, scale: [1, 1, 1], visible: s.disc > 0.002, opacity: s.disc, fade: { focus, near: 1e4, far: 2e4, presence: clamp(Number(s.pass) || 0, 0, passes) + (s.pass >= passes ? 1 - clamp(s.shade) : 0) } });
   const shader = fileShader({ step: STEP, unit }), plain = Object.freeze({ machine: true, shader: { key: 'brake-grinder-1', uniforms: {}, vertexHead: shader.vertexHead, vertex: shader.vertex } });
   const parts = Object.freeze([...Object.keys(PLACES).map((id) => Object.freeze({ name: `${name}-${id}`, file: 'surface-grinder', node: `grinder-${id}`, material: plain, fades: id === 'guard' || id === 'tray', place: (channels, pose) => PLACES[id](state(pose)) })),
-    Object.freeze({ name: `${name}-disc`, file: 'rotor-versions', node: 'rotor-design-review', material: Object.freeze({ shader: groundShader(unit, passes, side) }), place: (channels, pose) => disc(state(pose)) })]);
+    Object.freeze({ name: `${name}-disc`, file: 'rotor-versions', node: 'rotor-v3', material: Object.freeze({ shader: groundShader(unit, passes, side) }), place: (channels, pose) => disc(state(pose)) })]);
   const files = Object.freeze({ 'surface-grinder': Object.freeze({ file: FILE, scale: unit }), 'rotor-versions': Object.freeze({ file: ROTOR_FILE, scale: unit }) });
   const finish = async ({ THREE }) => slotFinishes({ THREE, slots: [...await packageSlots(manifest), ...machineSlots()], both: true });
   return { parts, own, files, finish, point, disc: (pose) => disc(state(pose)), has: (part) => part.startsWith(`${name}-`), place: (part, pose) => { const id = part.slice(name.length + 1), s = state(pose); return id === 'disc' ? disc(s) : id === 'floor' ? floor(s) : PLACES[id]?.(s) || null; },

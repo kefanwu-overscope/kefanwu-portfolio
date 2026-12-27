@@ -2,6 +2,17 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The brake rotor is V3 everywhere; strength and fatigue in two cases · 2026-12-27
+
+Commit: this release. Parent `c10d3b05`, label `rotor-v3-20270107`. Owner's request; both studies are told as Case 1 (a normal lap driven like Mk.7) and Case 2 (driven like Mk.8, motor power limited to 65 kW). The page says nothing about which disc was cut; the Fabrication chapter tells the method.
+
+- **Disc.** V3 in the card, cover, line drawing, exhibit, tour and page pictures (`assets/home-20270107/`, `models/`, `assets/brake-iterations-20270107/`).
+- **Tour.** Twelve steps, about 129 s: Strength and Fatigue follow Temperature (`STRENGTH` in `project-model-tour-brakeSim-20261223.js`); fields in `assets/model-tour/brake-v3-20270107/`. The renderer's second field slot can now wipe between two fields; tours with one field there are unchanged. Temperature runs V3 in the owner's thermal model (`assets/model-tour/brake-heat-20270107/`).
+- **Numbers.** 1.09 lb and 9.13 lb·in² (22% and 21% under Mk.7); 94.2% of the time at 350–450°C; Case 1 lowest factor 2.95 at 2.0 kW and 2.07 at 2.75 kW; Case 2 1.19 at 4.9 kW. Always give both Case 1 powers. Fatigue is one figure for both cases, in the owner's words: minimum fatigue life 15 endurance events (the lowest life with any input tried, rounded down); print no other life. The life maps run on one log scale from 100 million events to 15. Calculated, not measured. The values at the pin contact corners depend on the mesh and are not published.
+- **Page.** `chapters[3].cases` (table) and `chapters[3].maps` (pairs) are drawn by `case-study.js`; four maps in `assets/brake-v3-maps-20270107/`. The design review's FEA, displacement, damage and life pictures left the gallery; the files stay. `detailParagraphs` unchanged and labelled as the design review version.
+- **Not changed.** The public resume PDF still says 23% and 2.455, and the studio's resume text follows it. `?story=classic` still draws the earlier disc.
+- **Tests.** `approved-edits-20270107-rotor-v3.json` lists every changed brake field with the published value it replaces.
+
 ## No line from a caption to its part · 2026-12-25
 
 Parent `d40df4a2`, label `tours-20270106`, `project-model-tour-20261221.css` only. Owner's request, first for phones, then for computers too. This replaces the older rule that a caption has a moving leader.

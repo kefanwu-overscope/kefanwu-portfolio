@@ -1,6 +1,6 @@
 import { renderPressureLegend } from './project-pressure-legend.js';
 import { projectMotionLabels } from './project-motion-labels.js?v=tours-20261224';
-import { projectMotionNotes } from './project-motion-notes.js?v=tours-20261224';
+import { projectMotionNotes } from './project-motion-notes.js?v=rotor-v3-20270107';
 import { getStudioProject } from './studio-catalog.js?v=tours-20261224';
 import { stagePixelRatio, lowMemoryDevice, createSlowFrameWatch } from './project-stage-density-20261214.js';
 

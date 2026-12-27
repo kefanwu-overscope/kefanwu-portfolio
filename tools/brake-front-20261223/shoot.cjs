@@ -8,14 +8,14 @@ const fs = require('fs'), http = require('http'), path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const [OUT, SIZE = '1440x900', TIMES = 'before:0.5', QUERY = ''] = process.argv.slice(2), ROOT = path.resolve(__dirname, '../..'), PACK = process.env.PACK;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const folder = (name) => PACK || path.join(ROOT, 'assets', name, 'brake-front-20261223');
+const folder = (name) => PACK || path.join(ROOT, 'assets', name, 'brake-front-20270107');
 const manifest = fs.readdirSync(folder('studio-motion')).find((f) => f.startsWith('manifest.')), kits = Object.fromEntries((fs.existsSync(folder('model-tour')) ? fs.readdirSync(folder('model-tour')) : []).filter((f) => f.endsWith('.glb.gz')).map((f) => [f.split('.')[0], f]));
 // (the tour checks whose model it has: the package is served as that page's)
 const model = fs.readFileSync(path.join(folder('studio-motion'), manifest), 'utf8').replace('"project":"brakeSim"', '"project":"vineRobot"');
 const server = http.createServer((request, response) => {
-  const at = decodeURIComponent(new URL(request.url, 'http://x').pathname), own = at.match(/^\/assets\/(studio-motion|model-tour)\/brake-front-20261223\/(.+)$/);
+  const at = decodeURIComponent(new URL(request.url, 'http://x').pathname), own = at.match(/^\/assets\/(studio-motion|model-tour)\/brake-front-20270107\/(.+)$/);
   let file = own ? path.join(folder(own[1]), PACK ? (own[2].startsWith('manifest.') ? manifest : kits[own[2].split('.')[0]] || own[2]) : own[2]) : path.join(ROOT, at), body = null;
-  if (at === '/assets/studio-motion/index.json') { const index = JSON.parse(fs.readFileSync(file)); index.projects.vineRobot = { manifest: `brake-front-20261223/${manifest}`, sha256: require('crypto').createHash('sha256').update(model).digest('hex') }; body = JSON.stringify(index); }
+  if (at === '/assets/studio-motion/index.json') { const index = JSON.parse(fs.readFileSync(file)); index.projects.vineRobot = { manifest: `brake-front-20270107/${manifest}`, sha256: require('crypto').createHash('sha256').update(model).digest('hex') }; body = JSON.stringify(index); }
   if (own && own[2].startsWith('manifest.')) body = model;
   if (/^\/project-model-tour-vineRobot-20261221\.js/.test(at)) file = path.join(__dirname, 'sample-tour.js');
   if (!body && (!fs.existsSync(file) || !fs.statSync(file).isFile())) { response.writeHead(404); response.end(); return; }

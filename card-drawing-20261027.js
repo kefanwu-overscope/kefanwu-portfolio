@@ -108,7 +108,7 @@
   const LINES = {
     steering: ["6ae15aa37246", "f99b9ad38f3a", 0.298, 0.702, 0.384, 0.626, "assets/editorial/lines-20261223/"],
     vineRobot: ["da032e26e158", "e87da6fd6f8d", 0.332, 0.668, 0.364, 0.614, "assets/editorial/lines-20261224/"],
-    brakeSim: ["ce9390d125cb", "1ef9c7ff3517", 0.235, 0.82, 0.324, 0.725, "assets/editorial/lines-20261224/"],
+    brakeSim: ["5bbd1222f54f", "0762667e5e06", 0.235, 0.82, 0.316, 0.73, "assets/editorial/lines-20270107/"],
     jacket: ["d2660e74a7d0", "e01dc4fc6b7b", 0.327, 0.673, 0.401, 0.653, "assets/editorial/lines-20261224/"],
     scanner: ["e98d05ecd1c3", "a62a081424fa", 0.225, 0.773, 0.306, 0.696, "assets/editorial/lines-20261224/"],
     javelin: ["1fe613f4af65", "af92157f17a4", 0.323, 0.677, 0.358, 0.639, "assets/editorial/lines-20261224/"],

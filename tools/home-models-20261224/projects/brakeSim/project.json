@@ -1,6 +1,5 @@
 {
-  "package": { "branch": "notes", "commit": "dc454b6d", "manifest": "assets/studio-motion/brake-front-20261223/manifest.f4fcba1e945e5850.json" },
-  "published": { "arrival": "assets/detail-drawing-20261224-brake/brakeSim.8daf817f98/" },
+  "package": { "branch": "main", "commit": "ed215fa1", "manifest": "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json" },
   "arrival": {
     "why": "From the disc outwards: disc, hub with its pins and clips, pads and pistons, caliper.",
     "steps": [["group:rotor"], ["group:hub", "group:pins", "group:clips"], ["group:pad_outboard", "group:pad_inboard", "group:piston_outboard", "group:piston_inboard"], ["group:caliper_outboard", "group:caliper_inboard", "group:caliper_screws", "group:pad_pins"]]
@@ -8,9 +7,9 @@
   "windows": { "phone": { "zoom": 1.52, "cx": 0.528, "cy": 0.498 } },
   "lines": { "alpha_levels": 16 },
   "exhibit": {
-    "together": [[["group:rotor"], 0.16, 0.0055], [["name:caliper_inboard"], 0.02, 0.02],
+    "together": [[["group:rotor"], 0.3, 0.0025], [["name:caliper_inboard"], 0.02, 0.02],
       [["name:brake_pin_1"], 0.018, 0.2], [["name:brake_pin_2"], 0.018, 0.2], [["name:brake_pin_3"], 0.018, 0.2], [["name:brake_pin_4"], 0.018, 0.2], [["name:brake_pin_5"], 0.018, 0.2], [["name:brake_pin_6"], 0.018, 0.2]],
-    "parts": [[["group:hub"], 0.05], [["name:caliper_outboard"], 0.07]], "ratio": 0.02, "maxError": 0.02,
+    "parts": [[["group:hub"], 0.05], [["name:caliper_outboard"], 0.07]], "ratio": 0.02, "maxError": 0.02, "budget": { "bytes": 125000, "triangles": 7800, "why": "V3 has pocket corners and three sizes of hole to keep; the room stays inside its total." },
     "leaveOut": ["group:caliper_screws", "group:pad_pins", "group:clips", "name^:piston", "name:bleed_screw"]
   },
   "alt": "Perforated cast-iron brake rotor on its hub, with the pads and caliper, before heating."

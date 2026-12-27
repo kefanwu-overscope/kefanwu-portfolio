@@ -1,4 +1,4 @@
-// A front brake built round the Mk.8 rotor, as a model (2026-12-23): the rotor, a hub with six seats to match it, pins, clips, pads
+// A front brake built round the Mk.8 rotor, as a model (2026-12-23; its disc V3 since 2026-12-27): the rotor, a hub with six seats to match it, pins, clips, pads
 // and caliper, and the plate the rotor is cut from. This file is the one source for its shapes, places and finishes: build.mjs packs it. No file access: numbers in,
 // meshes out. What is from the CAD, what is measured, what a photograph shows and what is schematic: README.md in this folder.
 //
@@ -52,7 +52,7 @@ export function crowned(disc, degrees = CROWN, at = OUTSIDE) {
   for (const { position, normal } of [disc.top, disc.bottom]) for (let i = 0; i < normal.length; i += 3) [normal[i], normal[i + 1], normal[i + 2]] = unit([position[i] * lean, position[i + 1] * lean, normal[i + 2]]);
   return disc;
 }
-export function rotor(id = 'design-review', options) {
+export function rotor(id = 'v3', options) {
   const { outer, bore, openings } = rings(id, options), t = THICKNESS / 2;
   return crowned(prism(outer, [bore, ...openings], -t, t, { soften: SOFTEN, own: (k) => k > 0 }));
 }
@@ -152,7 +152,7 @@ const opposite = (mesh) => put(mesh, { x: [-1, 0, 0], z: [0, 0, -1] }); // the s
 // Its size round the disc is ours; the cut is 1.1 mm wide and all of it falls in the scrap.
 export const PLATE = Object.freeze({ half: 112, corner: 1.5, kerf: 1.1 });
 export function plate() {
-  const t = THICKNESS / 2, k = PLATE.kerf, square = rectangle(-PLATE.half, -PLATE.half, PLATE.half, PLATE.half, PLATE.corner), disc = rings('design-review'), sheet = (outer, holes) => crowned(prism(outer, holes, -t, t, { soften: 0.1 }));
+  const t = THICKNESS / 2, k = PLATE.kerf, square = rectangle(-PLATE.half, -PLATE.half, PLATE.half, PLATE.half, PLATE.corner), disc = rings('v3'), sheet = (outer, holes) => crowned(prism(outer, holes, -t, t, { soften: 0.1 }));
   const joined = (list) => Object.fromEntries(['top', 'bottom', 'wall'].map((part) => [part, join(list.map((piece) => piece[part]))]));
   return { raw: sheet(square, []), rest: sheet(square, [inset(disc.outer, -k)]), slugs: joined([sheet(inset(disc.bore, k), []), ...disc.openings.map((h) => sheet(inset(h, k), []))]) };
 }
@@ -193,8 +193,8 @@ export const MOTION = Object.freeze({ samples: 121, places: (group) => (OPEN[gro
 export const PROVENANCE = Object.freeze({
   pipeline: 'tools/brake-front-20261223/build.mjs',
   look: Object.freeze({
-    fromCad: ['the disc: its outline, 72 holes, 24 waves and six open seats (drawn again from their sizes)', 'the pins and their snap rings', "the caliper's pistons, bolts, pad pins, lugs and disc slot, and the pads' outline and thickness, where its hose and its bleed screw go in (the previous car's caliper)", "where the caliper sits: the two holes for it in the Mk.8 upright", "the hub's six seats and arms (the previous car's hub), simplified"],
-    fromTheOwner: ['thickness 0.187 in', 'cut on a waterjet, then ground', 'held by brake pins'],
+    fromCad: ['the disc: V3: its outline, 60 holes, 24 waves and six open seats (drawn again from their sizes)', 'the pins and their snap rings', "the caliper's pistons, bolts, pad pins, lugs and disc slot, and the pads' outline and thickness, where its hose and its bleed screw go in (the previous car's caliper)", "where the caliper sits: the two holes for it in the Mk.8 upright", "the hub's six seats and arms (the previous car's hub), simplified"],
+    fromTheOwner: ['thickness 0.187 in', 'the finish: cast iron cut on a waterjet, then ground, as the design-review rotor was', 'held by brake pins'],
     fromPhotographs: ["colours and gloss, beside photographs of the previous car's rotor, hub, pins and caliper", "the hose's port and the bleed screw: their shape and colour"],
     schematic: ["which side of the wheel the caliper is on", "the hub's barrel", "the caliper body's outside, drawn plain", "the lining's grain, every colour and finish value", "the faces' shading, 10 degrees from flat at the rim, and the hub's, 9", 'the softened edges', "the movement: the brake opened along its axle"],
     leftOut: ["the upright and its two ears that hold the caliper, the hose and its fitting, the wheel flange", 'every mark, name and number on the bought parts'],

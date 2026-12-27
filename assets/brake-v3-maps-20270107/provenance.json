@@ -1,0 +1,32 @@
+{
+ "schema": "brake-v3-maps-v1",
+ "date": "2026-12-27",
+ "source": "finite element and fatigue analysis of the V3 rotor, 2026-12-27; field.bin (sha256 6e46fe3524cc288892addecddb38d1afdec5106acf336b20bdb8561eb8529eea), 14,815 nodes and 25,966 triangles of the disc in plan",
+ "kind": "calculated, not measured",
+ "cases": {
+  "case1": "normal lap driven like Mk.7, 2.0 kW mean braking power: lowest factor 2.95 (2.07 at 2.75 kW, not drawn)",
+  "case2": "normal lap driven like Mk.8, motor power limited to 65 kW, 4.9 kW: lowest factor 1.19"
+ },
+ "life": "printed for both cases: minimum fatigue life 15 endurance events of 22 km, the lowest life with any input tried, rounded down; the maps show the life field of each case as named above",
+ "scale": "factor of safety 6 or more (blue) to 1 (red); life 100 million events or more (blue) to 15 events (red), log scale; the same for both cases",
+ "contact": "at the pin contact corners the values depend on the mesh; the maps show the nearest value outside them",
+ "builder": "tools/brake-v3-20270107/maps.cjs",
+ "files": {
+  "life-case-1.webp": {
+   "bytes": 101246,
+   "sha256": "50f415fd69bbe1de69eede4033d7d12a8f3c80995fc733dac151b045de470395"
+  },
+  "life-case-2.webp": {
+   "bytes": 132930,
+   "sha256": "3e8aebca3a646af222e3d8ef678067ee044374e9241860014268accd6f267281"
+  },
+  "strength-case-1.webp": {
+   "bytes": 92310,
+   "sha256": "e235d27afdda4e7633a31fe30743166d126869533792b30e7b227f6e2dfef980"
+  },
+  "strength-case-2.webp": {
+   "bytes": 122298,
+   "sha256": "3c70f1d85dba0f3931b02bc7a946f036abcbd18658ca8328f7835acc6770b95b"
+  }
+ }
+}

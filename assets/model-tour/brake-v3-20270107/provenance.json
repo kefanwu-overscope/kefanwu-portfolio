@@ -1,0 +1,25 @@
+{
+ "schema": "model-tour-fea-provenance-v3",
+ "date": "2026-12-27",
+ "source": "finite element and fatigue analysis of the V3 rotor, 2026-12-27; field.bin (sha256 6e46fe3524cc288892addecddb38d1afdec5106acf336b20bdb8561eb8529eea), 14,815 nodes and 25,966 triangles of the disc in plan",
+ "kind": "calculated, not measured",
+ "cases": {
+  "case1": "normal lap driven like Mk.7, 2.0 kW mean braking power: lowest factor 2.95 (2.07 at 2.75 kW, not drawn)",
+  "case2": "normal lap driven like Mk.8, motor power limited to 65 kW, 4.9 kW: lowest factor 1.19"
+ },
+ "life": "printed for both cases: minimum fatigue life 15 endurance events of 22 km, the lowest life with any input tried, rounded down; the maps show the life field of each case as named above",
+ "scale": "factor of safety 6 or more (blue) to 1 (red); life 100 million events or more (blue) to 15 events (red), log scale; the same for both cases",
+ "contact": "at the pin contact corners the values depend on the mesh; the maps show the nearest value outside them",
+ "builder": "tools/brake-v3-20270107/fields.mjs",
+ "slots": "'displacement' holds Case 1, 'vonMises' Case 2 (the format's own names)",
+ "files": {
+  "strength.bin.gz": {
+   "bytes": 228860,
+   "sha256": "569d683198f0531e6e785c6fe86ee2cfe57ff6c087b1e96349b0f027a4301319"
+  },
+  "life.bin.gz": {
+   "bytes": 234889,
+   "sha256": "60f92a4041293fbdd30047569c27a85d6489c5f02d1d2fd54328dcdf29f86e37"
+  }
+ }
+}

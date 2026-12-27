@@ -101,7 +101,7 @@
     // Two chapters: Tension (eight steps) and Bending (four).
     materialTest: { id: 'materialTest-20261227', module: '20261227', steps: 12, chapters: [['Tension', 8], ['Bending', 4]], subject: 'testing machine', footprint: { x0: 0.383, x1: 0.617, y0: 0.091, y1: 0.916 } },
     // Two chapters: Design (seven steps) and Fabrication (three).
-    brakeSim: { id: 'brakeSim-20261223', module: '20261223', steps: 10, chapters: [['Design', 7], ['Fabrication', 3]], subject: 'brake', footprint: { x0: 0.237, x1: 0.819, y0: 0.108, y1: 0.893 } },
+    brakeSim: { id: 'brakeSim-20261223', module: '20261223', steps: 12, chapters: [['Design', 9], ['Fabrication', 3]], subject: 'brake', footprint: { x0: 0.237, x1: 0.819, y0: 0.108, y1: 0.893 } },
     // Two chapters: Design (twelve steps) and Fabrication (two).
     lineFollower: { id: 'lineFollower-20261227', module: '20261227', steps: 14, chapters: [['Design', 12], ['Fabrication', 2]], subject: 'line-following robot', footprint: { x0: 0.128, x1: 0.872, y0: 0.098, y1: 0.902 } },
     // Two chapters: Design (seven steps) and Fabrication (seven).
@@ -177,7 +177,7 @@
     const identity = image && sourceIdentity(image);
     const imageIndex = image && !usedSources.has(identity) ? chapter.image : null;
     if (imageIndex !== null) usedSources.add(identity);
-    for (const index of chapter.pair || []) usedSources.add(sourceIdentity(gallery[index]));
+    for (const index of [...(chapter.pair || []), ...(chapter.maps || []).flatMap(({ images: own }) => own)]) usedSources.add(sourceIdentity(gallery[index]));
     return { ...chapter, image: imageIndex };
   });
   const archive = gallery.map((image, index) => ({ image, index })).filter(({ image }) => {
@@ -229,7 +229,7 @@
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
   // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
-  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20261226/', materialTest: 'assets/editorial/home-models-20261227/', lineFollower: 'assets/editorial/home-models-20261227/', pool: 'assets/editorial/home-models-20261229/', telecaster: 'assets/editorial/home-models-20261229/', education: 'assets/editorial/home-models-20270103/', ftc: 'assets/editorial/home-models-20270103/' };
+  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20270107/', materialTest: 'assets/editorial/home-models-20261227/', lineFollower: 'assets/editorial/home-models-20261227/', pool: 'assets/editorial/home-models-20261229/', telecaster: 'assets/editorial/home-models-20261229/', education: 'assets/editorial/home-models-20270103/', ftc: 'assets/editorial/home-models-20270103/' };
   // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
   const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc'];
   const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
@@ -339,18 +339,24 @@
   // would shrink past reading on a phone, so it slides there (chapter-slide). A 16:9 picture does neither.
   function chapterLayout(chapter) {
     if (chapter.image === null) return ' chapter-text-only';
+    if (chapter.maps) return ' chapter-wide chapter-cases';
     const view = presentation(gallery[chapter.image]);
     const ratio = view.width / view.height;
-    if (key === 'brakeSim' && ['decisions', 'validation'].includes(chapter.id)) {
-      const type = chapter.id === 'decisions' ? 'chapter-equation' : 'chapter-wide';
-      return ` ${type} chapter-beside brake-figure`;
-    }
+    if (key === 'brakeSim' && chapter.id === 'decisions') return ' chapter-equation chapter-beside brake-figure';
     if (view.kind === 'diagram' && ratio > 3) return ' chapter-equation';
     if (!['plot', 'document'].includes(view.kind)) return '';
     return ` chapter-wide${ratio <= 1.5 ? ' chapter-beside' : ratio > 1.9 ? ' chapter-slide' : ''}`;
   }
+  // Two cases side by side (the brake rotor's strength and fatigue): their numbers in one table, then each result's two maps as a pair.
+  function casesTable({ caption, head, rows }) {
+    return `<table class="cases-table" role="table"><caption class="sr-only">${escape(caption)}</caption>
+      <thead role="rowgroup"><tr role="row">${head.map((text) => `<th scope="col" role="columnheader">${escape(text)}</th>`).join('')}</tr></thead>
+      <tbody role="rowgroup">${rows.map(([name, ...cells]) => `<tr role="row"><th scope="row" role="rowheader">${escape(name)}</th>${cells.map((text, k) => `<td role="cell"><span class="cases-name" aria-hidden="true">${escape(head[k + 1])}</span>${escape(text)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
   function chapterFigures(chapter) {
     if (chapter.image === null) return '';
+    if (chapter.maps) return `<div class="chapter-sequence">${chapter.cases ? casesTable(chapter.cases) : ''}${chapter.maps.map(({ images: own, evidence, note }) =>
+      `<figure class="chapter-figure"><div class="shot-pair">${own.map((index) => imageButton(gallery[index], index)).join('')}</div><figcaption><span class="evidence-type">${escape(evidence)}</span>${escape(note)}</figcaption></figure>`).join('')}</div>`;
     const image = gallery[chapter.image];
     const primary = `<figure class="chapter-figure ${mediaClass(image)}"${mediaStyle(image)}>${chapterImage(chapter)}<figcaption><span class="evidence-type">${escape(chapter.evidence)}</span>${escape(chapter.note)}</figcaption></figure>`;
     if (!chapter.pair) return primary;
@@ -630,7 +636,7 @@
       <div class="section-heading"><div><p class="eyebrow">For the technical conversation</p><h2 id="record-title">The engineering record.</h2></div></div>
       <p class="record-intro">Original project notes, methods, and results.${editorial.recordNote ? ` ${escape(editorial.recordNote)}` : ''}</p>
       <div class="record-layout"><aside aria-label="Project tools and context"><h3>Tools & methods</h3><ul class="tool-list">${(project.tools || []).map((tool) => `<li>${escape(tool)}</li>`).join('')}</ul>${sourceSpec()}${downloadLinks()}${sourceLinks()}</aside>
-        <div class="source-details">${key === 'brakeSim' ? '<p class="record-intro">The full accounts below were written before the rotor was cut and ground.</p>' : ''}${chapterRecords()}${documentedDetails()}<details><summary>Project overview & highlights</summary><div class="source-detail-body"><p>${escape(project.summary)}</p><ul>${(project.highlights || []).map((item) => `<li>${escape(item)}</li>`).join('')}</ul></div></details>${originalDetails()}</div>
+        <div class="source-details">${key === 'brakeSim' ? '<p class="record-intro">The full accounts below describe the design review version of the rotor, with its own figures.</p>' : ''}${chapterRecords()}${documentedDetails()}<details><summary>Project overview & highlights</summary><div class="source-detail-body"><p>${escape(project.summary)}</p><ul>${(project.highlights || []).map((item) => `<li>${escape(item)}</li>`).join('')}</ul></div></details>${originalDetails()}</div>
       </div>
     </section>
     <section class="next-section" aria-label="Continue exploring"><div class="next-inner wrap">
@@ -740,7 +746,7 @@
       poster.addEventListener('load', onDecoded, { once: true });
       poster.addEventListener('error', onDecoded, { once: true });
     }
-    import('./project-motion-arrival.js?v=tours-20270103').then(({ frameArrival }) => {
+    import('./project-motion-arrival.js?v=rotor-v3-20270107').then(({ frameArrival }) => {
       if (done) return;
       claimed = true;
       stop();

@@ -1,5 +1,9 @@
 # Homepage presentation
 
+## The brake card has the V3 rotor · 2026-12-27
+
+Cover, card frames, line drawing and studio exhibit show V3 (label `rotor-v3-20270107`); view, movement and timing are as before. The card's result reads "Against Mk.7: 22% less rotor mass, 21% less inertia."
+
 ## The FTC card at the robot's true size · 2026-12-25
 
 Card 15 has a new cover, 150 frames, line drawing, arrival layers and studio exhibit, made from the robot rebuilt to its measured size. The card shows the claw close, turn over, come back and open. Its picture is 1.33 times the window on wide screens and 1.83 times on phones. The homepage reads `assets/exploded/manifest-white-20270103.json`. This supersedes the FTC settings below; the order, the years and the other fourteen cards are unchanged.

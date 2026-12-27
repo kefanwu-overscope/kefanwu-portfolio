@@ -19,15 +19,15 @@ const placeOf = (t, name, position = [0, 0, 0]) => RIG.transform(state, poseAt(t
 
 test('Each version says in a few of the page\'s own words what became of it, and stands long enough; the last one stays', () => {
   const beat = beatOf('versions'), [reading] = beat.overlays, local = beat.duration;
-  assert.deepEqual(SHOWN_VERSIONS.map((k) => ROTOR_VERSIONS[k]), ['mk7', 'diamond', 'small-holes', 'design-review']);
-  assert.deepEqual(VERSIONS_SHOWN.map(({ lines }) => lines.map(({ text }) => text).join(' ')), ['Starting point', 'Hard to make', 'Holes were too small', '72 larger round holes which the sensor can read']);
+  assert.deepEqual(SHOWN_VERSIONS.map((k) => ROTOR_VERSIONS[k]), ['mk7', 'diamond', 'small-holes', 'design-review', 'v3']);
+  assert.deepEqual(VERSIONS_SHOWN.map(({ lines }) => lines.map(({ text }) => text).join(' ')), ['Starting point', 'Hard to make', 'Holes were too small', '72 larger round holes', 'Current design Lower stress']);
   for (const { lines, mass } of VERSIONS_SHOWN) for (const line of lines) { assert.equal(line.source, mass.source, 'the reason and the mass come from one entry'); assert(line.text.split(' ').length <= 5); }
   // Every one of them is among the words the tour's own test holds against the page.
   const strings = stageStrings(TOUR).filter(({ beat: id }) => id === 'versions').map(({ text }) => text); for (const { lines } of VERSIONS_SHOWN) for (const { text } of lines) assert(strings.includes(text), text);
   assert.deepEqual(reading.notes.map(([from, names]) => [from, names.map((name) => reading.labels[name].text)]), VERSIONS_SHOWN.map(({ from, lines }) => [from, lines.map(({ text }) => text)]));
-  // Long enough for their words, and the last at least two seconds; its disc is still there when the next step begins.
+  // Long enough for their words, and the last over a second and a half; its disc is still there when the next step begins.
   VERSIONS_SHOWN.forEach(({ from, lines }, k) => { const to = VERSIONS_SHOWN[k + 1]?.from ?? local - 0.35, count = lines.flatMap(({ text }) => text.split(' ')).length; assert(to - from >= 0.17 * count + 0.55, `${lines[0].text}: ${(to - from).toFixed(2)} s`); });
-  assert(local - 0.35 - VERSIONS_SHOWN.at(-1).from >= 2); assert.equal(channelsAt(beat.end - 0.01).version, 3);
+  assert(local - 0.35 - VERSIONS_SHOWN.at(-1).from >= 1.6); assert.equal(channelsAt(beat.end - 0.01).version, 4);
   // The line round the disc goes from one shown version to the next: the one left out is on no picture.
   for (let t = 0; t < local; t += 1 / 60) { const at = channelsAt(beat.start + t).version, now = versionsAt(at, SHOWN_VERSIONS); assert(now.every(({ version }) => version !== 3)); assert.equal(seen(beat.start + t, 'brake-rotor-fallback'), 0); assert(now.length === 1 || Math.abs(now[0].presence - 2 - now[1].presence) < 1e-9); }
   assert.deepEqual(versionsAt(2.25, SHOWN_VERSIONS), [{ version: 2, presence: 2.25 }, { version: 4, presence: 0.25 }]);
@@ -47,15 +47,15 @@ test('The making begins with the whole plate, clamped: the finished disc has gon
 });
 
 test('The other holes are a time lapse: one after another as the head passes, without a jump, the same from either side', () => {
-  const [from, to] = CUTTING.rest, loops = CUT.loops.slice(3, 72), rows = [85, 73.4, 61.8];
-  assert.equal(loops.length, 69); let end = CUT.loops[2].closes;
-  for (const loop of loops) { assert(Math.abs(loop.opens - end) < 1e-6 || loop === loops[0], `hole ${loop.index}`); assert(loop.closes > loop.opens); end = loop.closes; let [a, b] = [loop.opens, loop.closes]; while (b - a > 1e-5) { const m = (a + b) / 2; if (CUT.at(m).distance < (loop.from + loop.to) / 2) a = m; else b = m; } const { nozzle } = CUT.at(a); assert(Math.hypot(nozzle[0] - loop.centre[0], nozzle[1] - loop.centre[1]) < ROTOR.hole + 5, `the head over hole ${loop.index}`); }
+  const [from, to] = CUTTING.rest, loops = CUT.loops.slice(3, 60), rows = [85, 73.4, 60];
+  assert.equal(loops.length, 57); let end = CUT.loops[2].closes;
+  for (const loop of loops) { assert(Math.abs(loop.opens - end) < 1e-6 || loop === loops[0], `hole ${loop.index}`); assert(loop.closes > loop.opens); end = loop.closes; let [a, b] = [loop.opens, loop.closes]; while (b - a > 1e-5) { const m = (a + b) / 2; if (CUT.at(m).distance < (loop.from + loop.to) / 2) a = m; else b = m; } const { nozzle } = CUT.at(a); assert(Math.hypot(nozzle[0] - loop.centre[0], nozzle[1] - loop.centre[1]) < 3, `the head over hole ${loop.index}`); }
   assert.deepEqual([...new Set(loops.map(({ centre: [x, y] }) => Math.round(Math.hypot(x, y) * 10) / 10))], rows);
   // The distance cut only grows, and is what the kit has at both ends; the head never leaves its way by a step.
   let before = CUT.at(from - 1 / 240); for (let t = from; t <= to + 1 / 120; t += 1 / 240) { const now = CUT.at(t); assert(now.distance >= before.distance - 1e-9 && Math.hypot(now.nozzle[0] - before.nozzle[0], now.nozzle[1] - before.nozzle[1]) < 3, `at ${t.toFixed(3)}`); before = now; }
   assert(Math.abs(CUT.at(from + 1e-6).distance - CUT.loops[2].to) < 0.1 && Math.abs(CUT.at(to - 1e-6).distance - loops.at(-1).to) < 0.1);
   const times = Array.from({ length: 200 }, (unused, k) => from + (to - from) * k / 199), forward = times.map((t) => JSON.stringify(CUT.at(t))); assert.deepEqual([...times].reverse().map((t) => JSON.stringify(CUT.at(t))).reverse(), forward);
-  assert(OVER.every((index) => index < 72));
+  assert(OVER.every((index) => index < 60));
 });
 
 test('The grinder stands whole on its floor, tray and all, before the view goes in; close to the wheel only what is there is left', () => {

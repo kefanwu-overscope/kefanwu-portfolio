@@ -751,10 +751,10 @@ window.caseStudySupplements = {
   },
   "brakeSim": {
     "media": {
-      "assets/brake-dr-20261005/slide32-image1.png": {
+      "assets/home-20270107/brake-rotor-1400.webp": {
         "kind": "cad",
-        "width": 545,
-        "height": 540
+        "width": 1400,
+        "height": 1050
       },
       "assets/brake-figures-20261005/energy-balance.png": {
         "kind": "diagram",
@@ -766,10 +766,25 @@ window.caseStudySupplements = {
         "width": 1600,
         "height": 762
       },
-      "assets/brake-figures-20261005/fatigue-damage.png": {
+      "assets/brake-v3-maps-20270107/strength-case-1.webp": {
         "kind": "plot",
-        "width": 1600,
-        "height": 810
+        "width": 1200,
+        "height": 1320
+      },
+      "assets/brake-v3-maps-20270107/strength-case-2.webp": {
+        "kind": "plot",
+        "width": 1200,
+        "height": 1320
+      },
+      "assets/brake-v3-maps-20270107/life-case-1.webp": {
+        "kind": "plot",
+        "width": 1200,
+        "height": 1320
+      },
+      "assets/brake-v3-maps-20270107/life-case-2.webp": {
+        "kind": "plot",
+        "width": 1200,
+        "height": 1320
       },
       "assets/brake-dr-20261005/slide32-image2.png": {
         "kind": "cad",
@@ -780,32 +795,17 @@ window.caseStudySupplements = {
         "kind": "plot",
         "width": 952,
         "height": 671
-      },
-      "assets/brake-figures-20261005/stress-von-mises.png": {
-        "kind": "plot",
-        "width": 764,
-        "height": 521
-      },
-      "assets/brake-figures-20261005/displacement.png": {
-        "kind": "plot",
-        "width": 705,
-        "height": 512
-      },
-      "assets/brake-figures-20261005/fatigue-life.png": {
-        "kind": "plot",
-        "width": 1600,
-        "height": 789
       }
     },
     "sections": [
       {
         "id": "brakeSim-documented-model-inputs",
-        "title": "Thermal-model scope in the design review",
+        "title": "Thermal-model scope",
         "items": [
           {
             "id": "brakeSim-duty-cycle",
             "label": "Duty cycle",
-            "value": "The design-review result covers 22 simulated laps, with the first three laps excluded from the working-temperature assessment."
+            "value": "The thermal result covers 22 simulated laps, with the first three laps excluded from the working-temperature assessment."
           },
           {
             "id": "brakeSim-energy-partition",
@@ -830,7 +830,7 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-model-version",
             "label": "Track and geometry versions",
-            "value": "The design review method slide states 25 track segments; the saved MATLAB implementation contains 26: 10 straights and 16 corners, 1,260 m a lap, simplified from the map of the Michigan 2024 endurance course. The course drawn in the model tour is a new line along that map, 1,218 m, with the segments laid on it by order and turn direction. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of the rotor as made and as drawn here; the design review text specifies 0.2 in. The review’s temperature and mass results have not been recalculated from the displayed CAD. The design review text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
+            "value": "The design review method slide states 25 track segments; the saved MATLAB implementation contains 26: 10 straights and 16 corners, 1,260 m a lap, simplified from the map of the Michigan 2024 endurance course. The course drawn in the model tour is a new line along that map, 1,218 m, with the segments laid on it by order and turn direction. The published thermal history uses a 4.7498 mm (0.187 in) rotor thickness, the thickness of V3 as drawn here; the design review text specifies 0.2 in. The temperature shown in the model tour is V3 in the same model, with its own metal volume and cooled area from the CAD: 340 to 458°C in the last lap. The design review text omits linear-speed effects; the saved implementation combines vehicle and rotor-edge speed for effective airflow. These version-dependent boundary assumptions are not experimentally calibrated."
           }
         ]
       },
@@ -862,7 +862,7 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-rotor-material",
             "label": "Rotor material",
-            "value": "ASTM A48 Class 40 cast iron. The design review specifies a 3.75 in radius and 0.2 in thickness; the rotor as made is 0.187 in (4.75 mm) thick. The model shown here has that thickness and a 190.5 mm outer diameter."
+            "value": "ASTM A48 Class 40 cast iron. The design review specifies a 3.75 in radius and 0.2 in thickness; V3 is 0.187 in (4.75 mm) thick with a 190.5 mm outer diameter."
           },
           {
             "id": "brakeSim-sensing-retention",
@@ -883,33 +883,53 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-design-comparison",
             "label": "Mk.7 → Mk.8",
-            "value": "Design comparison: mass 1.39 → 1.07 lb (−23%); rotational inertia 11.55 → 9.35 lb·in² (−19%)."
+            "value": "V3: mass 1.39 → 1.09 lb (−22%); rotational inertia 11.55 → 9.13 lb·in² (−21%). The design review version: 1.07 lb (−23%) and 9.35 lb·in² (−19%)."
           },
           {
             "id": "brakeSim-temperature-result",
             "label": "Front-rotor working range",
-            "value": "Design review prediction: 90.75% of time at 350–450°C after three warm-up laps, against an 80% target."
+            "value": "V3, simulated: 94.2% of time at 350–450°C after three warm-up laps, against an 80% target. The design review version: 90.75% in the same model."
           }
         ]
       },
       {
         "id": "brakeSim-analysis-results",
-        "title": "Reported structural and fatigue results",
+        "title": "Strength and fatigue, two cases",
         "items": [
           {
-            "id": "brakeSim-structural-loads",
-            "label": "Structural load case",
-            "value": "14.93 kN pad force calculated from a 2 kN pedal force; 1,517.96 N·m brake torque; 450°C; stated minimum tensile strength 276 MPa."
+            "id": "brakeSim-two-cases",
+            "label": "Two cases",
+            "value": "Case 1 is a normal lap driven like Mk.7, Case 2 a normal lap driven like Mk.8 with motor power limited to 65 kW. Each is a settled lap with its braking heat and pad load together."
           },
           {
-            "id": "brakeSim-fea-results",
-            "label": "Reported FEA result",
-            "value": "Factor of safety 2.455 and maximum deformation 0.52 mm. The displayed stress plot has a 1.124 × 10⁹ Pa von Mises maximum. The review does not establish the failure criterion needed to reconcile that plot with the stated factor of safety; independent verification remains open."
+            "id": "brakeSim-braking-power",
+            "label": "Braking power",
+            "value": "Case 1: 2.0 kW is the average logged on Mk.7, and 2.75 kW is what this lap needs at the logged energy per km. Case 2: 4.9 kW from the MATLAB lap model, inside the 4 to 6 kW range estimated from Mk.7 data. The 65 kW limit does not change this lap: it needs at most 51 kW at the wheels."
+          },
+          {
+            "id": "brakeSim-strength-method",
+            "label": "Strength",
+            "value": "Finite element model of the disc on its six pins, with the pad taken round one full turn at the worst heat moment of the lap. The factor of safety is on the 276 MPa tensile strength of ASTM A48 Class 40, reduced for temperature. The hot strength is assumed; no hot test of this iron was found."
+          },
+          {
+            "id": "brakeSim-strength-results",
+            "label": "Lowest factor of safety",
+            "value": "Case 1: 2.95 at 2.0 kW and 2.07 at 2.75 kW. Case 2: 1.19 at 4.9 kW, with little margin if the car brakes harder."
+          },
+          {
+            "id": "brakeSim-fatigue-method",
+            "label": "Fatigue life, method",
+            "value": "Stress history of the settled lap: heat stress at the start and end of nine braking zones plus the pad load of each wheel turn, by rainflow count, 22 laps and one warm-up and cool-down for each endurance event. Mean stress by the Smith-Watson-Topper rule. Test data for a 228 MPa grey iron from the University of Waterloo fatigue database, scaled to Class 40 and to temperature. Life is read two standard deviations below the mean line and halved."
           },
           {
             "id": "brakeSim-fatigue-results",
-            "label": "Reference fatigue result",
-            "value": "Maximum reference damage: 53.95%. Minimum reference equivalent life: 5.561 × 22 km endurances. The review separately sets a goal above three endurances (66 laps); its 22-lap thermal history spans 27.72 km. These block definitions must not be treated as an independently verified fatigue pass or measured service life."
+            "label": "Fatigue life to the first crack",
+            "value": "Minimum fatigue life in both cases: 15 endurance events of 22 km each. It is the lowest life found with any input tried, rounded down. The first crack is expected at the edge of a 7.2 mm hole in Case 1 and at a pocket corner in Case 2."
+          },
+          {
+            "id": "brakeSim-analysis-limits",
+            "label": "Not covered",
+            "value": "Pin friction, growth of heat cracks, corrosion, wear and warping."
           }
         ]
       },
@@ -966,10 +986,19 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-iteration-review",
             "label": "Design review rotor, October 2026",
-            "value": "72 larger round holes in three rings, which the sensor can read and which take less time on the waterjet, and a shallow wave around the rim. 1.07 lb, 9.35 lb·in². The version taken forward.",
+            "value": "72 larger round holes in three rings, which the sensor can read and which take less time on the waterjet, and a shallow wave around the rim. 1.07 lb, 9.35 lb·in².",
             "drawing": {
               "src": "assets/brake-iterations-20261224/design-review.svg",
               "alt": "Line drawing of the design review rotor: 72 round holes and a wavy rim."
+            }
+          },
+          {
+            "id": "brakeSim-iteration-v3",
+            "label": "V3, December 2026",
+            "value": "Current design. Lower stress, from wider pocket corners; 60 round holes in three sizes keep it light. The wide side of each tooth leads as the wheel turns forward. 1.09 lb, 9.13 lb·in².",
+            "drawing": {
+              "src": "assets/brake-iterations-20270107/v3.svg",
+              "alt": "Line drawing of the V3 rotor: 60 round holes in three sizes, a wavy rim and teeth wider on one side."
             }
           },
           {
@@ -1010,12 +1039,12 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-made-waterjet",
             "label": "Waterjet",
-            "value": "The rotor was cut on a waterjet."
+            "value": "The rotor is cut on a waterjet."
           },
           {
             "id": "brakeSim-made-ground",
             "label": "Grinding",
-            "value": "After waterjet cutting, the rotor was surface-ground."
+            "value": "After waterjet cutting, the rotor is surface-ground."
           }
         ]
       },

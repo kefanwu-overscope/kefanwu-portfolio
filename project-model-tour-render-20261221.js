@@ -3948,7 +3948,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
     screws.mesh.matrix.copy(screws.part.object.matrix);
     screws.mesh.matrixWorldNeedsUpdate = true;
     const scale = screws.part.object.parent.matrixWorld.getMaxScaleOnAxis() || 1, uniforms = screws.mesh.material.uniforms;
-    uniforms.uSweep.value = screws.state.sweep; uniforms.uStress.value = 1; uniforms.uMix.value = screws.state.mix;
+    uniforms.uSweep.value = screws.state.sweep; uniforms.uStress.value = data.screwField.fields.length > 1 ? screws.state.stress : 1; uniforms.uMix.value = screws.state.mix; // (rotor-v3-20270107: two fields wipe as the first asset's do)
     uniforms.uLift.value = (data.screwField.lift || 0) * scale;
   }
 

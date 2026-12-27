@@ -27,7 +27,7 @@ import { AdaptiveQuality, GpuFrameTimer } from "./experience-quality.js?v=game-p
 import { createAdvancedRenderer } from "./experience-advanced.js?v=game-performance-20261009";
 import { createAdaptiveShadows } from "./experience-shadow-budget.js?v=advanced-render-20260930";
 import { buildDetailedPrinter, buildDetailedPegboardTools, refineWorkbenchInstruments } from "./experience-workbench-details.js?v=room-detail-20260926";
-import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=tours-20270103";
+import { ROOM_EXHIBITS, prepareRoomExhibit } from "./experience-exhibits.js?v=rotor-v3-20270107";
 import { addStudioRealism } from "./experience-realism.js?v=studio-realism-20260907";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -36,7 +36,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
-import { RESUME } from "./experience-data.js?v=resume-align-20261023";
+import { RESUME } from "./experience-data.js?v=rotor-v3-20270107";
 import { RESUME_ASSET, RESUME_PAPER, resumeHTML, attachResumeReader } from "./experience-resume.js?v=arrows-20261125";
 
 document.documentElement.classList.add("exp-js");

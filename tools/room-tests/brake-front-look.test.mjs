@@ -1,5 +1,5 @@
-// brake-front-20261223: the front brake as a package (the disc 4.75 mm thick with its hub, pins, clips, pads and caliper), and the two
-// kits a tour loads: the disc's five versions and the surface grinder. tools/brake-front-20261223/check.mjs does the checking on the
+// brake-front-20270107 (its first form was brake-front-20261223): the front brake as a package (the disc 4.75 mm thick with its hub, pins, clips, pads and caliper), and the two
+// kits a tour loads: the disc's six versions and the surface grinder. tools/brake-front-20261223/check.mjs does the checking on the
 // files' own decoded bytes; here with fewer looks along each movement. These tests hold whether or not the site uses the package yet.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -9,6 +9,7 @@ import test from 'node:test';
 import { FILE, FRAME, PACKAGE, ROTOR_VERSIONS, rotorPlate, rotorVersions, versionsAt } from '../../project-model-tour-brake-rotor-20261223.js';
 import { contactAt, DISC, FILE as GRINDER_FILE, MACHINE_SLOTS, PASS, PASSES, surfaceGrinder } from '../../project-model-tour-surface-grinder-20261223.js';
 import { check } from '../brake-front-20261223/check.mjs';
+import { ROTOR, rotorRings } from '../../project-model-tour-brake-outline-20270107.js';
 import { CENTRE, OPEN, share, UNITS_PER_MM } from '../brake-front-20261223/parts.mjs';
 
 const root = new URL('../../', import.meta.url), at = (f) => new URL(f, root), read = (f) => readFileSync(at(f), 'utf8').replace(/\r\n/g, '\n');
@@ -18,8 +19,8 @@ const MODULES = ['project-model-tour-brake-rotor-20261223.js', 'project-model-to
 test('The files are what the generator makes, and every check on their bytes holds', () => {
   execFileSync(process.execPath, [fileURLToPath(at(`${TOOL}build.mjs`)), '--check'], { encoding: 'utf8' });
   assert.deepEqual(report.failures, []);
-  for (const f of [`assets/studio-motion/${PACKAGE}`, `assets/model-tour/brake-front-20261223/${FILE}`, `assets/model-tour/brake-front-20261223/${GRINDER_FILE}`]) assert.ok(existsSync(at(f)), f);
-  assert.equal(readdirSync(at('assets/model-tour/brake-front-20261223')).length, 2); assert.equal(readdirSync(at('assets/studio-motion/brake-front-20261223')).length, 5);
+  for (const f of [`assets/studio-motion/${PACKAGE}`, `assets/model-tour/brake-front-20270107/${FILE}`, `assets/model-tour/brake-front-20270107/${GRINDER_FILE}`]) assert.ok(existsSync(at(f)), f);
+  assert.equal(readdirSync(at('assets/model-tour/brake-front-20270107')).length, 2); assert.equal(readdirSync(at('assets/studio-motion/brake-front-20270107')).length, 4);
 });
 
 test('29 parts in groups that move on their own, under the weight and the count asked for', () => {
@@ -52,11 +53,11 @@ test('Its own movement opens it along the axle, and the first frame is the last'
 });
 
 test('One number says which versions stand and where the line is, and nothing is remembered', () => {
-  assert.deepEqual(ROTOR_VERSIONS, ['mk7', 'diamond', 'small-holes', 'fallback', 'design-review']);
-  for (let k = 0; k < 5; k++) assert.deepEqual(versionsAt(k), [{ version: k, presence: 2 }]);
+  assert.deepEqual(ROTOR_VERSIONS, ['mk7', 'diamond', 'small-holes', 'fallback', 'design-review', 'v3']);
+  for (let k = 0; k < 6; k++) assert.deepEqual(versionsAt(k), [{ version: k, presence: 2 }]);
   assert.deepEqual(versionsAt(1.25), [{ version: 1, presence: 2.25 }, { version: 2, presence: 0.25 }]);
-  assert.deepEqual(versionsAt(-0.75), [{ version: 4, presence: 2.25 }, { version: 0, presence: 0.25 }], 'the last goes back to the first');
-  assert.deepEqual(versionsAt(-3), versionsAt(4)); assert.deepEqual(versionsAt(9), versionsAt(4)); assert.deepEqual(versionsAt(NaN), versionsAt(0));
+  assert.deepEqual(versionsAt(-0.75), [{ version: 5, presence: 2.25 }, { version: 0, presence: 0.25 }], 'the last goes back to the first');
+  assert.deepEqual(versionsAt(-3), versionsAt(5)); assert.deepEqual(versionsAt(9), versionsAt(5)); assert.deepEqual(versionsAt(NaN), versionsAt(0));
   const kit = rotorVersions({ shown: (pose) => pose }), seen = (pose) => kit.parts.filter((part) => kit.place(part.name, pose).visible).map((part) => part.node);
   assert.deepEqual(kit.parts.map((p) => p.node), ROTOR_VERSIONS.map((id) => `rotor-${id}`));
   for (let v = -1; v <= 4; v += 1 / 64) assert.equal(seen({ at: v }).length, Number.isInteger(v) ? 1 : 2, `${v}`); // never none
@@ -67,7 +68,7 @@ test('One number says which versions stand and where the line is, and nothing is
 
 test('The plate and its pieces stand where the disc does', () => {
   const kit = rotorPlate({ shown: () => ({ rest: {}, disc: { out: 10 } }) });
-  assert.deepEqual(kit.parts.map((p) => p.node), ['plate-raw', 'plate-rest', 'plate-slugs', 'rotor-design-review']);
+  assert.deepEqual(kit.parts.map((p) => p.node), ['plate-raw', 'plate-rest', 'plate-slugs', 'rotor-v3']);
   assert.deepEqual(kit.parts.map((p) => kit.place(p.name, {}).visible), [false, true, false, true]);
   assert.ok(Math.abs(kit.place('brake-plate-disc', {}).position[0] - 10 * UNITS_PER_MM) < 1e-12);
 });
@@ -93,4 +94,18 @@ test('The kits wear the page’s own finishes, from the very modules the inspect
 test('Nothing private is written in the files, and the page’s words are not written here', () => {
   const files = [...MODULES, 'tools/room-tests/brake-front-look.test.mjs', `assets/studio-motion/${PACKAGE}`, ...readdirSync(at(TOOL)).map((f) => TOOL + f)];
   for (const f of files) { const text = read(f); assert.doesNotMatch(text, /[A-Z]:[\\/](?!\/)|[\\/]Users[\\/]|@[a-z]+\.(com|edu)/, f); assert.doesNotMatch(text, /[\u3400-\u9fff]/, f); }
+});
+
+test('V3 is the design: sixty holes in three sizes, its area, six equal seats, and the wide side of every tooth leads', () => {
+  const { outer, inner, openings } = rotorRings(), area = (ring) => ring.reduce((sum, [x, y], i) => { const [p, q] = ring[(i + 1) % ring.length]; return sum + (x * q - p * y) / 2; }, 0);
+  assert.equal(openings.length, 60); assert.deepEqual(ROTOR.rows.map(({ radius, r, count }) => [radius, r, count]), [[60, 3.6, 6], [60, 3.6, 6], [73.4, 5.08, 24], [85, 6.1, 24]]);
+  const metal = Math.abs(area(outer)) - Math.abs(area(inner)) - openings.reduce((sum, ring) => sum + Math.abs(area(ring)), 0);
+  assert.ok(Math.abs(metal / 14540.6 - 1) < 0.003, `${metal.toFixed(1)} mm2`); // (the design's own edges: 14,540.6 mm2)
+  // A tooth's side at a radius just past its seat: where the bore's ring first crosses that radius on either side of the seat's own line, seen from outboard.
+  // The wheel turns clockwise in that view when the car goes forward, so the leading side is the one at the smaller angle: it is the wider.
+  const R = 44; for (let k = 0; k < 6; k++) {
+    const polar = inner.map(([x, y]) => [Math.hypot(x, y), ((Math.atan2(y, x) * 180 / Math.PI - 60 * k + 540) % 360) - 180]).filter(([, a]) => Math.abs(a) < 30).sort((p, q) => p[1] - q[1]);
+    const crossings = polar.slice(1).flatMap(([r, a], i) => ((r - R) * (polar[i][0] - R) < 0 ? [a] : [])), leading = Math.max(...crossings.filter((a) => a < -8)), trailing = Math.min(...crossings.filter((a) => a > 8));
+    const wide = (a) => R * Math.sin(Math.abs(a) * Math.PI / 180); assert.ok(wide(leading) > 13 && wide(leading) < 15 && wide(trailing) > 8 && wide(trailing) < 9.5, `tooth ${k}: ${wide(leading).toFixed(2)} and ${wide(trailing).toFixed(2)} mm`);
+  }
 });

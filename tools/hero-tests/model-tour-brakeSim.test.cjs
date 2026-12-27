@@ -140,13 +140,13 @@ test("brake rotor model tour", { skip: chromium ? false : "Playwright is not ava
       await ready(page);
       const start = (await beatTimes(page)).versions;
       await page.evaluate(() => window.__caseTour.pause());
-      const shown = [[0.7, "1.39 lb", "mk7", ["Starting point"]], [1.7, "1.09 lb", "diamond", ["Hard to make"]], [2.9, "1.03 lb", "small-holes", ["Holes were too small"]], [4.7, "1.07 lb", "design-review", ["72 larger round holes", "which the sensor can read"]]];
+      const shown = [[0.7, "1.39 lb", "mk7", ["Starting point"]], [1.7, "1.09 lb", "diamond", ["Hard to make"]], [2.9, "1.03 lb", "small-holes", ["Holes were too small"]], [4.0, "1.07 lb", "design-review", ["72 larger round holes"]], [5.3, "1.09 lb", "v3", ["Current design", "Lower stress"]]];
       await page.evaluate((x) => window.__caseTour.seekTime(x), start + 0.7); await loaded(page); // (its discs come in a file of their own)
       for (const [at, mass, disc, notes] of [...shown, ...[...shown].reverse()]) {
         await page.evaluate((x) => window.__caseTour.seekTime(x), start + at); await sleep(300);
         const texts = (await labels(page)).map(({ text }) => text.replace(/\u00a0/g, " "));
         assert.deepEqual([...texts].sort(), ["Rotor mass", mass, ...notes].sort(), `at ${at} s`);
-        for (const id of ["mk7", "diamond", "small-holes", "fallback", "design-review"]) assert.equal(await visible(page, `brake-rotor-${id}`), id === disc, `at ${at} s: ${id}`);
+        for (const id of ["mk7", "diamond", "small-holes", "fallback", "design-review", "v3"]) assert.equal(await visible(page, `brake-rotor-${id}`), id === disc, `at ${at} s: ${id}`);
       }
       assert.deepEqual(errors, []);
       await ctx.close();
@@ -159,7 +159,7 @@ test("brake rotor model tour", { skip: chromium ? false : "Playwright is not ava
         const beats = await page.evaluate(() => { window.__caseTour.pause(); return window.__caseTour.timeline.beats.map(({ id, start }) => ({ id, start })); });
         for (const { start } of beats) { await page.evaluate((x) => window.__caseTour.seekTime(x), start + 4); await loaded(page); }
         const disc = async (time) => { await page.evaluate((x) => window.__caseTour.seekTime(x), time); await sleep(250);
-          for (const name of ["rotor_face_outboard", "brake-rotor-design-review", "cut-piece", "grinder-disc"]) if (await visible(page, name)) return page.evaluate((n) => window.__caseTourRender.partBox(n), name);
+          for (const name of ["rotor_face_outboard", "brake-rotor-v3", "cut-piece", "grinder-disc"]) if (await visible(page, name)) return page.evaluate((n) => window.__caseTourRender.partBox(n), name);
           return null; };
         for (const { id, start } of beats.slice(1)) {
           const [a, b] = [await disc(start - 0.004), await disc(start + 0.004)], off = a && b ? Math.max(...["x0", "x1", "y0", "y1"].map((k) => Math.abs(a[k] - b[k]))) : Infinity;
@@ -290,7 +290,7 @@ test("brake rotor model tour", { skip: chromium ? false : "Playwright is not ava
       const s = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, instructions: document.querySelector("#tour-instructions").textContent, steps: Number(document.querySelector(".case-tour").dataset.tourSteps),
         shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length, cover: document.querySelector(".tour-stage .card-media > img").currentSrc }));
       assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the brake model, in two chapters, Design \(\w+ steps\) and Fabrication \(\w+ steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
-      assert.match(s.cover, /home-models-20261226\/brakeSim-wide-/);
+      assert.match(s.cover, /home-models-20270107\/brakeSim-wide-/);
       assert.equal(requests.filter(({ url }) => /studio-motion\/brake/.test(url)).length, 0, "no model requests");
       assert.deepEqual(errors, []);
       await ctx.close();
@@ -301,7 +301,7 @@ test("brake rotor model tour", { skip: chromium ? false : "Playwright is not ava
       await sleep(6000);
       assert.equal(await page.evaluate(() => Boolean(window.__caseTour)), false);
       assert.ok(requests.some(({ url }) => /studio-motion\/brake-dr-20261005\/manifest/.test(url)), "its own model");
-      assert.equal(requests.filter(({ url }) => /brake-front-20261223|home-models-20261226\/brakeSim|project-model-tour-(brake|render|surface)/.test(url)).length, 0, "nothing of the tour");
+      assert.equal(requests.filter(({ url }) => /brake-front-20270107|home-models-20270107\/brakeSim|project-model-tour-(brake|render|surface)/.test(url)).length, 0, "nothing of the tour");
       assert.deepEqual(errors, []);
       await ctx.close();
     });

@@ -26,6 +26,20 @@ PLAYWRIGHT_MODULE=<playwright> node tools/brake-front-20261223/shoot.cjs <folder
 
 Everything is rebuilt from numbers in this folder. No CAD file and no photograph is in the repository, and no mesh was taken from one.
 
+## V3 (2026-12-27)
+
+The disc is **V3** now, in the package, on the plate, on the grinder's table and as the kit's sixth version; where the text below says "the design review's rotor" or "five
+versions" it describes the first build (`brake-front-20261223`), whose files stay published. This build's are in `assets/studio-motion/brake-front-20270107/` (221 KB) and
+`assets/model-tour/brake-front-20270107/` (361 and 67 KB).
+
+- Its outline is written once, in numbers, in `../../project-model-tour-brake-outline-20270107.js` (`ROTOR`, `rotorRings()`): the package, the plate and the cut in the tour use it.
+  Against the design's own edges: 0.044 mm at most; metal area 0.15 % over (the holes are drawn with straight sides).
+- 190.5 mm, 4.75 mm thick, six open seats, 24 holes of 12.2 mm, 24 of 10.16 and 12 of 7.2.
+- **Which way round.** Each tooth is wider on one side, and the wide side leads when the wheel turns forward. The wheel turns clockwise seen from outboard in every animation
+  (about +x by a negative angle), so the disc stands turned over against its drawing: with the drawing's X, Y in millimetres from the axle, the model's file has **z = X, y = +Y**
+  (x is the axle, outboard positive), so seen from outboard, up is X and right is +Y. `rotorRings()` gives (u, v) = (X, -Y).
+- `drawing.mjs` writes its line drawing (`assets/brake-iterations-20270107/v3.svg`), `picture.cjs` the homepage's picture of the disc (`assets/home-20270107/`).
+
 ## The package
 
 `assets/studio-motion/brake-front-20261223/`: its buffers are 221 KB, its manifest 42 KB before the server packs it.

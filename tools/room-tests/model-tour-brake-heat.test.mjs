@@ -14,18 +14,18 @@ import { doingAt, metresAt, ZONES } from '../../project-model-tour-brake-heat-20
 import { AMBIENT, BRAKED, clock, END, FLAT, HEAT, LAP, LAPS, liveRoom, PACE, RUN, shownLaps, speedAt, withHeat, worn } from '../../project-model-tour-brake-heat-20261223.js';
 import { rampColour, tintAt, toolkit } from '../../project-model-tour-toolkit-20261223.js';
 
-const read = (name) => readFileSync(new URL(`../../${name}`, import.meta.url), 'utf8'), folder = 'assets/model-tour/brake-heat-20261223/';
+const read = (name) => readFileSync(new URL(`../../${name}`, import.meta.url), 'utf8'), folder = 'assets/model-tour/brake-heat-20270107/';
 const timeline = buildTimeline(TOUR), beatOf = (id) => timeline.beats.find((beat) => beat.id === id), own = (id) => TOUR.beats.find((beat) => beat.id === id);
 const HEATIN = own('thermal-model'), LIVE = own('thermal-result'), curve = LIVE.overlays.find(({ kind }) => kind === 'live');
 const clampAt = (beat, t) => channelAt(timeline, beatOf(beat.id).start + t, 'clamp'), spinAt = (beat, t) => channelAt(timeline, beatOf(beat.id).start + t, 'spin');
 
-test('The thinned run gives the page\'s own numbers: 90.75 % of the time in the band after three laps, 333 to 453 °C in the last lap', () => {
+test('The thinned run gives the page\'s own numbers: 94.2 % of the time in the band after three laps, 340 to 458 °C in the last lap (V3)', () => {
   const { x, y, at } = RUN.rotor; let inside = 0, all = 0;
   assert.equal(LAPS, 22); assert(Math.abs(x.at(-1) - END) < 0.01); assert.equal(at(0), 23);
   for (let s = 3 * LAP; s < END; s += 0.01) { all += 1; if (at(s) >= 350 && at(s) <= 450) inside += 1; }
-  assert(Math.abs(100 * inside / all - 90.75) < 0.08, `${100 * inside / all}`);
-  const last = [...y].filter((unused, i) => x[i] >= 21 * LAP - 0.01); assert(Math.abs(Math.min(...last) - 333) < 0.11 && Math.abs(Math.max(...last) - 453.1) < 0.06);
-  assert.match(LIVE.line.text, /^90\.75% of time at 350–450°C after three warm-up laps/); assert.equal(LIVE.evidence.text, 'Simulated');
+  assert(Math.abs(100 * inside / all - 94.2) < 0.08, `${100 * inside / all}`);
+  const last = [...y].filter((unused, i) => x[i] >= 21 * LAP - 0.01); assert(Math.abs(Math.min(...last) - 340.4) < 0.11 && Math.abs(Math.max(...last) - 457.8) < 0.06);
+  assert.match(LIVE.line.text, /^94\.2% of time at 350–450°C after three warm-up laps/); assert.equal(LIVE.evidence.text, 'Simulated');
   // Every lap is driven alike; the disc warms only while the car brakes, and cools in between.
   assert.equal(BRAKED.length, 11); assert(Math.abs(speedAt(5) - speedAt(5 + 7 * LAP)) < 1e-9); assert(speedAt(15.7) > 24.5 && speedAt(47.8) < 13.6);
   for (const [a, b, kJ] of BRAKED) if (kJ > 15) assert(at(20 * LAP + b) > at(20 * LAP + a) + 10); else if (!kJ) assert(at(20 * LAP + b) <= at(20 * LAP + a));
@@ -76,7 +76,7 @@ test('Braking, live: speed falls, the pads are on the disc, the temperature step
   const { time } = curve, slow = [[15.793, 16.158], [25.008, 25.538], [39.945, 40.386], [47.069, 47.839]];
   // The clock runs forwards only, from the first metre to the last.
   let before = -1; for (let t = 0; t <= LIVE.duration; t += 0.01) { const s = time.at(t); assert(s >= before - 1e-9, `${t}`); before = s; }
-  assert.equal(time.at(0), 0); assert.equal(time.at(16), END); assert(Math.abs(LIVE.tints[0].value(16) - 453.1) < 0.06);
+  assert.equal(time.at(0), 0); assert.equal(time.at(16), END); assert(Math.abs(LIVE.tints[0].value(16) - 457.8) < 0.06);
   const when = (s) => { let a = 0, b = 16; for (let k = 0; k < 50; k++) { const m = (a + b) / 2; if (time.at(m) < s) a = m; else b = m; } return b; };
   for (const [a, b] of slow) {
     const [from, to] = [a, b].map(when); assert(to - from >= 0.75, `a braking of ${(to - from).toFixed(2)} s`);

@@ -419,20 +419,20 @@ const projectData = {
     "kicker": "Formula SAE / Brake design / Thermal & structural analysis",
     "title": "FSAE Racecar Brake",
     "image": "assets/editorial/brake-dr-20261005/brakeSim-wide-1800.webp?v=8aba11208295",
-    "summary": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The design review reports 23% less mass and 19% less rotational inertia than Mk.7, with the front rotor predicted to spend 90.75% of the time after three warm-up laps at 350–450°C. Thermal modeling, structural FEA and reference fatigue analysis guide the design. The rotor has been waterjet-cut and ground; caliper rebuilding and rear-rotor cooling remain next steps.",
+    "summary": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The current version, V3, has 22% less mass and 21% less rotational inertia than Mk.7, with the front rotor predicted to spend 94.2% of the time after three warm-up laps at 350–450°C. Strength and fatigue life are calculated for a normal lap in two cases: driven like Mk.7 and driven like Mk.8. Rotors are waterjet-cut, then surface-ground; caliper rebuilding and rear-rotor cooling remain next steps.",
     "highlights": [
-      "Reduced the design mass from 1.39 to 1.07 lb and rotational inertia from 11.55 to 9.35 lb·in²: 23% and 19% below Mk.7, respectively.",
-      "Predicted 90.75% front-rotor time at 350–450°C after three warm-up laps, exceeding the 80% design target in the simulation.",
+      "Reduced the design mass from 1.39 to 1.09 lb and rotational inertia from 11.55 to 9.13 lb·in²: 22% and 21% below Mk.7, respectively.",
+      "Predicted 94.2% front-rotor time at 350–450°C after three warm-up laps, exceeding the 80% design target in the simulation.",
       "Connected braking-energy input to speed-dependent convection, radiation and finite conduction paths in a lumped thermal model of the endurance cycle.",
       "Compared cooling behavior with a published FSAE brake study to check radiation and conduction; convection remained outside that validation.",
-      "Carried thermal histories into structural and reference fatigue analysis. The review reports 0.52 mm maximum deformation and a minimum reference equivalent life of 5.561 × 22 km endurances."
+      "Carried braking heat and pad load into FEA and a fatigue study of a normal lap. Driven like Mk.7, the lowest factor of safety is 2.95 at 2.0 kW mean braking power and 2.07 at 2.75 kW; driven like Mk.8, with motor power limited to 65 kW, it is 1.19 at 4.9 kW."
     ],
     "tools": [
       "MATLAB",
       "Thermal modeling",
       "Rotor CAD",
       "Structural FEA",
-      "Reference fatigue analysis",
+      "Fatigue analysis",
       "Brake-system integration"
     ],
     "details": [
@@ -456,23 +456,23 @@ const projectData = {
         "title": "Mk.7-to-Mk.8 design comparison",
         "points": [
           "The revised perforated, scalloped rotor is specified in ASTM A48 Class 40 cast iron.",
-          "The design review compares 1.39 lb and 11.55 lb·in² for Mk.7 with 1.07 lb and 9.35 lb·in² for Mk.8: reported reductions of 23% in mass and 19% in inertia.",
-          "The front-rotor prediction reaches 90.75% time in the 350–450°C band after the three-lap warm-up. The rear rotor remains substantially colder, leaving a separate airflow and thermal-integration issue."
+          "Mass falls from 1.39 lb on Mk.7 to 1.09 lb on V3, and rotational inertia from 11.55 to 9.13 lb·in²: 22% and 21% less.",
+          "The front-rotor prediction reaches 94.2% time in the 350–450°C band after the three-lap warm-up. The rear rotor remains substantially colder, leaving a separate airflow and thermal-integration issue."
         ]
       },
       {
         "title": "Verification and limits",
         "points": [
           "The review compares cooling curves with Luis Alberto Mora’s 2018 MIT FSAE braking-system study. It uses matching component and material context to check radiation and conduction, with convection explicitly excluded from that validation.",
-          "The structural load case uses 14.93 kN brake-pad force derived from a 2 kN pedal load, 1,517.96 N·m brake torque, and 450°C. The review reports a 2.455 factor of safety and 0.52 mm maximum deformation.",
-          "The reported safety factor has not been independently verified: the displayed von Mises maximum and stated tensile strength do not establish its failure criterion.",
-          "Reference fatigue analysis combines thermal histories and calculated brake forces. It reports 53.95% maximum reference damage and 5.561 equivalent 22 km endurances minimum reference life against a goal above three endurances (66 laps). These are predictions."
+          "Strength is calculated for a settled normal lap, braking heat and pad load together, against the 276 MPa tensile strength of the iron, reduced for temperature. Case 1, driven like Mk.7: lowest factor of safety 2.95 at 2.0 kW braking power, 2.07 at 2.75 kW. Case 2, driven like Mk.8 with motor power limited to 65 kW: 1.19 at 4.9 kW.",
+          "The margin in Case 2 is small and depends on how hard the car brakes.",
+          "The fatigue study counts the stress history of the same laps to the first crack. The minimum fatigue life in both cases is 15 endurance events of 22 km each, against a goal above three. Calculated, not measured."
         ]
       },
       {
         "title": "Fabrication and next steps",
         "points": [
-          "The rotor was cut on a waterjet, then surface-ground. The retained calipers still have to be rebuilt.",
+          "Rotors are waterjet-cut, then surface-ground. The retained calipers still have to be rebuilt.",
           "Inspect the Mk.6 brake-line hardware for reuse and complete line routing and service access.",
           "Resolve the cold rear-rotor condition with the aerodynamics team. Vehicle measurements would then test the modeled thermal behavior."
         ]
@@ -480,9 +480,9 @@ const projectData = {
     ],
     "gallery": [
       {
-        "src": "assets/brake-dr-20261005/slide32-image1.png",
-        "alt": "Mk.8 rotor with a scalloped outer edge, inner mounting profile and perforations",
-        "caption": "Mk.8 rotor design"
+        "src": "assets/home-20270107/brake-rotor-1400.webp",
+        "alt": "V3 brake rotor seen at an angle: a wavy rim, 60 round holes in three sizes and six open pockets",
+        "caption": "V3 rotor design"
       },
       {
         "src": "assets/brake-figures-20261005/energy-balance.png",
@@ -492,12 +492,27 @@ const projectData = {
       {
         "src": "assets/brake-dr-20261005/slide32-image3.png",
         "alt": "Full thermal figure embedded in the review, with front and rear rotor histories and final-lap comparison",
-        "caption": "Thermal prediction · full figure"
+        "caption": "Thermal prediction for the design review rotor · full figure"
       },
       {
-        "src": "assets/brake-figures-20261005/fatigue-damage.png",
-        "alt": "Original rotor fatigue-damage map with complete percentage legend and a maximum of 53.95 percent",
-        "caption": "Reference fatigue damage"
+        "src": "assets/brake-v3-maps-20270107/strength-case-1.webp",
+        "alt": "Factor of safety on the front of the V3 rotor, Case 1: mostly blue, 6 or more; lowest 2.95 at a pocket corner",
+        "caption": "Case 1, driven like Mk.7: factor of safety, lowest 2.95 at 2.0 kW"
+      },
+      {
+        "src": "assets/brake-v3-maps-20270107/strength-case-2.webp",
+        "alt": "Factor of safety on the front of the V3 rotor, Case 2, same scale: green to red round the pockets; lowest 1.19 at a pocket corner",
+        "caption": "Case 2, driven like Mk.8: factor of safety, lowest 1.19 at 4.9 kW"
+      },
+      {
+        "src": "assets/brake-v3-maps-20270107/life-case-1.webp",
+        "alt": "Fatigue life on the front of the V3 rotor, Case 1: mostly blue, 100 million endurance events or more; shortest at the edge of a small hole",
+        "caption": "Case 1, driven like Mk.7: minimum fatigue life 15 endurance events"
+      },
+      {
+        "src": "assets/brake-v3-maps-20270107/life-case-2.webp",
+        "alt": "Fatigue life on the front of the V3 rotor, Case 2, same scale: green to orange round the pockets; shortest at a pocket corner",
+        "caption": "Case 2, driven like Mk.8: minimum fatigue life 15 endurance events"
       },
       {
         "src": "assets/brake-dr-20261005/slide32-image2.png",
@@ -508,21 +523,6 @@ const projectData = {
         "src": "assets/brake-dr-20261005/slide31-image1.png",
         "alt": "Published MIT rotor cooling curves and exponential fits reproduced in the design review",
         "caption": "MIT cooling-curve reference"
-      },
-      {
-        "src": "assets/brake-figures-20261005/stress-von-mises.png",
-        "alt": "Original von Mises stress map with full N/m² legend, applied loads and constraints",
-        "caption": "Von Mises stress"
-      },
-      {
-        "src": "assets/brake-figures-20261005/displacement.png",
-        "alt": "Original resultant-displacement map with full millimeter legend and a maximum of 0.52 mm",
-        "caption": "Resultant displacement"
-      },
-      {
-        "src": "assets/brake-figures-20261005/fatigue-life.png",
-        "alt": "Original reference-life map with full legend in equivalent 22 km endurances and a minimum of 5.561",
-        "caption": "Reference equivalent life"
       }
     ],
     "sources": [

@@ -11,11 +11,11 @@ import { readFileSync, readdirSync } from 'node:fs';
 const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 const ORDER = ['steering', 'vineRobot', 'brakeSim', 'jacket', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat', 'seat', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc'];
 // Each inked figure is checked against the project's verification basis (case-study-data.js):
-// steering 0.9 kg bearing-cage mass (built revision), brakeSim -23 % mass and -19 % inertia (design
-// review), jacket 17 °C drop at the cold heatsink (measured: an infrared thermometer on its surface, not the air),
+// steering 0.9 kg bearing-cage mass (built revision), brakeSim -22 % mass and -21 % inertia (V3 against Mk.7,
+// calculated), jacket 17 °C drop at the cold heatsink (measured: an infrared thermometer on its surface, not the air),
 // scanner 2,206 readings (measured scan), aura 300 lb carried (measured), lineFollower 428 g -> 284 g, -33.6 %
 // (measured).
-const ALLOW = { pool: ['noticeably better'], vineRobot: ['45 test runs'], javelin: ['23 of 26'], seat: ['two years'], telecaster: ['seventeen'], ftc: ['269-point'], steering: ['0.9 kg'], brakeSim: ['23%', '19%'], jacket: ['17°C'], scanner: ['2,206-point'], aura: ['300 lb'], lineFollower: ['33.6%'] };
+const ALLOW = { pool: ['noticeably better'], vineRobot: ['45 test runs'], javelin: ['23 of 26'], seat: ['two years'], telecaster: ['seventeen'], ftc: ['269-point'], steering: ['0.9 kg'], brakeSim: ['22%', '21%'], jacket: ['17°C'], scanner: ['2,206-point'], aura: ['300 lb'], lineFollower: ['33.6%'] };
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const cards = [...html.matchAll(/<article class="project-card"[^>]*data-project="([^"]+)">([\s\S]*?)<\/article>/g)]
   .map(([, key, body]) => ({ key, body }));
@@ -159,7 +159,7 @@ test('Leadership opens like the other sections, with one caption line under its 
 test('Approach is three units: a picture, a title, a sentence, the tools and one link to the pictured project (guides-20261222)', () => {
   const approach = html.slice(html.indexOf('<section id="approach"'), html.indexOf('<section id="contact"'));
   const units = [...approach.matchAll(/<article>([\s\S]*?)<\/article>/g)].map((m) => m[1]);
-  const pictured = [['brakeSim', 'assets/home-20261222/brake-rotor-960.webp'], ['steering', 'assets/linkedin-u-joint.webp'], ['materialTest', 'assets/material-bending-fixture.webp']];
+  const pictured = [['brakeSim', 'assets/home-20270107/brake-rotor-960.webp'], ['steering', 'assets/linkedin-u-joint.webp'], ['materialTest', 'assets/material-bending-fixture.webp']];
   assert.equal(units.length, 3);
   units.forEach((u, i) => {
     assert.deepEqual([...u.matchAll(/<(figure|h3|p|a)[ >]/g)].map((m) => m[1]), ['figure', 'h3', 'p', 'p', 'a'], `unit ${i + 1}`);
@@ -171,8 +171,8 @@ test('Approach is three units: a picture, a title, a sentence, the tools and one
   assert.doesNotMatch(approach, /kw-tag|method-number|method-evidence/, 'no tags, no second row of pictures, no 01 to 03');
 });
 
-test('The homepage pictures of 2026-12-22 are the files their record describes, cached for good (guides-20261222)', () => {
-  const dir = new URL('../../assets/home-20261222/', import.meta.url);
+for (const folder of ['home-20261222', 'home-20270107']) test(`The homepage pictures in ${folder} are the files their record describes, cached for good (guides-20261222, rotor-v3-20270107)`, () => {
+  const dir = new URL(`../../assets/${folder}/`, import.meta.url);
   const record = JSON.parse(readFileSync(new URL('provenance.json', dir), 'utf8'));
   const variants = Object.values(record.files).flatMap((f) => f.variants);
   assert.deepEqual(readdirSync(dir).sort(), [...variants.map((v) => v.src.split('/').pop()), 'provenance.json'].sort(), 'nothing unrecorded');
@@ -180,11 +180,12 @@ test('The homepage pictures of 2026-12-22 are the files their record describes, 
     const bytes = readFileSync(new URL(`../../${v.src}`, import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), v.sha256, v.src);
     assert.doesNotMatch(bytes.toString('latin1'), /EXIF|XMP |ICCP/, `${v.src}: no metadata`);
-    assert.ok(html.includes(`${v.src} ${v.width}w`), `${v.src} is offered at its true width`);
+    // (the picture of the rotor before V3 stays published; the page shows V3's)
+    if (folder === 'home-20270107' || !v.src.includes('brake-rotor')) assert.ok(html.includes(`${v.src} ${v.width}w`), `${v.src} is offered at its true width`);
   }
   assert.ok(html.includes('assets/fsae-mk7-shop.webp 1467w'), 'the published photo is one of the steps');
   const rules = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')).headers;
-  const rule = rules.find((r) => r.source === '/assets/home-20261222/:path*');
+  const rule = rules.find((r) => r.source === `/assets/${folder}/:path*`);
   assert.match(rule?.headers.find((h) => h.key.toLowerCase() === 'cache-control')?.value ?? '', /immutable/);
 });
 
@@ -219,7 +220,7 @@ test('Cache labels: the homepage requests each changed file with its release lab
   // assembly-20261223: steering's line drawing with its bearings and cross screws (card-drawing-20261027.js);
   // jacket-20261224: the seventeenth card, its drawing and the studio's one cell (home-20261120.css, script.js, card-drawing-20261027.js).
   for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=tours-20270103', 'page-transitions-20261027.js?v=guides-20261222', 'script.js?v=design-20261231',
-    'card-drawing-20261027.js?v=tours-20270103', 'exploded.js?v=motion-20261203']) {
+    'card-drawing-20261027.js?v=rotor-v3-20270107', 'exploded.js?v=motion-20261203']) {
     assert.ok(html.includes(ref), ref);
   }
   // exploded.js is shared with the case page, which must request the same build.
@@ -272,9 +273,12 @@ test('Every page asks for each file a release changed by one label, the newest (
   const trials = { 'project-data.js': [...pair, 'experience.html'], 'case-study-supplements.js': pair };
   // No line from a caption to its part (tours-20270106).
   const lines = { 'project-model-tour-20261221.css': pair };
-  const newest = (file, label) => (file in lines ? 'tours-20270106' : file in trials ? 'tours-20270105' : file in robot ? 'tours-20270103' : file in ftc ? 'tours-20270102' : file in poolTests ? 'pool-20270101' : file in design ? 'design-20261231' : file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
+  // The brake rotor's V3 in every model and picture (rotor-v3-20270107).
+  const rotorV3 = { ...Object.fromEntries(['case-study-data.js', 'case-study-supplements.js', 'case-study.js', 'project-case-3d.js', 'project-motion-story.js', 'detail-layout-20261222.css'].map((f) => [f, pair])), 'card-drawing-20261027.js': ['index.html'],
+    'project-data.js': [...pair, 'experience.html'], 'experience-data.js': ['experience.html'], 'experience-entry.js': ['experience.html'], 'experience.js': ['experience.html'], 'experience-exhibits.js': ['experience.html'] };
+  const newest = (file, label) => (file in rotorV3 ? 'rotor-v3-20270107' : file in lines ? 'tours-20270106' : file in trials ? 'tours-20270105' : file in robot ? 'tours-20270103' : file in ftc ? 'tours-20270102' : file in poolTests ? 'pool-20270101' : file in design ? 'design-20261231' : file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
   const pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html'].map((f) => [f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')]));
-  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes], ['design-20261231', design], ['pool-20270101', poolTests], ['tours-20270102',ftc], ['tours-20270103', robot], ['tours-20270105', trials], ['tours-20270106', lines]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes], ['design-20261231', design], ['pool-20270101', poolTests], ['tours-20270102',ftc], ['tours-20270103', robot], ['tours-20270105', trials], ['tours-20270106', lines], ['rotor-v3-20270107', rotorV3]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
     const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
     assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=${newest(file, label)}`] : [], `${page}: ${file}`);
   }

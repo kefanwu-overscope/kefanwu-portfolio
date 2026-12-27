@@ -69,8 +69,8 @@ export const projectMotionNotes = {
   },
   brakeSim: {
     "title": "Geometry, heat storage and cooling",
-    "summary": "Follow the rotor’s heat-storage tradeoff, then compare the design-review results below.",
-    "note": "The warming color is an illustration. Temperature histories and working-range percentages come from the design-review plots.",
+    "summary": "Follow the rotor’s heat-storage tradeoff, then compare the results below.",
+    "note": "The warming color is an illustration. Temperatures and working-range percentages are simulated.",
     "steps": [
       {
         "at": 0,
@@ -90,7 +90,7 @@ export const projectMotionNotes = {
       {
         "at": 0.84,
         "title": "Read the modeled result",
-        "body": "After three warm-up laps, the front rotor is predicted to spend 90.75% of the time at 350–450°C. Rear-rotor cooling remains an integration issue."
+        "body": "After three warm-up laps, the front rotor is predicted to spend 94.2% of the time at 350–450°C. Rear-rotor cooling remains an integration issue."
       }
     ]
   },

@@ -1,45 +1,21 @@
 // The FSAE brake rotor cut out of its plate on the waterjet (seven-tours-20261223): its outline as numbers, the cut and the machine from
 // the sheet-cutting kit (tools/model-tour/README.md, "The sheet-cutting kit"), and where they stand in the brake's model.
-// The outline is the design review's rotor, the same as tools/brake-front-20261223/outlines.mjs gives the model (a room test compares
-// them). Schematic: the plate's size, its clamps, the order of the cuts and their speed; how it was really done is not recorded.
+// The outline is V3's (project-model-tour-brake-outline-20270107.js), from which the model is made too. The words beside this picture speak of
+// the method, not of one disc. Schematic: the plate's size, its clamps, the order of the cuts and their speed.
 import { createSheetCut, createCutParts, slugGeometry, timesTurn, turned } from './project-model-tour-waterjet-20261223.js';
 import { waterjetMachine, basinAt } from './project-model-tour-waterjet-machine-20261223.js';
+import { ROTOR, rotorRings } from './project-model-tour-brake-outline-20270107.js';
+export { ROTOR, rotorRings };
 
-// ---- The outline: millimetres in the disc's plane, a seat at angle 0 ----
-const DEG = Math.PI / 180, TAU = 2 * Math.PI, polar = (r, degrees) => [r * Math.cos(degrees * DEG), r * Math.sin(degrees * DEG)];
-const arc = (c, a, b, turn, step) => { // from a to b about c, the way `turn` says, both ends in it
-  const r = Math.hypot(a[0] - c[0], a[1] - c[1]), from = Math.atan2(a[1] - c[1], a[0] - c[0]);
-  let by = Math.atan2(b[1] - c[1], b[0] - c[0]) - from;
-  while (by * turn <= 1e-12) by += turn * TAU;
-  while (by * turn > TAU + 1e-12) by -= turn * TAU;
-  const n = Math.max(1, Math.ceil(Math.abs(by) / (step * DEG) - 1e-6));
-  return Array.from({ length: n + 1 }, (unused, k) => (k === 0 ? a : k === n ? b : [c[0] + r * Math.cos(from + by * k / n), c[1] + r * Math.sin(from + by * k / n)]));
-};
-export const ROTOR = Object.freeze({ thickness: 4.75, outside: 95.25, waves: 24, wave: 3, seats: 6, seat: 43.4975, half: 5.3975, side: 13.6828, toe: 2.38, pocket: 52.1439,
-  rows: Object.freeze([[61.8, 0], [73.4, 7.5], [85, 0]]), holes: 24, hole: 5.08 });
-export function rotorRings({ rim = 480, hole = 40, seat = 5, round = 4 } = {}) {
-  const { outside, waves, wave, seats, seat: R, half, side, toe: q, pocket, rows, holes, hole: r } = ROTOR, circle = ([x, y], steps, phase) => Array.from({ length: steps }, (unused, k) => [x + r * Math.cos(phase + TAU * k / steps), y + r * Math.sin(phase + TAU * k / steps)]);
-  const outer = Array.from({ length: rim }, (unused, k) => polar(outside - wave / 2 + wave / 2 * Math.cos(waves * TAU * k / rim), 360 * k / rim));
-  // (six open seats on one radius; from each the tooth's end, its rounded corner, the pocket's side and its rounded bottom, and back)
-  const a = 2 * Math.asin(half / 2 / R) / DEG, lean = Math.asin(q / (R + q)) / DEG, root = Math.asin(q / (pocket - q)) / DEG, inner = [];
-  for (let k = 0; k < seats; k++) {
-    const middle = 360 * k / seats, next = middle + 360 / seats;
-    const up = (s, base) => {
-      const t = (radius, degrees) => polar(radius, base + s * degrees);
-      return [...arc([0, 0], t(R, a), t(R, side - lean), s, round), ...arc(t(R + q, side - lean), t(R, side - lean), t(Math.sqrt((R + q) ** 2 - q ** 2), side), -s, 10),
-        ...arc(t(pocket - q, side + root), t(Math.sqrt((pocket - q) ** 2 - q ** 2), side), t(pocket, side + root), s, 10)];
-    };
-    inner.push(...arc(polar(R, middle), polar(R, middle - a), polar(R, middle + a), 1, seat), ...up(1, middle), ...arc([0, 0], polar(pocket, middle + side + root), polar(pocket, next - side - root), 1, round), ...up(-1, next).reverse());
-  }
-  return { outer, inner: inner.filter((p, i) => { const n = inner[(i + 1) % inner.length]; return Math.hypot(n[0] - p[0], n[1] - p[1]) > 1e-3; }), openings: rows.flatMap(([radius, phase]) => Array.from({ length: holes }, (unused, k) => circle(polar(radius, phase + 360 * k / holes), hole, (phase + 360 * k / holes) * DEG))) };
-}
+const DEG = Math.PI / 180, TAU = 2 * Math.PI;
 
 // ---- The cut ----
-// The plate comes in whole. The first three holes, in front, are cut one by one as the jet goes round them; the other sixty-nine are a time
+// The plate comes in whole. The first three holes, in front, are cut one by one as the jet goes round them; the other fifty-seven are a time
 // lapse: the head goes round the three rows once each, at one speed, and every hole opens as it passes (`lapse`); then the inside with its
 // seats, and the rim. (`rapid`: unhurried between two cuts: at a cutter's own pace the head jumps.)
-const RINGS = rotorRings(), BORE = RINGS.openings.length, row = (which, from, count = ROTOR.holes) => Array.from({ length: count }, (unused, k) => ROTOR.holes * which + (from + k) % ROTOR.holes);
-const FIRST = row(2, 19, 3), ORDER = [...FIRST, ...row(2, 22, 21), ...row(1, 18), ...row(0, 18)];
+const RINGS = rotorRings(), BORE = RINGS.openings.length,
+  row = (first, from, count = 24) => Array.from({ length: count }, (unused, k) => first + (from + k) % 24), OUTER = 36, MIDDLE_ROW = 12, INNER = [5, 0, 1, 2, 3, 4].flatMap((k) => [6 + k, k]); // (the rows as ROTOR.rows has them; the inner one's two halves by their angle)
+const FIRST = row(OUTER, 19, 3), ORDER = [...FIRST, ...row(OUTER, 22, 21), ...row(MIDDLE_ROW, 18), ...INNER];
 export const CUTTING = Object.freeze({ first: [3.2, 4.7], rest: [4.75, 7.55], inside: [7.6, 9.2], rim: [9.25, 11.3] });
 const at = ([from, to], rapid, loops) => ({ loops, from, to, rapid }), some = (from, count) => Array.from({ length: count }, (unused, k) => from + k);
 export const SHEET = Object.freeze({ x: Object.freeze([-150, 142]), y: Object.freeze([-126, 126]) });
@@ -54,7 +30,7 @@ const PLAN = createSheetCut({
 // last hole cut by itself to where the inside begins, at one speed between a slow start and a slow end, over hole k's middle when that is half cut. What is
 // cut is still one number that only grows, so a seek lands on the same picture from either side.
 function lapse(plan, [from, to], first, count) {
-  const loops = plan.loops.slice(first, first + count), before = plan.loops[first - 1], each = (loops.at(-1).to - before.to) / count, polarOf = ([x, y]) => [Math.hypot(x, y), Math.atan2(y, x)];
+  const loops = plan.loops.slice(first, first + count), before = plan.loops[first - 1], ends = [before.to, ...loops.map(({ to: end }) => end)], polarOf = ([x, y]) => [Math.hypot(x, y), Math.atan2(y, x)];
   // stations: [the holes passed (k at hole k's middle), radius, angle], and points along the way between them with their distance
   const stations = [[-0.5, ...polarOf(before.middle[0])], ...loops.map((loop, k) => [k, ...polarOf(loop.centre)]), [count - 0.5, ...polarOf(loops.at(-1).middle[0])]], way = [];
   for (const [k, [passed, r, a]] of stations.entries()) {
@@ -64,18 +40,20 @@ function lapse(plan, [from, to], first, count) {
   const long = way.at(-1).run, RAMP = 0.08, share = (u) => { const v = 1 / (1 - RAMP); return u < RAMP ? v * u * u / (2 * RAMP) : u > 1 - RAMP ? 1 - v * (1 - u) * (1 - u) / (2 * RAMP) : v * (u - RAMP / 2); };
   const find = (key, value) => { let low = 0, high = way.length - 2; while (low < high) { const m = (low + high + 1) >> 1; if (way[m][key] <= value) low = m; else high = m - 1; } const a = way[low], b = way[low + 1], u = Math.min(1, Math.max(0, (value - a[key]) / Math.max(1e-9, b[key] - a[key]))); return { u, a, b, of: (name) => a[name] + (b[name] - a[name]) * u }; };
   const timeOf = (passed) => { const run = find('passed', passed).of('run') / long; let low = 0, high = 1; for (let i = 0; i < 40; i++) { const m = (low + high) / 2; if (share(m) < run) low = m; else high = m; } return from + (to - from) * high; };
+  // (each hole's own share of the cut while the head passes it: the rows' holes are of three sizes)
+  const cut = (passed) => { const at = Math.min(count, Math.max(0, passed + 0.5)), k = Math.min(count - 1, Math.floor(at)); return ends[k] + (ends[k + 1] - ends[k]) * (at - k); };
   loops.forEach((loop, k) => { loop.opens = timeOf(k - 0.5); loop.closes = timeOf(k + 0.5); });
   return { ...plan, at(time) {
     if (!(time > from && time < to)) return plan.at(time);
     const here = find('run', long * share((time - from) / (to - from))), passed = here.of('passed'), { a, b, u } = here;
-    return { distance: before.to + each * Math.min(count, Math.max(0, passed + 0.5)), nozzle: a.place.map((v, k) => v + (b.place[k] - v) * u), jet: Math.min(1, (time - from) / 0.05, (to - time) / 0.05), loop: loops[Math.min(count - 1, Math.max(0, Math.round(passed)))] };
+    return { distance: cut(passed), nozzle: a.place.map((v, k) => v + (b.place[k] - v) * u), jet: Math.min(1, (time - from) / 0.05, (to - time) / 0.05), loop: loops[Math.min(count - 1, Math.max(0, Math.round(passed)))] };
   } };
 }
 export const CUT = lapse(PLAN, CUTTING.rest, FIRST.length, BORE - FIRST.length);
-// The machine stands so that what is cut out of the first holes falls between two slats, as most of the others do; ten lie over a slat
+// The machine stands so that what is cut out of the first holes falls between two slats, as most of the others do; nine lie over a slat
 // (OVER) and stay on it, and what is cut out of the middle lies on two of them: these stay where they are when the disc is lifted out.
 export const MIDDLE = Object.freeze([-6.1, -40]), SLATS = Object.freeze([-120.4, -44.2, 32, 108.2]);
-const HALF_SLAT = 1.6, over = (loop) => loop.kind === 'hole' && SLATS.some((slat) => Math.abs(slat - loop.centre[0]) < ROTOR.hole + HALF_SLAT);
+const HALF_SLAT = 1.6, radiusOf = (loop) => Math.hypot(RINGS.openings[loop.index][0][0] - loop.centre[0], RINGS.openings[loop.index][0][1] - loop.centre[1]), over = (loop) => loop.kind === 'hole' && SLATS.some((slat) => Math.abs(slat - loop.centre[0]) < radiusOf(loop) + HALF_SLAT);
 export const OVER = Object.freeze(CUT.loops.filter(over).map(({ index }) => index));
 export const CLAMPED = Object.freeze([-1, 1].flatMap((side) => [SLATS[0], SLATS[3]].map((x) => Object.freeze({ at: Object.freeze([x, side * 116]), out: Object.freeze([0, side]) }))));
 // Iron plate as it comes: the grinder's own tone for a face not yet ground (project-model-tour-brake-rotor-20261223.js, dullFace), so that nothing

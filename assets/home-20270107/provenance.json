@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-27",
+  "purpose": "Picture for the homepage: the V3 brake rotor model for \"Define & model\".",
+  "files": {
+    "brake-rotor": {
+      "use": "First picture of the Approach section.",
+      "method": "Render of the disc of the published brake package, alone, with its own finishes and lights (studio-inspector.js at its rest state; canvas 3400x2550, its middle 2200x1650 kept), from the direction of assets/home-20261222/brake-rotor-*. Lanczos downscale, WebP. V3 is a design: this is a model, not a photograph.",
+      "model": "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json",
+      "background": "#f5f6f7",
+      "camera": {
+        "type": "orthographic",
+        "position": [
+          8.2902,
+          -8.5848,
+          2.6793
+        ],
+        "target": [
+          0,
+          0,
+          1.425
+        ],
+        "up": [
+          0.5221,
+          0.5937,
+          0.6123
+        ],
+        "orthoScale": 3.86,
+        "sensorFit": "HORIZONTAL",
+        "fov": 40,
+        "aspect": 1.3333333333333333
+      },
+      "variants": [
+        {
+          "src": "assets/home-20270107/brake-rotor-480.webp",
+          "width": 480,
+          "height": 360,
+          "quality": 85,
+          "bytes": 8970,
+          "sha256": "befbdcedcf105f6d1d0ed044d4fb12d03c11a12fa1f51f1bd8dd065f2e38156b"
+        },
+        {
+          "src": "assets/home-20270107/brake-rotor-960.webp",
+          "width": 960,
+          "height": 720,
+          "quality": 85,
+          "bytes": 18582,
+          "sha256": "904d827fb09fd272a239f83bc32008c757539d49629efb98bb2595ce540addda"
+        },
+        {
+          "src": "assets/home-20270107/brake-rotor-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "quality": 85,
+          "bytes": 28510,
+          "sha256": "cb0f970d94dbd3d4506bae12b273a77a89c7ba84a78f86eac2fa8f14ae3b4d75"
+        }
+      ]
+    }
+  }
+}

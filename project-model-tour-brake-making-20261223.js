@@ -10,19 +10,20 @@ const text = (value, source) => Object.freeze({ text: value, source });
 const PAGE = 'caseStudySupplements.brakeSim.sections', ITERATIONS = `${PAGE}[5].items`, MAKING = `${PAGE}[6].items`;
 
 // ---- The versions ----
-// Which of the kit's five discs stand on the stage, by their place in its list: the Mk.7's, the diamond pattern, the 540 small holes and the design
-// review's. (The fifth, a fallback, has no reason of its own but its weight, and in six seconds the others are read better without it; it is on the page.)
-export const SHOWN_VERSIONS = Object.freeze([0, 1, 2, 4]);
+// Which of the kit's six discs stand on the stage, by their place in its list: the Mk.7's, the diamond pattern, the 540 small holes, the design review's and V3.
+// (The sixth, a fallback, has no reason of its own but its weight, and in six and a half seconds the others are read better without it; it is on the page.)
+export const SHOWN_VERSIONS = Object.freeze([0, 1, 2, 4, 5]);
 // [the second its words stand from, its mass, what became of it: the line, and what the line leaves open]
 const became = (from, item, mass, ...lines) => ({ from, mass: text(`${mass} lb`, `${ITERATIONS}[${item}].value`), lines: lines.map((line) => text(line, `${ITERATIONS}[${item}].value`)) });
 export const VERSIONS_SHOWN = Object.freeze([
   became(0, 2, '1.39', 'Starting point'),
-  became(1.1, 3, '1.09', 'Hard to make'),
-  became(2.2, 4, '1.03', 'Holes were too small'),
-  became(3.5, 6, '1.07', '72 larger round holes', 'which the sensor can read'),
+  became(0.9, 3, '1.09', 'Hard to make'),
+  became(1.98, 4, '1.03', 'Holes were too small'),
+  became(3.23, 6, '1.07', '72 larger round holes'),
+  became(4.48, 7, '1.09', 'Current design', 'Lower stress'),
 ]);
 // The kit's place on its way through them: [seconds, version], still between two pairs. (At -1 the last goes back to the first, by the same line.)
-export const CHANGES = Object.freeze([[0, -1], [0.25, 0, 'steady'], [0.95, 0], [1.23, 1, 'steady'], [2.06, 1], [2.34, 2, 'steady'], [3.36, 2], [3.64, 3, 'steady']]);
+export const CHANGES = Object.freeze([[0, -1], [0.25, 0, 'steady'], [0.75, 0], [1.03, 1, 'steady'], [1.83, 1], [2.11, 2, 'steady'], [3.08, 2], [3.36, 3, 'steady'], [4.33, 3], [4.61, 4, 'steady']]);
 
 // ---- The grinder: how many strokes, and what of the machine stands there ----
 // (the kit's stroke slows down towards both ends, where the wheel is off the disc; here the table runs level and turns quickly, so that most of a stroke
@@ -47,18 +48,18 @@ export const leaving = (out) => LEAVES * clamp(out - 1) ** 2;
 // tools: the tour module's helpers and joints (see its call). Times are seconds from each beat's start.
 export function makingBeats({ at, mm, upright = false, view, light, channels, JOIN, FACE_ON, SHOP_LIGHT, ALONE, on }) {
   // (the words under the disc are 91 px tall on every stage: high enough in the picture for the lowest ones, 340 px beside the words and 250 px over them)
-  const NOTED = { ...FACE_ON, aim: at(0, 0, upright ? -52 : -34), span: mm(214, 272), phoneSpan: mm(206, 300) }, SIX = 6, AS_CUT = 1.9;
+  const NOTED = { ...FACE_ON, aim: at(0, 0, upright ? -52 : -34), span: mm(214, 272), phoneSpan: mm(206, 300) }, LONG = 6.5, AS_CUT = 1.9;
   const VERSIONS = {
     id: 'versions', eyebrow: 'Iterations',
     title: text('Design iterations', `${PAGE}[5].title`),
     line: text('Versions were dropped because their temperature was wrong or because they were hard to make.', `${ITERATIONS}[1].value`),
-    leader: null, duration: SIX, travel: [0, 0.001], caption: [0.45, 5.6], hold: 5.0,
-    camera: { ...NOTED, fit: [], margin: 1, path: [{ t: 0.001, ...FACE_ON }, { t: 0.5, ...NOTED, hold: 4.95 }, { t: SIX, ...FACE_ON }] },
-    light: light(SIX, SHOP_LIGHT), pose: [], lines: [],
+    leader: null, duration: LONG, travel: [0, 0.001], caption: [0.45, 6.1], hold: 5.5,
+    camera: { ...NOTED, fit: [], margin: 1, path: [{ t: 0.001, ...FACE_ON }, { t: 0.5, ...NOTED, hold: 5.45 }, { t: LONG, ...FACE_ON }] },
+    light: light(LONG, SHOP_LIGHT), pose: [], lines: [],
     overlays: [{ kind: 'reading', needs: 'rotor-versions', at: at(0, 0, upright ? -113 : -109), label: text('Rotor mass', 'caseStudyData.brakeSim.engineering.checks[0][0]'), values: VERSIONS_SHOWN.map(({ from, mass }) => [from, mass]),
       labels: Object.fromEntries(VERSIONS_SHOWN.flatMap(({ lines }, k) => lines.map((line, i) => [`note${k}${i ? '-more' : ''}`, line]))), notes: VERSIONS_SHOWN.map(({ from, lines }, k) => [from, lines.map((unused, i) => `note${k}${i ? '-more' : ''}`)]),
-      draw: [0.25, 0.5], out: [5.3, 5.55] }],
-    channels: channels(SIX, { ...ALONE, versions: [[0, 1]], version: CHANGES.map((key) => [...key]) }),
+      draw: [0.25, 0.5], out: [5.8, 6.05] }],
+    channels: channels(LONG, { ...ALONE, versions: [[0, 1]], version: CHANGES.map((key) => [...key]) }),
   };
 
   const [, RIM_END] = CUTTING.rim, OUT = RIM_END + 0.12, END = RIM_END + 3.2, last = OUT + 2.75, GONE = 0.49; // (GONE: the finished disc has left the picture)
@@ -67,7 +68,7 @@ export function makingBeats({ at, mm, upright = false, view, light, channels, JO
   const CUT_OUT = {
     id: 'waterjet', eyebrow: 'Waterjet',
     title: text('Waterjet', `${MAKING}[0].label`),
-    line: text('The rotor was cut on a waterjet.', `${MAKING}[0].value`),
+    line: text('The rotor is cut on a waterjet.', `${MAKING}[0].value`),
     leader: null, duration: END, travel: [0, 0.001], caption: [1.5, END - 1], hold: 11.15,
     // (the finished disc goes up out of the picture; while the stage is empty the view goes to the machine, so that it comes in whole, with its plate, clamped;
     // then close to the plate, and up with the disc)
@@ -95,7 +96,7 @@ export function makingBeats({ at, mm, upright = false, view, light, channels, JO
   const GROUND = {
     id: 'grinding', eyebrow: 'Grinding',
     title: text('Grinding', `${MAKING}[1].label`),
-    line: text('After waterjet cutting, the rotor was surface-ground.', `${MAKING}[1].value`),
+    line: text('After waterjet cutting, the rotor is surface-ground.', `${MAKING}[1].value`),
     leader: null, duration: DONE, travel: [0, 0.001], caption: [1.9, DONE - 1.4], hold: 6.2,
     // (the disc is laid on the magnetic chuck as the machine comes in round it, whole and on its floor; then to the wheel, the chuck and the disc from the
     // front. The view goes a small part of the way with the table, so that it is the table that is seen to run, under a wheel that stays: rig.points.grind;

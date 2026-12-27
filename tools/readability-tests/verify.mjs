@@ -606,6 +606,19 @@ function content(node) { assert(node, 'Required content node exists'); return no
 function containsText(node, text, label = text) { assert(content(node).includes(normalize(text)), `Missing ${label}`); }
 function galleryFor(key) { return [...(current.projectData[key].gallery || []), ...(current.caseStudySupplements[key]?.gallery || [])]; }
 
+// 2026-12-27 the rotor's V3 (owner), after every earlier edit: the brake's own data only, each with the exact published value it replaces; the archives stay as they are.
+const rotorEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270107-rotor-v3.json'));
+assert(/^owner request/.test(rotorEdits.status), 'The V3 edits cite the owner request');
+for (const { path, from, value, add } of rotorEdits.edits) {
+  assert(path[1] === 'brakeSim' && !path.includes('detailParagraphs') && !path.includes('paragraphs'), `V3 edit stays with the brake and out of the archives: ${path.join('.')}`);
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
+  assert.deepEqual(parent[path.at(-1)], add ? undefined : from, `V3 edit replaces the exact baseline value: ${path.join('.')}`);
+  parent[path.at(-1)] = value;
+}
+// (reading copy it changed again is held against its words, not the earlier ones)
+const rotorReading = new Set(rotorEdits.reading.map(({ path }) => path.join('.')));
+for (const { path } of rotorEdits.reading) assert(path[1] === 'brakeSim' && path[2] === 'chapters' && ['paragraphs', 'title'].includes(path[4]));
+
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
   assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
   assert.deepEqual(Object.keys(current.caseStudyData), keys);
@@ -633,7 +646,7 @@ await check('17 projects / 68 chapter archives preserve the exact baseline parag
     }
     assert.deepEqual(after, before, `${key}: identities, labels, summaries, engineering checks, notes, images, covers, downloads and next route`);
   }
-  for (const { path, value } of [...brakeEdits.reading, ...design.reading]) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Approved reading copy: ${path.join('.')}`);
+  for (const { path, value } of [...[...brakeEdits.reading, ...design.reading].filter(({ path }) => !rotorReading.has(path.join('.'))), ...rotorEdits.reading]) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Approved reading copy: ${path.join('.')}`);
   for (const { path, value } of javelinEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Javelin reading copy: ${path.join('.')}`);
   for (const { path, value } of carbonEdits.reading) assert.equal(path.reduce((node, key) => node?.[key], current), value, `Carbon seat reading copy: ${path.join('.')}`);
   assert.equal(chapterCount, 68);
@@ -758,7 +771,11 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // home-models-20270102: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20270102/', 'assets/exploded/home-models-20270102/', 'assets/editorial/lines-20270102/', 'assets/detail-drawing-home-20270102/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270102.json', 'models/room-current/education.73369d95069a827c.glb.gz', 'models/room-current/ftc.47e2458305b9cbb8.glb.gz'].includes(name) ||
     // home-models-20270103: new models on the homepage and in the studio.
-    ['assets/editorial/home-models-20270103/', 'assets/exploded/home-models-20270103/', 'assets/editorial/lines-20270103/', 'assets/detail-drawing-home-20270103/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270103.json', 'models/room-current/ftc.ebb7c2170353d991.glb.gz'].includes(name);
+    ['assets/editorial/home-models-20270103/', 'assets/exploded/home-models-20270103/', 'assets/editorial/lines-20270103/', 'assets/detail-drawing-home-20270103/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270103.json', 'models/room-current/ftc.ebb7c2170353d991.glb.gz'].includes(name) ||
+    // 2026-12-27 the rotor's V3: the front brake's model and the tour's kit with it, its line drawing and the homepage's picture of it (tools/brake-front-20261223/README.md).
+    ['assets/studio-motion/brake-front-20270107/', 'assets/model-tour/brake-front-20270107/', 'assets/brake-iterations-20270107/', 'assets/home-20270107/', 'assets/model-tour/brake-v3-20270107/', 'assets/model-tour/brake-heat-20270107/', 'assets/brake-v3-maps-20270107/'].some(prefix => name.startsWith(prefix)) ||
+    // home-models-20270107: new models on the homepage and in the studio.
+    ['assets/editorial/home-models-20270107/', 'assets/exploded/home-models-20270107/', 'assets/editorial/lines-20270107/', 'assets/detail-drawing-home-20270107/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270107.json', 'models/room-current/brakeSim.53bc59225fa81851.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 
@@ -831,8 +848,8 @@ await check('Scientific figures receive wide chapters; photo / CAD pairs and the
   // guides-20261222: every plot and document keeps chapter-wide (phones and tablets stack them all), and the shape adds
   // one more class. Up to 1.5 times as wide as high stands beside its text on desktop; about twice as wide slides on
   // phones; the two 16:9 CFD plots do neither. The list is exact, so a new figure has to be placed on purpose.
-  const beside = ['steering/decisions', 'steering/validation', 'scanner/decisions', 'scanner/validation', 'seat/validation', 'materialTest/constraint', 'materialTest/direction', 'materialTest/bending', 'ansysCfd/constraint', 'ansysCfd/setup', 'brakeSim/validation', 'jacket/model', 'jacket/build-test'];
-  const slide = ['brakeSim/hardware'], fixed = ['ansysCfd/mesh', 'ansysCfd/credibility'];
+  const beside = ['steering/decisions', 'steering/validation', 'scanner/decisions', 'scanner/validation', 'seat/validation', 'materialTest/constraint', 'materialTest/direction', 'materialTest/bending', 'ansysCfd/constraint', 'ansysCfd/setup', 'jacket/model', 'jacket/build-test'];
+  const slide = ['brakeSim/hardware'], fixed = ['brakeSim/validation', 'ansysCfd/mesh', 'ansysCfd/credibility'];
   let pairedCount = 0; const seen = new Set();
   for (const key of keys) for (const h of Object.values(rendered.get(key))) {
     const gallery = galleryFor(key); const supplement = current.caseStudySupplements[key] || {};

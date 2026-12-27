@@ -1,7 +1,7 @@
 import { layoutAnnotation, maskRegions } from './project-annotation-layout.js?v=dtb-20261027';
 import { renderPressureLegend } from './project-pressure-legend.js';
 import { projectMotionLabels } from './project-motion-labels.js?v=tours-20261224';
-import { projectMotionNotes } from './project-motion-notes.js?v=tours-20261224';
+import { projectMotionNotes } from './project-motion-notes.js?v=rotor-v3-20270107';
 
 // Drawn callouts (2026-10-28): per-phase hardware occupancy of the published
 // detail frames (assets/detail-callouts-20261028/provenance.json), by content tag.

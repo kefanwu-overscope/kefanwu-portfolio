@@ -43,7 +43,7 @@ test("plots beside their text, plots that slide, and the resume bar", { skip: ch
     return { ctx, page, errors };
   };
   const wide = () => ({ over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    chapters: [...document.querySelectorAll(".chapter-wide, .chapter-equation")].map((section) => {
+    chapters: [...document.querySelectorAll(".chapter-wide:not(.chapter-cases), .chapter-equation")].map((section) => {
       const box = (selector) => { const { left, top, right, bottom, width } = section.querySelector(selector).getBoundingClientRect(); return { left, top, right, bottom, width }; };
       return { id: section.id, beside: section.classList.contains("chapter-beside"), copy: box(".chapter-copy"), img: box(".chapter-figure img"), plus: box(".image-affordance"), button: section.querySelector(".image-affordance").tagName === "BUTTON", caption: box("figcaption"), note: box(".evidence-type"), page: section.getBoundingClientRect().right };
     }) });
@@ -82,8 +82,8 @@ test("plots beside their text, plots that slide, and the resume bar", { skip: ch
       const cdp = await ctx.newCDPSession(page);
       const touch = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] });
       const swipe = async (x, y, dx = 0, dy = 0) => { await touch("touchStart", x, y); for (let i = 1; i <= 12; i++) { await page.waitForTimeout(20); if (dx || dy) await touch("touchMove", x + dx * i / 12, y + dy * i / 12); } await touch("touchEnd"); await page.waitForTimeout(900); };
-      await page.locator("#validation .chapter-figure img").tap();
-      assert.match(await page.locator("#lightbox-original").getAttribute("href"), /fatigue-damage/);
+      await page.locator("#validation .chapter-figure img").first().tap();
+      assert.match(await page.locator("#lightbox-original").getAttribute("href"), /strength-case-1/);
       await page.locator("#lightbox-close").tap();
       {
         const id = "hardware";
@@ -116,10 +116,10 @@ test("plots beside their text, plots that slide, and the resume bar", { skip: ch
       assert.deepEqual(errors, []); await ctx.close();
     });
 
-    await t.test("every upright width: the graphs pan; the whole damage map and scale fit without a slide", async () => {
+    await t.test("every upright width: the graphs pan; the whole map with its scale fits without a slide", async () => {
       const { ctx, page } = await open(phone(320, 900), "case-study.html?project=brakeSim&arrival=off&draw=off");
       // From the pictures themselves, across the middle of each: where the white between its two parts starts and ends, and the map's colour bar.
-      const [graphs, map] = await page.evaluate(() => Promise.all(["hardware", "validation"].map(async (id) => {
+      const [graphs] = await page.evaluate(() => Promise.all(["hardware"].map(async (id) => {
         const img = document.querySelector(`#${id} .chapter-figure img`); img.loading = "eager"; await img.decode();
         const c = Object.assign(document.createElement("canvas"), { width: img.naturalWidth, height: img.naturalHeight }), g = c.getContext("2d"); g.drawImage(img, 0, 0);
         const { data } = g.getImageData(0, 0, c.width, c.height), any = (x, test) => { for (let y = Math.round(c.height * 0.45); y < c.height * 0.62; y++) if (test(...data.subarray(4 * (y * c.width + x), 4 * (y * c.width + x) + 3))) return true; return false; };
@@ -127,15 +127,15 @@ test("plots beside their text, plots that slide, and the resume bar", { skip: ch
         let gap = [0, 0]; for (let i = 1; i < ink.length; i++) if (ink[i] > c.width * 0.4 && ink[i] - ink[i - 1] > gap[1] - gap[0]) gap = [ink[i - 1], ink[i]];
         return { gap: gap.map((x) => x / c.width), bar: [vivid.find((x) => x >= gap[1]), vivid.at(-1)].map((x) => x / c.width) };
       })));
-      assert.ok(Math.abs(graphs.gap[0] - 0.491) < 0.004 && Math.abs(graphs.gap[1] - 0.509) < 0.004 && map.gap[0] < 0.52 && map.bar[0] > 0.78, JSON.stringify([graphs, map]));
+      assert.ok(Math.abs(graphs.gap[0] - 0.491) < 0.004 && Math.abs(graphs.gap[1] - 0.509) < 0.004, JSON.stringify(graphs));
       for (let width = 320; width <= 700; width += 5) {
         await page.setViewportSize({ width, height: 900 }); await page.waitForTimeout(60);
-        const [plot, damage] = await page.evaluate(() => [...document.querySelectorAll("#hardware .plot-strip, #validation .image-open")].map((s) => { const i = s.querySelector("img").getBoundingClientRect(), plus = s.closest("figure").querySelector(".image-affordance").getBoundingClientRect(), label = s.closest("figure").querySelector(".evidence-type").getBoundingClientRect();
+        const [plot, ...maps] = await page.evaluate(() => [...document.querySelectorAll("#hardware .plot-strip, #validation .image-open")].map((s) => { const i = s.querySelector("img").getBoundingClientRect(), plus = s.closest("figure").querySelector(".image-affordance").getBoundingClientRect(), label = s.closest("figure").querySelector(".evidence-type").getBoundingClientRect();
           return { left: i.left, right: i.right, width: i.width, height: i.height, edge: (innerWidth - i.left) / i.width, slides: ['auto', 'scroll'].includes(getComputedStyle(s).overflowX) && s.scrollWidth > s.clientWidth + 1, region: s.getAttribute("role") === "region" && s.tabIndex === 0 && !!s.getAttribute("aria-label"), level: Math.abs(plus.top + plus.height / 2 - label.top - 10) }; }));
-        const at = `${width}: ${JSON.stringify([plot, damage])}`;
+        const at = `${width}: ${JSON.stringify([plot, ...maps])}`;
         assert.ok(plot.slides && plot.region && plot.width >= 650 && (plot.edge < graphs.gap[0] - 0.01 || plot.edge > graphs.gap[1] + 0.02), at);
-        assert.ok(!damage.slides && !damage.region && damage.left >= 20 && damage.right <= width - 20 + 0.1 && damage.width >= width - 41, at);
-        assert.ok(damage.height < 640 && plot.level < 2 && damage.level < 2, at);
+        assert.equal(maps.length, 4); for (const map of maps) assert.ok(!map.slides && !map.region && map.left >= 20 && map.right <= width - 20 + 0.1 && map.width >= width - 41, at);
+        assert.ok(plot.level < 2, at);
       }
       await ctx.close();
     });

@@ -1,15 +1,15 @@
-// The front rotor's five versions as one disc (seven-tours-20261223): its holes and its rim change from one version to the next
+// The front rotor's six versions as one disc (seven-tours-20261223; V3 since rotor-v3-20270107): its holes and its rim change from one version to the next
 // along a line that runs once round. Loaded parts of a tour (tour.assets) and their places; no picture, no caption, no numbers.
-// How to use it: tools/brake-front-20261223/README.md, "The five versions". The meshes and their generator: that folder.
+// How to use it: tools/brake-front-20261223/README.md, "The six versions". The meshes and their generator: that folder.
 //
-// Everything follows one number, `at`: 0 to 4, the version (ROTOR_VERSIONS) and the share of the way to the next. No state is kept,
+// Everything follows one number, `at`: 0 to 5, the version (ROTOR_VERSIONS) and the share of the way to the next. No state is kept,
 // so a seek lands on the same picture from either side. At a whole number one version is drawn and nothing else. Between two, each
 // is drawn on its own side of the line, decided for every pixel by its angle about the axle; the two share every face they both
 // have, and where one of them is solid and the other is open, the solid one shows its cut section: no seam, no gap, no moment
 // without a disc. The line starts at the top (or at `start` degrees) and runs clockwise as seen from outboard.
-export const ROTOR_VERSIONS = Object.freeze(['mk7', 'diamond', 'small-holes', 'fallback', 'design-review']);
-export const FILE = 'rotor-versions.7a7463fed33ba1b3.glb.gz';
-export const PACKAGE = 'brake-front-20261223/manifest.f4fcba1e945e5850.json'; // whose finishes the disc wears
+export const ROTOR_VERSIONS = Object.freeze(['mk7', 'diamond', 'small-holes', 'fallback', 'design-review', 'v3']);
+export const FILE = 'rotor-versions.cb3a3d8dddf70bab.glb.gz';
+export const PACKAGE = 'brake-front-20270107/manifest.1078f1f7d99ae099.json'; // whose finishes the disc wears
 // The model's own frame: the disc's middle, and its units a millimetre. A file's step: its numbers a millimetre (a file's node has the
 // model's axes, or the machine's).
 export const FRAME = Object.freeze({ origin: Object.freeze([0, 0, 1.425]), unit: 0.0146981627 });
@@ -88,8 +88,8 @@ function lineShader(start, unit) {
 //            changes: a see-through disc shows both versions); its turn about the axle, degrees (positive: clockwise from outboard)
 //   base     the folder of FILE; manifest: the model's (its finishes)
 //   start    where the line starts, degrees clockwise from the top
-//   order    which versions are shown and in what order, by their places in ROTOR_VERSIONS (all five); `at` counts through these
-export function rotorVersions({ shown, order = ALL, name = 'brake-rotor', base = './assets/model-tour/brake-front-20261223/', manifest = `./assets/studio-motion/${PACKAGE}`, start = 0, wait = 4000, frame = FRAME } = {}) {
+//   order    which versions are shown and in what order, by their places in ROTOR_VERSIONS (all six); `at` counts through these
+export function rotorVersions({ shown, order = ALL, name = 'brake-rotor', base = './assets/model-tour/brake-front-20270107/', manifest = `./assets/studio-motion/${PACKAGE}`, start = 0, wait = 4000, frame = FRAME } = {}) {
   if (typeof shown !== 'function') throw new Error('Brake rotor: shown(pose) says which version is on the stage.');
   const id = (k) => `${name}-${ROTOR_VERSIONS[k]}`, material = Object.freeze({ shader: lineShader(start, frame.unit) });
   const place = (k, pose) => {
@@ -109,6 +109,6 @@ export function rotorPlate({ shown, name = 'brake-plate', frame = FRAME } = {}) 
   if (typeof shown !== 'function') throw new Error('Brake plate: shown(pose) says which pieces are on the stage.');
   const file = fileShader({ step: STEP, unit: frame.unit, origin: FRAME.origin }), material = Object.freeze({ shader: { key: 'brake-plate-1', uniforms: {}, vertexHead: file.vertexHead, vertex: file.vertex, fragmentHead: `${file.head}\n${DULL_HEAD}`, fragment: [dullFace('0.0')] } });
   const place = (piece, pose) => { const { opacity = 1, out = 0 } = shown(pose)[piece] || { opacity: 0 }; return { position: [frame.origin[0] + out * frame.unit, frame.origin[1], frame.origin[2]], quaternion: [0, 0, 0, 1], scale: [1, 1, 1], visible: opacity > 0.002, opacity }; };
-  const parts = Object.freeze(['raw', 'rest', 'slugs', 'disc'].map((piece) => Object.freeze({ name: `${name}-${piece}`, file: 'rotor-versions', node: piece === 'disc' ? 'rotor-design-review' : `plate-${piece}`, material, place: (channels, pose) => place(piece, pose) })));
+  const parts = Object.freeze(['raw', 'rest', 'slugs', 'disc'].map((piece) => Object.freeze({ name: `${name}-${piece}`, file: 'rotor-versions', node: piece === 'disc' ? 'rotor-v3' : `plate-${piece}`, material, place: (channels, pose) => place(piece, pose) })));
   return { parts, has: (part) => part.startsWith(`${name}-`), place: (part, pose) => place(part.slice(name.length + 1), pose) };
 }
