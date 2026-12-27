@@ -12,12 +12,12 @@
 // (five): the play runs through both; a chapter button shows its steps and plays from its first beat; the making
 // beats' leaders end on the welds and the shaft; the fatigue beat colours its two cross screws by their field,
 // with its legend inside the stage.
-// wow-20261221: the validation beat closes the tour (Design seven beats, Fabrication six with it); 115.9 s, 118.3 s since steering-process-20261222; 126.3 s since steering-goals-20261227 (the free play and the sheared screws: Design nine beats).
+// wow-20261221: the validation beat closes the tour (Design seven beats, Fabrication six with it); 115.9 s, 118.3 s since steering-process-20261222; 126.3 s since steering-goals-20261227, 128.8 s since steering-mk7-20270110 (the free play and the sheared screws: Design nine beats).
 //
 //   node --test tools/hero-tests/model-tour.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
 //   MODEL_TOUR_PORT chooses the local server's port (default: any free port). Without Playwright it is
-//   skipped. About 3 minutes: one full 126.3 s tour.)
+//   skipped. About 3 minutes: one full 128.8 s tour.)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -297,11 +297,11 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         assert.equal(caption.beat, "fatigue");
         assert.match(caption.text, size === 1440 ? /About 5 endurance events for the two M4 class 12\.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section\./ : /About 5 endurance events for the two M4 class 12\.9 cross screws/);
         assert.equal(requests.filter((u) => /steering-fatigue-20261215\/cross-screws-field\.bin\.gz/.test(u)).length, 1, `${size}: the field is requested once`);
-        // The beats round it: no screw field, and no screws but the screws beat's, plain and seated at the end.
+        // The beats round it: no screw field, and no screws but the screws beat's: at its hold the Mk.7 joint, sheared (steering-mk7-20270110), and none of Mk.8's with it.
         for (const other of [index - 1, index + 1]) {
           await page.evaluate((i) => window.__caseTour.seekBeat(i), other); await sleep(300);
           assert.equal(await page.evaluate(() => window.__caseTourRender.screwFieldState().visible), false, `${size}: no screw field in beat ${other + 1}`);
-          assert.deepEqual((await page.evaluate(() => window.__caseTourRender.tourPartBoxes())).map((box) => box.name).sort(), other < index ? ["fatigue-nut-lower", "fatigue-nut-upper", "fatigue-screw-lower", "fatigue-screw-upper"] : [], `${size}: the screws in beat ${other + 1}`);
+          assert.deepEqual((await page.evaluate(() => window.__caseTourRender.tourPartBoxes())).map((box) => box.name).filter((name, k, all) => all.indexOf(name) === k).sort(), other < index ? ["mk7-joint-pinion", "mk7-joint-screws", "mk7-joint-shaft"] : [], `${size}: the screws in beat ${other + 1}`);
         }
         assert.deepEqual(errors, []);
         await ctx.close();

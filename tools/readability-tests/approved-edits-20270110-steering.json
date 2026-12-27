@@ -1,0 +1,55 @@
+{
+ "status": "owner approval 2026-12-27: the steering page's subtitle names the result of its main goal, and the page names the owner's third goal, a steering output as linear as possible (calculated, not measured)",
+ "edits": [
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "deck"
+   ],
+   "from": "Improve driver reach without compromising the steering path.",
+   "value": "Cut steering free play from 5° to about 1°."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "engineering",
+    "goal"
+   ],
+   "from": "The main goal was steering free play within 2°. The second was a lower steering shaft whose screws do not shear.",
+   "value": "The main goal was steering free play within 2°. The second was a lower steering shaft whose screws do not shear. The third was a steering output as linear as possible."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "engineering",
+    "checks",
+    1,
+    0
+   ],
+   "from": "Smooth torque transmission",
+   "value": "Linear steering output"
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    1,
+    "paragraphs"
+   ],
+   "from": [
+    "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+    "I set both bends to 27.5°, the smallest angle the physical constraints allowed."
+   ],
+   "value": [
+    "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+    "I set both bends to 27.5°, the smallest angle the physical constraints allowed."
+   ]
+  }
+ ]
+}

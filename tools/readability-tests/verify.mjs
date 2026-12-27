@@ -36,7 +36,16 @@ const original = data(oldSources);
 // against what was published then; the new wording is checked with the chapters.
 const copyEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270109-copy.json'));
 assert(/^owner approval/.test(copyEdits.status), 'The copy edits cite the owner approval');
+// The steering page's subtitle and its third goal, the owner's next approval of 2026-12-27; what stood before them is put back first, in the same way.
+const steeringEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270110-steering.json'));
+assert(/^owner approval/.test(steeringEdits.status), 'The steering edits cite the owner approval');
 const published = data(sources);
+for (const { path, from, value } of [...steeringEdits.edits, ...steeringEdits.reading]) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
+  assert(path[1] === 'steering' && !path.includes('detailParagraphs'), `Steering edit stays with the page and out of the archives: ${path.join('.')}`);
+  assert.deepEqual(parent?.[at], value, `The approved wording is on the page: ${path.join('.')}`);
+  parent[at] = plain(from);
+}
 for (const { path, from } of [...copyEdits.reading, ...copyEdits.titles]) {
   assert(path[0] === 'caseStudyData' && path[2] === 'chapters' && path.length === 5 && ['paragraphs', 'title'].includes(path[4]), `Copy change is a chapter's reading copy or title: ${path.join('.')}`);
   path.slice(0, -1).reduce((node, key) => node?.[key], published)[path.at(-1)] = plain(from);
@@ -648,6 +657,12 @@ for (const { path, from, value, add, remove } of copyEdits.edits) {
   assert.deepEqual(parent[key], from, `Copy edit replaces the exact published value: ${path.join('.')}`);
   if (remove) delete parent[key]; else parent[key] = plain(value);
 }
+for (const { path, from, value } of steeringEdits.reading) { const entry = copyEdits.reading.find((edit) => edit.path.join('.') === path.join('.')); assert.deepEqual(entry.value, from); entry.value = value; }
+for (const { path, from, value } of steeringEdits.edits) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
+  assert.equal(parent[path.at(-1)], from, `Steering edit replaces the exact published value: ${path.join('.')}`);
+  parent[path.at(-1)] = value;
+}
 
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
   assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
@@ -701,6 +716,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     name.startsWith('assets/model-tour/steering-fatigue-20261215/') ||
     // 2026-12-21 steering tour's machines: models fetched after the tour has started (new dated folder).
     name.startsWith('assets/model-tour/steering-machines-20261221/') ||
+    // 2026-12-27 steering tour, the Mk.7 steering and its lower joint in the free-play and screws beats (new dated folder).
+    name.startsWith('assets/model-tour/steering-mk7-20270110/') ||
     // 2026-12-22 steering tour, the making shown closer: the close mill with its shade worked out again (new dated folder).
     name.startsWith('assets/model-tour/steering-process-20261222/') ||
     // 2026-12-24 the AURA module's tour (new dated folders; tools/aura-20261223/README.md): the front swerve module, its cover and its line drawing.

@@ -24,7 +24,7 @@ const chapter = timeline.chapters[1], FROM = timeline.beats[chapter.first].start
 const MADE = timeline.beats.slice(chapter.first).filter((beat) => beat.id.startsWith('made-')), FINALE = timeline.beats.at(-1);
 // The making channels (2026-12-15: the rig's sixth, 'fatigue', shows the Design chapter's fatigue beat's screws only in
 // that beat: tools/room-tests/model-tour-fatigue.test.mjs).
-const CHANNELS = STEERING_RIG.channels.filter((name) => !['fatigue', 'play'].includes(name)); // (the Design chapter's own: the cross screws, the wheel's free play)
+const CHANNELS = STEERING_RIG.channels.filter((name) => !['fatigue', 'play', 'mk7', 'mk7Joint', 'mk7Clear', 'mk7Slip', 'mk7Stage'].includes(name)); // (the Design chapter's own: the cross screws, the wheel's free play, the Mk.7 steering and its joint)
 const MM = 0.006125;
 const channelsAt = (t) => Object.fromEntries(CHANNELS.map((name) => [name, channelAt(timeline, t, name)]));
 const catalog = JSON.parse(await read('assets/studio-motion/index.json'));

@@ -58,33 +58,53 @@ lathes do go out by the top, at the right, as the view goes down to the machine,
 ### The two goals: free play and the sheared screws (2026-12-27, `steering-goals-20261227`)
 
 The owner asked for both. Two Design beats more, 13.35 s together; the tour is 126.3 s (was 118.3) and Design 58.2 s in nine beats (was 50.2 in
-seven). The other Design beats gave 5.35 s back: result 8.1 s (was 10; the wheel's turn at its end moved to the free-play beat), bends 5.75 (5.9),
+seven); 128.8 s and 60.7 s since `steering-mk7-20270110`, below. The other Design beats gave 5.35 s back: result 8.1 s (was 10; the wheel's turn at its end moved to the free-play beat), bends 5.75 (5.9),
 ripple 5.4 (6.4), displacement 5.65 (5.8), stress 5.4 (5.6), fatigue 7.25 (8.45; its screws are already in from the beat before), final hardware
 7.3 (8.05). Their words, numbers and fields are unchanged; every caption still has at least 4.3 s and 0.18 s a word.
 
-**Free play** (`freeplay`, second beat, 6.95 s). From behind the wheel it rocks through 5 degrees, 10, 2 and 1 while the rack stands still; a dial
+**Free play** (`freeplay`, second beat, 8.2 s). From behind the wheel it rocks through 5 degrees and 10 on the Mk.7 steering, then 2 and 1 on Mk.8, while the rack stands still; a dial
 over the wheel has a mark each degree. For the last two the view closes in on the wheel's top, where 1 degree can be read. Then the wheel turns on
 and the rack goes with it. The channel `play` (degrees each way) is how much of the wheel's turn the rig's rack does not follow; it is 0 in every
 other beat.
 
 - Owner's facts: the goal was within 2 degrees; Mk.7 had 5 when new and 10 after some driving; Mk.8 measures about 1.
 - The angles are at their true size. They are drawn as the whole range from end to end; the owner did not say whether they are that or each way.
-- The Mk.8 model stands in for Mk.7 (not modelled); the labels say which car each reading is of.
+- The two Mk.7 readings are on the Mk.7 model (next section); the labels say which car each reading is of.
 - Where in the column the play sits was not said. The wheel and all its shafts rock together and the rack does not: the difference is inside the
   rack's housing, out of sight. That is a way to show it, not a finding.
 - The tempo of the rocking is the tour's. How and where the play was measured was not said, so the page does not say either.
 
-**The sheared screws** (`shear`, before the fatigue beat, 6.4 s). The pinion goes into the lower shaft, the two screws through both; opposed arrows
+**The sheared screws** (`shear`, before the fatigue beat, 7.65 s). The Mk.7 lower shaft on its pinion, the two screws through both; opposed arrows
 are the torque on the two parts, and a blue line at each screw's head side is where the screw passes from one part into the other (the bore, radius
-7.94 mm). Then the screws and the pinion come out, the view goes to a flat, outlined, and the screws seat on the flats again.
+7.94 mm). Then the screws part there and the two parts slip a little. The Mk.8 shaft takes its place; its screws come out, a flat is outlined, and the screws seat on the flats again.
 
 - Owner's facts: on Mk.7 the two screws in the lower steering shaft sheared; Mk.8 has M4 screws and flats for them on the lower shaft.
-- The joint shown is Mk.8's throughout. No broken screw is drawn and nothing slips: the Mk.7 screws' size and shape, the number of drives and the
-  load at the failure were not said. The arrows have no value.
+- The Mk.7 screws' size and shape, the number of drives and the load at the failure were not said, so the cut is a plain one, the page gives no
+  size and the arrows have no value.
 - The flats are the CAD's own (part 11: four, 9.995 mm from the axis, 26.9 mm long) and were in the published and the fine mesh already. No mesh,
   picture or other asset was added.
 - The screws are the fatigue beat's drawn ones (not in the CAD). Through the pinion they meet the edges of its 3.175 mm cross holes, as the
   assembly's own cross screws do; `clearance-motion.cjs --beat shear` allows that one pair.
+
+### The Mk.7 steering (2026-12-27, `steering-mk7-20270110`)
+
+The owner asked for the Mk.7 model in the Mk.7 half of both beats above. Two loaded files (`assets/model-tour/steering-mk7-20270110/`, its
+`provenance.json` has the details), first in the tour's fetch order: the whole steering (24,117 triangles, 171 KB) and the lower-shaft joint, finer
+(13,054 triangles, 82 KB). Both are made from the Mk.7 car's own CAD.
+
+- **Positions** are the CAD's but for one: it leaves 41 mm between the lower shaft's end and the pinion. The rack, its mounts and the pinion are moved up
+  the shaft's axis by that much, and the pinion turned so the cross holes line up.
+- **Left out or simplified**: small fasteners, bearing balls, engraved letters; the bearing cage is hidden in the CAD and not shown. The universal
+  joints are solid elbows in the CAD, split here into halves. The colours are the tour's.
+- **Motion**: wheel and shafts turn by the wheel's angle, each about its own axis, against a still rack end. Where the play sat on Mk.7 is not known.
+- **The screws are not in the CAD.** They are drawn plain at 3.175 mm, the pinion's cross hole (the shaft's are 3.334 mm); the real size is not known. They
+  are cut on the bore's cylinder and the parts slip 16 degrees, half each way: illustrative.
+- **One at a time**: Mk.8 is gone into the white before Mk.7 comes out of it, and back, while the camera moves. `clear` entries with `once` hold only while the
+  file is on the stage; channels `mk7`, `mk7Joint`, `mk7Clear`, `mk7Slip`, `mk7Stage`. A seek waits for the file as for the machines.
+- **Without the files** Mk.8 stands in for Mk.7 as before, with its own dial and shear lines, and nothing parts: marks take `needs` and `without`
+  (a file's id; toolkit).
+- Checks: `clearance-motion.cjs --beat freeplay | shear | fatigue` (without the files) and `--kits --beat freeplay | shear` (with them);
+  `tools/room-tests/model-tour-fatigue.test.mjs`.
 
 ### The bearings and the cross screws (2026-12-23, `steering-assembly-20261223`)
 

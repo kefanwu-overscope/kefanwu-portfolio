@@ -91,6 +91,9 @@ export function firstPart(points, f) {
 }
 
 // ---- marks: what each kind looks like and needs ----
+// (steering-mk7-20270110) needs, without: a file of the tour's own models (tour.assets) the mark belongs with: drawn only while the file is on the
+// stage, or only while it is not.
+export const inPicture = (item, files) => !(item.needs && !files?.has(item.needs)) && !(item.without && files?.has(item.without));
 // Unless a mark says otherwise it is drawn as the steering tour draws the same thing: a dimension or an angle 1 px with 7 x 2.4 px heads,
 // a load 1.4 px (8 x 3), a torque 1.5 px (10 x 3.8), all in ink; a line that is no arrow 1 px in the leaders' slate. casing: white, px at
 // each side of the line: the leaders' own 2 for what lies over the model, none for a dimension (it stands beside it) nor for a hidden mark
@@ -401,13 +404,13 @@ function director(context) {
   // view moves or by the order pictures are shown in. A side given by hand is kept.
   const chosen = new Map();
   function sidesOf(beat, narrow) {
-    const key = `${context.layoutKey()}:${beat.index}`;
+    const gated = uses[beat.index].some((item) => item.needs || item.without), files = gated ? context.poseAt(beat.holdTime).assets : null, key = `${context.layoutKey()}:${beat.index}${gated ? `:${[...(files || [])].join()}` : ''}`;
     if (chosen.has(key)) return chosen.get(key);
     const sides = new Map(), camera = context.holdCamera(beat), pose = context.poseAt(beat.holdTime), limits = limitsOf(beat), shapes = new Map(), inked = [];
     // (the lines the labels keep off, as points every 6 px or so)
     const along = (line) => line.slice(1).forEach((p, i) => { const n = Math.ceil(flat(line[i], p) / 6); if (n < 400) for (let q = 0; q <= n; q++) inked.push([mix(line[i][0], p[0], q / Math.max(1, n)), mix(line[i][1], p[1], q / Math.max(1, n))]); });
     uses[beat.index].forEach((overlayItem, k) => {
-      if (overlayItem.kind === 'mark') itemsOf(overlayItem, narrow).forEach((item, j) => {
+      if (overlayItem.kind === 'mark' && inPicture(overlayItem, files)) itemsOf(overlayItem, narrow).forEach((item, j) => {
         let shape = null; try { shape = shapeOf(item, camera, pose, 1); } catch { /* told of when it is painted */ }
         if (!shape) return;
         shapes.set(`${k}:${j}`, shape);
@@ -463,7 +466,7 @@ function director(context) {
   const headCorners = ({ tip, u, l, w }) => [tip, [tip[0] - u[0] * l - u[1] * w, tip[1] - u[1] * l + u[0] * w, tip[2]], [tip[0] - u[0] * l + u[1] * w, tip[1] - u[1] * l - u[0] * w, tip[2]]];
   function paintMark(key, sideKey, item, beat, t, still, camera, pose, narrow, order) {
     const { grow, shown } = levels(item, beat, t, still), seen = shown * (1 - coverOf(item.draw?.[0])); // (a panel that takes the whole stage covers the marks as it covers the model)
-    if (!(grow > 0.002) || !(seen > 0.002)) return;
+    if (!(grow > 0.002) || !(seen > 0.002) || !inPicture(item, pose.assets)) return;
     const shape = shapeOf(item, camera, pose, grow);
     if (!shape) return;
     const own = markNodes(key), look = styleOf(item), ink = INK[look.tone] || look.tone;

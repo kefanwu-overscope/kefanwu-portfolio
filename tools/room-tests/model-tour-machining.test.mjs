@@ -34,17 +34,17 @@ const CUTS = ['made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage'];
 // 12.6, 11 and 11.4); the Design beats and the finale give the time back (Design 50.2 s, was 52.6), the tour 115.9 s.
 // steering-process-20261222: the machining beats staged again, each with a look at its machine at the start: 13.5, 12.55 and 14.1 s, the tour 118.3 s.
 // steering-goals-20261227: two more Design beats, the free play and the sheared screws (58.2 s, was 50.2), the tour 126.3 s.
-test('Design is nine beats (goal, requirements, phasing and build removed); Fabrication starts at 58.2 s and ends on the validation', () => {
+test('Design is nine beats (goal, requirements, phasing and build removed); Fabrication starts at 60.7 s and ends on the validation', () => {
   assert.deepEqual(timeline.beats.map((item) => item.id), ['result', 'freeplay', 'bends', 'ripple', 'fea', 'stress', 'shear', 'fatigue', 'hardware',
     'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
   for (const id of ['goal', 'requirements', 'phasing', 'build']) assert(!timeline.beats.some((item) => item.id === id), `${id} removed`);
   assert.deepEqual(timeline.chapters.map((chapter) => [chapter.label, chapter.first, chapter.count]), [['Design', 0, 9], ['Fabrication', 9, 6]]);
-  assert.equal(+timeline.beats[9].start.toFixed(6), 58.2);
+  assert.equal(+timeline.beats[9].start.toFixed(6), 60.7);
   // (the opening and the finale are longer; the rack mounts' beat gives its way home to the finale: 8.1 s of its 10; the
   // shaft beats end with their words, the hardware beat first puts the assembly together round the shaft.
   // steering-process-20261222: the three machining beats restaged round the cut, each with a look at its machine first: 0.6, 0.3 and 1.1 s longer; the
   // two weld beats show their pieces apart, pushed together and joined: 8.8 and 9.5 s, were 10.2 and 8.1, together as long as they were)
-  assert.deepEqual(timeline.beats.map((item) => +item.duration.toFixed(6)), [8.1, 6.95, 5.75, 5.4, 5.65, 5.4, 6.4, 7.25, 7.3, 13.5, 12.55, 14.1, 8.8, 9.5, 9.65]);
+  assert.deepEqual(timeline.beats.map((item) => +item.duration.toFixed(6)), [8.1, 8.2, 5.75, 5.4, 5.65, 5.4, 7.65, 7.25, 7.3, 13.5, 12.55, 14.1, 8.8, 9.5, 9.65]);
 });
 
 // (machining-20261216, the owner's third message: the long bar's far end supported) The lathe channel's operation k

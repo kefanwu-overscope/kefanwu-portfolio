@@ -2356,7 +2356,10 @@ const CHANNELS = Object.freeze(['lathe', 'mill', 'cage', 'weld', 'mount', 'fatig
   // (guides-polish-20261222: how far off its work each of the lathes' tools is: OFF below)
   'toolOff', 'quillOff', 'barOff',
   // (steering-goals-20261227: the free play, half its range in degrees, that the wheel turns through before the rack moves: FREE_PLAY)
-  'play']);
+  'play',
+  // (steering-mk7-20270110: how much of the Mk.7 steering, and of its lower joint, is in the picture; its shaft see-through; its screws sheared;
+  // and how far the Mk.8 cross screws are kept out of the picture while that joint has it)
+  'mk7', 'mk7Joint', 'mk7Clear', 'mk7Slip', 'mk7Stage']);
 // ---- the work leads (steering-process-20261222; agent decisions on the owner's words: show the process, not the machine) ----
 // The machining beats open on a look at the machine and are then about the work: with the channel workOnly at 1 the lathe's headstock, bed,
 // saddle and tailstock are not drawn, only the chuck and its jaws, the live centre, the tools in their holders and post. It changes to 1 at
@@ -3736,15 +3739,15 @@ const SCREW_OUT = 70, NUT_OUT = 62, settle = (x) => 1 - (1 - clampM(x)) ** 3;
 export const FATIGUE_PROCEDURAL = Object.freeze([
   ...FATIGUE_SCREWS.map((screw, k) => Object.freeze({
     name: screw.name, group: 'lower_shaft_and_yoke', material: SCREW_MATERIAL, build: () => crossScrewGeometry('screw'),
-    place: (c) => { const v = c.fatigue || 0; return v > 0 ? { visible: true, position: vAdd(screw.centre, vScale(screw.axis, -SCREW_OUT * (1 - settle((v - 0.08 * k) / 0.6)) * MM)), quaternion: basisZ(screw.axis, SCREW_ROLL) } : { visible: false }; },
+    place: (c, pose) => { const v = c.fatigue || 0, shown = pose?.assets?.has('mk7Joint') ? 1 - (c.mk7Stage || 0) : 1; return v > 0 && shown > 0 ? { visible: true, opacity: shown, position: vAdd(screw.centre, vScale(screw.axis, -SCREW_OUT * (1 - settle((v - 0.08 * k) / 0.6)) * MM)), quaternion: basisZ(screw.axis, SCREW_ROLL) } : { visible: false }; },
   })),
   ...FATIGUE_SCREWS.map((screw, k) => Object.freeze({
     name: screw.name.replace('screw', 'nut'), group: 'lower_shaft_and_yoke', material: SCREW_MATERIAL, build: () => crossScrewGeometry('nut'),
-    place: (c) => {
-      const v = c.fatigue || 0;
-      if (!(v > 0)) return { visible: false };
+    place: (c, pose) => {
+      const v = c.fatigue || 0, shown = pose?.assets?.has('mk7Joint') ? 1 - (c.mk7Stage || 0) : 1;
+      if (!(v > 0 && shown > 0)) return { visible: false };
       const left = 1 - settle((v - 0.3 - 0.08 * k) / 0.62), turn = -left * 5 * Math.PI;
-      return { visible: true, position: vAdd(screw.centre, vScale(screw.axis, NUT_OUT * left * MM)), quaternion: multiplyQuaternions(basisZ(screw.axis, SCREW_ROLL), [0, 0, Math.sin(turn / 2), Math.cos(turn / 2)]) };
+      return { visible: true, opacity: shown, position: vAdd(screw.centre, vScale(screw.axis, NUT_OUT * left * MM)), quaternion: multiplyQuaternions(basisZ(screw.axis, SCREW_ROLL), [0, 0, Math.sin(turn / 2), Math.cos(turn / 2)]) };
     },
   })),
 ]);
@@ -4709,36 +4712,76 @@ function fineAt(t, timeline) {
 const FINE = Object.freeze({ url: 'assets/model-tour/steering-machines-20261221/steering-parts.glb.gz', module: './project-model-tour-steering-parts-20261221.js', at: fineAt,
   names: Object.freeze([...S(11, 12, 13, 14, 15, 7, 8, 9, 10, 3, 4, 5, 6, 27, 25, 26, 22, 28, 29, 30, 35, 31, 32, 33, 34, 36, 37, 38, 39, 40, 18, 19), ...P(10)]) });
 const FINALE = 'validation';
+// ---- The Mk.7 steering (steering-mk7-20270110; the owner: the free-play beat's Mk.7 readings, and the sheared screws, on the Mk.7 model) ----
+// Two loaded files made from the Mk.7 car's own CAD (assets/model-tour/steering-mk7-20270110/provenance.json; tools/model-tour/README.md, "The two
+// goals"). The whole steering stands with its wheel's face where Mk.8's is. Its wheel and shafts turn by one angle, each about its own axis
+// (points and directions in the file's frame: mm, the tour's axes, from the wheel's face), and all else stands still.
+const MK7_AXES = Object.freeze({ upper: Object.freeze({ point: [0, 0, 0], u: vNorm([0, 0.8882, 0.4595]) }), middle: Object.freeze({ point: [0, -181.359, -113.011], u: vNorm([0, 0.6108, 0.7918]) }), lower: Object.freeze({ point: [0, -261.132, -283.592], u: vNorm([0, 0.21891, 0.97575]) }) });
+const MK7_AT = Object.freeze([0.020633, 1.281242, 2.273585]); // (Mk.8's DIAL_AT)
+const mk7Turned = (axis) => (c, pose) => {
+  const { point, u } = MK7_AXES[axis] || MK7_AXES.upper, a = MK7_AXES[axis] ? (pose?.wheel || 0) / 2 : 0, q = [...u.map((v) => v * Math.sin(a)), Math.cos(a)], at = vAdd(MK7_AT, vScale(point, MM));
+  return { visible: (c.mk7 || 0) > 0, opacity: c.mk7 || 0, position: vSub(at, rotateByQuaternion(at, q)), quaternion: q };
+};
+// The joint stands in the Mk.8 lower shaft's own frame, end on end and its two screws' heads to the same two sides, so one camera serves both. Its
+// screws are cut where they pass from the shaft into the pinion's shank, and the two parts slip by SLIP degrees round their axis, half each way.
+const MK7_SLIP = 16;
+const MK7_HEADS = (() => { const { u } = MADE_FRAMES.shaft, x = vScale(FATIGUE_SCREWS[1].axis, -1), low = vNorm(vAdd(x, vScale(u, -vDot(x, u)))); return Object.freeze([low, vCross(u, low)]); })();
+export const MK7_JOINT = Object.freeze({ slip: MK7_SLIP, bore: 7.95, holes: Object.freeze([Object.freeze({ s: 13.716, head: MK7_HEADS[0] }), Object.freeze({ s: 19.812, head: MK7_HEADS[1] })]) });
+const mk7Slipped = (way, seen) => (c) => {
+  const { o, u } = MADE_FRAMES.shaft, a = way * MK7_SLIP / 4 * DEG * (c.mk7Slip || 0), q = [...u.map((v) => v * Math.sin(a)), Math.cos(a)], at = o;
+  return { visible: (c.mk7Joint || 0) > 0, opacity: (c.mk7Joint || 0) * (seen ? 1 - (1 - seen) * (c.mk7Clear || 0) : 1), position: vSub(at, rotateByQuaternion(at, q)), quaternion: q };
+};
+const mk7Part = (file, node, place, more = {}) => Object.freeze({ name: `${file === 'mk7' ? 'mk7' : 'mk7-joint'}-${node}`, file, node, place, ...more });
+export const MK7_KIT = Object.freeze({
+  files: Object.freeze({ mk7: Object.freeze({ file: '../steering-mk7-20270110/steering-mk7.glb.gz', scale: MM, origin: MK7_AT }),
+    mk7Joint: Object.freeze({ file: '../steering-mk7-20270110/lower-joint-mk7.glb.gz', scale: MM, origin: MADE_FRAMES.shaft.o, turn: quatFromBasis(MK7_HEADS[0], MK7_HEADS[1], MADE_FRAMES.shaft.u) }) }),
+  parts: Object.freeze([...[['fixed', ''], ['wheel', 'upper'], ['upper', 'upper'], ['middle', 'middle'], ['lower', 'lower']].map(([node, axis]) => mk7Part('mk7', node, mk7Turned(axis), { dissolve: true })),
+    mk7Part('mk7Joint', 'pinion', mk7Slipped(-1), { dissolve: true }), mk7Part('mk7Joint', 'screws', mk7Slipped(1), { dissolve: true }), mk7Part('mk7Joint', 'shaft', mk7Slipped(1, 0.3))]),
+});
+// The Mk.8 steering, every part, which leaves the stage to it once it is there.
+const MK8_PARTS = Object.freeze([...new Set([...COLUMN_UP, ...COLUMN_DOWN].flat().concat(S(12)))]);
 // The tour's loaded models (steering-wow-20261221): one set of finishes, each kit its own files and parts, all in one folder but the close mill (steering-process-20261222).
 const TOUR_ASSETS = Object.freeze({ base: './assets/model-tour/steering-machines-20261221/', wait: 4000, finish: shopFinish,
   // (the files each picture shows together: the lathe's, the mill's, the welding's)
-  sets: Object.freeze([Object.freeze(['chuck', 'lathe', 'tools']), Object.freeze(['mill', 'millWide']), Object.freeze(['weld'])]),
-  files: Object.freeze({ ...MACHINING_BASE, ...WELD_KIT.files }),
-  parts: Object.freeze([...MACHINING_PARTS(), ...WELD_KIT.parts]) });
+  // (steering-mk7-20270110: the Mk.7 steering and its lower joint first: the tour meets them first)
+  sets: Object.freeze([Object.freeze(['mk7']), Object.freeze(['mk7Joint']), Object.freeze(['chuck', 'lathe', 'tools']), Object.freeze(['mill', 'millWide']), Object.freeze(['weld'])]),
+  files: Object.freeze({ ...MK7_KIT.files, ...MACHINING_BASE, ...WELD_KIT.files }),
+  parts: Object.freeze([...MK7_KIT.parts, ...MACHINING_PARTS(), ...WELD_KIT.parts]) });
 // ---- The two goals (steering-goals-20261227) ----
 // Free play, in the owner's numbers: Mk.7 had 5 degrees when new and 10 after some driving; the goal for Mk.8 was within 2; about 1 is
-// measured. They did not say whether that is the whole range or each way: it is drawn as the whole range. The Mk.8 model stands in for
-// Mk.7, which is not modelled. Where in the column the play sits was not said either: the wheel and its shafts turn and the rack stands still
+// measured. They did not say whether that is the whole range or each way: it is drawn as the whole range. The two Mk.7 readings are on the
+// Mk.7 model (MK7_KIT; until its file is in, and if it fails, the Mk.8 model stands in for it as before: `needs` and `without`), the goal and the
+// measured value on Mk.8. Where in the column the play sits was not said either: the wheel and its shafts turn and the rack stands still
 // (the difference is inside the rack's housing, out of sight). The angles are drawn at their true size.
 export const FREE_PLAY = Object.freeze({ new: 5, driven: 10, goal: 2, measured: 1 });
 const free = (value, key) => ({ text: value, source: `freeplay:${key}` });
 // The dial, in the plane of the wheel's face toward the driver, round the upper shaft's axis: a mark each degree, longer ones at 0 and 5.
 const DIAL_UP = Object.freeze([0, -0.20791, 0.97815]), DIAL_AT = Object.freeze([0.020633, 1.281242, 2.273585]);
 export const DIAL = Object.freeze({ centre: DIAL_AT, axis: AXES.upper, up: DIAL_UP, arc: 0.93, reach: 6 });
-const dialPoint = (radius, degrees = 0) => { const a = degrees * DEG, side = vCross(DIAL.axis, DIAL_UP); return vAdd(DIAL_AT, vAdd(vScale(DIAL_UP, radius * Math.cos(a)), vScale(side, radius * Math.sin(a)))); };
-const DIAL_COMB = Object.freeze(Array.from({ length: 2 * DIAL.reach + 1 }, (unused, k) => k - DIAL.reach).flatMap((d) => [dialPoint(DIAL.arc, d), dialPoint(DIAL.arc - (d % 5 ? 0.03 : 0.06), d), dialPoint(DIAL.arc, d)]));
-const playRange = (total, label, draw, out, more = {}) => ({ kind: 'mark', type: 'wedge', at: DIAL_AT, from: dialPoint(DIAL.arc + 0.045), axis: DIAL.axis, degrees: [-total / 2, total / 2], label, side: 'above', draw, out, ...more });
-// The lower shaft's joint with the pinion, whose shank is inside it: the two cross screws are cut, if they are, where they pass from the one
-// into the other, at the bore (radius 7.94 mm). Nothing slips and nothing is drawn broken: how the Mk.7 screws looked, and their size, was not
-// said, and the joint shown is Mk.8's. The four flats are the CAD's own (FLAT; the published and the fine mesh have them).
+// (Mk.7's, round its own upper shaft)
+export const DIAL_MK7 = Object.freeze({ centre: DIAL_AT, axis: MK7_AXES.upper.u, up: vCross([1, 0, 0], MK7_AXES.upper.u), arc: 0.9, reach: 6 });
+const dialPoint = (radius, degrees = 0, dial = DIAL) => { const a = degrees * DEG, side = vCross(dial.axis, dial.up); return vAdd(dial.centre, vAdd(vScale(dial.up, radius * Math.cos(a)), vScale(side, radius * Math.sin(a)))); };
+const dialComb = (dial) => Object.freeze(Array.from({ length: 2 * dial.reach + 1 }, (unused, k) => k - dial.reach).flatMap((d) => [dialPoint(dial.arc, d, dial), dialPoint(dial.arc - (d % 5 ? 0.03 : 0.06), d, dial), dialPoint(dial.arc, d, dial)]));
+const DIAL_COMB = dialComb(DIAL), DIAL_COMB_MK7 = dialComb(DIAL_MK7);
+// The Mk.7 steering's corners, as its CAD has them, and room over it for its dial and label.
+const MK7_BOX = Object.freeze([...[-129, 129].flatMap((x) => [[x, 40, -48], [x, -12, 66], [x, -34, 66]]), ...[-232, 225].flatMap((x) => [[x, -305, -300], [x, -290, -345]]), ...[-173, 173].flatMap((x) => [[x, -325, -367], [x, -297, -381]]), ...[-13, 13].flatMap((x) => [[x, -124, -410], [x, -150, -410]])]
+  .map((p) => vAdd(DIAL_AT, vScale(p, MM))).concat([dialPoint(1.12, 0, DIAL_MK7)]));
+const playRange = (total, label, draw, out, more = {}, dial = DIAL) => ({ kind: 'mark', type: 'wedge', at: dial.centre, from: dialPoint(dial.arc + 0.045, 0, dial), axis: dial.axis, degrees: [-total / 2, total / 2], label, side: 'above', draw, out, ...more });
+// The lower shaft's joint with the pinion, whose shank is inside it: the two cross screws are cut where they pass from the one
+// into the other, at the bore (radius 7.94 mm). (steering-mk7-20270110: on the Mk.7 joint they part there, plain cuts, and the two parts slip a little;
+// how the broken screws looked, and their size, was not said. Until its file is in, the Mk.8 joint stands in for it and nothing parts.) The four flats are the CAD's own (FLAT; the published and the fine mesh have them).
 const JOINT = MADE_FRAMES.shaft, BORE = 7.937;
 const joint = (value, key) => ({ text: value, source: `joint:${key}` });
 // (marked where the two heads' ends of the screws cross it: a line along the shaft, tangent to the bore)
 const SHEAR_PLANES = Object.freeze(FATIGUE_SCREWS.map(({ centre, axis }) => { const at = vAdd(centre, vScale(axis, -BORE * MM)); return { points: [vAdd(at, vScale(JOINT.u, 6 * MM)), vAdd(at, vScale(JOINT.u, -6 * MM))] }; }));
+const SHEAR_PLANES_MK7 = Object.freeze(MK7_JOINT.holes.map(({ s, head }) => { const at = vAdd(JOINT.point(s), vScale(head, MK7_JOINT.bore * MM)); return { points: [vAdd(at, vScale(JOINT.u, 6 * MM)), vAdd(at, vScale(JOINT.u, -6 * MM))] }; }));
 const seenFrom = (screw, along) => { const [a, b] = FATIGUE_SCREWS.map(({ axis }) => vScale(axis, -1)); return vNorm(vAdd(vAdd(vScale(a, Math.cos(screw * DEG)), vScale(b, Math.sin(screw * DEG))), vScale(JOINT.u, Math.tan(along * DEG)))); };
 const SHEAR_VIEW = seenFrom(45, 24), FLAT_VIEW = seenFrom(24, 16);
 // A torque's arrow round the shaft: over the side toward the eye, its head there (way: 1 or -1).
 const roundJoint = (s, radius, way) => { const eye = Math.atan2(vDot(SHEAR_VIEW, JOINT.e2), vDot(SHEAR_VIEW, JOINT.e1)); return arcPoints(JOINT.point(s), JOINT.point(s, radius, eye - way * 150 * DEG), JOINT.u, way * 200, 60); };
+// Which car's joint it is: its name over the joint, `up` mm above the shaft's axis (a line too short to be seen, which the name stands on).
+const jointName = (view, s, up) => { const at = vAdd(JOINT.point(s), vScale(vNorm(lean(view, 6)), up * MM)), beside = vAdd(JOINT.point(s), vScale(vNorm(vCross(FATIGUE_VIEW.up, view)), up * MM));
+  const dot = (p) => ({ points: [p, vAdd(p, vScale(JOINT.u, 0.01 * MM))] }); return { kind: 'mark', type: 'path', ...dot(at), weight: 0.01, casing: 0, side: 'above', phone: { ...dot(beside), side: 'right' } }; };
 const boxAlong = (from, to, radius) => [from, to].flatMap((s) => [0, 90, 180, 270].map((a) => JOINT.point(s, radius, a * DEG)));
 // The flat the upper screw's head sits on: its outline, a little off its face, from its lower long edge, near the shaft's end, round to there.
 const FLAT_LOW = 1;
@@ -4829,25 +4872,35 @@ export const STEERING_TOUR = Object.freeze({
       phoneTitle: text('Steering free play within 2°', 'caseStudyData.steering.engineering.goal'),
       line: text('Mk.7 had 5° when new and 10° after some driving.', 'caseStudyData.steering.chapters[0].paragraphs[0]'),
       leader: null,
-      duration: 6.95, travel: [0, 1.1], caption: [0.7, 6.75], hold: 5.2,
-      // (the whole steering for the two of Mk.7, then close on the wheel's top and the dial, where 1 degree reads, and out again for the turn)
+// steering-mk7-20270110: 8.2 s, was 6.95: the Mk.7 steering for its two readings, then Mk.8 for the goal and the measured value. The one is
+      // gone into the page's white before the other comes out of it, as the camera moves: never two at once.
+      duration: 8.2, travel: [0, 1.1], caption: [0.7, 8.0], hold: 6.45,
+      // (the whole steering for the two of Mk.7, then close on Mk.8's wheel's top and the dial, where 1 degree reads, and out again for the turn)
       camera: { glide: true, ...orbit(82, 18), fit: 'all', points: [dialPoint(1.42)], margin: 1.02, lens: 14,
         path: [
-          { t: 1.1, hold: 1.9 },
-          { t: 3.6, hold: 1.95, points: [dialPoint(1.08, -21), dialPoint(1.08, 21), dialPoint(0.33)], margin: 1.02 },
-          { t: 6.3 },
+          { t: 1.1, hold: 2.4, ...orbit(58, 20), points: MK7_BOX, margin: 1.03 },
+          { t: 4.75, hold: 2.05, points: [dialPoint(1.08, -21), dialPoint(1.08, 21), dialPoint(0.33)], margin: 1.02 },
+          { t: 7.55 },
         ] },
-      light: { softbox: [[0, 1]], sheen: [[0, 1], [1, 0.6]], roll: [[0, -62], [6.8, 62]] },
-      channels: { play: [[0, 0], [1.1, 5], [4.4, 5], [4.6, 0.5], [5.95, 0.5], [6.9, 0]] },
-      pose: [[1.12, 0], [1.3, -2.5], [1.65, 2.5], [2.0, -2.5], [2.4, 5], [2.85, -5], [3.35, 1], [3.7, -1], [4.05, 1], [4.4, -0.5], [4.7, 0.5], [5.0, -0.5], [5.3, 0.5], [5.6, -0.5], [5.85, -0.5], [6.9, -45]],
+      light: { softbox: [[0, 1]], sheen: [[0, 1], [1, 0.6]], roll: [[0, -62], [8.05, 62]] },
+      clear: [{ parts: MK8_PARTS, once: 'mk7', dissolve: true, out: [0, 0.42], in: [3.7, 4.1] }],
+      channels: { play: [[0, 0], [1.1, 5], [5.65, 5], [5.85, 0.5], [7.2, 0.5], [8.15, 0]], mk7: [[0.34, 0], [0.78, 1], [3.45, 1], [3.8, 0]] },
+      pose: [[1.12, 0], [1.3, -2.5], [1.7, 2.5], [2.1, -2.5], [2.55, 5], [3.05, -5], [3.5, 0], [4.3, 0], [4.6, 1], [4.95, -1], [5.3, 1], [5.65, -0.5], [5.95, 0.5], [6.25, -0.5], [6.55, 0.5], [6.85, -0.5], [7.1, -0.5], [8.15, -45]],
       lines: [],
       overlays: [
-        { kind: 'mark', type: 'path', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [0.7, 1.1], out: [5.7, 6.0] },
-        { kind: 'mark', type: 'path', points: [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [0.8, 1.1], out: [5.7, 6.0] },
-        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [1.2, 1.6], [2.0, 2.2]),
-        playRange(FREE_PLAY.driven, free('Mk.7 after some driving, 10°', 'driven'), [2.2, 2.55], [3.1, 3.3]),
-        playRange(FREE_PLAY.goal, free('Goal, 2°', 'goal'), [3.35, 3.7], [5.7, 6.0]),
-        playRange(FREE_PLAY.measured, free('Measured, about 1°', 'measured'), [4.45, 4.8], [5.7, 6.0], { from: dialPoint(0.72), side: 'right' }),
+        // (Mk.7's own dial, on its model; Mk.8's in its place without the file)
+        { kind: 'mark', type: 'path', needs: 'mk7', points: DIAL_COMB_MK7, tone: 'ink', weight: 1, casing: 0, draw: [0.75, 1.1], out: [3.35, 3.55] },
+        { kind: 'mark', type: 'path', needs: 'mk7', points: [[0, 0.40, 0], [0, 0.945, 0]].map(([, r]) => vScale(DIAL_MK7.up, r / MM)), on: 'mk7-wheel', tone: 'blue', weight: 1.6, casing: 0, draw: [0.85, 1.1], out: [3.35, 3.55] },
+        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [1.2, 1.6], [2.1, 2.3], { needs: 'mk7' }, DIAL_MK7),
+        playRange(FREE_PLAY.driven, free('Mk.7 after some driving, 10°', 'driven'), [2.3, 2.65], [3.35, 3.55], { needs: 'mk7' }, DIAL_MK7),
+        { kind: 'mark', type: 'path', without: 'mk7', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [0.7, 1.1], out: [3.7, 3.9] },
+        { kind: 'mark', type: 'path', without: 'mk7', points: [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [0.8, 1.1], out: [3.7, 3.9] },
+        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [1.2, 1.6], [2.1, 2.3], { without: 'mk7' }),
+        playRange(FREE_PLAY.driven, free('Mk.7 after some driving, 10°', 'driven'), [2.3, 2.65], [3.35, 3.55], { without: 'mk7' }),
+        { kind: 'mark', type: 'path', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [4.15, 4.5], out: [6.95, 7.25] },
+        { kind: 'mark', type: 'path', points: [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [4.25, 4.5], out: [6.95, 7.25] },
+        playRange(FREE_PLAY.goal, free('Goal, 2°', 'goal'), [4.5, 4.85], [6.95, 7.25]),
+        playRange(FREE_PLAY.measured, free('Measured, about 1°', 'measured'), [5.6, 5.95], [6.95, 7.25], { from: dialPoint(0.72), side: 'right' }),
       ],
     },
     {
@@ -4965,21 +5018,28 @@ export const STEERING_TOUR = Object.freeze({
       line: text('Mk.8 uses M4 screws seated on flats machined into the lower shaft.', 'caseStudyData.steering.chapters[2].paragraphs[1]'),
       phoneLine: text('Mk.8 uses M4 screws seated on flats', 'caseStudyData.steering.chapters[2].paragraphs[1]'), // (a phone's words are three lines at most)
       leader: null,
-      duration: 6.4, travel: [0, 1.0], caption: [0.7, 6.25], hold: 2.4,
+// steering-mk7-20270110: 7.65 s, was 6.4: the Mk.7 joint while the words are about Mk.7, then the Mk.8 joint. Without its file the Mk.8 joint
+      // stands in for it, pinion and all, and nothing parts (the entries with no `once`, and `without`).
+      duration: 7.65, travel: [0, 1.0], caption: [0.7, 7.5], hold: 3.55,
       camera: { glide: true, dir: FLAT_VIEW, up: lean(FLAT_VIEW, 6), fit: [], points: boxAlong(-2, 40, 13), margin: 1.05, phone: { up: FATIGUE_VIEW.up },
         path: [
-          { t: 1.0, hold: 2.45, dir: SHEAR_VIEW, up: lean(SHEAR_VIEW, 6), points: boxAlong(-36, 40, 16), margin: 1.02, phone: { up: FATIGUE_VIEW.up, margin: 1.04 } },
-          { t: 4.2, phone: { up: FATIGUE_VIEW.up } },
+          { t: 1.0, hold: 3.4, dir: SHEAR_VIEW, up: lean(SHEAR_VIEW, 6), points: boxAlong(-36, 40, 16), margin: 1.02, phone: { up: FATIGUE_VIEW.up, margin: 1.04 } },
+          { t: 5.45, phone: { up: FATIGUE_VIEW.up } },
         ] },
       pose: [], lines: [],
-      clear: [{ except: [FEA_RESULT.part, ...S(20)], out: [-1, 0] }, { parts: [FEA_RESULT.part], out: [0.3, 0.95], floor: 0.3, in: [2.95, 3.4] }, { parts: S(20), out: [3.3, 3.56] }],
-      explode: { pinion: [[0, 1], [0.85, 0]], 'pinion-off': [[3.6, 0], [3.95, 1]] }, // (it fades where it is: sliding away it ran under the words)
-      channels: { fatigue: [[0.85, 0], [1.65, 1], [2.95, 1], [3.6, 0], [4.8, 0], [5.8, 1]] },
+      clear: [{ except: [FEA_RESULT.part, ...S(20)], out: [-1, 0] }, { parts: [FEA_RESULT.part], out: [0.3, 0.95], floor: 0.3, in: [4.2, 4.65] }, { parts: S(20), out: [4.55, 4.81] },
+        { parts: [FEA_RESULT.part], once: 'mk7Joint', out: [0, 0.4], in: [4.2, 4.65] }, { parts: S(20), once: 'mk7Joint', out: [-1, 0] }],
+      explode: { pinion: [[0, 1], [0.85, 0]], 'pinion-off': [[4.85, 0], [5.2, 1]] }, // (it fades where it is: sliding away it ran under the words)
+      channels: { fatigue: [[0.85, 0], [1.65, 1], [4.65, 1], [5.3, 0], [6.05, 0], [7.05, 1]],
+        mk7Joint: [[0.3, 0], [0.75, 1], [3.85, 1], [4.24, 0]], mk7Clear: [[0.8, 0], [1.35, 1], [4.3, 1], [4.6, 0]], mk7Slip: [[2.55, 0], [3.1, 1], [4.3, 1], [4.6, 0]], mk7Stage: [[0, 1], [4.2, 1], [4.65, 0]] },
       overlays: [
-        { kind: 'mark', type: 'path', points: roundJoint(33, 16, 1), heads: 'end', hide: true, draw: [1.5, 2.0], out: [2.7, 2.95] },
-        { kind: 'mark', type: 'path', points: roundJoint(-21, 21, -1), heads: 'end', hide: true, draw: [1.5, 2.0], out: [2.7, 2.95] },
-        { kind: 'mark', type: 'path', items: SHEAR_PLANES, tone: 'blue', weight: 1.8, casing: 1, label: joint('Shear plane', 'shearPlane'), labelOn: 1, side: 'left', phone: { labelOn: 0, side: 'right' }, draw: [1.75, 2.15], out: [2.7, 2.95] },
-        { kind: 'mark', type: 'path', points: FLAT_EDGE, tone: 'blue', weight: 1.6, hide: true, lift: 0.01, label: joint('Flat', 'flat'), side: 'above', phone: { side: 'left' }, draw: [4.1, 4.5], out: [6.0, 6.25] },
+        { kind: 'mark', type: 'path', points: roundJoint(33, 16, 1), heads: 'end', hide: true, draw: [1.35, 1.8], out: [3.6, 3.85] },
+        { kind: 'mark', type: 'path', points: roundJoint(-21, 21, -1), heads: 'end', hide: true, draw: [1.35, 1.8], out: [3.6, 3.85] },
+        { kind: 'mark', type: 'path', needs: 'mk7Joint', items: SHEAR_PLANES_MK7, tone: 'blue', weight: 1.8, casing: 1, label: joint('Shear plane', 'shearPlane'), labelOn: 1, side: 'left', phone: { labelOn: 0, side: 'right' }, draw: [1.55, 1.95], out: [2.6, 2.85] },
+        { kind: 'mark', type: 'path', without: 'mk7Joint', items: SHEAR_PLANES, tone: 'blue', weight: 1.8, casing: 1, label: joint('Shear plane', 'shearPlane'), labelOn: 1, side: 'left', phone: { labelOn: 0, side: 'right' }, draw: [1.75, 2.15], out: [3.6, 3.85] },
+        { kind: 'mark', type: 'path', points: FLAT_EDGE, tone: 'blue', weight: 1.6, hide: true, lift: 0.01, label: joint('Flat', 'flat'), side: 'above', phone: { side: 'left' }, draw: [5.35, 5.75], out: [7.25, 7.5] },
+        { ...jointName(SHEAR_VIEW, 1, 15), needs: 'mk7Joint', label: joint('Mk.7', 'mk7'), draw: [0.9, 1.2], out: [3.6, 3.85] },
+        { ...jointName(FLAT_VIEW, 26, 13.5), label: joint('Mk.8', 'mk8'), draw: [5.0, 5.3], out: [7.25, 7.5] },
       ],
     },
     {

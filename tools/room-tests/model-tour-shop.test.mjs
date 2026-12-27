@@ -292,7 +292,7 @@ test('Every kit part stands in for a part the tour builds itself, and its file i
 
 // (the integration round) The renderer tells parts apart by a number of 8 bits: 253 of them, the model's own, the ones the tour
 // builds and every mesh of every loaded file, all three kits at once (a page left open has them all).
-test('Every kit loaded together fits the part slots; every file in their folders is loaded by something, 3 MB in all at most', async () => {
+test('Every kit loaded together fits the part slots; every file in their folders is loaded by something, 3.1 MB in all at most', async () => {
   const root = new URL('../../', import.meta.url), { base, files, parts } = STEERING_TOUR.assets, folder = new URL(base.replace('./', ''), root);
   const catalog = JSON.parse(await readFile(new URL('assets/studio-motion/index.json', root), 'utf8'));
   const manifest = JSON.parse(await readFile(new URL(`assets/studio-motion/${catalog.projects.steering.manifest}`, root), 'utf8'));
@@ -334,6 +334,7 @@ test('Every kit loaded together fits the part slots; every file in their folders
   }
   assert.deepEqual(listed.sort(), [...finishes].sort());
   const lathes = await Promise.all(['lathe.glb.gz', 'lathe-light.glb.gz'].map(async (name) => (await readFile(new URL(name, folder))).length));
-  for (const other of lathes) assert(sum - other <= 3e6, `${sum - other} bytes`);
+  for (const other of lathes) assert(sum - other <= 3.1e6, // (steering-mk7-20270110: was 3e6; the Mk.7 steering and its joint are 0.26 MB)
+    `${sum - other} bytes`);
   console.log(`# the files a page takes: ${lathes.map((other) => sum - other).reverse().join(' bytes, on a phone ')}`);
 });

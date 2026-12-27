@@ -308,3 +308,26 @@ test('Seek-exact and reversible: any order of instants gives the same channels, 
   const byT = new Map(shuffled.map((t) => [t, snap(t)]));
   instants.forEach((t, k) => assert.equal(byT.get(t), forward[k]));
 });
+
+// steering-mk7-20270110: the two Mk.7 beats. With their files on the stage, one steering and one joint at a time; without, the Mk.8 parts stand in.
+test('The Mk.7 steering and its joint: never in the picture with Mk.8, turned with the wheel, sheared by a slip the marks and the Mk.8 screws keep clear of', async () => {
+  const near = (a, b, tolerance, message) => assert(Math.abs(a - b) <= tolerance, `${message}: ${a} vs ${b}`);
+  const shown = await shownAt(), at = (t) => (name) => channelAt(timeline, t, name), live = { wheel: 0, assets: new Set(['mk7', 'mk7Joint']) };
+  const free = timeline.beats.find((item) => item.id === 'freeplay'), shear = timeline.beats.find((item) => item.id === 'shear');
+  // Mk.8's presence as the beat's own entries give it (the ones with `once` hold only with the file).
+  const eased = (keys, t) => { const [a, b] = keys, x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const free8 = STEERING_TOUR.beats[free.index].clear[0]; assert.equal(free8.once, 'mk7'); assert.deepEqual([...free8.parts].sort(), [...shown(free.start).keys()].sort(), 'every Mk.8 part');
+  for (let t = 0; t < free.duration; t += 1 / 60) { const mk8 = 1 - eased(free8.out, t) + eased(free8.in, t), mk7 = at(free.start + t)('mk7'); assert(Math.min(mk8, mk7) < 0.12, `${t.toFixed(2)} s: ${mk8.toFixed(2)} of Mk.8 with ${mk7.toFixed(2)} of Mk.7`); }
+  const shaft8 = STEERING_TOUR.beats[shear.index].clear.find((item) => item.once && item.parts[0] === FEA_RESULT.part);
+  for (let t = 0; t < shear.duration; t += 1 / 60) {
+    const mk8 = 1 - eased(shaft8.out, t) + eased(shaft8.in, t), c = Object.fromEntries(STEERING_RIG.channels.map((name) => [name, channelAt(timeline, shear.start + t, name)]));
+    assert(Math.min(mk8, c.mk7Joint) < 0.12, `${t.toFixed(2)} s: ${mk8.toFixed(2)} of Mk.8 with ${c.mk7Joint.toFixed(2)} of Mk.7`);
+    for (const part of FATIGUE_PROCEDURAL) { const place = part.place(c, live); assert(!place.visible || Math.min(place.opacity ?? 1, c.mk7Joint) < 0.12, `${part.name} at ${t.toFixed(2)} s with the Mk.7 joint`); }
+  }
+  // The rack end stands still; the wheel and each shaft turn about their own axes by the wheel's angle.
+  const kit = (name) => STEERING_TOUR.assets.parts.find((part) => part.name === name), turn = (q) => 2 * Math.acos(Math.min(1, Math.abs(q[3]))) * 180 / Math.PI, five = { ...live, wheel: 5 * Math.PI / 180 };
+  near(turn(kit('mk7-fixed').place({ mk7: 1 }, five).quaternion), 0, 1e-9, 'the rack and the mounts');
+  for (const name of ['mk7-wheel', 'mk7-upper', 'mk7-middle', 'mk7-lower']) near(turn(kit(name).place({ mk7: 1 }, five).quaternion), 5, 1e-6, name);
+  // The slip: nothing until the shear planes are gone from the picture's words, then the two parts turn against each other; back at rest for the next beat.
+  near(channelAt(timeline, shear.start + 2.5, 'mk7Slip'), 0, 1e-9, 'whole'); near(channelAt(timeline, shear.holdTime, 'mk7Slip'), 1, 1e-9, 'sheared at the hold'); near(channelAt(timeline, shear.end - 1e-6, 'mk7Slip'), 0, 1e-9, 'at rest');
+});

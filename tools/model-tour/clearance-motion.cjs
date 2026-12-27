@@ -432,6 +432,10 @@ const KIT_WORK = new Set([
   // the welding: the hose on the torch; the rod's tip in the joint's edge and its bead
   ['kit-torch-hose/torch-hose', 'kit-torch/torch'], ['kit-torch-tungsten/torch-tungsten', 'kit-torch/torch'], ['kit-filler-rod/filler-rod', 'made-insert-beads'], ['kit-filler-rod/filler-rod', 'made-mount-beads'],
   ...['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10', 'mat_steel_part_16', 'made-mount-base', 'made-mount-upright-1', 'made-mount-upright-2'].map((name) => ['kit-filler-rod/filler-rod', name]),
+  // (steering-mk7-20270110) the Mk.7 steering's shafts in each other, in their bearing block and in the rack's housing, and its wheel on its hub, as its CAD has
+  // them; the joint's sheared screws: each piece on the next at the cut, and its head's and tail's stubs passing the shank's holes as the two parts slip
+  ['mk7-fixed/fixed-steel', 'mk7-upper/upper-steel'], ['mk7-fixed/fixed-steel', 'mk7-middle/middle-steel'], ['mk7-upper/upper-dark', 'mk7-wheel/wheel-plate'], ['mk7-middle/middle-steel', 'mk7-upper/upper-steel'],
+  ['mk7-lower/lower-steel', 'mk7-middle/middle-steel'], ['mk7-joint-pinion/pinion-screw', 'mk7-joint-screws/screws-screw'], ['mk7-joint-pinion/pinion-steel', 'mk7-joint-screws/screws-screw'],
 ].map((pair) => pair.sort().join('|')));
 async function loadKits(steering) {
   const THREE = await import(pathToFileURL(path.join(TREE, 'vendor/three/0.185.0/build/three.module.js')).href);
@@ -538,7 +542,7 @@ async function madeMode() {
   const WORK = FATIGUE ? FATIGUE_WORK : ONE ? [...MADE_WORK, ...FATIGUE_WORK, ...(ONE === 'shear' ? SHEAR_WORK : [])] : MADE_WORK;
   // (machining-20261216: the pose takes the tour's time, for the turning cutter and drill and the dabbing rod)
   const channelsAt = (t) => Object.fromEntries(STEERING_RIG.channels.map((name) => [name, engine.channelAt(timeline, t, name)]));
-  const poseAt = (t) => STEERING_RIG.pose(state, { wheel: engine.wheelAt(timeline, t), channels: channelsAt(t), t, channelsAt, ...(kits ? { assets: kits.live } : {}) });
+  const poseAt = (t) => Object.assign(STEERING_RIG.pose(state, { wheel: engine.wheelAt(timeline, t), channels: channelsAt(t), t, channelsAt, ...(kits ? { assets: kits.live } : {}) }), kits ? { assets: kits.live } : {});
   // The renderer's clearAt (project-model-tour-render-20261221.js), for the model parts.
   const ease = (u) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
   const shownOf = (t) => {
@@ -546,6 +550,8 @@ async function madeMode() {
     if (!beat.clear || t < beat.start || t > beat.end) return shown;
     const local = t - beat.start, ramp = ([a, b]) => ease((local - a) / (b - a));
     for (const spec of beat.clear) {
+      // (steering-mk7-20270110: an entry with `once` holds only with that file on the stage, --kits)
+      if (spec.once && !kits?.live.has(spec.once)) continue;
       let value = spec.out ? 1 - ramp(spec.out) : 0;
       if (spec.floor) value = Math.max(value, spec.floor);
       if (spec.in) value = Math.max(value, ramp(spec.in));
@@ -561,7 +567,7 @@ async function madeMode() {
       let transform;
       if (kits?.hidden.has(p.name)) continue;
       if (p.kit) {
-        transform = STEERING_RIG.transform(state, pose, p); if (!transform?.visible) continue;
+        transform = STEERING_RIG.transform(state, pose, p); if (!transform?.visible) continue; p.seen = transform.opacity ?? 1;
         if (p.kit.pose !== pose) { p.kit.pose = pose; p.kit.set(p.spec.nodes?.(pose.channels || {}, pose)); }
         let drawn = true; for (let object = p.object; object; object = object.parent) if (!object.visible) drawn = false;
         if (!drawn) continue;
@@ -574,8 +580,8 @@ async function madeMode() {
         }
         shown.push(p); continue;
       }
-      if (p.spec) { transform = STEERING_RIG.transform(state, pose, p); if (!transform.visible || !(transform.opacity > 0)) continue; }
-      else { if (!((clear.get(p.name) ?? 1) > 0)) continue; transform = STEERING_RIG.transform(state, pose, p) || { position: [0, 0, 0], quaternion: [0, 0, 0, 1] }; }
+      if (p.spec) { transform = STEERING_RIG.transform(state, pose, p); if (!transform.visible || !(transform.opacity > 0)) continue; p.seen = transform.opacity; }
+      else { if (!((clear.get(p.name) ?? 1) > 0)) continue; p.seen = clear.get(p.name) ?? 1; transform = STEERING_RIG.transform(state, pose, p) || { position: [0, 0, 0], quaternion: [0, 0, 0, 1] }; }
       if (p.dynamic) {
         const signature = p.spec.changed(pose);
         if (signature !== p.signature) { p.signature = signature; p.local = Float64Array.from(p.spec.positions(pose, new Float32Array(p.spec.vertices * 3))); p.wpos = new Float64Array(p.local.length); p.bvh = null; p.placed = ''; }
@@ -600,6 +606,8 @@ async function madeMode() {
       const A = shown[i], B = shown[j];
       if (!A.spec && !B.spec && A.group === B.group && A.group !== 'fixed_frame' && !timeline.explode) continue; // rigid together
       if (kits && ((!A.kit && !B.kit) || (A.kit && A.name === B.name))) continue; // (--made has those; a kit part's own nodes move together)
+      // (steering-mk7-20270110: the Mk.7 model takes Mk.8's place, so while the one comes out of the white and the other is all but gone they share it)
+      if (/^mk7/.test(A.name) !== /^mk7/.test(B.name) && Math.min(A.seen, B.seen) < 0.12) continue;
       const hit = collide(A, B);
       if (hit.triPairs) out.push({ pair: [A.label || A.name, B.label || B.name].sort().join('|'), triPairs: hit.triPairs });
     }

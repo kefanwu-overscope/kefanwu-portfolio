@@ -78,7 +78,9 @@ test('Every instant of all fifteen beats: each bearing stays with its cage or it
     for (const name of FASTENERS) {
       const opacity = shown.get(name);
       // (switched on and off only out there: as the finale begins, 1.1 m away, and at the end of the FEA beat's slide, 480 mm down)
-      assert.ok(opacity === 0 || opacity === 1 || beat.id === 'validation' && t < beat.start + 0.05 || beat.id === 'fea' && t > beat.start + 1.45, `${name} fades in the picture (${when})`);
+      assert.ok(opacity === 0 || opacity === 1 || beat.id === 'validation' && t < beat.start + 0.05 || beat.id === 'fea' && t > beat.start + 1.45
+        // (steering-mk7-20270110: and with the whole of Mk.8 while the Mk.7 steering has the free-play beat's picture)
+        || beat.id === 'freeplay' && (t < beat.start + 0.42 + 1e-9 || t > beat.start + 3.7 - 1e-9 && t < beat.start + 4.1 + 1e-9), `${name} fades in the picture (${when})`);
       if (!(opacity > 0)) continue;
       // in the shaft or just beside it; or beside the pinion, going where it goes; or (the FEA beat, the rack long gone) beside the others
       // that slide off that end of the shaft

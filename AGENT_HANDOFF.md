@@ -2,6 +2,15 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The Mk.7 steering in the steering tour; its subtitle and third goal · 2026-12-27
+
+Commit: this release. Parent `9e6183ed`, label `mk7-20270110`.
+
+- **Free play** (beat 02, 8.2 s, was 6.95): the 5° and 10° readings are on the Mk.7 steering, from its own CAD; goal and measured value on Mk.8.
+- **Screws** (beat 07, 7.65 s, was 6.4): the Mk.7 lower joint shears its two screws, then the Mk.8 joint with its flats. The Mk.7 screws are not in the CAD: drawn plain, no size on the page. Tour 128.8 s, Design 60.7 s. Captions unchanged.
+- **Assets.** `assets/model-tour/steering-mk7-20270110/` (0.26 MB, `provenance.json`). If it does not load, Mk.8 stands in as before. Marks take `needs` / `without`.
+- **Copy** (owner's approval). Subtitle "Cut steering free play from 5° to about 1°."; third goal, a steering output as linear as possible, in the goal, chapter 2 and the results row "Linear steering output" (Calculated, not measured). List: `tools/readability-tests/approved-edits-20270110-steering.json`.
+
 ## The copy below the animation reads as a short design review · 2026-12-27
 
 Commit: this release. Parent `f1c33eaa`, label `copy-20270109`. Owner's request and approval (audit and sample in `releases/copy-review-20261227/`).

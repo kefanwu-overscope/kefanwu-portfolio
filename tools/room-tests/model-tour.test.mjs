@@ -75,16 +75,16 @@ const REMOVED = ['goal', 'requirements', 'phasing', 'build'];
 // wow-20261221: the opening comes apart and closes before the first caption (result 10 s, was 6.2), and the validation
 // beat is the finale, after the rack mounts' weld: seven Design beats, six in Fabrication, at most 116 s.
 // wow-20261222: Design 50.2 s (was 52.6), the machining beats longer; every caption reads through in one piece again.
-// steering-goals-20261227: the free play and the sheared screws (the owner asked for both): nine Design beats in 58.2 s, 126.3 s in all (at most 8 s longer).
-test('Two chapters: nine Design beats in 58.2 s, then five making beats and the validation; at most 126.3 s; every caption at least 4.3 s and 0.18 s a word', () => {
+// steering-goals-20261227: the free play and the sheared screws (the owner asked for both): nine Design beats in 60.7 s, 126.3 s in all (at most 8 s longer).
+test('Two chapters: nine Design beats in 60.7 s, then five making beats and the validation; at most 128.8 s; every caption at least 4.3 s and 0.18 s a word', () => {
   assert.equal(TOUR_RELEASE, 'wow-20261221');
   assert.equal(STEERING_MODULE_TOUR, STEERING_TOUR, 'the module TOUR is the steering tour');
   assert.equal(TOUR_MODULES.steering, './project-model-tour-steering-20261221.js');
   assert.equal(timeline.beats.length, 15);
   assert.deepEqual(timeline.chapters.map((c) => [c.label, c.first, c.last]), [['Design', 0, 8], ['Fabrication', 9, 14]]);
-  near(DESIGN_END, 58.2, 1e-9, 'the Design chapter');
+  near(DESIGN_END, 60.7, 1e-9, 'the Design chapter');
   // (process-20261222: the two weld beats, staged again, take the 18.3 s they had before; the machining beats 39.75 s, were 37.75, for a look at each machine)
-  assert(timeline.duration <= 126.3 + 1e-9, `${timeline.duration} s in all`);
+  assert(timeline.duration <= 128.8 + 1e-9, `${timeline.duration} s in all`);
   assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'freeplay', 'bends', 'ripple', 'fea', 'stress', 'shear', 'fatigue', 'hardware',
     'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
   assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Goal', 'Decisions', 'Analysis', 'Analysis', 'Analysis', 'Screws', 'Fatigue', 'Final hardware',
@@ -256,7 +256,7 @@ test('Every string on stage is the page\'s own words, FEA_RESULT\'s numbers, or 
       continue;
     }
     if (item.source.startsWith('joint:')) {
-      assert.equal(item.text, { shearPlane: 'Shear plane', flat: 'Flat' }[item.source.slice(6)], `${item.beat}/${item.field}`);
+      assert.equal(item.text, { shearPlane: 'Shear plane', flat: 'Flat', mk7: 'Mk.7', mk8: 'Mk.8' }[item.source.slice(6)], `${item.beat}/${item.field}`);
       continue;
     }
     if (item.source.startsWith('ripple:')) {
@@ -603,7 +603,7 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
     assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=tours-20270106">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
     assert.match(html, /case-study\.js\?v=copy-20270109/, page);
-    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=copy-20270109"/, page);
+    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=mk7-20270110"/, page);
     assert.match(html, /project-case-3d\.js\?v=rotor-v3-20270107/, page);
   }
   assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261227">/);
@@ -659,5 +659,6 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
   // (guides-polish-20261222: and how far off its work each of the lathes' tools is, which now come and go at a pace the eye follows)
   // (guides-assembly-20261223: less `shown`, which stood the finished cage beside its raw slug: one workpiece in the picture)
   // (steering-goals-20261227: and, in the free-play beat only, how much of the wheel's turn the rack does not follow)
-  assert.deepEqual([...STEERING_TOUR.rig.channels], ['lathe', 'mill', 'cage', 'weld', 'mount', 'fatigue', 'mountTorch', 'weldTorch', 'weldStand', 'mountStand', 'latheSet', 'latheBar', 'latheTurns', 'millSet', 'millTool', 'cageSet', 'cageTurns', 'cageChange', 'apart', 'aside', 'workOnly', 'latheChange', 'recede', 'toolOff', 'quillOff', 'barOff', 'play']);
+  assert.deepEqual([...STEERING_TOUR.rig.channels], ['lathe', 'mill', 'cage', 'weld', 'mount', 'fatigue', 'mountTorch', 'weldTorch', 'weldStand', 'mountStand', 'latheSet', 'latheBar', 'latheTurns', 'millSet', 'millTool', 'cageSet', 'cageTurns', 'cageChange', 'apart', 'aside', 'workOnly', 'latheChange', 'recede', 'toolOff', 'quillOff', 'barOff', 'play',
+    'mk7', 'mk7Joint', 'mk7Clear', 'mk7Slip', 'mk7Stage']); // (steering-mk7-20270110: the Mk.7 steering in the free-play beat, its joint in the screws beat)
 });

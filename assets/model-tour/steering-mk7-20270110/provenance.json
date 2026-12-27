@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-27",
+ "used_by": "the steering tour's free-play beat (steering-mk7) and screws beat (lower-joint-mk7)",
+ "source": "The Mk.7 car's own steering CAD (native SolidWorks assembly), read from copies; the display triangles of its faces, then reduced.",
+ "units": "mm; steering-mk7: x across the car, y toward the driver, z up, origin at the wheel's driver-side face on the upper shaft's axis; lower-joint-mk7: origin at the lower shaft's end, z along the shaft toward the wheel",
+ "files": [
+  {
+   "file": "steering-mk7.glb.gz",
+   "bytes": 171174,
+   "sha256": "d5b6507d9cbea0b1883970335a397837c6e42b2db64ee72a09a46034df394a96",
+   "triangles": 24117,
+   "nodes": [
+    "fixed (rack, its mounts, bearing block and post)",
+    "upper",
+    "wheel",
+    "middle",
+    "lower (with the pinion)"
+   ]
+  },
+  {
+   "file": "lower-joint-mk7.glb.gz",
+   "bytes": 81894,
+   "sha256": "648f9a492c0cace50516eee8e394af5d06799f7d95b98c80b1a8f1716f7ece27",
+   "triangles": 13054,
+   "nodes": [
+    "pinion (with the screws' middle pieces)",
+    "screws (heads and tails)",
+    "shaft"
+   ]
+  }
+ ],
+ "positions": "As the CAD has them, with one change. The CAD leaves 41.4 mm between the lower shaft's end and the pinion; the rack, its mounts and the pinion are moved up along the shaft's axis by that much and the pinion is turned 36.9 degrees, so that the cross holes line up (within 0.04 mm).",
+ "simplified": [
+  "the bearing cage and its screw left out: hidden in the CAD",
+  "fasteners of the mounts, the steering wheel and the bearing block left out",
+  "bearings drawn as rings, without balls",
+  "engraved letters on the rack's cap filled",
+  "faces no one can see from outside removed (steering-mk7 only)",
+  "universal joints are solid elbows in the CAD; each is split into two halves that turn about their own axes",
+  "colours are the tour's: matte steel, a black wheel"
+ ],
+ "lower_joint": {
+  "shaft": "22.225 mm outside, round, no flats, two through cross holes 3.334 mm, 13.72 and 19.81 mm from its end, at right angles",
+  "pinion_shank": "15.875 mm outside, cross holes 3.175 mm",
+  "screws": "NOT in the CAD. Two plain round-head screws drawn at 3.175 mm, the pinion's hole. The real screws' size is not known and the page gives none.",
+  "shear": "Illustrative: each screw cut clean on the bore's cylinder (radius 7.95 mm), the two parts slipped 16 degrees against each other. No fracture surface; the real one, the load and the number of drives are not known."
+ },
+ "not_known": [
+  "where in the Mk.7 column the free play sat: the wheel and shafts are turned together against a still rack"
+ ]
+}

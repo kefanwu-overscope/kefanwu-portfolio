@@ -23,7 +23,7 @@ test('the tools are opt-in: only a tour that asks for them loads them', () => {
   assert.deepEqual(Object.keys(TOURS), ['steering', 'aura', 'jacket', 'seat', 'carbonSeat', 'javelin', 'scanner', 'materialTest', 'brakeSim', 'lineFollower', 'pool', 'education', 'telecaster', 'ftc']);
   for (const file of Object.values(TOUR_MODULES)) if (/project-model-tour-toolkit/.test(read(file))) assert(/\btoolkit\b/.test(read(file)));
   for (const name of ['case-study.js', 'project-case-3d.js', 'case-study.html', 'project-3d.html', 'project-model-tour-20261221.js', 'project-model-tour-render-20261221.js']) {
-    assert(!/(?:import|from|src=)[^;\n]*project-model-tour-toolkit/.test(read(name)), `${name} loads the toolkit itself`);
+    assert(!/(?:import|from|src=)[^;\n]*project-model-tour-toolkit/.test(read(name).replace(/<script type="importmap">.*?<\/script>/s, '')), `${name} loads the toolkit itself`);
   }
   assert(!/^\s*import /m.test(read('project-model-tour-toolkit-20261223.js')), 'the toolkit imports nothing');
   assert.deepEqual(Object.keys(kit.toolkit).sort(), ['conflicts', 'director', 'say', 'strings']);

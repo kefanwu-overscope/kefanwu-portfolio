@@ -8,10 +8,10 @@ window.caseStudyData = {
     number: '01',
     title: 'Mk.8 steering system.',
     label: 'Formula SAE / Design & fabrication',
-    deck: "Improve driver reach without compromising the steering path.",
+    deck: "Cut steering free play from 5° to about 1°.",
     description: "A Mk.7-to-Mk.8 redesign connecting cockpit packaging, U-joint kinematics, shaft sizing, and personally fabricated hardware.",
     engineering: {
-      "goal": "The main goal was steering free play within 2°. The second was a lower steering shaft whose screws do not shear.",
+      "goal": "The main goal was steering free play within 2°. The second was a lower steering shaft whose screws do not shear. The third was a steering output as linear as possible.",
       "constraints": [
         "Bring the wheel closer to the driver and cut column mass.",
         "Clear the dashboard, the chassis, the suspension, and the driver’s legs."
@@ -24,7 +24,7 @@ window.caseStudyData = {
           "Measured"
         ],
         [
-          "Smooth torque transmission",
+          "Linear steering output",
           "U-joint angle and yoke-phasing model",
           "The 3° misalignment / 3° phasing case reaches a 1.032 maximum speed ratio.",
           "Calculated"
@@ -92,7 +92,7 @@ window.caseStudyData = {
         "label": "Decisions",
         "title": "U-joint angles and phasing",
         "paragraphs": [
-          "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+          "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
           "I set both bends to 27.5°, the smallest angle the physical constraints allowed."
         ],
         "detailParagraphs": [
