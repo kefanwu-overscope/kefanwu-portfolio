@@ -2,13 +2,23 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## One worst-case fatigue life for the brake rotor · 2026-12-27
+
+Commit: this release. Parent `d299988a`, label `rotor-v3-20270108`. Owner's request. It supersedes the wording and the fatigue maps of the entry below.
+
+- **Wording.** The two strength results are "Based on test-day results" (2.95) and "Based on the worst case" (1.19), "assuming perfect driving conditions and 2,450 N of downforce", the design target at 65 mph and the value the calculation used. Kilowatts, 2.07 at 2.75 kW and the note on the small margin stand only in the engineering record (`case-study-supplements.js`); the margin note is also in the project record of `project-data.js`. Nothing a visitor reads calls them cases 1 and 2 or names a way of driving.
+- **Fatigue.** One statement, "Worst-case fatigue life: 15 endurance events of 22 km each", and one map: the worst-case lap with half of the mean stress added to the amplitude, the harshest of three mean stress rules compared. Its lowest value is 16.8 events, rounded down. It is not the lowest life of every combination of inputs, so do not write that. Print no other life.
+- **Tour.** The Fatigue step has one map and lasts 5.6 s instead of 8.6; the tour is 125.7 s. All other steps are unchanged.
+- **Files.** Fields in `assets/model-tour/brake-v3-20270108/`, three maps in `assets/brake-v3-maps-20270108/`; the `-20270107` folders stay, unreferenced.
+- **Tests.** `approved-edits-20270108-one-fatigue.json` lists every changed field with the published value it replaces.
+
 ## The brake rotor is V3 everywhere; strength and fatigue in two cases · 2026-12-27
 
 Commit: this release. Parent `c10d3b05`, label `rotor-v3-20270107`. Owner's request; both studies are told as Case 1 (a normal lap driven like Mk.7) and Case 2 (driven like Mk.8, motor power limited to 65 kW). The page says nothing about which disc was cut; the Fabrication chapter tells the method.
 
 - **Disc.** V3 in the card, cover, line drawing, exhibit, tour and page pictures (`assets/home-20270107/`, `models/`, `assets/brake-iterations-20270107/`).
 - **Tour.** Twelve steps, about 129 s: Strength and Fatigue follow Temperature (`STRENGTH` in `project-model-tour-brakeSim-20261223.js`); fields in `assets/model-tour/brake-v3-20270107/`. The renderer's second field slot can now wipe between two fields; tours with one field there are unchanged. Temperature runs V3 in the owner's thermal model (`assets/model-tour/brake-heat-20270107/`).
-- **Numbers.** 1.09 lb and 9.13 lb·in² (22% and 21% under Mk.7); 94.2% of the time at 350–450°C; Case 1 lowest factor 2.95 at 2.0 kW and 2.07 at 2.75 kW; Case 2 1.19 at 4.9 kW. Always give both Case 1 powers. Fatigue is one figure for both cases, in the owner's words: minimum fatigue life 15 endurance events (the lowest life with any input tried, rounded down); print no other life. The life maps run on one log scale from 100 million events to 15. Calculated, not measured. The values at the pin contact corners depend on the mesh and are not published.
+- **Numbers.** 1.09 lb and 9.13 lb·in² (22% and 21% under Mk.7); 94.2% of the time at 350–450°C; Case 1 lowest factor 2.95 at 2.0 kW and 2.07 at 2.75 kW; Case 2 1.19 at 4.9 kW. Always give both Case 1 powers. Fatigue is one figure for both cases, in the owner's words: minimum fatigue life 15 endurance events (the lowest life with one input changed at a time in the worst-case lap, rounded down; two harsh inputs together give less, so it is not the lowest life of any input tried); print no other life. The life maps run on one log scale from 100 million events to 15. Calculated, not measured. The values at the pin contact corners depend on the mesh and are not published.
 - **Page.** `chapters[3].cases` (table) and `chapters[3].maps` (pairs) are drawn by `case-study.js`; four maps in `assets/brake-v3-maps-20270107/`. The design review's FEA, displacement, damage and life pictures left the gallery; the files stay. `detailParagraphs` unchanged and labelled as the design review version.
 - **Not changed.** The public resume PDF still says 23% and 2.455, and the studio's resume text follows it. `?story=classic` still draws the earlier disc.
 - **Tests.** `approved-edits-20270107-rotor-v3.json` lists every changed brake field with the published value it replaces.

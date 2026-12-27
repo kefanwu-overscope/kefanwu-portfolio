@@ -530,7 +530,7 @@ window.caseStudyData = {
     "title": "FSAE Racecar Brake.",
     "label": "Formula SAE / Thermal & structural design",
     "deck": "Reduce rotor mass while keeping the brakes in their working temperature range.",
-    "description": "A Mk.7-to-Mk.8 rotor redesign connects an endurance thermal model to lighter geometry, strength and fatigue life on a normal lap, and brake-system integration.",
+    "description": "A Mk.7-to-Mk.8 rotor redesign connects an endurance thermal model to lighter geometry, strength on a normal lap, worst-case fatigue life, and brake-system integration.",
     "engineering": {
       "goal": "Reduce rotor mass and rotational inertia while keeping the front rotor at 350–450°C for at least 80% of endurance after warm-up.",
       "constraints": [
@@ -559,14 +559,14 @@ window.caseStudyData = {
         ],
         [
           "Strength on a normal lap",
-          "FEA of braking heat and pad load on a settled lap, in two cases",
-          "Lowest factor of safety. Case 1, driven like Mk.7: 2.95 at 2.0 kW braking power, 2.07 at 2.75 kW. Case 2, driven like Mk.8 with motor power limited to 65 kW: 1.19 at 4.9 kW.",
+          "FEA of braking heat and pad load on a settled lap, based on test-day results and on the worst case",
+          "Lowest factor of safety. Based on test-day results: 2.95. Based on the worst case: 1.19 (perfect driving, 2,450 N of downforce at 65 mph, the design target).",
           "Calculated"
         ],
         [
-          "Fatigue life",
-          "Stress history of the same two laps, counted to the first crack",
-          "Minimum fatigue life in both cases: 15 endurance events of 22 km each. The target is more than three.",
+          "Worst-case fatigue life",
+          "Assuming perfect driving conditions and 2,450 N of downforce, counted to the first crack",
+          "15 endurance events of 22 km each. The target is more than three.",
           "Calculated"
         ]
       ],
@@ -650,9 +650,9 @@ window.caseStudyData = {
       {
         "id": "validation",
         "label": "Checks & next steps",
-        "title": "Strength and fatigue in two cases",
+        "title": "Strength and worst-case fatigue life",
         "paragraphs": [
-          "Case 1 is a normal lap driven like Mk.7. Case 2 is a normal lap driven like Mk.8, with motor power limited to 65 kW. Both take the braking heat and the pad load of a settled lap. Calculated, not measured.",
+          "One lap is based on test-day results, the other on the worst case, assuming perfect driving conditions and 2,450 N of downforce. That is the design target at 65 mph. Both take the braking heat and the pad load of a settled lap. Worst-case fatigue life: 15 endurance events of 22 km each. Calculated, not measured.",
           "Rotors are waterjet-cut, then surface-ground. Caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps."
         ],
         "detailParagraphs": [
@@ -662,20 +662,20 @@ window.caseStudyData = {
         ],
         "image": 3,
         "evidence": "Factor of safety",
-        "note": "Blue 6+ to red 1, the same scale for both cases. The ring marks the lowest factor, at a pocket corner in both.",
+        "note": "Blue 6+ to red 1, the same scale for both maps. The ring marks the lowest factor, at a pocket corner in both.",
         "maps": [
-          { "images": [3, 4], "evidence": "Factor of safety", "note": "Blue 6+ to red 1, the same scale for both cases. The ring marks the lowest factor, at a pocket corner in both." },
-          { "images": [5, 6], "evidence": "Fatigue life", "note": "Endurance events to the first crack, log scale: blue 100 million+ to red 15, the same for both cases. The ring marks the shortest life." }
+          { "images": [3, 4], "evidence": "Factor of safety", "note": "Blue 6+ to red 1, the same scale for both maps. The ring marks the lowest factor, at a pocket corner in both." },
+          { "images": [5], "evidence": "Worst-case fatigue life", "note": "Endurance events to the first crack, log scale: blue 100 million+ to red 15. The ring marks the shortest life." }
         ],
         "cases": {
-          "caption": "Strength and fatigue life of V3 on a normal lap, two cases side by side.",
-          "head": ["Normal lap", "Case 1, driven like Mk.7", "Case 2, driven like Mk.8"],
+          "caption": "Strength of V3 on a normal lap, based on test-day results and on the worst case, and its worst-case fatigue life.",
+          "head": ["Normal lap", "Based on test-day results", "Based on the worst case"],
           "rows": [
-            ["Mean braking power", "2.0 kW, the average logged on Mk.7; 2.75 kW at the logged energy per km", "4.9 kW, from the MATLAB lap model; motor power limited to 65 kW"],
-            ["Disc temperature", "197–279°C at 2.0 kW", "346–525°C"],
+            ["Condition", "Average braking from the test-day log", "Perfect driving conditions, 2,450 N of downforce at 65 mph, the design target"],
+            ["Disc temperature", "197–279°C", "346–525°C"],
             ["Peak tension", "88 MPa at 227°C", "199 MPa at 412°C"],
-            ["Lowest factor of safety", "2.95 at 2.0 kW; 2.07 at 2.75 kW", "1.19 at 4.9 kW"],
-            ["Minimum fatigue life", "15 endurance events of 22 km each", "15 endurance events of 22 km each"]
+            ["Lowest factor of safety", "2.95", "1.19"],
+            ["Worst-case fatigue life", "", "15 endurance events of 22 km each"]
           ]
         }
       }

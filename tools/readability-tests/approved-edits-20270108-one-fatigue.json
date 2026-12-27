@@ -1,0 +1,595 @@
+{
+  "status": "owner request 2026-12-27, after the V3 release: one worst-case fatigue life of 15 endurance events and one map of it; the strength results are based on test-day results and based on the worst case",
+  "edits": [
+    {
+      "path": [
+        "projectData",
+        "brakeSim",
+        "summary"
+      ],
+      "from": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The current version, V3, has 22% less mass and 21% less rotational inertia than Mk.7, with the front rotor predicted to spend 94.2% of the time after three warm-up laps at 350–450°C. Strength and fatigue life are calculated for a normal lap in two cases: driven like Mk.7 and driven like Mk.8. Rotors are waterjet-cut, then surface-ground; caliper rebuilding and rear-rotor cooling remain next steps.",
+      "value": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The current version, V3, has 22% less mass and 21% less rotational inertia than Mk.7, with the front rotor predicted to spend 94.2% of the time after three warm-up laps at 350–450°C. Strength on a normal lap is calculated from test-day results and for the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target. Worst-case fatigue life: 15 endurance events of 22 km each, calculated. Rotors are waterjet-cut, then surface-ground; caliper rebuilding and rear-rotor cooling remain next steps."
+    },
+    {
+      "path": [
+        "projectData",
+        "brakeSim",
+        "highlights",
+        4
+      ],
+      "from": "Carried braking heat and pad load into FEA and a fatigue study of a normal lap. Driven like Mk.7, the lowest factor of safety is 2.95 at 2.0 kW mean braking power and 2.07 at 2.75 kW; driven like Mk.8, with motor power limited to 65 kW, it is 1.19 at 4.9 kW.",
+      "value": "Carried braking heat and pad load into FEA and a fatigue study of a normal lap. Based on test-day results, the lowest factor of safety is 2.95; based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, it is 1.19."
+    },
+    {
+      "path": [
+        "projectData",
+        "brakeSim",
+        "details",
+        3,
+        "points",
+        1
+      ],
+      "from": "Strength is calculated for a settled normal lap, braking heat and pad load together, against the 276 MPa tensile strength of the iron, reduced for temperature. Case 1, driven like Mk.7: lowest factor of safety 2.95 at 2.0 kW braking power, 2.07 at 2.75 kW. Case 2, driven like Mk.8 with motor power limited to 65 kW: 1.19 at 4.9 kW.",
+      "value": "Strength is calculated for a settled normal lap, braking heat and pad load together, against the 276 MPa tensile strength of the iron, reduced for temperature. Based on test-day results: lowest factor of safety 2.95. Based on the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target: 1.19."
+    },
+    {
+      "path": [
+        "projectData",
+        "brakeSim",
+        "details",
+        3,
+        "points",
+        2
+      ],
+      "from": "The margin in Case 2 is small and depends on how hard the car brakes.",
+      "value": "The worst-case margin is small and depends on how hard the car brakes."
+    },
+    {
+      "path": [
+        "projectData",
+        "brakeSim",
+        "details",
+        3,
+        "points",
+        3
+      ],
+      "from": "The fatigue study counts the stress history of the same laps to the first crack. The minimum fatigue life in both cases is 15 endurance events of 22 km each, against a goal above three. Calculated, not measured.",
+      "value": "The fatigue study counts the stress history of the worst-case lap to the first crack. Worst-case fatigue life: 15 endurance events of 22 km each, against a goal above three. Calculated, not measured."
+    },
+    {
+      "path": [
+        "projectData",
+        "brakeSim",
+        "gallery"
+      ],
+      "from": [
+        {
+          "src": "assets/home-20270107/brake-rotor-1400.webp",
+          "alt": "V3 brake rotor seen at an angle: a wavy rim, 60 round holes in three sizes and six open pockets",
+          "caption": "V3 rotor design"
+        },
+        {
+          "src": "assets/brake-figures-20261005/energy-balance.png",
+          "alt": "Original energy-balance equation relating heat input, convection, radiation and conduction to temperature change",
+          "caption": "Rotor energy balance"
+        },
+        {
+          "src": "assets/brake-dr-20261005/slide32-image3.png",
+          "alt": "Full thermal figure embedded in the review, with front and rear rotor histories and final-lap comparison",
+          "caption": "Thermal prediction for the design review rotor · full figure"
+        },
+        {
+          "src": "assets/brake-v3-maps-20270107/strength-case-1.webp",
+          "alt": "Factor of safety on the front of the V3 rotor, Case 1: mostly blue, 6 or more; lowest 2.95 at a pocket corner",
+          "caption": "Case 1, driven like Mk.7: factor of safety, lowest 2.95 at 2.0 kW"
+        },
+        {
+          "src": "assets/brake-v3-maps-20270107/strength-case-2.webp",
+          "alt": "Factor of safety on the front of the V3 rotor, Case 2, same scale: green to red round the pockets; lowest 1.19 at a pocket corner",
+          "caption": "Case 2, driven like Mk.8: factor of safety, lowest 1.19 at 4.9 kW"
+        },
+        {
+          "src": "assets/brake-v3-maps-20270107/life-case-1.webp",
+          "alt": "Fatigue life on the front of the V3 rotor, Case 1: mostly blue, 100 million endurance events or more; shortest at the edge of a small hole",
+          "caption": "Case 1, driven like Mk.7: minimum fatigue life 15 endurance events"
+        },
+        {
+          "src": "assets/brake-v3-maps-20270107/life-case-2.webp",
+          "alt": "Fatigue life on the front of the V3 rotor, Case 2, same scale: green to orange round the pockets; shortest at a pocket corner",
+          "caption": "Case 2, driven like Mk.8: minimum fatigue life 15 endurance events"
+        },
+        {
+          "src": "assets/brake-dr-20261005/slide32-image2.png",
+          "alt": "Mk.7 baseline rotor with a circular perimeter and earlier perforation pattern",
+          "caption": "Mk.7 baseline geometry"
+        },
+        {
+          "src": "assets/brake-dr-20261005/slide31-image1.png",
+          "alt": "Published MIT rotor cooling curves and exponential fits reproduced in the design review",
+          "caption": "MIT cooling-curve reference"
+        }
+      ],
+      "value": [
+        {
+          "src": "assets/home-20270107/brake-rotor-1400.webp",
+          "alt": "V3 brake rotor seen at an angle: a wavy rim, 60 round holes in three sizes and six open pockets",
+          "caption": "V3 rotor design"
+        },
+        {
+          "src": "assets/brake-figures-20261005/energy-balance.png",
+          "alt": "Original energy-balance equation relating heat input, convection, radiation and conduction to temperature change",
+          "caption": "Rotor energy balance"
+        },
+        {
+          "src": "assets/brake-dr-20261005/slide32-image3.png",
+          "alt": "Full thermal figure embedded in the review, with front and rear rotor histories and final-lap comparison",
+          "caption": "Thermal prediction for the design review rotor · full figure"
+        },
+        {
+          "src": "assets/brake-v3-maps-20270108/strength-test-day.webp",
+          "alt": "Factor of safety on the front of the V3 rotor, based on test-day results: mostly blue, 6 or more; lowest 2.95 at a pocket corner",
+          "caption": "Based on test-day results: factor of safety, lowest 2.95"
+        },
+        {
+          "src": "assets/brake-v3-maps-20270108/strength-worst-case.webp",
+          "alt": "Factor of safety on the front of the V3 rotor, based on the worst case, same scale: green to red round the pockets; lowest 1.19 at a pocket corner",
+          "caption": "Based on the worst case (perfect driving, 2,450 N of downforce): factor of safety, lowest 1.19"
+        },
+        {
+          "src": "assets/brake-v3-maps-20270108/life-worst-case.webp",
+          "alt": "Worst-case fatigue life on the front of the V3 rotor, log scale: green to red round the pockets, mostly blue outside them; shortest at a pocket corner",
+          "caption": "Worst-case fatigue life: 15 endurance events of 22 km each (perfect driving, 2,450 N of downforce)"
+        },
+        {
+          "src": "assets/brake-dr-20261005/slide32-image2.png",
+          "alt": "Mk.7 baseline rotor with a circular perimeter and earlier perforation pattern",
+          "caption": "Mk.7 baseline geometry"
+        },
+        {
+          "src": "assets/brake-dr-20261005/slide31-image1.png",
+          "alt": "Published MIT rotor cooling curves and exponential fits reproduced in the design review",
+          "caption": "MIT cooling-curve reference"
+        }
+      ]
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "description"
+      ],
+      "from": "A Mk.7-to-Mk.8 rotor redesign connects an endurance thermal model to lighter geometry, strength and fatigue life on a normal lap, and brake-system integration.",
+      "value": "A Mk.7-to-Mk.8 rotor redesign connects an endurance thermal model to lighter geometry, strength on a normal lap, worst-case fatigue life, and brake-system integration."
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "engineering",
+        "checks",
+        3,
+        1
+      ],
+      "from": "FEA of braking heat and pad load on a settled lap, in two cases",
+      "value": "FEA of braking heat and pad load on a settled lap, based on test-day results and on the worst case"
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "engineering",
+        "checks",
+        3,
+        2
+      ],
+      "from": "Lowest factor of safety. Case 1, driven like Mk.7: 2.95 at 2.0 kW braking power, 2.07 at 2.75 kW. Case 2, driven like Mk.8 with motor power limited to 65 kW: 1.19 at 4.9 kW.",
+      "value": "Lowest factor of safety. Based on test-day results: 2.95. Based on the worst case: 1.19 (perfect driving, 2,450 N of downforce at 65 mph, the design target)."
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "engineering",
+        "checks",
+        4,
+        0
+      ],
+      "from": "Fatigue life",
+      "value": "Worst-case fatigue life"
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "engineering",
+        "checks",
+        4,
+        1
+      ],
+      "from": "Stress history of the same two laps, counted to the first crack",
+      "value": "Assuming perfect driving conditions and 2,450 N of downforce, counted to the first crack"
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "engineering",
+        "checks",
+        4,
+        2
+      ],
+      "from": "Minimum fatigue life in both cases: 15 endurance events of 22 km each. The target is more than three.",
+      "value": "15 endurance events of 22 km each. The target is more than three."
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "chapters",
+        3,
+        "note"
+      ],
+      "from": "Blue 6+ to red 1, the same scale for both cases. The ring marks the lowest factor, at a pocket corner in both.",
+      "value": "Blue 6+ to red 1, the same scale for both maps. The ring marks the lowest factor, at a pocket corner in both."
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "chapters",
+        3,
+        "maps"
+      ],
+      "from": [
+        {
+          "images": [
+            3,
+            4
+          ],
+          "evidence": "Factor of safety",
+          "note": "Blue 6+ to red 1, the same scale for both cases. The ring marks the lowest factor, at a pocket corner in both."
+        },
+        {
+          "images": [
+            5,
+            6
+          ],
+          "evidence": "Fatigue life",
+          "note": "Endurance events to the first crack, log scale: blue 100 million+ to red 15, the same for both cases. The ring marks the shortest life."
+        }
+      ],
+      "value": [
+        {
+          "images": [
+            3,
+            4
+          ],
+          "evidence": "Factor of safety",
+          "note": "Blue 6+ to red 1, the same scale for both maps. The ring marks the lowest factor, at a pocket corner in both."
+        },
+        {
+          "images": [
+            5
+          ],
+          "evidence": "Worst-case fatigue life",
+          "note": "Endurance events to the first crack, log scale: blue 100 million+ to red 15. The ring marks the shortest life."
+        }
+      ]
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "chapters",
+        3,
+        "cases"
+      ],
+      "from": {
+        "caption": "Strength and fatigue life of V3 on a normal lap, two cases side by side.",
+        "head": [
+          "Normal lap",
+          "Case 1, driven like Mk.7",
+          "Case 2, driven like Mk.8"
+        ],
+        "rows": [
+          [
+            "Mean braking power",
+            "2.0 kW, the average logged on Mk.7; 2.75 kW at the logged energy per km",
+            "4.9 kW, from the MATLAB lap model; motor power limited to 65 kW"
+          ],
+          [
+            "Disc temperature",
+            "197–279°C at 2.0 kW",
+            "346–525°C"
+          ],
+          [
+            "Peak tension",
+            "88 MPa at 227°C",
+            "199 MPa at 412°C"
+          ],
+          [
+            "Lowest factor of safety",
+            "2.95 at 2.0 kW; 2.07 at 2.75 kW",
+            "1.19 at 4.9 kW"
+          ],
+          [
+            "Minimum fatigue life",
+            "15 endurance events of 22 km each",
+            "15 endurance events of 22 km each"
+          ]
+        ]
+      },
+      "value": {
+        "caption": "Strength of V3 on a normal lap, based on test-day results and on the worst case, and its worst-case fatigue life.",
+        "head": [
+          "Normal lap",
+          "Based on test-day results",
+          "Based on the worst case"
+        ],
+        "rows": [
+          [
+            "Condition",
+            "Average braking from the test-day log",
+            "Perfect driving conditions, 2,450 N of downforce at 65 mph, the design target"
+          ],
+          [
+            "Disc temperature",
+            "197–279°C",
+            "346–525°C"
+          ],
+          [
+            "Peak tension",
+            "88 MPa at 227°C",
+            "199 MPa at 412°C"
+          ],
+          [
+            "Lowest factor of safety",
+            "2.95",
+            "1.19"
+          ],
+          [
+            "Worst-case fatigue life",
+            "",
+            "15 endurance events of 22 km each"
+          ]
+        ]
+      }
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "media"
+      ],
+      "from": {
+        "assets/home-20270107/brake-rotor-1400.webp": {
+          "kind": "cad",
+          "width": 1400,
+          "height": 1050
+        },
+        "assets/brake-figures-20261005/energy-balance.png": {
+          "kind": "diagram",
+          "width": 1003,
+          "height": 133
+        },
+        "assets/brake-dr-20261005/slide32-image3.png": {
+          "kind": "plot",
+          "width": 1600,
+          "height": 762
+        },
+        "assets/brake-v3-maps-20270107/strength-case-1.webp": {
+          "kind": "plot",
+          "width": 1200,
+          "height": 1320
+        },
+        "assets/brake-v3-maps-20270107/strength-case-2.webp": {
+          "kind": "plot",
+          "width": 1200,
+          "height": 1320
+        },
+        "assets/brake-v3-maps-20270107/life-case-1.webp": {
+          "kind": "plot",
+          "width": 1200,
+          "height": 1320
+        },
+        "assets/brake-v3-maps-20270107/life-case-2.webp": {
+          "kind": "plot",
+          "width": 1200,
+          "height": 1320
+        },
+        "assets/brake-dr-20261005/slide32-image2.png": {
+          "kind": "cad",
+          "width": 527,
+          "height": 506
+        },
+        "assets/brake-dr-20261005/slide31-image1.png": {
+          "kind": "plot",
+          "width": 952,
+          "height": 671
+        }
+      },
+      "value": {
+        "assets/home-20270107/brake-rotor-1400.webp": {
+          "kind": "cad",
+          "width": 1400,
+          "height": 1050
+        },
+        "assets/brake-figures-20261005/energy-balance.png": {
+          "kind": "diagram",
+          "width": 1003,
+          "height": 133
+        },
+        "assets/brake-dr-20261005/slide32-image3.png": {
+          "kind": "plot",
+          "width": 1600,
+          "height": 762
+        },
+        "assets/brake-v3-maps-20270108/strength-test-day.webp": {
+          "kind": "plot",
+          "width": 1200,
+          "height": 1320
+        },
+        "assets/brake-v3-maps-20270108/strength-worst-case.webp": {
+          "kind": "plot",
+          "width": 1200,
+          "height": 1320
+        },
+        "assets/brake-v3-maps-20270108/life-worst-case.webp": {
+          "kind": "plot",
+          "width": 1200,
+          "height": 1320
+        },
+        "assets/brake-dr-20261005/slide32-image2.png": {
+          "kind": "cad",
+          "width": 527,
+          "height": 506
+        },
+        "assets/brake-dr-20261005/slide31-image1.png": {
+          "kind": "plot",
+          "width": 952,
+          "height": 671
+        }
+      }
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "sections",
+        4,
+        "title"
+      ],
+      "from": "Strength and fatigue, two cases",
+      "value": "Strength and worst-case fatigue life"
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "sections",
+        4,
+        "items",
+        0,
+        "id"
+      ],
+      "from": "brakeSim-two-cases",
+      "value": "brakeSim-normal-laps"
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "sections",
+        4,
+        "items",
+        0,
+        "label"
+      ],
+      "from": "Two cases",
+      "value": "Normal lap"
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "sections",
+        4,
+        "items",
+        0,
+        "value"
+      ],
+      "from": "Case 1 is a normal lap driven like Mk.7, Case 2 a normal lap driven like Mk.8 with motor power limited to 65 kW. Each is a settled lap with its braking heat and pad load together.",
+      "value": "Strength is based on test-day results and on the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target. Each is a settled lap with its braking heat and pad load together."
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "sections",
+        4,
+        "items",
+        1,
+        "value"
+      ],
+      "from": "Case 1: 2.0 kW is the average logged on Mk.7, and 2.75 kW is what this lap needs at the logged energy per km. Case 2: 4.9 kW from the MATLAB lap model, inside the 4 to 6 kW range estimated from Mk.7 data. The 65 kW limit does not change this lap: it needs at most 51 kW at the wheels.",
+      "value": "Test-day results: 2.0 kW is the average logged on the Mk.7 car, and 2.75 kW is what this lap needs at the logged energy per km. Worst case: 4.9 kW from the MATLAB lap model, driven at the grip limit with 2,450 N of downforce at 65 mph and motor power limited to 65 kW, inside the 4 to 6 kW range estimated from Mk.7 data. The 65 kW limit does not change this lap: it needs at most 51 kW at the wheels."
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "sections",
+        4,
+        "items",
+        3,
+        "value"
+      ],
+      "from": "Case 1: 2.95 at 2.0 kW and 2.07 at 2.75 kW. Case 2: 1.19 at 4.9 kW, with little margin if the car brakes harder.",
+      "value": "Based on test-day results: 2.95 at 2.0 kW and 2.07 at 2.75 kW. Based on the worst case: 1.19 at 4.9 kW. This margin is small and depends on how hard the car brakes."
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "sections",
+        4,
+        "items",
+        4,
+        "value"
+      ],
+      "from": "Stress history of the settled lap: heat stress at the start and end of nine braking zones plus the pad load of each wheel turn, by rainflow count, 22 laps and one warm-up and cool-down for each endurance event. Mean stress by the Smith-Watson-Topper rule. Test data for a 228 MPa grey iron from the University of Waterloo fatigue database, scaled to Class 40 and to temperature. Life is read two standard deviations below the mean line and halved.",
+      "value": "Stress history of the settled worst-case lap: heat stress at the start and end of nine braking zones plus the pad load of each wheel turn, by rainflow count, 22 laps and one warm-up and cool-down for each endurance event. Half of the mean stress is added to the amplitude, the harshest of three mean stress rules compared. Test data for a 228 MPa grey iron from the University of Waterloo fatigue database, scaled to Class 40 and to temperature. Life is read two standard deviations below the mean line."
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "sections",
+        4,
+        "items",
+        5,
+        "label"
+      ],
+      "from": "Fatigue life to the first crack",
+      "value": "Worst-case fatigue life"
+    },
+    {
+      "path": [
+        "caseStudySupplements",
+        "brakeSim",
+        "sections",
+        4,
+        "items",
+        5,
+        "value"
+      ],
+      "from": "Minimum fatigue life in both cases: 15 endurance events of 22 km each. It is the lowest life found with any input tried, rounded down. The first crack is expected at the edge of a 7.2 mm hole in Case 1 and at a pocket corner in Case 2.",
+      "value": "15 endurance events of 22 km each, counted to the first crack and rounded down. The first crack is expected at a pocket corner."
+    }
+  ],
+  "reading": [
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "chapters",
+        3,
+        "title"
+      ],
+      "from": "Strength and fatigue in two cases",
+      "value": "Strength and worst-case fatigue life"
+    },
+    {
+      "path": [
+        "caseStudyData",
+        "brakeSim",
+        "chapters",
+        3,
+        "paragraphs",
+        0
+      ],
+      "from": "Case 1 is a normal lap driven like Mk.7. Case 2 is a normal lap driven like Mk.8, with motor power limited to 65 kW. Both take the braking heat and the pad load of a settled lap. Calculated, not measured.",
+      "value": "One lap is based on test-day results, the other on the worst case, assuming perfect driving conditions and 2,450 N of downforce. That is the design target at 65 mph. Both take the braking heat and the pad load of a settled lap. Worst-case fatigue life: 15 endurance events of 22 km each. Calculated, not measured."
+    }
+  ]
+}

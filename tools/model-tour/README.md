@@ -2198,12 +2198,14 @@ about heat, with their scale and their live curve, are `project-model-tour-brake
 | Grinding | the grinder whole on its floor, the disc laid on its magnetic table; then wheel, table and disc; the disc lifted off | the same, second line |
 | Status | the brake goes together, turns, is braked, and stands as on the cover | `summary[2][0]`; what is still ahead, from chapter 4's second paragraph |
 
-**Strength and fatigue (V3, 2026-12-27).** Two steps after Temperature, in `STRENGTH`: factor of safety, then fatigue life, each for Case 1 (a normal lap
-driven like Mk.7) and Case 2 (driven like Mk.8, motor power limited to 65 kW). One still disc, seen from outboard as the wheel would show it; Case 1 comes on
-from the left and Case 2 wipes over it on the same scale (6 or more to 1; 100 million events or more to 15, logarithmic). Each beat has its own field file,
-`field` and `screwField`; the format's slots `displacement` and `vonMises` hold Case 1 and Case 2. The files are the analysis' values at its own nodes on
-the front face (`assets/model-tour/brake-v3-20270107/`, made by `tools/brake-v3-20270107/fields.mjs`; the page's pictures by `maps.cjs` there). Every
-result carries both braking powers of Case 1. The tour also runs without the two steps (room test).
+**Strength and fatigue (V3, 2026-12-27).** Two steps after Temperature, in `STRENGTH`. Strength: the factor of safety of a normal lap, based on test-day
+results and based on the worst case (perfect driving conditions, 2,450 N of downforce at 65 mph, the design target). The powers are in the engineering record. One still
+disc, seen from outboard as the wheel would show it; the first map comes on from the left and the second wipes over it on the same scale (6 or more to 1).
+Fatigue: one map, the worst-case fatigue life, 100 million events or more to 15 on a logarithmic scale; the printed 15 is the map's lowest value, 16.8,
+rounded down. Each beat has its own field file, `field` and `screwField`; the strength file's slots `displacement` and `vonMises` hold the test-day result
+and the worst case, the life file has `vonMises` only. The files are the analysis' values at its own nodes on the front face
+(`assets/model-tour/brake-v3-20270108/`, made by `tools/brake-v3-20270107/fields.mjs`; the page's pictures by `maps.cjs` there). The tour also runs without
+the two steps (room test).
 
 **What is recorded.**
 - *From the design review's CAD:* the disc: outline, 72 holes, six seats, 4.75 mm (0.187 in, which is also the owner's word). The five

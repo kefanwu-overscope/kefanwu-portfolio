@@ -83,7 +83,7 @@ test("plots beside their text, plots that slide, and the resume bar", { skip: ch
       const touch = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] });
       const swipe = async (x, y, dx = 0, dy = 0) => { await touch("touchStart", x, y); for (let i = 1; i <= 12; i++) { await page.waitForTimeout(20); if (dx || dy) await touch("touchMove", x + dx * i / 12, y + dy * i / 12); } await touch("touchEnd"); await page.waitForTimeout(900); };
       await page.locator("#validation .chapter-figure img").first().tap();
-      assert.match(await page.locator("#lightbox-original").getAttribute("href"), /strength-case-1/);
+      assert.match(await page.locator("#lightbox-original").getAttribute("href"), /strength-test-day/);
       await page.locator("#lightbox-close").tap();
       {
         const id = "hardware";
@@ -134,7 +134,7 @@ test("plots beside their text, plots that slide, and the resume bar", { skip: ch
           return { left: i.left, right: i.right, width: i.width, height: i.height, edge: (innerWidth - i.left) / i.width, slides: ['auto', 'scroll'].includes(getComputedStyle(s).overflowX) && s.scrollWidth > s.clientWidth + 1, region: s.getAttribute("role") === "region" && s.tabIndex === 0 && !!s.getAttribute("aria-label"), level: Math.abs(plus.top + plus.height / 2 - label.top - 10) }; }));
         const at = `${width}: ${JSON.stringify([plot, ...maps])}`;
         assert.ok(plot.slides && plot.region && plot.width >= 650 && (plot.edge < graphs.gap[0] - 0.01 || plot.edge > graphs.gap[1] + 0.02), at);
-        assert.equal(maps.length, 4); for (const map of maps) assert.ok(!map.slides && !map.region && map.left >= 20 && map.right <= width - 20 + 0.1 && map.width >= width - 41, at);
+        assert.equal(maps.length, 3); for (const map of maps) assert.ok(!map.slides && !map.region && map.left >= 20 && map.right <= width - 20 + 0.1 && map.width >= width - 41, at);
         assert.ok(plot.level < 2, at);
       }
       await ctx.close();

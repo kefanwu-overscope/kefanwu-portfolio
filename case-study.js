@@ -347,11 +347,11 @@
     if (!['plot', 'document'].includes(view.kind)) return '';
     return ` chapter-wide${ratio <= 1.5 ? ' chapter-beside' : ratio > 1.9 ? ' chapter-slide' : ''}`;
   }
-  // Two cases side by side (the brake rotor's strength and fatigue): their numbers in one table, then each result's two maps as a pair.
+  // Two results side by side (the brake rotor's strength, based on test-day results and on the worst case) and its worst-case fatigue life: their numbers in one table (an empty cell says nothing), then each result's maps.
   function casesTable({ caption, head, rows }) {
     return `<table class="cases-table" role="table"><caption class="sr-only">${escape(caption)}</caption>
       <thead role="rowgroup"><tr role="row">${head.map((text) => `<th scope="col" role="columnheader">${escape(text)}</th>`).join('')}</tr></thead>
-      <tbody role="rowgroup">${rows.map(([name, ...cells]) => `<tr role="row"><th scope="row" role="rowheader">${escape(name)}</th>${cells.map((text, k) => `<td role="cell"><span class="cases-name" aria-hidden="true">${escape(head[k + 1])}</span>${escape(text)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      <tbody role="rowgroup">${rows.map(([name, ...cells]) => `<tr role="row"><th scope="row" role="rowheader">${escape(name)}</th>${cells.map((text, k) => !text ? '<td role="cell"></td>' : `<td role="cell"><span class="cases-name" aria-hidden="true">${escape(head[k + 1])}</span>${escape(text)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
   function chapterFigures(chapter) {
     if (chapter.image === null) return '';

@@ -128,6 +128,7 @@ test('Words of the tour that do not part at their hyphen: each stands in a capti
 
 test('It keeps silent about what is not settled: the design review\'s strength numbers, pins and thicknesses, makers and other people\'s analyses', () => {
   const said = [...stageStrings(TOUR).map(({ text }) => text), ...TOUR.beats.map(({ eyebrow }) => eyebrow), ...TOUR.beats.flatMap(({ overlays = [] }) => overlays.map(({ say }) => say?.text || ''))].join(' | ');
+  assert(!/case [12]\b|driven like|both cases|two cases|\blaps? of life/i.test(said), 'the results are named by what they are based on (owner, 2026-12-27)');
   assert(!/107,000|7,700|about 150|100,000|2\.455|0\.52|5\.56|53\.95|90\.75|von mises|deformation|equivalent life|82\.8/i.test(said), 'none of the design review\'s strength results, no lap time beside the logged power');
   assert(!/not (yet )?(been )?(cut|made|tested|fitted)|was (cut|surface-ground|fitted|tested)/i.test(said), 'the method, and nothing about which disc was cut (owner, 2026-12-27)');
   assert(!/\b(three|four|five|six|\d+)[- ](brake )?pins?\b|\bpins?\b/i.test(said), 'nothing about pins');
@@ -174,24 +175,25 @@ test('The versions beat changes one number, the mass, by the page\'s own list, a
   assert(PARTS.rotor.every((name) => without.includes(name)));
 });
 
-test('Strength and fatigue: two cases on one still disc, the analysis\' own values, one scale; both cases of each result whole; the tour runs without them too', () => {
+test('Strength and fatigue: the test-day result and the worst case on one still disc and one scale, then one worst-case life map; the analysis\' own values; the tour runs without them too', () => {
   const [fea, life] = MODULE.STRENGTH; assert.deepEqual([fea.id, life.id], ['strength', 'fatigue']);
   const without = buildTimeline(tourWith(null)), old = DESIGN.filter((id) => !['strength', 'fatigue'].includes(id));
   assert.deepEqual(without.beats.map(({ id }) => id), [...old, ...FABRICATION]); assert.deepEqual(tourConflicts(without), []); assert.equal(TOUR.chapters[1].from, DESIGN.length);
-  const told = JSON.parse(read('assets/model-tour/brake-v3-20270107/provenance.json'));
-  for (const [beat, key, slot, lows] of [[fea, 'field', 'strength', [2.95, 1.19]], [life, 'screwField', 'life', [107000, 150]]]) {
-    if (slot === 'life') assert.deepEqual([beat.overlays.at(-1).values.map(([, value]) => value.text), beat.overlays[0].ticks.map(({ text }) => text)], [['15', '15'], ['100 million+', '15']]);
+  const told = JSON.parse(read('assets/model-tour/brake-v3-20270108/provenance.json'));
+  for (const [beat, key, slot, lows] of [[fea, 'field', 'strength', [2.95, 1.19]], [life, 'screwField', 'life', [16.8]]]) {
+    if (slot === 'life') assert.deepEqual([beat.overlays.at(-1).values.map(([, value]) => value.text), beat.overlays[0].ticks.map(({ text }) => text)], [['15'], ['100 million+', '15']]);
     const own = beatOf(beat.id), spec = TOUR[key], file = readFileSync(new URL(`../../${spec.url}`, import.meta.url)), raw = gunzipSync(file), length = raw.readUInt32LE(4), head = JSON.parse(raw.subarray(8, 8 + length)), n = head.vertexCount;
     assert.equal(told.files[`${slot}.bin.gz`].sha256, createHash('sha256').update(file).digest('hex')); assert.equal(raw.subarray(0, 4).toString(), 'FEA1');
-    const start = 8 + length + 6 * n + 4 * Math.ceil(3 * n / 4), at = (k, i) => raw.readUInt16LE(start + 2 * (k * n + i)) / 65535, [A, B] = head.fields;
-    // the reddest place of each case is the number under the disc
-    [A, B].forEach(({ safe, low }, k) => { const worst = safe - (safe - low) * Math.max(...Array.from({ length: n }, (unused, i) => at(k, i))), value = slot === 'life' ? 10 ** worst : worst; assert(Math.abs(value / lows[k] - 1) < 0.04, `${slot} ${k + 1}: ${value}`); });
-    assert.deepEqual([A.safe, A.low], [B.safe, B.low]);
+    const start = 8 + length + 6 * n + 4 * Math.ceil(3 * n / 4), at = (k, i) => raw.readUInt16LE(start + 2 * (k * n + i)) / 65535, slots = head.fields;
+    // the reddest place of each map is (the life rounded down to 15) the number under the disc
+    assert.equal(slots.length, lows.length); assert.deepEqual([...spec.fields], slots.map(({ name }) => name));
+    slots.forEach(({ safe, low }, k) => { const worst = safe - (safe - low) * Math.max(...Array.from({ length: n }, (unused, i) => at(k, i))), value = slot === 'life' ? 10 ** worst : worst; assert(Math.abs(value / lows[k] - 1) < 0.04, `${slot} ${k + 1}: ${value}`); });
+    for (const { safe, low } of slots) assert.deepEqual([safe, low], [slots[0].safe, slots[0].low]);
     // every node on the outboard face, inside the rim and outside the hub's opening
     const { offset, scale } = head.position; for (let i = 0; i < n; i += 7) { const [x, y, z] = [0, 1, 2].map((c) => offset[c] + raw.readUInt16LE(8 + length + 2 * (3 * i + c)) * scale[c]), r = Math.hypot(y, z - MID[2]) / MM; assert(Math.abs(x / MM - ROTOR.thickness / 2) < 1e-3 && r > 40 && r < ROTOR.outside + 0.1, `node ${i}: ${r}`); }
     const reading = beat.overlays.find(({ kind }) => kind === 'reading'), legends = beat.overlays.filter(({ kind }) => kind === 'legend');
-    assert.equal(legends.length, 2); assert.deepEqual(legends[0].ticks, legends[1].ticks);
-    assert(reading.values[1][0] > beat[key].stress[0] && reading.values[1][0] < beat[key].stress[1], 'the number changes while the second case comes on');
+    assert.equal(legends.length, lows.length); assert.deepEqual(legends[0].ticks, legends.at(-1).ticks); assert.equal(reading.values.length, lows.length);
+    if (lows.length > 1) assert(reading.values[1][0] > beat[key].stress[0] && reading.values[1][0] < beat[key].stress[1], 'the number changes while the second map comes on');
     for (const t of [0, 0.2, 0.5, 0.9]) for (const name of ['disc', 'caliper', 'mount']) assert.equal(channelsAt(own.start + t * (own.end - own.start) + 0.001)[name], 1, name);
   }
 });

@@ -419,13 +419,13 @@ const projectData = {
     "kicker": "Formula SAE / Brake design / Thermal & structural analysis",
     "title": "FSAE Racecar Brake",
     "image": "assets/editorial/brake-dr-20261005/brakeSim-wide-1800.webp?v=8aba11208295",
-    "summary": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The current version, V3, has 22% less mass and 21% less rotational inertia than Mk.7, with the front rotor predicted to spend 94.2% of the time after three warm-up laps at 350–450°C. Strength and fatigue life are calculated for a normal lap in two cases: driven like Mk.7 and driven like Mk.8. Rotors are waterjet-cut, then surface-ground; caliper rebuilding and rear-rotor cooling remain next steps.",
+    "summary": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The current version, V3, has 22% less mass and 21% less rotational inertia than Mk.7, with the front rotor predicted to spend 94.2% of the time after three warm-up laps at 350–450°C. Strength on a normal lap is calculated from test-day results and for the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target. Worst-case fatigue life: 15 endurance events of 22 km each, calculated. Rotors are waterjet-cut, then surface-ground; caliper rebuilding and rear-rotor cooling remain next steps.",
     "highlights": [
       "Reduced the design mass from 1.39 to 1.09 lb and rotational inertia from 11.55 to 9.13 lb·in²: 22% and 21% below Mk.7, respectively.",
       "Predicted 94.2% front-rotor time at 350–450°C after three warm-up laps, exceeding the 80% design target in the simulation.",
       "Connected braking-energy input to speed-dependent convection, radiation and finite conduction paths in a lumped thermal model of the endurance cycle.",
       "Compared cooling behavior with a published FSAE brake study to check radiation and conduction; convection remained outside that validation.",
-      "Carried braking heat and pad load into FEA and a fatigue study of a normal lap. Driven like Mk.7, the lowest factor of safety is 2.95 at 2.0 kW mean braking power and 2.07 at 2.75 kW; driven like Mk.8, with motor power limited to 65 kW, it is 1.19 at 4.9 kW."
+      "Carried braking heat and pad load into FEA and a fatigue study of a normal lap. Based on test-day results, the lowest factor of safety is 2.95; based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, it is 1.19."
     ],
     "tools": [
       "MATLAB",
@@ -464,9 +464,9 @@ const projectData = {
         "title": "Verification and limits",
         "points": [
           "The review compares cooling curves with Luis Alberto Mora’s 2018 MIT FSAE braking-system study. It uses matching component and material context to check radiation and conduction, with convection explicitly excluded from that validation.",
-          "Strength is calculated for a settled normal lap, braking heat and pad load together, against the 276 MPa tensile strength of the iron, reduced for temperature. Case 1, driven like Mk.7: lowest factor of safety 2.95 at 2.0 kW braking power, 2.07 at 2.75 kW. Case 2, driven like Mk.8 with motor power limited to 65 kW: 1.19 at 4.9 kW.",
-          "The margin in Case 2 is small and depends on how hard the car brakes.",
-          "The fatigue study counts the stress history of the same laps to the first crack. The minimum fatigue life in both cases is 15 endurance events of 22 km each, against a goal above three. Calculated, not measured."
+          "Strength is calculated for a settled normal lap, braking heat and pad load together, against the 276 MPa tensile strength of the iron, reduced for temperature. Based on test-day results: lowest factor of safety 2.95. Based on the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target: 1.19.",
+          "The worst-case margin is small and depends on how hard the car brakes.",
+          "The fatigue study counts the stress history of the worst-case lap to the first crack. Worst-case fatigue life: 15 endurance events of 22 km each, against a goal above three. Calculated, not measured."
         ]
       },
       {
@@ -495,24 +495,19 @@ const projectData = {
         "caption": "Thermal prediction for the design review rotor · full figure"
       },
       {
-        "src": "assets/brake-v3-maps-20270107/strength-case-1.webp",
-        "alt": "Factor of safety on the front of the V3 rotor, Case 1: mostly blue, 6 or more; lowest 2.95 at a pocket corner",
-        "caption": "Case 1, driven like Mk.7: factor of safety, lowest 2.95 at 2.0 kW"
+        "src": "assets/brake-v3-maps-20270108/strength-test-day.webp",
+        "alt": "Factor of safety on the front of the V3 rotor, based on test-day results: mostly blue, 6 or more; lowest 2.95 at a pocket corner",
+        "caption": "Based on test-day results: factor of safety, lowest 2.95"
       },
       {
-        "src": "assets/brake-v3-maps-20270107/strength-case-2.webp",
-        "alt": "Factor of safety on the front of the V3 rotor, Case 2, same scale: green to red round the pockets; lowest 1.19 at a pocket corner",
-        "caption": "Case 2, driven like Mk.8: factor of safety, lowest 1.19 at 4.9 kW"
+        "src": "assets/brake-v3-maps-20270108/strength-worst-case.webp",
+        "alt": "Factor of safety on the front of the V3 rotor, based on the worst case, same scale: green to red round the pockets; lowest 1.19 at a pocket corner",
+        "caption": "Based on the worst case (perfect driving, 2,450 N of downforce): factor of safety, lowest 1.19"
       },
       {
-        "src": "assets/brake-v3-maps-20270107/life-case-1.webp",
-        "alt": "Fatigue life on the front of the V3 rotor, Case 1: mostly blue, 100 million endurance events or more; shortest at the edge of a small hole",
-        "caption": "Case 1, driven like Mk.7: minimum fatigue life 15 endurance events"
-      },
-      {
-        "src": "assets/brake-v3-maps-20270107/life-case-2.webp",
-        "alt": "Fatigue life on the front of the V3 rotor, Case 2, same scale: green to orange round the pockets; shortest at a pocket corner",
-        "caption": "Case 2, driven like Mk.8: minimum fatigue life 15 endurance events"
+        "src": "assets/brake-v3-maps-20270108/life-worst-case.webp",
+        "alt": "Worst-case fatigue life on the front of the V3 rotor, log scale: green to red round the pockets, mostly blue outside them; shortest at a pocket corner",
+        "caption": "Worst-case fatigue life: 15 endurance events of 22 km each (perfect driving, 2,450 N of downforce)"
       },
       {
         "src": "assets/brake-dr-20261005/slide32-image2.png",

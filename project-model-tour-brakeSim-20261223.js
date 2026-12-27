@@ -6,7 +6,8 @@
 // rotor's versions and the shop's machines (tour.assets). Words on stage are the page's own, each with the field it is read from.
 // What is recorded, what is read from photographs and what is schematic: tools/model-tour/README.md, "The brake rotor's tour".
 //
-// The strength and the fatigue beat (rotor-v3-20270107) stand after the thermal result (STRENGTH): V3 on a normal lap in two cases. The beats on
+// The strength and the fatigue beat (rotor-v3-20270108) stand after the thermal result (STRENGTH): V3 on a normal lap, based on test-day results and on
+// the worst case, then its worst-case fatigue life. The beats on
 // either side start and end so that the tour runs the same with them and without them (tools/room-tests/model-tour-brakeSim.test.mjs).
 import { rotorVersions } from './project-model-tour-brake-rotor-20261223.js';
 import { toolkit } from './project-model-tour-toolkit-20261223.js';
@@ -271,46 +272,49 @@ const MASS = {
 // (project-model-tour-brake-heat-20261223.js).
 const { heatIn: MODEL, live: THERMAL } = heatBeats({ text, at, mm, view, light, channels, pageLight: PAGE_LIGHT, join: JOIN, faceOn: FACE_ON, massEnd: MASS_END, parts: PARTS, brake: BRAKE, mount: MOUNT, caliperAll: CALIPER_ALL, alone: ALONE, stopped: STOPPED });
 
-// Strength and fatigue life of V3 on a normal lap, each for two cases on one disc: Case 1 comes on, Case 2 wipes over it, on one colour scale. The
-// fields are the analysis' own values at its own nodes on the outboard face (assets/model-tour/brake-v3-20270107/, tools/brake-v3-20270107/). The
-// disc stands still; both beats have one view, so that the four maps are seen in the same place. Words and numbers are the page's.
+// Strength of V3 on a normal lap, twice on one disc and one colour scale: the result based on test-day results comes on, the one based on the worst case
+// (perfect driving conditions, 2,450 N of downforce) wipes over it. Then one map, the worst-case fatigue life. The fields are the analysis' own values at its own nodes on the
+// outboard face (assets/model-tour/brake-v3-20270108/, tools/brake-v3-20270107/). The disc stands still; both beats have one view, so that the three
+// maps are seen in the same place. Words and numbers are the page's.
 const CHECK = 'caseStudyData.brakeSim.engineering.checks', CASES = 'caseStudyData.brakeSim.chapters[3].cases', MAPS = 'caseStudyData.brakeSim.chapters[3].maps';
 const MAPPED = { ...view(-3, 2), lens: 8, aim: at(0, 0, UPRIGHT ? -52 : -34), span: mm(214, 272), phoneSpan: mm(206, 300) };
-const CASE = [text('Case 1, driven like Mk.7', `${CASES}.head[1]`), text('Case 2, driven like Mk.8', `${CASES}.head[2]`)];
-// (one beat's two legends in turn, and the lowest value of the case shown, under the disc)
-const mapped = ({ key, label, source, scale = source, ticks, name, lowest, more, on, change, off }) => [
-  ...CASE.map((unused, k) => ({ kind: 'legend', key: `${key}${k + 1}`, label: text(label, source), ticks: ticks.map((tick) => text(tick, scale)), draw: k ? [change, change + 0.01] : [on, on + 0.5], out: k ? [off, off + 0.3] : [change - 0.01, change] })),
-  { kind: 'reading', at: at(0, 0, UPRIGHT ? -113 : -109), label: name, values: lowest.map((value, k) => [k ? change : 0, value]), labels: { case1: CASE[0], case2: CASE[1], more1: more[0], more2: more[1] }, notes: [[0, ['case1', 'more1']], [change, ['case2', 'more2']]], draw: [on, on + 0.4], out: [off, off + 0.3] },
+// (one beat's legend, and the lowest value of the map shown under the disc; results: [seconds, number, its short lines]; the legend is drawn again with each)
+const mapped = ({ key, label, source, scale = source, ticks, name, results, on, off }) => [
+  ...results.map(([from], k) => ({ kind: 'legend', key: `${key}${k + 1}`, label: text(label, source), ticks: ticks.map((tick) => text(tick, scale)), draw: k ? [from, from + 0.01] : [on, on + 0.5], out: k === results.length - 1 ? [off, off + 0.3] : [results[k + 1][0] - 0.01, results[k + 1][0]] })),
+  { kind: 'reading', at: at(0, 0, UPRIGHT ? -113 : -109), label: name, values: results.map(([from, value]) => [from, value]), labels: Object.fromEntries(results.flatMap(([, , lines], k) => lines.map((line, n) => [`line${k}${n}`, line]))), notes: results.map(([from, , lines], k) => [from, lines.map((unused, n) => `line${k}${n}`)]), draw: [on, on + 0.4], out: [off, off + 0.3] },
 ];
 const FEA = {
   id: 'strength', eyebrow: 'Strength',
   title: text('Strength on a normal lap', `${CHECK}[3][0]`),
-  line: text('Case 1 is a normal lap driven like Mk.7. Case 2 is a normal lap driven like Mk.8, with motor power limited to 65 kW.', 'caseStudyData.brakeSim.chapters[3].paragraphs[0]'),
+  line: text('One lap is based on test-day results, the other on the worst case, assuming perfect driving conditions and 2,450 N of downforce', 'caseStudyData.brakeSim.chapters[3].paragraphs[0]'),
   evidence: text('Calculated', `${CHECK}[3][3]`),
   leader: null, duration: 9.4, travel: [0, 0.001], caption: [0.9, 8.8], hold: 3.8,
   camera: { ...MAPPED, fit: [], margin: 1, legendBand: true, path: [{ t: 0.001, ...JOIN.disc, legendBand: false }, { t: 1.3, ...MAPPED, hold: 8.0 }, { t: 9.4, ...MAPPED }] },
   light: light(9.4, { ...PAGE_LIGHT, softbox: [[0, 1], [1.2, 0]], environment: [[0, 1.1], [1.2, 1]] }), pose: [], lines: [],
   field: { part: 'rotor_face_outboard', sweep: [1.35, 2.35], stress: [4.9, 5.7], out: [8.9, 9.3] },
-  overlays: mapped({ key: 'strength', label: 'Factor of safety', source: `${MAPS}[0].evidence`, scale: `${MAPS}[0].note`, ticks: ['6+', '1'], name: text('Lowest factor of safety', `${CASES}.rows[3][0]`),
-    lowest: [text('2.95', `${CHECK}[3][2]`), text('1.19', `${CHECK}[3][2]`)], more: [text('2.95 at 2.0 kW braking power, 2.07 at 2.75 kW', `${CHECK}[3][2]`), text('Motor power limited to 65 kW: 1.19 at 4.9 kW', `${CHECK}[3][2]`)], on: 1.9, change: 5.3, off: 8.75 }),
+  overlays: mapped({ key: 'strength', label: 'Factor of safety', source: `${MAPS}[0].evidence`, scale: `${MAPS}[0].note`, ticks: ['6+', '1'], name: text('Lowest factor of safety', `${CASES}.rows[3][0]`), on: 1.9, off: 8.75, results: [
+    [0, text('2.95', `${CHECK}[3][2]`), [text('Based on test-day results', `${CASES}.head[1]`)]],
+    [5.3, text('1.19', `${CHECK}[3][2]`), [text('Based on the worst case', `${CASES}.head[2]`), text('Perfect driving, 2,450 N of downforce', `${CHECK}[3][2]`)]],
+  ] }),
   channels: channels(9.4, { ...ALONE }),
 };
 const LIFE = {
   id: 'fatigue', eyebrow: 'Fatigue',
-  title: text('Fatigue life', `${CHECK}[4][0]`),
-  line: text('Stress history of the same two laps, counted to the first crack', `${CHECK}[4][1]`),
+  title: text('Worst-case fatigue life', `${CHECK}[4][0]`),
+  line: text('Assuming perfect driving conditions and 2,450 N of downforce, counted to the first crack', `${CHECK}[4][1]`),
   evidence: text('Calculated', `${CHECK}[4][3]`),
-  leader: null, duration: 8.6, travel: [0, 0.001], caption: [0.4, 7.7], hold: 2.9,
-  camera: { ...MAPPED, fit: [], margin: 1, legendBand: true, path: [{ t: 0.001, ...MAPPED }, { t: 0.01, ...MAPPED, hold: 7.5 }, { t: 8.6, ...JOIN.disc, legendBand: false }] },
-  light: light(8.6, { ...PAGE_LIGHT, softbox: [[0, 0], [7.55, 0], [8.5, 1]], environment: [[0, 1], [7.55, 1], [8.5, 1.1]] }), pose: [], lines: [],
-  screwField: { sweep: [0.3, 1.3], stress: [4.1, 4.9], out: [7.1, 7.5] },
-  overlays: mapped({ key: 'life', label: 'Endurance events to the first crack, log scale', source: `${MAPS}[1].note`, ticks: ['100 million+', '15'], name: text('Minimum fatigue life', `${CHECK}[4][2]`),
-    lowest: [text('15', `${CHECK}[4][2]`), text('15', `${CHECK}[4][2]`)], more: [text('endurance events of 22 km each', `${CHECK}[4][2]`), text('endurance events of 22 km each', `${CHECK}[4][2]`)], on: 0.8, change: 4.5, off: 7.0 }),
-  channels: channels(8.6, { ...ALONE }),
+  leader: null, duration: 5.6, travel: [0, 0.001], caption: [0.4, 4.75], hold: 2.9,
+  camera: { ...MAPPED, fit: [], margin: 1, legendBand: true, path: [{ t: 0.001, ...MAPPED }, { t: 0.01, ...MAPPED, hold: 4.5 }, { t: 5.6, ...JOIN.disc, legendBand: false }] },
+  light: light(5.6, { ...PAGE_LIGHT, softbox: [[0, 0], [4.55, 0], [5.5, 1]], environment: [[0, 1], [4.55, 1], [5.5, 1.1]] }), pose: [], lines: [],
+  screwField: { sweep: [0.3, 1.3], out: [4.1, 4.5] },
+  overlays: mapped({ key: 'life', label: 'Endurance events to the first crack, log scale', source: `${MAPS}[1].note`, ticks: ['100 million+', '15'], name: text('Shortest life', `${MAPS}[1].note`), on: 0.8, off: 4.0, results: [
+    [0, text('15', `${CHECK}[4][2]`), [text('endurance events of 22 km each', `${CHECK}[4][2]`)]],
+  ] }),
+  channels: channels(5.6, { ...ALONE }),
 };
 export const STRENGTH = Object.freeze([FEA, LIFE]);
 // (the sweep runs across the disc from the left)
-const FIELD = (name) => Object.freeze({ url: `assets/model-tour/brake-v3-20270107/${name}.bin.gz`, part: 'rotor_face_outboard', fields: ['displacement', 'vonMises'], axial: Object.freeze({ from: at(0, -96, 0), to: at(0, 96, 0), axis: [0, 1, 0] }), lift: 0.4 * MM });
+const FIELD = (name, fields) => Object.freeze({ url: `assets/model-tour/brake-v3-20270108/${name}.bin.gz`, part: 'rotor_face_outboard', fields, axial: Object.freeze({ from: at(0, -96, 0), to: at(0, 96, 0), axis: [0, 1, 0] }), lift: 0.4 * MM });
 
 const STATUS = {
   id: 'status', eyebrow: 'Status',
@@ -338,7 +342,7 @@ export function tourWith(strength) {
   const design = [...DESIGN, ...(strength || [])];
   return Object.freeze({
     key: 'brakeSim', id: 'brakeSim-20261223', subject: 'brake', title: 'FSAE Racecar Brake', whole: Object.freeze(['surface-ground', 'warm-up', 'rear-cooling']),
-    sourceMotion: false, rig: RIG, toolkit: withHeat(toolkit), assets: ASSETS, explode: EXPLODE, parts: {}, field: FIELD('strength'), screwField: FIELD('life'), legendPicture: true,
+    sourceMotion: false, rig: RIG, toolkit: withHeat(toolkit), assets: ASSETS, explode: EXPLODE, parts: {}, field: FIELD('strength', ['displacement', 'vonMises']), screwField: FIELD('life', ['vonMises']), legendPicture: true,
     footprint: Object.freeze({ x0: 0.237, x1: 0.819, y0: 0.108, y1: 0.893 }),
     chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: design.length }]),
     beats: Object.freeze([...design, ...FABRICATION]),

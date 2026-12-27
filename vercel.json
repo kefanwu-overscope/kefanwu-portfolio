@@ -1739,6 +1739,15 @@
       ]
     },
     {
+      "source": "/assets/model-tour/brake-v3-20270108/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/assets/model-tour/brake-heat-20270107/:path*",
       "headers": [
         {
@@ -1749,6 +1758,15 @@
     },
     {
       "source": "/assets/brake-v3-maps-20270107/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/brake-v3-maps-20270108/:path*",
       "headers": [
         {
           "key": "Cache-Control",

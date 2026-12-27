@@ -1,0 +1,28 @@
+{
+ "schema": "brake-v3-maps-v1",
+ "date": "2026-12-27",
+ "source": "finite element and fatigue analysis of the V3 rotor, 2026-12-27; field.bin (sha256 6e46fe3524cc288892addecddb38d1afdec5106acf336b20bdb8561eb8529eea) and life_worst.bin (sha256 feb7acbd9c5aa6e96c0296d368959e57d3ddd2710b130c5e1499b4b7c87c7488), 14,815 nodes and 25,966 triangles of the disc in plan",
+ "kind": "calculated, not measured",
+ "strength": {
+  "based on test-day results": "normal lap with the average braking of the test-day log: lowest factor 2.95",
+  "based on the worst case": "normal lap, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target: lowest factor 1.19"
+ },
+ "life": "worst-case fatigue life, printed as 15 endurance events of 22 km each; the map is the life of the same worst-case lap with half of the mean stress added to the amplitude (the harshest of three mean stress rules compared), lower line of the test data; its lowest value, 16.8 events at a pocket corner, is rounded down",
+ "scale": "factor of safety 6 or more (blue) to 1 (red), the same for both; life 100 million events or more (blue) to 15 events (red), log scale",
+ "contact": "at the pin contact corners the values depend on the mesh; the maps show the nearest value outside them",
+ "builder": "tools/brake-v3-20270107/maps.cjs",
+ "files": {
+  "life-worst-case.webp": {
+   "bytes": 148558,
+   "sha256": "a6e186839a6b7d3a06b4099655c2174ccdf6ef39d8fd6b17452fe01cc2988e6d"
+  },
+  "strength-test-day.webp": {
+   "bytes": 89088,
+   "sha256": "306c6b0cc5a00614395e4f881c8c197dc34586d10fffb356ff4c2be04161329a"
+  },
+  "strength-worst-case.webp": {
+   "bytes": 127128,
+   "sha256": "fdccc071fcd9bc0367c4b4527ff0426773a843fcedbef98f09ff8c07dc0018ad"
+  }
+ }
+}

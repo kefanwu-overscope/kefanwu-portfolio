@@ -766,22 +766,17 @@ window.caseStudySupplements = {
         "width": 1600,
         "height": 762
       },
-      "assets/brake-v3-maps-20270107/strength-case-1.webp": {
+      "assets/brake-v3-maps-20270108/strength-test-day.webp": {
         "kind": "plot",
         "width": 1200,
         "height": 1320
       },
-      "assets/brake-v3-maps-20270107/strength-case-2.webp": {
+      "assets/brake-v3-maps-20270108/strength-worst-case.webp": {
         "kind": "plot",
         "width": 1200,
         "height": 1320
       },
-      "assets/brake-v3-maps-20270107/life-case-1.webp": {
-        "kind": "plot",
-        "width": 1200,
-        "height": 1320
-      },
-      "assets/brake-v3-maps-20270107/life-case-2.webp": {
+      "assets/brake-v3-maps-20270108/life-worst-case.webp": {
         "kind": "plot",
         "width": 1200,
         "height": 1320
@@ -894,17 +889,17 @@ window.caseStudySupplements = {
       },
       {
         "id": "brakeSim-analysis-results",
-        "title": "Strength and fatigue, two cases",
+        "title": "Strength and worst-case fatigue life",
         "items": [
           {
-            "id": "brakeSim-two-cases",
-            "label": "Two cases",
-            "value": "Case 1 is a normal lap driven like Mk.7, Case 2 a normal lap driven like Mk.8 with motor power limited to 65 kW. Each is a settled lap with its braking heat and pad load together."
+            "id": "brakeSim-normal-laps",
+            "label": "Normal lap",
+            "value": "Strength is based on test-day results and on the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target. Each is a settled lap with its braking heat and pad load together."
           },
           {
             "id": "brakeSim-braking-power",
             "label": "Braking power",
-            "value": "Case 1: 2.0 kW is the average logged on Mk.7, and 2.75 kW is what this lap needs at the logged energy per km. Case 2: 4.9 kW from the MATLAB lap model, inside the 4 to 6 kW range estimated from Mk.7 data. The 65 kW limit does not change this lap: it needs at most 51 kW at the wheels."
+            "value": "Test-day results: 2.0 kW is the average logged on the Mk.7 car, and 2.75 kW is what this lap needs at the logged energy per km. Worst case: 4.9 kW from the MATLAB lap model, driven at the grip limit with 2,450 N of downforce at 65 mph and motor power limited to 65 kW, inside the 4 to 6 kW range estimated from Mk.7 data. The 65 kW limit does not change this lap: it needs at most 51 kW at the wheels."
           },
           {
             "id": "brakeSim-strength-method",
@@ -914,17 +909,17 @@ window.caseStudySupplements = {
           {
             "id": "brakeSim-strength-results",
             "label": "Lowest factor of safety",
-            "value": "Case 1: 2.95 at 2.0 kW and 2.07 at 2.75 kW. Case 2: 1.19 at 4.9 kW, with little margin if the car brakes harder."
+            "value": "Based on test-day results: 2.95 at 2.0 kW and 2.07 at 2.75 kW. Based on the worst case: 1.19 at 4.9 kW. This margin is small and depends on how hard the car brakes."
           },
           {
             "id": "brakeSim-fatigue-method",
             "label": "Fatigue life, method",
-            "value": "Stress history of the settled lap: heat stress at the start and end of nine braking zones plus the pad load of each wheel turn, by rainflow count, 22 laps and one warm-up and cool-down for each endurance event. Mean stress by the Smith-Watson-Topper rule. Test data for a 228 MPa grey iron from the University of Waterloo fatigue database, scaled to Class 40 and to temperature. Life is read two standard deviations below the mean line and halved."
+            "value": "Stress history of the settled worst-case lap: heat stress at the start and end of nine braking zones plus the pad load of each wheel turn, by rainflow count, 22 laps and one warm-up and cool-down for each endurance event. Half of the mean stress is added to the amplitude, the harshest of three mean stress rules compared. Test data for a 228 MPa grey iron from the University of Waterloo fatigue database, scaled to Class 40 and to temperature. Life is read two standard deviations below the mean line."
           },
           {
             "id": "brakeSim-fatigue-results",
-            "label": "Fatigue life to the first crack",
-            "value": "Minimum fatigue life in both cases: 15 endurance events of 22 km each. It is the lowest life found with any input tried, rounded down. The first crack is expected at the edge of a 7.2 mm hole in Case 1 and at a pocket corner in Case 2."
+            "label": "Worst-case fatigue life",
+            "value": "15 endurance events of 22 km each, counted to the first crack and rounded down. The first crack is expected at a pocket corner."
           },
           {
             "id": "brakeSim-analysis-limits",

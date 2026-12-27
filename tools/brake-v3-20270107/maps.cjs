@@ -1,14 +1,13 @@
 'use strict';
-// The four maps of the V3 rotor for the page (rotor-v3-20270107): factor of safety and fatigue life, two cases each, drawn from the analysis' web data
+// The three maps of the V3 rotor for the page (rotor-v3-20270108): factor of safety on test-day results and on the worst case, and the worst-case fatigue life, drawn from the analysis' web data
 // with the tour's colours (red = low factor, short life) and seen from outboard as in the tour. The ring marks the lowest value.
 //   node tools/brake-v3-20270107/maps.cjs <web folder> <out folder>        (PLAYWRIGHT_MODULE, SHARP_MODULE, Chrome)
 const fs = require('fs'), path = require('path'), { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core'), sharp = require(process.env.SHARP_MODULE || 'sharp'), { serve } = require('../model-tour/brake-tour/shoot.cjs');
 const [FROM, OUT] = process.argv.slice(2), W = 1200, H = 1320;
 const PICTURES = [
-  ['strength-case-1', 'c1', 'strength', 'Case 1, driven like Mk.7', 'Lowest 2.95 at 2.0 kW; 2.07 at 2.75 kW', ['6+', '1'], 'Factor of safety'],
-  ['strength-case-2', 'c2', 'strength', 'Case 2, driven like Mk.8', 'Lowest 1.19 at 4.9 kW', ['6+', '1'], 'Factor of safety'],
-  ['life-case-1', 'c1', 'life', 'Case 1, driven like Mk.7', 'Minimum fatigue life 15 endurance events', ['100 million+', '15'], 'Endurance events to the first crack, log scale'],
-  ['life-case-2', 'c2', 'life', 'Case 2, driven like Mk.8', 'Minimum fatigue life 15 endurance events', ['100 million+', '15'], 'Endurance events to the first crack, log scale'],
+  ['strength-test-day', 'c1_fos', 'strength', 'Based on test-day results', 'Lowest 2.95', ['6+', '1'], 'Factor of safety'],
+  ['strength-worst-case', 'c2_fos', 'strength', 'Based on the worst case', 'Perfect driving, 2,450 N of downforce: lowest 1.19', ['6+', '1'], 'Factor of safety'],
+  ['life-worst-case', 'worst_life', 'life', 'Worst-case fatigue life', '15 endurance events of 22 km each', ['100 million+', '15'], 'Endurance events to the first crack, log scale'],
 ];
 (async () => {
   const { MAPS, readWeb, share } = await import('./fields.mjs'), web = readWeb(FROM), site = await serve(), browser = await chromium.launch({ channel: 'chrome' });
@@ -17,7 +16,7 @@ const PICTURES = [
     const page = await browser.newPage({ viewport: { width: W, height: H } });
     await page.goto(`${site.base}/404.html`);
     for (const [file, own, id, title, lowest, ticks, label] of PICTURES) {
-      const map = MAPS[id], values = web[`${own}_${map.name}`], worst = values.indexOf(Math.min(...values));
+      const map = MAPS[id], values = web[own], worst = values.indexOf(Math.min(...values));
       const url = await page.evaluate(async ({ W, H, xy, tri, u, worst, title, lowest, ticks, label }) => {
         const family = getComputedStyle(document.body).fontFamily; await document.fonts.ready; await Promise.all([document.fonts.load(`600 46px ${family}`), document.fonts.load(`400 34px ${family}`)]);
         const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H }), pen = canvas.getContext('2d'), S = 5.42, X = W / 2, Y = 668; pen.fillStyle = '#fff'; pen.fillRect(0, 0, W, H);

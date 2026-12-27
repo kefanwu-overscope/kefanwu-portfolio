@@ -1,0 +1,25 @@
+{
+ "schema": "model-tour-fea-provenance-v3",
+ "date": "2026-12-27",
+ "source": "finite element and fatigue analysis of the V3 rotor, 2026-12-27; field.bin (sha256 6e46fe3524cc288892addecddb38d1afdec5106acf336b20bdb8561eb8529eea) and life_worst.bin (sha256 feb7acbd9c5aa6e96c0296d368959e57d3ddd2710b130c5e1499b4b7c87c7488), 14,815 nodes and 25,966 triangles of the disc in plan",
+ "kind": "calculated, not measured",
+ "strength": {
+  "based on test-day results": "normal lap with the average braking of the test-day log: lowest factor 2.95",
+  "based on the worst case": "normal lap, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target: lowest factor 1.19"
+ },
+ "life": "worst-case fatigue life, printed as 15 endurance events of 22 km each; the map is the life of the same worst-case lap with half of the mean stress added to the amplitude (the harshest of three mean stress rules compared), lower line of the test data; its lowest value, 16.8 events at a pocket corner, is rounded down",
+ "scale": "factor of safety 6 or more (blue) to 1 (red), the same for both; life 100 million events or more (blue) to 15 events (red), log scale",
+ "contact": "at the pin contact corners the values depend on the mesh; the maps show the nearest value outside them",
+ "builder": "tools/brake-v3-20270107/fields.mjs",
+ "slots": "strength.bin.gz: 'displacement' holds the test-day result, 'vonMises' the worst case; life.bin.gz: 'vonMises' only (the format's own names)",
+ "files": {
+  "life.bin.gz": {
+   "bytes": 232620,
+   "sha256": "9c8ebe4b857dca4ed0f1dfb708a87a19c52b527b37790b89393787277b46abb3"
+  },
+  "strength.bin.gz": {
+   "bytes": 228936,
+   "sha256": "79eb0d1199477b1cfaa96479cff4772827c119ba6399f2103825b0bd4b7687d1"
+  }
+ }
+}
