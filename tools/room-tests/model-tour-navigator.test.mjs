@@ -22,7 +22,7 @@ test('One group per chapter (steering: Design and Fabrication); one group for a 
   // (machining-20261216: four Design beats removed; Design 55.2 s, the tour 110.4 s with the shaft's lathe 12.6 s)
   assert.deepEqual(s.map((g) => [g.label, g.first, g.last]), [['Design', 0, 8], ['Fabrication', 9, 14]]);
   // (wow-20261221: the validation beat closes Fabrication)
-  near(s[0].span, 60.7, 1e-9, 'Design'); near(s[1].span, steering.duration - 60.7, 1e-9, 'Fabrication'); // (steering-goals-20261227: the free-play and the screws beats; was 50.2; steering-mk7-20270110: 1.25 s more each)
+  near(s[0].span, 87.8385, 1e-9, 'Design'); near(s[1].span, steering.duration - 87.8385, 1e-9, 'Fabrication'); // (steering-goals-20261227: the free-play and the screws beats; was 50.2; steering-mk7-20270110: 1.25 s more each)
   assert.deepEqual(v.map((g) => [g.label, g.first, g.last]), [[null, 0, 8]]);
   near(v[0].span, 83.3, 1e-9, 'vineRobot');
 });
@@ -37,10 +37,10 @@ test('Each segment is as long as its beat: its share of the group is the beat\'s
       if (k) near(segment.from, group.beats[k - 1].to, 1e-12, `${beat.id}: no gap`);
     });
   }
-  // The cage on the lathe (14.1 s) and the bends (5.75 s of 60.7 s).
+  // The cage on the lathe (14.1 s) and the bends (7.59 s of 87.84 s).
   const [design, fabrication] = trackLayout(steering);
-  near(fabrication.beats[2].to - fabrication.beats[2].from, 14.1 / (steering.duration - 60.7), 1e-12, 'the cage');
-  near(design.beats[2].to - design.beats[2].from, 5.75 / 60.7, 1e-12, 'the bends');
+  near(fabrication.beats[2].to - fabrication.beats[2].from, 14.1 / (steering.duration - 87.8385), 1e-12, 'the cage');
+  near(design.beats[2].to - design.beats[2].from, 7.59 / 87.8385, 1e-12, 'the bends');
 });
 
 test('Section names: adjacent beats with the same eyebrow share one label', () => {
@@ -90,10 +90,10 @@ test('A point on the timeline as drawn: with every segment as long as its beat i
     assert.equal(trackTimeAt(timeline, group, plain, 50), group.start, 'left of the track: the start');
     assert.equal(trackTimeAt(timeline, group, plain, 1300), trackTime(group, 1), 'right of the track: the end, inside the group');
   }
-  // Design at 1440 px (the track 1000.9 px): the free play (step 2, 8.2 s) held wider than its share, at 145 px.
-  const [design] = trackLayout(steering), edges = draw(design, 1000.9, { 1: 145 });
-  near(edges[1][1] - edges[1][0], 145, 1e-9, 'held');
-  assert(edges[0][1] - edges[0][0] < 1000.9 * 10 / 50.2, 'the others give the room');
+  // Design at 1440 px (the track 1000.9 px): the free play (step 2, 12.55 s) held wider than its share, at 160 px.
+  const [design] = trackLayout(steering), edges = draw(design, 1000.9, { 1: 160 });
+  near(edges[1][1] - edges[1][0], 160, 1e-9, 'held');
+  assert(edges[0][1] - edges[0][0] < 1000.9 * 10.85 / 87.8385, 'the others give the room');
   let previous = -Infinity;
   for (let x = 99; x <= 1102; x += 0.5) { const t = trackTimeAt(steering, design, edges, x); assert(t >= previous, 'monotonic'); previous = t; }
   edges.forEach(([left, right], k) => {

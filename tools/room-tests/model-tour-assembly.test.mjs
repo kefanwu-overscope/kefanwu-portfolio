@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { beatIndexAt, buildTimeline, channelAt, explodeAt, explodeOffset, wheelAt } from '../../project-model-tour-20261221.js';
+import { playedAt } from '../../project-model-tour-pace-20270111.js';
 import { FATIGUE_PROCEDURAL, FATIGUE_SCREWS, STEERING_RIG, STEERING_TOUR } from '../../project-model-tour-steering-20261221.js';
 
 const read = (name) => readFile(new URL(`../../${name}`, import.meta.url), 'utf8');
@@ -78,9 +79,9 @@ test('Every instant of all fifteen beats: each bearing stays with its cage or it
     for (const name of FASTENERS) {
       const opacity = shown.get(name);
       // (switched on and off only out there: as the finale begins, 1.1 m away, and at the end of the FEA beat's slide, 480 mm down)
-      assert.ok(opacity === 0 || opacity === 1 || beat.id === 'validation' && t < beat.start + 0.05 || beat.id === 'fea' && t > beat.start + 1.45
+      assert.ok(opacity === 0 || opacity === 1 || beat.id === 'validation' && t < beat.start + 0.05 || beat.id === 'fea' && t > beat.start + playedAt(beat, 1.45)
         // (steering-mk7-20270110: and with the whole of Mk.8 while the Mk.7 steering has the free-play beat's picture)
-        || beat.id === 'freeplay' && (t < beat.start + 0.42 + 1e-9 || t > beat.start + 3.7 - 1e-9 && t < beat.start + 4.1 + 1e-9), `${name} fades in the picture (${when})`);
+        || beat.id === 'freeplay' && (t < beat.start + playedAt(beat, 0.42) + 1e-9 || t > beat.start + playedAt(beat, 3.7) - 1e-9 && t < beat.start + playedAt(beat, 4.1) + 1e-9), `${name} fades in the picture (${when})`);
       if (!(opacity > 0)) continue;
       // in the shaft or just beside it; or beside the pinion, going where it goes; or (the FEA beat, the rack long gone) beside the others
       // that slide off that end of the shaft
@@ -123,7 +124,7 @@ test('Turned: the inner rings, screws and nuts go round with their shafts; the o
   const turning = { bearing_1_inner_ring: 'mat_steel_part_13', bearing_2_inner_ring: 'mat_steel_part_13', bearing_3_inner_ring: SHAFT, ...Object.fromEntries(FASTENERS.map((name) => [name, SHAFT])) };
   // (steering-goals-20261227: the turn that ended the opening is the free-play beat's)
   for (const id of ['freeplay', 'hardware', 'validation', 'ripple']) {
-    const beat = of(id), t = [...Array(400).keys()].map((k) => beat.start + k * beat.duration / 400).find((time) => time > beat.start + 1.3 && Math.abs(wheelAt(timeline, time)) > 40);
+    const beat = of(id), t = [...Array(400).keys()].map((k) => beat.start + k * beat.duration / 400).find((time) => time > beat.start + playedAt(beat, 1.3) && Math.abs(wheelAt(timeline, time)) > 40);
     assert.ok(t, id);
     const place = placer(t), shown = shownAt(t);
     for (const name of ADDED) {

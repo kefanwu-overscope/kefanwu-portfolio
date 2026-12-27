@@ -76,15 +76,16 @@ const REMOVED = ['goal', 'requirements', 'phasing', 'build'];
 // beat is the finale, after the rack mounts' weld: seven Design beats, six in Fabrication, at most 116 s.
 // wow-20261222: Design 50.2 s (was 52.6), the machining beats longer; every caption reads through in one piece again.
 // steering-goals-20261227: the free play and the sheared screws (the owner asked for both): nine Design beats in 60.7 s, 126.3 s in all (at most 8 s longer).
-test('Two chapters: nine Design beats in 60.7 s, then five making beats and the validation; at most 128.8 s; every caption at least 4.3 s and 0.18 s a word', () => {
+// reading-pace-20261227: every beat as long as its words need (model-tour-pace.test.mjs): Design 87.84 s (at most 88), 160.1 s in all.
+test('Two chapters: nine Design beats in 87.84 s, then five making beats and the validation; at most 160.1 s; every caption at least 4.3 s and 0.18 s a word', () => {
   assert.equal(TOUR_RELEASE, 'wow-20261221');
   assert.equal(STEERING_MODULE_TOUR, STEERING_TOUR, 'the module TOUR is the steering tour');
   assert.equal(TOUR_MODULES.steering, './project-model-tour-steering-20261221.js');
   assert.equal(timeline.beats.length, 15);
   assert.deepEqual(timeline.chapters.map((c) => [c.label, c.first, c.last]), [['Design', 0, 8], ['Fabrication', 9, 14]]);
-  near(DESIGN_END, 60.7, 1e-9, 'the Design chapter');
+  near(DESIGN_END, 87.8385, 1e-9, 'the Design chapter');
   // (process-20261222: the two weld beats, staged again, take the 18.3 s they had before; the machining beats 39.75 s, were 37.75, for a look at each machine)
-  assert(timeline.duration <= 128.8 + 1e-9, `${timeline.duration} s in all`);
+  assert(timeline.duration <= 160.1 + 1e-9, `${timeline.duration} s in all`);
   assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'freeplay', 'bends', 'ripple', 'fea', 'stress', 'shear', 'fatigue', 'hardware',
     'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
   assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Goal', 'Decisions', 'Analysis', 'Analysis', 'Analysis', 'Screws', 'Fatigue', 'Final hardware',
@@ -101,8 +102,9 @@ test('Two chapters: nine Design beats in 60.7 s, then five making beats and the 
     assert.equal(windows.length, 1, beat.id);
     assert(windows.some(([from, to]) => beat.holdTime - beat.start > from + 0.6 && beat.holdTime - beat.start < to - 0.3), `${beat.id}: its hold shows the caption whole`);
     if (beat.leader) assert(beat.leaderIn >= (beat.travel ? beat.travel[1] : a), `${beat.id}: the leader waits for the camera`);
-    // Words land late in the move, never at its start.
-    if (beat.travel) assert(a >= beat.travel[0] + 0.5 * (beat.travel[1] - beat.travel[0]), `${beat.id}: caption late in the travel`);
+    // Words land late in the move, never at its start; since reading-pace-20261227 only where the parts are made: a Design beat's words come in
+    // as its view sets off, for the time they need (model-tour-pace.test.mjs).
+    if (beat.travel) assert(a > beat.start); if (beat.travel && beat.id.startsWith('made-')) assert(a >= beat.travel[0] + 0.5 * (beat.travel[1] - beat.travel[0]), `${beat.id}: caption late in the travel`);
   }
 });
 
@@ -536,8 +538,8 @@ test('The Design beats say and measure what the 2026-12-04 tour did: words, fiel
   for (const was of kept) {
     const beat = beatOf(was.id);
     for (const key of ['title', 'line', 'phoneTitle', 'phoneLine', 'evidence', 'eyebrow']) assert.deepEqual(beat[key]?.text ?? beat[key], was[key]?.text ?? was[key], `${was.id}: ${key}`);
-    // The displacement sweeps as long as it did, once the camera is still; the stress wipes over it as its beat begins.
-    if (was.field?.sweep) near(beat.field.sweep[1] - beat.field.sweep[0], was.field.sweep[1] - was.field.sweep[0], 1e-9, `${was.id}: sweep`);
+    // The displacement sweeps as long as it did (at its beat's pace, reading-pace-20261227), once the camera is still; the stress wipes over it as its beat begins.
+    if (was.field?.sweep) near(beat.field.sweep[1] - beat.field.sweep[0], (was.field.sweep[1] - was.field.sweep[0]) * (beat.paced ?? 1), 1e-9, `${was.id}: sweep`);
     if (was.field?.stress) assert(beat.field.stress && beat.field.stress[1] - beat.field.stress[0] >= 1 - 1e-9 && beat.field.stress[1] < beat.holdTime, `${was.id}: stress`);
   }
   const ripple = beatOf('ripple'), old = before.beats.find((beat) => beat.id === 'ripple');
@@ -603,7 +605,7 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
     assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=tours-20270106">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
     assert.match(html, /case-study\.js\?v=copy-20270109/, page);
-    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=mk7-20270110"/, page);
+    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=pace-20270111"/, page);
     assert.match(html, /project-case-3d\.js\?v=rotor-v3-20270107/, page);
   }
   assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261227">/);

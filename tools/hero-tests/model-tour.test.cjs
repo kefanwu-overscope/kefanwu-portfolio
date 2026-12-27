@@ -12,12 +12,12 @@
 // (five): the play runs through both; a chapter button shows its steps and plays from its first beat; the making
 // beats' leaders end on the welds and the shaft; the fatigue beat colours its two cross screws by their field,
 // with its legend inside the stage.
-// wow-20261221: the validation beat closes the tour (Design seven beats, Fabrication six with it); 115.9 s, 118.3 s since steering-process-20261222; 126.3 s since steering-goals-20261227, 128.8 s since steering-mk7-20270110 (the free play and the sheared screws: Design nine beats).
+// wow-20261221: the validation beat closes the tour (Design seven beats, Fabrication six with it); 115.9 s, 118.3 s since steering-process-20261222; 126.3 s since steering-goals-20261227, 128.8 s since steering-mk7-20270110, 160.1 s since reading-pace-20261227 (the free play and the sheared screws: Design nine beats).
 //
 //   node --test tools/hero-tests/model-tour.test.cjs
 //   (Playwright with Chrome: set PLAYWRIGHT_MODULE to its folder if it is not resolvable as "playwright";
 //   MODEL_TOUR_PORT chooses the local server's port (default: any free port). Without Playwright it is
-//   skipped. About 3 minutes: one full 128.8 s tour.)
+//   skipped. About 3 minutes: one full 160.1 s tour.)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -78,7 +78,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       assert.ok(screen.tour <= 900 && screen.facts >= 899 && screen.title < 300 && screen.stage >= 340, JSON.stringify(screen));
       await until(page, () => window.__caseTour?.getState().t > 3);
       assert.equal((await tourState(page)).playing, true, "plays on");
-      await until(page, () => window.__caseTour?.getState().ended, 150000);
+      await until(page, () => window.__caseTour?.getState().ended, 190000);
       await sleep(500);
       const last = await page.screenshot({ clip });
       if (!last.equals(first) && process.env.MODEL_TOUR_DUMP) { fs.writeFileSync(path.join(process.env.MODEL_TOUR_DUMP, "first.png"), first); fs.writeFileSync(path.join(process.env.MODEL_TOUR_DUMP, "last.png"), last); }

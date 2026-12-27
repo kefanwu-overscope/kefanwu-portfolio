@@ -11,6 +11,7 @@ import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { readFile } from 'node:fs/promises';
 import { buildTimeline, channelAt, wheelAt, beatIndexAt, stageStrings, captionWindows, bodyOf, closedBodies } from '../../project-model-tour-20261221.js';
+import { playedAt } from '../../project-model-tour-pace-20270111.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_TEXT, MADE_PROCEDURAL, MADE_PARTS, MADE_FRAMES, INSERT_SEAMS, MOUNT_SEAMS, insertCrown, weldUnitOf, WELD_PACE, MOUNT_PIECES,
   MOUNT_BEAD_S, MOUNT_STEPS, MOUNT_SEAM_MM, MOUNT_POOL_MM, weldLayAt, mountLayAt, INSERT_BEAD_S, INSERT_STEPS, INSERT_SEAM_MM, INSERT_CROWN_AR, insertProfileR, weldAt,
@@ -272,7 +273,7 @@ test('Each making beat\'s camera lands before its caption; the finale after them
     assert.equal(beatIndexAt(timeline, beat.holdTime), beat.index);
   }
   assert.equal(timeline.segments.at(-1).to, 0);
-  near(timeline.segments.at(-1).t0, FINALE.start + 7.65); near(timeline.segments.at(-1).t1, FINALE.start + 9.5); // (wow-20261222: the finale 0.45 s shorter)
+  near(timeline.segments.at(-1).t0, FINALE.start + playedAt(FINALE, 7.65)); near(timeline.segments.at(-1).t1, FINALE.start + playedAt(FINALE, 9.5)); // (wow-20261222: the finale 0.45 s shorter)
   near(chapter.end, timeline.duration);
 });
 function near(a, b, tolerance = 1e-9) { assert(Math.abs(a - b) <= tolerance, `${a} differs from ${b}`); }

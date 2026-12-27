@@ -14,6 +14,7 @@
 // 2026-12-03 records before it; releases/model-tours-all-20261204/engine/candidate-record.json for the move).
 import { clamp01, wheelAt, beatIndexAt } from './project-model-tour-20261221.js';
 import { toolkit, arcPoints } from './project-model-tour-toolkit-20261223.js';
+import { paceBeats } from './project-model-tour-pace-20270111.js';
 // realism-20261217: the machines as a shop shows them (the shaft's lathe so far; its parts, look and occlusion)
 import { shopChuck, shopTurningTool, shopHeadstock, shopBed, shopSaddle, shopTailstock, shopLiveCentre, shopWrap, SHOP_MATERIAL, SHOP_COLOURS, FINISH,
   shopChip, chipBounds, chipPoint, chipLength, chipTintIndex, CHIP_SHADER, CARRIAGE_TOPS, BED,
@@ -4841,7 +4842,10 @@ export const STEERING_TOUR = Object.freeze({
   footprint: Object.freeze({ x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 }),
   // (2026-12-15, T7: leader.phone, where a beat has it, routes the narrow-stage leader round the model; chosen per
   // beat as the route with the least of its length over the model at 320, 390 and 768x1024, build/_tools/routes.cjs)
-  beats: Object.freeze([
+  // (reading-pace-20261227, the owner: it played slightly too fast to read the words) Each beat below is written at the pace it had; `pace` is how it is
+  // played, slow enough that its words stand in full for 1 s and a third of a second a word (project-model-tour-pace-20270111.js). In all: Design 87.84 s, was
+  // 60.7. A long stretch falls where only the view and the light move (result) or where a finished picture is there to be read (stress, fatigue).
+  beats: Object.freeze(paceBeats([
     {
       id: 'result', eyebrow: 'Result',
       title: text('Wheel 3.5 in closer to the driver', 'caseStudyData.steering.summary[1][1]'),
@@ -4851,7 +4855,7 @@ export const STEERING_TOUR = Object.freeze({
       // (2026-12-15, T2: every caption on screen at least 4.3 s and 0.18 s a word)
       // wow-20261221: the assembly comes apart and goes together before the words: 3.8 s longer.
       // steering-goals-20261227: 8.1 s, was 10: it opens and closes a fifth faster, and the wheel's turn at its end is the free-play beat's.
-      duration: 8.1, travel: [0.2, 1.3], caption: [3.75, 8.05], hold: 6.0,
+      duration: 8.1, pace: [[0, 0], [3.9, 3.9], [8.1, 10.85]], travel: [0.2, 1.3], caption: [3.75, 8.09], hold: 6.0,
       camera: { early: true, ...orbit(-33, 14), fit: ['wheel_and_upper_shaft', 'middle_shaft_and_yokes', 'lower_shaft_and_yoke', RACK_GROUP], margin: 1.28, lens: 26, drift: { arc: 5, push: 0.02, from: 4.05 },
         path: [
           { t: 0.2, full: true, ...orbit(-57.5, 24.7), margin: 1.08, at: [0], lens: 0 },
@@ -4874,7 +4878,9 @@ export const STEERING_TOUR = Object.freeze({
       leader: null,
 // steering-mk7-20270110: 8.2 s, was 6.95: the Mk.7 steering for its two readings, then Mk.8 for the goal and the measured value. The one is
       // gone into the page's white before the other comes out of it, as the camera moves: never two at once.
-      duration: 8.2, travel: [0, 1.1], caption: [0.7, 8.0], hold: 6.45,
+      duration: 8.2, pace: [[0, 0], [1.2, 1.2], [2.1, 3.2], [2.3, 3.4], [2.65, 3.75], [3.35, 5.75], [4.85, 7.25], [5.6, 8.8], [5.95, 9.15], [6.8, 11.15], [8.2, 12.55]],
+      // (each of the four values stands for 2 s, its label whole and the view still)
+      travel: [0, 1.1], caption: [0.7, 8.0], hold: 6.45,
       // (the whole steering for the two of Mk.7, then close on Mk.8's wheel's top and the dial, where 1 degree reads, and out again for the turn)
       camera: { glide: true, ...orbit(82, 18), fit: 'all', points: [dialPoint(1.42)], margin: 1.02, lens: 14,
         path: [
@@ -4891,11 +4897,11 @@ export const STEERING_TOUR = Object.freeze({
         // (Mk.7's own dial, on its model; Mk.8's in its place without the file)
         { kind: 'mark', type: 'path', needs: 'mk7', points: DIAL_COMB_MK7, tone: 'ink', weight: 1, casing: 0, draw: [0.75, 1.1], out: [3.35, 3.55] },
         { kind: 'mark', type: 'path', needs: 'mk7', points: [[0, 0.40, 0], [0, 0.945, 0]].map(([, r]) => vScale(DIAL_MK7.up, r / MM)), on: 'mk7-wheel', tone: 'blue', weight: 1.6, casing: 0, draw: [0.85, 1.1], out: [3.35, 3.55] },
-        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [1.2, 1.6], [2.1, 2.3], { needs: 'mk7' }, DIAL_MK7),
+        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [0.9, 1.2], [2.1, 2.3], { needs: 'mk7' }, DIAL_MK7),
         playRange(FREE_PLAY.driven, free('Mk.7 after some driving, 10°', 'driven'), [2.3, 2.65], [3.35, 3.55], { needs: 'mk7' }, DIAL_MK7),
         { kind: 'mark', type: 'path', without: 'mk7', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [0.7, 1.1], out: [3.7, 3.9] },
         { kind: 'mark', type: 'path', without: 'mk7', points: [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [0.8, 1.1], out: [3.7, 3.9] },
-        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [1.2, 1.6], [2.1, 2.3], { without: 'mk7' }),
+        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [0.9, 1.2], [2.1, 2.3], { without: 'mk7' }),
         playRange(FREE_PLAY.driven, free('Mk.7 after some driving, 10°', 'driven'), [2.3, 2.65], [3.35, 3.55], { without: 'mk7' }),
         { kind: 'mark', type: 'path', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [4.15, 4.5], out: [6.95, 7.25] },
         { kind: 'mark', type: 'path', points: [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [4.25, 4.5], out: [6.95, 7.25] },
@@ -4908,7 +4914,7 @@ export const STEERING_TOUR = Object.freeze({
       title: text('U-joint angles and phasing', 'caseStudyData.steering.chapters[1].title'),
       line: text('I set both bends to 27.5°, the smallest angle the physical constraints allowed.', 'caseStudyData.steering.chapters[1].paragraphs[1]'),
       leader: { phone: 'elbow-right', name: 'mat_steel_part_4', point: [0.0206, -0.4388, 1.4757] },
-      duration: 5.75, travel: [0, 1.8], caption: [0.95, 5.42], hold: 4.35,
+      duration: 5.75, pace: 1.32, travel: [0, 1.8], caption: [0.1, 5.7], hold: 4.35,
       // Side elevation, close on the two joints and their centre lines, which run across the stage (wow-20261221: it showed
       // the whole column, a third of this size); the camera comes round onto the exact elevation as the angles are drawn.
       camera: { glide: true, ...orbit(0, 0, 18), fit: S(9, 6, 3, 10, 12, 7, 4, 5, 8), margin: 1.06, extra: 'bends', drift: { arc: -8 }, phone: { ...orbit(0, 0), margin: 1.08 } },
@@ -4938,7 +4944,7 @@ export const STEERING_TOUR = Object.freeze({
       line: text('The 3° misalignment / 3° phasing case reaches a 1.032 maximum speed ratio.', 'caseStudyData.steering.engineering.checks[1][2]'),
       evidence: text('Calculated', 'caseStudyData.steering.engineering.checks[1][3]'),
       leader: null,
-      duration: 5.4, travel: [0, 1.6], caption: [0.8, 5.1], hold: 3.55,
+      duration: 5.4, pace: 1.54, travel: [0, 1.6], caption: [0.1, 5.38], hold: 3.55,
       // A three-quarter view (the removed goal beat's), where the wheel's turn reads (the side elevation shows the plate edge-on).
       camera: { glide: true, dir: [0.80, -0.44, 0.36], fit: [...ABOVE_SHAFT, ...S(11)], margin: 1.04, panel: 'ripple', lens: 20, drift: { arc: -9 } },
       explode: { 'aside-wheel': [[0, 1], [1.25, 0]], 'aside-rack': [[0, 1], [1.25, 0]], bare: [[5.4, 0]], cross: [[4.85, 0], [5.4, 1]] },
@@ -4970,7 +4976,7 @@ export const STEERING_TOUR = Object.freeze({
       // Under a narrow stage it comes in from the right, to the same rim's right side: the legend stands at the upper left
       // there, and on a short phone the end is level with its bar (2026-12-22).
       leader: { phone: 'right', name: 'mat_steel_part_11', point: rimPoint(24), phonePoint: rimPoint(156) },
-      duration: 5.65, travel: [0, 1.5], caption: [0.8, 5.52], hold: 4.0,
+      duration: 5.65, pace: 1.05, travel: [0, 1.5], caption: [0.08, 5.6], hold: 4.0,
       // (navigator-20261215: framed on the analysed shaft and its drafting only, not on the lower yoke and the two
       // housings it framed before; the yoke leaves in this beat, so the shaft sat low and small under an empty band)
       camera: { glide: true, dir: [1, -0.25, 0.2], up: SHAFT_LEAN, fit: ['mat_steel_part_11'], margin: 1.22, extra: 'fea', phone: { up: [0, 0, 1] } },
@@ -4997,7 +5003,7 @@ export const STEERING_TOUR = Object.freeze({
       evidence: fea('FEA', 'kind'),
       // The hottest node on the camera's side: the edge of the upper fixed cross hole.
       leader: { phone: 'elbow-right', name: 'mat_steel_part_11', point: [0.08126, -0.93205, 0.44605] },
-      duration: 5.4, travel: null, caption: [0.15, 5.2], hold: 3.3,
+      duration: 5.4, pace: [[0, 0], [1, 1.5], [5.1, 10.8], [5.4, 11.25]], travel: null, caption: [0.05, 5.37], hold: 3.3,
       camera: { same: true },
       pose: [],
       lines: [],
@@ -5020,7 +5026,9 @@ export const STEERING_TOUR = Object.freeze({
       leader: null,
 // steering-mk7-20270110: 7.65 s, was 6.4: the Mk.7 joint while the words are about Mk.7, then the Mk.8 joint. Without its file the Mk.8 joint
       // stands in for it, pinion and all, and nothing parts (the entries with no `once`, and `without`).
-      duration: 7.65, travel: [0, 1.0], caption: [0.7, 7.5], hold: 3.55,
+      duration: 7.65, pace: [[0, 0], [3.1, 3.1], [3.85, 5.65], [7.05, 8.85], [7.25, 10.7], [7.65, 11.35]],
+      // (the sheared screws stand for 2.55 s, and Mk.8's, seated, for 2.5)
+      travel: [0, 1.0], caption: [0.15, 7.6], hold: 3.55,
       camera: { glide: true, dir: FLAT_VIEW, up: lean(FLAT_VIEW, 6), fit: [], points: boxAlong(-2, 40, 13), margin: 1.05, phone: { up: FATIGUE_VIEW.up },
         path: [
           { t: 1.0, hold: 3.4, dir: SHEAR_VIEW, up: lean(SHEAR_VIEW, 6), points: boxAlong(-36, 40, 16), margin: 1.02, phone: { up: FATIGUE_VIEW.up, margin: 1.04 } },
@@ -5035,7 +5043,7 @@ export const STEERING_TOUR = Object.freeze({
       overlays: [
         { kind: 'mark', type: 'path', points: roundJoint(33, 16, 1), heads: 'end', hide: true, draw: [1.35, 1.8], out: [3.6, 3.85] },
         { kind: 'mark', type: 'path', points: roundJoint(-21, 21, -1), heads: 'end', hide: true, draw: [1.35, 1.8], out: [3.6, 3.85] },
-        { kind: 'mark', type: 'path', needs: 'mk7Joint', items: SHEAR_PLANES_MK7, tone: 'blue', weight: 1.8, casing: 1, label: joint('Shear plane', 'shearPlane'), labelOn: 1, side: 'left', phone: { labelOn: 0, side: 'right' }, draw: [1.55, 1.95], out: [2.6, 2.85] },
+        { kind: 'mark', type: 'path', needs: 'mk7Joint', items: SHEAR_PLANES_MK7, tone: 'blue', weight: 1.8, casing: 1, label: joint('Shear plane', 'shearPlane'), labelOn: 1, side: 'left', phone: { labelOn: 0, side: 'right' }, draw: [1.4, 1.7], out: [2.6, 2.85] },
         { kind: 'mark', type: 'path', without: 'mk7Joint', items: SHEAR_PLANES, tone: 'blue', weight: 1.8, casing: 1, label: joint('Shear plane', 'shearPlane'), labelOn: 1, side: 'left', phone: { labelOn: 0, side: 'right' }, draw: [1.75, 2.15], out: [3.6, 3.85] },
         { kind: 'mark', type: 'path', points: FLAT_EDGE, tone: 'blue', weight: 1.6, hide: true, lift: 0.01, label: joint('Flat', 'flat'), side: 'above', phone: { side: 'left' }, draw: [5.35, 5.75], out: [7.25, 7.5] },
         { ...jointName(SHEAR_VIEW, 1, 15), needs: 'mk7Joint', label: joint('Mk.7', 'mk7'), draw: [0.9, 1.2], out: [3.6, 3.85] },
@@ -5056,7 +5064,7 @@ export const STEERING_TOUR = Object.freeze({
       evidence: estimate('Estimate', 4),
       leader: null,
       // (steering-goals-20261227: 7.25 s, was 8.45: the screws are in their holes already as it begins)
-      duration: 7.25, travel: [0, 0.8], caption: [0.45, 6.3], hold: 4.3,
+      duration: 7.25, pace: [[0, 0], [2.0, 3.1], [5.8, 11.25], [7.25, 12.7]], travel: [0, 0.8], caption: [0.1, 7.2], hold: 4.3,
       // Narrow stages: the upright shaft runs off the stage's top, so the legend takes a band at its foot ('bottom'),
       // under the shaft's pinion end, and stands clear of the model.
       camera: { glide: true, dir: FATIGUE_VIEW.dir, up: SCREWS_LEVEL, fit: [], points: FATIGUE_VIEW.points, margin: 1.02, legendBand: 'bottom', phone: { up: FATIGUE_VIEW.up, margin: 1.08 } },
@@ -5348,7 +5356,7 @@ export const STEERING_TOUR = Object.freeze({
       // wow-20261221: the tour's last beat (it closed the Design chapter). The mount just welded stays where it is; the view
       // draws back from it in one move as the steering is built up on it (ARRIVALS), the wheel turns once through its
       // range, and the view comes to rest on frame 0.
-      duration: 9.65, travel: [0, 1.6], caption: [4.0, 8.35], hold: 4.95,
+      duration: 9.65, pace: [[0, 0], [3.85, 3.85], [5.6, 6.65], [5.75, 7.35], [7.45, 10.07], [7.6, 10.7], [9.65, 13.8]], travel: [0, 1.6], caption: [3.85, 8.4], hold: 4.95,
       camera: { glide: true, ...orbit(-34, 4), fit: 'all', margin: 1.1, lens: 22, drift: { arc: -4, from: 3.8 }, phone: { ...orbit(-44, 0), margin: 1.1 },
         path: [
           { t: 1.2, full: true, ...orbit(-40, -9), fit: [MOUNT, RACK_GROUP, ...S(17, 11, 20, 21)], margin: 1.15, at: [6], lens: 24, phone: { ...orbit(-40, -12), margin: 1.12 } },
@@ -5363,7 +5371,7 @@ export const STEERING_TOUR = Object.freeze({
       channels: { mount: [[0, 3], [2.4, 3], [3.2, 4], [9.65, 4], [9.65, 0]] },
       pose: [[4.55, 0], [5.6, -45], [5.75, -45], [7.45, 45], [7.6, 45], [8.95, 0]], lines: [],
     },
-  ]),
+  ])),
   // Two chapters on one stage: the design story, then how the parts were made.
   chapters: Object.freeze([Object.freeze({ id: 'design', label: 'Design', from: 0 }), Object.freeze({ id: 'made', label: 'Fabrication', from: 9 })]),
 });

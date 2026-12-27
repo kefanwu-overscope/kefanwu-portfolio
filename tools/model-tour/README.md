@@ -58,7 +58,7 @@ lathes do go out by the top, at the right, as the view goes down to the machine,
 ### The two goals: free play and the sheared screws (2026-12-27, `steering-goals-20261227`)
 
 The owner asked for both. Two Design beats more, 13.35 s together; the tour is 126.3 s (was 118.3) and Design 58.2 s in nine beats (was 50.2 in
-seven); 128.8 s and 60.7 s since `steering-mk7-20270110`, below. The other Design beats gave 5.35 s back: result 8.1 s (was 10; the wheel's turn at its end moved to the free-play beat), bends 5.75 (5.9),
+seven); 128.8 s and 60.7 s since `steering-mk7-20270110`, 160.1 s and 87.84 s since `reading-pace-20261227`, both below. The other Design beats gave 5.35 s back: result 8.1 s (was 10; the wheel's turn at its end moved to the free-play beat), bends 5.75 (5.9),
 ripple 5.4 (6.4), displacement 5.65 (5.8), stress 5.4 (5.6), fatigue 7.25 (8.45; its screws are already in from the beat before), final hardware
 7.3 (8.05). Their words, numbers and fields are unchanged; every caption still has at least 4.3 s and 0.18 s a word.
 
@@ -105,6 +105,29 @@ The owner asked for the Mk.7 model in the Mk.7 half of both beats above. Two loa
   (a file's id; toolkit).
 - Checks: `clearance-motion.cjs --beat freeplay | shear | fatigue` (without the files) and `--kits --beat freeplay | shear` (with them);
   `tools/room-tests/model-tour-fatigue.test.mjs`.
+
+### The reading pace (2026-12-27, `reading-pace-20261227`)
+
+The owner: the tour plays slightly too fast to read its words. The rule, the factors and the seconds are ours: a caption stands in full, its fades left out, for at least 1 s and a
+third of a second a word (title, line and evidence). `project-model-tour-pace-20270111.js` does it where the beat list is built: a beat may carry `pace`, one factor, or
+pairs `[written, played]` with a factor for each stretch between them, and every time in the beat goes through it. The times in the sections above are the written ones; `playedAt(beat, t)` gives the
+played one. A beat without `pace` is the same object as before, so no other tour changes; the engine, the renderer and the toolkit are not touched.
+
+| Beat | Written | Played | Pace | Words in full | Needed |
+|---|---|---|---|---|---|
+| result | 8.1 s | 10.85 s | 1 while it opens and closes, then 1.65 (only the view and the light move) | 6.4 s | 6.3 s |
+| freeplay | 8.2 s | 12.55 s | 1 between the values, slower at each, so that each stands 2 s | 10.9 s | 7.3 s |
+| bends | 5.75 s | 7.6 s | 1.32 | 6.7 s | 6.7 s |
+| ripple | 5.4 s | 8.3 s | 1.54 | 7.4 s | 7.3 s |
+| fea | 5.65 s | 5.9 s | 1.05 | 5.0 s | 5.0 s |
+| stress | 5.4 s | 11.25 s | 1.5; the finished field held | 10.4 s | 10.3 s |
+| shear | 7.65 s | 11.35 s | 1; the sheared and the seated screws held 2.5 s each | 10.4 s | 8.7 s |
+| fatigue | 7.25 s | 12.7 s | 1.55, the finished field held, 1 out | 11.7 s | 11.7 s |
+| hardware | 7.3 s | 7.3 s | none | 5.0 s | 5.0 s |
+| validation | 9.65 s | 13.8 s | 1 while it is built up, then about 1.6 | 7.4 s | 7.3 s |
+
+Design is 87.84 s (was 60.7), the tour 160.1 s (was 128.8); the making beats are as they were. In a Design beat the words now come in as the view sets off, not late in its move.
+Checks: `tools/room-tests/model-tour-pace.test.mjs`.
 
 ### The bearings and the cross screws (2026-12-23, `steering-assembly-20261223`)
 

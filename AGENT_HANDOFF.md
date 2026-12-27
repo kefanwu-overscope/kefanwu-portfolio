@@ -2,6 +2,15 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The steering tour at a reading pace · 2026-12-27
+
+Commit: this release. Parent `03e7e219`, label `pace-20270111`.
+
+- **Why.** The owner: the tour plays slightly too fast to read its words. The reason is the owner's; the rule, the factors and the seconds are ours.
+- **Rule.** A caption stands in full for at least 1 s and a third of a second a word. Every beat meets it (`tools/room-tests/model-tour-pace.test.mjs`).
+- **Numbers.** Design 87.84 s (was 60.7), tour 160.1 s (was 128.8). Each free-play value stands 2 s; the sheared and the seated screws 2.5 s each. The five making beats and the hardware beat are unchanged.
+- **How.** `project-model-tour-pace-20270111.js`: a beat may carry `pace`, applied where the beat list is built. The engine and the other tours are not touched. Pictures, order and words are the same. Table: `tools/model-tour/README.md`, "The reading pace".
+
 ## The Mk.7 steering in the steering tour; its subtitle and third goal · 2026-12-27
 
 Commit: this release. Parent `9e6183ed`, label `mk7-20270110`.

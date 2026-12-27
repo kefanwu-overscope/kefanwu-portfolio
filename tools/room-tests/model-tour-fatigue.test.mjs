@@ -201,13 +201,14 @@ test('The screws appear in the screws and fatigue beats only, their field in the
   assert.equal(beat.overlays.length, 1, 'no arrows, fixtures or leaders: the legend only');
 });
 
-test('Captions read: at least 4.3 s and 0.18 s a word, wide and narrow; the camera settles first', () => {
+test('Captions read: at least 4.3 s and 0.18 s a word, wide and narrow; the camera settles before the field sweeps', () => {
   const [a, b] = beat.caption, dwell = b - a;
   const wide = words(beat.title.text) + words(beat.line.text) + words(beat.evidence.text);
   const narrow = words(beat.phoneTitle.text) + words(beat.phoneLine.text) + words(beat.evidence.text);
   assert(dwell >= Math.max(4.3, 0.18 * wide) - 1e-9, `wide: ${dwell.toFixed(2)} s for ${wide} words`);
   assert(dwell >= Math.max(4.3, 0.18 * narrow) - 1e-9, `narrow: ${dwell.toFixed(2)} s for ${narrow} words`);
-  assert(beat.travel[1] <= a + 0.5, 'the camera has (nearly) settled when the caption comes in');
+  // (reading-pace-20261227: the words come in as the view sets off, so that they can be read for the time they need)
+  assert(a > 0 && beat.travel[1] <= a + 1.2, 'the camera settles soon after the caption comes in');
   assert(beat.screwField.sweep[0] >= beat.travel[1], 'the field sweeps after the camera has settled');
   assert.deepEqual(beat.camera.fit, [], 'framed on its own points: the screws end to end and the shaft round them');
   assert.equal(beat.camera.points, FATIGUE_VIEW.points);
