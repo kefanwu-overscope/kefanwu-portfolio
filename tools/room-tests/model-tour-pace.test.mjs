@@ -25,7 +25,7 @@ test('Every beat of the steering tour gives its words 1 s and a third of a secon
 
 test('The free play: each of the four values stands whole for 2 s with the view still; the sheared and the seated screws for 2.5 s', () => {
   const freeplay = of('freeplay');
-  for (const words of ['Mk.7 new, 5°', 'Mk.7 after some driving, 10°', 'Goal, 2°', 'Measured, about 1°']) {
+  for (const words of ['Mk.7 new, 5°', 'Mk.7 after approximately 40 km, 10°', 'Goal, 2°', 'Measured, about 1°']) {
     const mark = freeplay.overlays.find((overlay) => overlay.label?.text === words), stood = longest(freeplay, (t) => overlayDraw(mark, t, freeplay) >= 0.999 && still(t));
     assert(stood >= 1.99, `${words}: ${stood.toFixed(2)} s`);
   }

@@ -179,11 +179,11 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
       }
       assert.ok(["mat_steel_part_19", "mat_printed_part_2"].every((name) => item(name)?.hidden), "the rack is off already");
       // (2026-12-15, the fatigue beat: the field fades at the stress beat's end (5.1 to 5.35 s) but the parts stay off through
-      // the fatigue beat; at its end the shaft comes back from its 0.3 ghost, 6.55 to 7.05 s, and the hardware beat slides the rest on.)
-      await seekTime(page, "stress", 5.22);
+      // the fatigue beat; at its end the shaft comes back from its 0.3 ghost, 6.55 to 7.05 s, and the hardware beat slides the rest on; as played since reading-pace-20261227: 10.8 to 11.2 and 12 to 12.5 s.)
+      await seekTime(page, "stress", 10.98);
       const fadingField = await page.evaluate(() => window.__caseTourRender.fieldState());
       assert.ok(fadingField.mix > 0 && fadingField.mix < 1 && fadingField.cleared.length >= 18 && fadingField.cleared.every((item) => item.hidden), "the field fades; the parts stay off");
-      await seekTime(page, "fatigue", 6.8);
+      await seekTime(page, "fatigue", 12.25);
       const back = await page.evaluate(() => window.__caseTourRender.fieldState());
       const shaft = back.cleared.find((item) => item.part === "mat_steel_part_11"), rest = back.cleared.filter((item) => item !== shaft);
       assert.ok(shaft && !shaft.hidden && shaft.opacity > 0.3 && shaft.opacity < 1 && rest.length >= 18 && rest.every((item) => item.hidden), `the shaft turns whole again at the fatigue beat's end: ${JSON.stringify(back.cleared.slice(0, 3))}`);
@@ -263,11 +263,11 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
               // Played (not sought) through the end of the fatigue beat (2026-12-15: where the parts the stress beat
               // took off come back), the parts still fade back in: the frame changes every frame of the fade although
               // the shaft's field, the camera and the pose do not.
-              await page.evaluate(() => window.__caseTour.seekTime(window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 9.35));
+              await page.evaluate(() => window.__caseTour.seekTime(window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 12));
               await sleep(300);
               const before = await page.evaluate(() => window.__caseTourRender.getState().frames.renders);
               await page.evaluate(() => window.__caseTour.play());
-              await until(page, () => window.__caseTour?.getState().t > window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 9.85, 10000);
+              await until(page, () => window.__caseTour?.getState().t > window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 12.5, 10000);
               await page.evaluate(() => window.__caseTour.pause());
               const after = await page.evaluate(() => window.__caseTourRender.getState().frames.renders);
               assert.ok(after - before >= 8, `steering 1440 404: the fade back is drawn (${after - before} frames over 0.5 s)`);

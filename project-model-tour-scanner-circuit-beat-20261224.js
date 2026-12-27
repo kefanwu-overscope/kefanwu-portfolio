@@ -44,8 +44,7 @@ const NAMES = TALL ? [
 export const CIRCUIT_BEAT = Object.freeze({
   id: 'circuit', eyebrow: 'Circuit',
   title: text('Circuit design', 'caseStudyData.scanner.summary[0][1]'),
-  line: text('Three DRV8825 drivers, each on its own mini breadboard, take STEP and DIR from the controller; the emergency stop cuts their 12 V while the controller stays live.', 'caseStudySupplements.scanner.sections[0].items[4].value'),
-  phoneLine: text('Three DRV8825 drivers, each on its own mini breadboard, take STEP and DIR from the controller.', 'caseStudySupplements.scanner.sections[0].items[4].value'),
+  line: text('Three DRV8825 drivers, each on its own mini breadboard, take STEP and DIR from the controller.', 'caseStudySupplements.scanner.sections[0].items[4].value'),
   leader: null, duration: TIMES.end, travel: [0, 0.001], caption: [1.7, 13.5], hold: 10.7,
   camera: { ...view(0, 62), ...PLANE, lens: 14, phoneSpan: PLANE.span,
     path: [

@@ -2,6 +2,45 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+> Three branches from `6ee20da8` are released together: the three entries below. Labels: `aura-20270113`, `jacket-20270113`, `pace-20270112`; the files that AURA and another branch changed (`case-study.js`, `case-study-data.js`) have `whole-20270113`.
+
+## AURA's whole robot opens its tour, a race car ends it; about 400 lb; shorter captions · 2026-12-27
+
+Commit: this release. Parent `6ee20da8`, label `aura-20270113`.
+
+- **Why.** The owner: the whole robot should be seen coming together and running, with fewer words. The scenes, seconds and wording are ours.
+- **Number.** The tested payload is about 400 lb everywhere (the owner), a race car and its driver together, which the robot drove with; it was 300 lb. Never give either one's own weight. The target stays 200 lb. One archive sentence is shown on the page and changed with it, only its words about the load (`approved-edits-20270113-aura.json`). The public resume PDF and the studio's copy of it still say 300 lb.
+- **Robot (9.9 s).** Built on its back, as the owner's photographs show: board, second front module, rear wheels, electronics and wires; it turns over onto its wheels; then battery, two plain suitcases and their strap.
+- **Load test (16.5 s).** One beat for the load: the 200 lb mark, then the race car is lowered onto the board with its driver in it (a plain schematic figure), the mark of about 400 lb; then the robot drives off with them, straight on (the owner: it did), through the picture: the camera lags. Speed, distance and turning are not known and not said.
+- **Turning (10.2 s).** Straight, then a left turn: 33.0 degrees inside, 21.5 outside, both wheels square to one point on the rear axle's line; all four wheels roll without slipping. Path and speed are illustrative.
+- **Gone.** The beat "Two wheels": the new one shows the same, and its 814.8 mm track belonged to a frame that was not built. The photograph of the finished robot gives about 493 mm.
+- **Words.** A title and one short line, at most 14 words, each fully shown for 1 s and a third of a second a word; all of them the page's own words. Tour 129.7 s (was 112).
+- **How.** `project-model-tour-aura-robot-20270113.js` builds the parts in the page and holds the drive (`driveAt`); no asset files, engine untouched. Sources and judgements: `tools/model-tour/README.md`, "AURA's whole robot".
+- **Credit.** The page still says the owner made the front modules; nothing says who built the rest.
+
+## The other tours at a reading pace, with shorter captions; approximately 40 km · 2026-12-27
+
+Commit: this release. Parent `6ee20da8`, label `pace-20270112`.
+
+- **Why.** The owner liked the steering tour's new pace and asked for it on every tour. The wish and the 40 km are the owner's; the rule and the factors are ours.
+- **Rule.** As steering's: a caption, and a beat's second words, stand in full for at least 1 s and a third of a second a word. AURA and jA/Cket meet it in their own numbers (entries here); every beat that met the rule is as it was.
+- **How.** The clock, not the beats: `project-model-tour-clock-20270112.js` says how many seconds a written second takes in the part of a beat where its words stand (up to 1.6, and a slow hold where that is not enough). `t`, every key, chart, rig and seek stay in written seconds; the segmented timeline and the stated length use played seconds. Tests compare written times, so a new `clock` entry changes no key.
+- **Captions.** 46 captions of eleven tours cut to a phrase of the same sentence of the page, at most 21 words with the title and evidence (lineFollower: all that were long). The page's text is unchanged. Kept: "before the tail wing", "about", "simulated", "no aerodynamic effect", "does not establish physical 5 psi containment". A phone line that was only a shorter form of the old words is gone, so phone and computer say the same. The word tables of older dates in `tools/model-tour/README.md` are history.
+- **Not in the clock.** jacket: its new tour carries its own pace.
+- **Copy.** Mk.7 had 10° of free play after approximately 40 km (was: after some driving), on the page, in the caption and on the dial. List: `tools/readability-tests/approved-edits-20270112-steering.json`.
+- **Checks.** `tools/room-tests/model-tour-clock.test.mjs` holds all 15 tours to the rule.
+
+## The jA/Cket tour opens on the whole product · 2026-12-27
+
+Parent `6ee20da8`, label `jacket-20270113`.
+
+- **Why.** The owner: visitors do not understand what the project is; shorter words. The owner's facts: the battery (12 V LiFePO4) stands on the free part of the cooling module's board, the heater is at the top of the backpack, the jacket is translucent white, hoses and jacket belong to the animation. Times, views and words are ours.
+- **Steps.** Four new ones first: the whole product, what it holds, the cooling side connected and running, the heating side (named as the work of teammates). Then the module's 13 steps as they were, and the product closes at the end. 17 steps, 144.7 s (was 119.4).
+- **Words.** Every caption cut and long enough to read (1 s and a third of a second a word). What was cut stands in the page. No battery capacity, no heating number, no air temperature or flow. The air's marks show its way only.
+- **Model.** `tools/jacket-whole-20270113/README.md`: what is recorded, what is placed by eye, how to move the battery or the heater. Package 0.90 MB (the module alone 0.22), 253 parts with the tour's own, which is the renderer's limit.
+- **Unchanged.** The card, `?story=classic` and the studio exhibit show the cooling module. The page's cover and line drawing (tour only) are new: `assets/editorial/home-models-20270113/`, `assets/detail-drawing-home-20270113/`.
+- **Shared files.** `case-study.js`, `project-case-3d.js`, `project-model-tour-20261221.js`, `project-motion-arrival.js`: one entry each. `tools/home-models-20261224/lib/paths.cjs`: the day can be given (`HOME_MODELS_DAY`).
+
 ## The steering tour at a reading pace · 2026-12-27
 
 Commit: this release. Parent `03e7e219`, label `pace-20270111`.

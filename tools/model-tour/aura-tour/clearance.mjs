@@ -15,6 +15,7 @@ const { decode, load } = await import('../../aura-20261223/check.mjs');
 const { crossing, seated, solid } = await import('../../aura-20261223/clearance.mjs');
 const { buildTimeline, channelAt } = await import('../../../project-model-tour-20261221.js');
 const { RIG, TOUR } = await import('../../../project-model-tour-aura-20261223.js');
+const { isRobot } = await import('../../../project-model-tour-aura-robot-20270113.js');
 const { UNITS_PER_MM: MM } = await import('../../../project-model-tour-aura-kit-20261223.js');
 
 const { sets, read } = load(), bytes = gunzipSync(read(sets.buffers.geometry.url)), timeline = buildTimeline(TOUR), state = RIG.prepare(sets);
@@ -25,8 +26,12 @@ const meshOf = ({ geometry: g, transform }) => { const scale = transform.scale |
 const FLAT = /recesses$|hole floors$|screw shades|^Link: |grain|Deck staves, /;
 const bare = (name) => name.replace(/^(Second module|Bare|Printed|Flat|Old layout|Paint): /, '');
 const bodies = sets.nodes.filter(({ name, group }) => !FLAT.test(name) && !/_chain$/.test(group) && !group.startsWith('flat:')).map((node) => ({ name: node.name, group: node.group, plain: bare(node.name), solid: meshOf(node) }));
-const own = RIG.procedural.filter((spec) => spec.build && !spec.name.startsWith('cut-') && !spec.material.basic && !spec.material.overlay && !/^(Torch|Arc|Filler)/.test(spec.name)).map((spec) => { const { position, normal = new Float32Array(position.length), index } = spec.build(); return { name: spec.name, group: spec.group || spec.name, plain: spec.name, spec, solid: solid({ position: mm(position), normal, index }) }; });
+// (the parts of the whole robot come without normals, as the page makes them itself: a face's own, so that parts that lie on each other are drawn in like the rest)
+const faced = (p, index) => { const n = new Float32Array(p.length); for (let i = 0; i < index.length; i += 3) { const [a, b, c] = [index[i], index[i + 1], index[i + 2]].map((k) => 3 * k), u = [0, 1, 2].map((k) => p[b + k] - p[a + k]), v = [0, 1, 2].map((k) => p[c + k] - p[a + k]), f = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; for (const at of [a, b, c]) f.forEach((x, k) => { n[at + k] += x; }); } for (let i = 0; i < n.length; i += 3) { const l = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1; n[i] /= l; n[i + 1] /= l; n[i + 2] /= l; } return n; };
+const own = RIG.procedural.filter((spec) => spec.build && !spec.name.startsWith('cut-') && !spec.material.basic && !spec.material.overlay && !/^(Torch|Arc|Filler)/.test(spec.name)).map((spec) => { const { position, index, normal = isRobot(spec.name) ? faced(position, index) : new Float32Array(position.length) } = spec.build(); return { name: spec.name, group: spec.group || spec.name, plain: spec.name, spec, solid: solid({ position: mm(position), normal, index }) }; });
 bodies.push(...own);
+// (the robot's rear wheels are copies of the module's own)
+bodies.push(...RIG.procedural.filter((spec) => spec.body && isRobot(spec.name)).map((spec) => ({ name: spec.name, group: spec.group, plain: spec.name, solid: meshOf(sets.nodes.find(({ name }) => name === spec.body.of)), spec })));
 const links = Object.fromEntries(RIG.procedural.filter((spec) => spec.instancesAt && spec.body).map((spec) => [spec.name, { spec, solid: meshOf(sets.nodes.find(({ name }) => name === spec.body.of)) }]));
 const buffer = new Float32Array(16 * 400);
 // ---- where they are ----
@@ -45,7 +50,8 @@ function places(t, pose, extra = {}) {
 }
 // What the pictures join on purpose, besides the seated pairs: a coat on its plate, a bead or a tack on what it joins, the plates in each other's slots.
 const JOINED = [[/^Housing/, /^Housing/, 'tabs in their slots, beads on their plates'], [/^Weld tacks$/, /^Housing/, 'tacks in the corners'], [/^Motor mount|^Slotted motor plate/, /^Motor mount|^Slotted motor plate/, 'welded to each other'], [/^Deck staves$/, / screws$/, 'screws in the deck (the holes are not drawn)'],
-  [/^(Idler|Top mount) screws$/, /idler|Idler|Top mount$|Turntable bearing, inner ring/, 'the deck comes down with its screws in it, into their holes under it, out of sight']];
+  [/^(Idler|Top mount) screws$/, /idler|Idler|Top mount$|Turntable bearing, inner ring/, 'the deck comes down with its screws in it, into their holes under it, out of sight'],
+  [/^Race car$/, /^Race car wheels$/, 'its arms end in its wheels']];
 const joined = (a, b) => JOINED.some(([p, q]) => (p.test(a) && q.test(b)) || (p.test(b) && q.test(a)));
 // A package's part stands in the same place as its bare, printed or painted twin: only one of them is there at a time, but for the moment they change.
 const twin = (a, b) => a.plain === b.plain || (/housing|motor_mount/.test(a.group) && /housing|motor_mount/.test(b.group) && a.group !== b.group);
@@ -67,10 +73,12 @@ function watch(found = new Map(), memo = new Map()) {
     return { pose, at, note };
   }, chains(t) {
     const { pose, at, note } = this.look(t);
+    // (the links are placed in their chain's own frame, which turns over with the robot)
+    const { over: up } = pose.robot, R = up && matrix(up.q), over = (p) => (up ? { r: [0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => R[3 * i] * p.r[j] + R[3 * i + 1] * p.r[3 + j] + R[3 * i + 2] * p.r[6 + j])), t: [0, 1, 2].map((i) => R[3 * i] * p.t[0] + R[3 * i + 1] * p.t[1] + R[3 * i + 2] * p.t[2] + up.p[i] / MM) } : p);
     for (const [name, { spec, solid: link }] of Object.entries(links)) {
       const count = spec.instancesAt(pose, buffer) || 0, kind = spec.group.slice(4); if (!pose.chains[kind].runs.length) continue;
       const teeth = kind === 'drive' ? /tooth (wheel|motor) sprocket/ : /tooth (steering|stepper) sprocket/;
-      for (let n = 0; n < count; n++) { const m = buffer.subarray(16 * n, 16 * n + 16), place = { r: [m[0], m[4], m[8], m[1], m[5], m[9], m[2], m[6], m[10]], t: [m[12] / MM, m[13] / MM, m[14] / MM] };
+      for (let n = 0; n < count; n++) { const m = buffer.subarray(16 * n, 16 * n + 16), place = over({ r: [m[0], m[4], m[8], m[1], m[5], m[9], m[2], m[6], m[10]], t: [m[12] / MM, m[13] / MM, m[14] / MM] });
         // (a chain that climbs over the teeth of its sprocket is the scene itself)
         for (let i = 0; i < bodies.length; i++) { if (!at[i] || (teeth.test(bodies[i].name) && pose.channels.slips % 1 > 0)) continue; looks++; const hit = crossing(link, place, bodies[i].solid, at[i]); if (hit) note(`${name} | ${bodies[i].name}`, hit); } }
     }

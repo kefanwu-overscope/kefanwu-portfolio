@@ -76,7 +76,7 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Free play and sheared screws on Mk.7",
         "paragraphs": [
-          "Mk.7 had 5° when new and 10° after some driving. That made the car unpleasant to drive. On Mk.7 the two screws in the lower steering shaft sheared.",
+          "Mk.7 had 5° when new and 10° after approximately 40 km. That made the car unpleasant to drive. On Mk.7 the two screws in the lower steering shaft sheared.",
           "I was steering lead in the Cockpit subteam and wrote the requirements for the new column."
         ],
         "detailParagraphs": [
@@ -829,7 +829,7 @@ window.caseStudyData = {
     "title": "AURA swerve drive.",
     "label": "Autonomous luggage robot / Mechanical Engineer",
     deck: "Front-wheel swerve modules for a luggage robot with a 200 lb payload target.",
-    description: "Front-wheel swerve modules developed through chain, clearance, and steering revisions; the robot carried 300 lb against a 200 lb target.",
+    description: "Front-wheel swerve modules developed through chain, clearance, and steering revisions; the robot carried a race car and its driver, about 400 lb together, against a 200 lb target.",
     engineering: {
       "goal": "Drive and steer a luggage robot under a 200 lb payload using two compact front modules.",
       "constraints": [
@@ -840,7 +840,7 @@ window.caseStudyData = {
         [
           "Payload capacity",
           "Loaded robot test",
-          "300 lb carried, exceeding the initial 200 lb target.",
+          "Carried a race car and its driver, about 400 lb together, against a 200 lb target.",
           "Tested"
         ],
         [
@@ -880,8 +880,8 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "300 lb carried in testing, against a 200 lb initial payload target.",
-        "300 lb"
+        "About 400 lb carried in testing: a race car and its driver, against a 200 lb target.",
+        "About 400 lb"
       ],
       [
         "Status",
@@ -942,11 +942,11 @@ window.caseStudyData = {
         "label": "Validation",
         "title": "Payload test and steering limits",
         "paragraphs": [
-          "The robot carried 300 lb in testing, above its 200 lb target.",
+          "The robot carried a race car and its driver, about 400 lb together, in testing, above its 200 lb target.",
           "Steering stayed slow. It also had no encoder, so a skipped step could not be detected or corrected."
         ],
         "detailParagraphs": [
-          "The robot carried 300 lb in testing, exceeding the initial 200 lb target. LPD3806 encoders on the 3/8-inch front shafts provide speed and displacement feedback; the roughly 1 m/s² acceleration figure remains a design target.",
+          "The robot carried a race car and its driver, about 400 lb together, in testing, exceeding the initial 200 lb target. LPD3806 encoders on the 3/8-inch front shafts provide speed and displacement feedback; the roughly 1 m/s² acceleration figure remains a design target.",
           "The carrying result did not remove the steering-speed tradeoff. The team identified DC steering motors with absolute encoders as a future redesign, using the chain-skipping and response behavior to define the next decision."
         ],
         "image": 5,

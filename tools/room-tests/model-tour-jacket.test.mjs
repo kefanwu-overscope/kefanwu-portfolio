@@ -1,4 +1,4 @@
-// The jA/Cket cooling module's tour (project-model-tour-jacket-20261224.js): its words against the page's own data, by the path each
+// jA/Cket's tour (project-model-tour-jacket-20270113.js): the whole product, then its cooling module: its words against the page's own data, by the path each
 // one names; exact seeking both ways; the two results of the thermal model always together; the test's fourteen readings; its marks on
 // the parts they speak of; its made parts against the drawing's numbers. Node alone, no browser: tools/hero-tests/model-tour-jacket.test.cjs
 // is the Chrome side, tools/model-tour/jacket-tour/clearance.mjs the sweep for parts that touch.
@@ -8,7 +8,10 @@ import test from 'node:test';
 import vm from 'node:vm';
 import { gunzipSync } from 'node:zlib';
 import { buildTimeline, cameraAt, channelAt, lineWeight, captionAt, captionWindows, overlayDraw, beatIndexAt, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
-import { TOUR, RIG, CUT, CLAMPS, JET, MODULE, screwAt, pairOf } from '../../project-model-tour-jacket-20261224.js';
+import { TOUR, RIG, CUT, CLAMPS, JET, MODULE, screwAt, pairOf } from '../../project-model-tour-jacket-20270113.js';
+import { WHOLE, WHOLE_NAMES, RESHAPE, curveNow, CLAMP_BACK } from '../../project-model-tour-jacket-air-20270113.js';
+import { BATTERY, HEATER, OPENING, SWELL, ports, hoseCurve, swelling } from '../../project-model-tour-jacket-whole-20270113.js';
+import { CAPTION_IN, CAPTION_OUT, CAPTION_STAGGER } from '../../project-model-tour-20261221.js';
 import { PARTS, BLOCK, DRAWING, U, place, SIGHT, PROGRAM, cutterAt, WATER, RING_AROUND, ringPoint, PELTIER } from '../../project-model-tour-jacket-kit-20261224.js';
 import { clampSolids, CLAMP, turned } from '../../project-model-tour-waterjet-20261223.js';
 import { WATERJET_ROOM } from '../../project-model-tour-waterjet-machine-20261223.js';
@@ -20,8 +23,8 @@ import { triangulate } from '../../project-model-tour-solids-20261224.js';
 import { readBufferView } from '../../studio-motion-runtime.js';
 
 const root = new URL('../../', import.meta.url), read = (name) => readFile(new URL(name, root), 'utf8');
-const catalog = JSON.parse(await read('assets/studio-motion/index.json')), entry = catalog.projects.jacket, folder = `assets/studio-motion/${entry.manifest.replace(/[^/]+$/, '')}`;
-const manifest = JSON.parse(await read(`assets/studio-motion/${entry.manifest}`));
+const catalog = JSON.parse(await read('assets/studio-motion/index.json')), entry = catalog.projects.jacket, own = /jacket: '(assets\/model-tour\/jacket-whole-20270113\/manifest\.[0-9a-f]{16}\.json)'/.exec(await read('project-case-3d.js'))[1], folder = own.replace(/[^/]+$/, '');
+const manifest = JSON.parse(await read(own)), module = JSON.parse(await read(`assets/studio-motion/${entry.manifest}`));
 const timeline = buildTimeline(TOUR), beatOf = (id) => timeline.beats.find((beat) => beat.id === id);
 const flowMarks = () => beatOf('floors').overlays.flatMap((o) => o.items || []).filter((item) => item.label && /L\/min|CFM/.test(item.label.text));
 const nodes = new Map(manifest.nodes.map((node) => [node.name, { name: node.name, group: node.group, position: node.transform.position, quaternion: node.transform.quaternion }]));
@@ -35,21 +38,23 @@ const words = (text) => text.split(/\s+/).filter(Boolean).length;
 const data = vm.createContext({ window: {} });
 for (const name of ['project-data.js', 'case-study-data.js', 'case-study-supplements.js', 'case-study-media.js']) vm.runInContext(await read(name), data, { filename: name });
 const field = (path) => path.replace(/\[(\d+)\]/g, '.$1').split('.').reduce((value, key, i) => (i ? value?.[key] : data.window[key]), null);
-const fold = (value) => String(value).replace(/\s+/g, ' ').trim();
+const fold = (value) => String(value).replace(/\s+/g, ' ').trim().replace(/[.]$/, '').toLowerCase(); // (a shorter phrase of a sentence starts with a capital and ends with a stop, as in steering's tour)
 
-test('The tour is listed with its own file, thirteen steps in two chapters; two minutes at most; every line long enough on the stage', async () => {
-  assert.equal(TOUR_MODULES.jacket, './project-model-tour-jacket-20261224.js');
-  assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'target', 'heat-path', 'paths', 'size', 'model', 'floors', 'cover', 'base', 'seal', 'assembly', 'test', 'status']);
-  assert.deepEqual(timeline.chapters.map(({ label, count }) => [label, count]), [['Design', 7], ['Fabrication', 6]]);
-  assert(timeline.duration > 105 && timeline.duration <= 120, `${timeline.duration} s`);
+test('The tour is listed with its own file, seventeen steps in two chapters; about 25 s longer than the module\'s tour was; every caption short, and long enough on the stage to read', async () => {
+  assert.equal(TOUR_MODULES.jacket, './project-model-tour-jacket-20270113.js');
+  assert.deepEqual(timeline.beats.map((beat) => beat.id), ['whole', 'inside', 'cooling', 'heating', 'result', 'target', 'heat-path', 'paths', 'size', 'model', 'floors', 'cover', 'base', 'seal', 'assembly', 'test', 'status']);
+  assert.deepEqual(timeline.chapters.map(({ label, count }) => [label, count]), [['Design', 11], ['Fabrication', 6]]);
+  assert(timeline.duration > 140 && timeline.duration <= 119.4 + 26, `${timeline.duration} s`);
   const listed = (await read('case-study.js')).match(/jacket: \{ id: '([^']+)', module: '(\d+)', steps: (\d+), chapters: (\[\[.*?\]\]), subject: '([^']+)', footprint: \{ x0: ([\d.]+), x1: ([\d.]+), y0: ([\d.]+), y1: ([\d.]+) \} \}/);
   assert(listed, 'case-study.js lists the tour');
-  assert.deepEqual([listed[1], listed[2], Number(listed[3]), listed[5]], [TOUR.id, '20261224', TOUR.beats.length, TOUR.subject]);
-  assert.deepEqual(JSON.parse(listed[4].replaceAll("'", '"')), [['Design', 7], ['Fabrication', 6]]);
+  assert.deepEqual([listed[1], listed[2], Number(listed[3]), listed[5]], [TOUR.id, '20270113', TOUR.beats.length, TOUR.subject]);
+  assert.deepEqual(JSON.parse(listed[4].replaceAll("'", '"')), [['Design', 11], ['Fabrication', 6]]);
   assert.deepEqual(listed.slice(6, 10).map(Number), ['x0', 'x1', 'y0', 'y1'].map((key) => TOUR.footprint[key]));
   for (const beat of timeline.beats) for (const narrow of [false, true]) for (const [k, [a, b]] of captionWindows(beat, narrow).entries()) {
-    const said = k && beat.again ? beat.again : beat, line = (narrow && said.phoneLine) || said.line, title = (narrow && said.phoneTitle) || said.title, count = words(title.text) + words(line.text);
-    assert(b - a >= Math.max(4.3, 0.18 * count) - 1e-9, `${beat.id}: ${(b - a).toFixed(2)} s for ${count} words`);
+    const said = k && beat.again ? beat.again : beat, line = (narrow && said.phoneLine) || said.line, title = (narrow && said.phoneTitle) || said.title, count = words(title.text) + words(line.text) + words(said.evidence?.text || '');
+    // (all of a caption at full strength for 1 s and a third of a second a word: the engine's fades and the lag from line to line left out)
+    const whole = b - a - CAPTION_IN - CAPTION_OUT - (said.evidence ? 2 : 1) * CAPTION_STAGGER; assert(whole >= 1 + count / 3 - 1e-9, `${beat.id}: ${whole.toFixed(2)} s for ${count} words`);
+    assert(count <= (beat.id === 'model' && k ? 20 : 15), `${beat.id}: ${count} words`);
     assert(a >= beat.start && b <= beat.end, `${beat.id}: its words stay in the beat`);
   }
   assert.deepEqual(tourConflicts(timeline), []);
@@ -66,14 +71,15 @@ test('Every word on the stage is the page\'s own, in the field or the figure it 
     assert(fold(page).includes(fold(text)), `${beat} ${where}: "${text}" is not in ${source}`);
   }
   const said = strings.map((s) => s.text).join(' \n ');
-  for (const never of [/32\.3/, /34\.4/, /83\.4/, /\b300 W\b(?!.*model)/, /batter(y|ies)/i, /reservoir/i, /\btap(ped)?\b/i, /glue|epoxy|paste/i, /\u2197/]) for (const { text, field: where } of strings) if (!/note/.test(where)) assert(!never.test(text), `${where}: ${never}`);
+  for (const never of [/32\.3/, /34\.4/, /83\.4/, /\b300 W\b(?!.*model)/, /batter(y|ies)(?<!12\sV battery)/i, /\b(Ah|lithium|dakota)\b/i, /reservoir/i, /\btap(ped)?\b/i, /glue|epoxy|paste/i, /\u2197/]) for (const { text, field: where } of strings) if (!/note/.test(where)) assert(!never.test(text), `${where}: ${never}`);
   // The temperature that was read is a surface's, and the lines say whose.
   for (const { text } of strings.filter((s) => s.beat === 'test' && /temperature|\u00b0C at the start/i.test(s.text))) assert(!/\bair\b/i.test(text));
-  assert.match(said, /Estimated before the build, for an assumed 103 W of heat/);
+  assert.match(said, /Estimated before the build, for an assumed 103 W of heat/); assert.match(said, /the work of teammates/); assert.match(said, /The goal for the air is still open/);
+  assert(!strings.some((s) => s.beat === 'heating' && /\d/.test(s.text)), 'no number of the heater\'s');
   assert.equal(beatOf('floors').phoneLine, undefined, 'a phone keeps "estimated" and "assumed"');
   // The figures drawn beside the parts are the line's own.
   const marks = flowMarks().map((item) => item.label.text);
-  assert.deepEqual(marks, ['at least 0.74 L/min', 'at least 37.3 CFM']); for (const text of marks) assert(beatOf('floors').line.text.includes(text));
+  assert.deepEqual(marks, ['at least 0.74 L/min', 'at least 37.3 CFM']); for (const text of marks) assert(field(beatOf('floors').line.source).includes(text));
 });
 
 test('The thermal model: measured first; both of its results drawn, named and said together, on phones too; the numbers are the page\'s', () => {
@@ -81,7 +87,7 @@ test('The thermal model: measured first; both of its results drawn, named and sa
   const beat = beatOf('model'), chart = beat.overlays.find((overlay) => overlay.kind === 'runs');
   assert.deepEqual(chart.runs, PAGE.MODEL_RUNS);
   assert.deepEqual([chart.labels.measured.text, chart.labels.untuned.text, chart.labels.tuned.text], ['Measured', 'Model, no offset', 'Model, with offset']);
-  assert.match(beat.again.line.text, /with an offset set by hand for each run; 1\.5 to 27°C too hot without it/);
+  assert.match(beat.again.line.text, /3\.2°C of the measured maximum; without, it was 1\.5 to 27°C too hot/); assert.equal(beat.again.title.text, 'With an offset set by hand');
   assert.equal(beat.again.phoneLine, undefined, 'a phone keeps both halves');
   assert.equal(chart.ticks.length, 4); assert(!chart.ticks.some((tick) => /250|295|300/.test(tick.text)), 'a group is named by its logged power');
   const drawn = (t, still = false) => { const runs = TOOLS.runsAt(chart, t, still); return Object.fromEntries(['measured', 'untuned', 'tuned'].map((key) => [key, runs.map((run) => run[key])])); };
@@ -126,7 +132,7 @@ test('Seeking is exact both ways: forward, back and in any order the same stage;
   for (let k = 0; k < times.length; k++) { const t = times[(k * 47) % times.length]; assert.equal(shot(t), kept.get(t), `any order at ${t.toFixed(2)} s`); }
 });
 
-test('The first picture and the last are the cover: every part of the module in its own place, nothing else on the stage', () => {
+test('The first picture and the last are the cover: the whole product closed, every part of it in its own place, nothing else on the stage', () => {
   for (const t of [0, timeline.duration]) {
     const pose = poseAt(t);
     for (const node of nodes.values()) {
@@ -138,10 +144,15 @@ test('The first picture and the last are the cover: every part of the module in 
     }
     for (const part of made.values()) assert.equal(placeAt(pose, part), null, `${part.name} at ${t}`);
   }
-  const turned = channelsAt(timeline.duration).fan; assert(Math.abs(turned - Math.round(turned)) < 1e-6, `the fans stop on whole turns (${turned})`);
+  const { fan, heatFan } = channelsAt(timeline.duration); for (const turned of [fan, heatFan]) assert(Math.abs(turned - Math.round(turned)) < 1e-6, `the fans stop on whole turns (${turned})`);
+  // The cooling module is the published one, part for part, in the same places; round it stands the rest of the product.
+  assert.equal(nodes.size, MODULE.length + WHOLE_NAMES.length);
+  for (const was of module.nodes) { const now = nodes.get(was.name); assert(now, was.name); assert.deepEqual([now.position, now.quaternion], [was.transform.position, was.transform.quaternion], was.name); }
+  // Between its opening and its end the tour is the module's: nothing of the product round it.
+  for (const id of ['heat-path', 'paths', 'size', 'model', 'floors', 'cover', 'base', 'seal', 'assembly', 'test']) { const beat = beatOf(id); for (const t of [beat.start + 1e-3, beat.hold + beat.start, beat.end - 1e-3]) { const pose = poseAt(t); for (const name of WHOLE_NAMES) assert.equal(placeAt(pose, nodes.get(name)), null, `${name} in ${id}`); } }
 });
 
-test('Nothing jumps: no part of the module moves more than 40 mm in a sixtieth of a second (24 is the fastest hand-over)', () => {
+test('Nothing jumps: no part of the product moves more than 40 mm in a sixtieth of a second (24 is the fastest hand-over)', () => {
   // (a part is followed at the middle of its box: the module's meshes stand in the module's own axes)
   const middle = new Map(manifest.nodes.map(({ name, geometry: { position: { decode } } }) => [name, decode.offset.map((v, k) => v + decode.scale[k] * 65535 / 2)]));
   const turned = ([x, y, z, w], [a, b, c]) => { const tx = 2 * (y * c - z * b), ty = 2 * (z * a - x * c), tz = 2 * (x * b - y * a); return [a + w * tx + y * tz - z * ty, b + w * ty + z * tx - x * tz, c + w * tz + x * ty - y * tx]; };
@@ -177,14 +188,14 @@ test('Marks lie on what they speak of: the box round the module, the two flows a
   const inside = ({ lo, hi }, p, slack = 0) => p.every((v, k) => v > lo[k] - slack && v < hi[k] + slack), flows = flowMarks().map((item) => item.points[0]);
   assert(inside(box(/^Pump/), flows[0], 6 * U), 'the water\'s flow stands at the pump'); assert(inside(box(/^Radiator (fan|frame)/), flows[1], 12 * U), 'the air\'s flow stands at the radiator\'s fans');
   // The box of the plan is 350 by 350 by 200 mm, and the module fits it.
-  const whole = box(/./), size = whole.hi.map((v, k) => (v - whole.lo[k]) / U).sort((a, b) => a - b); assert(size[0] < 200 && size[1] < 350 && size[2] < 350, `${size.map((v) => v.toFixed(0))} mm`);
+  const whole = box(new RegExp(`^(${MODULE.map((name) => name.replace(/[()]/g, '\\$&')).join('|')})$`)), size = whole.hi.map((v, k) => (v - whole.lo[k]) / U).sort((a, b) => a - b); assert(size[0] < 200 && size[1] < 350 && size[2] < 350, `${size.map((v) => v.toFixed(0))} mm`);
   const edges = beatOf('target').overlays.flatMap((o) => o.items || [o]).flatMap((o) => o.points || []), span = [0, 1, 2].map((k) => (Math.max(...edges.map((p) => p[k])) - Math.min(...edges.map((p) => p[k]))) / U).sort((a, b) => a - b);
   span.forEach((v, k) => assert(Math.abs(v - [200, 350, 350][k]) < 0.6, `the box is ${v.toFixed(1)} mm`));
   // The sight line comes to the ring's middle; seen from the thermometer the ring lies on the ends of the heatsink's fins, or between two
   // of them, and nothing of the module stands before it.
   const ring = beatOf('test').overlays.find((o) => o.tone === 'blue').points, line = beatOf('test').overlays.find((o) => o.points?.length === 2).points;
   const middle = [0, 1, 2].map((k) => ring.slice(0, -1).reduce((s, p) => s + p[k], 0) / (ring.length - 1)); assert(Math.hypot(...line[1].map((v, k) => v - middle[k])) < 0.5 * U);
-  const meshes = manifest.nodes.map((n) => ({ name: n.name, p: readBufferView(buffer, n.geometry.position), i: readBufferView(buffer, n.geometry.index), at: n.transform.position }));
+  const meshes = manifest.nodes.filter((n) => MODULE.includes(n.name)).map((n) => ({ name: n.name, p: readBufferView(buffer, n.geometry.position), i: readBufferView(buffer, n.geometry.index), at: n.transform.position }));
   const first = ([x0, y, z]) => { let best = { x: Infinity }; for (const { name, p, i, at } of meshes) for (let f = 0; f < i.length; f += 3) { const [a, b, c] = [0, 1, 2].map((k) => { const o = 3 * i[f + k]; return [p[o] + at[0], p[o + 1] + at[1], p[o + 2] + at[2]]; }), d = (b[1] - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (b[2] - a[2]); if (Math.abs(d) < 1e-12) continue; const u = ((y - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (z - a[2])) / d, v = ((b[1] - a[1]) * (z - a[2]) - (y - a[1]) * (b[2] - a[2])) / d; if (u < 0 || v < 0 || u + v > 1) continue; const x = a[0] + u * (b[0] - a[0]) + v * (c[0] - a[0]); if (x > x0 && x < best.x) best = { x, name }; } return best; };
   let on = 0; for (const p of ring.slice(0, -1).filter((unused, k) => k % 3 === 0)) { const hit = first([line[0][0], p[1], p[2]]); assert(hit.x > p[0] - 0.5 * U, `${hit.name} stands before the ring`); if (Math.abs(hit.x - p[0]) < 0.5 * U) { assert.match(hit.name, /^Cold heatsink/); on += 1; } }
   assert(on >= 5, `${on} of 16 points of the ring lie on fins`); assert(SIGHT.lens < SIGHT.fins);
@@ -263,8 +274,35 @@ test('Triangles of a flat face cover it once, over its own points', () => {
 });
 
 test('No name of a maker, a person or a private place in the tour\'s own files', async () => {
-  for (const file of ['project-model-tour-jacket-20261224.js', 'project-model-tour-jacket-kit-20261224.js', 'project-model-tour-jacket-tools-20261224.js', 'project-model-tour-jacket-data-20261224.js', 'project-model-tour-solids-20261224.js', 'tools/model-tour/jacket-tour/shoot.cjs']) {
+  for (const file of ['project-model-tour-jacket-20270113.js', 'project-model-tour-jacket-air-20270113.js', 'project-model-tour-jacket-whole-20270113.js', 'tools/jacket-whole-20270113/parts.mjs', 'tools/jacket-whole-20270113/materials.mjs', 'tools/jacket-whole-20270113/README.md', 'project-model-tour-jacket-kit-20261224.js', 'project-model-tour-jacket-tools-20261224.js', 'project-model-tour-jacket-data-20261224.js', 'project-model-tour-solids-20261224.js', 'tools/model-tour/jacket-tour/shoot.cjs']) {
     const text = await read(file);
-    for (const never of [/drive\.google|docs\.google/i, /[\w.]+@[\w.]+\.(com|edu)/, /private\//, /\bhis\b|\bhim\b|\bhers\b/i, /klein|noctua|arctic|haas|tormach|omax|flow waterjet/i, /[\u4e00-\u9fff]/]) assert(!never.test(text), `${file}: ${never}`);
+    for (const never of [/drive\.google|docs\.google/i, /[\w.]+@[\w.]+\.(com|edu)/, /private\//, /\bhis\b|\bhim\b|\bhers\b/i, /dakota|klein|noctua|arctic|haas|tormach|omax|flow waterjet/i, /[\u4e00-\u9fff]/]) assert(!never.test(text), `${file}: ${never}`);
   }
+});
+
+test('Each side is connected before its air runs: hose on both ends, clamps closed, then the fan, the air, the jacket filling; one side at a time', () => {
+  for (const [id, side, key, other] of [['cooling', 'cool', 'cold', 'warm'], ['heating', 'warm', 'hot', 'cool']]) {
+    const beat = beatOf(id), seen = { on: 0, air: 0, fill: 0 };
+    for (let t = beat.start; t < beat.end; t += 1 / 30) {
+      const c = channelsAt(t), on = c[`${side}Port`] === 0 && c[`${side}Jacket`] === 0 && c[`${side}Away`] === 0, closed = c[`${side}ClampBag`] === 0 && c[`${side}ClampJacket`] === 0;
+      if (on && !seen.on) seen.on = t; if (c[`${side}Air`] > 0 && c[`${side}Run`] > 0) { assert(on && closed, `${id}: air at ${(t - beat.start).toFixed(2)} s`); seen.air ||= t; }
+      if (c[`${side}Fill`] > 0) { assert(seen.air); seen.fill ||= t; } assert.equal(c[`${other}Fill`], 0); assert.equal(c[`${other}Run`], 0); assert(!(c.blue > 0 && c.red > 0));
+      const curve = curveNow(c, key); if (on) { assert.equal(curve, curveNow(Object.fromEntries(RIG.channels.map((name) => [name, 0])), key)); }
+    }
+    assert(seen.on && seen.air > seen.on && seen.fill > seen.air, id);
+    const end = channelsAt(beat.end - 1e-4); for (const name of ['Air', 'Fill']) assert(end[side + name] < 0.01, `${id}: ${name} is over`);
+  }
+  const heating = beatOf('heating'), glow = (t) => channelsAt(heating.start + t).glow; assert.equal(glow(0.5), 0); assert(glow(4) > 0.5);
+});
+
+test('A hose runs from its outlet in the bag to its opening in the jacket; the jacket swells a little, outwards, and not at the back or the openings', () => {
+  for (const side of ['cold', 'hot']) {
+    const { frames, n } = hoseCurve(side), far = (a, b) => Math.hypot(...a.map((v, k) => v - b[k]));
+    assert(far(frames[0].o, ports[side].at) < 20); assert(far(frames[n].o, OPENING[side].at) < 20);
+  }
+  const way = [0, 0, 0]; assert.equal(swelling([-150, 100, -200], 0, 0, way), 0);
+  assert.equal(swelling([0, 0, -45], 1, 1, way), 0, 'the back lies on the bag'); assert(swelling(OPENING.cold.at, 1, 1, way) < 1e-9);
+  const d = swelling([0, 0, -300], 1, 0, way); assert(d > 5 && d <= SWELL && way[2] < -0.99, 'the front, outwards');
+  assert.deepEqual(Object.keys(RESHAPE).sort(), [...WHOLE.shell, ...WHOLE.straps, ...WHOLE.coolHose, ...WHOLE.warmHose].sort()); assert(CLAMP_BACK > 0);
+  assert.equal(BATTERY.at.length + HEATER.at.length, 6);
 });

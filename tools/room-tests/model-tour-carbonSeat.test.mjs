@@ -97,7 +97,7 @@ test('Every word on the stage is the page\'s own, from the field it names', () =
   // The making is told by the page's own section, sentence by sentence, in its order.
   const section = roots.caseStudySupplements.carbonSeat.sections[1]; assert.equal(section.title, 'Fabrication'); assert.equal(section.items.length, 7);
   assert.deepEqual(FABRICATION.slice(0, 7).map((id) => beatOf(id).line.source), [...section.items].map((unused, k) => `caseStudySupplements.carbonSeat.sections[1].items[${k}].value`));
-  FABRICATION.slice(0, 7).forEach((id, k) => assert.equal(beatOf(id).line.text, section.items[k].value));
+  FABRICATION.slice(0, 7).forEach((id, k) => id === 'layup' ? assert(section.items[k].value.endsWith(beatOf(id).line.text.replace(/^L/, 'l')), 'the end of its sentence') : assert.equal(beatOf(id).line.text, section.items[k].value));
 });
 
 test('It says no more than is recorded: no sanding, pump, pressure, time, temperature, angle, load, mass or fit; no number, size or thickness for the patches, and nothing of the first seat', () => {

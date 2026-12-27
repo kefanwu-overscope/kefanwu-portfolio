@@ -54,8 +54,7 @@ const JOIN = Object.freeze({
 });
 
 const GOAL = {
-  id: 'goal', eyebrow: 'Goal', title: text('Adjustable cue power and aiming', `${PAGE}chapters[0].title`), line: text('Reduce the need for a traditional pool stance and striking motion while keeping aim and shot strength under user control.', `${PAGE}engineering.goal`),
-  phoneLine: text('Reduce the need for a traditional pool stance and striking motion', `${PAGE}engineering.goal`),
+  id: 'goal', eyebrow: 'Goal', title: text('Adjustable cue power and aiming', `${PAGE}chapters[0].title`), line: text('Reduce the need for a traditional pool stance and striking motion.', `${PAGE}engineering.goal`),
   leader: null, duration: 5.9, travel: [0.2, 1.4], caption: [0.6, 5.5], hold: 3.2,
   camera: { early: true, ...JOIN.whole, path: [{ t: 3.4, ...JOIN.long }, { t: 5.9, ...JOIN.long, ...view(-15, 20) }] },
   pose: [], lines: [], channels: run(5.9),
@@ -67,8 +66,7 @@ const PACKAGE = {
   pose: [], lines: [], explode: { whole: [[0.2, 0], [2.0, 1], [4.2, 1], [6.5, 0]] }, channels: run(7.0),
 };
 const DRIVE = {
-  id: 'drive', eyebrow: 'Drive', title: text('Drive ratio', `${LOADING}[2].label`), line: text('The 2:1 chain drive halves the motor’s speed and doubles its torque at the pinion. An adjustable tensioner reduces chain skipping.', `${LOADING}[2].value`),
-  phoneLine: text('The 2:1 chain drive halves the motor’s speed and doubles its torque at the pinion.', `${LOADING}[2].value`),
+  id: 'drive', eyebrow: 'Drive', title: text('Drive ratio', `${LOADING}[2].label`), line: text('The 2:1 chain drive halves the motor’s speed and doubles its torque at the pinion.', `${LOADING}[2].value`),
   leader: null, duration: 11.0, travel: [0, CUT], caption: [0.6, 10.5], hold: 8.4,
   camera: { ...JOIN.drive, path: [{ t: CUT, ...JOIN.long, ...view(-20, 16) }, { t: 1.7, ...JOIN.drive }, { t: 11.0, ...JOIN.drive, ...view(-2, 5) }] },
   pose: [], lines: [], clear: [grain(LAUNCHER.filter((name) => !DRIVING.includes(name)), [0, 0.6])],
@@ -85,8 +83,7 @@ const TUBING = {
 };
 const FIRE = shot({ t: 4.6, from: PULLED, lift: 1.5, fire: 1.3, drop: 0.3, back: 7.0, home: 9.2 }), AGAIN = shot({ t: 12.1, from: PULLED, back: 12.9, home: 13.9 });
 const HOOKED = {
-  id: 'hook', eyebrow: 'Release', title: text('Hook and release', `${LOADING}[4].label`), line: text('The trigger lifts the hook off the cue bar and the tubing fires the cue. The rack stays back until the motor runs it forward and the hook catches the cue again.', `${LOADING}[4].value`),
-  phoneLine: text('The trigger lifts the hook off the cue bar and the tubing fires the cue.', `${LOADING}[4].value`),
+  id: 'hook', eyebrow: 'Release', title: text('Hook and release', `${LOADING}[4].label`), line: text('The trigger lifts the hook off the cue bar and the tubing fires the cue.', `${LOADING}[4].value`),
   leader: null, duration: 14.9, travel: [0, CUT], caption: [0.6, 14.4], hold: 12.4,
   camera: { ...JOIN.hook, path: [{ t: CUT, ...JOIN.pull, ...view(-12, 11) }, { t: 1.6, ...JOIN.hook, stop: true }, { t: 14.9, ...JOIN.hook }] },
   pose: [], lines: [], clear: [grain(['side', 'switch', 'rocker'], [0.1, 0.7])],
@@ -96,8 +93,7 @@ const HOOKED = {
 };
 const ONE = shot({ t: 3.0, from: HALF, back: 3.9, home: 4.6 }), OPEN_CLEAR = (out, back) => grain([...COVERS, ...NEAR, 'side', 'switch', 'rocker'], out, back);
 const SHOTS = {
-  id: 'shots', eyebrow: 'Shot strength', title: text('Tubing storage and trigger position', `${PAGE}chapters[1].title`), line: text('The trigger latch holds the cue and can be released at any point along the loading track, so the release position sets the shot.', 'caseStudySupplements.pool.sections[2].items[2].value'),
-  phoneLine: text('The trigger latch holds the cue and can be released at any point along the loading track', 'caseStudySupplements.pool.sections[2].items[2].value'),
+  id: 'shots', eyebrow: 'Shot strength', title: text('Tubing storage and trigger position', `${PAGE}chapters[1].title`), line: text('The release position sets the shot.', 'caseStudySupplements.pool.sections[2].items[2].value'),
   leader: null, duration: 9.6, travel: [0, CUT], caption: [1.6, 9.1], hold: 7.0,
   camera: { ...JOIN.shots, path: [{ t: CUT, ...JOIN.hook }, { t: 1.7, ...JOIN.shots, stop: true }, { t: 9.6, ...JOIN.shots }] },
   pose: [], lines: [], clear: [OPEN_CLEAR(null, [0.4, 0.9]), grain(['ball'], [4.6, 4.85], [4.95, 5.2])],
@@ -139,7 +135,7 @@ const BENT = {
 };
 const [ax, ay, az] = LATHE.axis, BAR = [ax + LATHE.face + 104, ay, az]; // (from the chuck's jaws to the tailstock's barrel)
 const TURNED = {
-  id: 'cue', eyebrow: 'Lathe', title: text('Turning the cue', `${CUE_WORK}[2].label`), line: text('I turned the cue from solid 6061 aluminum on a lathe. Keeping one diameter from end to end was the challenge.', `${CUE_WORK}[2].value`),
+  id: 'cue', eyebrow: 'Lathe', title: text('Turning the cue', `${CUE_WORK}[2].label`), line: text('I turned the cue from solid 6061 aluminum on a lathe.', `${CUE_WORK}[2].value`),
   leader: null, duration: 8.6, travel: [0, CUT], caption: [0.6, 8.2], hold: 6.6,
   camera: { ...see(-14, 22, BAR, 330, 184, [330, 262]), path: [{ t: CUT, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }, { t: 0.45, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }, { t: 0.46, ...see(-30, 26, BAR, 380, 226, [310, 300]), cut: true }, { t: 2.2, ...see(-14, 20, BAR, 326, 182, [330, 262]) }, { t: 8.6, ...see(-6, 13, BAR, 312, 174, [330, 262]) }] },
   pose: [], lines: [], clear: [grain(['cover'], [0, 0.4]), grain(['chuck', 'tailstock', 'live_centre', 'turning_tool'], null, [0.5, 0.9])],

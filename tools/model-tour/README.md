@@ -67,7 +67,7 @@ over the wheel has a mark each degree. For the last two the view closes in on th
 and the rack goes with it. The channel `play` (degrees each way) is how much of the wheel's turn the rig's rack does not follow; it is 0 in every
 other beat.
 
-- Owner's facts: the goal was within 2 degrees; Mk.7 had 5 when new and 10 after some driving; Mk.8 measures about 1.
+- Owner's facts: the goal was within 2 degrees; Mk.7 had 5 when new and 10 after approximately 40 km; Mk.8 measures about 1.
 - The angles are at their true size. They are drawn as the whole range from end to end; the owner did not say whether they are that or each way.
 - The two Mk.7 readings are on the Mk.7 model (next section); the labels say which car each reading is of.
 - Where in the column the play sits was not said. The wheel and all its shafts rock together and the rack does not: the difference is inside the
@@ -128,6 +128,15 @@ played one. A beat without `pace` is the same object as before, so no other tour
 
 Design is 87.84 s (was 60.7), the tour 160.1 s (was 128.8); the making beats are as they were. In a Design beat the words now come in as the view sets off, not late in its move.
 Checks: `tools/room-tests/model-tour-pace.test.mjs`.
+
+### The clock of the other tours (2026-12-28, `reading-pace-all-20261228`)
+
+The owner wanted the other tours as readable. They keep every number they were written with; `project-model-tour-clock-20270112.js` lists, by tour id and beat, `[[seconds into the beat, factor], ...]`: how
+many seconds a written second takes there, straight between the keys, 1 at both ends, never below 1. The engine's `clockStep` is the one place that uses it to move `t`; `playedTime` and
+`writtenTime` go there and back (the segments' lengths and fill, a point on the timeline, the length the page states). So `t`, `seekTime`, `timeline.duration` and every key are **written** seconds; a check that waits for the
+end waits for `playedLength(timeline)`. `loadTour` adds the clock; a tour built from its module alone, and a tour that is not in the table (aura, steering, jacket), runs at its written pace.
+Factors: up to 1.6 across the words; where that is not enough, a hold with a higher factor where the picture moves least, on a settled picture where there is one, else a slow fall and rise.
+Checks: `tools/room-tests/model-tour-clock.test.mjs`. A caption of a tour in the table says at most 21 words, title and evidence with it: a phrase of the page's own sentence (the captions in the tables of older dates below or above are as they were then).
 
 ### The bearings and the cross screws (2026-12-23, `steering-assembly-20261223`)
 
@@ -430,12 +439,13 @@ repository; the file here is its source, to read.
 
 ## The AURA module's tour (files dated 20261223)
 
-The front swerve module of AURA, the luggage robot: twelve beats, 112 s, in two chapters. Design (71.5 s): Result 10.5, Two wheels 8.5, Drive 9, Steering 9, Iteration 12, Step setting 7,
-Clearance 8, Test fit 7.5. Fabrication (40.5 s): Waterjet 12, TIG weld 11, Paint 6.5, Load test 11.
+The AURA luggage robot and its front swerve module: thirteen beats, 129.7 s, in two chapters (the first two beats since whole-models-20261228). Design (83.7 s): Robot 9.9, Turning 10.2, Result 10.5,
+Drive 9, Steering 9, Iteration 12, Step setting 7.6, Clearance 8, Test fit 7.5. Fabrication (46.0 s): Waterjet 12, TIG weld 11, Paint 6.5, Load test 16.5.
 
 | File | What it is |
 | --- | --- |
 | `project-model-tour-aura-20261223.js` | The tour: how the package's parts stand in each scene, its channels, words, cameras and light |
+| `project-model-tour-aura-robot-20270113.js` | The whole robot round the two modules, built in the page from numbers (no file is fetched), and how it drives: see "AURA's whole robot" below |
 | `project-model-tour-aura-kit-20261223.js` | The module's sizes, both chains, and where every group stands at any steering and wheel angle (the package's own kit, `tools/aura-20261223/`) |
 | `project-model-tour-aura-weld-20261223.js` | The one seam that is laid: bench, clamps, tacks, bead, torch, arc and rod, after the steering tour's mount weld |
 | `project-model-tour-aura-sheet-20261223.js` | The waterjet scene on the sheet-cutting kit |
@@ -452,18 +462,17 @@ the page's section "Fabrication" (`caseStudySupplements.aura.sections[4]`). They
 of 28 degrees is made twice, the second time eight times slower: 1600 steps for 200.
 
 **Drawn on it** (the shared drawing tools, `TOOLKIT-20261223.md`). *Drive:* a line on each sprocket from its middle to a tooth, so that the two speeds can be seen: the small one gets round 16 times while the large one does 9.
-*Clearance:* two small arrows at the gap between the running chain and the plate, without a number. *Load test:* the two loads as bars to one scale, 2 to 3, on the ground beside the module and not pressing on it.
+*Clearance:* two small arrows at the gap between the running chain and the plate, without a number. *Load test:* the two loads as bars to one scale, 1 to 2, on the ground beside the robot.
 
 **Schematic** (nothing of this is recorded, or the photographs do not show it):
 
-- *Two wheels:* the cut piece of the robot's deck over both modules; how much further the wheel on the inside of a turn is steered.
 - *Iteration:* that the old stepper stood level on a flat plate (what held it is not known), the way it takes to its new place, where along the chain it jumps, and how high a link climbs.
 - *Clearance:* the sizes of the gap are the model's; no number is given.
 - *Test fit:* which parts were printed and which were the real ones, the order they go together, and the printed parts' colour. How far the motor is slid in its slots to hang the chain is what the chain allows.
 - *Waterjet:* how the three plates were laid out on their sheet, that they were cut together, the sheet's size and clamps, the order and pace of the cuts (a time lapse), and that the holes were cut first.
 - *TIG weld:* the bench, the two clamps, the five tacks, which seam was laid first and in one pass, the rod, the torch's angle; the bare metal's beads and their tints.
 - *Paint:* the coat grows over the metal by itself, from the top down. How the parts were held or hung, and what they were sprayed with, is not shown.
-- *Load test:* the order the module goes together. The 300 lb was carried by the whole robot, so no arrow presses on this one module.
+- *Load test:* the order the module goes together, how the race car was put on the robot (it is lowered), how far its wheels swing; the driver, one plain figure in two greys: size and pose are not from a photograph, and the legs end under the cowl. That the robot drove with them on it is the owner's word; how far, how fast and whether it turned is not known, so it goes two turns of its wheels straight ahead, and the camera lags so that it crosses the picture.
 
 **Parts that meet.** `node tools/model-tour/aura-tour/clearance.mjs [--fps 30] [--chains 5] [--phone] [--beat id]` sweeps the whole tour with the package's own bodies, the tour's machines and clamps, and says which pairs run into
 each other, where and when. What may touch is listed in it with the reason (a bolt in its hole, a tooth in its chain, a screw in the deck). It then moves three parts a few millimetres and must find each.
@@ -478,6 +487,37 @@ and that a material slot may ask for a finish by name (`studio-finishes-20261223
 
 **How things come and go.** Nothing slides in from outside the stage: a group moves a hand's breadth (150 mm or less) and fades as one body while it moves. The machine of the waterjet scene is seen whole for a moment, then the picture
 closes on the sheet and its edges run out into the page; the cut plates then lie still while the machine goes, and the weld takes over the same plates in the same place.
+
+### AURA's whole robot (2026-12-27, files dated 20270113)
+
+Where the numbers come from. The team's photograph of the finished underside gives the layout: a camera was fitted to the board's four corners, both 80-tooth sprockets and the four 6 in wheels
+(1 to 3 px left over, up to 5.5 px at one rear wheel). The project's slides and its written report agree with it. The pictures are private and are not in this repository.
+
+| What | In the model | Known from |
+| --- | --- | --- |
+| Board | one maple board, 765 x 720 x 44 mm, no frame under it, no walls or cover | the photograph (outline, good to about 15 mm); the thickness and the front edge as in the module's package |
+| Front modules | the package's own two, their steering axes 493 mm apart | the photograph (about 10 mm). The first CAD had them 814.8 mm apart, on a tube frame that was not built |
+| Rear wheels | the same 6 in wheel, fixed, 492 mm behind the front axle, 481 mm apart (472 in the photograph) | the photograph; the fork's side plate is the project's cut file; its base and cross bar are the front one's |
+| Printed blocks over the rear forks | one green, one black, 34.5 mm high | the photograph; the height is what is left between fork and board |
+| Under the board | motor driver, two stepper drivers, fuse block, small computer with two boards; stop button on the front edge; blue foam on the corners | the photograph for the place; drawn as plain blocks, their exact sizes are not known |
+| Battery | upright in a bent sheet-metal holder on the rear edge, 181 x 130 x 166 mm, no label | two photographs: the same saw cut, holes and scratch beside it; along the edge good to about 30 mm |
+| Wires | a few tidy bundles | that they run there, the photographs; their exact routes are a judgement |
+| Race car | plain open-wheel car, about 1550 mm wheelbase, its frame on the board, its wheels in the air | one photograph, taken without the driver, read by eye; no number, name or logo |
+| Driver | a plain figure in the seat, no face, no helmet | the owner's word: about 400 lb is the race car together with its driver. Schematic. Neither one's own weight is known |
+| Two suitcases, orange strap | plain, no make | that it carried two large ones under an orange strap is in the project's demonstration film; their size, shape and colours are a judgement, no size is said |
+
+Left out, because no source shows where they sit: the depth camera, the computer's power bank, the laptop. With the race car on it the battery stays in its holder: the car only hid it in the photograph (the owner).
+
+How it is built (`turnedOver`): on its back, as the photographs of the build show it. The board comes over the module of the cover, both turn over, the rest is put on the underside, and the robot turns back onto its
+wheels. That is one move of everything on the stage, the running chains too. The order within it is a judgement.
+
+How it drives (`driveAt`): the middle of the rear axle runs straight, then through a left turn of 1.0 m radius, then straight again, 2.5 m in all. At every point both front wheels stand square to the one
+point on the rear axle's line that the robot turns about: 33.0 degrees inside, 21.5 outside in the steady turn (the model allows 38). Each of the four wheels goes round exactly as far as its own foot travels;
+both chains follow their wheel and their steering. The path, the radius and the speed are chosen for the picture, not measured, and the real robot only approached this geometry: the caption says so in the page's own words.
+The robot stays where it is on the stage and the floor passes under it (small crosses 400 mm apart, the lines the wheels leave, and in the turn the three lines that meet in the turning centre).
+
+The beat "Two wheels" is gone: "Turning" shows the same thing on the whole robot, and its 814.8 mm between the wheels was the first CAD's.
+Tests: `tools/room-tests/model-tour-aura-robot.test.mjs`; `tools/model-tour/aura-tour/clearance.mjs` sweeps the robot's parts with the rest.
 
 ## The shared engine (files dated 20261205)
 
@@ -2250,6 +2290,41 @@ How it is shown is an agent's choice throughout.
   ones are the plates with the base, the beads with what they join, the rod in the pool, and the torch with its own tungsten.
 
 # The cooling module's tour (jA/Cket, files dated 20261224; built 2026-12-24)
+
+**2026-12-27, label `jacket-20270113`: the whole product first.** The tour is now `project-model-tour-jacket-20270113.js`, 17 steps in 144.7 s (it was 13 in 119.4 s). It
+opens with the jacket and the backpack, shows what the bag holds, connects and runs the cooling side, then the heating side, goes on with the
+module's own steps as they were drawn before, and closes the product round the module at the end. The model, what is recorded in it and what is
+placed by eye: `tools/jacket-whole-20270113/README.md`. The card, `?story=classic` and the studio keep the module alone.
+
+| Seconds | Step | Words |
+|---|---|---|
+| 0.0–6.5 | `whole` | **jA/Cket** A backpack built to blow cooled or heated air into a jacket. |
+| 6.5–13.1 | `inside` | **The complete system** The cooling module, a heating module, one 12 V battery. |
+| 13.1–21.9 | `cooling` | **Cold side** Fan blows air along the cold fins to the jacket. |
+| 21.9–29.3 | `heating` | **Heating** A resistive heater, the work of teammates. |
+| 29.3–36.5 | `result` | **17°C drop at the cold heatsink** In about 6 minutes, on a measured 96 W. |
+| 36.5–42.2 | `target` | **Target** Air from 30 to 20°C, at least 100 W removed. |
+| 42.2–54.8 | `heat-path` | **The hot side sets the design** Four Peltier modules move heat. Then: **Peltier module** Takes up heat on one face and gives it off on the other. |
+| 54.8–65.6 | `paths` | **Water loop** Radiator to the pump, through the waterblock and back. Then: **Air path** Along the fins to the round outlet. |
+| 65.6–72.2 | `size` | **Fan trade-off** Gives up some air speed for a smaller module. |
+| 72.2–86.0 | `model` | **Validated on a PC cooler** At four power settings. Then: **With an offset set by hand** Within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot. |
+| 86.0–92.9 | `floors` | **Minimum flows** Estimated before the build, for an assumed 103 W of heat. |
+| 92.9–101.0 | `cover` | **Waterblock cover** Cut on the waterjet, with two threaded ports. |
+| 101.0–110.5 | `base` | **Waterblock base** Milled on the CNC mill in about two hours. |
+| 110.5–118.1 | `seal` | **Seal** An O-ring lies in the groove, and 12 screws close the cover. |
+| 118.1–123.6 | `assembly` | **Assembly** No leak on the first assembly. |
+| 123.6–136.1 | `test` | **Reading the temperature** Infrared thermometer aimed at the heatsink. Then: **Cold heatsink temperature** 23°C at the start, below 7°C from minute 4. (Measured) |
+| 136.1–144.7 | `status` | **Built and bench tested** The goal for the air is still open. |
+
+- `project-model-tour-jacket-whole-20270113.js`: the numbers (battery, heater, outlets, openings, hoses, the jacket's filling).
+  `project-model-tour-jacket-air-20270113.js`: the parts' movement, the channels (`cool...` and `warm...`), the hoses on their way, the air's marks, the
+  light strips and the coil's glow. Hoses, jacket and straps change shape in the page (`RIG.reshape`); nothing remembers, so seeking is exact.
+- Captions are a phrase of the page's field each names, compared without regard to a capital or a full stop. Each stands in full for at least 1 s and a
+  third of a second a word, both captions of a step with two. What was cut stays in the page.
+- The package holds the whole product, so the first picture needs all of it (0.90 MB, gzip; the module alone was 0.22). 253 parts is the most the renderer
+  can tell apart, and this tour has 253.
+- The figures of the parts below that name `20261224` describe the module's steps, which are unchanged in what they show; their times and words are the table above.
+
 # The brake rotor's tour (`project-model-tour-brakeSim-20261223.js`, 2026-12-24)
 
 The front brake of the FSAE brake page, on the shared engine: two chapters, one stage. The brake is the package of

@@ -458,7 +458,7 @@ Exact release SHA, backup checks and online status are recorded in
   159 chunks, weave, matching initial covers and startup poster behavior.
 - Walnut Telecaster body / Fender Deluxe Drive pickups; final steering M4,
   NARRco 17.4 in eye-to-eye and 4.0 in/rev; final brake diameter 7.4 in;
-  AURA target 200 lb / tested 300 lb / MY1016Z; bamboo 5.79–6.33 mm diameter.
+  AURA target 200 lb / tested about 400 lb (a race car and its driver together; 300 lb until 2026-12-27) / MY1016Z; bamboo 5.79–6.33 mm diameter.
 - Javelin props serve low-speed testing, routine operation and top-speed attempts.
   `Prop_Analysis.mlx` was found locally. Its 10-candidate RPM/pitch-speed/tip-Mach
   screening assumes 8S and 10% slip; keep it distinct from parallel-4S build records

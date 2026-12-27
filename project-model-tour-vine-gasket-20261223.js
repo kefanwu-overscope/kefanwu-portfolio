@@ -225,9 +225,8 @@ export function gasketBeat(joint, unit) {
   return {
     id: 'gasket', eyebrow: 'Sealing',
     title: text('Pressure vessel and sealing', 'projectData.vineRobot.details[1].title'),
-    line: text('Printed TPU 85A gaskets (0.5-3 mm) for five seal families; the soft durometer conforms to FDM layer lines under bolt preload, making the printed vessel sealable.', 'projectData.vineRobot.highlights[1]'),
+    line: text('Printed TPU 85A gaskets conform to the FDM surfaces.', 'caseStudyData.vineRobot.chapters[1].detailParagraphs[0]'),
     // (under a phone's picture there is room for three lines)
-    phoneLine: text('Printed TPU 85A gaskets conform to the FDM surfaces.', 'caseStudyData.vineRobot.chapters[1].detailParagraphs[0]'),
     leader: null, duration: long, travel: [0, 0.001], caption: [0.5, 8.6], hold: 7.1,
     camera: { ...view(-22, 6), lens: 14, fit: [], aim: on(9, 5.6), span: mm(60, 50), margin: 1,
       path: [

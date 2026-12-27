@@ -2,11 +2,12 @@
 // page's own data, how its parts stand and move, what the making scenes hold to, and its place on the two project pages. In Node without a browser; the Chrome side is
 // tools/hero-tests/model-tour-aura.test.cjs, the sweep for parts that run into each other tools/model-tour/aura-tour/clearance.mjs.
 import assert from 'node:assert/strict';
+import { robotAt } from '../../project-model-tour-aura-robot-20270113.js';
 import { gunzipSync } from 'node:zlib';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
-import { beatIndexAt, buildTimeline, cameraAt, captionAt, channelAt, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
+import { beatIndexAt, buildTimeline, cameraAt, CAPTION_IN, CAPTION_OUT, CAPTION_STAGGER, captionAt, channelAt, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
 import { AXLE, OLD_STEERING, ORIGIN, STEERING, UNITS_PER_MM as MM } from '../../project-model-tour-aura-kit-20261223.js';
 import { CLAMPS, CUT, JET_LONG } from '../../project-model-tour-aura-sheet-20261223.js';
 import { HOUSING_PLATES } from '../../project-model-tour-aura-plates-20261223.js';
@@ -15,6 +16,7 @@ import { WATERJET_ROOM } from '../../project-model-tour-waterjet-machine-2026122
 import { PLATES } from '../aura-20261223/outlines.mjs';
 import { OPENINGS } from '../aura-20261223/parts.mjs';
 import { BENCH_W, GROUPS, RIG, SHEET, stepperShift, TOUR } from '../../project-model-tour-aura-20261223.js';
+import { fullyShown, readingTime } from '../../project-model-tour-pace-20270111.js';
 import { decode } from '../aura-20261223/check.mjs';
 import { poolAt, TACKS } from '../../project-model-tour-aura-weld-20261223.js';
 
@@ -31,23 +33,26 @@ const data = vm.createContext({ window: {} }); for (const f of ['project-data.js
 const roots = { caseStudyData: data.window.caseStudyData, projectData: data.window.projectData, caseStudySupplements: data.window.caseStudySupplements };
 const field = (path) => path.replace(/\[(\d+)\]/g, '.$1').split('.').reduce((value, key, i) => (i ? value?.[key] : roots[key]), null), words = (s) => s.split(/\s+/).filter(Boolean).length;
 
-test('Twelve beats in two chapters, 112 s; every caption stands long enough for its words, once the camera is there', () => {
+test('Thirteen beats in two chapters, 129.7 s; every caption stands long enough for its words, once the camera is there', () => {
   assert.equal(TOUR_MODULES.aura, './project-model-tour-aura-20261223.js'); assert.equal(TOUR.key, 'aura');
-  assert.deepEqual(timeline.beats.map((b) => b.id), ['result', 'two-wheels', 'drive', 'steering', 'iteration', 'step-setting', 'clearance', 'test-fit', 'waterjet', 'weld', 'paint', 'load-test']);
-  assert.deepEqual(timeline.chapters.map((c) => c.label), ['Design', 'Fabrication']); assert.equal(TOUR.chapters[1].from, 8); assert.ok(Math.abs(timeline.duration - 112) < 1e-9, `${timeline.duration}`);
+  assert.deepEqual(timeline.beats.map((b) => b.id), ['robot', 'turn', 'result', 'drive', 'steering', 'iteration', 'step-setting', 'clearance', 'test-fit', 'waterjet', 'weld', 'paint', 'load-test']);
+  assert.deepEqual(timeline.chapters.map((c) => c.label), ['Design', 'Fabrication']); assert.equal(TOUR.chapters[1].from, 9); assert.ok(Math.abs(timeline.duration - 129.7) < 1e-9, `${timeline.duration}`);
   for (const beat of TOUR.beats) {
-    const shows = [[beat.caption, beat.line]].concat(beat.then ? [[beat.captionAgain, beat.then.line]] : []);
-    shows.forEach(([[a, b], line], i) => { const n = words(line.text) + (i ? 0 : words(beat.title.text)); assert.ok(b - a >= Math.max(4.3, 0.18 * n) - 1e-9, `${beat.id}: ${(b - a).toFixed(1)} s for ${n} words`); assert.ok(b <= beat.duration, beat.id); });
+    // (whole-models-20261228: a title of a few words and one short line, all of it fully there for 1 s and a third of a second a word)
+    for (const [caption, line] of [[beat.caption, beat.line]].concat(beat.then ? [[beat.captionAgain, beat.then.line]] : [])) {
+      const says = { ...beat, caption, line }, stands = fullyShown(says, { fadeIn: CAPTION_IN, fadeOut: CAPTION_OUT, stagger: CAPTION_STAGGER });
+      assert.ok(words(`${beat.title.text} ${line.text}`) <= 14, `${beat.id}: ${beat.title.text} ${line.text}`); assert.ok(stands >= readingTime(says) - 1e-9, `${beat.id}: ${stands} s of ${readingTime(says)}`); assert.ok(caption[1] <= beat.duration, beat.id);
+    }
     assert.ok(beat.hold > beat.caption[0] + 0.6 && beat.hold < beat.caption[1] - 0.3, `${beat.id}: its hold shows the caption`);
   }
 });
 
 test('Every string on stage is the page\'s own, word for word, from the field it names; the skipping was reduced, never solved', () => {
-  const strings = stageStrings(TOUR), flat = (s) => String(s).replace(/\s+/g, ' '); assert.ok(strings.length >= 25);
+  const strings = stageStrings(TOUR), flat = (s) => String(s).replace(/\s+/g, ' '); assert.ok(strings.length >= 24);
   for (const { beat, field: at, text, source } of strings) {
     if (/^(mark|figure|chart):/.test(source || '')) continue;
-    assert.match(source, /^(caseStudyData|projectData|caseStudySupplements)\.aura\./, `${beat}/${at}`); const whole = flat(field(source)), first = text[0].toLowerCase() + text.slice(1);
-    assert.ok(whole.includes(text) || whole.includes(first), `${beat}/${at}: "${text}" is in ${source}`);   // (a part of a sentence takes a capital)
+    assert.match(source, /^(caseStudyData|projectData|caseStudySupplements)\.aura\./, `${beat}/${at}`); const whole = flat(field(source)), said = flat(text), first = said[0].toLowerCase() + said.slice(1);
+    assert.ok(whole.includes(said) || whole.includes(first), `${beat}/${at}: "${text}" is in ${source}`);   // (a part of a sentence takes a capital)
   }
   const all = strings.map((s) => s.text).join(' '); assert.match(all, /reduced skipping/); assert.doesNotMatch(all, /\bsolved|eliminat|fixed the/i); assert.doesNotMatch(all, /\b(?:his|her|he|she|I)\b/);
   // who welded, cut or painted is said by the page's own sentences, and those name nobody
@@ -80,7 +85,7 @@ test('No part jumps: from one frame to the next what is seen moves less than 30 
 });
 
 test('The modules steer inside the range the model allows, together one way, the wheel on the inside of the turn further', () => {
-  let most = 0; for (const t of every(0.05)) { const { steer, steer2, second } = channelsAt(t); assert.ok(steer <= 38 && steer >= -179, `${steer} at ${t}`); assert.ok(steer2 >= -24, `${steer2} at ${t}`); if (second > 0.99 && Math.abs(steer) > 5 && Math.abs(steer2) > 5) { assert.equal(Math.sign(steer), Math.sign(steer2)); most = Math.max(most, Math.abs(steer - steer2)); } }
+  let most = 0; for (const t of every(0.05)) { const { first, second, channels } = poseAt(t), [a, b] = [first.steer, second.steer].map((v) => v * 180 / Math.PI); assert.ok(a <= 38 && a >= -179, `${a} at ${t}`); assert.ok(b >= -24 && b <= 38, `${b} at ${t}`); if (channels.second > 0.99 && a > 5) { assert.ok(a > b && b > 0); most = Math.max(most, a - b); } }
   assert.ok(most > 4, `${most}`);
   // 18 to 80: the small sprocket turns as much further
   const turn = (name, c) => { const { quaternion: q } = placed(RIG.pose(state, { channels: { ...channelsAt(0), ...c } }), name); return 2 * Math.atan2(q[2], q[3]) * 180 / Math.PI; };
@@ -154,8 +159,8 @@ test('What is drawn on the module: a line on each sprocket, the gap where it is,
   for (const { on, points } of drive) { const { low, high } = box(on), middle = low.map((v, k) => (v + high[k]) / 2), r = (high[2] - low[2]) / 2; for (const p of points) assert.ok(Math.hypot(p[1] - middle[1], p[2] - middle[2]) < r, `${on}: off its sprocket`); assert.ok(Math.hypot(points[0][1] - middle[1], points[0][2] - middle[2]) < 0.35 * r, `${on}: not from its middle`); }
   const [gap] = marks('clearance'), chain = box('Drive chain pin ends'), plate = box('Housing side, motor side'), xs = [gap.from[0], gap.to[0]].sort((a, b) => a - b);
   assert.ok(Math.abs(xs[0] - chain.high[0]) < 0.2 * MM && Math.abs(xs[1] - plate.low[0]) < 0.2 * MM, `the gap is ${xs.map((x) => x / MM)}, the chain ends at ${chain.high[0] / MM}, the plate begins at ${plate.low[0] / MM}`); assert.equal(gap.label, undefined, 'no number for it');
-  const loads = marks('load-test'), long = loads.map(({ points: [a, b] }) => Math.hypot(...a.map((v, k) => v - b[k]))); assert.deepEqual(loads.map((m) => m.label.text), ['200 lb target', '300 lb carried']); assert.ok(Math.abs(long[1] / long[0] - 1.5) < 1e-9);
-  for (const { points } of loads) for (const p of points) assert.ok(p[2] < box('Tyre').low[2] - 10 * MM, 'beside the module, under the ground it stands on');
+  const loads = marks('load-test'), long = loads.map(({ points: [a, b] }) => Math.hypot(...a.map((v, k) => v - b[k]))); assert.deepEqual(loads.map((m) => m.label.text), ['200 lb target', 'about 400 lb']); assert.ok(Math.abs(long[1] / long[0] - 2) < 1e-9);
+  for (const { points } of loads) for (const p of points) assert.ok(Math.abs(p[2] - box('Tyre').low[2]) < 4 * MM && p[0] < robotAt(-800, 0, 0)[0], 'on the ground, beside the robot and the car');
 });
 
 test('Paint comes on by itself, from the bare housing to the painted one; then the module goes together round it', () => {
@@ -163,10 +168,10 @@ test('Paint comes on by itself, from the bare housing to the painted one; then t
   assert.ok(shown(t0 + 0.1).every((n) => /^Bare: Housing|^Weld bead/.test(n)), shown(t0 + 0.1).join()); let last = 0; for (const t of every(0.05, t0, t0 + 6.4)) { const { coat } = channelsAt(t); assert.ok(coat >= last - 1e-9); last = coat; } assert.equal(last, 1);
   assert.ok(shown(t0 + 6).every((n) => /^Housing /.test(n)), shown(t0 + 6).join());
   // (one housing at a time: the painted one takes the bare one's place in one step, once it has come to rest)
-  let bare = null; for (const t of every(1 / 60, start('weld'), start('load-test'))) { const now = shown(t), [a, b] = ['Bare: Housing side, outer', 'Housing side, outer'].map((n) => now.includes(n)); assert.ok(a !== b, `${a && b ? 'two housings' : 'no housing'} at ${t.toFixed(2)}`);
+  let bare = null; for (const t of every(1 / 60, start('weld') + 0.004, start('load-test'))) { const now = shown(t), [a, b] = ['Bare: Housing side, outer', 'Housing side, outer'].map((n) => now.includes(n)); assert.ok(a !== b, `${a && b ? 'two housings' : 'no housing'} at ${t.toFixed(2)}`);
     if (a) bare = placed(poseAt(t), 'Bare: Housing side, outer'); else if (bare) { const after = placed(poseAt(t), 'Housing side, outer'); near(bare.position, after.position, 1e-3, 'where it stands'); assert.ok(Math.abs(bare.quaternion.reduce((sum, v, k) => sum + v * after.quaternion[k], 0)) > 0.99999, 'turned as it was'); bare = null; } }
   const t1 = start('load-test'), load = TOUR.beats.at(-1); assert.ok(shown(t1 + 0.1).includes('Housing base with its ear')); assert.equal(channelsAt(t1 + 6).open, 0); assert.equal(channelsAt(t1 + 6).slid, 0); assert.equal(channelsAt(t1 + 6.05).laid, 1);
-  assert.equal(load.evidence.text, 'Tested'); assert.ok(!(load.overlays || []).some((o) => /arrow|force|load/i.test(o.kind)), 'the load was on the whole robot: no arrow on one module');
+  assert.equal(load.title.text, 'Extreme test'); assert.match(load.line.text, /^Drove with a race car and its driver, about 400\slb$/); assert.doesNotMatch(stageStrings(TOUR).map((s) => s.text).join(' '), /\b300\b|\bm\/s\b|\bmph\b|\bmet(?:er|re)s?\b|\bminutes?\b/); assert.ok(!(load.overlays || []).some((o) => /arrow|force|load/i.test(o.kind)), 'the load was on the whole robot: no arrow on one module');
 });
 
 test('The tour\'s own files come after it has started, and are the plain ones already published; no name of a maker, a person or a private folder', () => {
@@ -174,13 +179,13 @@ test('The tour\'s own files come after it has started, and are the plain ones al
   assert.equal(new Set(names).size, names.length); for (const { file, base } of Object.values(TOUR.assets.files)) assert.ok(existsSync(new URL((base || TOUR.assets.base).replace('./', '') + file, root)), file);
   for (const spec of TOUR.assets.parts) for (const name of spec.replaces || []) assert.ok(names.includes(name), name);
   for (const beat of TOUR.beats) for (const { parts = [], except = [] } of beat.clear || []) for (const name of [...parts, ...except]) assert.ok(names.includes(name) || GROUPS.includes(name) || manifest.nodes.some((n) => n.group === name), `${beat.id}: ${name}`);
-  for (const f of ['project-model-tour-aura-20261223.js', 'project-model-tour-aura-kit-20261223.js', 'project-model-tour-aura-weld-20261223.js']) assert.doesNotMatch(read(f), /[A-Za-z]:[\\/]|\/Users\/|drive\.google|OMAX|Miller|\b(?:his|her|he|she)\b/, f);
+  for (const f of ['project-model-tour-aura-20261223.js', 'project-model-tour-aura-kit-20261223.js', 'project-model-tour-aura-weld-20261223.js', 'project-model-tour-aura-robot-20270113.js']) assert.doesNotMatch(read(f), /[A-Za-z]:[\\/]|\/Users\/|drive\.google|OMAX|Miller|\b(?:his|her|he|she)\b/, f);
   assert.ok(AXLE === 76.2);
 });
 
 test('Both project pages show the tour as they show the others, with its own cover, drawing and model; ?story=classic keeps the pinned story\'s', () => {
   const source = read('case-study.js'), entry = /aura: (\{ id: 'aura-20261223'.*\}),\n/.exec(source)[1], info = Function(`return ${entry}`)();
-  assert.deepEqual([info.id, info.module, info.steps, info.subject], [TOUR.id, '20261223', TOUR.beats.length, TOUR.subject]); assert.deepEqual(info.footprint, { ...TOUR.footprint }); assert.deepEqual(info.chapters, [['Design', 8], ['Fabrication', 4]]);
+  assert.deepEqual([info.id, info.module, info.steps, info.subject], [TOUR.id, '20261223', TOUR.beats.length, TOUR.subject]); assert.deepEqual(info.footprint, { ...TOUR.footprint }); assert.deepEqual(info.chapters, [['Design', 9], ['Fabrication', 4]]);
   const controller = read('project-case-3d.js'); assert.equal(Function(`return ${/const TOUR_MODELS = (\{[\s\S]*?\});/.exec(controller)[1]}`)().aura, `${PACKAGE}${listing}`); assert.match(controller, /const ownModel = tourMode \? TOUR_MODELS\[key\] : undefined;/);
   assert.equal(JSON.parse(read('assets/studio-motion/index.json')).projects.aura.manifest, 'aura/manifest.04a5825a491acd77.json', 'the pinned story and the room keep the model they were made for');
   for (const width of [480, 960, 1200, 1800]) assert.ok(existsSync(new URL(`assets/editorial/aura-20261223/aura-wide-${width}.webp`, root)));

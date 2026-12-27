@@ -71,7 +71,7 @@ const source = /\n  const VALUE = [\s\S]*?\n  const summaryRows = editorial\.sum
 const summary = (editorial) => vm.runInNewContext(`${source}\nsummaryRows`, { editorial, escape });
 
 test('Six results open with their figure; the other eleven keep their sentence', () => {
-  const FIGURES = { steering: 'About 1°', brakeSim: '22%', jacket: '17°C', scanner: '2,206', aura: '300 lb', lineFollower: '33.6%' };
+  const FIGURES = { steering: 'About 1°', brakeSim: '22%', jacket: '17°C', scanner: '2,206', aura: 'About 400 lb', lineFollower: '33.6%' };
   assert.equal(Object.keys(pages).length, 17);
   for (const [key, editorial] of Object.entries(pages)) {
     assert.deepEqual([...editorial.summary].map(([label]) => label), ['My role', 'Result', 'Status'], key);
@@ -99,7 +99,7 @@ test('In the three facts a number stays with its unit, pair and range, a dash wi
     scanner: [pages.scanner.summary[0][1].split(' ').slice(-2).join(' '), '140 × 165 mm.', 'sensor range.'],
     brakeSim: ['project —', 'fatigue analysis.', '350–450°C', '(target 80%).', 'not measured.'],
     jacket: ['four —', 'control design.', '6 minutes,', '96 W.', 'was seen.', 'was measured.'],
-    aura: ['Engineer —', 'fabricated mounts.', '200 lb', 'payload target.', 'identified redesign.'],
+    aura: ['Engineer —', 'fabricated mounts.', '200 lb', 'identified redesign.'],
     carbonSeat: ['project —', 'service access.', '20 main', '5–10', 'patch plies.', 'on Mk.8.'],
     seat: ['driver seat.', '5052-H32', 'car’s seat.', 'a failure.'],
     materialTest: ['cross-section model.', '30 membrane', '11 bamboo', 'EI =', '0.672 ± 0.063 N·m².'],

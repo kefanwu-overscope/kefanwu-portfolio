@@ -4749,7 +4749,7 @@ const TOUR_ASSETS = Object.freeze({ base: './assets/model-tour/steering-machines
   files: Object.freeze({ ...MK7_KIT.files, ...MACHINING_BASE, ...WELD_KIT.files }),
   parts: Object.freeze([...MK7_KIT.parts, ...MACHINING_PARTS(), ...WELD_KIT.parts]) });
 // ---- The two goals (steering-goals-20261227) ----
-// Free play, in the owner's numbers: Mk.7 had 5 degrees when new and 10 after some driving; the goal for Mk.8 was within 2; about 1 is
+// Free play, in the owner's numbers: Mk.7 had 5 degrees when new and 10 after approximately 40 km; the goal for Mk.8 was within 2; about 1 is
 // measured. They did not say whether that is the whole range or each way: it is drawn as the whole range. The two Mk.7 readings are on the
 // Mk.7 model (MK7_KIT; until its file is in, and if it fails, the Mk.8 model stands in for it as before: `needs` and `without`), the goal and the
 // measured value on Mk.8. Where in the column the play sits was not said either: the wheel and its shafts turn and the rack stands still
@@ -4874,7 +4874,7 @@ export const STEERING_TOUR = Object.freeze({
       id: 'freeplay', eyebrow: 'Goal',
       title: text('The main goal was steering free play within 2°.', 'caseStudyData.steering.engineering.goal'),
       phoneTitle: text('Steering free play within 2°', 'caseStudyData.steering.engineering.goal'),
-      line: text('Mk.7 had 5° when new and 10° after some driving.', 'caseStudyData.steering.chapters[0].paragraphs[0]'),
+      line: text('Mk.7 had 5° when new and 10° after approximately 40 km.', 'caseStudyData.steering.chapters[0].paragraphs[0]'),
       leader: null,
 // steering-mk7-20270110: 8.2 s, was 6.95: the Mk.7 steering for its two readings, then Mk.8 for the goal and the measured value. The one is
       // gone into the page's white before the other comes out of it, as the camera moves: never two at once.
@@ -4898,11 +4898,11 @@ export const STEERING_TOUR = Object.freeze({
         { kind: 'mark', type: 'path', needs: 'mk7', points: DIAL_COMB_MK7, tone: 'ink', weight: 1, casing: 0, draw: [0.75, 1.1], out: [3.35, 3.55] },
         { kind: 'mark', type: 'path', needs: 'mk7', points: [[0, 0.40, 0], [0, 0.945, 0]].map(([, r]) => vScale(DIAL_MK7.up, r / MM)), on: 'mk7-wheel', tone: 'blue', weight: 1.6, casing: 0, draw: [0.85, 1.1], out: [3.35, 3.55] },
         playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [0.9, 1.2], [2.1, 2.3], { needs: 'mk7' }, DIAL_MK7),
-        playRange(FREE_PLAY.driven, free('Mk.7 after some driving, 10°', 'driven'), [2.3, 2.65], [3.35, 3.55], { needs: 'mk7' }, DIAL_MK7),
+        playRange(FREE_PLAY.driven, free('Mk.7 after approximately 40 km, 10°', 'driven'), [2.3, 2.65], [3.35, 3.55], { needs: 'mk7' }, DIAL_MK7),
         { kind: 'mark', type: 'path', without: 'mk7', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [0.7, 1.1], out: [3.7, 3.9] },
         { kind: 'mark', type: 'path', without: 'mk7', points: [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [0.8, 1.1], out: [3.7, 3.9] },
         playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [0.9, 1.2], [2.1, 2.3], { without: 'mk7' }),
-        playRange(FREE_PLAY.driven, free('Mk.7 after some driving, 10°', 'driven'), [2.3, 2.65], [3.35, 3.55], { without: 'mk7' }),
+        playRange(FREE_PLAY.driven, free('Mk.7 after approximately 40 km, 10°', 'driven'), [2.3, 2.65], [3.35, 3.55], { without: 'mk7' }),
         { kind: 'mark', type: 'path', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [4.15, 4.5], out: [6.95, 7.25] },
         { kind: 'mark', type: 'path', points: [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [4.25, 4.5], out: [6.95, 7.25] },
         playRange(FREE_PLAY.goal, free('Goal, 2°', 'goal'), [4.5, 4.85], [6.95, 7.25]),

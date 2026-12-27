@@ -465,7 +465,7 @@ not cropped). He has not seen the stills yet; this is an agent decision he can c
   a heading and its content.
 - Cards: 3 / 2 / 1 columns, media boxes unchanged. Hairline, hanging case number 01-16, title
   (Inter Tight 600 24/32), two-line meta (context, role), result; rows aligned by subgrid. Only
-  real results are inked: 0.9 kg, 23%, 19%, 2,206-point, 300 lb, 33.6%. Javelin has an
+  real results are inked: 0.9 kg, 23%, 19%, 2,206-point, about 400 lb, 33.6%. Javelin has an
   "In progress" tag; ansysCfd's download is the text link "Workflow (.zip)" in its meta.
   LineFollower is "Olin PIE · Two-person team". Nothing beside a title.
 - Card waiting state: `PENCIL` 0.45 (was 0.3). Everything else from 2026-11-09 stays.

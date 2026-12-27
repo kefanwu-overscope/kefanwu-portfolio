@@ -253,7 +253,7 @@ test('Every string on stage is the page\'s own words, FEA_RESULT\'s numbers, or 
     // steering-goals-20261227: the free-play dial's four readings, each a number the page's own sentences give, and the two marks on the joint.
     if (item.source.startsWith('freeplay:')) {
       const key = item.source.slice(9), page = ['engineering.goal', 'chapters[0].paragraphs[0]', 'chapters[3].paragraphs[1]'].map((at) => field(`caseStudyData.steering.${at}`)).join(' ');
-      assert.equal(item.text, { new: 'Mk.7 new, 5°', driven: 'Mk.7 after some driving, 10°', goal: 'Goal, 2°', measured: 'Measured, about 1°' }[key], `${item.beat}/${item.field}`);
+      assert.equal(item.text, { new: 'Mk.7 new, 5°', driven: 'Mk.7 after approximately 40 km, 10°', goal: 'Goal, 2°', measured: 'Measured, about 1°' }[key], `${item.beat}/${item.field}`);
       assert(page.includes(`${FREE_PLAY[key]}°`) && item.text.endsWith(`${FREE_PLAY[key]}°`), `${item.text}: the page's number`);
       continue;
     }
@@ -604,9 +604,9 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
     const html = await read(page);
     assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=tours-20270106">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=copy-20270109/, page);
-    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=pace-20270111"/, page);
-    assert.match(html, /project-case-3d\.js\?v=rotor-v3-20270107/, page);
+    assert.match(html, /case-study\.js\?v=whole-20270113/, page);
+    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=pace-20270112"/, page);
+    assert.match(html, /project-case-3d\.js\?v=jacket-20270113/, page);
   }
   assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261227">/);
   assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tours-20261227'\)/);

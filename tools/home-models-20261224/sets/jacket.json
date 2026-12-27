@@ -1,0 +1,132 @@
+{
+  "key": "jacket",
+  "package": {
+    "branch": "jacket-whole",
+    "commit": "8ffe85af9f4a03b1f9f54e3528970bcfab6e50a1",
+    "manifest": "assets/model-tour/jacket-whole-20270113/manifest.773499ba27f0e999.json",
+    "sha256": "773499ba27f0e9998e4bf1e123f6a68c2a882df5a475dc60e783b20ce3cd6817"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/home-models-20270113/jacket-wide-480.webp?v=6b238b1e0fe1"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/home-models-20270113/jacket-wide-960.webp?v=661d0ae24213"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/home-models-20270113/jacket-wide-1200.webp?v=87758975da74"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/home-models-20270113/jacket-wide-1800.webp?v=193b51411231"
+      }
+    ],
+    "of": "made here",
+    "ink": [
+      0.2687,
+      0.1452,
+      0.7312,
+      0.8548
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -8.801418085654364,
+        4.320143893184498,
+        -8.49853999333381
+      ],
+      "target": [
+        0.2668509078234462,
+        1.2973875620252266,
+        -1.2439247985515656
+      ],
+      "up": [
+        0.1966980114623935,
+        0.9677542163949759,
+        0.15735840916991498
+      ],
+      "zoom": 1,
+      "frameWidth": 12.461751795681234,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/model-tour/jacket-whole-20270113/geometry.482142aa27500f7b.bin.gz": "4c041eb09d92",
+      "assets/model-tour/jacket-whole-20270113/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/model-tour/jacket-whole-20270113/manifest.773499ba27f0e999.json": "d0bb710ca392",
+      "assets/model-tour/jacket-whole-20270113/motion.c79db0de248eb43a.bin.gz": "1af9559d52e6",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "773499ba27f0e9998e4bf1e123f6a68c2a882df5a475dc60e783b20ce3cd6817",
+    "placed": [
+      "assets/editorial/home-models-20270113/jacket-wide-480.webp",
+      "assets/editorial/home-models-20270113/jacket-wide-960.webp",
+      "assets/editorial/home-models-20270113/jacket-wide-1200.webp",
+      "assets/editorial/home-models-20270113/jacket-wide-1800.webp"
+    ]
+  },
+  "arrival": {
+    "row": [
+      "3850434cf6",
+      4,
+      "home-20270113"
+    ],
+    "why": "From the wearer outwards: the jacket and its light strips, what the bag holds, the two hoses with their clamps, the bag and its straps.",
+    "loose": [],
+    "bytes": {
+      "900": 28628,
+      "1800": 45572
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        -8.801418085654364,
+        4.320143893184498,
+        -8.49853999333381
+      ],
+      "target": [
+        0.2668509078234462,
+        1.2973875620252266,
+        -1.2439247985515656
+      ],
+      "up": [
+        0.1966980114623935,
+        0.9677542163949759,
+        0.15735840916991498
+      ],
+      "zoom": 1,
+      "frameWidth": 12.461751795681234,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/model-tour/jacket-whole-20270113/geometry.482142aa27500f7b.bin.gz": "4c041eb09d92",
+      "assets/model-tour/jacket-whole-20270113/initial-motion.d77850f2a898c5c1.bin.gz": "97965420468d",
+      "assets/model-tour/jacket-whole-20270113/manifest.773499ba27f0e999.json": "d0bb710ca392",
+      "assets/model-tour/jacket-whole-20270113/motion.c79db0de248eb43a.bin.gz": "1af9559d52e6",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "773499ba27f0e9998e4bf1e123f6a68c2a882df5a475dc60e783b20ce3cd6817",
+    "placed": [
+      "assets/detail-drawing-home-20270113/jacket.3850434cf6/"
+    ]
+  }
+}

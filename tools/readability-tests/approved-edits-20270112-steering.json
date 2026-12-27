@@ -1,0 +1,23 @@
+{
+ "status": "owner approval 2026-12-27: the Mk.7 steering reached 10° of free play after approximately 40 km (was: after some driving)",
+ "edits": [],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    0,
+    "paragraphs"
+   ],
+   "from": [
+    "Mk.7 had 5° when new and 10° after some driving. That made the car unpleasant to drive. On Mk.7 the two screws in the lower steering shaft sheared.",
+    "I was steering lead in the Cockpit subteam and wrote the requirements for the new column."
+   ],
+   "value": [
+    "Mk.7 had 5° when new and 10° after approximately 40 km. That made the car unpleasant to drive. On Mk.7 the two screws in the lower steering shaft sheared.",
+    "I was steering lead in the Cockpit subteam and wrote the requirements for the new column."
+   ]
+  }
+ ]
+}

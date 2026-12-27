@@ -86,10 +86,10 @@
     steering: { id: 'steering-20261203', steps: 15, chapters: [['Design', 10], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
     // Two chapters (2026-12-24): Design, nine steps; Fabrication, five.
     vineRobot: { id: 'vineRobot-20261223', module: '20261223', steps: 14, chapters: [['Design', 9], ['Fabrication', 5]], subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 }, solid: true },
-    // Two chapters: Design (eight steps) and Fabrication (four).
-    aura: { id: 'aura-20261223', module: '20261223', steps: 12, chapters: [['Design', 8], ['Fabrication', 4]], subject: 'swerve module', footprint: { x0: 0.220, x1: 0.780, y0: 0.178, y1: 0.821 } },
-    // Two chapters: Design (seven steps) and Fabrication (six).
-    jacket: { id: 'jacket-20261224', module: '20261224', steps: 13, chapters: [['Design', 7], ['Fabrication', 6]], subject: 'cooling module', footprint: { x0: 0.328, x1: 0.672, y0: 0.193, y1: 0.807 } },
+    // Two chapters: Design (nine steps) and Fabrication (four).
+    aura: { id: 'aura-20261223', module: '20261223', steps: 13, chapters: [['Design', 9], ['Fabrication', 4]], subject: 'swerve module', footprint: { x0: 0.220, x1: 0.780, y0: 0.178, y1: 0.821 } },
+    // Two chapters: Design (eleven steps) and Fabrication (six).
+    jacket: { id: 'jacket-20270113', module: '20270113', steps: 17, chapters: [['Design', 11], ['Fabrication', 6]], subject: 'heated and cooled jacket', footprint: { x0: 0.269, x1: 0.731, y0: 0.146, y1: 0.855 } },
     // Two chapters: Design (five steps) and Fabrication (four).
     seat: { id: 'seat-20261223', module: '20261223', steps: 9, chapters: [['Design', 5], ['Fabrication', 4]], subject: 'driver seat', footprint: { x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 } },
     // Two chapters (2026-12-24): Design, three steps; Fabrication, eight.
@@ -229,7 +229,7 @@
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
   // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
-  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20270107/', materialTest: 'assets/editorial/home-models-20261227/', lineFollower: 'assets/editorial/home-models-20261227/', pool: 'assets/editorial/home-models-20261229/', telecaster: 'assets/editorial/home-models-20261229/', education: 'assets/editorial/home-models-20270103/', ftc: 'assets/editorial/home-models-20270103/' };
+  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', jacket: 'assets/editorial/home-models-20270113/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20270107/', materialTest: 'assets/editorial/home-models-20261227/', lineFollower: 'assets/editorial/home-models-20261227/', pool: 'assets/editorial/home-models-20261229/', telecaster: 'assets/editorial/home-models-20261229/', education: 'assets/editorial/home-models-20270103/', ftc: 'assets/editorial/home-models-20270103/' };
   // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
   const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc'];
   const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
@@ -243,6 +243,8 @@
   };
   const cover = { ...editorial.cover, ...coverFiles(key) };
   const nextCover = coverFiles(nextKey);
+  // The jacket's tour opens on the whole product; the published cover, and its words, show the cooling module alone.
+  if (tourKey === 'jacket') cover.alt = 'A translucent white jacket with a black backpack on its back; a flexible grey hose runs from the backpack into the side of the jacket.';
   // The kit was the last low-framed cover. Keep the optional crop table empty for the current set.
   const nextFrame = {}[nextKey];
   const nextZoom = nextFrame ? nextFrame[0] : 1;
@@ -746,7 +748,7 @@
       poster.addEventListener('load', onDecoded, { once: true });
       poster.addEventListener('error', onDecoded, { once: true });
     }
-    import('./project-motion-arrival.js?v=rotor-v3-20270107').then(({ frameArrival }) => {
+    import('./project-motion-arrival.js?v=jacket-20270113').then(({ frameArrival }) => {
       if (done) return;
       claimed = true;
       stop();

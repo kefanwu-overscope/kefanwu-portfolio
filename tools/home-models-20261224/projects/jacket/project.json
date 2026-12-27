@@ -1,0 +1,40 @@
+{
+  "package": {
+    "branch": "jacket-whole",
+    "commit": "8ffe85af",
+    "manifest": "assets/model-tour/jacket-whole-20270113/manifest.773499ba27f0e999.json"
+  },
+  "arrival": {
+    "why": "From the wearer outwards: the jacket and its light strips, what the bag holds, the two hoses with their clamps, the bag and its straps.",
+    "steps": [
+      [
+        "name^:Jacket",
+        "name:Light strips"
+      ],
+      [
+        "group:fixed",
+        "group:radiatorFans",
+        "group:divider",
+        "group:heatsink",
+        "group:outlet",
+        "group:coldFan",
+        "group:peltier",
+        "group:base",
+        "group:ring",
+        "group:cover",
+        "group:loop",
+        "group:strapScrews",
+        "name^:Heater",
+        "name^:Battery"
+      ],
+      [
+        "name^:Hose, cool",
+        "name^:Hose, warm",
+        "name^:Clamp, "
+      ],
+      [
+        "name^:Backpack"
+      ]
+    ]
+  }
+}

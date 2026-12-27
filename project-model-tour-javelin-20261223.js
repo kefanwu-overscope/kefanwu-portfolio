@@ -349,8 +349,7 @@ const WING_VIEW = { ...SHAPE_VIEW, aim: at(118, -76, -58), span: mm(240, 158), p
 const SHAPE = {
   id: 'shape', eyebrow: 'Shape',
   title: text('Aerodynamics and structure', `${DATA}.details[1].title`),
-  line: text('The airframe combines a Von Karman ogive nose, swept wing, NACA-0008 stabilizers, and motor fairings to pursue low drag.', 'caseStudySupplements.javelin.sections[4].items[1].value'),
-  phoneLine: text('Von Karman ogive nose, swept wing, NACA-0008 stabilizers, and motor fairings', 'caseStudySupplements.javelin.sections[4].items[1].value'),
+  line: text('Von Karman ogive nose, swept wing, NACA-0008 stabilizers, and motor fairings.', 'caseStudySupplements.javelin.sections[4].items[1].value'),
   leader: null, duration: 8.2, travel: [0, 0.001], caption: [0.7, 7.0], hold: 2.6,
   camera: { ...JOIN.shape, path: [{ t: 0.001, ...JOIN.shape }, { t: 3.4, ...SHAPE_VIEW, fit: AIRCRAFT, at: [0.1], margin: 1.03, lens: 16 }, { t: 4.6, ...WING_VIEW }, { t: 6.5, ...WING_VIEW }, { t: 7.8, ...JOIN.open }, { t: 8.2, ...JOIN.open }] },
   light: light(8.2, SHOP), pose: [], lines: [],

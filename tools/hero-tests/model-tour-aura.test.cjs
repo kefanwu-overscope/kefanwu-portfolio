@@ -110,7 +110,7 @@ test("AURA swerve module model tour", { skip: chromium ? false : "Playwright is 
         const { ctx, page, errors } = await open(options, URL_CS);
         await ready(page);
         const beats = await page.evaluate(() => window.__caseTour.timeline.beats.map((b) => ({ id: b.id, kinds: (b.overlays || []).map((o) => o.kind) })));
-        for (const index of [3, 7, 0, 10, 5, 2, 8, 6, 11, 1, 4, 9]) {
+        for (const index of [3, 7, 0, 10, 5, 2, 12, 8, 6, 11, 1, 4, 9]) {
           await page.evaluate((i) => window.__caseTour.seekBeat(i), index); await sleep(700);
           const beat = beats[index], s = await tourState(page), at = `${size} ${beat.id}`;
           assert.equal(s.caption, index); assert.equal(s.playing, false);
@@ -118,7 +118,7 @@ test("AURA swerve module model tour", { skip: chromium ? false : "Playwright is 
           const list = await labels(page);
           for (const label of list) assert.ok(label.inside && label.size >= 11, `${at}: "${label.text}" ${JSON.stringify(label)}`);
           assert.equal(overlaps(list), null, `${at}: labels overlap ${overlaps(list)}`);
-          assert.deepEqual(list.map(({ text }) => text).sort(), beat.id === "load-test" ? ["200 lb target", "300 lb carried"] : [], at);
+          assert.deepEqual(list.map(({ text }) => text).sort(), beat.id === "load-test" ? ["200 lb target", "about 400 lb"] : [], at);
           const cap = await page.evaluate(() => { const c = document.querySelector(".tour-caption"), lines = [...c.querySelectorAll("p")].filter((n) => n.textContent.trim() && getComputedStyle(n).display !== "none").map((n) => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); });
             return { stacked: getComputedStyle(c).position !== "absolute", bottom: c.getBoundingClientRect().bottom, ink: Math.max(...lines.map((r) => r.bottom)), right: Math.max(...lines.map((r) => r.right)), stage: document.querySelector(".tour-stage").getBoundingClientRect().bottom, controls: document.querySelector(".tour-controls").getBoundingClientRect().top }; });
           assert.ok(cap.ink <= (cap.stacked ? cap.bottom : cap.stage) && (!cap.stacked || cap.ink <= cap.controls), `${at}: the words fit ${JSON.stringify(cap)}`);
@@ -134,7 +134,8 @@ test("AURA swerve module model tour", { skip: chromium ? false : "Playwright is 
       await ready(page);
       const beats = await beatTimes(page), at = async (id, x) => { await page.evaluate((v) => window.__caseTour.seekTime(v), beats[id] + x); await sleep(300); };
       await page.evaluate(() => window.__caseTour.pause());
-      await at("two-wheels", 4.5); for (const name of ["Tyre", "Second module: Tyre"]) assert.equal(await visible(page, name), true, name);
+      await at("robot", 9); for (const name of ["Tyre", "Second module: Tyre", "Rear tyre, left", "Rear tyre, right", "Robot board", "Battery", "Luggage strap"]) assert.equal(await visible(page, name), true, name);
+      await at("turn", 6); for (const name of ["Tyre", "Second module: Tyre", "Rear tyre, left", "Turning lines", "Wheel tracks"]) assert.equal(await visible(page, name), true, name);
       await at("iteration", 5); assert.equal(await visible(page, "Old layout: Flat stepper plate"), true); assert.equal(await visible(page, "Blue stepper bracket"), false);
       await at("iteration", 11); assert.equal(await visible(page, "Old layout: Flat stepper plate"), false); assert.equal(await visible(page, "Blue stepper bracket"), true); assert.equal(await visible(page, "Idler rollers"), true);
       await at("test-fit", 4.4); assert.equal(await visible(page, "Printed: Housing side, outer"), true); assert.equal(await visible(page, "Housing side, outer"), false);
@@ -152,7 +153,7 @@ test("AURA swerve module model tour", { skip: chromium ? false : "Playwright is 
         await ready(page);
         const beats = await beatTimes(page), clip = await stageClip(page);
         await page.evaluate(() => window.__caseTour.pause());
-        for (const time of [beats.iteration + 6.6, beats.waterjet + 4.4, beats.weld + 5.2, beats["load-test"] + 3.4]) {
+        for (const time of [beats.iteration + 6.6, beats.waterjet + 4.4, beats.weld + 5.2, beats["load-test"] + 6.8]) {
           const shots = [];
           for (const away of [-2, 3]) { for (const at of [time + away, time]) { await page.evaluate((x) => window.__caseTour.seekTime(x), at); await sleep(400); } shots.push(await page.screenshot({ clip })); }
           const diff = await pixelDiff(page, ...shots);
@@ -223,7 +224,7 @@ test("AURA swerve module model tour", { skip: chromium ? false : "Playwright is 
       await sleep(2500);
       const s = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, instructions: document.querySelector("#tour-instructions").textContent, steps: Number(document.querySelector(".case-tour").dataset.tourSteps),
         shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length, cover: document.querySelector(".tour-stage .card-media > img").currentSrc }));
-      assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the swerve module model, in two chapters, Design \(eight steps\) and Fabrication \(four steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
+      assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the swerve module model, in two chapters, Design \(nine steps\) and Fabrication \(four steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
       assert.match(s.cover, /aura-20261223\/aura-wide-/);
       assert.equal(requests.filter(({ url }) => /studio-motion\/aura/.test(url)).length, 0, "no model requests");
       assert.deepEqual(errors, []);

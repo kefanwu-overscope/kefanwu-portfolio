@@ -155,7 +155,7 @@ test('It says no more than is recorded: no thickness, weld, rim, table or hand, 
 
 test('The analysis: the bare sheet, the simulated displacement of the asset, its load and its marks; two numbers and no other claim', () => {
   const said = stageStrings(TOUR).filter(({ beat }) => beat === 'analysis').map(({ text }) => text).join(' | '), beat = beatOf('analysis');
-  assert.equal(beat.line.text, 'Simulated at about 1 g of straight-line acceleration, 778 N on the back: the back moves by up to 14.3 mm.');
+  assert.equal(beat.line.text, 'Simulated at about 1 g of straight-line acceleration.');
   assert(!/safety|margin|yield|stress|measured|test|driver|lb|kg|thick/i.test(said), said);
   // The asset: every number of it is there, the legend ends at its largest value, and no point of the seat's own frame is outside the sheet.
   const raw = gunzipSync(readFileSync(new URL(`../../${FEA.field.url}`, import.meta.url))); assert.equal(raw.toString('latin1', 0, 4), 'FEA1');

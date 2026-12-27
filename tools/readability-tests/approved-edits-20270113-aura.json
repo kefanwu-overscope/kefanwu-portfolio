@@ -1,0 +1,150 @@
+{
+ "status": "owner approval 2026-12-27: AURA's tested payload is about 400 lb (a race car and its driver together, which the robot carried), no longer 300 lb; the 200 lb target stays. The one archive sentence that says it is on the page, so its number changes with the rest.",
+ "edits": [
+  {
+   "path": [
+    "caseStudyData",
+    "aura",
+    "description"
+   ],
+   "from": "Front-wheel swerve modules developed through chain, clearance, and steering revisions; the robot carried 300 lb against a 200 lb target.",
+   "value": "Front-wheel swerve modules developed through chain, clearance, and steering revisions; the robot carried a race car and its driver, about 400 lb together, against a 200 lb target."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "aura",
+    "engineering",
+    "checks",
+    0,
+    2
+   ],
+   "from": "300 lb carried, exceeding the initial 200 lb target.",
+   "value": "Carried a race car and its driver, about 400 lb together, against a 200 lb target."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "aura",
+    "summary",
+    1,
+    1
+   ],
+   "from": "300 lb carried in testing, against a 200 lb initial payload target.",
+   "value": "About 400 lb carried in testing: a race car and its driver, against a 200 lb target."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "aura",
+    "summary",
+    1,
+    2
+   ],
+   "from": "300 lb",
+   "value": "About 400 lb"
+  },
+  {
+   "path": [
+    "projectData",
+    "aura",
+    "spec",
+    "stats",
+    0,
+    0
+   ],
+   "from": "300 lb",
+   "value": "About 400 lb"
+  },
+  {
+   "path": [
+    "projectData",
+    "aura",
+    "summary"
+   ],
+   "from": "Designed and fabricated the front-wheel swerve mechanics for Project AURA, targeting a 200 lb payload. Independent steering, chain reductions, MY1016Z drive motors, and A36 mounts were revised to address interference and chain skipping. The robot carried 300 lb in testing; slower steering remained a tradeoff of the revised step setting.",
+   "value": "Designed and fabricated the front-wheel swerve mechanics for Project AURA, targeting a 200 lb payload. Independent steering, chain reductions, MY1016Z drive motors, and A36 mounts were revised to address interference and chain skipping. The robot carried a race car and its driver, about 400 lb together, in testing; slower steering remained a tradeoff of the revised step setting."
+  },
+  {
+   "path": [
+    "projectData",
+    "aura",
+    "highlights",
+    0
+   ],
+   "from": "Owned mechanical swerve-drive design for an initial 200 lb payload target; the robot carried 300 lb in testing.",
+   "value": "Owned mechanical swerve-drive design for an initial 200 lb payload target; the robot carried a race car and its driver, about 400 lb together, in testing."
+  },
+  {
+   "path": [
+    "projectData",
+    "aura",
+    "details",
+    0,
+    "points",
+    1
+   ],
+   "from": "The original payload target was 200 lb; testing exceeded it at 300 lb.",
+   "value": "The original payload target was 200 lb; in an extreme test the robot drove with a race car and its driver, about 400 lb together."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "aura",
+    "sections",
+    3,
+    "items",
+    1,
+    "value"
+   ],
+   "from": "300 lb, exceeding the initial target.",
+   "value": "A race car and its driver, about 400 lb together, exceeding the initial target."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "aura",
+    "sections",
+    5,
+    "items",
+    4,
+    "value"
+   ],
+   "from": "The robot carried 300 lb in testing, exceeding its 200 lb target; roughly 1 m/s² acceleration remains a design target. Shaft-mounted LPD3806 encoders were intended to provide speed and displacement feedback, but at full wheel speed the Raspberry Pi missed encoder pulses, so measured distance and speed undercounted. Steering was open-loop: with no steering encoder, only the stepper’s commanded step count, a skip or an off-center wheel could not be detected or corrected. Slower steering persisted after the chain-skipping improvements, so the team identified DC steering motors with absolute encoders as a future architecture to evaluate.",
+   "value": "The robot carried a race car and its driver, about 400 lb together, in testing, exceeding its 200 lb target; roughly 1 m/s² acceleration remains a design target. Shaft-mounted LPD3806 encoders were intended to provide speed and displacement feedback, but at full wheel speed the Raspberry Pi missed encoder pulses, so measured distance and speed undercounted. Steering was open-loop: with no steering encoder, only the stepper’s commanded step count, a skip or an off-center wheel could not be detected or corrected. Slower steering persisted after the chain-skipping improvements, so the team identified DC steering motors with absolute encoders as a future architecture to evaluate."
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "aura",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "The robot carried 300 lb in testing, above its 200 lb target.",
+    "Steering stayed slow. It also had no encoder, so a skipped step could not be detected or corrected."
+   ],
+   "value": [
+    "The robot carried a race car and its driver, about 400 lb together, in testing, above its 200 lb target.",
+    "Steering stayed slow. It also had no encoder, so a skipped step could not be detected or corrected."
+   ]
+  }
+ ],
+ "archive": [
+  {
+   "path": [
+    "caseStudyData",
+    "aura",
+    "chapters",
+    3,
+    "detailParagraphs",
+    0
+   ],
+   "from": "The robot carried 300 lb in testing, exceeding the initial 200 lb target. LPD3806 encoders on the 3/8-inch front shafts provide speed and displacement feedback; the roughly 1 m/s² acceleration figure remains a design target.",
+   "value": "The robot carried a race car and its driver, about 400 lb together, in testing, exceeding the initial 200 lb target. LPD3806 encoders on the 3/8-inch front shafts provide speed and displacement feedback; the roughly 1 m/s² acceleration figure remains a design target."
+  }
+ ]
+}

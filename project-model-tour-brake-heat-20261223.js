@@ -124,8 +124,7 @@ export function heatBeats({ text, at, mm, view, light, channels, pageLight, join
   const heatIn = {
     id: 'thermal-model', eyebrow: 'Thermal model',
     title: text('Heat input and losses', 'caseStudySupplements.brakeSim.sections[0].items[1].label'),
-    phoneLine: text('Michigan 2024 track segments set heat input; convection, radiation, and conduction provide cooling.', chapter),
-    line: text('The 22-lap simulation tracks braking heat through lumped rotor, pad, hub, and caliper nodes. Michigan 2024 track segments set heat input; convection, radiation, and conduction provide cooling.', chapter),
+    line: text('The 22-lap simulation tracks braking heat through lumped rotor, pad, hub, and caliper nodes.', chapter),
     leader: null, duration: 14.4, travel: [0, 0.001], caption: [0.9, 13.0], hold: 11,
     camera: { ...view(48, 24), lens: 12, fit: brake, at: [5], margin: 1.12, legendBand: true,
       path: [

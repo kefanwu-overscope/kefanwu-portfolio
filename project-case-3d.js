@@ -43,6 +43,7 @@ function mount() {
     pool: 'assets/studio-motion/pool-20261230/manifest.9b4a764cc55d6b09.json',
     ftc: 'assets/studio-motion/ftc-20270103/manifest.6ecae8e2f606416f.json',
     seat: 'assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json',
+    jacket: 'assets/model-tour/jacket-whole-20270113/manifest.773499ba27f0e999.json',
   };
   const ownModel = tourMode ? TOUR_MODELS[key] : undefined;
   // The pinned story (?story=classic) keeps the model it was written for where the tour has a newer one (seven-tours-20261223).

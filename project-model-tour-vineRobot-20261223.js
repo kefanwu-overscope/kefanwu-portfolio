@@ -389,7 +389,7 @@ const GOAL = {
 };
 const SPOOL = {
   ...SPOOL_KIT,
-  line: text("A black fabric strip ties each body's inner end to the internal spool, so turning the spool retracts or extends the vine.", 'projectData.vineRobot.details[2].points[3]'), phoneLine: null,
+  line: text('Turning the spool retracts or extends the vine.', 'projectData.vineRobot.details[2].points[3]'), phoneLine: null,
   light: lit(null, ROBOT_LIGHT), channels: kept(SPOOL_KIT.duration, known(SPOOL_KIT.channels)),
 };
 
@@ -454,7 +454,7 @@ const VESSEL = {
 };
 // The analysis: the frame alone (what the study had of it), its field swept up from the fixed edges, then the stress wiped over it, as published. The pail goes off to the left as the frame comes in from the right.
 const fea = (value, key) => ({ text: value, source: `fea:${key}` });
-const ANALYSIS_LINE = text('FEA at 500 lbf per face predicts 1.475 mm displacement and 119.5 MPa peak stress; it does not establish physical 5 psi containment.', 'caseStudySupplements.vineRobot.sections[3].items[4].value');
+const ANALYSIS_LINE = text('Predicts 1.475 mm displacement and 119.5 MPa peak stress; it does not establish physical 5 psi containment.', 'caseStudySupplements.vineRobot.sections[3].items[4].value');
 const ANALYSIS = {
   id: 'fea', eyebrow: 'Analysis',
   title: text('Reinforcement FEA', 'projectData.vineRobot.details[3].points[3]'), line: ANALYSIS_LINE, phoneLine: ANALYSIS_LINE,
@@ -493,8 +493,7 @@ const BODIES = {
   // (once the reinforcement is back on it, the robot goes off the way it came)
   id: 'bodies', eyebrow: 'Bodies',
   title: text('Interchangeable body geometry', 'caseStudyData.vineRobot.engineering.checks[1][0]'),
-  line: text('The trial log records unloaded reference heights of 105 mm for the circular body, 80 mm for the three-chamber partitioned body and 82 mm for the stick-reinforced body.', 'projectData.vineRobot.details[4].points[1]'),
-  phoneLine: text('Circular, three-partition, and stick-reinforced bodies used in the experiment.', 'caseStudyData.vineRobot.engineering.checks[1][2]'),
+  line: text('Circular, three-partition, and stick-reinforced bodies used in the experiment.', 'caseStudyData.vineRobot.engineering.checks[1][2]'),
   leader: null, duration: BODIES_LONG, travel: [0, 0.001], caption: [0.2, 6.3], hold: 5,
   camera: { ...TAKE.camera, path: [{ ...AT_CHANGE, t: 0.001 }, ...TAKE_PATH.filter(({ t }) => t > CHANGE + 0.5).map((key) => ({ ...key, t: key.t - CHANGE }))] },
   light: lit(null, ROBOT_LIGHT), pose: [], lines: [], overlays: [edgesOff([BODIES_LONG - 0.6, BODIES_LONG - 0.45], [BODIES_LONG - 0.05, BODIES_LONG])],

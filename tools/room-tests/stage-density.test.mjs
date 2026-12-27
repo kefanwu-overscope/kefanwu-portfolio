@@ -92,8 +92,8 @@ test('project-case-3d.js: tours keep tourPixelRatio, the framed studio view keep
   // One specifier for each changed module on both pages.
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = await read(page);
-    assert.match(html, /<script defer fetchpriority="high" src="case-study\.js\?v=copy-20270109"><\/script>/, page);
-    assert.match(html, /<script type="module" src="project-case-3d\.js\?v=rotor-v3-20270107"><\/script>/, page);
+    assert.match(html, /<script defer fetchpriority="high" src="case-study\.js\?v=whole-20270113"><\/script>/, page);
+    assert.match(html, /<script type="module" src="project-case-3d\.js\?v=jacket-20270113"><\/script>/, page);
     assert.doesNotMatch(html, /project-stage-density/, `${page}: the module loads only through project-case-3d.js`);
   }
 });

@@ -26,7 +26,7 @@ const fold = (value) => String(value).replace(/\s+/g, ' ').trim().toLowerCase();
 
 test('Every word of the two beats is the page\'s own, in one piece, and is there long enough to read', () => {
   const mine = stageStrings({ ...TOUR, beats: TOUR.beats.filter(({ id }) => id === 'gasket' || id === 'air') });
-  assert.equal(mine.length, 2 * 2 + 1 + 2 + 5); // (two titles and two lines, the gasket line under a phone picture, two labels and five)
+  assert.equal(mine.length, 2 * 2 + 2 + 5); // (two titles and two lines, two labels and five)
   for (const item of mine) {
     assert(fold(field(item.source)).includes(fold(item.text)), `"${item.text}" is in ${item.source}`);
     assert.doesNotMatch(item.text, /[^\u0000-\u024f\u2000-\u206f\u00d7]/);

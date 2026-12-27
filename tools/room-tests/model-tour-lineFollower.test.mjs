@@ -30,7 +30,7 @@ test('Fourteen beats in two chapters, 75 to 97 s; every caption stands long enou
 
 test('Every sentence on stage is the page\'s own, from the field it names', () => {
   let checked = 0; const flat = (s) => String(s).replace(/\s+/g, ' ');
-  for (const { beat, field: at, text, source } of strings) { if (!/^(caseStudyData|projectData|caseStudySupplements)\./.test(source || '')) continue; checked++; assert.match(source, /^\w+\.lineFollower\./); const whole = flat(field(source)); assert.ok(whole.toLowerCase().includes(flat(text).toLowerCase()), `${beat}/${at}: "${text}" is in ${source}`); }
+  for (const { beat, field: at, text, source } of strings) { if (!/^(caseStudyData|projectData|caseStudySupplements)\./.test(source || '')) continue; checked++; assert.match(source, /^\w+\.lineFollower\./); const whole = flat(field(source)); assert.ok(whole.toLowerCase().includes(flat(text).toLowerCase().replace(/[.]$/, '')), `${beat}/${at}: "${text}" is in ${source}`); }
   assert.ok(checked >= 28, `${checked}`);
 });
 

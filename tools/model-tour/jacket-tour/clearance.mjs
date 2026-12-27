@@ -1,4 +1,4 @@
-// Parts of the cooling module's tour that run into each other: every pair of parts, at every step in which one moves against the other.
+// Parts of jA/Cket's tour that run into each other: every pair of parts, at every step in which one moves against the other.
 //   node tools/model-tour/jacket-tour/clearance.mjs [steps a second, default 12] [beat]
 //   node tools/model-tour/jacket-tour/clearance.mjs --control: four parts moved a few millimetres on purpose, the loaded waterjet's head
 //   and slats among them, and the contacts that are meant looked for; exit code 1 if the sweep misses any of them.
@@ -10,8 +10,8 @@
 import { gunzipSync } from 'node:zlib';
 import { readdirSync, readFileSync } from 'node:fs';
 const root = new URL('../../../', import.meta.url), CONTROL = process.argv.includes('--control'), [FPS = '12', ONE] = process.argv.slice(2).filter((v) => v !== '--control');
-const { TOUR, RIG } = await import(new URL('project-model-tour-jacket-20261224.js', root)), { buildTimeline, channelAt } = await import(new URL('project-model-tour-20261221.js', root)), { readBufferView } = await import(new URL('studio-motion-runtime.js', root)), { U, shift } = await import(new URL('project-model-tour-jacket-kit-20261224.js', root));
-const folder = new URL('assets/studio-motion/jacket-20261223/', root), file = (start) => readFileSync(new URL(readdirSync(folder).find((name) => name.startsWith(start)), folder));
+const { TOUR, RIG } = await import(new URL('project-model-tour-jacket-20270113.js', root)), { buildTimeline, channelAt } = await import(new URL('project-model-tour-20261221.js', root)), { readBufferView } = await import(new URL('studio-motion-runtime.js', root)), { U, shift } = await import(new URL('project-model-tour-jacket-kit-20261224.js', root));
+const folder = new URL('assets/model-tour/jacket-whole-20270113/', root), file = (start) => readFileSync(new URL(readdirSync(folder).find((name) => name.startsWith(start)), folder));
 const manifest = JSON.parse(file('manifest')), bytes = gunzipSync(file('geometry')), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), timeline = buildTimeline(TOUR);
 // What is meant to run into what: a cutter into its metal, a ring pressed into its groove, a screw's thread into its hole; the metal still to cut stands in the finished base,
 // the turning spindle in its nose and head, the head on its column, and the vise's fixed jaw on its body.
@@ -23,12 +23,16 @@ const MEANT = [
   // (the open Peltier module's inside takes the place of the package's plain filling behind a fade; its wires go on from the ends of the package's leads)
   [/^Open Peltier module/, /^Peltier module 3: (core|pellets)/],
   [/^Open Peltier module: (red|black) wire/, /^Peltier module 3 (red|black) lead/],
+  // (the shank stands in its holder all the time, the two turn and move as one; their walls lie on each other, so a line is found or not by the angle it is first looked at)
+  [/^End mill: shank/, /^Tool holder/],
+  // (the product round the module: cloth against cloth, a hose over its outlet, its collar and under its clamps, the heater's own joints, the straps sewn to the bag)
+  [/^(Jacket|Backpack|Light strips)/, /^(Jacket|Backpack|Light strips)/], [/^Hose, (cool|warm) side$/, /^(Clamp, (cool|warm) side|Jacket trim|Round air outlet|Heater funnels)/], [/^Clamp, (cool|warm) side/, /^(Jacket trim|Round air outlet|Heater funnels)/], [/^Heater/, /^Heater/],
   [/screws/, /^Backboard/], [/^Hose between layouts/, /clamps|fitting/i], [/^Backboard/, /^Backboard, wider/],
 ];
 // --control: what is moved, by how much (mm: right, up, forward), and what it must then be found in; and pairs that meet on purpose and must be seen to.
 const NUDGED = [[/^Vise jaw, moving$/, [0, 0, -9], /^(Waterblock base|Base,)/], [/^Cover, threaded/, [0, -3, 0], /^Waterblock base/], [/^sheet-machine-head$/, [0, -14, 0], /^sheet-(sheet|piece|clamps)$/], [/^sheet-machine-slats$/, [0, 6, 0], /^sheet-(sheet|piece)$/]];
 const SEEN = [[/^Seal ring$/, /^Waterblock base: groove|^Base, groove/], [/^End mill$/, /^Base, still to cut/], [/^Spindle sleeve/, /^Spindle/]];
-const LOOSE = /^(Air|Water|Chips|Current)\b|^sheet-(film|water|jet|under|spray|splash)/i, WATER = /^Water\b/; // (the water itself: not the waterblock, nor a hose whose name says where it leads)
+const LOOSE = /, (blue|red|hot)$|^(Air|Water|Chips|Current)\b|^sheet-(film|water|jet|under|spray|splash)/i, WATER = /^Water\b/; // (the water itself: not the waterblock, nor a hose whose name says where it leads)
 // The waterjet's machine: a node of its file is a part of the tour, its points in the file's own steps (16 to 64 a millimetre: the mesh's scale).
 function machine() {
   const { base, files, parts: specs } = TOUR.assets, text = readFileSync(new URL('project-model-tour-assets-20261221.js', root), 'utf8'), unpack = new Function(`return (${/export (function unpack[\s\S]*?\n\})/.exec(text)[1]})`)(); // (that module takes three from the page's import map)
@@ -45,7 +49,7 @@ function machine() {
 const { BRIDGE } = await import(new URL('project-model-tour-waterjet-20261223.js', root));
 function whole(made) { const kind = made.attributes?.wjA; if (!kind) return made; const index = []; for (let k = 0; k < made.index.length; k += 3) if (![0, 1, 2].every((c) => kind.array[kind.size * made.index[k + c] + 2] === BRIDGE)) index.push(made.index[k], made.index[k + 1], made.index[k + 2]); return { ...made, index }; }
 const parts = [
-  ...manifest.nodes.map((node) => ({ name: node.name, group: node.group, position: node.transform.position, quaternion: node.transform.quaternion, p: readBufferView(buffer, node.geometry.position), i: readBufferView(buffer, node.geometry.index) })),
+  ...manifest.nodes.map((node) => ({ name: node.name, group: node.group, position: node.transform.position, quaternion: node.transform.quaternion, p: Float32Array.from(readBufferView(buffer, node.geometry.position)), n: Float32Array.from(readBufferView(buffer, node.geometry.normal)), i: readBufferView(buffer, node.geometry.index) })),
   ...RIG.procedural.filter((spec) => !spec.instances && !LOOSE.test(spec.name)).map((spec) => { const made = spec.build ? whole(spec.build()) : null; return { name: spec.name, group: spec.group, position: [0, 0, 0], quaternion: [0, 0, 0, 1], spec, p: made?.position || new Float32Array(3 * spec.vertices), i: made?.index || spec.index() }; }),
   ...machine(),
 ].filter(({ name }) => !WATER.test(name));
@@ -58,11 +62,13 @@ const clearedAt = (beat, name, t) => Math.min(1, ...(beat.clear || []).filter((s
 function put(part, pose, beat = null, t = 0) {
   const own = RIG.transform({}, pose, part), nudge = CONTROL && NUDGED.find(([name]) => name.test(part.name)), at = own && nudge ? { ...own, position: own.position.map((v, k) => v + shift(nudge[1])[k]) } : own; part.on = Boolean(at) && at.visible !== false && (at.opacity ?? at.fade?.presence ?? 1) > 0.5 && !(beat && clearedAt(beat, part.name, t) < 0.5); if (!part.on) return;
   if (part.spec?.positions) part.spec.positions(pose, part.p, {});
-  const key = [...at.position, ...at.quaternion || part.quaternion].map((v) => v.toFixed(6)).join() + (at.scale || '') + (part.spec?.changed?.(pose) ?? ''); part.at = at; if (part.key === key) return; part.key = key;
+  const shape = !part.spec && RIG.reshape?.[part.name], bent = shape ? shape.changed(pose) : ''; // (a hose on its way, the jacket filling)
+  if (shape && bent !== part.bent) { part.bent = bent; part.rest ||= { position: Float32Array.from(part.p), normal: part.n }; if (shape.write(pose, part.p, part.rest, part.n.slice()) === false) part.p.set(part.rest.position); part.key = null; }
+  const key = [...at.position, ...at.quaternion || part.quaternion].map((v) => v.toFixed(6)).join() + (at.scale || '') + (part.spec?.changed?.(pose) ?? '') + bent; part.at = at; if (part.key === key) return; part.key = key;
   const w = part.w ||= new Float32Array(part.p.length), q = at.quaternion || part.quaternion, [sx, sy, sz] = at.scale || [1, 1, 1]; part.box = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
   for (let k = 0; k < w.length; k += 3) { const v = turned(q, part.p[k] * sx, part.p[k + 1] * sy, part.p[k + 2] * sz); for (let c = 0; c < 3; c++) { const x = v[c] + at.position[c]; w[k + c] = x; if (x < part.box[c]) part.box[c] = x; if (x > part.box[c + 3]) part.box[c + 3] = x; } }
 }
-const relative = (a, b) => { const inverse = ([x, y, z, w]) => [-x, -y, -z, w], qa = inverse(a.at.quaternion || a.quaternion), d = turned(qa, ...b.at.position.map((v, k) => v - a.at.position[k])); return [...d, ...times(qa, b.at.quaternion || b.quaternion)].map((v) => (Math.abs(v) < 5e-6 ? 0 : v).toFixed(5)).join() + (a.spec?.positions || a.at.scale ? a.key : '') + (b.spec?.positions || b.at.scale ? b.key : ''); };
+const relative = (a, b) => { const inverse = ([x, y, z, w]) => [-x, -y, -z, w], qa = inverse(a.at.quaternion || a.quaternion), d = turned(qa, ...b.at.position.map((v, k) => v - a.at.position[k])); return [...d, ...times(qa, b.at.quaternion || b.quaternion)].map((v) => (Math.abs(v) < 5e-6 ? 0 : v).toFixed(5)).join() + (a.spec?.positions || a.at.scale || a.bent ? a.key : '') + (b.spec?.positions || b.at.scale || b.bent ? b.key : ''); };
 // The line two triangles share, in the units given; 0 when they only touch.
 function shared(a, i, b, j) {
   const A = [0, 1, 2].map((k) => { const v = 3 * a.i[i + k]; return [a.w[v], a.w[v + 1], a.w[v + 2]]; }), B = [0, 1, 2].map((k) => { const v = 3 * b.i[j + k]; return [b.w[v], b.w[v + 1], b.w[v + 2]]; }), found = [];

@@ -35,7 +35,7 @@ export const TOUR_MODULES = Object.freeze({
   steering: './project-model-tour-steering-20261221.js',
   vineRobot: './project-model-tour-vineRobot-20261223.js',
   aura: './project-model-tour-aura-20261223.js',
-  jacket: './project-model-tour-jacket-20261224.js',
+  jacket: './project-model-tour-jacket-20270113.js',
   seat: './project-model-tour-seat-20261223.js',
   carbonSeat: './project-model-tour-carbonSeat-20261223.js',
   javelin: './project-model-tour-javelin-20261223.js',
@@ -191,8 +191,46 @@ export function buildTimeline(tour) {
     });
     for (const chapter of timeline.chapters) for (let i = chapter.first; i <= chapter.last; i++) Object.assign(beats[i], { chapter: chapter.index, local: i - chapter.first });
   }
+  if (tour.clock) timeline.clock = buildClock(beats, tour.clock);
   return timeline;
 }
+// ---- the clock (reading-pace-all-20261228) ----
+// A tour may be played slower than it is written, so that its words can be read (tour.clock, project-model-tour-clock-20270112.js: for a
+// beat, [[t, factor], ...], how many seconds a written second takes, straight between the keys and 1 at both ends). Only the clock knows: it
+// runs that much slower there, and every key, chart, rig and seek keeps the written time t, so nothing can fall out of step and a tour
+// without a clock is what it was. Played seconds are used for three things: the step of the clock, the lengths and fill of the
+// timeline's segments, and the length the page states.
+function buildClock(beats, spec) {
+  const keys = [[0, 1, 0]]; // [written time, factor, played time]
+  const add = (t, factor) => { const [t0, f0, p0] = keys.at(-1); keys.push([t, factor, p0 + (t - t0) * (f0 + factor) / 2]); };
+  for (const beat of beats) {
+    const own = spec[beat.id] || [];
+    own.forEach(([t, factor], k) => {
+      if (!(factor >= 1) || t < 0 || t > beat.duration || (k ? !(t > own[k - 1][0]) : factor !== 1) || (k === own.length - 1 && factor !== 1)) throw new Error(`Model tour: beat ${beat.id}: its clock runs forward, from 1 to 1, never faster than written.`);
+      add(beat.start + t, factor);
+    });
+    add(beat.end, 1);
+  }
+  for (const id of Object.keys(spec)) if (!beats.some((beat) => beat.id === id)) throw new Error(`Model tour: the clock names a beat that is not there: ${id}.`);
+  return { keys, duration: keys.at(-1)[2] };
+}
+export function playedTime(timeline, t) {
+  if (!timeline.clock) return t;
+  const { keys } = timeline.clock;
+  let k = 1; while (k < keys.length - 1 && t > keys[k][0]) k += 1;
+  const [t0, f0, p0] = keys[k - 1], [t1, f1] = keys[k], x = t - t0;
+  return t1 > t0 ? p0 + x * f0 + x * x * (f1 - f0) / (t1 - t0) / 2 : p0 + x;
+}
+export function writtenTime(timeline, played) {
+  if (!timeline.clock) return played;
+  const { keys } = timeline.clock;
+  let k = 1; while (k < keys.length - 1 && played > keys[k][2]) k += 1;
+  const [t0, f0, p0] = keys[k - 1], [t1, f1] = keys[k], p = played - p0;
+  return t1 > t0 ? t0 + 2 * p / (f0 + Math.sqrt(Math.max(0, f0 * f0 + 2 * p * (f1 - f0) / (t1 - t0)))) : t0 + p;
+}
+// The clock's step: dt seconds on from the written time t.
+export const clockStep = (timeline, t, dt) => (timeline.clock ? writtenTime(timeline, playedTime(timeline, t) + dt) : t + dt);
+export const playedLength = (timeline) => (timeline.clock ? timeline.clock.duration : timeline.duration);
 // The chapter whose beats run at t (the last one past the end); null for a tour without chapters.
 export function chapterAt(timeline, t) {
   if (!timeline.chapters) return null;
@@ -712,20 +750,21 @@ export function trackLayout(timeline) {
     ? timeline.chapters.map((chapter) => ({ index: chapter.index, label: chapter.label, first: chapter.first, last: chapter.last, start: chapter.start, end: chapter.end }))
     : [{ index: 0, label: null, first: 0, last: timeline.beats.length - 1, start: 0, end: timeline.duration }];
   return groups.map((group) => {
-    const span = group.end - group.start, beats = [], sections = [];
+    const played = (t) => playedTime(timeline, t), start = played(group.start), span = played(group.end) - start, beats = [], sections = [];
     for (let i = group.first; i <= group.last; i++) {
-      const beat = timeline.beats[i], segment = { index: i, from: (beat.start - group.start) / span, to: (beat.end - group.start) / span };
+      const beat = timeline.beats[i], segment = { index: i, from: (played(beat.start) - start) / span, to: (played(beat.end) - start) / span };
       beats.push(segment);
       const last = sections[sections.length - 1];
       if (last && timeline.beats[last.last].eyebrow === beat.eyebrow) { last.last = i; last.to = segment.to; }
       else sections.push({ first: i, last: i, label: beat.eyebrow, from: segment.from, to: segment.to });
     }
-    return { ...group, span, beats, sections };
+    return { ...group, span, beats, sections, ...(timeline.clock ? { clocked: timeline } : {}) };
   });
 }
 // The time under a fraction of a group's timeline (0 its start, 1 its end), kept inside the group: its end belongs to
 // its last beat, not to the next chapter's first.
 export function trackTime(group, fraction) {
+  if (group.clocked) return Math.min(group.end - 1e-6, writtenTime(group.clocked, playedTime(group.clocked, group.start) + clamp01(fraction) * group.span));
   return group.start + clamp01(fraction) * group.span - (fraction >= 1 ? 1e-6 : 0);
 }
 // The time under a point x of a group's timeline as it is drawn: edges[k] = [left, right] of the group's k-th segment
@@ -737,7 +776,9 @@ export function trackTimeAt(timeline, group, edges, x) {
     const [left, right] = edges[k];
     if (x < right || k === edges.length - 1) {
       const beat = timeline.beats[group.first + k];
-      return Math.min(beat.start + (right > left ? clamp01((x - left) / (right - left)) : 0) * beat.duration, trackTime(group, 1));
+      const along = right > left ? clamp01((x - left) / (right - left)) : 0;
+      if (timeline.clock) { const a = playedTime(timeline, beat.start), b = playedTime(timeline, beat.end); return Math.min(writtenTime(timeline, a + along * (b - a)), trackTime(group, 1)); }
+      return Math.min(beat.start + along * beat.duration, trackTime(group, 1));
     }
   }
   return group.start;
@@ -751,10 +792,11 @@ const loaded = new Map();
 export function loadTour(key) {
   if (!Object.prototype.hasOwnProperty.call(TOUR_MODULES, key)) return Promise.reject(new Error(`No model tour for ${key}.`));
   if (!loaded.has(key)) {
-    const request = import(TOUR_MODULES[key]).then((module) => {
-      const tour = module.TOUR;
+    // (reading-pace-all-20261228: with its clock, where it has one; a table that does not load leaves the tour at the pace it is written in)
+    const request = Promise.all([import(TOUR_MODULES[key]), import('./project-model-tour-clock-20270112.js').catch(() => null)]).then(([module, clocks]) => {
+      const tour = module.TOUR, clock = clocks?.CLOCKS[tour?.id];
       if (!tour || tour.key !== key) throw new Error(`The ${key} tour module is not a tour.`);
-      return tour;
+      return clock ? Object.freeze({ ...tour, clock }) : tour;
     });
     loaded.set(key, request);
     request.catch(() => { if (loaded.get(key) === request) loaded.delete(key); });
@@ -875,7 +917,7 @@ export function mountTour(section, tour) {
   }
   const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   const steps = WORDS[timeline.beats.length] || String(timeline.beats.length);
-  const seconds = Math.round(timeline.duration / 5) * 5;
+  const seconds = Math.round(playedLength(timeline) / 5) * 5;
   // A tour in chapters: "two chapters, Design (twelve steps) and Fabrication (five steps)".
   const chapterWords = chapters ? `${WORDS[chapters.length] || chapters.length} chapters, ${chapters.map((chapter) => `${chapter.label} (${WORDS[chapter.count] || chapter.count} steps)`).join(' and ')}` : '';
 
@@ -1126,14 +1168,14 @@ export function mountTour(section, tour) {
     else if (playing) {
       const dt = playbackStep(lastNow, now);
       lastNow = now;
-      t = Math.min(timeline.duration, t + dt);
+      t = Math.min(timeline.duration, clockStep(timeline, t, dt));
       if (t >= timeline.duration) { t = timeline.duration; ended = true; playing = false; lastNow = 0; setState(); }
     }
     markCurrent();
     // The current step's segment fills as its beat runs (the played ones are full): the timeline is the clock.
     if (marked >= 0) {
       const beat = timeline.beats[marked];
-      segments[marked]?.style.setProperty('--fill', clamp01((t - beat.start) / beat.duration).toFixed(4));
+      segments[marked]?.style.setProperty('--fill', clamp01((playedTime(timeline, t) - playedTime(timeline, beat.start)) / (playedTime(timeline, beat.end) - playedTime(timeline, beat.start))).toFixed(4));
     }
     return { t, playing, ended, free, still: reduced.matches };
   }

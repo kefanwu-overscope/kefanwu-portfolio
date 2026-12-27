@@ -77,7 +77,7 @@ const LAYOUT = {
   channels: run(7.4, Object.fromEntries([['guard', 0.9, 5.0], ['controls', 0.7, 5.6], ['front', 1.2, 4.7], ['rear', 1.05, 5.0], ['bridge', 0.95, 5.4], ['jack', 1.2, 5.3], ['neck', 0.4, 5.6], ['screws', 0.4, 5.8], ['ferrules', 1.1, 5.2]].map(([name, up, back]) => [name, [[0, 0], [up, 0], [up + 1.2, 1], [back, 1], [back + 1.2, 0]]]))),
 };
 const FRETTED = {
-  id: 'frets', ...says(1, 0, 'Scale', 'Frets and bridge', 'Each fret shortens the string by the same ratio, and the 12th halves it. That fixes where the bridge must sit.'),
+  id: 'frets', ...says(1, 0, 'Scale', 'Frets and bridge', 'Each fret shortens the string by the same ratio, and the 12th halves it.'),
   duration: 9.2, travel: [0, CUT], caption: [0.6, 8.7], hold: 7.0,
   camera: { ...JOIN.frets, path: [{ t: CUT, ...JOIN.apart, ...view(-8, 50) }, { t: 1.4, ...JOIN.frets, stop: true }, { t: 9.2, ...JOIN.frets }] },
   pose: [], lines: [], clear: [grain(FRETS, [0, 0.4], [1.2, 1.3]), grain(STRINGS, [0, 0.4], [6.6, 7.2])],
@@ -85,7 +85,7 @@ const FRETTED = {
   overlays: [live(['halves'], [4.3, 4.7], [8.6, 9.0])],
 };
 const PICKUPS = {
-  id: 'pickups', ...says(1, 1, 'Sound', 'Two pickup positions', 'The string swings far over the neck pickup and sounds warm there. Close to the bridge it moves little and sounds bright.'),
+  id: 'pickups', ...says(1, 1, 'Sound', 'Two pickup positions', 'The string swings far over the neck pickup and sounds warm there.'),
   duration: 10.2, travel: [0, CUT], caption: [0.6, 9.7], hold: 8.0,
   camera: { ...JOIN.swing, path: [{ t: CUT, ...JOIN.frets }, { t: 1.5, ...JOIN.swing, stop: true }, { t: 10.2, ...JOIN.swing }] },
   pose: [], lines: [], clear: [grain(STRINGS.filter((name) => name !== 'string_3'), [0, 0.5], [9.6, 10.1])],
@@ -100,7 +100,7 @@ const JOINT = {
   channels: run(7.0, { cutY: [[0, GONE], [0.6, GONE], [1.7, -19], [5.9, -19], [6.9, GONE]], neck: [[0, 0], [1.6, 0], [2.3, 1], [2.9, 1], [3.9, 0]], screws: [[0, 0], [1.6, 0], [2.3, 1], [3.8, 1], [4.8, 0]] }),
 };
 const WIRING = {
-  id: 'wiring', ...says(1, 3, 'Wiring', 'Ways for the wires', 'Holes drilled before the glue-up, a slot cut from the front and a hole from the side carry the wires inside the body.'),
+  id: 'wiring', ...says(1, 3, 'Wiring', 'Ways for the wires', 'A slot cut from the front and a hole from the side.'),
   duration: 7.2, travel: [0, CUT], caption: [0.7, 6.7], hold: 5.2,
   camera: { ...JOIN.ways, path: [{ t: CUT, ...JOIN.joint, ...view(8, 34) }, { t: 1.7, ...JOIN.ways }, { t: 7.2, ...JOIN.ways, ...view(-10, 58) }] },
   pose: [], lines: [], clear: [grain([...STRINGS, ...UNITS.filter((name) => !JOINED.includes(name) && !SEEN.includes(name))], null, null), grain(JOINED, [0, 0.6], null), grain(SEEN, null, [0.8, 1.4]), grain(WIRES, null, [0.8, 1.4])],
@@ -118,7 +118,7 @@ const STRIPS = {
 };
 const LOW = of('strip_11', 'strip_12', 'strip_13'), HIGH = of('strip_8', 'strip_9'), REST = Array.from({ length: 17 }, (unused, i) => `strip_${i + 1}`).flatMap((group) => of(group)).filter((name) => !LOW.includes(name) && !HIGH.includes(name));
 const PREDRILL = { // (the strips a way goes through stand alone, first the low three, then the high two; then all of them again, a gap between each)
-  id: 'predrill', ...says(2, 1, 'Pre-drilling', 'Wire holes first', 'The inner wire holes were drilled in the strips first: once they are glued, a drill cannot reach them.'),
+  id: 'predrill', ...says(2, 1, 'Pre-drilling', 'Wire holes first', 'Once they are glued, a drill cannot reach them.'),
   duration: 7.4, travel: [0, CUT], caption: [0.6, 6.9], hold: 3.3,
   camera: { ...JOIN.boring, path: [{ t: CUT, ...JOIN.board }, { t: 1.1, ...JOIN.boring }, { t: 5.3, ...JOIN.boring, ...view(-20, 36) }, { t: 7.4, ...JOIN.board }] },
   pose: [], lines: [], clear: [grain(REST, [0, 0.45], [6.0, 6.5]), grain(HIGH, [0, 0.45], [4.05, 4.35]), grain(LOW, [3.85, 4.15], [5.8, 6.2]), grain(of('drill', 'bit_way'), [5.4, 5.7], [0.6, 1.0])],

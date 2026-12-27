@@ -77,8 +77,7 @@ const JOIN = Object.freeze({
 const RESULT = {
   id: 'result', eyebrow: 'Result',
   title: text('20 main plies of 3K twill', `${PAGE}.summary[1][1]`),
-  line: text('Cured, demolded, and trimmed Mk.8 shell: EL2 resin, 20 main plies of 3K twill, plus 5–10 local patch plies.', `${PAGE}.summary[1][1]`),
-  phoneLine: text('EL2 resin, 20 main plies of 3K twill, plus 5–10 local patch plies.', `${PAGE}.summary[1][1]`),
+  line: text('Cured, demolded, and trimmed Mk.8 shell.', `${PAGE}.summary[1][1]`),
   leader: null, duration: 10, travel: [0.2, 1.7], caption: [1.4, 9.0], hold: 4.6,
   camera: { early: true, ...JOIN.open,
     path: [{ t: 2.6, ...view(42, 30), fit: ['layers'], at: [4.6], margin: 1.04, lens: 14 }, { t: 6.4, ...view(49, 32), fit: ['layers'], at: [4.6], margin: 1.04, lens: 14 }, { t: 10, ...JOIN.goal, ...view(-12, 14) }] },
@@ -90,8 +89,7 @@ const RESULT = {
 const GOAL = {
   id: 'goal', eyebrow: 'Goal',
   title: text('Torso support and cockpit access', `${PAGE}.chapters[0].title`),
-  line: text('Add shoulder and hip support above the seat pan while preserving cockpit access and practical composite fabrication.', `${PAGE}.engineering.goal`),
-  phoneLine: text('Add shoulder and hip support above the seat pan', `${PAGE}.engineering.goal`),
+  line: text('Add shoulder and hip support above the seat pan.', `${PAGE}.engineering.goal`),
   leader: null, duration: 7.5, travel: [0, CUT], caption: [0.8, 6.8], hold: 4.4,
   camera: { ...JOIN.goal, path: [{ t: CUT, ...JOIN.goal, ...view(-12, 14) }, { t: 5.0, ...JOIN.goal }, { t: 7.5, ...JOIN.goal, ...view(-20, 11) }] },
   pose: [], lines: [], light: { roll: [[0, -28], [6.8, 30]] },
@@ -161,10 +159,8 @@ const RESIN = {
 const L0 = 1.3, L1 = L0 + PLIES.end, LAID = +(L1 + 1.0).toFixed(1);
 const LAYUP = {
   id: 'layup', eyebrow: 'Layup',
-  title: text('20 plies of 3K, 200\u00a0g/m² twill carbon cloth', 'caseStudySupplements.carbonSeat.sections[0].items[1].value'),
-  line: text('Reinforcement patches cut from offcuts of the cloth were laid where the driver sits, about one every other ply.', `${MADE}[3].value`),
-  // (narrow stages have room for three rows: the one sentence over the title and the line, short enough to stay whole at 368 px, where the caption is lowest)
-  phoneTitle: text('Patches cut from offcuts', `${MADE}[3].value`), phoneLine: text('Laid where the driver sits, about one every other ply.', `${MADE}[3].value`),
+  title: text('Patches cut from offcuts', `${MADE}[3].value`),
+  line: text('Laid where the driver sits, about one every other ply.', `${MADE}[3].value`),
   leader: null, duration: LAID, travel: [0, CUT], caption: [0.9, LAID - 0.9], hold: L0 + PLIES.patches[0].wets - 0.02,
   camera: { ...JOIN.laying, path: [{ t: CUT, ...JOIN.round }, { t: 1.5, ...JOIN.laying }, { t: L0 + PLIES.patches[0].covered, ...JOIN.laying }, { t: LAID, ...JOIN.plies }] },
   pose: [], lines: [], light: { roll: [[0, 0], [2, 24], [LAID, 30]] }, overlays: [{ ...TOP_EDGE, out: [LAID - 0.3, LAID - 0.1] }],

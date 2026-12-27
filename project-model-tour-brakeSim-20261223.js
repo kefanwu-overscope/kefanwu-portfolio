@@ -213,7 +213,7 @@ const GOAL = {
   // The whole project in one picture: the disc turns, the pads close on it, it slows and stands.
   id: 'goal', eyebrow: 'Goal',
   title: text('Rotor thermal requirements', 'caseStudyData.brakeSim.chapters[0].title'),
-  line: text('Reduce rotor mass and rotational inertia while keeping the front rotor at 350–450°C for at least 80% of endurance after warm-up.', 'caseStudyData.brakeSim.engineering.goal'),
+  line: text('Keeping the front rotor at 350–450°C for at least 80% of endurance after warm-up.', 'caseStudyData.brakeSim.engineering.goal'),
   leader: null, duration: 9.2, travel: [0, 0.001], caption: [0.9, 8.6], hold: 6.4,
   camera: { ...view(58, 37), lens: 14, fit: BRAKE, at: [0.1], margin: 1.04,
     path: [
@@ -286,7 +286,7 @@ const mapped = ({ key, label, source, scale = source, ticks, name, results, on, 
 const FEA = {
   id: 'strength', eyebrow: 'Strength',
   title: text('Strength on a normal lap', `${CHECK}[3][0]`),
-  line: text('One lap is based on test-day results, the other on the worst case, assuming perfect driving conditions and 2,450 N of downforce', 'caseStudySupplements.brakeSim.sections[8].items[4].value'),
+  line: text('One lap is based on test-day results, the other on the worst case', 'caseStudySupplements.brakeSim.sections[8].items[4].value'),
   evidence: text('Calculated', `${CHECK}[3][3]`),
   leader: null, duration: 9.4, travel: [0, 0.001], caption: [0.9, 8.8], hold: 3.8,
   camera: { ...MAPPED, fit: [], margin: 1, legendBand: true, path: [{ t: 0.001, ...JOIN.disc, legendBand: false }, { t: 1.3, ...MAPPED, hold: 8.0 }, { t: 9.4, ...MAPPED }] },

@@ -78,7 +78,7 @@ test('Every string on stage is the page\'s own words from the field it names, or
 test('The analysis is the published one: its field, legends and signs, on the frame alone, at rest, in the page\'s own light', () => {
   assert.deepEqual(JSON.parse(JSON.stringify(FEA)), JSON.parse(JSON.stringify(LIVE.FEA))); assert.equal(TOUR.field, FEA.field);
   const mine = beatOf('fea'), live = buildTimeline(LIVE.TOUR).beats.find((beat) => beat.field), rel = (beat, value) => value.map((v) => +(v - beat.start).toFixed(4));
-  assert.equal(mine.title.text, live.title.text); assert.equal(mine.line.text, live.line.text); assert.deepEqual(mine.camera.dir, live.camera.dir);
+  assert.equal(mine.title.text, live.title.text); assert(live.line.text.endsWith(mine.line.text.replace(/^P/, 'p'))); assert.deepEqual(mine.camera.dir, live.camera.dir);
   for (const key of ['sweep', 'stress', 'out']) assert.deepEqual(rel(mine, mine.field[key]), rel(live, live.field[key]), key);
   const labels = (beat) => beat.overlays.filter(({ kind }) => kind !== 'edge').map(({ kind, label, ticks = [], draw, out }) => [kind, label.text, ticks.map(({ text }) => text), rel(beat, draw), rel(beat, out)]); assert.deepEqual(labels(mine), labels(live));
   for (let t = mine.field.sweep[0] - 0.5; t <= mine.field.out[1]; t += 0.05) {

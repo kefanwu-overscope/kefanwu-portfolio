@@ -1,4 +1,4 @@
-// The jA/Cket cooling module's tour (project-model-tour-jacket-20261224.js) in Chrome: what a visitor reads is at least 11 px, on the
+// jA/Cket's tour (project-model-tour-jacket-20270113.js) in Chrome: what a visitor reads is at least 11 px, on the
 // stage and clear of the words beside it; both results of the thermal model stand on the chart, on a phone too; the curve has its
 // fourteen readings; the two flows' lines start on the pump and on a radiator fan; any order of seeks gives the same picture, and the
 // end is the first picture; less motion, no WebGL and ?story=classic have their own way through the same story; the 3D page runs it too.
@@ -91,21 +91,21 @@ test("less motion: a still picture a step, with its chart whole", { skip }, asyn
   } finally { await tour.close(); }
 });
 
-test("without WebGL: the cover and the thirteen steps as text, no model asked for; ?story=classic asks for no tour; the 3D page runs the tour", { skip }, async () => {
+test("without WebGL: the cover and the seventeen steps as text, no model asked for; ?story=classic asks for no tour; the 3D page runs the tour", { skip }, async () => {
   const site = await serve(); let browser = await chromium.launch({ channel: "chrome", args: ["--disable-webgl", "--disable-webgl2"] });
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } }), page = await context.newPage(), asked = [], errors = [];
     page.on("request", (request) => asked.push(request.url())); page.on("pageerror", (error) => errors.push(String(error)));
     await page.goto(`${site.base}/case-study.html?project=jacket`, { waitUntil: "load" }); await page.waitForTimeout(2500);
     const bare = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, said: document.querySelector("#tour-instructions").textContent, steps: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).map((li) => li.textContent.replace(/\s+/g, " ").trim()) }));
-    assert.equal(bare.mode, "static"); assert.equal(bare.steps.length, 13); assert.match(bare.said, /steps of the cooling module model, in two chapters, Design \(seven steps\) and Fabrication \(six steps\), are listed below/);
-    for (const both of [/1\.5 to 27°C too hot without it/, /Before and after tuning/, /Where it stops/, /Measured/]) assert(bare.steps.some((step) => both.test(step)), `the text steps say ${both}`);
+    assert.equal(bare.mode, "static"); assert.equal(bare.steps.length, 17); assert.match(bare.said, /steps of the heated and cooled jacket model, in two chapters, Design \(eleven steps\) and Fabrication \(six steps\), are listed below/);
+    for (const both of [/1\.5 to 27°C too hot/, /With an offset set by hand/, /Minimum flows/, /Measured/]) assert(bare.steps.some((step) => both.test(step)), `the text steps say ${both}`);
     assert.equal(asked.filter((url) => /studio-motion\/jacket/.test(url)).length, 0); assert.deepEqual(errors, []);
     await browser.close(); browser = await chromium.launch({ channel: "chrome", args: ["--ignore-gpu-blocklist"] });
     const again = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage(), wanted = []; again.on("request", (request) => wanted.push(request.url())); again.on("pageerror", (error) => errors.push(String(error)));
     await again.goto(`${site.base}/case-study.html?project=jacket&story=classic`, { waitUntil: "load" }); await again.waitForTimeout(2500);
     assert.equal(wanted.filter((url) => /project-model-tour-jacket/.test(url)).length, 0, "the pinned story has no tour"); assert.equal(await again.evaluate(() => Boolean(window.__caseTour)), false);
     await again.goto(`${site.base}/project-3d.html?project=jacket`, { waitUntil: "load" }); await again.waitForFunction(() => window.__caseTour?.getState().playing && window.__caseTour.getState().t > 1, null, { timeout: 60000 });
-    assert.equal(await again.evaluate(() => window.__caseTour.timeline.beats.length), 13); assert.deepEqual(errors, []);
+    assert.equal(await again.evaluate(() => window.__caseTour.timeline.beats.length), 17); assert.deepEqual(errors, []);
   } finally { await browser.close(); await site.close(); }
 });

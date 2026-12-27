@@ -1,7 +1,7 @@
 'use strict';
 // Where everything of this folder lives. A new round of renders after a release takes a new day here, so that no published file is written again.
 const path = require('path');
-const DAY = '20270107';
+const DAY = process.env.HOME_MODELS_DAY || '20270107'; // (or a day of its own for one project between rounds: jacket, 20270113)
 const HOME = path.resolve(__dirname, '..');
 const ROOT = path.resolve(HOME, '../..');
 module.exports = {

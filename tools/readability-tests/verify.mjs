@@ -39,8 +39,20 @@ assert(/^owner approval/.test(copyEdits.status), 'The copy edits cite the owner 
 // The steering page's subtitle and its third goal, the owner's next approval of 2026-12-27; what stood before them is put back first, in the same way.
 const steeringEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270110-steering.json'));
 assert(/^owner approval/.test(steeringEdits.status), 'The steering edits cite the owner approval');
+// AURA's tested payload, the owner's decision of 2026-12-27 (aura-20270113), the newest: put back first of all.
+const payloadEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270113-aura.json'));
+assert(/^owner approval/.test(payloadEdits.status), 'The AURA edits cite the owner approval');
 const published = data(sources);
-for (const { path, from, value } of [...steeringEdits.edits, ...steeringEdits.reading]) {
+for (const { path, from, value } of [...payloadEdits.edits, ...payloadEdits.reading, ...payloadEdits.archive]) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
+  assert(path[1] === 'aura' && path.includes('detailParagraphs') === payloadEdits.archive.some((edit) => edit.path === path), `AURA edit stays with its page: ${path.join('.')}`);
+  assert.deepEqual(parent?.[at], value, `The approved wording is on the page: ${path.join('.')}`);
+  parent[at] = plain(from);
+}
+// The Mk.7 steering's 10 degrees came after approximately 40 km, the owner's own words of 2026-12-27; undone before the edits that came before it.
+const distanceEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270112-steering.json'));
+assert(/^owner approval/.test(distanceEdits.status), 'The distance edit cites the owner approval');
+for (const { path, from, value } of [...distanceEdits.reading, ...steeringEdits.edits, ...steeringEdits.reading]) {
   const parent = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
   assert(path[1] === 'steering' && !path.includes('detailParagraphs'), `Steering edit stays with the page and out of the archives: ${path.join('.')}`);
   assert.deepEqual(parent?.[at], value, `The approved wording is on the page: ${path.join('.')}`);
@@ -657,11 +669,24 @@ for (const { path, from, value, add, remove } of copyEdits.edits) {
   assert.deepEqual(parent[key], from, `Copy edit replaces the exact published value: ${path.join('.')}`);
   if (remove) delete parent[key]; else parent[key] = plain(value);
 }
-for (const { path, from, value } of steeringEdits.reading) { const entry = copyEdits.reading.find((edit) => edit.path.join('.') === path.join('.')); assert.deepEqual(entry.value, from); entry.value = value; }
+for (const { path, from, value } of [...steeringEdits.reading, ...distanceEdits.reading]) { const entry = copyEdits.reading.find((edit) => edit.path.join('.') === path.join('.')); assert.deepEqual(entry.value, from); entry.value = value; }
 for (const { path, from, value } of steeringEdits.edits) {
   const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
   assert.equal(parent[path.at(-1)], from, `Steering edit replaces the exact published value: ${path.join('.')}`);
   parent[path.at(-1)] = value;
+}
+
+for (const { path, from, value } of payloadEdits.reading) { const entry = copyEdits.reading.find((edit) => edit.path.join('.') === path.join('.')); assert.deepEqual(entry.value, from); entry.value = value; }
+for (const { path, from, value } of payloadEdits.edits) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
+  assert.equal(parent[path.at(-1)], from, `AURA edit replaces the exact published value: ${path.join('.')}`);
+  parent[path.at(-1)] = value;
+}
+// (one archive sentence is on the page and says the old number: its number and verb change, and nothing else in it)
+assert.equal(payloadEdits.archive.length, 1);
+for (const { path, from, value } of payloadEdits.archive) {
+  assert.equal(value, from.replace('carried 300 lb', 'carried a race car and its driver, about 400 lb together,')); const { paragraphs } = original.caseStudyData.aura.chapters[path[3]];
+  assert.equal(paragraphs[path[5]], from); paragraphs[path[5]] = value;
 }
 
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
@@ -822,6 +847,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     ['assets/editorial/home-models-20270103/', 'assets/exploded/home-models-20270103/', 'assets/editorial/lines-20270103/', 'assets/detail-drawing-home-20270103/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270103.json', 'models/room-current/ftc.ebb7c2170353d991.glb.gz'].includes(name) ||
     // 2026-12-27 the rotor's V3: the front brake's model and the tour's kit with it, its line drawing and the homepage's picture of it (tools/brake-front-20261223/README.md).
     ['assets/studio-motion/brake-front-20270107/', 'assets/model-tour/brake-front-20270107/', 'assets/brake-iterations-20270107/', 'assets/home-20270107/', 'assets/model-tour/brake-v3-20270107/', 'assets/model-tour/brake-heat-20270107/', 'assets/brake-v3-maps-20270107/', 'assets/model-tour/brake-v3-20270108/', 'assets/brake-v3-maps-20270108/'].some(prefix => name.startsWith(prefix)) ||
+    // jacket-20270113 jA/Cket as a whole: the tour's model, and the page's cover and line drawing of it (tools/jacket-whole-20270113/README.md).
+    ['assets/model-tour/jacket-whole-20270113/', 'assets/editorial/home-models-20270113/', 'assets/detail-drawing-home-20270113/'].some(prefix => name.startsWith(prefix)) ||
     // home-models-20270107: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20270107/', 'assets/exploded/home-models-20270107/', 'assets/editorial/lines-20270107/', 'assets/detail-drawing-home-20270107/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270107.json', 'models/room-current/brakeSim.53bc59225fa81851.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');

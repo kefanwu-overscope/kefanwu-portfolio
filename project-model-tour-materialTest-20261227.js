@@ -58,7 +58,7 @@ const FILMS = ['film', 'film: filmEdge'];
 const RESULT = {
   id: 'result', eyebrow: 'Result',
   title: text('Material inputs for deformation modeling', `${WORD}chapters[0].title`),
-  line: text('30 membrane specimens and 11 bamboo rods: directional fabric stiffness and rod EI = 0.672 ± 0.063 N·m².', `${WORD}summary[1][1]`),
+  line: text('30 membrane specimens and 11 bamboo rods.', `${WORD}summary[1][1]`),
   leader: null, duration: 7.5, travel: [0.2, 1.6], caption: [1.2, 6.9], hold: 6.0,
   camera: { early: true, ...CLOSE, path: [{ t: 1.4, ...WHOLE }, { t: 2.2, ...WHOLE }, { t: 3.9, ...CLOSE }, { t: 7.5, ...CLOSE, ...view(47, 9) }] },
   // (the cover's film goes, the first fabric strip comes in, and the frame leaves as the strip comes near)
@@ -105,8 +105,8 @@ const MD = {
 };
 const THREE = {
   id: 'three', eyebrow: 'Result',
-  title: text('Directional stiffness and fit limits', `${WORD}chapters[2].title`),
-  line: text('Fabric stiffness measured 76.30 MPa in MD, 69.89 MPa in TD, and 41.78 MPa at 45°, supporting an orthotropic description.', 'caseStudySupplements.materialTest.sections[4].items[3].value'),
+  title: text('Directional stiffness', `${WORD}chapters[2].title`),
+  line: text('Fabric stiffness measured 76.30 MPa in MD, 69.89 MPa in TD, and 41.78 MPa at 45°.', 'caseStudySupplements.materialTest.sections[4].items[3].value'),
   leader: null, duration: 10, travel: [0, CUT], caption: [0.7, 9.6], hold: 9.3,
   camera: { panel: 'tests', ...PULLED, path: [{ t: CUT, ...PULLED }, { t: 10, ...PULL }] },
   pose: [], lines: [], clear: [alone(), { parts: ['strip'], out: [0.1, 0.5], in: [1.2, 1.6] }, { parts: ['strip'], out: [4.8, 5.2], in: [5.9, 6.3] }],
@@ -129,7 +129,7 @@ const ANGLE = {
 const FILM = {
   id: 'film', eyebrow: 'Test',
   title: text('LDPE film', `${WORD}chapters[0].paragraphs[1]`),
-  line: text('Seven of the eight LDPE specimens stretched 200 mm, to three times their starting length; one lost its load at 78 mm.', `${EXTRA}[3].items[2].value`),
+  line: text('Seven of the eight LDPE specimens stretched 200 mm, to three times their starting length.', `${EXTRA}[3].items[2].value`),
   leader: null, duration: 11, travel: [0, CUT], fade: [0, 0.8], caption: [0.9, 10.5], hold: 10.1,
   camera: { panel: 'tests', ...FILM_FAR, path: [{ t: CUT, ...FILM_NEAR }, { t: 4.0, ...FILM_NEAR, ...view(60, 6) }, { t: 9.0, ...FILM_FAR }, { t: 11, ...FILM_FAR, ...view(53, 6) }] },
   pose: [], lines: [], clear: [alone('strip')],
@@ -151,7 +151,7 @@ const SETUP = {
 const STIFFNESS = {
   id: 'stiffness', eyebrow: 'Result',
   title: text('Bamboo bending stiffness', `${WORD}chapters[3].title`),
-  line: text('Eleven rods tested over a 73.37 mm span gave 81.7 ± 7.7 N/mm stiffness and EI = 0.672 ± 0.063 N·m²', 'caseStudySupplements.materialTest.sections[4].items[4].value'),
+  line: text('81.7 ± 7.7 N/mm stiffness and EI = 0.672 ± 0.063 N·m²', 'caseStudySupplements.materialTest.sections[4].items[4].value'),
   leader: null, duration: 8, travel: [0, 1.3], caption: [0.9, 7.5], hold: 7.2,
   camera: { ...WIDE, ...NEAR, path: [{ t: CUT, ...FIXED }, { t: 1.3, ...NEAR }, { t: 8, ...NEAR }] },
   pose: [], lines: [], clear: [{ parts: [...HELD, 'strip'], out: GONE }, { parts: [...BEHIND, ...UNDER], out: [0.1, 0.9] }],

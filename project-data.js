@@ -987,7 +987,7 @@ const projectData = {
       ],
       "stats": [
         [
-          "300 lb",
+          "About 400 lb",
           "Tested payload"
         ],
         [
@@ -996,9 +996,9 @@ const projectData = {
         ]
       ]
     },
-    summary: "Designed and fabricated the front-wheel swerve mechanics for Project AURA, targeting a 200 lb payload. Independent steering, chain reductions, MY1016Z drive motors, and A36 mounts were revised to address interference and chain skipping. The robot carried 300 lb in testing; slower steering remained a tradeoff of the revised step setting.",
+    summary: "Designed and fabricated the front-wheel swerve mechanics for Project AURA, targeting a 200 lb payload. Independent steering, chain reductions, MY1016Z drive motors, and A36 mounts were revised to address interference and chain skipping. The robot carried a race car and its driver, about 400 lb together, in testing; slower steering remained a tradeoff of the revised step setting.",
     "highlights": [
-      "Owned mechanical swerve-drive design for an initial 200 lb payload target; the robot carried 300 lb in testing.",
+      "Owned mechanical swerve-drive design for an initial 200 lb payload target; the robot carried a race car and its driver, about 400 lb together, in testing.",
       "Combined drive and steering in two front modules to preserve maneuverability.",
       "Used Ackermann-aware independent steering to reduce scrub and improve turning under heavy load.",
       "Packaged MY1016Z 24 V DC motors with a 9:16 sprocket ratio for loaded traction and acceleration.",
@@ -1020,7 +1020,7 @@ const projectData = {
         "title": "Swerve-drive responsibility",
         "points": [
           "My contribution centered on front-wheel swerve drive mechanics, not the full autonomy stack.",
-          "The original payload target was 200 lb; testing exceeded it at 300 lb.",
+          "The original payload target was 200 lb; in an extreme test the robot drove with a race car and its driver, about 400 lb together.",
           "Combining drive and steering in the front modules created a compact packaging challenge: motors, sprockets, shafts, chains, bearings, and mounts all had to fit around each wheel."
         ]
       },

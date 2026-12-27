@@ -52,13 +52,13 @@ const JOIN = Object.freeze({
 });
 
 const RESULT = {
-  id: 'result', eyebrow: 'Result', title: text('Best recorded lap: 18 s', `${PAGE}summary[1][1]`), line: text('The best recorded lap was 18 s on the course, short of the under-15-second target.', 'projectData.lineFollower.summary'),
+  id: 'result', eyebrow: 'Result', title: text('Best recorded lap: 18 s', `${PAGE}summary[1][1]`), line: text('Short of the under-15-second target.', 'projectData.lineFollower.summary'),
   leader: null, duration: 5, travel: [0.2, 1.2], caption: [0.8, 4.5], hold: 2.6,
   camera: { early: true, ...JOIN.rolled, path: [{ t: 2.4, ...JOIN.rolled }, { t: 5, ...JOIN.rolled, ...view(-34, 28) }] },
   pose: [], lines: [], channels: run(5, { floor: [[0, 0], [0.4, 0], [1.2, 1], [4.3, 1], [4.9, 0]], slide: [[0, 0], [0.6, 0], [4.8, 620]], spin: [[0, 0], [0.6, 0], [4.8, TURN(620)]] }),
 };
 const GENERATION = {
-  id: 'first', eyebrow: 'First car', title: text('Two robot generations in two weeks', `${PAGE}description`), line: text('We built two generations in two weeks, and the second is much lighter.', 'caseStudySupplements.lineFollower.sections[6].items[2].value'),
+  id: 'first', eyebrow: 'First car', title: text('Two robot generations in two weeks', `${PAGE}description`), line: text('The second is much lighter.', 'caseStudySupplements.lineFollower.sections[6].items[2].value'),
   leader: null, duration: 5.6, travel: [0, CUT], caption: [0.8, 5.2], hold: 3.4,
   camera: { ...JOIN.weighed, path: [{ t: CUT, ...JOIN.rolled, ...view(-34, 28) }, { t: 1.5, ...JOIN.weighed, ...view(-22, 31) }, { t: 5.6, ...JOIN.weighed }] },
   pose: [], lines: [], clear: [grain(CAR.filter((name) => !SHARED.includes(name)), [0, 0.5]), grain(SHARED, [0, 0.5], [0.9, 1.4]), grain(of('first'), null, [0.9, 1.4]), grain(of('scale'), null, [0.5, 1.0])],
@@ -66,8 +66,7 @@ const GENERATION = {
   overlays: [line(['weights'], [2.6, 3.1], [5.2, 5.6])],
 };
 const SECOND = {
-  id: 'second', eyebrow: 'Second car', title: text('33.6% lighter before the tail wing', `${PAGE}summary[1][1]`), line: text('Battery and chassis changes reduced total mass from 428 g to 284 g before the tail wing, a documented 33.6% reduction.', 'caseStudySupplements.lineFollower.sections[6].items[2].value'),
-  phoneLine: text('Battery and chassis changes reduced total mass from 428 g to 284 g before the tail wing', 'caseStudySupplements.lineFollower.sections[6].items[2].value'),
+  id: 'second', eyebrow: 'Second car', title: text('33.6% lighter before the tail wing', `${PAGE}summary[1][1]`), line: text('Battery and chassis changes reduced total mass.', 'caseStudySupplements.lineFollower.sections[6].items[2].value'),
   leader: null, duration: 7, travel: [0, CUT], caption: [0.8, 6.5], hold: 4.6,
   camera: { ...JOIN.weighed, path: [{ t: CUT, ...JOIN.weighed }, { t: 7, ...JOIN.weighed, ...view(-24, 32) }] },
   pose: [], lines: [], clear: [grain(of('first'), [0.4, 0.9]), grain(SHARED, [0.4, 0.9], [1.2, 1.7]), grain(LIGHT.filter((name) => !SHARED.includes(name)), null, [1.2, 1.7])],
@@ -84,8 +83,7 @@ const SLIP = {
   overlays: [line(['slip'], [1.8, 2.2], [4.7, 5.0])],
 };
 const BALLAST = {
-  id: 'ballast', eyebrow: 'Fix', title: text('Tail ballast', `${MORE}[2].items[4].label`), line: text('A tail wing of about 35 g, printed in PETG at 100% infill. It is ballast for the rear wheels and has no aerodynamic effect.', `${MORE}[2].items[4].value`),
-  phoneLine: text('It is ballast for the rear wheels and has no aerodynamic effect.', `${MORE}[2].items[4].value`),
+  id: 'ballast', eyebrow: 'Fix', title: text('Tail ballast', `${MORE}[2].items[4].label`), line: text('It is ballast for the rear wheels and has no aerodynamic effect.', `${MORE}[2].items[4].value`),
   leader: null, duration: 7.4, travel: [0, CUT], caption: [0.6, 6.9], hold: 4.2,
   camera: { ...JOIN.geared, path: [{ t: CUT, ...JOIN.rear }, { t: 1.6, ...JOIN.geared }, { t: 7.4, ...JOIN.geared, ...view(-146, 28) }] },
   pose: [], lines: [], clear: [grain(WING, null, [0.4, 0.8])],
@@ -93,7 +91,7 @@ const BALLAST = {
   overlays: [line(['mass'], [1.9, 2.3], [6.7, 7.1]), line(['grip'], [2.8, 3.2], [6.7, 7.1])],
 };
 const SENSING = {
-  id: 'sensing', eyebrow: 'Sensing', title: text('14 reflectance channels', `${MORE}[1].items[0].value`), line: text('White tape read 80 to 270 on the 0 to 1023 scale; the grey and black floor read about 700 to 900.', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
+  id: 'sensing', eyebrow: 'Sensing', title: text('14 reflectance channels', `${MORE}[1].items[0].value`), line: text('White tape read 80 to 270 on the 0 to 1023 scale.', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
   leader: null, duration: 6.8, travel: [0, CUT], caption: [0.8, 6.3], hold: 5.2,
   camera: { ...JOIN.sensing, path: [{ t: CUT, ...JOIN.geared, ...view(-146, 28) }, { t: 2.0, ...JOIN.sensing, ...view(-20, 32) }, { t: 6.8, ...JOIN.sensing }] },
   pose: [], lines: [], clear: [grain(CAR.filter((name) => !ARRAYS.includes(name)), [0.6, 1.3])],
@@ -101,8 +99,7 @@ const SENSING = {
   overlays: [line(['lamps', 'gauge'], [1.8, 2.3], [6.2, 6.6])],
 };
 const PITCH = {
-  id: 'pitch', eyebrow: 'Iteration', title: text('8 mm sensor spacing replaced 4 mm', 'caseStudySupplements.lineFollower.sections[6].items[3].value'), line: text('4 mm sensor spacing was tested first; 8 mm spacing was then selected to increase the usable line-detection range in sharp turns.', `${MORE}[1].items[2].value`),
-  phoneLine: text('8 mm spacing was then selected to increase the usable line-detection range in sharp turns.', `${MORE}[1].items[2].value`),
+  id: 'pitch', eyebrow: 'Iteration', title: text('8 mm sensor spacing replaced 4 mm', 'caseStudySupplements.lineFollower.sections[6].items[3].value'), line: text('For wider sharp-turn coverage.', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
   leader: null, duration: 7.4, travel: [0, CUT], caption: [0.6, 6.9], hold: 6.0,
   camera: { ...JOIN.pitch, path: [{ t: CUT, ...JOIN.sensing }, { t: 1.2, ...JOIN.pitch }, { t: 7.4, ...JOIN.pitch, ...view(-4, 42) }] },
   pose: [], lines: [], clear: [grain(ARRAYS, [0, 0.4], [3.7, 4.1]), grain(of('array4'), [3.2, 3.6], [0.5, 0.9])],
@@ -115,8 +112,7 @@ const PITCH = {
 const POWERED = of('battery', 'battery_leads', 'switch', 'plug', 'controller', 'driver_left', 'driver_right'), SIGNALLED = of('array_left', 'array_right', 'signals_left', 'signals_right', 'controller', 'driver_left', 'driver_right', 'motor_left', 'motor_right', 'wheel_left', 'wheel_right');
 const pale = (kept) => [{ names: CAR.filter((name) => !kept.includes(name)) }], ROLLS = 41; // mm the car goes on while the signal corrects it
 const POWER = {
-  id: 'power', eyebrow: 'Circuit', title: text('Circuit design', `${MORE}[5].title`), line: text('A toggle switch at the front cuts the 11.4 V supply to the motor drivers and Arduino Mega; its 5 V output feeds the sensors and driver logic.', `${MORE}[5].items[1].value`),
-  phoneLine: text('A toggle switch at the front cuts the 11.4 V supply to the motor drivers and Arduino Mega', `${MORE}[5].items[1].value`),
+  id: 'power', eyebrow: 'Circuit', title: text('Circuit design', `${MORE}[5].title`), line: text('A toggle switch at the front cuts the 11.4 V supply.', `${MORE}[5].items[1].value`),
   leader: null, duration: 5.9, travel: [0, CUT], caption: [0.3, 5.8], hold: 3.6,
   camera: { ...JOIN.circuit, path: [{ t: CUT, ...JOIN.pitch, ...view(-4, 42) }, { t: 1.2, ...see(-46, 36, [-6, -74, 12], 330, 212, [212, 262]) }, { t: 2.6, ...see(-44, 37, [-6, -74, 12], 330, 212, [212, 262]) }, { t: 3.9, ...JOIN.circuit, ...view(-28, 54) }, { t: 5.9, ...JOIN.circuit, ...view(-22, 57) }] },
   pose: [], lines: pale(POWERED), fade: [1.0, 1.4], clear: [grain(CAR.filter((name) => !ARRAYS.includes(name)), null, [0.4, 1.0])],
@@ -125,8 +121,7 @@ const POWER = {
   overlays: [line(['power'], [1.2, 1.5], [5.6, 5.85])],
 };
 const SIGNAL = {
-  id: 'signal', eyebrow: 'Circuit', title: text('Signal path', `${MORE}[5].items[2].label`), line: text('Fourteen sensor channels feed analog inputs A0 to A13; pins 9 to 12 send each motor driver a pair of PWM commands, and each driver powers one motor.', `${MORE}[5].items[2].value`),
-  phoneLine: text('Fourteen sensor channels feed analog inputs A0 to A13; pins 9 to 12 send each motor driver a pair of PWM commands', `${MORE}[5].items[2].value`),
+  id: 'signal', eyebrow: 'Circuit', title: text('Signal path', `${MORE}[5].items[2].label`), line: text('Fourteen sensor channels feed analog inputs A0 to A13.', `${MORE}[5].items[2].value`),
   leader: null, duration: 7.3, travel: [0, CUT], caption: [0.4, 7.0], hold: 2.9,
   camera: { ...JOIN.circuit, path: [{ t: CUT, ...JOIN.circuit, ...view(-22, 57) }, { t: 7.3, ...JOIN.circuit, ...view(-16, 60) }] },
   pose: [], lines: pale(SIGNALLED), fade: [0, 0.4],
@@ -135,8 +130,7 @@ const SIGNAL = {
   overlays: [line(['lamps', 'signal'], [0.3, 0.6], [7.0, 7.25])],
 };
 const STEERING = {
-  id: 'steering', eyebrow: 'Steering', title: text('Off-center feedback', 'caseStudyData.lineFollower.engineering.checks[3][2]'), line: text('With the tape in the gap between the arrays, no sensor sees it and both wheels run at base speed; the further it moves to one side, the more the wheel speeds differ.', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
-  phoneLine: text('With the tape in the gap between the arrays, no sensor sees it and both wheels run at base speed', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
+  id: 'steering', eyebrow: 'Steering', title: text('Off-center feedback', 'caseStudyData.lineFollower.engineering.checks[3][2]'), line: text('The further it moves to one side, the more the wheel speeds differ.', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
   evidence: text('Logged test run', `${MORE}[4].items[2].label`),
   leader: null, duration: 10.4, travel: [0, CUT], caption: [0.9, 9.9], hold: 8.2,
   camera: { ...JOIN.above, path: [{ t: CUT, ...JOIN.circuit, ...view(-16, 60) }, { t: 0.9, ...see(-60, 66, [0, -80, 0], 420, 270, [252, 320]) }, { t: 1.9, ...JOIN.above, stop: true }, { t: 10.4, ...JOIN.above }] },
@@ -145,8 +139,7 @@ const STEERING = {
   overlays: [line(['lamps', 'error', 'wheels'], [1.95, 2.4], [9.9, 10.3])],
 };
 const CORNER = {
-  id: 'corner', eyebrow: 'Sharp corner', title: text('Sharp-turn detection', `${MORE}[4].items[1].label`), line: text('At a sharp turn the car turns in three fixed steps: until the outer sensor loses the tape, until it sees it again, then until an inner sensor finds it.', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
-  phoneLine: text('At a sharp turn the car turns in three fixed steps', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
+  id: 'corner', eyebrow: 'Sharp corner', title: text('Sharp-turn detection', `${MORE}[4].items[1].label`), line: text('At a sharp turn the car turns in three fixed steps.', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
   leader: null, duration: 8.4, travel: [0, CUT], caption: [0.6, 7.9], hold: 6.6,
   camera: { ...JOIN.corner, path: [{ t: CUT, ...JOIN.above }, { t: 1.6, ...JOIN.corner, stop: true }, { t: 8.4, ...JOIN.corner }] },
   pose: [], lines: [],
@@ -187,7 +180,7 @@ const ASSEMBLY = {
 };
 const START = 2.0, DONE = 7.8;
 const LAPPED = {
-  id: 'lap', eyebrow: 'On the course', title: text('18-second lap and remaining gap', `${PAGE}chapters[3].title`), line: text('The best recorded lap was 18 seconds, demonstrating an integrated robot while missing the under-15-second goal.', 'caseStudySupplements.lineFollower.sections[6].items[4].value'),
+  id: 'lap', eyebrow: 'On the course', title: text('18-second lap and remaining gap', `${PAGE}chapters[3].title`), line: text('Missing the under-15-second goal.', 'caseStudySupplements.lineFollower.sections[6].items[4].value'),
   leader: null, duration: 10.6, travel: [0, CUT], caption: [1.7, 9.0], hold: 5.8,
   camera: { ...JOIN.whole, path: [{ t: CUT, ...JOIN.built, ...view(-46, 30) }, { t: 2.0, ...JOIN.whole, stop: true }, { t: 8.0, ...JOIN.whole, stop: true }, { t: 9.5, ...JOIN.rolled }] },
   returnHome: [9.4, 10.5], pose: [], lines: [],
