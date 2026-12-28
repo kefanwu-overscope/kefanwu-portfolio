@@ -13,7 +13,7 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
-import { buildTimeline, beatIndexAt, captionAt, channelAt, fieldAt, overlayDraw, stageStrings, explodeAt, explodeOffset } from '../../project-model-tour-20261221.js';
+import { buildTimeline, beatIndexAt, captionAt, channelAt, fieldAt, overlayDraw, stageStrings, explodeAt, explodeOffset, cameraMoves } from '../../project-model-tour-20261221.js';
 import {
   STEERING_TOUR, STEERING_RIG, FEA_RESULT, FEA_ANCHORS, HOUSINGS,
   FATIGUE_RESULT, FATIGUE_FIELD_URL, FATIGUE_SCREWS, FATIGUE_PROCEDURAL, FATIGUE_VIEW, MADE_PROCEDURAL,
@@ -52,20 +52,20 @@ test('The page section: five items, the beat quotes them verbatim; no material, 
   // The tour's words (title, narrow title, line, narrow line, evidence) are the section's own.
   const strings = stageStrings(STEERING_TOUR).filter((item) => item.beat === 'fatigue');
   const byField = Object.fromEntries(strings.map((item) => [item.field, item]));
-  assert.deepEqual(Object.keys(byField).sort(), ['evidence', 'line', 'overlay:legend', 'overlay:legend:tick', 'phoneLine', 'phoneTitle', 'title']);
-  for (const item of strings.filter((entry) => !entry.field.startsWith('overlay'))) {
+  assert.deepEqual(Object.keys(byField).sort(), ['evidence', 'line', 'overlay:legend', 'overlay:legend:tick', 'title']);
+  for (const item of strings.filter((entry) => !entry.field.startsWith('overlay') && entry.field !== 'title')) {
     const match = /^caseStudySupplements\.steering\.sections\[5\]\.items\[(\d)\]\.value$/.exec(item.source);
     assert(match, `${item.field}: ${item.source}`);
     // (the steering tour's rule: folded for case, white space and a closing full stop; "Estimate" is item 4's "estimate")
     const fold = (value) => String(value).replace(/\s+/g, ' ').trim().replace(/[.]$/, '').toLowerCase();
     assert(fold(section.items[+match[1]].value).includes(fold(item.text)), `${item.field}: "${item.text}" is in item ${match[1]}`);
   }
-  assert.equal(byField.title.text, '±100 N·m, fully reversed once per corner');
-  assert.equal(byField.phoneTitle.text, '±100 N·m, fully reversed');
-  assert.equal(byField.line.text, section.items[1].value);
-  assert.equal(byField.phoneLine.text, 'About 5 endurance events for the two M4 class 12.9 cross screws');
+  // (clear-order-20261228: the title is what was decided about the screws, the page's own check; the load case and the shaft are on the page)
+  assert.equal(byField.title.text, 'M4 screws on machined flats');
+  assert.equal(byField.title.source, 'caseStudyData.steering.engineering.checks[4][2]');
+  assert.equal(byField.line.text, 'About 5 endurance events for the two M4 class 12.9 cross screws');
   assert.equal(byField.evidence.text, 'Estimate');
-  assert.equal(beat.eyebrow, 'Fatigue');
+  assert.equal(beat.eyebrow, 'Screw life');
 });
 
 test('The numbers: FATIGUE_RESULT, the field asset and its provenance agree, and the page section states them', async () => {
@@ -155,11 +155,11 @@ test('The screws sit in the shaft\'s two cross holes, square to the shaft, and t
   }
 });
 
-test('The screws appear in the screws and fatigue beats only, their field in the fatigue beat; the legend only with the field; no leader', () => {
+test('The screws appear in the sheared-screws, three-fixes and fatigue beats only, their field in the fatigue beat; the legend only with the field; no leader', () => {
   const names = FATIGUE_PROCEDURAL.map((part) => part.name);
   // (wow-20261221: each screw and its nut a part of its own, so they come in from their own sides)
   assert.deepEqual([...names].sort(), ['fatigue-nut-lower', 'fatigue-nut-upper', 'fatigue-screw-lower', 'fatigue-screw-upper']);
-  assert(STEERING_RIG.procedural.slice(-4).every((part, k) => part === FATIGUE_PROCEDURAL[k]));
+  assert(STEERING_RIG.procedural.filter((part) => FATIGUE_PROCEDURAL.includes(part)).length === 4);
   assert(names.every((name) => !MADE_PROCEDURAL.some((part) => part.name === name)));
   for (const part of FATIGUE_PROCEDURAL) {
     // The screws' own colours (before the field covers them): dark and light greys and white nylon, never blue.
@@ -167,9 +167,9 @@ test('The screws appear in the screws and fatigue beats only, their field in the
     for (let i = 0; i < geometry.color.length; i += 3) assert(geometry.color[i + 2] <= Math.max(geometry.color[i], geometry.color[i + 1]) * 1.25 + 0.01, `${part.name}: not blue`);
     assert.deepEqual(part.place({}), { visible: false });
   }
-  assert.deepEqual(['stress', 'shear', 'fatigue'].map((id) => timeline.beats.findIndex((item) => item.id === id)), [beat.index - 2, beat.index - 1, beat.index], 'the von Mises stress, the sheared screws, their fatigue');
-  const before = timeline.beats[beat.index - 1];
-  assert.equal(channelAt(timeline, before.end - 1e-6, 'fatigue'), 1, 'seated as the screws beat ends'); assert.equal(channelAt(timeline, beat.start, 'fatigue'), 1, 'and as this one starts');
+  assert.deepEqual(['shear', 'fixes', 'fatigue'].map((id) => timeline.beats.findIndex((item) => item.id === id)), [beat.index - 2, beat.index - 1, beat.index], 'the sheared screws, the three fixes, their fatigue');
+  const before = timeline.beats[beat.index - 2];
+  for (const item of timeline.beats.slice(before.index, beat.index + 1)) for (const t of [item.start, item.end - 1e-6]) assert.equal(channelAt(timeline, t, 'fatigue'), 0, `${item.id}: each beat puts its own in and takes them out`);
   assert.equal(beat.chapter, 0, 'in the Design chapter');
   assert.equal(beat.leader, null);
   for (let t = 0; t <= timeline.duration; t += 0.05) {
@@ -203,13 +203,14 @@ test('The screws appear in the screws and fatigue beats only, their field in the
 
 test('Captions read: at least 4.3 s and 0.18 s a word, wide and narrow; the camera settles before the field sweeps', () => {
   const [a, b] = beat.caption, dwell = b - a;
-  const wide = words(beat.title.text) + words(beat.line.text) + words(beat.evidence.text);
-  const narrow = words(beat.phoneTitle.text) + words(beat.phoneLine.text) + words(beat.evidence.text);
+  const wide = words(beat.title.text) + words(beat.line.text) + words(beat.evidence.text), narrow = wide;
   assert(dwell >= Math.max(4.3, 0.18 * wide) - 1e-9, `wide: ${dwell.toFixed(2)} s for ${wide} words`);
   assert(dwell >= Math.max(4.3, 0.18 * narrow) - 1e-9, `narrow: ${dwell.toFixed(2)} s for ${narrow} words`);
   // (reading-pace-20261227: the words come in as the view sets off, so that they can be read for the time they need)
   assert(a > 0 && beat.travel[1] <= a + 1.2, 'the camera settles soon after the caption comes in');
-  assert(beat.screwField.sweep[0] >= beat.travel[1], 'the field sweeps after the camera has settled');
+  // (clear-order-20261228: first on the joint while the screws go in, then the field's own view)
+  const settled = Math.max(...cameraMoves(timeline).filter(([from]) => from < beat.screwField.sweep[0]).map(([, to]) => to));
+  assert(beat.screwField.sweep[0] >= settled - 1e-6, 'the field sweeps after the camera has settled');
   assert.deepEqual(beat.camera.fit, [], 'framed on its own points: the screws end to end and the shaft round them');
   assert.equal(beat.camera.points, FATIGUE_VIEW.points);
   assert.equal(beat.camera.legendBand, 'bottom', 'on narrow stages the model sits above the legend band at the stage\'s foot (the shaft runs off the top)');
@@ -242,24 +243,15 @@ async function shownAt() {
 
 // wow-20261221: the other parts leave by sliding off the stage along the shaft (the `bare` explode group), and are hidden
 // only once they are out there: tools/hero-tests/tour-fea.test.cjs sees them gone.
-test('The stage: the FEA beats\' cleared parts stay off into it; all but the shaft leave, the shaft see-through; all back before it ends (off the stage, where they slide in from)', async () => {
+test('The stage: the column leaves up the shaft and the pinion into the white; the shaft see-through at the hold, whole again before its FEA', async () => {
   const shown = await shownAt();
-  const stress = timeline.beats[beat.index - 2], shear = timeline.beats[beat.index - 1], build = timeline.beats[beat.index + 1];
-  // (machining-20261216: the build beat that followed is gone; the final hardware beat follows)
-  assert.equal(build.id, 'hardware');
-  assert.equal(build.clear, undefined); assert.equal(build.field, null);
-  const startShown = shown(beat.start + 1e-6), endShown = shown(shear.end - 1e-6);
-  for (const name of [...endShown.keys()].filter((part) => part !== FEA_RESULT.part)) {
-    assert.equal(endShown.get(name), 0, `${name} is off at the screws beat's end`);
-    assert.equal(startShown.get(name), 0, `${name} is off as the fatigue beat starts`);
-  }
-  // Continuous: no part jumps between neighbouring instants, from the stress beat into the build beat.
-  let previous = shown(stress.start);
-  for (let t = stress.start; t <= build.start + 1; t += 0.01) {
+  const fixes = timeline.beats[beat.index - 1], next = timeline.beats[beat.index + 1];
+  assert.equal(next.id, 'fea');
+  // Continuous: no part jumps between neighbouring instants, from the three fixes into the FEA, but out where it cannot be seen.
+  let previous = shown(fixes.start);
+  for (let t = fixes.start; t <= next.start + 1; t += 0.01) {
     const now = shown(t);
-    const away = (name) => Math.hypot(...(explodeOffset(explodeAt(timeline, t), name, null) || [0])) >= 400 * MM - 1e-9
-      // (steering-goals-20261227: the pinion comes to the screws beat from 260 mm down the shaft's axis, below the picture)
-      || name === 'mat_steel_part_20' && Math.abs(t - shear.start) <= 0.02;
+    const away = (name) => Math.hypot(...(explodeOffset(explodeAt(timeline, t), name, null) || [0])) >= 400 * MM - 1e-9;
     for (const [name, value] of now) assert(Math.abs(value - previous.get(name)) < 0.06 || away(name), `${name} jumps at ${t.toFixed(2)} s (${previous.get(name)} to ${value})`);
     previous = now;
   }
@@ -269,30 +261,26 @@ test('The stage: the FEA beats\' cleared parts stay off into it; all but the sha
   for (const name of HOUSINGS) assert.equal(hold.get(name), 0);
   const end = shown(beat.end - 1e-6);
   assert(end.get(FEA_RESULT.part) > 0.999, 'the shaft is whole again before the beat ends');
-  for (const [name, value] of shown(build.start + 1e-6)) assert(value > 0.999, `${name} is drawn again as the hardware beat starts`);
-  // The screws are gone before any part but the shaft comes back (drawn, they would pass through the pinion's hollow
-  // shank inside the shaft, part 20, whose holes are 3.175 mm; tools/model-tour/clearance-motion.cjs --fatigue).
-  for (let t = beat.start; t <= beat.end; t += 0.01) {
-    if (!(channelAt(timeline, t, 'fatigue') > 0)) continue;
-    for (const [name, value] of shown(t)) if (name !== FEA_RESULT.part) assert.equal(value, 0, `${name} is off while the screws are shown (${(t - beat.start).toFixed(2)} s)`);
-  }
+  for (const [name, value] of shown(next.start + 1e-6)) assert.equal(value, name === FEA_RESULT.part ? 1 : 0, `${name} as the FEA starts`);
   // The still (reduced motion) at the hold is the same picture.
   const still = shown(beat.holdTime, true);
   for (const [name, value] of hold) assert.equal(still.get(name), value);
   // The lines: nothing on the stage is under the veil.
-  for (const spec of beat.lines) assert.deepEqual(spec.except.slice(0, 1), [FEA_RESULT.part]);
+  assert.deepEqual(beat.lines, []);
 });
 
-// steering-goals-20261227: in the screws beat the pinion is in the picture too, and the screws go through its shank.
-test('The screws beat: a screw reaches the pinion\'s shank only while the pinion is home in the shaft', () => {
-  const shear = timeline.beats.find((item) => item.id === 'shear'); let through = 0;
-  for (let t = shear.start; t < shear.end; t += 1 / 240) {
+// steering-goals-20261227: in the screws beats the pinion is in the picture too, and the screws go through its shank (clear-order-20261228: in the three
+// fixes they are out of the shaft again before it comes).
+test('The screws beats: a screw reaches the pinion\'s shank only while the pinion is home in the shaft', async () => {
+  const shown = await shownAt(); let through = 0;
+  for (const item of ['shear', 'fixes', 'fatigue'].map((id) => timeline.beats.find((entry) => entry.id === id))) for (let t = item.start; t < item.end; t += 1 / 240) {
+    if (!(shown(t).get('mat_steel_part_20') > 0)) continue;
     const v = channelAt(timeline, t, 'fatigue'), out = Math.hypot(...(explodeOffset(explodeAt(timeline, t), 'mat_steel_part_20', null) || [0])) / MM;
     for (const [k, part] of FATIGUE_PROCEDURAL.slice(0, 2).entries()) {
       const place = part.place({ fatigue: v }); if (!place.visible) continue;
       const off = Math.hypot(...place.position.map((x, c) => x - FATIGUE_SCREWS[k].centre[c])) / MM;
       // (its shank ends 19.95 mm past the shaft's axis; the pinion's is 7.94 mm in radius)
-      if (off < 27.9 && t < shear.start + 4) { through += 1; assert(out < 0.3, `${part.name} at ${(t - shear.start).toFixed(2)} s: ${off.toFixed(1)} mm out, the pinion ${out.toFixed(2)} mm`); }
+      if (off < 27.9) { through += 1; assert(out < 0.3, `${item.id}, ${part.name} at ${(t - item.start).toFixed(2)} s: ${off.toFixed(1)} mm out, the pinion ${out.toFixed(2)} mm`); }
     }
   }
   assert(through > 200, 'and they are seen through it');
@@ -317,18 +305,18 @@ test('The Mk.7 steering and its joint: never in the picture with Mk.8, turned wi
   const free = timeline.beats.find((item) => item.id === 'freeplay'), shear = timeline.beats.find((item) => item.id === 'shear');
   // Mk.8's presence as the beat's own entries give it (the ones with `once` hold only with the file).
   const eased = (keys, t) => { const [a, b] = keys, x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
-  const free8 = STEERING_TOUR.beats[free.index].clear[0]; assert.equal(free8.once, 'mk7'); assert.deepEqual([...free8.parts].sort(), [...shown(free.start).keys()].sort(), 'every Mk.8 part');
-  for (let t = 0; t < free.duration; t += 1 / 60) { const mk8 = 1 - eased(free8.out, t) + eased(free8.in, t), mk7 = at(free.start + t)('mk7'); assert(Math.min(mk8, mk7) < 0.12, `${t.toFixed(2)} s: ${mk8.toFixed(2)} of Mk.8 with ${mk7.toFixed(2)} of Mk.7`); }
-  const shaft8 = STEERING_TOUR.beats[shear.index].clear.find((item) => item.once && item.parts[0] === FEA_RESULT.part);
-  for (let t = 0; t < shear.duration; t += 1 / 60) {
-    const mk8 = 1 - eased(shaft8.out, t) + eased(shaft8.in, t), c = Object.fromEntries(STEERING_RIG.channels.map((name) => [name, channelAt(timeline, shear.start + t, name)]));
-    assert(Math.min(mk8, c.mk7Joint) < 0.12, `${t.toFixed(2)} s: ${mk8.toFixed(2)} of Mk.8 with ${c.mk7Joint.toFixed(2)} of Mk.7`);
-    for (const part of FATIGUE_PROCEDURAL) { const place = part.place(c, live); assert(!place.visible || Math.min(place.opacity ?? 1, c.mk7Joint) < 0.12, `${part.name} at ${t.toFixed(2)} s with the Mk.7 joint`); }
+  // clear-order-20261228: Mk.7 whole, then its joint, then Mk.8 again in the three fixes; what the Mk.8 parts show, the `once` entries counted.
+  const fixes = timeline.beats.find((item) => item.id === 'fixes'), free8 = STEERING_TOUR.beats[free.index].clear[0]; assert.equal(free8.once, 'mk7'); assert.deepEqual([...free8.parts].sort(), [...shown(free.start).keys()].sort(), 'every Mk.8 part');
+  for (const item of [free, shear, fixes]) for (let t = item.start; t < item.end; t += 1 / 60) {
+    const c = Object.fromEntries(STEERING_RIG.channels.map((name) => [name, channelAt(timeline, t, name)])), mk8 = Math.max(...shown(t).values());
+    const list = [mk8, c.mk7, c.mk7Joint].sort((a, b) => b - a), when = `${item.id} ${(t - item.start).toFixed(2)} s`;
+    assert(list[1] < 0.12, `${when}: ${mk8.toFixed(2)} of Mk.8, ${c.mk7.toFixed(2)} of Mk.7, ${c.mk7Joint.toFixed(2)} of its joint`);
+    for (const part of FATIGUE_PROCEDURAL) { const place = part.place(c, live); assert(!place.visible || Math.min(place.opacity ?? 1, Math.max(c.mk7, c.mk7Joint)) < 0.12, `${part.name} at ${when} with Mk.7`); }
   }
   // The rack end stands still; the wheel and each shaft turn about their own axes by the wheel's angle.
   const kit = (name) => STEERING_TOUR.assets.parts.find((part) => part.name === name), turn = (q) => 2 * Math.acos(Math.min(1, Math.abs(q[3]))) * 180 / Math.PI, five = { ...live, wheel: 5 * Math.PI / 180 };
   near(turn(kit('mk7-fixed').place({ mk7: 1 }, five).quaternion), 0, 1e-9, 'the rack and the mounts');
   for (const name of ['mk7-wheel', 'mk7-upper', 'mk7-middle', 'mk7-lower']) near(turn(kit(name).place({ mk7: 1 }, five).quaternion), 5, 1e-6, name);
   // The slip: nothing until the shear planes are gone from the picture's words, then the two parts turn against each other; back at rest for the next beat.
-  near(channelAt(timeline, shear.start + 2.5, 'mk7Slip'), 0, 1e-9, 'whole'); near(channelAt(timeline, shear.holdTime, 'mk7Slip'), 1, 1e-9, 'sheared at the hold'); near(channelAt(timeline, shear.end - 1e-6, 'mk7Slip'), 0, 1e-9, 'at rest');
+  near(channelAt(timeline, shear.start + 2.5, 'mk7Slip'), 0, 1e-9, 'whole'); near(channelAt(timeline, shear.holdTime, 'mk7Slip'), 1, 1e-9, 'sheared at the hold'); near(channelAt(timeline, fixes.start + 0.7, 'mk7Slip'), 0, 1e-9, 'at rest once it is gone');
 });

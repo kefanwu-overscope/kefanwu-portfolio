@@ -23,7 +23,7 @@ const inspector = createStudioInspector({
   // A pass of the card's own needs every part by itself; without one, parts that move alike are one mesh, as on the pages.
   ...(card?.pose ? { batchParts: false, beforeRender({ nodes, manifest, renderer }) {
     if (at === null) return false;
-    parts ??= createParts(nodes, manifest);
+    parts ??= createParts(nodes, manifest, card.cut);
     parts.pose(card, at);
     renderer.shadowMap.needsUpdate = true; // the page's shadow is kept from frame to frame unless it is asked for
     return false;

@@ -34,22 +34,24 @@ const order = Object.keys(published.json(/data-manifest="([^"]+)"/.exec(publishe
 keys.sort((a, b) => order.indexOf(a) - order.indexOf(b));
 const sets = Object.fromEntries(keys.map((key) => [key, JSON.parse(fs.readFileSync(P.record(key), 'utf8'))])), settings = Object.fromEntries(keys.map((key) => [key, JSON.parse(fs.readFileSync(P.project(key), 'utf8'))]));
 const at_ = (url) => url.split('?v=');
+// Every project has all five steps, but for one the room stays as it is for (project.json, exhibit.keep: why).
+const stepsOf = (key) => ['cover', 'frames', 'lines', 'arrival', ...(settings[key].exhibit?.keep ? [] : ['exhibit'])];
 for (const key of keys) {
-  const set = sets[key], steps = ['cover', 'frames', 'lines', 'arrival', 'exhibit'];
+  const set = sets[key], steps = stepsOf(key);
   if (!asked && steps.some((step) => !set[step])) { waiting.push(`${key}: no ${steps.filter((step) => !set[step]).join(', ')} yet`); continue; }
   for (const step of steps) {
     if (!set[step]) problems.push(`${key}: no ${step} yet`);
     else if (set[step].manifestSha256 !== set.package.sha256 || !path.basename(settings[key].package.manifest).includes(set[step].manifestSha256.slice(0, 16))) problems.push(`${key}: the ${step} was made from another package than ${path.basename(settings[key].package.manifest)}: make it again`);
   }
   if (steps.some((step) => !set[step])) continue;
-  const named = [...set.cover.srcset.map((one) => one.url), ...set.frames.entry.frames, ...set.frames.entry.chunks.map((one) => one.url), `${set.exhibit.entry.url}?v=${set.exhibit.entry.sha256.slice(0, 12)}`,
+  const named = [...set.cover.srcset.map((one) => one.url), ...set.frames.entry.frames, ...set.frames.entry.chunks.map((one) => one.url), ...(set.exhibit ? [`${set.exhibit.entry.url}?v=${set.exhibit.entry.sha256.slice(0, 12)}`] : []),
     `${set.lines.row[6]}${key}-600.webp?v=${set.lines.row[0]}`, `${set.lines.row[6]}${key}.webp?v=${set.lines.row[1]}`];
   const gone = named.filter((url) => !exists(at_(url)[0])), more = gone.length - 4;
   for (const url of named) { const [file, v] = at_(url); if (!exists(file)) gone.indexOf(url) < 4 && problems.push(`${key}: ${file} is not here${file.includes(P.DAY) ? '' : " (it comes with the project's tour: merge that first)"}`); else if (sha(fs.readFileSync(full(file))).slice(0, 12) !== v) problems.push(`${key}: ${file} has other bytes than its record says`); }
   if (more > 0) problems.push(`${key}: and ${more} more files are not here`);
   if (!exists(set.package.manifest)) problems.push(`${key}: ${set.package.manifest} is not here: merge the project's tour first`);
 }
-const whole = keys.filter((key) => ['cover', 'frames', 'lines', 'arrival', 'exhibit'].every((step) => sets[key][step]));
+const whole = keys.filter((key) => stepsOf(key).every((step) => sets[key][step])), inRoom = whole.filter((key) => sets[key].exhibit);
 
 // ---- 2. the homepage's frame manifest: a copy of the one the page names now, with these entries in it
 const oldManifest = /data-manifest="([^"]+)"/.exec(published.read('index.html').toString('utf8'))[1], newManifest = `assets/exploded/manifest-white-${P.DAY}${PART}.json`, manifest = JSON.parse(text(/data-manifest="([^"]+)"/.exec(text('index.html'))[1]));
@@ -127,7 +129,7 @@ for (const key of whole) {
 
 // ---- 6. the studio room
 const same = JSON.stringify, index = `${P.ROOM}/index.json`, list = 'experience-exhibits.js', room = JSON.parse(text(index)), block = /export const ROOM_EXHIBITS = Object\.freeze\(([\s\S]*?)\);\r?\n\/\/ GENERATED CATALOG END/.exec(text(list))[1], catalog = JSON.parse(block);
-for (const key of whole) {
+for (const key of inRoom) {
   const { entry } = sets[key].exhibit, { url, bytes, triangles, bounds, frontYaw } = entry, short = { url, bytes, triangles, bounds, frontYaw };
   const inside = (one) => `  "${key}": ${JSON.stringify(one, null, 2).replaceAll('\n', '\n  ')}`, deeper = (one) => `    "${key}": ${JSON.stringify(one, null, 2).replaceAll('\n', '\n    ')}`;
   if (same(catalog[key]) !== same(short)) edit(list, inside(catalog[key]), inside(short), `${key}: the room's exhibit`);
@@ -143,12 +145,12 @@ const total = Object.values(catalog).reduce((sum, one) => ({ bytes: sum.bytes + 
 // ---- 7. vercel.json: the new folders and files never change
 // An exhibit made once more has another name: its rule of this round is turned over to it, and a rule of a published file stays.
 const live = new Set(JSON.parse(published.read('vercel.json').toString('utf8')).headers.map((rule) => rule.source));
-for (const key of whole) for (const { source } of JSON.parse(text('vercel.json')).headers) {
+for (const key of inRoom) for (const { source } of JSON.parse(text('vercel.json')).headers) {
   const now = `/${sets[key].exhibit.entry.url}`;
   if (source.startsWith(`/${P.ROOM}/${key}.`) && source !== now && !live.has(source)) edit('vercel.json', `"${source}"`, `"${now}"`, `${key}: the cache rule of the exhibit made before`);
 }
 const rules = [], had = new Set(JSON.parse(text('vercel.json')).headers.map((rule) => rule.source));
-for (const key of whole) for (const source of sets[key].cover.srcset.slice(0, 1).map((one) => `/${path.posix.dirname(one.url)}/:path*`).concat(`/${sets[key].frames.entry.poster.split('/sd/')[0]}/:path*`, `/${sets[key].lines.row[6]}:path*`, `/assets/detail-drawing-${sets[key].arrival.row[2]}/:path*`, `/${sets[key].exhibit.entry.url}`)) {
+for (const key of whole) for (const source of sets[key].cover.srcset.slice(0, 1).map((one) => `/${path.posix.dirname(one.url)}/:path*`).concat(`/${sets[key].frames.entry.poster.split('/sd/')[0]}/:path*`, `/${sets[key].lines.row[6]}:path*`, `/assets/detail-drawing-${sets[key].arrival.row[2]}/:path*`, ...(sets[key].exhibit ? [`/${sets[key].exhibit.entry.url}`] : []))) {
   if (had.has(source)) continue;
   had.add(source); rules.push(source);
 }
@@ -193,7 +195,7 @@ for (const test of tests) { const was = `data-manifest="${oldManifest}"`, times 
 const left = [];
 for (const key of whole) {
   const html = published.read('index.html').toString('utf8'), old = published.json(index).projects[key], row = new RegExp(`^    ${key}: \\["(\\w+)", "(\\w+)"`, 'm').exec(published.read('card-drawing-20261027.js').toString('utf8'));
-  const names = new Set([...picture(html, key).matchAll(/([\w/.-]+\/[\w.-]+\.webp)\?v=(\w+)/g)].flatMap((found) => [found[1], found[2]]).concat(old.url, old.sha256.slice(0, 16), row?.[1], row?.[2]).filter((name) => name && !JSON.stringify(sets[key]).includes(name)));
+  const names = new Set([...picture(html, key).matchAll(/([\w/.-]+\/[\w.-]+\.webp)\?v=(\w+)/g)].flatMap((found) => [found[1], found[2]]).concat(old?.url, old?.sha256.slice(0, 16), row?.[1], row?.[2]).filter((name) => name && !JSON.stringify(sets[key]).includes(name)));
   for (const file of git(P.ROOT, 'ls-files', '-z', '*.html', '*.js', '*.css', '*.mjs', '*.cjs', '*.md').toString('utf8').split('\0').filter((name) => name && !name.startsWith('vendor/') && exists(name))) {
     const found = [...names].filter((name) => text(file).includes(name)); if (found.length) left.push({ key, file, names: found });
   }

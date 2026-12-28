@@ -94,7 +94,9 @@ test('The page stands at place 04 in every list, with one name', () => {
   const pages = [...order, 'formlabs', 'ansysCfd']; // (Smelly left the homepage on 2026-12-25, the CFD project the day before: their pages are listed last, without a number)
   assert.equal(order.length, 15); assert.equal(order[3], 'jacket'); assert.deepEqual([page.number, caseStudyData.brakeSim.next, page.next], ['04', 'jacket', 'scanner']);
   const card = /<article class="project-card" id="project-jacket"[\s\S]*?<\/article>/.exec(home)[0];
-  assert.ok(card.includes(`<h3><a class="card-open" href="case-study.html?project=jacket">${project.title}</a></h3>`)); assert.ok(card.includes(`alt="${page.cover.alt}"`));
+  assert.ok(card.includes(`<h3><a class="card-open" href="case-study.html?project=jacket">${project.title}</a></h3>`));
+  // The card shows the whole product (jacket-card-20270115), the cover the page opens on; ?story=classic and the record keep the module's.
+  assert.match(card, /alt="A translucent white jacket worn under a black backpack, [^"]+"/);
   for (const file of ['case-study.html', 'project-3d.html']) {
     const html = text(file), links = [...html.matchAll(new RegExp(`<a href="${file}\\?project=(\\w+)">([^<]+) →</a>`, 'g'))]; assert.deepEqual(links.map((m) => m[1]), pages, `${file}: links without JavaScript`); assert.equal(links[3][2], project.title);
     const start = /\^\(([\w|]+)\)\$/.exec(html); if (start) assert.deepEqual(start[1].split('|'), pages, `${file}: covers that start early`);
@@ -105,7 +107,7 @@ test('The page stands at place 04 in every list, with one name', () => {
   const studio = text('experience.js'), list = (name) => Function(`return ${new RegExp(`const ${name} = (\\[[^\\]]*\\]);`).exec(studio)[1]}`)();
   assert.deepEqual(list('CASE_ORDER'), order); assert.deepEqual(list('UNNUMBERED'), ['formlabs', 'ansysCfd']); assert.deepEqual([...list('PROJECT_ORDER')].sort(), pages.filter((k) => k !== 'jacket').sort());
   assert.match(text('experience.html'), />16 exhibits\. Built to explore\.</); assert.match(text('experience.html'), />View all 15 projects</);
-  for (const w of [480, 960, 1200, 1800]) { const file = `assets/editorial/jacket-20261223/jacket-wide-${w}.webp`, hash = createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex').slice(0, 12); assert.ok(card.includes(`${file}?v=${hash} ${w}w`), file); }
+  for (const w of [480, 960, 1200, 1800]) { const file = `assets/editorial/home-models-20270113/jacket-wide-${w}.webp`, hash = createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex').slice(0, 12); assert.ok(card.includes(`${file}?v=${hash} ${w}w`), file); }
 });
 
 test('The card and the page draw this project in with lines and frames of its own, at paths that may be cached for good', () => {

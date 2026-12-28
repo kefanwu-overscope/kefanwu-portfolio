@@ -44,10 +44,10 @@ function picture(t) {
   return { channels: pose.channels, key: pose.key, places, meshes };
 }
 
-test('Five making beats, each a line of the page\'s Fabrication supplement, in the order the parts were made', () => {
-  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['Fabrication', 9, 14, 6]);
-  assert.deepEqual(MADE.map((beat) => [beat.id, beat.eyebrow]), [['made-lathe-shaft', 'Lathe'], ['made-mill-shaft', 'Mill'], ['made-lathe-cage', 'Lathe'], ['made-weld-inserts', 'TIG'], ['made-weld-mount', 'TIG']]);
-  assert.deepEqual(MADE.map((beat) => +beat.duration.toFixed(9)), [13.5, 12.55, 14.1, 8.8, 9.5]); // (steering-process-20261222: they were 12.9, 12.25, 12.6, 10.2 and 8.1)
+test('Six making beats, each a line of the page\'s Fabrication supplement, in the order the parts were made', () => {
+  assert.deepEqual([chapter.label, chapter.first, chapter.last, chapter.count], ['Fabrication', 8, 14, 7]);
+  assert.deepEqual(MADE.map((beat) => [beat.id, beat.eyebrow]), [['made-lathe-shaft', 'Lathe'], ['made-mill-shaft', 'Mill'], ['made-lathe-cage', 'Bearing cage'], ['made-weld-cage', 'Welding jig'], ['made-weld-inserts', 'TIG'], ['made-weld-mount', 'TIG']]);
+  assert.deepEqual(MADE.map((beat) => +beat.duration.toFixed(9)), [13.5, 12.55, 14.1, 9, 8.8, 8.6]); // (steering-process-20261222: they were 12.9, 12.25, 12.6, 10.2 and 8.1)
   const section = data.window.caseStudySupplements.steering.sections[4];
   assert.equal(section.id, 'steering-fabrication-sequence');
   assert.equal(section.title, 'Fabrication', 'the page section and the chapter share one name (navigator-20261215; was How it was made)');
@@ -60,9 +60,10 @@ test('Five making beats, each a line of the page\'s Fabrication supplement, in t
   // The words: no material, no "I" or "every", no side, English only.
   const strings = stageStrings(STEERING_TOUR).filter((item) => item.beat.startsWith('made-')).map((item) => item.text);
   // (steering-process-20261222: and four size marks on the lathes' work, each a number of its own beat's line)
-  assert.equal(strings.length, 14);
+  // (order-20270115: and the cage's second line, its fits)
+  assert.equal(strings.length, 18); // (steering-jig-20270115: and the jig's two)
   for (const beat of MADE) for (const mark of beat.overlays || []) if (mark.kind === 'size') assert(beat.line.text.includes(mark.label.text), `${beat.id}: ${mark.label.text} is in its line`);
-  assert.deepEqual(MADE.map((beat) => (beat.overlays || []).filter((mark) => mark.kind === 'size').map((mark) => mark.label.text)), [['22 mm', '19.05 mm'], [], ['3 in', '1.625 in'], [], []]);
+  assert.deepEqual(MADE.map((beat) => (beat.overlays || []).filter((mark) => mark.kind === 'size').map((mark) => mark.label.text)), [['22 mm', '19.05 mm'], [], ['3 in', '1.625 in'], [], [], []]);
   for (const words of [...strings, ...section.items.flatMap((item) => [item.label, item.value]), section.title]) {
     assert(!/material|steel|aluminium|aluminum|A36|4130|1018|6061|chromoly|yield/i.test(words), `${words}: no material`);
     assert(!/\bI\b|\bevery\b|\bmy\b/i.test(words), `${words}: no "I", "my" or "every"`);
@@ -226,7 +227,7 @@ test('The three plates are the published rack mount: its own bodies, every trian
   const beat = MADE.at(-1), at = (name, t, spec = null) => STEERING_RIG.transform(state, STEERING_RIG.pose(state, { wheel: 0, channels: channelsAt(t), t }), { spec, name, group: spec ? spec.group || null : 'fixed_frame', position: [0, 0, 0], quaternion: [0, 0, 0, 1] });
   const plates = (t) => MOUNT_PIECES.map((piece) => at(piece.name, t, MADE_PROCEDURAL.find((item) => item.name === piece.name)));
   const rest = plates(beat.start + 4)[0];
-  for (const dt of [3.4, 4.5, 6, 7.5, 9.2]) for (const place of plates(beat.start + dt)) { assert(place.visible); assert.deepEqual([place.position, place.quaternion], [rest.position, rest.quaternion], `shut at ${dt}`); }
+  for (const dt of [3.4, 4.5, 6, 7.5, 9.2].map((t) => playedAt(beat, t))) for (const place of plates(beat.start + dt)) { assert(place.visible); assert.deepEqual([place.position, place.quaternion], [rest.position, rest.quaternion], `shut at ${dt}`); }
   // apart and still for at least 1.2 s before they close
   const still = plates(beat.start + 1.16), later = plates(beat.start + 2.29);
   still.forEach((place, k) => { assert.deepEqual([place.position, place.quaternion], [later[k].position, later[k].quaternion], `${MOUNT_PIECES[k].name} waits`); if (k) assert(Math.hypot(...place.position.map((x, c) => x - rest.position[c])) > 10 * MM, `${MOUNT_PIECES[k].name} apart`); });
@@ -273,7 +274,7 @@ test('Each making beat\'s camera lands before its caption; the finale after them
     assert.equal(beatIndexAt(timeline, beat.holdTime), beat.index);
   }
   assert.equal(timeline.segments.at(-1).to, 0);
-  near(timeline.segments.at(-1).t0, FINALE.start + playedAt(FINALE, 7.65)); near(timeline.segments.at(-1).t1, FINALE.start + playedAt(FINALE, 9.5)); // (wow-20261222: the finale 0.45 s shorter)
+  near(timeline.segments.at(-1).t0, FINALE.start + 14.0); near(timeline.segments.at(-1).t1, FINALE.start + 16.4); // (clear-order-20261228: after the close look at the dial)
   near(chapter.end, timeline.duration);
 });
 function near(a, b, tolerance = 1e-9) { assert(Math.abs(a - b) <= tolerance, `${a} differs from ${b}`); }

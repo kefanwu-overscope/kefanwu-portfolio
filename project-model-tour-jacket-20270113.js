@@ -1,6 +1,6 @@
-// jA/Cket's model tour (jacket-20270113), on the shared engine (project-model-tour-20261221.js) and renderer. Two chapters: Design (the whole
-// product on and open, its cooling and its heating at work, then the cooling module: its goal, heat path, water and air, size, thermal model)
-// and Fabrication (cover, base, seal, assembly, the test, back in the product).
+// jA/Cket's model tour (jacket-20270113; its steps in a clearer order, order-20270115), on the shared engine (project-model-tour-20261221.js) and renderer. Two
+// chapters: Design (the whole product, what is inside with its heater at work, the goal; how it cools: air over the cold fins, Peltier modules, water loop; the thermal
+// model and the flows it was sized with; the fan's trade-off) and Fabrication (cover, base, seal and assembly, the test with its result, back in the product).
 //
 // It poses the package of the whole product (assets/model-tour/jacket-whole-20270113/: the cooling module's own parts as they were, and round
 // them the jacket, the backpack, two hoses, a heater and a battery) itself; what the package does not have is made in the page
@@ -187,11 +187,10 @@ const S = (i, j, name = 'value') => `caseStudySupplements.jacket.sections[${i}].
 
 // Where one beat's camera hands over to the next one's.
 const JOIN = Object.freeze({
-  target: { ...view(27, 17), fit: MODULE, at: [0.1], margin: 1.12, lens: 12 },
-  heat: { ...view(-12, 15), aim: at(-15, 25, 60), span: mm(400, 390), lens: 12 },
+  cool: { ...view(4, 13), aim: at(-20, 28, 64), span: mm(462, 412), lens: 13 },
   paths: { ...view(-30, 15), aim: at(-60, 88, 72), span: mm(250, 210), lens: 14 },
-  size: { ...view(-24, 10), aim: at(-30, 25, 60), span: mm(430, 380), lens: 13 },
-  model: { ...view(0, 7), aim: at(0, 20, 60), span: mm(410, 390), lens: 8 },
+  model: { ...view(0, 7), aim: at(0, 20, 60), span: mm(410, 390), phoneSpan: mm(410, 390), lens: 8 },
+  cover: { ...view(10, 21), aim: at(0, 30, 62), span: mm(560, 480), phoneSpan: mm(470, 436), lens: 12 },
 });
 
 // ---- The whole product ----
@@ -200,12 +199,10 @@ const FIRST = { ...view(-129, 14), ...ALL_ROUND };
 const BAG = WHOLE.bag, HOSES_ON = [...WHOLE.coolHose, ...WHOLE.coolClamps, ...WHOLE.warmHose, ...WHOLE.warmClamps], COOL_HOSE = [...WHOLE.coolHose, ...WHOLE.coolClamps], WARM_HOSE = [...WHOLE.warmHose, ...WHOLE.warmClamps];
 const SEEN_IN = 0.13, OPEN_BAG = { parts: BAG, out: [-1, -0.5], floor: SEEN_IN }; // (what is left of the bag while its inside is shown)
 const WHOLE_LINE = D('chapters[0].paragraphs[0]'), CARRIES = D('chapters[0].detailParagraphs[0]');
-const TURN = Object.freeze({
-  inside: { ...view(-42, 16), ...ALL_ROUND },
-  cooling: { ...view(-34, 14), ...ALL_ROUND },
-  heating: { ...view(-30, 15), ...ALL_ROUND },
-  result: { ...view(40, 16), ...ALL_ROUND },
-});
+const TURN = Object.freeze({ inside: { ...view(-42, 16), ...ALL_ROUND }, target: { ...view(62, 16), ...ALL_ROUND }, heat: { ...view(-66, 15), ...ALL_ROUND } });
+// Two pictures joined in one beat: the second one's keys begin at `s` seconds.
+const later = (s, keys) => keys.map(([time, ...rest]) => [time + s, ...rest]);
+const joined = (s, first, second) => Object.fromEntries(Object.entries(first).map(([name, keys]) => [name, [...keys, ...later(s, second[name] || [])]]));
 const WHOLE_PRODUCT = {
   id: 'whole', eyebrow: 'Overview',
   title: text('jA/Cket', WHOLE_LINE), line: text('A backpack built to blow cooled or heated air into a jacket.', WHOLE_LINE),
@@ -215,60 +212,34 @@ const WHOLE_PRODUCT = {
   channels: channels(6.5, { whole: [[0, 1]] }),
 };
 const named = (label, from, to, side, draw, more = {}) => ({ kind: 'mark', type: 'path', tone: 'leader', weight: 1, casing: 0, points: [at(...from), at(...to)], side, label, draw, ...more });
-const INSIDE_BAG = {
-  id: 'inside', eyebrow: 'Overview',
-  title: text('The complete system', 'caseStudySupplements.jacket.sections[3].title'), line: text('The cooling module, a heating module, one 12 V battery.', CARRIES),
-  leader: null, duration: 6.6, travel: [0, 0.001], caption: [0.3, 6.45], hold: 4,
-  camera: { ...view(-24, 14), ...ALL_ROUND, path: [{ t: 0.001, ...TURN.inside }, { t: 2.4, ...view(-24, 13), ...ALL_ROUND }, { t: 6.6, ...TURN.cooling }] },
-  light: light(6.6, PAGE_LIGHT), pose: [], lines: [],
-  clear: [{ parts: BAG, out: [1.0, 1.9], floor: SEEN_IN }, { parts: HOSES_ON, out: [1.2, 1.8] }],
-  overlays: [
-    named(text('heating module', CARRIES), [60, 262, 82], [60, 345, 82], 'above', [2.2, 2.6], { out: [5.9, 6.2] }),
-    named(text('cooling module', CARRIES), [140, 40, 118], [262, 40, 118], 'right', [2.6, 3.0], { out: [5.9, 6.2] }),
-    named(text('12 V battery', CARRIES), [-60, -136, 66], [-60, -215, 66], 'below', [3.0, 3.4], { out: [5.9, 6.2] }),
-  ],
-  channels: channels(6.6, { whole: [[0, 1]], ...Object.fromEntries(['cool', 'warm'].flatMap((side) => [[`${side}ClampBag`, [[0, 0], [0.2, 0], [0.8, 1]]], [`${side}ClampJacket`, [[0, 0], [0.2, 0], [0.8, 1]]], [`${side}Port`, [[0, 0], [0.6, 0], [1.5, 80]]], [`${side}Jacket`, [[0, 0], [0.6, 0], [1.5, 80]]], [`${side}Away`, [[0, 0], [0.8, 0], [1.9, 1]]]])) }),
-};
 // One side at work: its hose comes, goes over the outlet in the bag and the collar on the jacket, its clamps slide up and close; then its fan runs,
 // its air comes through the hose and spreads in the jacket, which fills a little, and the strip lights up. The picture shows the way, no more.
 const side = (name, t, more) => ({
   [`${name}Away`]: [[0, 1], [t, 1], [t + 1.0, 0]], [`${name}Port`]: [[0, 80], [t + 0.8, 80], [t + 1.4, 0]], [`${name}Jacket`]: [[0, 80], [t + 1.1, 80], [t + 1.7, 0]],
   [`${name}ClampBag`]: [[0, 1], [t + 1.4, 1], [t + 2.0, 0]], [`${name}ClampJacket`]: [[0, 1], [t + 1.7, 1], [t + 2.3, 0]], ...more,
 });
-const COOL_RUN = 6.06;
-const COOLING = {
-  id: 'cooling', eyebrow: 'How it works',
-  title: text('Cold side', CARRIES), line: text('Fan blows air along the cold fins to the jacket.', D('chapters[1].paragraphs[1]')),
-  leader: null, duration: 8.8, travel: [0, 0.001], caption: [0.5, 8.5], hold: 6,
-  camera: { ...view(-106, 13), ...ALL_ROUND, path: [{ t: 0.001, ...TURN.cooling }, { t: 2.2, ...view(-76, 13), ...ALL_ROUND }, { t: 5.0, ...view(-104, 13), ...ALL_ROUND }, { t: 7.2, ...view(-112, 14), ...ALL_ROUND }, { t: 8.8, ...TURN.heating }] },
-  light: light(8.8, PAGE_LIGHT), pose: [], lines: [],
-  clear: [OPEN_BAG, { parts: COOL_HOSE, out: [-1, -0.5], in: [0, 0.5] }, { parts: WHOLE.coolHose, out: [2.2, 2.9], in: [8.0, 8.7], floor: 0.3 }, { parts: WARM_HOSE, out: [-1, -0.5] }],
-  overlays: [named(text('blue for cooling', S(3, 1)), [-150, 90, -262], [-150, 90, -400], 'left', [3.4, 3.8], { out: [7.2, 7.5] })],
-  channels: channels(8.8, { whole: [[0, 1]], ...side('cool', 0), warmAway: [[0, 1]], warmPort: [[0, 80]], warmJacket: [[0, 80]], warmClampBag: [[0, 1]], warmClampJacket: [[0, 1]],
-    fan: [[0, 0], [2.4, 0], [3.4, FAN_SPEED / 2, 'start'], [2.4 + COOL_RUN - 1, FAN_SPEED * (COOL_RUN - 1.5), 'steady'], [2.4 + COOL_RUN, 2, 'stop']], air: [[0, 0], [8.8, 1140, 'steady']], airSize: [[0, 0], [2.5, 0], [3.0, 1], [7.4, 1], [8.0, 0]],
-    coolRun: [[0, 0], [2.7, 0], [8.4, 2990, 'steady']], coolAir: [[0, 0], [2.7, 1], [7.4, 1], [8.1, 0]], coolFill: [[0, 0], [3.6, 0], [6.0, 1], [7.4, 1], [8.7, 0]], blue: [[0, 0], [2.9, 0], [3.4, 1], [7.6, 1], [8.3, 0]] }),
+const LOOSE = (name) => ({ [`${name}ClampBag`]: [[0, 0], [0.2, 0], [0.8, 1]], [`${name}ClampJacket`]: [[0, 0], [0.2, 0], [0.8, 1]], [`${name}Port`]: [[0, 0], [0.6, 0], [1.5, 80]], [`${name}Jacket`]: [[0, 0], [0.6, 0], [1.5, 80]], [`${name}Away`]: [[0, 0], [0.8, 0], [1.9, 1]] });
+const HEATS = 5.2, WARMED = FAN_SPEED * 4.9; // (the heater's part of the beat begins; what its fan has turned at the end of it)
+const INSIDE_BAG = {
+  id: 'inside', eyebrow: 'Inside',
+  title: text('The complete system', 'caseStudySupplements.jacket.sections[3].title'), line: text('The cooling module, a heating module, one 12 V battery.', CARRIES),
+  again: { title: text('Heating', S(3, 2, 'label')), line: text('A resistive heater, the work of teammates.', S(3, 2)) },
+  leader: null, duration: HEATS + 7.4, travel: [0, 0.001], caption: [0.3, 6.45], captionAgain: [6.55, 12.3], hold: 4,
+  camera: { ...view(-24, 14), ...ALL_ROUND, path: [{ t: 0.001, ...TURN.inside }, { t: 2.4, ...view(-24, 13), ...ALL_ROUND }, { t: 5.0, ...view(-13, 13), ...ALL_ROUND }, { t: 7.5, ...view(68, 14), ...ALL_ROUND }, { t: 9.6, ...view(101, 14), ...ALL_ROUND }, { t: 11.2, ...view(108, 14), ...ALL_ROUND }, { t: HEATS + 7.4, ...TURN.target }] },
+  light: light(HEATS + 7.4, PAGE_LIGHT), pose: [], lines: [],
+  clear: [{ parts: BAG, out: [1.0, 1.9], floor: SEEN_IN }, { parts: COOL_HOSE, out: [1.2, 1.8] }, { parts: WARM_HOSE, out: [1.2, 1.8], in: [HEATS, HEATS + 0.5] }, { parts: WHOLE.warmHose, out: [HEATS + 2.0, HEATS + 2.7], floor: 0.3 }],
+  overlays: [
+    named(text('heating module', CARRIES), [60, 262, 82], [60, 345, 82], 'above', [2.2, 2.6], { out: [4.9, 5.2] }),
+    named(text('cooling module', CARRIES), [140, 40, 118], [262, 40, 118], 'right', [2.6, 3.0], { out: [4.9, 5.2] }),
+    named(text('12 V battery', CARRIES), [-60, -136, 66], [-60, -215, 66], 'below', [3.0, 3.4], { out: [4.9, 5.2] }),
+    named(text('red for heating', S(3, 1)), [150, 90, -262], [150, 90, -400], 'right', [HEATS + 3.0, HEATS + 3.4], { out: [HEATS + 6.0, HEATS + 6.3] }),
+  ],
+  channels: channels(HEATS + 7.4, { whole: [[0, 1]], ...LOOSE('cool'), ...joined(HEATS, LOOSE('warm'), side('warm', 0)), ...Object.fromEntries(Object.entries({
+    heatFan: [[0, 0], [2.0, 0], [3.0, FAN_SPEED / 2, 'start'], [7.4, WARMED, 'steady']], glow: [[0, 0], [2.1, 0], [3.0, 0.85], [6.2, 0.85], [7.1, 0]],
+    warmRun: [[0, 0], [2.4, 0], [7.2, 2525, 'steady']], warmAir: [[0, 0], [2.4, 0], [2.4005, 1], [6.2, 1], [6.9, 0]], warmFill: [[0, 0], [3.5, 0], [5.7, 1], [6.2, 1], [7.3, 0]], red: [[0, 0], [2.6, 0], [3.1, 1], [6.4, 1], [7.1, 0]],
+  }).map(([name, keys]) => [name, [[0, 0], ...later(HEATS, keys.slice(1))]])) }),
 };
-const HEATING = {
-  id: 'heating', eyebrow: 'How it works',
-  title: text('Heating', S(3, 2, 'label')), line: text('A resistive heater, the work of teammates.', S(3, 2)),
-  leader: null, duration: 7.4, travel: [0, 0.001], caption: [0.5, 7.1], hold: 5,
-  camera: { ...view(104, 13), ...ALL_ROUND, path: [{ t: 0.001, ...TURN.heating }, { t: 2.0, ...view(70, 14), ...ALL_ROUND }, { t: 4.4, ...view(102, 14), ...ALL_ROUND }, { t: 6.0, ...view(110, 14), ...ALL_ROUND }, { t: 7.4, ...TURN.result }] },
-  light: light(7.4, PAGE_LIGHT), pose: [], lines: [],
-  clear: [OPEN_BAG, { parts: WARM_HOSE, out: [-1, -0.5], in: [0, 0.5] }, { parts: WHOLE.warmHose, out: [2.0, 2.7], floor: 0.3 }],
-  overlays: [named(text('red for heating', S(3, 1)), [150, 90, -262], [150, 90, -400], 'right', [3.0, 3.4], { out: [6.0, 6.3] })],
-  channels: channels(7.4, { whole: [[0, 1]], ...side('warm', 0), fan: [[0, 2]], heatFan: [[0, 0], [2.0, 0], [3.0, FAN_SPEED / 2, 'start'], [7.4, FAN_SPEED * 4.9, 'steady']], glow: [[0, 0], [2.1, 0], [3.0, 0.85], [6.2, 0.85], [7.1, 0]],
-    warmRun: [[0, 0], [2.4, 0], [7.2, 2525, 'steady']], warmAir: [[0, 0], [2.4, 1], [6.2, 1], [6.9, 0]], warmFill: [[0, 0], [3.5, 0], [5.7, 1], [6.2, 1], [7.3, 0]], red: [[0, 0], [2.6, 0], [3.1, 1], [6.4, 1], [7.1, 0]] }),
-};
-const RESULT = {
-  id: 'result', eyebrow: 'Result',
-  title: text('17°C drop at the cold heatsink', D('summary[1][1]')),
-  line: text('In about 6 minutes, on a measured 96 W.', D('summary[1][1]')),
-  leader: null, duration: 7.2, travel: [0, 0.001], caption: [0.3, 7.05], hold: 4.2,
-  camera: { ...view(24, 15), fit: MODULE, at: [3.6], margin: 1.05, lens: 14, path: [{ t: 0.001, ...TURN.result }, { t: 2.4, ...view(24, 16), at: [3.6] }, { t: 5.0, ...view(31, 14), at: [3.6] }, { t: 7.2, ...JOIN.target, at: [7.15] }] },
-  light: light(7.2, PAGE_LIGHT), pose: [], lines: [],
-  clear: [{ parts: BAG, out: [-1, -0.5], floor: SEEN_IN }, { parts: WHOLE.warmHose, out: [-1, -0.5], floor: 0.3 }, { parts: WHOLE_NAMES, out: [0.05, 0.75] }],
-  channels: channels(7.2, { whole: [[0, 1], [0.8, 1], [0.8005, 0]], fan: [[0, 0]], open: [[0, 0], [0.7, 0], [2.9, 1], [4.6, 1], [6.8, 0]] }),
-};
+const ROUND_IT = WHOLE_NAMES.filter((name) => ![...BAG, ...HOSES_ON].includes(name)), LOOSE_HOSE = { coolAway: [[0, 1]], coolPort: [[0, 80]], coolJacket: [[0, 80]], coolClampBag: [[0, 1]], coolClampJacket: [[0, 1]] };
 
 // The box the module had to fit: 350 wide, 350 high, 200 deep, millimetres, the board inside its back.
 const BOX = { x: [-190, 160], y: [-150, 200], z: [-27, 173] };
@@ -277,13 +248,31 @@ const EDGES = [[[0, 0, 1], [1, 0, 1]], [[0, 0, 1], [0, 1, 1]], [[0, 0, 1], [0, 0
 const TARGET = {
   id: 'target', eyebrow: 'Goal',
   title: text('Target', D('engineering.checks[4][3]')), line: text('Air from 30 to 20°C, at least 100 W removed.', D('engineering.checks[4][0]')),
-  leader: null, duration: 5.7, travel: [0, 0.001], caption: [0.15, 5.6], hold: 3.6,
+  leader: null, duration: 6.4, travel: [0, 0.001], caption: [0.2, 6.1], hold: 4.2,
   camera: { ...view(30, 17), fit: [], aim: at(-15, 25, 73), span: mm(470, 452), lens: 12,
-    path: [{ t: 0.001, ...JOIN.target }, { t: 1.5, ...view(29, 17), aim: at(-15, 25, 73), span: mm(476, 456) }, { t: 4.6, ...view(33, 16), aim: at(-15, 25, 73), span: mm(470, 452) }, { t: 5.7, ...JOIN.heat }] },
-  light: light(5.7, PAGE_LIGHT), pose: [], lines: [],
-  overlays: [{ kind: 'mark', type: 'path', hide: true, weight: 1.3, out: [4.9, 5.3], items: EDGES.map(([a, b], k) => ({ points: [corner(...a), corner(...b)], draw: k < 3 ? [0.35, 1.0] : k < 9 ? [0.95, 1.6] : [1.55, 2.2] })) },
-    { kind: 'mark', type: 'point', shape: 'dot', size: 0.01, at: at(-15, BOX.y[0], BOX.z[1]), side: 'below', label: text('350 × 350 × 200 mm', D('engineering.constraints[1]')), draw: [1.6, 2.0], out: [4.9, 5.3] }],
-  channels: channels(5.7, {}),
+    path: [{ t: 0.001, ...TURN.target }, { t: 1.9, ...view(32, 17), aim: at(-15, 25, 73), span: mm(476, 456) }, { t: 5.1, ...view(27, 16), aim: at(-15, 25, 73), span: mm(470, 452) }, { t: 6.4, ...JOIN.cool }] },
+  light: light(6.4, PAGE_LIGHT), pose: [], lines: [],
+  // (the product round the module goes faint, and stays so till the module's air has been seen)
+  clear: [OPEN_BAG, { parts: ROUND_IT, out: [0.1, 0.9], floor: SEEN_IN }, { parts: WHOLE.warmHose, out: [-1, -0.5], floor: 0.3 }, { parts: WARM_HOSE, out: [0.1, 0.8] }, { parts: COOL_HOSE, out: [-1, -0.5] }],
+  overlays: [{ kind: 'mark', type: 'path', hide: true, weight: 1.3, out: [5.1, 5.5], items: EDGES.map(([a, b], k) => ({ points: [corner(...a), corner(...b)], draw: k < 3 ? [1.4, 2.05] : k < 9 ? [2.0, 2.65] : [2.6, 3.25] })) },
+    { kind: 'mark', type: 'point', shape: 'dot', size: 0.01, at: at(-15, BOX.y[0], BOX.z[1]), side: 'below', label: text('350 × 350 × 200 mm', D('engineering.constraints[1]')), draw: [2.6, 3.0], out: [5.1, 5.5] }],
+  channels: channels(6.4, { whole: [[0, 1]], ...LOOSE_HOSE, heatFan: [[0, WARMED]] }),
+};
+
+// The module's own air first, its duct and outlet nearly clear: up from the fan, along the cold fins and out; then the product round it again, the hose on, and the air goes on into the jacket.
+const COOL_STOP = 1.5 + (2 - FAN_SPEED * 1.5) / FAN_SPEED; // (its fan runs up in a second, slows down in two and stands after two whole turns)
+const COOLING = {
+  id: 'cooling', eyebrow: 'Cooling',
+  title: text('Cold side', CARRIES), line: text('Fan blows air along the cold fins to the jacket.', D('chapters[1].paragraphs[1]')),
+  leader: null, duration: 9.8, travel: [0, 0.001], caption: [0.4, 9.4], hold: 7,
+  camera: { ...view(-104, 13), ...ALL_ROUND, path: [{ t: 0.001, ...JOIN.cool }, { t: 1.2, ...view(-20, 11), aim: at(-22, 30, 60), span: mm(446, 372), lens: 14 }, { t: 3.0, ...view(-26, 10), aim: at(-24, 30, 60), span: mm(442, 372), lens: 14 }, { t: 5.6, ...view(-92, 13), ...ALL_ROUND }, { t: 8.2, ...view(-108, 14), ...ALL_ROUND }, { t: 9.8, ...TURN.heat }] },
+  light: light(9.8, PAGE_LIGHT), pose: [], lines: [],
+  clear: [OPEN_BAG, { parts: ROUND_IT, out: [-1, -0.5], in: [2.9, 3.9], floor: SEEN_IN }, { parts: WARM_HOSE, out: [-1, -0.5] }, { parts: COOL_HOSE, out: [-1, -0.5], in: [3.0, 3.5] }, { parts: WHOLE.coolHose, out: [5.0, 5.7], in: [9.0, 9.7], floor: 0.3 },
+    { parts: N.duct, out: [0.3, 1.1], in: [8.7, 9.4], floor: 0.16 }, { parts: N.outlet, out: [0.3, 1.1], in: [8.7, 9.4], floor: 0.45 }],
+  overlays: [named(text('blue for cooling', S(3, 1)), [-150, 90, -262], [-150, 90, -400], 'left', [6.0, 6.4], { out: [8.3, 8.6] })],
+  channels: channels(9.8, { whole: [[0, 1]], ...side('cool', 3.0), heatFan: [[0, WARMED]],
+    fan: [[0, 0], [0.5, 0], [1.5, FAN_SPEED / 2, 'start'], [COOL_STOP, 2 - FAN_SPEED, 'steady'], [COOL_STOP + 2, 2, 'stop']], air: [[0, 0], [9.8, 1270, 'steady']], airSize: [[0, 0], [1.0, 0], [1.7, 1], [7.9, 1], [8.5, 0]],
+    coolRun: [[0, 0], [5.3, 0], [9.6, 2256, 'steady']], coolAir: [[0, 0], [5.3, 0], [5.4, 1], [7.9, 1], [8.6, 0]], coolFill: [[0, 0], [5.8, 0], [7.4, 1], [7.9, 1], [9.2, 0]], blue: [[0, 0], [5.5, 0], [6.0, 1], [8.3, 1], [9.0, 0]] }),
 };
 
 // The four arrows go up through the middles of the modules nearest each corner of the block.
@@ -298,35 +287,35 @@ const INTO = [[-16, -13], [-13, 5], [-5, 17]], OUT_OF = [[-12, 12], [12, 12], [-
 // (a name alone, by the arrows it speaks of: its own line is too short to see)
 const said = (label, where, side, from = null) => ({ kind: 'mark', type: 'path', tone: 'leader', weight: from ? 1 : 0.01, casing: 0, points: [from || where.map((v, k) => v + (k === 2 ? 1e-4 : 0)), where], side, label, draw: [6.9, 7.3], out: [10.3, 10.6] });
 const HEAT = {
-  id: 'heat-path', eyebrow: 'Decisions',
+  id: 'heat-path', eyebrow: 'Peltier modules',
   title: text('The hot side sets the design', D('chapters[1].title')),
   line: text('Four Peltier modules move heat.', HEAT_LINE),
   again: { title: text('Peltier module', S(0, 1, 'label')), line: text('Takes up heat on one face and gives it off on the other.', 'caseStudySupplements.jacket.sections[4].items[1].value') },
   leader: null, duration: 12.2, pace: 1.03, travel: [0, 0.001], caption: [0.2, 5.5], captionAgain: [5.6, 12.15], hold: 4,
   camera: { ...view(-36, 13), lens: 14, fit: [], aim: at(-60, 104, 72), span: mm(232, 196),
-    path: [{ t: 0.001, ...JOIN.heat }, { t: 2.0, ...view(-34, 14), aim: at(-60, 104, 72), span: mm(236, 200) }, { t: 4.8, ...view(-40, 13), aim: at(-60, 104, 72), span: mm(229, 195) }, { t: 6.4, ...view(-34, 24), ...ONE }, { t: 10.5, ...view(-27, 25), ...ONE }, { t: 12.2, ...JOIN.paths }] },
+    path: [{ t: 0.001, ...TURN.heat }, { t: 2.0, ...view(-34, 14), aim: at(-60, 104, 72), span: mm(236, 200) }, { t: 4.8, ...view(-40, 13), aim: at(-60, 104, 72), span: mm(229, 195) }, { t: 6.4, ...view(-34, 24), ...ONE }, { t: 10.5, ...view(-27, 25), ...ONE }, { t: 12.2, ...JOIN.paths }] },
   light: light(12.2, PAGE_LIGHT), pose: [], lines: [{ group: 'all', except: [...STACK, ...OPEN_MODULE, 'Current'] }], fade: [0.2, 1.1],
-  clear: [{ parts: CLEARED, out: [0.2, 1.1], in: [11.4, 12.15] }, { parts: OTHERS, out: [4.8, 5.5], in: [10.95, 11.45] }, { parts: ROUND, out: [4.8, 5.5], in: [11.25, 11.95] }, { parts: INSIDE, out: [5.0, 5.7], in: [10.7, 11.1] }],
+  clear: [OPEN_BAG, { parts: COOL_HOSE, out: [0.05, 0.75] }, { parts: [...BAG, ...ROUND_IT], out: [0.05, 0.75] }, { parts: WARM_HOSE, out: [-1, -0.5] }, { parts: CLEARED, out: [0.2, 1.1], in: [11.4, 12.15] }, { parts: OTHERS, out: [4.8, 5.5], in: [10.95, 11.45] }, { parts: ROUND, out: [4.8, 5.5], in: [11.25, 11.95] }, { parts: INSIDE, out: [5.0, 5.7], in: [10.7, 11.1] }],
   overlays: [{ kind: 'mark', type: 'arrow', hide: true, lift: 0.02, weight: 2.6, head: 16, tone: WARM, stagger: 0.25, draw: [2.1, 3.6], out: [4.6, 5.0], items: PLACES.map(([x, z]) => ({ from: at(x, 86.5, z), to: at(x, z > 70 ? 131 : 124, z) })) },
     { kind: 'mark', type: 'path', tone: 'leader', weight: 1, casing: 0, draw: [1.9, 2.4], out: [4.5, 4.9], items: besideStack(20), phone: { items: besideStack(8, (name) => name.replace('finned ', '')) } }, { kind: 'edge', top: false, foot: true, draw: [0.2, 0.7] }, // (into the next beat, till the camera has stepped back)
     { kind: 'mark', type: 'arrow', hide: true, weight: 2.4, head: 12, tone: WARM, stagger: 0.08, draw: [7.3, 8.0], out: [10.3, 10.6], items: INTO.map(([x, z]) => ({ from: at(PX + x, LOW - 13, PZ + z), to: at(PX + x, LOW - 1.2, PZ + z) })) },
     { kind: 'mark', type: 'arrow', hide: true, weight: 2.4, head: 12, tone: WARM, stagger: 0.08, draw: [7.9, 8.6], out: [10.3, 10.6], items: OUT_OF.map(([x, z]) => ({ from: at(PX + x, TOP + 0.6, PZ + z), to: at(PX + x, TOP + 12.4, PZ + z) })) },
     said(text('cold side', HOW), at(PX - 13, LOW - 14.5, PZ + 5), 'below'), said(text('hot side', HOW), at(PX, TOP + 18.5, PZ), 'above'), said(text('current', S(0, 1)), at(PX - 5, LOW - 6, PZ + 42), 'below', at(PX - 5, LOW + 0.8, PZ + 42))],
-  channels: channels(12.2, { stack: [[0, 0], [0.7, 0], [2.0, 1], [10.65, 1], [11.75, 0]], peltier: [[0, 0], [4.95, 0], [4.9505, 1], [11.15, 1], [11.1505, 0]], lid: [[0, 0], [5.8, 0], [6.8, LID], [10.1, LID], [10.75, 0]], warm: [[0, 0], [7.4, 0], [8.4, 1], [10.0, 1], [10.6, 0]],
+  channels: channels(12.2, { whole: [[0, 1], [0.8, 1], [0.8005, 0]], heatFan: [[0, WARMED], [0.8, WARMED], [0.8005, 0]], stack: [[0, 0], [0.7, 0], [2.0, 1], [10.65, 1], [11.75, 0]], peltier: [[0, 0], [4.95, 0], [4.9505, 1], [11.15, 1], [11.1505, 0]], lid: [[0, 0], [5.8, 0], [6.8, LID], [10.1, LID], [10.75, 0]], warm: [[0, 0], [7.4, 0], [8.4, 1], [10.0, 1], [10.6, 0]],
     current: [[0, 0], [6.0, 0], [11.0, 130, 'steady']], currentSize: [[0, 0], [6.7, 0], [7.0, 1], [10.0, 1], [10.25, 0]] }),
 };
 
+const LOOP_FAN = FAN_SPEED * 5.5;
 const PATHS = {
-  id: 'paths', eyebrow: 'How it works',
-  title: text('Water loop', S(0, 2, 'label')), line: text('Radiator to the pump, through the waterblock and back.', S(0, 2)),
-  again: { title: text('Air path', S(0, 3, 'label')), line: text('Along the fins to the round outlet.', S(0, 3)) },
-  leader: null, duration: 10.8, travel: [0, 0.001], caption: [0.15, 5.6], captionAgain: [5.7, 10.5], hold: 3.4,
+  id: 'paths', eyebrow: 'Hot side',
+  title: text('Water loop', S(0, 2, 'label')), line: text('So water carries that heat to a radiator with two fans.', D('chapters[1].paragraphs[1]')),
+  leader: null, duration: 7.2, travel: [0, 0.001], caption: [0.2, 6.9], hold: 4.5,
   camera: { ...view(20, 42), lens: 14, fit: MODULE, at: [2], margin: 1.02,
-    path: [{ t: 0.001, ...JOIN.paths }, { t: 1.4, ...view(18, 42), at: [2] }, { t: 4.7, ...view(23, 41), at: [2] }, { t: 6.3, ...view(-20, 11), aim: at(-22, 30, 60), span: mm(446, 372) }, { t: 9.6, ...view(-26, 10), aim: at(-24, 30, 60), span: mm(442, 372) }, { t: 10.8, ...JOIN.model }] },
-  light: light(10.8, PAGE_LIGHT), pose: [], lines: [], fade: [0, 0.4], overlays: [{ kind: 'edge', top: false, foot: true, out: [0.8, 1.2] }],
-  clear: [{ parts: [...N.cover, ...N.screws], out: [0.3, 1.0], in: [5.2, 5.9], floor: 0.14 }, { parts: N.duct, out: [5.0, 5.9], floor: 0.16 }, { parts: N.outlet, out: [5.0, 5.9], in: [9.8, 10.5], floor: 0.45 }],
-  channels: channels(10.8, { water: [[0, 0], [1.0, 0], [4.2, WATER.end, 'steady']], waterTail: [[0, 0], [3.7, 0], [5.9, WATER.end, 'steady']], drift: [[0, 0], [10.8, 500, 'steady']], driftSize: [[0, 0], [5.4, 0], [6.4, 1]],
-    fan: [[0, 0], [1.2, 0], [2.2, FAN_SPEED / 2, 'start'], [10.8, FAN_SPEED * 9.1, 'steady']], air: [[0, 0], [10.8, 1390, 'steady']], airSize: [[0, 0], [5.7, 0], [6.5, 1], [9.9, 1], [10.5, 0]], hotSize: [[0, 0], [6.0, 0], [6.8, 1], [9.9, 1], [10.5, 0]] }),
+    path: [{ t: 0.001, ...JOIN.paths }, { t: 1.4, ...view(18, 42), at: [2] }, { t: 5.6, ...view(24, 41), at: [2] }, { t: 7.2, ...JOIN.model }] },
+  light: light(7.2, PAGE_LIGHT), pose: [], lines: [], fade: [0, 0.4], overlays: [{ kind: 'edge', top: false, foot: true, out: [0.8, 1.2] }],
+  clear: [{ parts: [...N.cover, ...N.screws], out: [0.3, 1.0], in: [5.8, 6.5], floor: 0.14 }],
+  channels: channels(7.2, { water: [[0, 0], [1.0, 0], [4.2, WATER.end, 'steady']], waterTail: [[0, 0], [4.8, 0], [6.6, WATER.end, 'steady']],
+    fan: [[0, 0], [1.2, 0], [2.2, FAN_SPEED / 2, 'start'], [7.2, LOOP_FAN, 'steady']], air: [[0, 0], [7.2, 927, 'steady']], hotSize: [[0, 0], [3.0, 0], [3.8, 1], [5.8, 1], [6.5, 0]] }),
 };
 
 const WIDTH = { kind: 'mark', type: 'length', from: 'widthLeft', to: 'widthRight', off: shift([0, -26, 0]) };
@@ -338,19 +327,19 @@ const EARLIER_DUCT = ['Earlier air duct'], EARLIER_BRACKET = slots('Earlier fan 
 // (a part gone whole takes its shadow with it: this trace, too faint to see, keeps the shadows, so that they change over once with the layout and the board does not flash)
 const TRACE = 0.01;
 const SIZE = {
-  id: 'size', eyebrow: 'Iteration',
+  id: 'size', eyebrow: 'Size',
   title: text('Fan trade-off', S(0, 5, 'label')),
   line: text('Gives up some air speed for a smaller module.', S(0, 5)),
-  leader: null, duration: 7.5, pace: 0.89, travel: [0, 0.001], caption: [0.6, 7.1], hold: 2.6,
-  camera: { ...JOIN.model, fit: [], aim: at(14, 12, 60), span: mm(410, 404), path: [{ t: 0.001, ...JOIN.model }, { t: 1.2, ...view(4, 8), aim: at(14, 12, 60), span: mm(412, 406) }, { t: 7.5, ...view(-3, 8), aim: at(14, 12, 60), span: mm(412, 406) }] },
-  light: light(7.5, PAGE_LIGHT), pose: [], lines: [],
-  clear: [{ parts: N.duct, out: [-1, -0.5], floor: 0.16 }, { parts: [...N.duct, ...N.fanBracket], out: [0, SWAP], in: [4.3, 4.9] }, { parts: MOVED, out: [0, 0.32], in: [0.34, 0.7], floor: TRACE },
+  leader: null, duration: 8.2, pace: 0.89, travel: [0, 0.001], caption: [0.6, 7.7], hold: 2.6,
+  camera: { ...JOIN.model, fit: [], aim: at(14, 12, 60), span: mm(410, 404), phoneSpan: mm(410, 404), path: [{ t: 0.001, ...JOIN.model }, { t: 1.2, ...view(4, 8), aim: at(14, 12, 60), span: mm(412, 406), phoneSpan: mm(412, 406) }, { t: 6.9, ...view(-3, 8), aim: at(14, 12, 60), span: mm(412, 406), phoneSpan: mm(412, 406) }, { t: 8.2, ...JOIN.cover }] },
+  light: light(8.2, PAGE_LIGHT), pose: [], lines: [],
+  clear: [{ parts: N.duct, out: [0, SWAP], in: [6.9, 7.7], floor: 0.16 }, { parts: [...N.duct, ...N.fanBracket], out: [0, SWAP], in: [4.3, 4.9] }, { parts: MOVED, out: [0, 0.32], in: [0.34, 0.7], floor: TRACE },
     { parts: EARLIER_DUCT, out: [-1, -0.5], floor: 0.34 }, { parts: [...EARLIER_DUCT, ...EARLIER_BRACKET], out: [-1, -0.5], in: [SWAP, 0.7] }, { parts: [...EARLIER_DUCT, ...EARLIER_BRACKET], out: [2.7, 3.1] }],
-  overlays: [{ ...WIDTH, draw: [1.2, 1.8], out: [7.05, 7.4] },
+  overlays: [{ ...WIDTH, draw: [1.2, 1.8], out: [6.6, 6.95] },
     // (no figure while the line moves)
-    { kind: 'value', at: 'widthMiddle', offset: [0, 18], values: [[1.5, text('371 mm', S(0, 4))]], draw: [1.5, 1.8], out: [3.5, 3.7] }, { kind: 'value', at: 'widthMiddle', offset: [0, 18], values: [[4.9, text('310 mm', S(0, 4))]], draw: [4.9, 5.15], out: [7.05, 7.4] }],
-  channels: channels(7.5, { swing: [[0, 0], [SWAP, 0], [SWAP + 0.0005, 1], [3.1, 1], [4.3, 0]], layout: [[0, 0], [SWAP, 0], [SWAP + 0.0005, 1], [3.7, 1], [4.95, 0]], ...running(FAN_SPEED * 9.1, 7.5),
-    air: [[0, 0], [3.2, 520, 'steady'], [7.5, 940, 'steady']], airBefore: [[0, 0], [0.9, 0], [1.4, 1], [2.55, 1], [2.95, 0]], airSize: [[0, 0], [4.7, 0], [5.3, 1], [7.0, 1], [7.4, 0]], drift: [[0, 500], [7.5, 847, 'steady']], driftSize: [[0, 1], [0.28, 0]] }),
+    { kind: 'value', at: 'widthMiddle', offset: [0, 18], values: [[1.5, text('371 mm', S(0, 4))]], draw: [1.5, 1.8], out: [3.5, 3.7] }, { kind: 'value', at: 'widthMiddle', offset: [0, 18], values: [[4.9, text('310 mm', S(0, 4))]], draw: [4.9, 5.15], out: [6.6, 6.95] }],
+  channels: channels(8.2, { swing: [[0, 0], [SWAP, 0], [SWAP + 0.0005, 1], [3.1, 1], [4.3, 0]], layout: [[0, 0], [SWAP, 0], [SWAP + 0.0005, 1], [3.7, 1], [4.95, 0]], ...running(FAN_SPEED * 6.9, 8.2),
+    air: [[0, 0], [3.2, 520, 'steady'], [8.2, 1008, 'steady']], airBefore: [[0, 0], [0.9, 0], [1.4, 1], [2.55, 1], [2.95, 0]], airSize: [[0, 0], [4.7, 0], [5.3, 1], [6.5, 1], [6.9, 0]] }),
 };
 
 // ---- The thermal model: two temperatures, a link between them and one to the room, on a PC's cooler and then on the module ----
@@ -372,36 +361,36 @@ const NODES = ({ seen: [az, el], hot, water, r = 40, draw, out, tags = null, pho
   ];
 };
 const [px, py, pz] = COOLER.processor, [rx, ry, rz] = COOLER.radiator;
-const RUN_LABELS = MODEL_RUNS.map(({ loggedW, about: rounded }) => text(`${rounded ? 'about ' : ''}${loggedW} W`, 'assets/jacket-20261224/model-before-after-tuning.svg')), STEPS_AT = [2.1, 2.75, 3.4, 4.05];
+const RUN_LABELS = MODEL_RUNS.map(({ loggedW, about: rounded }) => text(`${rounded ? 'about ' : ''}${loggedW} W`, 'assets/jacket-20261224/model-before-after-tuning.svg')), STEPS_AT = [3.2, 4.1, 5.0, 5.9]; // (seconds as played: a pace moves the windows of a mark, not a chart's own steps)
 const FIGURE = 'assets/jacket-20261224/model-before-after-tuning.svg';
 const MODEL = {
-  id: 'model', eyebrow: 'Analysis',
-  title: text('Validated on a PC cooler', S(1, 1, 'label')), line: text('At four power settings.', S(1, 1)),
+  id: 'model', eyebrow: 'Thermal model',
+  title: text('To size the water loop', D('chapters[2].paragraphs[0]')), line: text('I used a thermal model I had validated on a PC cooler.', D('chapters[2].paragraphs[0]')),
   again: { title: text('With an offset set by hand', D('chapters[2].paragraphs[1]')), line: text('Within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot.', D('chapters[2].paragraphs[1]')) },
-  leader: null, duration: 11.8, pace: [[0, 0], [5.2, 5.2], [11, 13], [11.8, 13.8]], travel: [0, 0.001], caption: [0.3, 5.05], captionAgain: [5.15, 11.6], hold: 9.5,
+  leader: null, duration: 11.8, pace: [[0, 0], [5.2, 8.1], [11, 16], [11.8, 16.8]], travel: [0, 0.001], caption: [0.3, 5.05], captionAgain: [5.15, 11.6], hold: 9.5,
   camera: { ...view(24, 20), lens: 12, fit: [], aim: at(16, 62, 66), span: mm(330, 330), panel: 'chart',
-    path: [{ t: 0.001, ...view(-3, 8), aim: at(14, 12, 60), span: mm(412, 406), lens: 8, panel: null }, { t: 1.7, hold: 9.6, ...view(24, 20), aim: at(16, 62, 66), span: mm(330, 330), phoneShift: mm(44, -8) }, { t: 11.8, ...view(23, 20), aim: at(8, 50, 64), span: mm(380, 380), panel: null }] },
-  light: light(11.8, PAGE_LIGHT), pose: [], lines: [], clear: [{ parts: N.duct, out: [-1, -0.5], floor: 0.16 }],
+    path: [{ t: 0.001, ...JOIN.model, panel: null }, { t: 1.7, hold: 9.6, ...view(24, 20), aim: at(16, 62, 66), span: mm(330, 330), phoneShift: mm(44, -8) }, { t: 11.8, ...view(23, 20), aim: at(8, 50, 64), span: mm(380, 380), panel: null }] },
+  light: light(11.8, PAGE_LIGHT), pose: [], lines: [],
   overlays: [
     ...NODES({ seen: [24, 20], hot: [px, py + 8, pz], water: [rx + 14, ry, rz + 30], draw: [1.7, 2.4], out: [11.2, 11.6], tags: [92, 172] }),
     { kind: 'runs', runs: MODEL_RUNS, label: text('Highest average core temperature (°C)', FIGURE), labels: { measured: text('Measured', FIGURE), untuned: text('Model, no offset', FIGURE), tuned: text('Model, with offset', FIGURE) },
       ticks: RUN_LABELS, notes: [null, null, text('model given 250 W', FIGURE), text('model given 300 W', FIGURE)], given: { label: text('Model given (W)', FIGURE), values: [null, null, text('250', FIGURE), text('300', FIGURE)] }, y: { from: 0, to: 120, ticks: [0, 20, 40, 60, 80, 100, 120] }, tall: 0.86, share: 0.56, phone: { share: 0.62 }, say: text('Chart of one processor at four power settings, logged at 76, 121, about 242 and about 265 W: measured 44, 52, 75 and 94°C; model without offset 45.5, 60.1, 101.7 and 117.8°C; with offset 43.5, 51.1, 73.7 and 90.8°C.', 'projectData.jacket.gallery[5].alt'),
-      steps: STEPS_AT, untuned: [5.0, 6.3], tuned: [6.9, 8.2], draw: [1.4, 1.95], out: [11.2, 11.6] },
-    { kind: 'value', at: at(px - 33, py + 40, pz + 33), offset: [-8, -10], anchor: 'end', values: RUN_LABELS.map((label, k) => [STEPS_AT[k] - 0.15, label]), draw: [STEPS_AT[0] - 0.15, STEPS_AT[0] + 0.1], out: [4.9, 5.2], phone: false },
+      steps: STEPS_AT, untuned: [8.4, 10.2], tuned: [10.9, 12.7], draw: [1.4, 1.95], out: [11.2, 11.6] },
+    { kind: 'value', at: at(px - 33, py + 40, pz + 33), offset: [-8, -10], anchor: 'end', values: RUN_LABELS.map((label, k) => [STEPS_AT[k] - 0.15, label]), draw: [1.96, 2.12], out: [4.9, 5.2], phone: false },
   ],
-  channels: channels(11.8, { away: [[0, 0], [0.22, 0], [1.5, 1], [11.0, 1], [11.001, -1]], cooler: [[0, 1], [0.02, 1], [1.3, 0]], coolerOn: [[0, 0], [0.01, 0], [0.011, 1]], fans: [[0, 0], [11.8, 11.8 * FAN_SPEED, 'steady']], ...running(FAN_SPEED * 16.6, 1.5) }),
+  channels: channels(11.8, { away: [[0, 0], [0.22, 0], [1.5, 1], [11.0, 1], [11.001, -1]], cooler: [[0, 1], [0.02, 1], [1.3, 0]], coolerOn: [[0, 0], [0.01, 0], [0.011, 1]], fans: [[0, 0], [11.8, 11.8 * FAN_SPEED, 'steady']], ...running(LOOP_FAN, 1.5) }),
 };
 
 
 const FLOW = S(1, 3);
 const FLOW_AT = { water: [10, 168, 38], air: [78, -48, 131] }; // (on the pump, on the lower of the radiator's fans)
 const FLOORS = {
-  id: 'floors', eyebrow: 'Analysis',
+  id: 'floors', eyebrow: 'Flow rates',
   title: text('Minimum flows', S(1, 3, 'label')), line: text('Estimated before the build, for an assumed 103 W of heat.', FLOW),
   leader: null, duration: 6.9, travel: [0, 0.001], caption: [0.5, 6.65], hold: 4,
   // (on a low phone the air's name needs its room under the line)
   camera: { ...view(24, 26), lens: 12, fit: [], aim: at(6, 30, 62), span: mm(470, 410), phoneSpan: mm(470, 436),
-    path: [{ t: 0.001, ...view(23, 20), aim: at(8, 50, 64), span: mm(380, 380), phoneSpan: mm(380, 380) }, { t: 1.8, ...view(25, 26), aim: at(6, 30, 62), span: mm(470, 410), phoneSpan: mm(470, 436) }, { t: 5.7, ...view(19, 24), aim: at(6, 30, 62), span: mm(470, 410), phoneSpan: mm(470, 436) }, { t: 6.9, ...view(10, 21), aim: at(0, 30, 62), span: mm(560, 480), phoneSpan: mm(470, 436) }] },
+    path: [{ t: 0.001, ...view(23, 20), aim: at(8, 50, 64), span: mm(380, 380), phoneSpan: mm(380, 380) }, { t: 1.8, ...view(25, 26), aim: at(6, 30, 62), span: mm(470, 410), phoneSpan: mm(470, 436) }, { t: 5.7, ...view(19, 24), aim: at(6, 30, 62), span: mm(470, 410), phoneSpan: mm(470, 436) }, { t: 6.9, ...JOIN.model }] },
   light: light(6.9, PAGE_LIGHT), pose: [], lines: [],
   overlays: [
     { kind: 'mark', type: 'path', tone: 'leader', weight: 1.2, draw: [1.8, 2.2], out: [5.8, 6.2], items: [{ points: [at(...FLOW_AT.water), at(FLOW_AT.water[0], 214, FLOW_AT.water[2])], side: 'above', label: text('at least 0.74 L/min', FLOW) }, { type: 'point', shape: 'dot', at: at(...FLOW_AT.water) }] },
@@ -418,7 +407,7 @@ const COVER = {
   // The module goes; on the empty page the camera steps back, and the machine comes in whole with its sheet, about a second.
   camera: { ...view(-20, 46), lens: 17, fit: [], aim: at(-60, 109, 72), span: mm(300, 236), phoneSpan: mm(204, 256),
     path: [
-      { t: 0.001, ...view(10, 21), aim: at(0, 30, 62), span: mm(560, 480), phoneSpan: mm(470, 436), lens: 12 },
+      { t: 0.001, ...JOIN.cover },
       { t: BACK[0], ...view(8, 21), aim: at(0, 30, 62), span: mm(560, 480), phoneSpan: mm(470, 436), lens: 12 },
       { t: BACK[1], ...view(-23, 18), aim: at(20, 390, 10), span: mm(3000, 2700), phoneSpan: mm(2700, 2900), lens: 28 },
       { t: 1.85, ...view(-21, 19), aim: at(20, 390, 10), span: mm(2860, 2600), phoneSpan: mm(2600, 2800), lens: 28 },
@@ -429,14 +418,14 @@ const COVER = {
     ] },
   light: light(8.1, { ...SHOP_LIGHT, softbox: [[0, 0], [1.2, 1], [3.0, 0.8], [5.8, 0.8], [7.4, 0.45]], environment: [[0, 1], [1.2, 1.1], [3.0, 1], [5.8, 1], [7.4, 0.95]] }), pose: [], lines: [], fade: [0, 0.4],
   overlays: [{ kind: 'edge', foot: true, draw: [0.7, 0.8], out: [6.6, 6.9] }],
-  channels: channels(8.1, { away: LEAVES, ...running(6.9 * FAN_SPEED, 1.2), jetClock: [[0, 0], [8.1, 8.1, 'steady']], jetX: JET_IN, jetBed: [[0, 1], [5.9, 1], [6.8, 0]], jetBridge: [[0, 1], [1.95, 1], [2.6, 0]], jetHead: [[0, 1], [6.3, 1], [6.5, 0]], jetNear: [[0, 0], [1.6, 0], [2.7, 1]], jetPiece: [[0, 1]], coverOn: [[0, 0], [5.7, 0], [5.7005, 1]], drive: [[0, 6], [5.6, 6], [5.6005, -1]] }),
+  channels: channels(8.1, { away: LEAVES, ...running(15.1 * FAN_SPEED, 1.2), jetClock: [[0, 0], [8.1, 8.1, 'steady']], jetX: JET_IN, jetBed: [[0, 1], [5.9, 1], [6.8, 0]], jetBridge: [[0, 1], [1.95, 1], [2.6, 0]], jetHead: [[0, 1], [6.3, 1], [6.5, 0]], jetNear: [[0, 0], [1.6, 0], [2.7, 1]], jetPiece: [[0, 1]], coverOn: [[0, 0], [5.7, 0], [5.7005, 1]], drive: [[0, 6], [5.6, 6], [5.6005, -1]] }),
 };
 
 const CUTTING = [1.35, 9.2]; // the mill's program, from its first cut to the end of the groove, seconds into the beat
 const COMES = typeof matchMedia === 'function' && matchMedia('(max-aspect-ratio: 4/5)').matches ? 0.1 : 0.28; // the base sets off: its machine reaches a tall page's stage later, and must not pass the cover
 const BASE = {
   id: 'base', eyebrow: 'CNC mill',
-  title: text('Waterblock base', S(2, 1, 'label')), line: text('Milled on the CNC mill in about two hours.', S(2, 1)),
+  title: text('Waterblock base', S(2, 1, 'label')), line: text('O-ring groove, its depth and width held to ±0.005 in.', S(2, 1)),
   leader: null, duration: 10.5, pace: 0.9, travel: [0, 0.001], caption: [2.5, 10.0], hold: 6,
   // (the finished cover leaves over the top before the next piece comes: one workpiece in the picture at a time)
   camera: { ...view(-24, 46), lens: 17, fit: [], aim: at(-60, 100, 74), span: mm(224, 176), phoneSpan: mm(152, 200),
@@ -454,10 +443,13 @@ const BASE = {
     cut: [[0, 0], [CUTTING[0], 0], [CUTTING[1], PROGRAM.after, 'steady'], [CUTTING[1] + 0.4, PROGRAM.end, 'steady']], spin: [[0, 0], [10.5, 26, 'steady']], near: [[0, 0], [1.4, 0], [2.6, 1]] }),
 };
 
+const SEALED = 7.6; // (the closed block goes to its place in the module)
+const LIFTED = [[0, 0], [0.5, 36], [1.25, 36], [1.9, 0]]; // (over the red outlet as the module comes in under it, mm)
 const SEAL = {
   id: 'seal', eyebrow: 'Assembly',
   title: text('Seal', S(2, 2, 'label')), line: text('An O-ring lies in the groove, and 12 screws close the cover.', S(2, 2)),
-  leader: null, duration: 7.6, travel: [0, 0.001], caption: [0.7, 7.2], hold: 4.3,
+  again: { title: text('Assembly', S(2, 3, 'label')), line: text('No leak on the first assembly.', S(2, 3)) },
+  leader: null, duration: SEALED + 5.5, travel: [0, 0.001], caption: [0.7, 7.3], captionAgain: [8.2, SEALED + 5.1], hold: 4.3,
   camera: { ...view(-26, 34), lens: 15, fit: [], aim: at(-52, 104, 110), span: mm(150, 112), phoneSpan: mm(110, 130),
     path: [
       { t: 0.001, ...view(-20, 42), aim: at(-60, 102, 74), span: mm(224, 176), phoneSpan: mm(150, 200), lens: 17 },
@@ -465,23 +457,14 @@ const SEAL = {
       { t: 3.0, ...view(-27, 34), aim: at(-54, 104, 100), span: mm(158, 118), phoneSpan: mm(164, 172), phoneShift: mm(-12, 0) },
       { t: 4.9, ...view(-25, 32), aim: at(-53, 104, 102), span: mm(150, 112), phoneSpan: mm(160, 168), phoneShift: mm(-10, 0) },
       { t: 6.2, ...view(-22, 36), aim: at(-60, 108, 76), span: mm(214, 170), phoneSpan: mm(150, 200) },
-      { t: 7.6, ...view(-10, 30), aim: at(-60, 108, 76), span: mm(260, 210), phoneSpan: mm(180, 240) },
+      { t: SEALED, ...view(-10, 30), aim: at(-60, 108, 76), span: mm(260, 210), phoneSpan: mm(180, 240) },
+      { t: SEALED + 1.5, ...view(8, 30), aim: at(-10, 40, 64), span: mm(430, 400), phoneSpan: mm(430, 400), lens: 13 },
+      { t: SEALED + 5.5, ...view(24, 31), aim: at(-5, 28, 62), span: mm(420, 392), phoneSpan: mm(420, 392), lens: 13 },
     ] },
-  light: light(7.6, { ...MILL_LIGHT, softbox: [[0, 0.45], [1.4, 0.6]], environment: [[0, 0.95], [1.4, 1]] }), pose: [], lines: [], overlays: [{ kind: 'edge', foot: true, out: [0.9, 1.3] }],
-  channels: channels(7.6, { away: [[0, 1]], cut: [[0, PROGRAM.end]], baseOn: [[0, 1]], vise: [[0, 1], [0.25, 1], [1.1, 0]], jaw: [[0, 0], [0.3, 20]], near: [[0, 1]], ringOn: [[0, 0], [0.4, 0], [0.4005, 1]], ringUp: [[0, 120], [0.4, 120], [1.45, 0]], ringIn: [[0, 0], [1.4, 0], [2.5, 1, 'steady']],
-    section: [[0, 0], [2.3, 0], [2.9, 1], [4.9, 1], [5.5, 0]], coverOn: [[0, 0], [2.6, 0], [2.6005, 1]], coverUp: [[0, 170], [2.6, 170], [3.8, 0]], squeeze: [[0, 0], [3.45, 0], [3.8, 1]], drive: [[0, -1], [4.6, -0.001, 'steady'], [6.7, 6, 'steady']] }),
-};
-
-const LIFTED = [[0, 0], [0.5, 36], [1.25, 36], [1.9, 0]]; // (over the red outlet as the module comes in under it, mm)
-const ASSEMBLY = {
-  id: 'assembly', eyebrow: 'Water fill',
-  title: text('Assembly', S(2, 3, 'label')), line: text('No leak on the first assembly.', S(2, 3)),
-  leader: null, duration: 5.5, travel: [0, 0.001], caption: [0.7, 5.1], hold: 4,
-  camera: { ...view(20, 32), lens: 13, fit: [], aim: at(-5, 30, 62), span: mm(420, 390),
-    path: [{ t: 0.001, ...view(-10, 30), aim: at(-60, 108, 76), span: mm(260, 210), phoneSpan: mm(180, 240), lens: 15 }, { t: 1.5, ...view(8, 30), aim: at(-10, 40, 64), span: mm(430, 400) }, { t: 5.5, ...view(24, 31), aim: at(-5, 28, 62), span: mm(420, 392) }] },
-  light: light(5.5, { ...PAGE_LIGHT, softbox: [[0, 0.6], [1.6, 0]] }), pose: [], lines: [],
-  channels: channels(5.5, { cut: [[0, PROGRAM.end]], ringOn: [[0, 1], [2.45, 1], [2.4505, 0]], ringIn: [[0, 1]], squeeze: [[0, 1]], baseOn: [[0, 1], [2.45, 1], [2.4505, 0]], coverOn: [[0, 1], [2.45, 1], [2.4505, 0]], coverUp: LIFTED, baseUp: LIFTED, ringUp: LIFTED,
-    away: [[0, 1], [0.1, 1], [1.3, 0]], loopUp: [[0, 190], [1.3, 190], [2.4, 0]], filled: [[0, 0], [4.75, 0], [4.7505, 1]], water: [[0, 0], [2.3, 0], [4.7, WATER.end, 'steady']] }),
+  light: joined(SEALED, light(SEALED, { ...MILL_LIGHT, softbox: [[0, 0.45], [1.4, 0.6]], environment: [[0, 0.95], [1.4, 1]] }), light(5.5, { ...PAGE_LIGHT, softbox: [[0, 0.6], [1.6, 0]] })), pose: [], lines: [], overlays: [{ kind: 'edge', foot: true, out: [0.9, 1.3] }],
+  channels: joined(SEALED, channels(SEALED, { away: [[0, 1]], cut: [[0, PROGRAM.end]], baseOn: [[0, 1]], vise: [[0, 1], [0.25, 1], [1.1, 0]], jaw: [[0, 0], [0.3, 20]], near: [[0, 1]], ringOn: [[0, 0], [0.4, 0], [0.4005, 1]], ringUp: [[0, 120], [0.4, 120], [1.45, 0]], ringIn: [[0, 0], [1.4, 0], [2.5, 1, 'steady']],
+    section: [[0, 0], [2.3, 0], [2.9, 1], [4.9, 1], [5.5, 0]], coverOn: [[0, 0], [2.6, 0], [2.6005, 1]], coverUp: [[0, 170], [2.6, 170], [3.8, 0]], squeeze: [[0, 0], [3.45, 0], [3.8, 1]], drive: [[0, -1], [4.6, -0.001, 'steady'], [6.7, 6, 'steady']] }), channels(5.5, { cut: [[0, PROGRAM.end]], ringOn: [[0, 1], [2.45, 1], [2.4505, 0]], ringIn: [[0, 1]], squeeze: [[0, 1]], baseOn: [[0, 1], [2.45, 1], [2.4505, 0]], coverOn: [[0, 1], [2.45, 1], [2.4505, 0]], coverUp: LIFTED, baseUp: LIFTED, ringUp: LIFTED,
+    away: [[0, 1], [0.1, 1], [1.3, 0]], loopUp: [[0, 190], [1.3, 190], [2.4, 0]], filled: [[0, 0], [4.75, 0], [4.7505, 1]], water: [[0, 0], [2.3, 0], [4.7, WATER.end, 'steady']] })),
 };
 
 const START = 1.0, SPUN = FAN_SPEED / 2 + FAN_SPEED * (12.5 - START - 1), SPOT = circleOf([SIGHT.fins, SIGHT.y, SIGHT.z], [0, 1, 0], [0, 0, 1], SIGHT.ring);
@@ -490,8 +473,8 @@ const OUTSIDE = { ...view(-36, 13), lens: 13, fit: [], aim: at(-118, 32, 66), sp
 const TEST = {
   id: 'test', eyebrow: 'Test',
   title: text('Reading the temperature', S(2, 4, 'label')), line: text('Infrared thermometer aimed at the heatsink.', D('engineering.checks[0][1]')),
-  again: { title: text('Cold heatsink temperature', D('engineering.checks[0][0]')), line: text('23°C at the start, below 7°C from minute 4.', D('engineering.checks[0][2]')), evidence: text('Measured', D('engineering.checks[0][3]')) },
-  leader: null, duration: 12.5, travel: [0, 0.001], caption: [1.2, 5.95], captionAgain: [6.05, 12.3], hold: 9,
+  again: { title: text('17°C drop at the cold heatsink', D('summary[1][1]')), line: text('In about 6 minutes, on a measured 96 W.', D('summary[1][1]')), evidence: text('Measured', D('engineering.checks[0][3]')) },
+  leader: null, duration: 12.5, travel: [0, 0.001], caption: [0.55, 5.27], captionAgain: [5.3, 12.42], hold: 9,
   camera: { ...OUTSIDE, panel: 'chart',
     path: [
       { t: 0.001, ...view(24, 31), aim: at(-5, 28, 62), span: mm(420, 392), panel: null },
@@ -528,6 +511,6 @@ const STATUS = {
 export const TOUR = Object.freeze({
   key: 'jacket', id: 'jacket-20270113', subject: 'heated and cooled jacket', title: 'jA/Cket', sourceMotion: false, rig: RIG, assets: JET.assets, toolkit: tools, parts: {},
   footprint: Object.freeze({ x0: 0.269, x1: 0.731, y0: 0.146, y1: 0.855 }),
-  chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: 11 }]),
-  beats: Object.freeze(paceBeats([WHOLE_PRODUCT, INSIDE_BAG, COOLING, HEATING, RESULT, TARGET, HEAT, PATHS, SIZE, MODEL, FLOORS, COVER, BASE, SEAL, ASSEMBLY, TEST, STATUS])),
+  chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: 9 }]),
+  beats: Object.freeze(paceBeats([WHOLE_PRODUCT, INSIDE_BAG, TARGET, COOLING, HEAT, PATHS, MODEL, FLOORS, SIZE, COVER, BASE, SEAL, TEST, STATUS])),
 });

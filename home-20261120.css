@@ -238,7 +238,7 @@
    these sizes no pose of their passes is cut. */
 .white-home .project-card[data-project="steering"] { --zoom: 1.21; }
 .white-home .project-card[data-project="javelin"] { --zoom: 1.35; --cy: .475; }   /* a propeller passes under the preview's name */
-.white-home .project-card[data-project="jacket"] { --zoom: 1.2; --cy: .445; }   /* it opens upwards */
+.white-home .project-card[data-project="jacket"] { --zoom: 1.06; }   /* what the pack holds comes out beside the jacket */
 .white-home .project-card[data-project="carbonSeat"] { --zoom: 1.24; }
 .white-home .project-card[data-project="seat"] { --zoom: 1.18; }
 .white-home .project-card[data-project="ftc"] { --zoom: 1.33; }
@@ -632,7 +632,7 @@
   .white-home .project-card[data-project="steering"] { --zoom: 1.85; --cx: 0.495; --cy: 0.473; }
   .white-home .project-card[data-project="vineRobot"] { --zoom: 2.07; --cx: 0.452; --cy: 0.500; }
   .white-home .project-card[data-project="brakeSim"] { --zoom: 1.52; --cx: 0.528; --cy: 0.498; }
-  .white-home .project-card[data-project="jacket"] { --zoom: 1.80; --cx: 0.500; --cy: 0.455; }
+  .white-home .project-card[data-project="jacket"] { --zoom: 1.50; --cx: 0.495; --cy: 0.495; }
   .white-home .project-card[data-project="scanner"] { --zoom: 1.61; --cx: 0.498; --cy: 0.500; }
   .white-home .project-card[data-project="javelin"] { --zoom: 2.08; --cx: 0.489; --cy: 0.490; }
   .white-home .project-card[data-project="materialTest"] { --zoom: 1.70; --cx: 0.540; --cy: 0.503; }

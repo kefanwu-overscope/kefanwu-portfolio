@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { buildTimeline, channelAt, wheelAt } from '../../project-model-tour-20261221.js';
+import { jigTorch } from '../../project-model-tour-steering-jig-20270115.js';
 import {
   STEERING_TOUR, STEERING_RIG, MADE_PROCEDURAL, MADE_PARTS, MADE_FRAMES, INSERT_SEAMS, MOUNT_SEAMS, weldAt, arcOf, arcFlicker,
   ARC_LIGHT, MILL_UP_ANGLE, fillerRodAt, TINT_STOPS, TINT_WIDTH, TINT_STRENGTH, MOUNT_HOLES, tintColour, TINT_FACING, WELD_RIBBONS, SPINDLE, TOOL_HELIX, V_BLOCK, clampOpenAt, MILL_INDEX_DEG,
@@ -44,8 +45,8 @@ test('The arc (its light, glow and the pool) is on only while a bead is being la
   let on = 0;
   for (let t = 0; t <= timeline.duration + 1e-9; t += 0.01) {
     const pose = poseAt(t), c = pose.channels, weld = weldAt(c), arc = arcOf(c, t);
-    const welding = Boolean(weld && weld.arc > 0.02);
-    assert.equal(Boolean(arc), welding, `at ${t.toFixed(2)}: the arc with the weld`);
+    const jig = c.jig > 0 && jigTorch(c)?.arc > 0.02 ? jigTorch(c) : null, welding = Boolean(weld && weld.arc > 0.02) || Boolean(jig); // (steering-jig-20270115: the upper cage's own welds)
+    assert.equal(Boolean(arc), welding && !jig, `at ${t.toFixed(2)}: the arc with the weld`);
     assert.equal(Boolean(pose.arc), welding, `at ${t.toFixed(2)}: the pose's arc (the renderer's arc light)`);
     // (realism-20261217: the mount's arc column, glare and pool are its own parts; its light is a real light in the
     // shaders (pose.arc), so the old painted mount light is gone)
@@ -57,6 +58,7 @@ test('The arc (its light, glow and the pool) is on only while a bead is being la
     on++;
     // only in a weld beat, with the torch on the seam (not lifted, not between seams) and fully drawn
     const id = timeline.beats.find((item) => t >= item.start && t < item.end)?.id;
+    if (jig) { assert.equal(id, 'made-weld-cage', 'the cage\'s own welds'); assert(jig.arc <= 1); continue; }
     assert(['made-weld-inserts', 'made-weld-mount'].includes(id), `the arc in a weld beat (${id} at ${t.toFixed(2)})`);
     // (steering-wow-20261221: each seam's own first and last arc, WELD_PACE)
     const pace = WELD_PACE[weld.kind][weld.k];
@@ -234,7 +236,7 @@ test('The heat tint: one continuous temper gradient from the bead out, the steel
     // (process-20261222: the plates come in unwelded: while the finished shaft leaves the field is still the shaft's, cold; then the mount's, no
     // station of either joint reached until the arc is struck)
     for (const dt of [0.1, 0.5, 1.09]) assert.equal(poseAt(mount.start + dt).weldField.kind, 'weld', `${dt}: the leaving shaft's tint`);
-    for (const dt of [1.15, 2.5, 3.7]) {
+    for (const dt of [1.15, 2.5, 3.4]) {
       const field = poseAt(mount.start + dt).weldField, N = field.stations + 1;
       assert.equal(field.kind, 'mount');
       for (let n = 0; n < N; n++) assert(field.ages[n] < 0 && field.ages[N + n] < 0, `${dt}: both joints bare (${n})`);
@@ -248,7 +250,7 @@ test('The heat tint: one continuous temper gradient from the bead out, the steel
     // each seam's stations: a station's age is negative until the arc reaches it (nothing ahead of the torch), then the
     // time since, exactly (so the colours come behind the torch and never go back); the front only ever advances
     let previous = null, lastT = 0;
-    for (let t = mount.start + 1.9; t <= mount.start + 9.4; t += 0.02) {
+    for (let t = mount.start + 1.9; t <= mount.start + 8.5; t += 0.02) {
       const field = poseAt(t).weldField, N = field.stations + 1;
       assert.equal(field.ages.length, MOUNT_SEAMS.length * N);
       for (let k = 0; k < MOUNT_SEAMS.length; k++) for (let n = 0; n < N; n++) {

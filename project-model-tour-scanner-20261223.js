@@ -18,8 +18,6 @@ const text = (value, source) => Object.freeze({ text: value, source });
 const view = (az, el) => ({ dir: [Math.sin(az * DEG) * Math.cos(el * DEG), -Math.cos(az * DEG) * Math.cos(el * DEG), Math.sin(el * DEG)] });
 const mm = (...values) => (values.length > 1 ? values.map((n) => n * S) : values[0] * S);
 const WORD = 'caseStudyData.scanner.';
-// A way made in short jerks with a stop after each: from a place to another in so many of them, from the second t on.
-function halting(t, from, to, steps) { return Array.from({ length: steps }, (unused, i) => { const at = t + 0.24 * i, x = from + (to - from) * (i + 1) / steps; return [[+(at + 0.13).toFixed(3), x], [+(at + 0.24).toFixed(3), x]]; }).flat(); }
 
 // ---- parts, by the package's node names ----
 const pair = (...names) => names.flatMap((name) => [`${name}_left`, `${name}_right`]);
@@ -231,16 +229,16 @@ const FRAME_BEAT = {
     lift: [[0, WOUND], [FRAME.gantry.at[1] + FRAME_FROM, WOUND], [FRAME.gantry.at[1] + FRAME_FROM + 0.4, WOUND - 8.4, 'start'], [8.2, 14.8, 'steady'], [9.38, -10, 'stop']], across: set(60) }),
 };
 
-// The two horizontal rods, one of them out of parallel. The lines over them are exaggerated, their angle is no measured one; so is the carriage's
-// halting way near both ends (README, "Schematic").
+// The two horizontal rods, about 0.8 mm further apart at the right end (seen from the front). The lines over them exaggerate that. The axis runs normally; the
+// carriage slowing towards both ends stands for the added drag (README, "Schematic").
 const RODS = { low: 211.7, high: 254.9, z: 146.5, from: 144, to: 386, out: 7 };
-const skew = (x) => RODS.high + RODS.out * (1 - 2 * (x - RODS.from) / (RODS.to - RODS.from));
+const skew = (x) => RODS.high - RODS.out * (1 - 2 * (x - RODS.from) / (RODS.to - RODS.from));
 const rodLine = (y, more) => ({ kind: 'mark', type: 'path', on: 'cross_rod_low', points: [RODS.from, RODS.to].map((x) => cad([x, y(x), RODS.z])), ...more });
 const rodGap = (x) => ({ from: cad([x, RODS.low, RODS.z]), to: cad([x, skew(x), RODS.z]) });
 const TOLERANCE = {
   id: 'tolerance', eyebrow: 'Tolerance',
-  title: text('X axis ran unevenly near both ends of travel', 'caseStudySupplements.scanner.sections[2].items[6].value'),
-  line: text('The team traced it to the two horizontal M8 guide rods.', 'caseStudySupplements.scanner.sections[2].items[6].value'),
+  title: text('X-axis drag', 'caseStudySupplements.scanner.sections[0].items[7].label'),
+  line: text('The guide rods, about 0.8 mm further apart at the right end, only add drag.', 'caseStudySupplements.scanner.sections[0].items[7].value'),
   leader: null, duration: 6.8, travel: [0, CUT], caption: [0.9, 6.3], hold: 3.6,
   camera: { ...view(1, 9), aim: cad([244, 222, 146]), span: mm(430, 190), margin: 1, lens: 14, phoneSpan: mm(400, 200),
     path: [
@@ -250,10 +248,12 @@ const TOLERANCE = {
       { t: 6.8, ...JOIN.box, ...view(24, 21), at: [6.7] },
     ] },
   pose: [], lines: [],
-  channels: run(6.8, { across: [[0, 60], [0.6, 60], [1.4, 24, 'start'], ...halting(1.4, 24, 0, 5), [3.8, 140], ...halting(3.8, 140, 166, 5)] }),
+  channels: run(6.8, { across: [[0, 60], [0.6, 60], [1.0, 48, 'start'], [2.6, 0, 'stop'], [3.1, 34.6, 'start'], [5.0, 166, 'stop']] }),
   overlays: [
     rodLine(() => RODS.low, { tone: 'quiet', draw: [1.5, 2.1], out: [5.5, 5.9] }), rodLine(skew, { tone: 'blue', weight: 2, draw: [1.8, 2.4], out: [5.5, 5.9] }),
     { kind: 'mark', type: 'length', on: 'cross_rod_low', items: [rodGap(RODS.from + 6), rodGap(RODS.to - 6)], tone: 'blue', draw: [2.3, 2.9], out: [5.5, 5.9] },
+    // (its number over the wider one, above the rods' flanges: beside it stand the end block and the carriage)
+    { kind: 'mark', type: 'point', on: 'cross_rod_low', at: cad([RODS.to - 6, RODS.high + 13, RODS.z]), size: 0.01, weight: 0.01, tone: 'blue', side: 'above', label: text('+0.8 mm', 'caseStudySupplements.scanner.sections[0].items[7].value'), draw: [2.6, 2.9], out: [5.5, 5.9] },
   ],
 };
 

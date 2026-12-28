@@ -359,6 +359,7 @@ const MADE_WORK = [
   ['made-mill-stock', 'mat_steel_part_11'], ['made-mill-cutter', 'made-mill-stock'], ['made-mill-drill', 'made-mill-stock'], ['made-mill-cutter', 'mat_steel_part_11'], ['made-mill-drill', 'mat_steel_part_11'],
   // (steering-wow-20261221: the shaft as it is milled, drawn whole: the tools that cut it, the V-blocks and screws that hold it)
   ...['made-mill-cutter', 'made-mill-drill', 'made-mill-vblock', 'made-mill-vblock-2', 'made-mill-screw', 'made-mill-screw-2'].map((name) => ['made-mill-body', name]),
+  ...['mat_steel_part_15', 'jig-tube-right', 'jig-tube-left'].map((name) => ['jig-beads', name]),
   // the beads on the parts they join; the arc at the tungsten and the pool
   // (the two insert seams are both ends of the shaft between the U-joints: the shaft and its two inserts and yokes)
   ...['mat_steel_part_12', 'mat_steel_part_7', 'mat_steel_part_10'].map((name) => ['made-insert-beads', name]),
@@ -436,6 +437,11 @@ const KIT_WORK = new Set([
   // them; the joint's sheared screws: each piece on the next at the cut, and its head's and tail's stubs passing the shank's holes as the two parts slip
   ['mk7-fixed/fixed-steel', 'mk7-upper/upper-steel'], ['mk7-fixed/fixed-steel', 'mk7-middle/middle-steel'], ['mk7-upper/upper-dark', 'mk7-wheel/wheel-plate'], ['mk7-middle/middle-steel', 'mk7-upper/upper-steel'],
   ['mk7-lower/lower-steel', 'mk7-middle/middle-steel'], ['mk7-joint-pinion/pinion-screw', 'mk7-joint-screws/screws-screw'], ['mk7-joint-pinion/pinion-steel', 'mk7-joint-screws/screws-screw'],
+  // (steering-jig-20270115) the jig on its two tubes, its clamps on them and on the bar, the cage in its half-round seat; the support tubes' ends at the hoop, 0.1 mm off it by
+  // their cut, and the beads there; the rod's tip in each joint. While the bar slides on and off, only its own seats touch
+  ...['jig-chassis/chassis', 'jig-clamp-right/clamp-right', 'jig-clamp-left/clamp-left', 'mat_steel_part_15'].map((name) => ['jig-bar/bar', name]),
+  ...['jig-clamp-right/clamp-right', 'jig-clamp-left/clamp-left', 'jig-tube-right', 'jig-tube-left', 'jig-beads'].map((name) => ['jig-chassis/chassis', name]),
+  ...['jig-tube-right', 'jig-tube-left', 'jig-beads'].map((name) => ['kit-filler-rod/filler-rod', name]),
 ].map((pair) => pair.sort().join('|')));
 async function loadKits(steering) {
   const THREE = await import(pathToFileURL(path.join(TREE, 'vendor/three/0.185.0/build/three.module.js')).href);
@@ -539,7 +545,7 @@ async function madeMode() {
   if (!fatigueBeat) throw new Error(`no beat ${ONE || 'fatigue'}`);
   const chapter = timeline.chapters[1], from = FATIGUE || ONE ? fatigueBeat.start : timeline.beats[chapter.first].start, to = FATIGUE || ONE ? fatigueBeat.end : timeline.duration;
   const sweptBeats = FATIGUE || ONE ? [fatigueBeat] : timeline.beats.slice(chapter.first);
-  const WORK = FATIGUE ? FATIGUE_WORK : ONE ? [...MADE_WORK, ...FATIGUE_WORK, ...(ONE === 'shear' ? SHEAR_WORK : [])] : MADE_WORK;
+  const WORK = FATIGUE ? FATIGUE_WORK : ONE ? [...MADE_WORK, ...FATIGUE_WORK, ...(['shear', 'fatigue'].includes(ONE) ? SHEAR_WORK : [])] : MADE_WORK;
   // (machining-20261216: the pose takes the tour's time, for the turning cutter and drill and the dabbing rod)
   const channelsAt = (t) => Object.fromEntries(STEERING_RIG.channels.map((name) => [name, engine.channelAt(timeline, t, name)]));
   const poseAt = (t) => Object.assign(STEERING_RIG.pose(state, { wheel: engine.wheelAt(timeline, t), channels: channelsAt(t), t, channelsAt, ...(kits ? { assets: kits.live } : {}) }), kits ? { assets: kits.live } : {});

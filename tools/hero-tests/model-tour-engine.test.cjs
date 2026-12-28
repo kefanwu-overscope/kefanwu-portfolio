@@ -37,7 +37,7 @@ const SHIPPED = "export const TOUR = STEERING_TOUR;";
 const VARIANT = `export const TOUR = (() => {
   const plain = STEERING_TOUR.beats.map(({ light, explode, ...beat }) => { const { path, drift, lens, ...camera } = beat.camera; return { ...beat, camera }; });
   const change = (id, more) => { const beat = plain.find((item) => item.id === id); Object.assign(beat, more(beat)); };
-  change('hardware', ({ camera }) => ({ camera: { ...camera, drift: { push: 0.08, arc: 6 } }, light: { softbox: [[1.2, 0], [2.2, 1], [4.6, 1], [5.4, 0]], turn: [[1.2, -70], [5.4, 70]] } }));
+  change('freeplay', ({ camera }) => ({ camera: { ...camera, drift: { push: 0.08, arc: 6 } }, light: { softbox: [[1.2, 0], [2.2, 1], [4.6, 1], [5.4, 0]], turn: [[1.2, -70], [5.4, 70]] } }));
   change('made-lathe-cage', ({ camera }) => ({ camera: { ...camera, lens: 18, drift: { push: 0.1, arc: 7 } } }));
   change('bends', () => ({ explode: { column: [[1.6, 0], [3, 1], [4, 1], [5.4, 0]] } }));
   change('made-weld-mount', ({ camera: { before, ...camera } }) => ({
@@ -111,8 +111,9 @@ test("model tour engine: camera paths, light, explode groups and a tour's own mo
     await page.waitForFunction((s) => { const r = window.__caseTourRender; return Math.abs(window.__caseTour.getState().t - s) < 1e-6 && !r.getState().deferred && !r.assetState().waiting; }, time, { timeout: 20000 });
     await sleep(260);
     // (the drawing without the page's own lines over it: Chrome draws an unchanged SVG line's soft edge a little differently
-    // from one time to the next, on the released tour too; where the lines are is compared as numbers)
-    const lines = await page.evaluate(() => { const found = [...document.querySelectorAll(".tour-overlay path, .tour-overlay circle, .tour-overlay text")].filter((n) => n.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })).map((n) => ["d", "cx", "cy", "x", "y", "transform"].map((name) => n.getAttribute(name) || "").join("|") + (n.textContent || "")).filter((line) => /\w/.test(line)).sort(); document.querySelector(".tour-overlay").style.opacity = "0"; return found; });
+    // from one time to the next, on the released tour too; where the lines are is compared as numbers. (order-20270115: a mark in a hidden group has no
+    // box; checkVisibility alone calls it visible)
+    const lines = await page.evaluate(() => { const found = [...document.querySelectorAll(".tour-overlay path, .tour-overlay circle, .tour-overlay text")].filter((n) => n.getClientRects().length && n.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })).map((n) => ["d", "cx", "cy", "x", "y", "transform"].map((name) => n.getAttribute(name) || "").join("|") + (n.textContent || "")).filter((line) => /\w/.test(line)).sort(); document.querySelector(".tour-overlay").style.opacity = "0"; return found; });
     await sleep(60);
     const box = await (await page.$(".tour-stage")).boundingBox(), png = (await page.screenshot({ scale: "device", clip: box })).toString("base64");
     await page.evaluate(() => { document.querySelector(".tour-overlay").style.opacity = ""; });
@@ -131,7 +132,7 @@ test("model tour engine: camera paths, light, explode groups and a tour's own mo
       await arrived(page);
       assert.deepEqual(asked.map(({ name }) => name).sort(), ["fixture.glb.gz", "lost.glb.gz"]); assert(asked.every(({ playing }) => playing), "asked for only once the tour is ready");
       const times = [];
-      for (const [beat, s] of [[null, 0], ["bends", 2.2], ["bends", 3.5], ["hardware", 1.7], ["hardware", 3.4], ["hardware", 3.9], ["made-lathe-shaft", 4], ["made-lathe-shaft", 8], ["made-lathe-cage", 5], ["made-weld-mount", 2], ["made-weld-mount", 2.8], ["made-weld-mount", 7]]) times.push([`${beat}+${s}`, await at(page, beat, s)]);
+      for (const [beat, s] of [[null, 0], ["bends", 2.2], ["bends", 3.5], ["freeplay", 1.7], ["freeplay", 3.4], ["freeplay", 3.9], ["made-lathe-shaft", 4], ["made-lathe-shaft", 8], ["made-lathe-cage", 5], ["made-weld-mount", 2], ["made-weld-mount", 2.8], ["made-weld-mount", 7]]) times.push([`${beat}+${s}`, await at(page, beat, s)]);
       const one = new Map();
       for (const [name, time] of times) one.set(name, await shot(page, time));
       for (const k of [7, 2, 10, 0, 4, 9, 1, 11, 6, 3, 8, 5]) {
@@ -147,7 +148,7 @@ test("model tour engine: camera paths, light, explode groups and a tour's own mo
       }
       // What the features did, read from the renderer.
       const lit = async (beat, s) => { await shot(page, await at(page, beat, s)); return page.evaluate(() => window.__caseTourRender.lightState()); };
-      const on = await lit("hardware", 3.4), off = await lit("hardware", 5.8); assert(on.ready && on.value?.softbox === 1 && off.value === null, JSON.stringify([on, off]));
+      const on = await lit("freeplay", 3.4), off = await lit("freeplay", 5.8); assert(on.ready && on.value?.softbox === 1 && off.value === null, JSON.stringify([on, off]));
       const state = await page.evaluate(() => window.__caseTourRender.assetState()); assert.deepEqual(state.live, ["fixture"]); assert(state.stats.longest < 60, JSON.stringify(state.stats));
       assert.deepEqual(errors, []);
       await ctx.close();

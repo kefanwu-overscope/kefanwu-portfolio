@@ -92,7 +92,7 @@ test('Six results open with their figure; the other eleven keep their sentence',
 
 test('In the three facts a number stays with its unit, pair and range, a dash with the word before it, and the last word with its neighbour', () => {
   const KEPT = {
-    steering: ['Mechanical Lead.', '3.5 in', 'the driver.', 'model predictions.'],
+    steering: ['Mechanical Lead.', '0.003 in', 'it out.', 'model predictions.'],
     vineRobot: ['45-run experiment.', '45 runs', '1.2 psi', 'was reinforced.', '5 psi', '1.5 psi', '5 psi.'],
     javelin: ['project —', '26-item', 'requirements matrix.', '23 of 26 requirements', 'April 2026', '300 km/h', 'next steps.'],
     // (its role ends in a name: read from the page's data, not written out here)

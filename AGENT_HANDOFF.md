@@ -2,6 +2,38 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Steering and jA/Cket told in one thread, tolerances on five pages, the whole jacket on its card · 2026-12-27
+
+Commit: this release. Parent `0ed3198b` (same tree as `43e07616`).
+
+- **For visitors.** Both tours go from the problem to each fix, its proof and back to the goals; the steering tour shows the upper bearing cage welded in its jig. Steering, jA/Cket, the brake rotor, the LiDAR scanner and Pool Sniper state their tolerances. The jA/Cket card shows the product with the jacket on.
+- **Tolerances on the brake, scanner and pool pages.** What the parts are to be made to, never measured results. Approved wording: `tools/readability-tests/approved-edits-20270115-tolerances.json`.
+- **Labels.** `order-20270115` for every changed runtime file (the two copy data files, the tour CSS, `case-study.js`, six tour modules), `jacket-card-20270115` for what only the card changed. The reading clock had no label: it is in both pages' import maps now.
+- **Unchanged.** `detailParagraphs`. Details of the two larger parts follow.
+
+### The steering and jA/Cket tours in a clearer order; what took the free play out; tolerances · 2026-12-27
+
+Commit: this release. Parent `0ed3198b` (same tree as `43e07616`), label `order-20270115`.
+
+- **Why.** The owner found both tours told messily and approved the new order: the problem, each fix, its proof, then back to the goals. Wording, seconds and pictures are ours.
+- **Steering (15 steps, 160.0 s, was 160.1).** Result; the goal on Mk.7; its two sheared screws; the three things that took the play out (screws on flats, two bearing cages, the lower shaft's bore for the rack at ±0.003 in diameter); the M4 screws and their life; one FEA beat (displacement, then stress); matched bends; ripple. After the upper cage is turned, one new making beat shows it in its welding jig (below). After the making beats the outcome answers the three goals. The rack step is gone, its 4.0 in/rev stays in the data.
+- **jA/Cket (14 steps, 137.8 s, was 144.7).** The whole product; what is inside, with the teammates' heater at work; the target; how it cools (air over the cold fins, Peltier modules, water loop); the thermal model, which now says first that it sized the water loop; minimum flows (kept a step of its own: three thoughts do not fit in two captions); fan trade-off. Seal and assembly are one step; the 17°C is told once, with the test.
+- **Tolerances (the owner's own numbers).** Steering: rack bore ±0.003 in, bearing seats +0.003 in, shaft −0.003 in, slip fits with green Loctite. jA/Cket: O-ring groove ±0.005 in; the face against the Peltier modules needs no tight flatness, because thermal grease fills the gap. A section "Tolerances" stands in both engineering records. They are what the parts were made to: never call them GD&T or measured results. "Bearing press fits" in the 19-step plan is now "bearing fits".
+- **Never say** what each of the three fixes contributed, what Mk.7 had in their place, how the cages' axes were checked, or that the ripple was measured.
+- **Page.** The steering page's chapters follow the tour. `detailParagraphs` are unchanged. The approved wording is in `tools/readability-tests/approved-edits-20270115-order.json`.
+- **The welding jig (the owner: the jig was for the upper cage, which two tubes join to the chassis; "add this part").** Beat `made-weld-cage`, 9 s: the jig slides onto two chassis tubes and is clamped, the cage goes into its half-round seat, its two support tubes are welded at the cage and the hoop, the jig comes off. Module `project-model-tour-steering-jig-20270115.js`, file `assets/model-tour/steering-jig-20270115/` (from the CAD; lettering left out), builder `tools/steering-assembly-20261223/jig.py`. The bar cannot come down from above: its saddles only let it slide on along the tubes, from the driver's side. The end cuts of the support tubes are our reading; the jig's material is not recorded and its blue is a drawing colour. The seconds came from `fatigue`, `fea` and `made-weld-mount`.
+- **CSS.** The taller caption box for tours of fourteen steps was meant for the vine robot; jA/Cket now has fourteen too and keeps the box it had. Steering's box is a line taller on phones up to 389 px.
+
+### The jA/Cket card shows the whole product · 2026-12-27
+
+Commit: this release. Parent `0ed3198b`, label `jacket-card-20270115`.
+
+- **Why.** The owner wants the homepage cover to show the jacket too. View, movement and timing are ours.
+- **Card.** Cover: the detail page's files (`assets/editorial/home-models-20270113/`), not stored twice. New: 150 frames (`assets/exploded/home-models-20270115/`), line drawing (`assets/editorial/lines-20270115/`), manifest `manifest-white-20270115.json` (only `jacket` differs), crops and alt text. The hoses fade, the pack opens like a door, battery, heating module and cooling module come out beside the jacket. The brake page's next picture follows (`NEW_CARDS`).
+- **Schematic.** The pack's opening is not recorded: the model's pack is one closed shell, cut for this movement through the middle of its outlets. The hoses leave by fading.
+- **Tools.** `tools/home-models-20261224/`: `DAY` 20270115, `PUBLISHED` 43e07616 (the tree of `0ed3198b`); a card can `cut` a mesh in two (`page/parts.js`; the steering proof is still byte for byte); `exhibit.keep` for a project without an exhibit. `projects/jacket/clearance.mjs` plays the card and finds no part in another (149 poses, two controls caught).
+- **Unchanged.** The detail page's pictures and tour, `?story=classic`, the studio, the card's words.
+
 ## The résumé says about 400 lb for AURA too · 2026-12-27
 
 Commit: this release. Parent `27d2f5b2`, label `resume-20270114`.

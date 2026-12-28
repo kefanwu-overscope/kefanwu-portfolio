@@ -176,11 +176,12 @@ test('The torch and its rod go into the white at the foot of the stage for as lo
 test('Words: the machining beats give theirs beside the work, in one piece, from the first cut to the finished part; a phone keeps them as long', () => {
   for (const beat of [beats[0], beats[1], beats[2]]) {
     const wide = captionWindows(beat), phone = captionWindows(beat, true);
-    assert.equal(wide.length, 1); assert.equal(phone.length, 1);
-    const [a, b] = wide[0];
-    assert(phone[0][0] <= a && phone[0][1] >= b - 0.06, `${beat.id}: a phone's words stand as long`);
+    // (order-20270115: the cage's in two, one straight after the other: how it is turned, then its fits)
+    const pieces = beat.id === 'made-lathe-cage' ? 2 : 1; assert.equal(wide.length, pieces); assert.equal(phone.length, pieces); if (pieces > 1) assert(wide[1][0] - wide[0][1] < 0.1);
+    const a = wide[0][0], b = wide.at(-1)[1];
+    assert(phone[0][0] <= a && phone.at(-1)[1] >= b - 0.06, `${beat.id}: a phone's words stand as long`);
     assert(a >= beat.start && a <= beat.start + 2.85 + 1e-6 && b >= beat.end - 0.12 && b <= beat.end, `${beat.id}: from the first cut to the end`);
-    assert.equal(captionAt(timeline, (a + b) / 2).index, beat.index); assert.equal(captionAt(timeline, (a + b) / 2).parts[1].opacity, 1);
+    for (const [from, to] of wide) { const now = captionAt(timeline, (from + to) / 2); assert.equal(now.index, beat.index); assert.equal(now.parts[1].opacity, 1); }
   }
   // (the integration round) while they stand the view keeps to the region beside them; before them it has the whole stage, so no edge
   // is ever drawn down the picture: no pane, no clearing
@@ -334,7 +335,7 @@ test('Every kit loaded together fits the part slots; every file in their folders
   }
   assert.deepEqual(listed.sort(), [...finishes].sort());
   const lathes = await Promise.all(['lathe.glb.gz', 'lathe-light.glb.gz'].map(async (name) => (await readFile(new URL(name, folder))).length));
-  for (const other of lathes) assert(sum - other <= 3.1e6, // (steering-mk7-20270110: was 3e6; the Mk.7 steering and its joint are 0.26 MB)
+  for (const other of lathes) assert(sum - other <= 3.2e6, // (steering-jig-20270115: 0.07 MB, the upper cage's welding jig; steering-mk7-20270110: was 3e6; the Mk.7 steering and its joint are 0.26 MB)
     `${sum - other} bytes`);
   console.log(`# the files a page takes: ${lathes.map((other) => sum - other).reverse().join(' bytes, on a phone ')}`);
 });

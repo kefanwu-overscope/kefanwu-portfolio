@@ -2504,6 +2504,25 @@
         }
       ]
     },
-    {"source": "/assets/model-tour/steering-mk7-20270110/:path*", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]}
+    {"source": "/assets/model-tour/steering-mk7-20270110/:path*", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
+    {
+      "source": "/assets/exploded/home-models-20270115/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/editorial/lines-20270115/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {"source": "/assets/model-tour/steering-jig-20270115/:path*", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]}
   ]
 }

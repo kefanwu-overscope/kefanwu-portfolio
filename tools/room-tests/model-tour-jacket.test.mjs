@@ -40,21 +40,21 @@ for (const name of ['project-data.js', 'case-study-data.js', 'case-study-supplem
 const field = (path) => path.replace(/\[(\d+)\]/g, '.$1').split('.').reduce((value, key, i) => (i ? value?.[key] : data.window[key]), null);
 const fold = (value) => String(value).replace(/\s+/g, ' ').trim().replace(/[.]$/, '').toLowerCase(); // (a shorter phrase of a sentence starts with a capital and ends with a stop, as in steering's tour)
 
-test('The tour is listed with its own file, seventeen steps in two chapters; about 25 s longer than the module\'s tour was; every caption short, and long enough on the stage to read', async () => {
+test('The tour is listed with its own file, fourteen steps in two chapters, shorter than before its new order (144.7 s); every caption short, and long enough on the stage to read', async () => {
   assert.equal(TOUR_MODULES.jacket, './project-model-tour-jacket-20270113.js');
-  assert.deepEqual(timeline.beats.map((beat) => beat.id), ['whole', 'inside', 'cooling', 'heating', 'result', 'target', 'heat-path', 'paths', 'size', 'model', 'floors', 'cover', 'base', 'seal', 'assembly', 'test', 'status']);
-  assert.deepEqual(timeline.chapters.map(({ label, count }) => [label, count]), [['Design', 11], ['Fabrication', 6]]);
-  assert(timeline.duration > 140 && timeline.duration <= 119.4 + 26, `${timeline.duration} s`);
+  assert.deepEqual(timeline.beats.map((beat) => beat.id), ['whole', 'inside', 'target', 'cooling', 'heat-path', 'paths', 'model', 'floors', 'size', 'cover', 'base', 'seal', 'test', 'status']);
+  assert.deepEqual(timeline.chapters.map(({ label, count }) => [label, count]), [['Design', 9], ['Fabrication', 5]]);
+  assert(timeline.duration > 130 && timeline.duration <= 144.7, `${timeline.duration} s`);
   const listed = (await read('case-study.js')).match(/jacket: \{ id: '([^']+)', module: '(\d+)', steps: (\d+), chapters: (\[\[.*?\]\]), subject: '([^']+)', footprint: \{ x0: ([\d.]+), x1: ([\d.]+), y0: ([\d.]+), y1: ([\d.]+) \} \}/);
   assert(listed, 'case-study.js lists the tour');
   assert.deepEqual([listed[1], listed[2], Number(listed[3]), listed[5]], [TOUR.id, '20270113', TOUR.beats.length, TOUR.subject]);
-  assert.deepEqual(JSON.parse(listed[4].replaceAll("'", '"')), [['Design', 11], ['Fabrication', 6]]);
+  assert.deepEqual(JSON.parse(listed[4].replaceAll("'", '"')), [['Design', 9], ['Fabrication', 5]]);
   assert.deepEqual(listed.slice(6, 10).map(Number), ['x0', 'x1', 'y0', 'y1'].map((key) => TOUR.footprint[key]));
   for (const beat of timeline.beats) for (const narrow of [false, true]) for (const [k, [a, b]] of captionWindows(beat, narrow).entries()) {
     const said = k && beat.again ? beat.again : beat, line = (narrow && said.phoneLine) || said.line, title = (narrow && said.phoneTitle) || said.title, count = words(title.text) + words(line.text) + words(said.evidence?.text || '');
     // (all of a caption at full strength for 1 s and a third of a second a word: the engine's fades and the lag from line to line left out)
     const whole = b - a - CAPTION_IN - CAPTION_OUT - (said.evidence ? 2 : 1) * CAPTION_STAGGER; assert(whole >= 1 + count / 3 - 1e-9, `${beat.id}: ${whole.toFixed(2)} s for ${count} words`);
-    assert(count <= (beat.id === 'model' && k ? 20 : 15), `${beat.id}: ${count} words`);
+    assert(count <= (beat.id === 'model' ? (k ? 20 : 17) : 16), `${beat.id}: ${count} words`);
     assert(a >= beat.start && b <= beat.end, `${beat.id}: its words stay in the beat`);
   }
   assert.deepEqual(tourConflicts(timeline), []);
@@ -75,7 +75,7 @@ test('Every word on the stage is the page\'s own, in the field or the figure it 
   // The temperature that was read is a surface's, and the lines say whose.
   for (const { text } of strings.filter((s) => s.beat === 'test' && /temperature|\u00b0C at the start/i.test(s.text))) assert(!/\bair\b/i.test(text));
   assert.match(said, /Estimated before the build, for an assumed 103 W of heat/); assert.match(said, /the work of teammates/); assert.match(said, /The goal for the air is still open/);
-  assert(!strings.some((s) => s.beat === 'heating' && /\d/.test(s.text)), 'no number of the heater\'s');
+  assert(!strings.some((s) => s.beat === 'inside' && /\d/.test(s.text) && !/^(The cooling module, a heating module, one )?12 V battery\.?$/.test(s.text)), 'no number of the heater\'s');
   assert.equal(beatOf('floors').phoneLine, undefined, 'a phone keeps "estimated" and "assumed"');
   // The figures drawn beside the parts are the line's own.
   const marks = flowMarks().map((item) => item.label.text);
@@ -148,8 +148,8 @@ test('The first picture and the last are the cover: the whole product closed, ev
   // The cooling module is the published one, part for part, in the same places; round it stands the rest of the product.
   assert.equal(nodes.size, MODULE.length + WHOLE_NAMES.length);
   for (const was of module.nodes) { const now = nodes.get(was.name); assert(now, was.name); assert.deepEqual([now.position, now.quaternion], [was.transform.position, was.transform.quaternion], was.name); }
-  // Between its opening and its end the tour is the module's: nothing of the product round it.
-  for (const id of ['heat-path', 'paths', 'size', 'model', 'floors', 'cover', 'base', 'seal', 'assembly', 'test']) { const beat = beatOf(id); for (const t of [beat.start + 1e-3, beat.hold + beat.start, beat.end - 1e-3]) { const pose = poseAt(t); for (const name of WHOLE_NAMES) assert.equal(placeAt(pose, nodes.get(name)), null, `${name} in ${id}`); } }
+  // Between its opening and its end the tour is the module's: nothing of the product round it (it fades in the first 0.8 s of the heat path).
+  for (const id of ['heat-path', 'paths', 'model', 'floors', 'size', 'cover', 'base', 'seal', 'test']) { const beat = beatOf(id); for (const t of [beat.start + (id === 'heat-path' ? 0.85 : 1e-3), beat.hold + beat.start, beat.end - 1e-3]) { const pose = poseAt(t); for (const name of WHOLE_NAMES) assert.equal(placeAt(pose, nodes.get(name)), null, `${name} in ${id}`); } }
 });
 
 test('Nothing jumps: no part of the product moves more than 40 mm in a sixtieth of a second (24 is the fastest hand-over)', () => {
@@ -281,7 +281,7 @@ test('No name of a maker, a person or a private place in the tour\'s own files',
 });
 
 test('Each side is connected before its air runs: hose on both ends, clamps closed, then the fan, the air, the jacket filling; one side at a time', () => {
-  for (const [id, side, key, other] of [['cooling', 'cool', 'cold', 'warm'], ['heating', 'warm', 'hot', 'cool']]) {
+  for (const [id, side, key, other] of [['cooling', 'cool', 'cold', 'warm'], ['inside', 'warm', 'hot', 'cool']]) {
     const beat = beatOf(id), seen = { on: 0, air: 0, fill: 0 };
     for (let t = beat.start; t < beat.end; t += 1 / 30) {
       const c = channelsAt(t), on = c[`${side}Port`] === 0 && c[`${side}Jacket`] === 0 && c[`${side}Away`] === 0, closed = c[`${side}ClampBag`] === 0 && c[`${side}ClampJacket`] === 0;
@@ -292,7 +292,7 @@ test('Each side is connected before its air runs: hose on both ends, clamps clos
     assert(seen.on && seen.air > seen.on && seen.fill > seen.air, id);
     const end = channelsAt(beat.end - 1e-4); for (const name of ['Air', 'Fill']) assert(end[side + name] < 0.01, `${id}: ${name} is over`);
   }
-  const heating = beatOf('heating'), glow = (t) => channelsAt(heating.start + t).glow; assert.equal(glow(0.5), 0); assert(glow(4) > 0.5);
+  const inside = beatOf('inside'), glow = (t) => channelsAt(inside.start + t).glow; assert.equal(glow(5.7), 0); assert(glow(9.2) > 0.5);
 });
 
 test('A hose runs from its outlet in the bag to its opening in the jacket; the jacket swells a little, outwards, and not at the back or the openings', () => {

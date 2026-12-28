@@ -78,63 +78,61 @@ test('Every instant of all fifteen beats: each bearing stays with its cage or it
     const shaft = place(SHAFT).position, pinion = place(PINION).position;
     for (const name of FASTENERS) {
       const opacity = shown.get(name);
-      // (switched on and off only out there: as the finale begins, 1.1 m away, and at the end of the FEA beat's slide, 480 mm down)
-      assert.ok(opacity === 0 || opacity === 1 || beat.id === 'validation' && t < beat.start + 0.05 || beat.id === 'fea' && t > beat.start + playedAt(beat, 1.45)
+      // (switched on and off only out there: as the finale begins, 1.1 m away, and as the rack sets off for the shaft at the ripple's end)
+      assert.ok(opacity === 0 || opacity === 1 || beat.id === 'validation' && t < beat.start + 0.05 || beat.id === 'ripple' && t < beat.start + playedAt(beat, 5.06) + 1e-9
         // (steering-mk7-20270110: and with the whole of Mk.8 while the Mk.7 steering has the free-play beat's picture)
-        || beat.id === 'freeplay' && (t < beat.start + playedAt(beat, 0.42) + 1e-9 || t > beat.start + playedAt(beat, 3.7) - 1e-9 && t < beat.start + playedAt(beat, 4.1) + 1e-9), `${name} fades in the picture (${when})`);
+        || beat.id === 'freeplay' && t < beat.start + 0.42 + 1e-9, `${name} fades in the picture (${when})`);
       if (!(opacity > 0)) continue;
-      // in the shaft or just beside it; or beside the pinion, going where it goes; or (the FEA beat, the rack long gone) beside the others
-      // that slide off that end of the shaft
-      const slid = beat.id === 'fea' ? dot(place(name).position.map((v, c) => v - shaft[c]), DOWN) : 0, stand = name.startsWith('cross_screw') ? 44 : 30;
-      const out = (shown.get(SHAFT) > 0 ? from(name, shaft.map((v, c) => v + slid * DOWN[c])) : null) ?? (shown.get(PINION) > 0 ? from(name, pinion) : null);
-      assert.ok(out !== null && slid > -0.01 && out < stand + 0.01, `${name} is on its own (${when})`);
-      assert.ok(slid < 0.01 || out > stand - 0.01, `${name} slides along the shaft while still in it (${when})`);
+      // in the shaft or just beside it; or beside the pinion, going where it goes
+      const stand = name.startsWith('cross_screw') ? 44 : 30;
+      const out = (shown.get(SHAFT) > 0 ? from(name, shaft) : null) ?? (shown.get(PINION) > 0 ? from(name, pinion) : null);
+      assert.ok(out !== null && out < stand + 0.01, `${name} is on its own (${when})`);
       if (Math.abs(out - stand) < 0.01) beside.add(beat.id);
     }
   }
-  // Where any of them is drawn at all: the four beats that show the steering whole or coming apart, and the ripple's (its wheel end).
-  assert.deepEqual([...seen], ['result', 'freeplay', 'bends', 'ripple', 'fea', 'hardware', 'made-lathe-shaft', 'validation']);
-  assert.deepEqual([...beside], ['result', 'ripple', 'fea', 'hardware', 'made-lathe-shaft', 'validation']);
+  // Where any of them is drawn at all: the beats that show the steering whole or coming apart, and (the bearings, in their cages) the three fixes',
+  // the screws' as its column leaves, and the ripple's.
+  assert.deepEqual([...seen], ['result', 'freeplay', 'fixes', 'fatigue', 'ripple', 'made-lathe-shaft', 'validation']);
+  assert.deepEqual([...beside], ['result', 'ripple', 'made-lathe-shaft', 'validation']);
 });
 
 test('Seated and drawn where the steering is whole; off the stage in the bends, the FEA, the fatigue beat and where the parts are made', () => {
   const settled = (t, why) => { const place = placer(t), shown = shownAt(t); for (const name of ADDED) assert.ok(shown.get(name) === 1 && seated(place(name), name), `${name}: ${why}`); };
   settled(0, 'the first frame'); settled(of('result').start + 4.1, 'the opening, closed again');
-  settled(of('hardware').start + 2.3, 'the final hardware, before its leader'); settled(of('hardware').start + 6.6, 'and once its wheel is back at rest');
-  assert.ok(of('hardware').holdTime > of('hardware').start + 2.3 && of('hardware').holdTime < of('hardware').start + 6.6, 'a step or a still shows it with its screws in');
-  // From there the screws and nuts come out: the lathe beat starts with them beside the shaft, everything else at home, and the rack free to go.
-  for (const t of [of('hardware').end - 1e-6, of('made-lathe-shaft').start]) {
+  // (clear-order-20261228: the ripple's end brings the steering together again.) The lathe beat starts with them beside the shaft, everything else at home, and the rack free to go.
+  for (const t of [of('ripple').end - 1e-6, of('made-lathe-shaft').start]) {
     const place = placer(t), shown = shownAt(t);
     for (const name of [...BEARINGS, SHAFT, PINION]) assert.ok(shown.get(name) === 1 && seated(place(name), name), `${name} is at home as the lathe beat takes over`);
     for (const name of FASTENERS) { assert.equal(shown.get(name), 1); assert.ok(Math.abs(apart(place(name), place(SHAFT)) - (name.startsWith('cross_screw') ? 44 : 30)) < 0.01, `${name} is out as the lathe beat takes over`); }
   }
-  settled(of('validation').start + 4, 'the finale, before the wheel turns'); settled(timeline.duration, 'the last frame');
-  assert.ok(of('validation').start + 4 < of('validation').pose[0][0]);
+  settled(of('validation').start + 5.4, 'the finale, before the wheel turns'); settled(timeline.duration, 'the last frame');
+  assert.ok(of('validation').start + 5.4 < of('validation').pose[0][0]);
   // The stills (reduced motion shows the holds): which of the fifteen each beat has on the stage (in the bends beat the wheel's end waits 900 mm
   // up its own axis and the lower shaft with its screws 620 mm down its own, out of every layout's picture).
   const drawn = (id) => { const shown = shownAt(of(id).holdTime), exploded = explodeAt(timeline, of(id).holdTime); return ADDED.filter((name) => shown.get(name) > 0 && Math.hypot(...(explodeOffset(exploded, name, byName.get(name).group) || [0])) < 619 * MM); };
-  for (const id of ['result', 'freeplay', 'hardware', 'validation']) assert.deepEqual(drawn(id), ADDED, id);
-  assert.deepEqual(drawn('ripple'), [...BEARING(1), ...BEARING(2), ...FASTENERS]);
-  for (const id of ['bends', 'fea', 'stress', 'shear', 'fatigue', 'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount']) assert.deepEqual(drawn(id), [], id);
+  for (const id of ['result', 'validation']) assert.deepEqual(drawn(id), ADDED, id);
+  // (the three fixes' own two screws are the screws beats'; the model's stay off with the rack)
+  assert.deepEqual(drawn('fixes'), BEARINGS); assert.deepEqual(drawn('ripple'), [...BEARING(1), ...BEARING(2)]);
+  for (const id of ['freeplay', 'shear', 'bends', 'fea', 'fatigue', 'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount']) assert.deepEqual(drawn(id), [], id);
   // and in the chapter where the shaft and the cage are made none of them shows once the lathe has the stage
   for (let t = of('made-lathe-shaft').start + 1; t < of('validation').start - 1e-6; t += 0.05) { const shown = shownAt(t); for (const name of ADDED) assert.equal(shown.get(name), 0, `${name} at ${t.toFixed(2)} s`); }
 });
 
 test('Turned: the inner rings, screws and nuts go round with their shafts; the outer rings and shields stand still with the cages', () => {
   const turning = { bearing_1_inner_ring: 'mat_steel_part_13', bearing_2_inner_ring: 'mat_steel_part_13', bearing_3_inner_ring: SHAFT, ...Object.fromEntries(FASTENERS.map((name) => [name, SHAFT])) };
-  // (steering-goals-20261227: the turn that ended the opening is the free-play beat's)
-  for (const id of ['freeplay', 'hardware', 'validation', 'ripple']) {
+  for (const id of ['validation', 'ripple']) {
     const beat = of(id), t = [...Array(400).keys()].map((k) => beat.start + k * beat.duration / 400).find((time) => time > beat.start + playedAt(beat, 1.3) && Math.abs(wheelAt(timeline, time)) > 40);
     assert.ok(t, id);
     const place = placer(t), shown = shownAt(t);
     for (const name of ADDED) {
-      if (id === 'ripple' && name.startsWith('bearing_3')) { assert.equal(shown.get(name), 0); continue; } // (it left with its cage in the bends beat)
+      if (id === 'ripple' && !/^bearing_[12]/.test(name)) { assert.equal(shown.get(name), 0); continue; } // (the lower cage and the rack's screws come back once the wheel is at rest)
       assert.equal(shown.get(name), 1);
       if (turning[name]) { assert.deepEqual(place(name), place(turning[name]), `${id}: ${name}`); assert.ok(Math.abs(place(name).quaternion[3]) < 0.95, `${id}: ${name} has turned`); }
       else assert.ok(seated(place(name), name), `${id}: ${name} stands still`);
     }
     // (their offsets are along the axes at rest, so nothing may be on its way in or out across the shaft while the wheel is turned)
     for (let time = beat.start; time < beat.end; time += 1 / 60) if (Math.abs(wheelAt(timeline, time)) > 0) for (const name of FASTENERS) {
+      if (!(shownAt(time).get(name) > 0)) continue;
       const off = (explodeOffset(explodeAt(timeline, time), name, null) || [0, 0, 0]).map((v) => v / MM), slid = dot(off, DOWN);
       assert.ok(Math.hypot(...off.map((v, c) => v - slid * DOWN[c])) < 0.02, `${id} ${(time - beat.start).toFixed(2)} s: ${name}`);
     }
@@ -144,7 +142,7 @@ test('Turned: the inner rings, screws and nuts go round with their shafts; the o
 test('The screws are the last step after the pinion: in only once it is home in the shaft, out before it leaves, each screw home before its nut', () => {
   const entered = {};
   // (all of each beat; while the wheel is turned they sit in their shafts, and the test above has them turning with them)
-  for (const id of ['result', 'freeplay', 'bends', 'ripple', 'fea', 'hardware', 'made-lathe-shaft', 'validation']) {
+  for (const id of ['result', 'freeplay', 'fixes', 'fatigue', 'ripple', 'made-lathe-shaft', 'validation']) {
     const beat = of(id);
     for (let t = beat.start; t < beat.end; t += 1 / 240) {
       if (Math.abs(wheelAt(timeline, t)) > 0) continue;
@@ -159,9 +157,9 @@ test('The screws are the last step after the pinion: in only once it is home in 
       }
     }
   }
-  // In the two beats that build it up: the shaft and the pinion are home, then the screws go in, and they are home while the view is still near.
+  // In the beat that builds it up: the shaft and the pinion are home, then the screws go in, and they are home while the view is still near.
   const home = (id, name) => { const beat = of(id); let t = beat.pose[0][0] - 0.01; while (t > beat.start && apart(placer(t)(name), placer(t)(SHAFT)) < 0.05 && Math.hypot(...placer(t)(SHAFT).position) < 0.05) t -= 1 / 240; return t - beat.start; };
-  for (const id of ['hardware', 'validation']) for (const end of ['upper', 'lower']) assert.ok(entered[`${id} ${end}`] > home(id, PINION) + 0.1, `${id}: the ${end} screw goes in at ${entered[`${id} ${end}`]} s, the pinion is home at ${home(id, PINION)} s`);
+  for (const id of ['validation']) for (const end of ['upper', 'lower']) assert.ok(entered[`${id} ${end}`] > home(id, PINION) + 0.1, `${id}: the ${end} screw goes in at ${entered[`${id} ${end}`]} s, the pinion is home at ${home(id, PINION)} s`);
   // In the lathe beat the rack goes off the shaft at once: both screws have been out of it since before that beat began.
   const lathe = of('made-lathe-shaft').start, still = placer(lathe), going = placer(lathe + 0.1);
   assert.ok(apart(still(PINION), still(SHAFT)) < 0.01 && apart(going(PINION), going(SHAFT)) > 5);

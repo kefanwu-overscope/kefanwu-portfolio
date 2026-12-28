@@ -2,7 +2,8 @@
 
 The model of the whole product for the project's tour: a jacket, a backpack with its straps, two flexible hoses with clamps, a heater and a
 battery, round the cooling module that was there already (`tools/jacket-model-20261223/`, its parts, places and materials unchanged). The page
-loads it from `assets/model-tour/jacket-whole-20270113/`; the card, the classic page and the studio keep the cooling module alone.
+loads it from `assets/model-tour/jacket-whole-20270113/`; the homepage card shows it too (`tools/home-models-20261224/projects/jacket/`,
+label `jacket-card-20270115`), the classic page keeps the cooling module alone.
 
 Units: millimetres in the module's CAD axes (X right, Y up, Z out of the board, away from the wearer).
 

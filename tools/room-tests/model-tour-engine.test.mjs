@@ -77,13 +77,13 @@ test('A slow move goes one way, lands on the beat\'s own view, and keeps the fra
 test('A path\'s and a drift\'s keys join the beat\'s own; the travels in and out are as they were', () => {
   const plain = buildTimeline(PLAIN), timeline = changed({
     'made-weld-mount': (beat) => { const { before, path, drift, ...camera } = beat.camera; return { camera: { ...camera, path: [{ t: 1.4, margin: 1.1 }, { t: 2.4, aim: 'pool', span: 0.1, follow: [1.5, 3.3] }, { t: 4, hold: 0.4 }, { t: 5.2 }], drift: { push: 0.05, from: 5.2, to: 8 } } }; },
-    hardware: (beat) => ({ camera: { ...beat.camera, drift: { push: 0.08, arc: 5 } } }) });
+    fea: (beat) => ({ field: null, overlays: [], camera: { ...beat.camera, drift: { push: 0.08, arc: 5 } } }) });
   const index = timeline.beats.findIndex((beat) => beat.id === 'made-weld-mount'), beat = timeline.beats[index], track = timeline.cameraTracks[timeline.keyOf[index]];
   assert.equal(track.keys.length, 4); assert.deepEqual(track.keys.map(({ t }) => +(t - beat.start).toFixed(6)), [1.4, 2.4, 4, 5.2]); assert(track.keys[2].stop && track.keys[2].leave - track.keys[2].t > 0.39);
   const extra = timeline.extraKeys.filter((entry) => track.keys.some(({ key }) => key === entry.key)); assert.equal(extra.length, 4, 'fitted like any other key');
   assert.deepEqual(extra[1].camera.at, [2.4], 'an aim is taken at its own time'); assert.deepEqual(extra[0].camera.fit, beat.camera.fit, 'a key keeps what it does not say');
   assert(!extra.some(({ camera }) => camera.path || camera.drift || camera.before));
-  const hold = timeline.beats.find((item) => item.id === 'hardware'), drift = timeline.cameraTracks[timeline.keyOf[timeline.beats.indexOf(hold)]].drifts[0];
+  const hold = timeline.beats.find((item) => item.id === 'fea'), drift = timeline.cameraTracks[timeline.keyOf[timeline.beats.indexOf(hold)]].drifts[0];
   assert(drift.t0 < hold.travel[1] && drift.t0 > hold.travel[0] && drift.t1 === hold.caption[1], 'a drift starts under the travel in and lands as the words go');
   for (const t of [0, 5.5, 30, hold.travel[0] + 0.3]) { const { from, to, u } = cameraAt(timeline, t), was = cameraAt(plain, t); assert.deepEqual([from, to, u], [was.from, was.to, was.u], `the travel at ${t}`); }
   const mount = (camera) => () => changed({ 'made-weld-mount': (item) => ({ camera: { ...item.camera, ...camera } }) });
@@ -101,15 +101,15 @@ test('A followed point reaches the camera smoothed, and is read the same whateve
 });
 
 test('The light is the page\'s own (null) until a key moves it, at the tour\'s ends, and over a coloured field', () => {
-  const timeline = changed({ hardware: () => ({ light: { softbox: [[1, 0], [2, 1], [5, 1], [6, 0]], turn: [[1, -60], [6, 60]], key: [[1, 1], [2, 0.5], [6, 1]] } }) }, {});
-  const beat = timeline.beats.find((item) => item.id === 'hardware'), at = (t) => lightAt(timeline, beat.start + t);
+  const timeline = changed({ fea: () => ({ field: null, light: { softbox: [[1, 0], [2, 1], [5, 1], [6, 0]], turn: [[1, -60], [6, 60]], key: [[1, 1], [2, 0.5], [6, 1]] } }) }, {});
+  const beat = timeline.beats.find((item) => item.id === 'fea'), at = (t) => lightAt(timeline, beat.start + t);
   for (const t of [0, 0.5, 1, 6, 7]) if (at(t)) assert.fail(`the page's own at ${t}`);
   assert.equal(lightAt(timeline, 0), null); assert.equal(lightAt(timeline, timeline.duration), null);
   assert.deepEqual([at(3).softbox, at(2).key, at(3).fill], [1, 0.5, 1]); near(at(3.5).turn, 0, 1e-9, 'half way round'); assert.deepEqual(Object.keys(at(3)), Object.keys(LIGHT_BASE));
   assert.deepEqual(tourConflicts(timeline), []);
   const over = changed({ fea: () => ({ light: { room: [[0, 0.5]] } }) }), fea = over.beats.find((item) => item.id === 'fea');
   assert.equal(lightAt(over, fea.holdTime), null, 'whatever its keys say'); assert(tourConflicts(over).some((line) => /fea.*coloured field/.test(line)) && tourConflicts(over).some((line) => /start or end/.test(line)));
-  assert.throws(() => changed({ hardware: () => ({ light: { rim: [[0, 1]] } }) }), /no light called rim/);
+  assert.throws(() => changed({ fea: () => ({ light: { rim: [[0, 1]] } }) }), /no light called rim/);
 });
 
 test('A camera that moves while a legend is read is reported', () => {

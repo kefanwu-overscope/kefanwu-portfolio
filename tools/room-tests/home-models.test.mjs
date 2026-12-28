@@ -62,8 +62,10 @@ test('The pages show the new sets', { skip: joined ? false : 'join.cjs has not b
     const [tag, steps, date] = arrival.row;
     assert.ok(read('project-motion-arrival.js').includes(`${key}: ['${tag}', ${steps}, '${date}']`), `${key}: arrival`);
     for (let i = 0; i < steps; i++) for (const width of [900, 1800]) assert.ok(existsSync(new URL(`assets/detail-drawing-${date}/${key}.${tag}/${i}-${width}.webp`, root)));
-    assert.deepEqual(room[key], exhibit.entry); assert.ok(catalog.includes(`"url": "${exhibit.entry.url}",\n    "bytes": ${exhibit.entry.bytes},`), `${key}: exhibit`);
-    for (const name of [cover.srcset[0].url, frames.entry.poster, frames.entry.chunks[0].url, `${folder}${key}.webp`, `assets/detail-drawing-${date}/${key}.${tag}/0-900.webp`, exhibit.entry.url]) covered(name.split('?')[0]);
+    // (a project the room stays as it is for says why)
+    if (!exhibit) assert.ok(json(`${home}projects/${key}/project.json`).exhibit.keep, `${key}: no exhibit, and no reason`);
+    else { assert.deepEqual(room[key], exhibit.entry); assert.ok(catalog.includes(`"url": "${exhibit.entry.url}",\n    "bytes": ${exhibit.entry.bytes},`), `${key}: exhibit`); }
+    for (const name of [cover.srcset[0].url, frames.entry.poster, frames.entry.chunks[0].url, `${folder}${key}.webp`, `assets/detail-drawing-${date}/${key}.${tag}/0-900.webp`, ...(exhibit ? [exhibit.entry.url] : [])]) covered(name.split('?')[0]);
   }
   const totals = Object.values(manifest.projects), { chunkTransport: sum } = manifest;
   assert.deepEqual([sum.frameCount, sum.chunkCount, sum.bytes], [totals.reduce((a, p) => a + p.frames.length, 0), totals.reduce((a, p) => a + p.chunks.length, 0), totals.reduce((a, p) => a + p.chunkBytes, 0)]);

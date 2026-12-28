@@ -96,7 +96,7 @@ export function makingBeats({ at, mm, upright = false, view, light, channels, JO
   const GROUND = {
     id: 'grinding', eyebrow: 'Grinding',
     title: text('Grinding', `${MAKING}[1].label`),
-    line: text('After waterjet cutting, the rotor is surface-ground.', `${MAKING}[1].value`),
+    line: text('The rotor is surface-ground, specified at 0.187\u00a0±0.002 in thick, faces parallel within 0.001 in.', `${MAKING}[1].value`),
     leader: null, duration: DONE, travel: [0, 0.001], caption: [1.9, DONE - 1.4], hold: 6.2,
     // (the disc is laid on the magnetic chuck as the machine comes in round it, whole and on its floor; then to the wheel, the chuck and the disc from the
     // front. The view goes a small part of the way with the table, so that it is the table that is seen to run, under a wheel that stays: rig.points.grind;

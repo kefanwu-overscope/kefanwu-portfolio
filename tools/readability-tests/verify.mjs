@@ -42,7 +42,35 @@ assert(/^owner approval/.test(steeringEdits.status), 'The steering edits cite th
 // AURA's tested payload, the owner's decision of 2026-12-27 (aura-20270113), the newest: put back first of all.
 const payloadEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270113-aura.json'));
 assert(/^owner approval/.test(payloadEdits.status), 'The AURA edits cite the owner approval');
-const published = data(sources);
+// Steering and jA/Cket in the order of their tours, and what took the steering's free play out (owner's "按这个改", 2026-12-27; order-20270115), the newest: undone
+// before all others. Where a page shows its chapters in another order than the archive's, they are compared by the archive's (the order itself is checked here).
+const orderEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270115-order.json'));
+assert(/^owner approval/.test(orderEdits.status), 'The order edits cite the owner approval');
+const archiveOrder = (site) => {
+  for (const [key, order] of Object.entries(orderEdits.order)) {
+    const { chapters } = site.caseStudyData[key], archive = original.caseStudyData[key].chapters.map(({ id }) => id);
+    assert.deepEqual(chapters.map(({ id }) => id), order, `${key}: the page's own order of chapters`); assert.deepEqual([...order].sort(), [...archive].sort(), `${key}: the same chapters`);
+    site.caseStudyData[key].chapters = archive.map((id) => chapters.find((chapter) => chapter.id === id));
+  }
+  return site;
+};
+const published = archiveOrder(data(sources));
+for (const { path, from, value, add } of [...orderEdits.edits, ...orderEdits.reading, ...orderEdits.titles, ...orderEdits.labels]) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
+  assert(['steering', 'jacket'].includes(path[1]) && !path.includes('detailParagraphs'), `Order edit stays with its page and out of the archives: ${path.join('.')}`);
+  assert.deepEqual(parent?.[at], value, `The approved wording is on the page: ${path.join('.')}`);
+  if (add) { assert(path.at(-2) === 'sections' && at === parent.length - 1, `Order addition is a new last section: ${path.join('.')}`); parent.pop(); continue; }
+  parent[at] = plain(from);
+}
+// Tolerances on three pages (tolerances-20270115, the owner's facts and approval of 2026-12-27), newer than the edits below: put back before them.
+const toleranceEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270115-tolerances.json'));
+assert(/^owner approval/.test(toleranceEdits.status), 'The tolerance edits cite the owner approval');
+for (const { path, from, value } of [...toleranceEdits.edits, ...toleranceEdits.reading]) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
+  assert(['brakeSim', 'scanner', 'pool'].includes(path[1]) && !path.includes('detailParagraphs'), `Tolerance edit stays with its pages and out of the archives: ${path.join('.')}`);
+  assert.deepEqual(parent?.[at], value, `The approved wording is on the page: ${path.join('.')}`);
+  parent[at] = plain(from);
+}
 for (const { path, from, value } of [...payloadEdits.edits, ...payloadEdits.reading, ...payloadEdits.archive]) {
   const parent = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
   assert(path[1] === 'aura' && path.includes('detailParagraphs') === payloadEdits.archive.some((edit) => edit.path === path), `AURA edit stays with its page: ${path.join('.')}`);
@@ -409,7 +437,7 @@ for (const { path, from, value } of design.reading) {
 }
 const expandedChapters = new Set([...refreshEdits.expandedChapters, ...lineEdits.expandedChapters, ...guitarEdits.expandedChapters]); // (the line follower's two, 2026-12-25: what its tour quotes; the same cap)
 assert(Number.isInteger(refreshEdits.readingCap) && refreshEdits.readingCap <= 800, 'Expanded reading copy keeps a cap');
-const current = data(sources);
+const current = archiveOrder(data(sources));
 const ftcPlay = JSON.parse(await read('tools/readability-tests/approved-edits-20270102-ftc.json'));
 for (const { path, from, value } of ftcPlay.edits) {
   assert.deepEqual(path.reduce((obj,k)=>obj[k],published.caseStudyData.ftc),value);
@@ -688,6 +716,24 @@ for (const { path, from, value } of payloadEdits.archive) {
   assert.equal(value, from.replace('carried 300 lb', 'carried a race car and its driver, about 400 lb together,')); const { paragraphs } = original.caseStudyData.aura.chapters[path[3]];
   assert.equal(paragraphs[path[5]], from); paragraphs[path[5]] = value;
 }
+// (the order edits last: a chapter's reading copy and title where an earlier approval holds them, the rest in place)
+for (const { path, from, value } of [...orderEdits.reading, ...orderEdits.titles]) {
+  const entry = [...copyEdits.reading, ...copyEdits.titles].find((edit) => edit.path.join('.') === path.join('.'));
+  if (entry) { assert.deepEqual(entry.value, from, path.join('.')); entry.value = value; } else copyEdits[path.at(-1) === 'title' ? 'titles' : 'reading'].push({ path, from, value });
+}
+for (const { path, from, value, add } of [...orderEdits.edits, ...orderEdits.labels]) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
+  if (add) { assert.equal(path.at(-1), parent.length); parent.push(plain(value)); continue; }
+  assert.deepEqual(parent[path.at(-1)], from, `Order edit replaces the exact published value: ${path.join('.')}`);
+  parent[path.at(-1)] = value;
+}
+
+for (const { path, from, value } of toleranceEdits.reading) { const entry = copyEdits.reading.find((edit) => edit.path.join('.') === path.join('.')); assert.deepEqual(entry.value, from); entry.value = value; }
+for (const { path, from, value } of toleranceEdits.edits) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
+  assert.deepEqual(parent[path.at(-1)], from, `Tolerance edit replaces the exact published value: ${path.join('.')}`);
+  parent[path.at(-1)] = plain(value);
+}
 
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
   assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
@@ -743,6 +789,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     name.startsWith('assets/model-tour/steering-machines-20261221/') ||
     // 2026-12-27 steering tour, the Mk.7 steering and its lower joint in the free-play and screws beats (new dated folder).
     name.startsWith('assets/model-tour/steering-mk7-20270110/') ||
+    // 2026-12-28 steering tour, the upper cage's welding jig (new dated folder).
+    name.startsWith('assets/model-tour/steering-jig-20270115/') ||
     // 2026-12-22 steering tour, the making shown closer: the close mill with its shade worked out again (new dated folder).
     name.startsWith('assets/model-tour/steering-process-20261222/') ||
     // 2026-12-24 the AURA module's tour (new dated folders; tools/aura-20261223/README.md): the front swerve module, its cover and its line drawing.
@@ -852,7 +900,9 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // jacket-20270113 jA/Cket as a whole: the tour's model, and the page's cover and line drawing of it (tools/jacket-whole-20270113/README.md).
     ['assets/model-tour/jacket-whole-20270113/', 'assets/editorial/home-models-20270113/', 'assets/detail-drawing-home-20270113/'].some(prefix => name.startsWith(prefix)) ||
     // home-models-20270107: new models on the homepage and in the studio.
-    ['assets/editorial/home-models-20270107/', 'assets/exploded/home-models-20270107/', 'assets/editorial/lines-20270107/', 'assets/detail-drawing-home-20270107/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270107.json', 'models/room-current/brakeSim.53bc59225fa81851.glb.gz'].includes(name);
+    ['assets/editorial/home-models-20270107/', 'assets/exploded/home-models-20270107/', 'assets/editorial/lines-20270107/', 'assets/detail-drawing-home-20270107/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270107.json', 'models/room-current/brakeSim.53bc59225fa81851.glb.gz'].includes(name) ||
+    // home-models-20270115: jA/Cket's homepage card with the whole product.
+    ['assets/exploded/home-models-20270115/', 'assets/editorial/lines-20270115/'].some(prefix => name.startsWith(prefix)) || name === 'assets/exploded/manifest-white-20270115.json';
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 

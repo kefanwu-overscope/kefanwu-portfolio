@@ -34,17 +34,20 @@ const CUTS = ['made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage'];
 // 12.6, 11 and 11.4); the Design beats and the finale give the time back (Design 50.2 s, was 52.6), the tour 115.9 s.
 // steering-process-20261222: the machining beats staged again, each with a look at its machine at the start: 13.5, 12.55 and 14.1 s, the tour 118.3 s.
 // steering-goals-20261227: two more Design beats, the free play and the sheared screws (58.2 s, was 50.2), the tour 126.3 s.
-test('Design is nine beats (goal, requirements, phasing and build removed); Fabrication starts at 87.84 s and ends on the validation', () => {
-  assert.deepEqual(timeline.beats.map((item) => item.id), ['result', 'freeplay', 'bends', 'ripple', 'fea', 'stress', 'shear', 'fatigue', 'hardware',
-    'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
-  for (const id of ['goal', 'requirements', 'phasing', 'build']) assert(!timeline.beats.some((item) => item.id === id), `${id} removed`);
-  assert.deepEqual(timeline.chapters.map((chapter) => [chapter.label, chapter.first, chapter.count]), [['Design', 0, 9], ['Fabrication', 9, 6]]);
-  assert.equal(+timeline.beats[9].start.toFixed(6), 87.8385);
+// clear-order-20261228 (the owner approved the order): the problem and its two goals, what answered them, the proof, the third goal; the rack beat gone,
+// the screws' and the shaft's FEA beats joined, the three fixes new: eight Design beats in 80.96 s, the tour 156.0 s.
+// steering-jig-20270115 (the owner: add the upper cage's welding jig): a beat of 9 s in Fabrication; the two proof beats and the rack mount's give 5.05 s: Design 76.81 s, the tour 160.0 s.
+test('Design is eight beats (goal, requirements, phasing, build, stress and hardware removed); Fabrication starts at 76.81 s and ends on the validation', () => {
+  assert.deepEqual(timeline.beats.map((item) => item.id), ['result', 'freeplay', 'shear', 'fixes', 'fatigue', 'fea', 'bends', 'ripple',
+    'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
+  for (const id of ['goal', 'requirements', 'phasing', 'build', 'stress', 'hardware']) assert(!timeline.beats.some((item) => item.id === id), `${id} removed`);
+  assert.deepEqual(timeline.chapters.map((chapter) => [chapter.label, chapter.first, chapter.count]), [['Design', 0, 8], ['Fabrication', 8, 7]]);
+  assert.equal(+timeline.beats[8].start.toFixed(6), 76.806);
   // (the opening and the finale are longer; the rack mounts' beat gives its way home to the finale: 8.1 s of its 10; the
   // shaft beats end with their words, the hardware beat first puts the assembly together round the shaft.
   // steering-process-20261222: the three machining beats restaged round the cut, each with a look at its machine first: 0.6, 0.3 and 1.1 s longer; the
   // two weld beats show their pieces apart, pushed together and joined: 8.8 and 9.5 s, were 10.2 and 8.1, together as long as they were)
-  assert.deepEqual(timeline.beats.map((item) => +item.duration.toFixed(6)), [10.85, 12.55, 7.59, 8.316, 5.9325, 11.25, 11.35, 12.7, 7.3, 13.5, 12.55, 14.1, 8.8, 9.5, 13.8]);
+  assert.deepEqual(timeline.beats.map((item) => +item.duration.toFixed(6)), [10.85, 9.1, 7.7, 14.5, 8.8, 9.05, 7.59, 9.216, 13.5, 12.55, 14.1, 9, 8.8, 8.6, 16.6]);
 });
 
 // (machining-20261216, the owner's third message: the long bar's far end supported) The lathe channel's operation k

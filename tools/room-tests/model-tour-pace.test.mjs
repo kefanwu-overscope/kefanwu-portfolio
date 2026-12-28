@@ -14,29 +14,29 @@ const near = (a, b, tolerance, label) => assert(Math.abs(a - b) <= tolerance, `$
 const longest = (beat, on) => { let best = 0, from = null; for (let t = beat.start; t <= beat.end; t += 0.01) { if (on(t)) { from ??= t; best = Math.max(best, t - from); } else from = null; } return best; };
 const moves = cameraMoves(timeline), still = (t) => !moves.some(([a, b]) => t > a + 1e-6 && t < b - 1e-6);
 
-test('Every beat of the steering tour gives its words 1 s and a third of a second a word, all of them in full; Design in at most 88 s', () => {
+test('Every beat of the steering tour gives its words 1 s and a third of a second a word, all of them in full; Design in at most 82 s', () => {
   for (const beat of timeline.beats) assert(fullyShown(beat, fades) >= readingTime(beat) - 1e-9, `${beat.id}: ${fullyShown(beat, fades).toFixed(2)} s for ${wordCount(beat)} words, needs ${readingTime(beat).toFixed(2)}`);
   // (fullyShown is what the engine draws)
-  const stress = of('stress'), whole = longest(stress, (t) => { const c = captionAt(timeline, t); return c.index === stress.index && c.parts.slice(0, stress.evidence ? 3 : 2).every((part) => part.opacity >= 0.999); });
-  near(whole, fullyShown(stress, fades), 0.12, 'the stress words, as drawn');
-  assert(timeline.beats[9].start <= 88, `Design ${timeline.beats[9].start.toFixed(2)} s`);
+  const ripple = of('ripple'), whole = longest(ripple, (t) => { const c = captionAt(timeline, t); return c.index === ripple.index && c.parts.slice(0, ripple.evidence ? 3 : 2).every((part) => part.opacity >= 0.999); });
+  near(whole, fullyShown(ripple, fades), 0.12, 'the ripple words, as drawn');
+  assert(timeline.beats[8].start <= 82, `Design ${timeline.beats[8].start.toFixed(2)} s`);
   assert.deepEqual(tourConflicts(timeline), []);
 });
 
-test('The free play: each of the four values stands whole for 2 s with the view still; the sheared and the seated screws for 2.5 s', () => {
-  const freeplay = of('freeplay');
-  for (const words of ['Mk.7 new, 5°', 'Mk.7 after approximately 40 km, 10°', 'Goal, 2°', 'Measured, about 1°']) {
-    const mark = freeplay.overlays.find((overlay) => overlay.label?.text === words), stood = longest(freeplay, (t) => overlayDraw(mark, t, freeplay) >= 0.999 && still(t));
+test('The free play: each of the four values stands whole for 2 s with the view still; the sheared screws, and the seated ones under their field, for 2.5 s', () => {
+  // (clear-order-20261228: what was measured is the finale's; the screws on their flats the fatigue beat's)
+  for (const [id, words] of [['freeplay', 'Mk.7 new, 5°'], ['freeplay', 'Mk.7 after approximately 40 km, 10°'], ['freeplay', 'Goal, 2°'], ['validation', 'Measured, about 1°']]) {
+    const beat = of(id), mark = beat.overlays.find((overlay) => overlay.label?.text === words), stood = longest(beat, (t) => overlayDraw(mark, t, beat) >= 0.999 && still(t));
     assert(stood >= 1.99, `${words}: ${stood.toFixed(2)} s`);
   }
-  const shear = of('shear'), at = (name, t) => channelAt(timeline, t, name);
-  const sheared = longest(shear, (t) => at('mk7Slip', t) >= 0.999 && at('mk7Joint', t) >= 0.999 && at('mk7Clear', t) >= 0.999 && still(t)), seated = longest(shear, (t) => t > shear.start + 6 && at('fatigue', t) >= 0.999 && still(t));
+  const shear = of('shear'), fatigue = of('fatigue'), at = (name, t) => channelAt(timeline, t, name);
+  const sheared = longest(shear, (t) => at('mk7Slip', t) >= 0.999 && at('mk7Joint', t) >= 0.999 && at('mk7Clear', t) >= 0.999 && still(t)), seated = longest(fatigue, (t) => at('fatigue', t) >= 0.999 && fieldAt(timeline, t, { key: 'screwField' }).sweep >= 0.999 && still(t));
   assert(sheared >= 2.49, `sheared: ${sheared.toFixed(2)} s`); assert(seated >= 2.49, `seated: ${seated.toFixed(2)} s`);
 });
 
-test('Where the stress and the fatigue beats are slower than 1.6 their picture is finished: no part, field, mark or view moves', () => {
-  for (const id of ['stress', 'fatigue']) {
-    const beat = of(id);
+test('Where a Design beat but the opening is slower than 1.6 its picture is finished: no part, field, mark or view moves', () => {
+  for (const { id } of timeline.beats.slice(1, 8)) {
+    const beat = of(id); if (!Array.isArray(beat.paced)) continue; // (the beats of clear-order-20261228 are written in the seconds they play)
     beat.paced.slice(1).forEach(([b, played], k) => {
       const [a, before] = beat.paced[k];
       if ((played - before) / (b - a) <= 1.6) return;

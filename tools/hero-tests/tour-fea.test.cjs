@@ -117,14 +117,14 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
     return { ctx, page, errors };
   };
   try {
-    await t.test("steering: the shaft is all field at both FEA holds, nothing but the housings in front of it; the parts come back after", async () => {
+    await t.test("steering: the shaft is all field at both FEA holds, nothing but the housings in front of it; the parts come back after (clear-order-20261228: the two are one beat's, displacement at 4 s, stress at its hold)", async () => {
       for (const [options, size, dpr, page3d] of [[WIDE, 2000, 1, false], [DESKTOP, 1440, 1, true], [PHONE, 390, 3, false]]) {
         const { ctx, page, errors } = await open(options, `${page3d ? "project-3d" : "case-study"}.html?project=steering`);
         await until(page, () => window.__caseTourRender.fieldState().loaded, 30000);
-        await seekTime(page, "fea", 1.52); // the camera has landed, the sweep has not started
+        await seekTime(page, "fea", 1.22); // the camera has landed, the sweep has not started
         const pre = await bare(page);
-        for (const id of ["fea", "stress"]) {
-          await seekBeat(page, id);
+        for (const id of ["displacement", "stress"]) {
+          if (id === "stress") await seekBeat(page, "fea"); else await seekTime(page, "fea", 4);
           const f = await page.evaluate(() => window.__caseTourRender.fieldState());
           assert.ok(f.visible && f.sweep === 1 && f.mix === 1 && f.lift > 0 && f.skinsVisible === 1, `${size} ${id}: ${JSON.stringify(f)}`);
           // Every vertex of the shaft takes a node of its own surface: within the FE mesh's node spacing (elements up
@@ -138,10 +138,8 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
           const counts = await notField(page, await bare(page), pre, coverage, dpr);
           assert.ok(counts.pixels > 2000 && counts.bad <= Math.max(40, counts.pixels * 0.002), `${size} ${id}: ${counts.bad} of ${counts.pixels} device pixels inside the shaft are not field colours`);
         }
-        // By the hardware beat every part is back, with its own material, and the field is gone (2026-12-15: they stay off
-        // from the stress beat through the fatigue beat and come back at its end; machining-20261216: the build beat that
-        // followed the fatigue beat was removed, so the next beat is the hardware).
-        await seekBeat(page, "hardware");
+        // By the end of the ripple beat every part is back, with its own material, and the field is gone (clear-order-20261228).
+        await seekTime(page, "ripple", 9.2);
         const after = await page.evaluate(() => window.__caseTourRender.fieldState());
         assert.ok(!after.visible && after.cleared.length === 0, `${size}: ${JSON.stringify(after.cleared)}`);
         for (const name of ["mat_steel_part_14", "mat_printed_part_2", "mat_steel_part_8"]) assert.equal(await page.evaluate((n) => window.__caseTourRender.partVisible(n), name), true, `${size}: ${name} is back`);
@@ -153,9 +151,9 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
     await t.test("steering: a hold is the same picture however it is reached (seek-exact), and the parts' slide and fade are a function of the tour time", async () => {
       const { ctx, page, errors } = await open(DESKTOP, "case-study.html?project=steering");
       await until(page, () => window.__caseTourRender.fieldState().loaded, 30000);
-      await seekBeat(page, "stress");
+      await seekBeat(page, "fea");
       const direct = await bare(page);
-      await seekBeat(page, "hardware"); await seekBeat(page, "fea"); await seekTime(page, "fea", 0.9); await seekBeat(page, "stress");
+      await seekBeat(page, "ripple"); await seekTime(page, "fea", 4); await seekTime(page, "fea", 0.9); await seekBeat(page, "fea");
       const around = await bare(page);
       // The same picture: at most a few pixels one level apart (the GPU's own noise; the candidate before fix2 showed 6 such pixels on the same path).
       const diff = await page.evaluate(async ([a, b]) => {
@@ -170,56 +168,46 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
       // changes up to 18 pixels by up to 7 levels)
       assert.ok((diff.changed <= 60 && diff.max <= 2) || (diff.changed <= 20 && diff.max <= 8), `the stress hold, reached directly and the long way round (${JSON.stringify(diff)})`);
       // (wow-20261221: the other parts slide off the stage whole, and are hidden once they are out there)
-      // (the rack and the bearing went in the bends beat and are hidden; what stood above the shaft is on its way off, whole)
-      await seekTime(page, "fea", 0.3);
+      // (clear-order-20261228: the column goes in the screws' beat, the lower cage is off since the beat before)
+      await seekTime(page, "fatigue", 0.3);
       const sliding = await page.evaluate(() => window.__caseTourRender.fieldState().cleared);
       const item = (name) => sliding.find((entry) => entry.part === name); // (only parts not whole are listed)
       for (const name of ["mat_steel_part_8", "mat_steel_part_12", "mat_steel_part_13", "mat_printed_part_10"]) {
         assert.ok(!item(name) && await page.evaluate((n) => window.__caseTourRender.partVisible(n), name), `${name} on the way off, whole: ${JSON.stringify(item(name))}`);
       }
-      assert.ok(["mat_steel_part_19", "mat_printed_part_2"].every((name) => item(name)?.hidden), "the rack is off already");
-      // (2026-12-15, the fatigue beat: the field fades at the stress beat's end (5.1 to 5.35 s) but the parts stay off through
-      // the fatigue beat; at its end the shaft comes back from its 0.3 ghost, 6.55 to 7.05 s, and the hardware beat slides the rest on; as played since reading-pace-20261227: 10.8 to 11.2 and 12 to 12.5 s.)
-      await seekTime(page, "stress", 10.98);
-      const fadingField = await page.evaluate(() => window.__caseTourRender.fieldState());
-      assert.ok(fadingField.mix > 0 && fadingField.mix < 1 && fadingField.cleared.length >= 18 && fadingField.cleared.every((item) => item.hidden), "the field fades; the parts stay off");
-      await seekTime(page, "fatigue", 12.25);
+      assert.ok(item("mat_steel_part_21")?.hidden, "what this beat does not show is off already");
+      await seekTime(page, "fatigue", 8.3);
       const back = await page.evaluate(() => window.__caseTourRender.fieldState());
       const shaft = back.cleared.find((item) => item.part === "mat_steel_part_11"), rest = back.cleared.filter((item) => item !== shaft);
       assert.ok(shaft && !shaft.hidden && shaft.opacity > 0.3 && shaft.opacity < 1 && rest.length >= 18 && rest.every((item) => item.hidden), `the shaft turns whole again at the fatigue beat's end: ${JSON.stringify(back.cleared.slice(0, 3))}`);
+      await seekTime(page, "fea", 8.73);
+      const fadingField = await page.evaluate(() => window.__caseTourRender.fieldState());
+      assert.ok(fadingField.mix > 0 && fadingField.mix < 1 && fadingField.cleared.length >= 18 && fadingField.cleared.every((item) => item.hidden), "the field fades; the parts stay off");
       assert.deepEqual(errors, []);
       await ctx.close();
     });
 
-    // 2026-12-22: the leader ran left across the legend on phones up to about 670 px high (their stage is short, so the
-    // shaft's loaded end is level with the legend's bar); 390x844 was clear.
-    await t.test("steering, upright phones: the FEA leaders stand at least 8 px clear of the legend, the torque, the fixture and their labels, and end on the shaft", async () => {
-      const close = []; // every size and beat, so that a failure names them all
+    // 2026-12-22: the leader ran left across the legend on phones up to about 670 px high. clear-order-20261228: the one FEA beat has no leader; what is
+    // left on the stage must not cross.
+    await t.test("steering, upright phones: the FEA beat's legend, torque and fixture are shown, inside the stage and clear of one another; no leader", async () => {
       for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 664], [390, 844]]) {
         const { ctx, page, errors } = await open({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, "case-study.html?project=steering");
         await until(page, () => window.__caseTourRender.fieldState().loaded, 30000);
-        for (const [id, legend] of [["fea", ["Displacement (mm)", "0", "0.0842"]], ["stress", ["Von Mises stress (MPa)", "0", "272"]]]) {
-          await seekBeat(page, id);
+        for (const [at, legend] of [[4, ["Displacement (mm)", "0", "0.0842"]], [7.4, ["Von Mises stress (MPa)", "0", "272"]]]) {
+          await seekTime(page, "fea", at);
           const seen = await page.evaluate(() => {
-            const overlay = document.querySelector(".tour-overlay"), shown = (n) => Number(getComputedStyle(n).opacity) > 0.5;
-            const along = (n) => { const m = n.getScreenCTM(), length = n.getTotalLength(), points = []; for (let s = 0; s <= length; s += 1) { const p = n.getPointAtLength(s).matrixTransform(m); points.push([p.x, p.y]); } return points; };
-            const group = overlay.querySelector(".tour-leader"), line = getComputedStyle(group).visibility === "visible" ? along(overlay.querySelector(".tour-leader-line")) : [];
-            const gap = (left, top, right, bottom) => Math.min(...line.map(([x, y]) => Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom))));
-            const items = [...overlay.querySelectorAll("text, .tour-legend-bar")].filter((n) => shown(n) && (n.textContent.trim() || n.matches(".tour-legend-bar") && n.getAttribute("width"))).map((n) => { const b = n.getBoundingClientRect(); return [n.textContent.trim() || "bar", gap(b.left, b.top, b.right, b.bottom)]; });
-            const drawn = [...overlay.querySelectorAll(".tour-drafting path")].filter((n) => n.getAttribute("d") && shown(n)).map((n, k) => [`drafting ${k}`, Math.min(...along(n).map(([x, y]) => gap(x, y, x, y)))]);
-            return { points: line.length, gaps: [...items, ...drawn], drafting: drawn.length, hit: window.__caseTourRender.leaderHit() };
+            const stage = document.querySelector(".tour-stage").getBoundingClientRect(), shown = (n) => Number(getComputedStyle(n).opacity) > 0.5;
+            const items = [...document.querySelectorAll(".tour-overlay text, .tour-overlay .tour-legend-bar")].filter((n) => shown(n) && (n.textContent.trim() || n.matches(".tour-legend-bar") && n.getAttribute("width"))).map((n) => { const b = n.getBoundingClientRect(); return { name: n.textContent.trim() || "bar", box: [b.left, b.top, b.right, b.bottom], inside: b.left >= stage.left && b.right <= stage.right && b.top >= stage.top && b.bottom <= stage.bottom }; });
+            return { items, hit: window.__caseTourRender.leaderHit() };
           });
-          const at = `${width}x${height} ${id}`;
-          assert.ok(seen.points > 50, `${at}: the leader is drawn`);
-          assert.deepEqual([...legend, "bar", "100 N·m", "Fixed"].filter((text) => !seen.gaps.some(([name]) => name === text)), [], `${at}: legend, bar, torque and fixture shown (${JSON.stringify(seen.gaps)})`);
-          assert.ok(seen.drafting >= 3, `${at}: the torque's arc and head and the fixture are measured (${seen.drafting})`);
-          close.push(...seen.gaps.filter(([, px]) => px < 8).map(([name, px]) => `${at}: ${name} ${px.toFixed(1)} px`));
-          assert.equal(seen.hit?.hit, "mat_steel_part_11", `${at}: the leader ends on the shaft`);
+          const where = `${width}x${height} at ${at} s`;
+          assert.deepEqual([...legend, "bar", "100 N·m", "Fixed"].filter((text) => !seen.items.some(({ name, inside }) => name === text && inside)), [], `${where}: legend, bar, torque and fixture shown inside the stage (${JSON.stringify(seen.items)})`);
+          for (const [i, a] of seen.items.entries()) for (const b of seen.items.slice(i + 1)) assert.ok(a.box[2] <= b.box[0] + 1 || b.box[2] <= a.box[0] + 1 || a.box[3] <= b.box[1] + 1 || b.box[3] <= a.box[1] + 1, `${where}: "${a.name}" and "${b.name}" overlap`);
+          assert.equal(seen.hit, null, `${where}: no leader`);
         }
         assert.deepEqual(errors, []);
         await ctx.close();
       }
-      assert.deepEqual(close, [], "the leader stands at least 8 px clear");
     });
 
     await t.test("vineRobot: the reinforcement is all field at the Analysis hold (no part colour shows through)", async () => {
@@ -251,7 +239,7 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
             const route = { match: file, handler: async (r) => { if (mode === "404") return r.fulfill({ status: 404, body: "" }); await gate; return r.continue().catch(() => {}); } };
             const { ctx, page, errors } = await open(options, `case-study.html?project=${project}`, { route });
             if (mode === "404") await until(page, () => window.__caseTourRender.fieldState().failed, 30000);
-            await seekBeat(page, project === "steering" ? "stress" : "fea");
+            await seekBeat(page, "fea");
             const state = await page.evaluate(() => ({ field: window.__caseTourRender.fieldState(), texts: [...document.querySelectorAll(".tour-overlay text")].filter((n) => Number(getComputedStyle(n).opacity) > 0.05 && n.textContent.trim()).map((n) => n.textContent),
               drafting: [...document.querySelectorAll(".tour-overlay .tour-drafting path, .tour-overlay .tour-drafting rect")].filter((n) => (n.getAttribute("d") || n.tagName === "rect") && Number(getComputedStyle(n).opacity) > 0.05 && (n.tagName !== "rect" || n.getAttribute("width"))).length,
               caption: document.querySelector(".tour-title")?.textContent }));
@@ -260,14 +248,13 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
             assert.equal(state.drafting, 0, `${project} ${size} ${mode}: no arrows, bar or fixture without the field`);
             assert.ok(state.caption, `${project} ${size} ${mode}: the caption stays`);
             if (project === "steering" && mode === "404" && size === 1440) {
-              // Played (not sought) through the end of the fatigue beat (2026-12-15: where the parts the stress beat
-              // took off come back), the parts still fade back in: the frame changes every frame of the fade although
+              // Played (not sought) through the end of the fatigue beat (where the shaft turns whole again), the parts still fade back in: the frame changes every frame of the fade although
               // the shaft's field, the camera and the pose do not.
-              await page.evaluate(() => window.__caseTour.seekTime(window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 12));
+              await page.evaluate(() => window.__caseTour.seekTime(window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 8.05));
               await sleep(300);
               const before = await page.evaluate(() => window.__caseTourRender.getState().frames.renders);
               await page.evaluate(() => window.__caseTour.play());
-              await until(page, () => window.__caseTour?.getState().t > window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 12.5, 10000);
+              await until(page, () => window.__caseTour?.getState().t > window.__caseTour.timeline.beats.find((beat) => beat.id === "fatigue").start + 8.55, 10000);
               await page.evaluate(() => window.__caseTour.pause());
               const after = await page.evaluate(() => window.__caseTourRender.getState().frames.renders);
               assert.ok(after - before >= 8, `steering 1440 404: the fade back is drawn (${after - before} frames over 0.5 s)`);
@@ -325,7 +312,7 @@ test("model tours: FEA fields", { skip: chromium ? false : "Playwright is not av
     await t.test("reduced motion: the FEA holds are still and whole (field, no parts in front)", async () => {
       const { ctx, page, errors } = await open(DESKTOP, "case-study.html?project=steering", { reducedMotion: "reduce" });
       await until(page, () => window.__caseTourRender.fieldState().loaded, 30000);
-      await seekBeat(page, "stress");
+      await seekBeat(page, "fea");
       const f = await page.evaluate(() => window.__caseTourRender.fieldState());
       assert.ok(f.visible && f.stress === 1 && f.cleared.every((item) => item.hidden), JSON.stringify(f.cleared.slice(0, 2)));
       assert.equal((await page.evaluate(() => window.__caseTour.getState())).playing, false);

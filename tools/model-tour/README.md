@@ -55,6 +55,20 @@ lathes do go out by the top, at the right, as the view goes down to the machine,
   pairs that cross in clearly more places on the way than seated (the pinion in the shaft's end as the wheel turns, as before).
 - Tests: `tools/room-tests/model-tour-choreography.test.mjs`.
 
+### A clearer order (2026-12-28, `order-20270115`)
+
+15 steps in 160.0 s: `result` 10.85, `freeplay` 9.1, `shear` 7.7, `fixes` 14.5, `fatigue` 8.8, `fea` 9.05, `bends` 7.59, `ripple` 9.22, `made-lathe-shaft` 13.5, `made-mill-shaft` 12.55, `made-lathe-cage` 14.1, `made-weld-cage` 9, `made-weld-inserts` 8.8, `made-weld-mount` 8.6, `validation` 16.6.
+`shear` is the Mk.7 half of the old beat, its Mk.8 half opens `fatigue`; `fea` holds displacement and stress; `hardware` (the rack) is gone. `fixes` is new and made from the
+Mk.8 parts that were there: the lower shaft's flats with their screws, the two bearing cages, then the shaft's rack end with its bore. What the CAD draws as the
+cross holes' size and the owner's as-built one differ as before; the bore carries its tolerance, not a size. The sections below tell the beats as they were before.
+
+`made-weld-cage` (`steering-jig-20270115`) is the upper cage in its welding jig: `project-model-tour-steering-jig-20270115.js`, a function of one channel, `jig`, the
+beat's own seconds (`JIG_TIMES`). The jig, the chassis tubes and the hoop are a loaded file (`JIG_KIT`); the two support tubes and the four beads are drawn by the module,
+and the torch, its arc and the rod are the other welds' own, placed by `jigTorch`. While the view is close, what lies far from the cage goes into the white, so nothing
+stands under the words. The next beat's hand-over leaves from this one's last view (`JIG_LEFT`). Checked at 14 poses a second with
+`clearance-motion.cjs --beat made-weld-cage` and `--kits`: no part crosses another beyond its seat. Sources and what is our reading:
+`tools/steering-assembly-20261223/README.md`, "The upper cage's jig".
+
 ### The two goals: free play and the sheared screws (2026-12-27, `steering-goals-20261227`)
 
 The owner asked for both. Two Design beats more, 13.35 s together; the tour is 126.3 s (was 118.3) and Design 58.2 s in nine beats (was 50.2 in
@@ -2290,6 +2304,11 @@ How it is shown is an agent's choice throughout.
   ones are the plates with the base, the beads with what they join, the rod in the pool, and the torch with its own tungsten.
 
 # The cooling module's tour (jA/Cket, files dated 20261224; built 2026-12-24)
+
+**2026-12-28, label `order-20270115`: a clearer order.** 14 steps in 137.8 s: `whole` 6.5, `inside` 12.6, `target` 6.4, `cooling` 9.8, `heat-path` 12.57, `paths` 7.2, `model` 16.8, `floors` 6.9, `size` 7.3, `cover` 8.1, `base` 9.45, `seal` 13.1, `test` 12.5, `status` 8.6.
+`heating` went into `inside`, `result` into the words of `test`, `assembly` into `seal` (the two pictures one after the other, by `joined`). `cooling` now begins at the
+module, its duct and outlet nearly clear, and then steps back to the product. A pace moves a mark's windows, not a chart's `steps`, `untuned` and `tuned`: those
+are written in played seconds. The table below is the order before.
 
 **2026-12-27, label `jacket-20270113`: the whole product first.** The tour is now `project-model-tour-jacket-20270113.js`, 17 steps in 144.7 s (it was 13 in 119.4 s). It
 opens with the jacket and the backpack, shows what the bag holds, connects and runs the cooling side, then the heating side, goes on with the

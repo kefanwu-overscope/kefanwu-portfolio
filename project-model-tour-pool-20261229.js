@@ -110,7 +110,7 @@ const LASER = {
   channels: run(5.4, { chart: at(0.02, 1, 0), ghost: at(0.02, 0.5, 0), full: at(0.02, 1, 0), ball: at(0.45, 1 + ROLL, 1), rack: [[0, PULLED], [0.4, PULLED], [1.4, LOW], [1.6, CATCH], [1.85, REST.rack]], held: at(1.6, 0, 1), laser: [[0, 0], [1.9, 0], [3.1, 1]] }),
 };
 const PLATE = {
-  id: 'plasma', eyebrow: 'Plasma', title: text('First plates', `${CUE_WORK}[5].label`), line: text('Early plasma-cut plates had poorly controlled tolerances.', `${CUE_WORK}[5].value`),
+  id: 'plasma', eyebrow: 'Plasma', title: text('First plates', `${CUE_WORK}[5].label`), line: text('Screw holes needed 0.010 in accuracy; plasma cutting could not even keep them round.', `${CUE_WORK}[5].value`),
   leader: null, duration: 8.0, travel: [0, CUT], caption: [0.8, 7.5], hold: 5.0,
   camera: { ...see(-14, 48, [0, 0, 2], 292, 200, [230, 270]), path: [{ t: CUT, ...JOIN.laser, ...view(-46, 22) }, { t: 0.55, ...JOIN.laser, ...view(-45, 22) }, { t: 0.56, ...see(-22, 40, [0, 0, 6], 340, 230, [250, 300]), cut: true }, { t: 4.9, ...see(-14, 48, [-14, 0, 6], 320, 214, [230, 270], { phoneShift: [14 * U, 0] }) }, { t: 6.2, ...see(-62, 42, [44, 26, 106], 150, 100, [96, 116]) }, { t: 8.0, ...see(-64, 42, [44, 26, 106], 144, 96, [94, 112]) }] },
   pose: [], lines: [], clear: [grain([...LAUNCHER, 'ball'], [0, 0.5]), grain(['torch'], [4.8, 5.1], [0.6, 1.0]), grain(['plasma_table'], null, [0.6, 1.0])],
@@ -144,7 +144,7 @@ const TURNED = {
 };
 const BLOCK = [MILL.at[0], MILL.at[1] - 10, MILL.at[2] - 14];
 const MILLED = {
-  id: 'base', eyebrow: 'Mill', title: text('Milling the cue base', `${CUE_WORK}[3].label`), line: text('I machined the aluminum cue base on a conversational mill.', `${CUE_WORK}[3].value`),
+  id: 'base', eyebrow: 'Mill', title: text('Milling the cue base', `${CUE_WORK}[3].label`), line: text('I left 0.005 in of clearance in the base for the epoxy.', `${CUE_WORK}[3].value`),
   leader: null, duration: 9.0, travel: [0, CUT], caption: [0.6, 8.6], hold: 6.0,
   camera: { ...see(-24, 40, BLOCK, 158, 112, [126, 140]), path: [{ t: CUT, ...see(-6, 13, BAR, 312, 174, [330, 262]) }, { t: 0.45, ...see(-6, 13, BAR, 312, 174, [330, 262]) }, { t: 0.46, ...see(-34, 32, [0, -6, 70], 240, 170, [180, 210]), cut: true }, { t: 2.4, ...see(-26, 44, BLOCK, 170, 122, [134, 150]) }, { t: 9.0, ...see(-14, 48, BLOCK, 152, 110, [122, 138]) }] },
   pose: [], lines: [], clear: [grain(['chuck', 'tailstock', 'live_centre', 'turning_tool'], [0, 0.4]), grain(['vise', 'vise_jaw'], null, [0.5, 0.9]), grain(['end_mill'], [8.0, 8.4], [0.5, 0.9])],

@@ -1,6 +1,6 @@
 // The steering tour's choreography (wow-20261221), in Node: the opening that comes apart and closes, the moving views, the
 // travelling highlight, the finale, and the finely tessellated parts. The parts' clearances are checked on the real meshes by
-// tools/model-tour/clearance-motion.cjs --beat result|bends|ripple|fea|fatigue|hardware|validation; the pictures by the hero tests.
+// tools/model-tour/clearance-motion.cjs --beat result|fixes|fatigue|fea|bends|ripple|validation; the pictures by the hero tests.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
@@ -35,8 +35,8 @@ test('The opening: apart in order from frame 0, a moment open, all but closed as
 
 test('Every part\'s move is continuous, starts and ends softly, and is the same whichever way the time is read', () => {
   // The whole Design chapter in one run, and the finale. A part hidden off the stage may be set down elsewhere (the ripple's
-  // slide starts over in the hardware beat): its move counts again from where it is next drawn.
-  for (const [a, b] of [[0, of('hardware').end], [of('validation').start + 1e-6, timeline.duration]]) for (const name of names) {
+  // rack starts over at that beat's end): its move counts again from where it is next drawn.
+  for (const [a, b] of [[0, of('ripple').end], [of('validation').start + 1e-6, timeline.duration]]) for (const name of names) {
     let last = offset(name, a), speed = 0;
     for (let t = a + 0.02; t <= b; t += 0.02) {
       if (gone(name, t)) { last = null; continue; }
@@ -67,18 +67,21 @@ test('The finale starts from the last weld\'s picture, brings every part home, t
 });
 
 test('No two Design beats are framed alike; the stress keeps the displacement\'s view; a view that reads a legend stands still', () => {
-  const dirs = ['result', 'bends', 'ripple', 'fea', 'hardware', 'validation'].map((id) => { const d = of(id).camera.dir, l = Math.hypot(...d); return [id, d.map((c) => c / l)]; });
+  const dirs = ['result', 'freeplay', 'shear', 'fixes', 'fatigue', 'fea', 'bends', 'ripple', 'validation'].map((id) => { const d = of(id).camera.dir, l = Math.hypot(...d); return [id, d.map((c) => c / l)]; });
   for (let i = 1; i < dirs.length; i++) {
     const angle = Math.acos(dirs[i][1].reduce((s, c, k) => s + c * dirs[i - 1][1][k], 0)) * 180 / Math.PI;
     assert(angle > 15, `${dirs[i][0]} after ${dirs[i - 1][0]}: ${angle.toFixed(0)} degrees apart`);
   }
-  for (const id of ['fea', 'stress', 'fatigue']) assert(!of(id).camera.drift && !of(id).camera.path, `${id} stands still`);
-  assert(of('stress').camera.same); assert(Array.isArray(cameraMoves(timeline)));
+  // (clear-order-20261228: displacement and stress are one beat, of one view; the screws' beat has a view of the joint first, and stands still from the last
+  // one on, before its field)
+  for (const id of ['fea', 'fatigue']) assert(!of(id).camera.drift, `${id} stands still`);
+  assert(!of('fea').camera.path); assert(of('fatigue').camera.path.at(-1).t <= (of('fatigue').screwField.sweep[0] - of('fatigue').start) + 1e-9);
+  assert(Array.isArray(cameraMoves(timeline)));
 });
 
 test('The travelling highlight never crosses a coloured field, and is the page\'s own light at rest', () => {
-  for (const id of ['fea', 'stress', 'fatigue']) { const beat = of(id); for (let t = beat.start + 0.01; t < beat.end; t += 0.1) assert.equal(lightAt(timeline, t), null, `${id}: the page's own light`); }
-  for (const id of ['result', 'bends', 'ripple', 'hardware', 'validation']) assert(lightAt(timeline, of(id).holdTime)?.softbox > 0.9, `${id}: the highlight is on at its hold`);
+  for (const id of ['fea', 'fatigue']) { const beat = of(id); for (let t = beat.start + 0.01; t < beat.end; t += 0.1) assert.equal(lightAt(timeline, t), null, `${id}: the page's own light`); }
+  for (const id of ['result', 'freeplay', 'bends', 'ripple', 'validation']) assert(lightAt(timeline, of(id).holdTime)?.softbox > 0.9, `${id}: the highlight is on at its hold`);
   assert.equal(lightAt(timeline, 0), null);
   // (publish round: where the camera and the shaft turn together in one instant, the light is the same on both sides and rides with them)
   for (const id of ['made-mill-shaft', 'made-lathe-cage']) {
@@ -106,7 +109,7 @@ test('The fine parts: the published model\'s own names, sound meshes inside its 
   }
   assert.equal(at(0, timeline), null); assert.equal(at(timeline.duration, timeline), null);
   for (const beat of timeline.beats) if (beat.id.startsWith('made-')) for (let t = beat.start; t < beat.end; t += 0.2) assert.equal(at(t, timeline), null, `${beat.id}: the published meshes`);
-  for (const id of ['result', 'bends', 'ripple', 'fea', 'stress', 'fatigue', 'hardware', 'validation']) assert.equal(at(of(id).holdTime, timeline), 1, id);
+  for (const id of ['result', 'fixes', 'fatigue', 'fea', 'bends', 'ripple', 'validation']) assert.equal(at(of(id).holdTime, timeline), 1, id);
   const render = await readFile(new URL('project-model-tour-render-20261221.js', root), 'utf8');
   assert.match(render, /if \(fine\?\.state === 'idle'\) \{ fine\.state = 'asked'; idleCall\(/, 'asked for in idle time, once a frame is drawn');
 });

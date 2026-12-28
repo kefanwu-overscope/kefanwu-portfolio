@@ -132,7 +132,9 @@ test('It keeps silent about what is not settled: the design review\'s strength n
   assert(!/107,000|7,700|about 150|100,000|2\.455|0\.52|5\.56|53\.95|90\.75|von mises|deformation|equivalent life|82\.8/i.test(said), 'none of the design review\'s strength results, no lap time beside the logged power');
   assert(!/not (yet )?(been )?(cut|made|tested|fitted)|was (cut|surface-ground|fitted|tested)/i.test(said), 'the method, and nothing about which disc was cut (owner, 2026-12-27)');
   assert(!/\b(three|four|five|six|\d+)[- ](brake )?pins?\b|\bpins?\b/i.test(said), 'nothing about pins');
-  assert(!/\d\s?mm\b|0\.1\d+ in\b|thick/i.test(said), 'no thickness'); assert(!/october|fitted to the car|on the car/i.test(said));
+  // (the one thickness said is what the disc is specified at, never a measured one: tolerances, owner 2026-12-27)
+  const spec = 'specified at 0.187 ±0.002 in thick, faces parallel within 0.001 in'.replace(' ±', '\u00a0±'); assert.equal(said.split(spec).length, 2);
+  assert(!/\d\s?mm\b|0\.1\d+ in\b|thick|±|measured (at|to)/i.test(said.replace(spec, '')), 'no other thickness'); assert(!/october|fitted to the car|on the car/i.test(said));
   assert(!/[↗↖↘↙一-鿿]/.test(said));
   const source = read('project-model-tour-brakeSim-20261223.js');
   assert(!/slide3[3-9]|slide4\d|image3[3-9]/.test(source), 'no strength picture');

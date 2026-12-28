@@ -59,6 +59,7 @@ cover       { derivativeFrames: true }                              only where t
 arrival     { why, steps: [[selectors], ...], plain: [selectors] }  the story's order; parts no step names come last
 lines       { quiet, plain, hide, glass, alpha_levels, ... }        tools/card-lines/lines.py, DEFAULTS; patterns on part names
 bodies      [[selectors], ...]                                      parts that are one body and only kept apart so that they can part: no line where they meet
+exhibit     { keep: "why" }                                          the studio stays as it is: no exhibit step, and join.cjs and the test do not ask for one
 exhibit     { ratio, parts: [[[selectors], ratio], ...], together: [[[selectors], ratio, error, "reshade" or "rod"?], ...], leaveOut, maxError,
               materials: { "<name>": {...} }, budget: { bytes, triangles } }     exhibit.cjs says what each does
 windows     { wide: { zoom, cy }, phone: { zoom, cx, cy } }         the card's crop in home-20261120.css, where it has to change
@@ -88,6 +89,9 @@ A part can also wear a colour (`tint('#rrggbb', 0 to 1, light)`, the brake's dis
 
 Lengths and axes are the package's own (z up). `t` runs from 0 to 1 over the pass; nothing may move at 0, because frame 0 is the cover. The camera belongs to
 the package and cannot be moved from here. Parts given to `pose` are drawn one by one, so a part keeps its finish, also while it fades.
+
+`cut: [{ parts, normal, at, name }]` makes two parts of one mesh along a plane (package axes): what lies beyond `normal . p = at` is `<part>: <name>`, with the
+same finish (jA/Cket's pack, which opens like a door).
 
 ## What the command refuses
 

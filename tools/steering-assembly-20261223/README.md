@@ -127,6 +127,23 @@ Made from this package too, by the tools that made the published ones; steering'
 
 For both drawings the same tools first remade the published files from the superseded package, byte for byte.
 
+## The upper cage's jig (2026-12-28, `steering-jig-20270115`)
+
+For the tour's beat on welding the upper bearing cage. `jig.py <folder with the source meshes>` writes
+`assets/model-tour/steering-jig-20270115/` and the table of the support tubes' ends in `project-model-tour-steering-jig-20270115.js`;
+`--check` compares. The source meshes stay outside the repository.
+
+| From the CAD | Drawn by us |
+|---|---|
+| the jig's bar and one clamp (lettering left out), the two chassis tubes' lines and sizes, the front hoop's upper part, the support tubes' centre lines | the other clamp, mirrored; the chassis tubes as plain stubs |
+| the cage: the tour's own part, in its own place | the end cuts of the support tubes, to the cage and to the hoop: **our reading**, not in the CAD |
+
+- Support tubes: 5/8 in outside, 0.049 in wall, from the purchase list. Each is slid 4.72 mm along the cage's axis, toward the driver, so that
+  its whole mouth lies on the cage; on the CAD's line about 4 mm of it passed the cage's front face.
+- The bar's two saddles face outward on two tubes that draw together toward the front. Only one line takes it off both without crossing
+  them: toward the driver, 10.5 degrees down. The tour moves it along that line; it cannot come down from above.
+- Not recorded: what the jig was made of (its blue is a drawing colour), the order of the four welds, how the torch and the rod were held.
+
 ## In the guided tour
 
 The steering tour names its parts in lists; the fifteen are in them. What travels with what, when the screws go in and come

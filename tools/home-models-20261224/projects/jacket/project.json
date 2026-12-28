@@ -4,6 +4,9 @@
     "commit": "8ffe85af",
     "manifest": "assets/model-tour/jacket-whole-20270113/manifest.773499ba27f0e999.json"
   },
+  "published": {
+    "cover": "assets/editorial/home-models-20270113/jacket-wide-"
+  },
   "arrival": {
     "why": "From the wearer outwards: the jacket and its light strips, what the bag holds, the two hoses with their clamps, the bag and its straps.",
     "steps": [
@@ -36,5 +39,26 @@
         "name^:Backpack"
       ]
     ]
+  },
+  "lines": {
+    "glass": [
+      "^Jacket (shell|sleeve)"
+    ]
+  },
+  "windows": {
+    "wide": {
+      "zoom": 1.06,
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "phone": {
+      "zoom": 1.5,
+      "cx": 0.495,
+      "cy": 0.495
+    }
+  },
+  "alt": "A translucent white jacket worn under a black backpack, with a ribbed grey hose running from the pack's side to the jacket's hem.",
+  "exhibit": {
+    "keep": "The studio room has no exhibit of this project, and this round does not add one."
   }
 }

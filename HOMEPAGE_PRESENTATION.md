@@ -1,5 +1,14 @@
 # Homepage presentation
 
+## The jA/Cket card shows the whole product · 2026-12-27
+
+Label `jacket-card-20270115`, parent `0ed3198b`. The owner asked for the jacket on the homepage cover; every specific is an agent decision, and the owner has not yet seen it.
+
+- **Cover.** The detail page's own files, `assets/editorial/home-models-20270113/jacket-wide-{480,960,1200,1800}.webp`: the translucent white jacket under the black pack, a hose at its side. The brake page's next-project picture is the same cover.
+- **Movement.** 150 frames at 60 a second, camera held, frame 0 the cover: both hoses come off and fade; the pack opens like a door on its far side; battery, heating module and cooling module come out and stand beside the jacket, turned to show their fronts. It ends there, at rest.
+- **Crop.** 1.06 times the window from 601 px up; on phones `--zoom: 1.50`, centred at (.495, .495). No pose is cut.
+- **Line drawing** `assets/editorial/lines-20270115/`; manifest `assets/exploded/manifest-white-20270115.json`. Title, year, meta and result are unchanged. This supersedes "Its card" in the jA/Cket entry further down.
+
 ## The brake card has the V3 rotor · 2026-12-27
 
 Cover, card frames, line drawing and studio exhibit show V3 (label `rotor-v3-20270107`); view, movement and timing are as before. The card's result reads "Against Mk.7: 22% less rotor mass, 21% less inertia."

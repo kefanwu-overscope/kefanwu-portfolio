@@ -111,13 +111,13 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       // (navigator-20261215: the numbered marks became the timeline's segments; a step is chosen from the keyboard,
       // Enter on its segment, which seeks to its hold; a pointer press seeks to the time under the pointer instead,
       // tools/hero-tests/model-tour-navigator.test.cjs)
-      // (steering-goals-20261227: fifteen beats, Design 0-8 and Fabrication 9-14)
-      for (const index of [4, 2, 7, 8, 0, 6, 5, 3, 1, "how", 12, 10, 14, 9, 11, 13]) {
+      // (clear-order-20261228: fourteen beats, Design 0-7 and Fabrication 8-13)
+      for (const index of [4, 2, 7, 0, 6, 5, 3, 1, "how", 12, 10, 8, 9, 11, 13, 14]) {
         if (index === "how") {
           await page.click('.tour-chapter[data-chapter="1"]'); await sleep(300);
           const s = await tourState(page), start = await page.evaluate(() => window.__caseTour.timeline.chapters[1].start);
           assert.ok(s.playing && s.t >= start && s.t < start + 1, `the chapter button plays its first beat (${s.t})`);
-          assert.equal(await page.evaluate(() => [...document.querySelectorAll(".tour-segments:not([hidden]) .tour-segment")].map((b) => b.dataset.beat).join()), "9,10,11,12,13,14");
+          assert.equal(await page.evaluate(() => [...document.querySelectorAll(".tour-segments:not([hidden]) .tour-segment")].map((b) => b.dataset.beat).join()), "8,9,10,11,12,13,14");
           assert.equal(await page.evaluate(() => document.querySelector('.tour-chapter[data-chapter="1"]').getAttribute("aria-pressed")), "true");
           continue;
         }
@@ -133,7 +133,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       }
       // Back to the first chapter's steps; scrolling the stage more than half away holds the clock; back in view it resumes.
       await page.click('.tour-chapter[data-chapter="0"]'); await sleep(300);
-      assert.equal(await page.evaluate(() => document.querySelectorAll(".tour-segments:not([hidden]) .tour-segment").length), 9);
+      assert.equal(await page.evaluate(() => document.querySelectorAll(".tour-segments:not([hidden]) .tour-segment").length), 8);
       await page.mouse.move(700, 300); await page.mouse.wheel(0, 700); await sleep(500);
       const away = await tourState(page);
       assert.ok(away.holds.includes("offscreen") && !away.playing, "a wheel scrolls the page and the tour waits");
@@ -198,12 +198,12 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
           const deferred = render.getState().deferred, t0 = performance.now();
           [...document.querySelectorAll(".tour-chapter")].find((b) => b.dataset.chapter === "1").click();
           const atClick = tour.getState();
-          // The first frame drawn at beat 9, the chapter's first (data-tour-beat is written when a frame is drawn): what was left then. Then,
+          // The first frame drawn at beat 8 (counted from 0), the chapter's first (data-tour-beat is written when a frame is drawn): what was left then. Then,
           // for the clock, the first frame it plays (a click inside the tour's first 350 ms look at the whole object
           // waits for that look, as on the live site).
           let first = null;
           const step = (now) => {
-            if (!first && document.querySelector("[data-tour-beat]").dataset.tourBeat === "9") first = { shown: now - t0, stalled: render.getState().frames.stalled || 0, left: render.getState().deferred, t: tour.getState().t };
+            if (!first && document.querySelector("[data-tour-beat]").dataset.tourBeat === "8") first = { shown: now - t0, stalled: render.getState().frames.stalled || 0, left: render.getState().deferred, t: tour.getState().t };
             if (first && tour.getState().playing) return done({ deferred, start, atClick: { t: atClick.t, playing: atClick.playing, holds: atClick.holds }, ...first, firstT: first.t, t: tour.getState().t, playing: true });
             if (now - t0 > 15000) return done({ deferred, timeout: true, first });
             requestAnimationFrame(step);
@@ -235,7 +235,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
       await ctx.close(); await bare.close();
     });
 
-    await t.test("the FEA beats: the shaft carries the displacement, then the von Mises stress, over its own surface, with their legends inside the stage; elsewhere it is plain", async () => {
+    await t.test("the FEA beat: the shaft carries the displacement, then the von Mises stress, over its own surface, with their legends inside the stage; elsewhere it is plain", async () => {
       const labelsOnStage = (page) => page.evaluate(() => { const stage = document.querySelector(".tour-stage").getBoundingClientRect();
         return [...document.querySelectorAll(".tour-overlay text")].filter((n) => Number(getComputedStyle(n).opacity) > .5 && n.textContent).map((n) => { const b = n.getBoundingClientRect();
           return { text: n.textContent, size: parseFloat(getComputedStyle(n).fontSize), inside: b.left >= stage.left && b.right <= stage.right && b.top >= stage.top && b.bottom <= stage.bottom }; }); });
@@ -243,15 +243,14 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         const { ctx, page, errors } = await open(options, "case-study.html?project=steering");
         await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred); // (realism-20261217: and the second chapter built, tools/model-tour/README.md "Merge round")
         const index = await page.evaluate(() => window.__caseTour.timeline.beats.findIndex((beat) => beat.id === "fea"));
-        for (const [beat, stress, texts] of [[index, 0, ["100 N·m", "Fixed", "Displacement (mm)", "0", "0.0842"]], [index + 1, 1, ["100 N·m", "Fixed", "Von Mises stress (MPa)", "0", "272"]]]) {
-          await page.evaluate((i) => window.__caseTour.seekBeat(i), beat);
+        for (const [at, stress, texts] of [[4, 0, ["100 N·m", "Fixed", "Displacement (mm)", "0", "0.0842"]], [7.4, 1, ["100 N·m", "Fixed", "Von Mises stress (MPa)", "0", "272"]]]) {
+          await page.evaluate(([i, s]) => window.__caseTour.seekTime(window.__caseTour.timeline.beats[i].start + s), [index, at]);
           await until(page, () => window.__caseTourRender.fieldState().visible, 15000); await sleep(300);
           const f = await page.evaluate(() => window.__caseTourRender.fieldState());
           assert.ok(f.loaded && f.attached && f.sweep === 1 && f.mix === 1 && f.stress === stress, `${size}: ${JSON.stringify(f)}`);
           assert.ok(f.boxDelta < 0.003, `${size}: the field surface sits on the shaft (box differs by ${f.boxDelta} units)`);
           assert.ok(f.matrixDelta !== null && f.matrixDelta < 1e-9, `${size}: the field is placed where the shaft is (world matrices differ by ${f.matrixDelta})`);
-          const hit = await page.evaluate(() => window.__caseTourRender.leaderHit());
-          assert.equal(hit.hit, "mat_steel_part_11", `${size}: the leader ends on the analysed shaft`);
+          assert.equal(await page.evaluate(() => window.__caseTourRender.leaderHit()), null, `${size}: no leader`);
           const labels = await labelsOnStage(page);
           for (const text of texts) {
             const label = labels.find((item) => item.text === text);
@@ -259,14 +258,14 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
           }
         }
         // Other beats: no field.
-        await page.evaluate((i) => window.__caseTour.seekBeat(i), index + 2); await sleep(300);
-        assert.equal(await page.evaluate(() => window.__caseTourRender.fieldState().visible), false, `${size}: no field outside its beats`);
+        await page.evaluate((i) => window.__caseTour.seekBeat(i), index + 1); await sleep(300);
+        assert.equal(await page.evaluate(() => window.__caseTourRender.fieldState().visible), false, `${size}: no field outside its beat`);
         assert.deepEqual(errors, []);
         await ctx.close();
       }
     });
 
-    // 2026-12-15: the fatigue beat (after the stress). Its two cross screws (drawn: not in the CAD) carry their static
+    // 2026-12-15: the fatigue beat (after the three fixes). Its two cross screws (drawn: not in the CAD) carry their static
     // von Mises field; the shaft is see-through round them; the legend is inside the stage; no leader; elsewhere no
     // screws and no screw field. Both pages, at 1440 and 390 (the 320 to 1280 widths: the release's own sweep).
     await t.test("the fatigue beat: the two cross screws carry their field inside the stage, with its legend; no leader; elsewhere neither", async () => {
@@ -277,7 +276,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         const { ctx, page, errors, requests } = await open(options, url);
         await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred); // (realism-20261217: and the second chapter built, tools/model-tour/README.md "Merge round")
         const index = await page.evaluate(() => window.__caseTour.timeline.beats.findIndex((beat) => beat.id === "fatigue"));
-        assert.equal(index, 7, "the eighth beat, after the sheared screws (steering-goals-20261227; the sixth before)");
+        assert.equal(index, 4, "the fifth beat, after the three fixes (clear-order-20261228)");
         await page.evaluate((i) => window.__caseTour.seekBeat(i), index);
         await until(page, () => window.__caseTourRender.screwFieldState().visible, 15000); await sleep(400);
         const f = await page.evaluate(() => window.__caseTourRender.screwFieldState());
@@ -295,13 +294,13 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         }
         const caption = await page.evaluate(() => ({ beat: document.querySelector(".tour-caption").dataset.beat, text: document.querySelector(".tour-caption").textContent.replace(/\s+/g, " ").trim() }));
         assert.equal(caption.beat, "fatigue");
-        assert.match(caption.text, size === 1440 ? /About 5 endurance events for the two M4 class 12\.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section\./ : /About 5 endurance events for the two M4 class 12\.9 cross screws/);
+        assert.match(caption.text, size === 1440 ? /M4 screws on machined flats.*About 5 endurance events for the two M4 class 12\.9 cross screws/ : /About 5 endurance events for the two M4 class 12\.9 cross screws/);
         assert.equal(requests.filter((u) => /steering-fatigue-20261215\/cross-screws-field\.bin\.gz/.test(u)).length, 1, `${size}: the field is requested once`);
-        // The beats round it: no screw field, and no screws but the screws beat's: at its hold the Mk.7 joint, sheared (steering-mk7-20270110), and none of Mk.8's with it.
-        for (const other of [index - 1, index + 1]) {
+        // The beats round it: no screw field, and no screws: at the hold before it the bore, its screws out, and after it the shaft's own FEA; two before, the Mk.7 joint, sheared (steering-mk7-20270110), and none of Mk.8's with it.
+        for (const other of [index - 2, index - 1, index + 1]) {
           await page.evaluate((i) => window.__caseTour.seekBeat(i), other); await sleep(300);
           assert.equal(await page.evaluate(() => window.__caseTourRender.screwFieldState().visible), false, `${size}: no screw field in beat ${other + 1}`);
-          assert.deepEqual((await page.evaluate(() => window.__caseTourRender.tourPartBoxes())).map((box) => box.name).filter((name, k, all) => all.indexOf(name) === k).sort(), other < index ? ["mk7-joint-pinion", "mk7-joint-screws", "mk7-joint-shaft"] : [], `${size}: the screws in beat ${other + 1}`);
+          assert.deepEqual((await page.evaluate(() => window.__caseTourRender.tourPartBoxes())).map((box) => box.name).filter((name, k, all) => all.indexOf(name) === k).sort(), other === index - 2 ? ["mk7-joint-pinion", "mk7-joint-screws", "mk7-joint-shaft"] : [], `${size}: the screws in beat ${other + 1}`);
         }
         assert.deepEqual(errors, []);
         await ctx.close();
@@ -425,11 +424,9 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
     await t.test("the magnet and its mount stay put while the wheel turns the lower shaft", async () => {
       const { ctx, page, errors } = await open(DESKTOP, "case-study.html?project=steering");
       await until(page, () => window.__caseTour?.getState().ready && !window.__caseTourRender?.getState().deferred); // (realism-20261217: and the second chapter built, tools/model-tour/README.md "Merge round")
-      // The wheel turns in the ripple and hardware beats; at their holds it stands at +45 and -45 degrees
-      // (machining-20261216: the goal beat, at -45, was removed).
-      for (const id of ["ripple", "hardware"]) {
-        const index = await page.evaluate((name) => window.__caseTour.timeline.beats.findIndex((beat) => beat.id === name), id);
-        await page.evaluate((i) => window.__caseTour.seekBeat(i), index); await sleep(300);
+      // The wheel stands at +45 degrees at the ripple's hold and at -45 in the finale (clear-order-20261228: 11.55 s into it).
+      for (const [id, at] of [["ripple", null], ["validation", 11.55]]) {
+        await page.evaluate(([name, s]) => { const beat = window.__caseTour.timeline.beats.find((item) => item.id === name); window.__caseTour.seekTime(s === null ? beat.holdTime : beat.start + s); }, [id, at]); await sleep(300);
         assert.ok(Math.abs(Math.abs(await page.evaluate(() => window.__caseTourRender.getState().wheel)) - Math.PI / 4) < 1e-9, `${id}: wheel at 45 either way`);
         for (const name of ["mat_printed_part_2", "mat_steel_part_18"]) {
           const pose = await page.evaluate((n) => window.__caseTourRender.partPose(n), name);

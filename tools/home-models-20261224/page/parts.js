@@ -11,9 +11,17 @@ import { matches } from './select.mjs';
 //   pick(...).shape(([x, y, z]) => [x, y, z])      each point's place, from where the package holds it (a specimen that stretches); before any move or turn
 //   pick(...).write((position, normal, rest) => ...)  the same for a whole mesh and its normals at once: two arrays to fill, rest as the package holds it (a chain, a tube)
 //   pick(...).box()                                 its own middle and size as the package holds it, for turning about: { center, size }
-export function createParts(nodes, manifest) {
+// A card may ask for parts of one mesh to be two (cut: [{ parts, normal, at, name }]): what lies beyond the plane normal . p = at, the package's axes,
+// becomes a part of its own, "<part>: <name>", with the same finish. The cut goes through the triangles, so at rest the two make the one.
+export function createParts(nodes, manifest, cuts = []) {
   const all = manifest.nodes.map((source, index) => ({ object: nodes[index], name: source.name, group: source.group,
     materials: (source.materialIndices || [0]).map((slot) => manifest.materials[slot]?.name || ''), pale: null, own: null, dyed: null }));
+  for (const { parts: chosen, normal, at, name } of cuts) for (const part of all.filter((one) => matches(chosen, one))) {
+    const { object } = part, [near, beyond] = halves(object, new THREE.Plane(new THREE.Vector3(...normal), -at)), twin = object.clone();
+    if (Array.isArray(object.material)) throw new Error(`${part.name}: a cut part has one finish`);
+    object.geometry = near; twin.geometry = beyond; object.parent.add(twin);
+    all.push({ ...part, object: twin, name: `${part.name}: ${name}` });
+  }
   if (new Set(nodes).size !== nodes.length) throw new Error('A posed model needs every part as its own mesh');
   const extra = new THREE.Matrix4(), turn = new THREE.Matrix4(), axis = new THREE.Vector3();
   const touched = new Map();
@@ -114,4 +122,33 @@ export function createParts(nodes, manifest) {
       }
     },
   };
+}
+
+// One mesh as two along a plane. New points lie on the plane, on the edges it crosses, with everything the mesh keeps a point for.
+function halves(object, plane) {
+  object.updateMatrix();
+  const own = plane.clone().applyMatrix4(object.matrix.clone().invert()), from = object.geometry, names = Object.keys(from.attributes), position = from.getAttribute('position'), index = from.index;
+  const count = position.count, side = Array.from({ length: count }, (_, i) => own.distanceToPoint(new THREE.Vector3().fromBufferAttribute(position, i)));
+  const values = Object.fromEntries(names.map((name) => { const a = from.getAttribute(name), out = []; for (let i = 0; i < count; i++) for (let k = 0; k < a.itemSize; k++) out.push(a.getComponent(i, k)); return [name, out]; }));
+  const made = new Map(), crossing = (a, b) => {
+    if (a > b) [a, b] = [b, a];
+    const key = `${a},${b}`;
+    if (!made.has(key)) {
+      const share = side[a] / (side[a] - side[b]); made.set(key, count + made.size);
+      for (const name of names) { const size = from.getAttribute(name).itemSize; for (let k = 0; k < size; k++) { const one = values[name][a * size + k]; values[name].push(one + (values[name][b * size + k] - one) * share); } }
+    }
+    return made.get(key);
+  };
+  const faces = [[], []];
+  for (let i = 0; i < (index ? index.count : count); i += 3) {
+    const t = [0, 1, 2].map((k) => (index ? index.getX(i + k) : i + k)), over = t.map((v) => side[v] > 0), n = over.filter(Boolean).length;
+    if (n === 0 || n === 3) { faces[n ? 1 : 0].push(...t); continue; }
+    const k = over.findIndex((v) => v === (n === 1)), [a, b, c] = [0, 1, 2].map((j) => t[(k + j) % 3]), p = crossing(a, b), q = crossing(a, c), alone = n === 1 ? 1 : 0;
+    faces[alone].push(a, p, q); faces[1 - alone].push(p, b, c, p, c, q);
+  }
+  return faces.map((list) => {
+    const half = new THREE.BufferGeometry();
+    for (const name of names) half.setAttribute(name, new THREE.Float32BufferAttribute(values[name], from.getAttribute(name).itemSize));
+    half.setIndex(list); return half;
+  });
 }

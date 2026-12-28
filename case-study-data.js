@@ -11,7 +11,7 @@ window.caseStudyData = {
     deck: "Cut steering free play from 5° to about 1°.",
     description: "A Mk.7-to-Mk.8 redesign connecting cockpit packaging, U-joint kinematics, shaft sizing, and personally fabricated hardware.",
     engineering: {
-      "goal": "The main goal was steering free play within 2°. The second was a lower steering shaft whose screws do not shear. The third was a steering output as linear as possible.",
+      "goal": "The main goal: steering free play within 2°. Second goal: lower-shaft screws that do not shear. Third goal: a steering output as linear as possible.",
       "constraints": [
         "Bring the wheel closer to the driver and cut column mass.",
         "Clear the dashboard, the chassis, the suspension, and the driver’s legs."
@@ -19,7 +19,7 @@ window.caseStudyData = {
       "checks": [
         [
           "Steering free play",
-          "Goal: within 2°",
+          "Goal: within 2°. Screws on flats, two bearing cages, and the rack bore’s diameter to ±0.003 in",
           "About 1°. Mk.7 had 5° when new.",
           "Measured"
         ],
@@ -41,7 +41,7 @@ window.caseStudyData = {
           "Installed system has run without reported issues.",
           "Observed operation"
         ],
-    ["Lower-shaft screws","Redesigned after the two Mk.7 screws sheared","M4 screws on machined flats.","Built revision"],
+    ["Lower-shaft screws","Redesigned after the two Mk.7 screws sheared","M4 screws on machined flats, run without reported issues.","Built revision"],
     ["Driver reach and mass","Mk.7-to-Mk.8 geometry and component comparison","Wheel 3.5 in closer; bearing cages 0.9 kg lighter.","Built revision"]
       ],
       "iteration": "Joint alignment and phasing matter as much as shaft strength. Next step: measure steering input and output with encoders, to check the predicted ripple."
@@ -62,7 +62,7 @@ window.caseStudyData = {
       ],
       [
         "Result",
-        "About 1° of measured steering free play, against 5° on Mk.7 when new. Wheel 3.5 in closer to the driver.",
+        "About 1° of measured steering free play, against 5° on Mk.7 when new. Screws on flats, two bearing cages, and the rack bore’s diameter to ±0.003 in took it out.",
         "About 1°"
       ],
       [
@@ -76,7 +76,7 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Free play and sheared screws on Mk.7",
         "paragraphs": [
-          "Mk.7 had 5° when new and 10° after approximately 40 km. That made the car unpleasant to drive. On Mk.7 the two screws in the lower steering shaft sheared.",
+          "Mk.7 had 5° when new and 10° after approximately 40 km. That made the car unpleasant to drive. The two screws in its lower shaft also sheared.",
           "I was steering lead in the Cockpit subteam and wrote the requirements for the new column."
         ],
         "detailParagraphs": [
@@ -88,28 +88,12 @@ window.caseStudyData = {
         "note": "Wheel reach, joint angles, and chassis interfaces were designed together."
       },
       {
-        "id": "decisions",
-        "label": "Decisions",
-        "title": "U-joint angles and phasing",
-        "paragraphs": [
-          "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
-          "I set both bends to 27.5°, the smallest angle the physical constraints allowed."
-        ],
-        "detailParagraphs": [
-          "A bent U-joint introduces rotational speed variation. I compared shaft angles and yoke phasing, choosing matched bends around 27.5° to cancel that variation in the ideal paired-joint model.",
-          "Packaging could not be judged by clearance alone: misalignment and phase error degrade the cancellation. The sensitivity case with 3° of each predicts a 1.032 maximum speed ratio, giving the geometry review a concrete consequence."
-        ],
-        "image": 2,
-        "evidence": "Kinematic model",
-        "note": "Speed-ratio modeling informed the final column geometry."
-      },
-      {
         "id": "build",
-        "label": "Build",
-        "title": "Bearing cages, screws, and fabrication",
+        "label": "Free play",
+        "title": "What took the free play out",
         "paragraphs": [
-          "A single bearing cage was lighter, but it could add slop. Two cages tolerated imperfection but were heavier. The V2 layout keeps two, with only one bearing in the lower one.",
-          "Mk.8 uses M4 screws seated on flats machined into the lower shaft. I made every steering part: waterjet-cut rack mounts, lathe-turned shafts, and TIG-welded mounts on the chassis."
+          "Three things took it out. The screws seat on flats, and there are two bearing cages. The lower shaft has its bore diameter held to ±0.003 in for the steering rack. Mk.8 measures about 1°, within the goal.",
+          "A single cage would have been lighter, but it could add slop. I made every steering part: waterjet-cut rack mounts, lathe-turned shafts, and TIG-welded mounts on the chassis. A jig seated on two chassis tubes held the upper bearing cage in place while its two support tubes were welded."
         ],
         "detailParagraphs": [
           "I waterjet-cut rack mounts, lathe-turned shafts, and TIG-welded the chassis integration. Removing bearing-cage material traded mass against stiffness; critical fasteners and preload-aware retention addressed play at the interfaces.",
@@ -121,11 +105,11 @@ window.caseStudyData = {
       },
       {
         "id": "validation",
-        "label": "Validation",
-        "title": "Shaft sizing and operation",
+        "label": "Strength",
+        "title": "Shaft and screw strength",
         "paragraphs": [
-          "Peak tire friction and Ackermann geometry gave a calculated worst-case torque of 50 N·m. I sized each shaft by hand and checked it in FEA before making it.",
-          "Free play is now within the goal. Mk.8 measures about 1°."
+          "I sized each shaft by hand and checked it in FEA before making it. The lower shaft was run at 100 N·m, twice the calculated 50 N·m worst case: factor of safety 2.1 on the shaft section. The stress peak is at the fixed cross holes, where the model is held.",
+          "Its two screws are now M4, seated on flats. The fatigue estimate gives them about 5 endurance events."
         ],
         "detailParagraphs": [
           "Peak tire friction and Ackermann geometry produced a calculated worst-case torque of 50 N·m. I sized each shaft in torsion by hand and cross-checked it in FEA before fabricating the assembly.",
@@ -134,6 +118,22 @@ window.caseStudyData = {
         "image": 3,
         "evidence": "Shaft sizing model",
         "note": "Hand calculations and FEA informed shaft sizing."
+      },
+      {
+        "id": "decisions",
+        "label": "Linear output",
+        "title": "U-joint angles and phasing",
+        "paragraphs": [
+          "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+          "I set both bends to 27.5°, the smallest angle the physical constraints allowed. The linear steering output is calculated, not yet measured."
+        ],
+        "detailParagraphs": [
+          "A bent U-joint introduces rotational speed variation. I compared shaft angles and yoke phasing, choosing matched bends around 27.5° to cancel that variation in the ideal paired-joint model.",
+          "Packaging could not be judged by clearance alone: misalignment and phase error degrade the cancellation. The sensitivity case with 3° of each predicts a 1.032 maximum speed ratio, giving the geometry review a concrete consequence."
+        ],
+        "image": 2,
+        "evidence": "Kinematic model",
+        "note": "Speed-ratio modeling informed the final column geometry."
       }
     ],
     next: 'vineRobot'
@@ -432,7 +432,7 @@ window.caseStudyData = {
           "Processed measurement"
         ]
       ],
-      "iteration": "The X axis ran unevenly near both ends because 3D-printing tolerances left its guide rods slightly out of parallel. Next version: CNC-machined parts, a PCB, and independent geometry checks."
+      "iteration": "The X axis has more drag near both ends because 3D-printing tolerances left its guide rods about 0.8 mm further apart at one end than at the other. It still runs, and use is not affected. Next version: rods parallel within 0.1 mm, CNC-machined parts, a PCB, and independent geometry checks."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/scanner-wide-1800.webp?v=ffd3ab3e99cd",
@@ -637,7 +637,7 @@ window.caseStudyData = {
         "title": "Rotor mass and predicted temperature",
         "paragraphs": [
           "Each version went through the model. Some were dropped because their temperature was wrong, others because they were hard to make.",
-          "V3 has 22% less mass than Mk.7, and its front rotor is predicted to spend 94.2% of the time in the band after three warm-up laps. Wider pocket corners lower the peak stress."
+          "V3 has 22% less mass than Mk.7, and its front rotor is predicted to spend 94.2% of the time in the band after three warm-up laps. Wider pocket corners lower the peak stress. The disc is specified at 0.187 ±0.002 in thick, with faces parallel within 0.001 in and flat within 0.002 in, because uneven thickness makes the pedal pulse."
         ],
         "detailParagraphs": [
           "The Mk.8 design moves from 1.39 to 1.07 lb and from 11.55 to 9.35 lb·in² of rotational inertia: reductions of 23% and 19% relative to Mk.7. The review pairs ASTM A48 Class 40 cast iron with Wilwood GP200 calipers and BP28 pads.",
@@ -792,7 +792,7 @@ window.caseStudyData = {
         "label": "Thermal model",
         "title": "A thermal model validated on a PC cooler",
         "paragraphs": [
-          "To size the water loop, I used a thermal model I had built for a PC liquid cooler and validated on one Core Ultra 9 285K at four power settings.",
+          "To size the water loop, I used a thermal model I had validated on a PC cooler. I had built it for that cooler and checked it on one Core Ultra 9 285K at four power settings.",
           "With an offset set by hand for each run, it ended within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot. For the jacket I assumed a different thermal resistance, so those figures are estimates."
         ],
         "detailParagraphs": [
@@ -809,8 +809,8 @@ window.caseStudyData = {
         "label": "Build & test",
         "title": "Machined, sealed and tested",
         "paragraphs": [
-          "I machined the waterblock on the waterjet and the CNC mill, assembled the module, and ran the tests. The cold heatsink started at 23°C and read below 7°C from minute four.",
-          "The module drew a measured 96 W, and no leak was seen."
+          "I machined the waterblock on the waterjet and the CNC mill, and held the depth and width of its O-ring groove to ±0.005 in, where the seal needs it. The face against the Peltier modules needed no tight flatness, because thermal grease fills that gap.",
+          "I assembled the module and ran the tests. The cold heatsink started at 23°C and read below 7°C from minute four, on a measured 96 W. No leak was seen."
         ],
         "detailParagraphs": [
           "The cover was cut on the waterjet, and its two ports are threaded for the hose fittings. The base took about two hours on the CNC mill, because the channels are deep. The loop did not leak on its first assembly. What mattered was the O-ring groove, a fill point at the highest position and patience in getting the air out.",
@@ -1578,8 +1578,8 @@ window.caseStudyData = {
         "label": "Iteration",
         "title": "Waterjet fit and cue machining",
         "paragraphs": [
-          "Our first plates were plasma-cut and could not hold the tolerances, even after hours of sanding and grinding. We switched to the waterjet, which cuts far more accurately.",
-          "I turned the long cue on a lathe, where the challenge was one consistent diameter, and machined the base on a conversational mill."
+          "Our first plates were plasma-cut and could not hold the tolerances, even after hours of sanding and grinding. Screw holes needed 0.010 in accuracy, and plasma cutting could not even keep them round. We switched to the waterjet, which cuts far more accurately.",
+          "I turned the long cue on a lathe, where the challenge was one consistent diameter, and machined the base on a conversational mill, with 0.005 in of clearance left for the epoxy."
         ],
         "detailParagraphs": [
           "Early plasma-cut plates had poorly controlled tolerances. The final build used waterjet parts to improve fit, changing the manufacturing route in response to assembly problems.",

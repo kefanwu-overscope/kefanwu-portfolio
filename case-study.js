@@ -83,13 +83,13 @@
   // pinned scroll story (a QA switch). Every other project keeps it.
   const TOUR_PROJECTS = {
     // Two chapters (2026-12-15): Design, eight steps (twelve until machining-20261216, which drops goal, requirements, phasing and build); Fabrication, five (named How it was made until the navigator release).
-    steering: { id: 'steering-20261203', steps: 15, chapters: [['Design', 10], ['Fabrication', 5]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
+    steering: { id: 'steering-20261203', steps: 15, chapters: [['Design', 8], ['Fabrication', 7]], subject: 'steering', footprint: { x0: 0.300, x1: 0.699, y0: 0.160, y1: 0.839 } },
     // Two chapters (2026-12-24): Design, nine steps; Fabrication, five.
     vineRobot: { id: 'vineRobot-20261223', module: '20261223', steps: 14, chapters: [['Design', 9], ['Fabrication', 5]], subject: 'vine robot', footprint: { x0: 0.333, x1: 0.667, y0: 0.194, y1: 0.806 }, solid: true },
     // Two chapters: Design (nine steps) and Fabrication (four).
     aura: { id: 'aura-20261223', module: '20261223', steps: 13, chapters: [['Design', 9], ['Fabrication', 4]], subject: 'swerve module', footprint: { x0: 0.220, x1: 0.780, y0: 0.178, y1: 0.821 } },
     // Two chapters: Design (eleven steps) and Fabrication (six).
-    jacket: { id: 'jacket-20270113', module: '20270113', steps: 17, chapters: [['Design', 11], ['Fabrication', 6]], subject: 'heated and cooled jacket', footprint: { x0: 0.269, x1: 0.731, y0: 0.146, y1: 0.855 } },
+    jacket: { id: 'jacket-20270113', module: '20270113', steps: 14, chapters: [['Design', 9], ['Fabrication', 5]], subject: 'heated and cooled jacket', footprint: { x0: 0.269, x1: 0.731, y0: 0.146, y1: 0.855 } },
     // Two chapters: Design (five steps) and Fabrication (four).
     seat: { id: 'seat-20261223', module: '20261223', steps: 9, chapters: [['Design', 5], ['Fabrication', 4]], subject: 'driver seat', footprint: { x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 } },
     // Two chapters (2026-12-24): Design, three steps; Fabrication, eight.
@@ -231,7 +231,7 @@
   // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
   const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', jacket: 'assets/editorial/home-models-20270113/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20270107/', materialTest: 'assets/editorial/home-models-20261227/', lineFollower: 'assets/editorial/home-models-20261227/', pool: 'assets/editorial/home-models-20261229/', telecaster: 'assets/editorial/home-models-20261229/', education: 'assets/editorial/home-models-20270103/', ftc: 'assets/editorial/home-models-20270103/' };
   // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
-  const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc'];
+  const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc', 'jacket'];
   const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
   const coverFiles = (key) => {
     const coverDirectory = tourCover(key) ? TOUR_COVERS[key] : key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-assembly-20261223/' : key === 'jacket' ? 'assets/editorial/jacket-20261223/' : 'assets/editorial/white-20261011/';

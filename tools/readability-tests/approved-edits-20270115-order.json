@@ -1,0 +1,385 @@
+{
+ "status": "owner approval 2026-12-27 (\"按这个改\"): the steering page in the order of its tour, and what took the free play out (screws on flats, two bearing cages, the lower-shaft bore for the rack held to ±0.003 in); and the tolerances and fits, dictated by the owner on 2026-12-27. Chapter numbers here are the archive's; the page shows constraint, build, validation, decisions.",
+ "order": {
+  "steering": [
+   "constraint",
+   "build",
+   "validation",
+   "decisions"
+  ]
+ },
+ "edits": [
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    4,
+    "items"
+   ],
+   "from": [
+    {
+     "id": "steering-made-shaft-turned",
+     "label": "Lower steering shaft, turned",
+     "value": "Turned to its 22 mm and 19.05 mm diameters and bored at both ends."
+    },
+    {
+     "id": "steering-made-shaft-milled",
+     "label": "Lower steering shaft, milled",
+     "value": "Four flats and two 4.05 mm cross holes, machined on the mill."
+    },
+    {
+     "id": "steering-made-cage-turned",
+     "label": "Upper bearing cage, turned",
+     "value": "Turned from 3 in rod, with both bearing seats bored to 1.625 in."
+    },
+    {
+     "id": "steering-made-insert-welds",
+     "label": "Splined inserts, TIG-welded",
+     "value": "Welded into both ends of the shaft between the U-joints."
+    },
+    {
+     "id": "steering-made-rack-mounts",
+     "label": "Rack mounts, TIG-welded",
+     "value": "Cut from 3/16 in plate, then TIG-welded."
+    }
+   ],
+   "value": [
+    {
+     "id": "steering-made-shaft-turned",
+     "label": "Lower steering shaft, turned",
+     "value": "Turned to 22 mm and 19.05 mm, the rack-end bore diameter to ±0.003 in."
+    },
+    {
+     "id": "steering-made-shaft-milled",
+     "label": "Lower steering shaft, milled",
+     "value": "Four flats and two 4.05 mm cross holes, machined on the mill."
+    },
+    {
+     "id": "steering-made-cage-turned",
+     "label": "Upper bearing cage, turned",
+     "value": "Turned from 3 in rod, with both bearing seats bored to 1.625 in."
+    },
+    {
+     "id": "steering-made-cage-jig",
+     "label": "Upper cage, welded in its jig",
+     "value": "Held on two chassis tubes while its two support tubes are welded."
+    },
+    {
+     "id": "steering-made-insert-welds",
+     "label": "Splined inserts, TIG-welded",
+     "value": "Welded into both ends of the shaft between the U-joints."
+    },
+    {
+     "id": "steering-made-rack-mounts",
+     "label": "Rack mounts, TIG-welded",
+     "value": "Cut from 3/16 in plate, then TIG-welded."
+    }
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "engineering",
+    "goal"
+   ],
+   "from": "The main goal was steering free play within 2°. The second was a lower steering shaft whose screws do not shear. The third was a steering output as linear as possible.",
+   "value": "The main goal: steering free play within 2°. Second goal: lower-shaft screws that do not shear. Third goal: a steering output as linear as possible."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "engineering",
+    "checks",
+    0,
+    1
+   ],
+   "from": "Goal: within 2°",
+   "value": "Goal: within 2°. Screws on flats, two bearing cages, and the rack bore’s diameter to ±0.003 in"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "engineering",
+    "checks",
+    4,
+    2
+   ],
+   "from": "M4 screws on machined flats.",
+   "value": "M4 screws on machined flats, run without reported issues."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "summary",
+    1,
+    1
+   ],
+   "from": "About 1° of measured steering free play, against 5° on Mk.7 when new. Wheel 3.5 in closer to the driver.",
+   "value": "About 1° of measured steering free play, against 5° on Mk.7 when new. Screws on flats, two bearing cages, and the rack bore’s diameter to ±0.003 in took it out."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    3,
+    "items",
+    3,
+    "value"
+   ],
+   "from": "I planned a 19-step assembly sequence covering the bearing press fits, the welds to the chassis and the joint connections, ending with every critical fastener torqued or lock-wired.",
+   "value": "I planned a 19-step assembly sequence covering the bearing fits, the welds to the chassis and the joint connections, ending with every critical fastener torqued or lock-wired."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    7
+   ],
+   "value": {
+    "id": "steering-tolerances",
+    "title": "Tolerances and fits",
+    "items": [
+     {
+      "id": "steering-tolerance-rack-bore",
+      "label": "Lower-shaft bore for the steering rack",
+      "value": "Diameter ±0.003 in. Measured with a caliper."
+     },
+     {
+      "id": "steering-tolerance-seats",
+      "label": "Bearing seats in the cages",
+      "value": "1.625 in, +0.003 in. Slip fit with green Loctite. Measured with a caliper."
+     },
+     {
+      "id": "steering-tolerance-shaft",
+      "label": "Shaft where the bearings sit",
+      "value": "19.05 mm (0.750 in), −0.003 in. Slip fit with green Loctite. Measured with a micrometer."
+     },
+     {
+      "id": "steering-tolerance-why",
+      "label": "Why these fits",
+      "value": "Slip fits with green Loctite: seats +0.003 in, shaft −0.003 in. The tolerances point away from each other, so the parts always slide together, and the Loctite takes up the clearance."
+     },
+     {
+      "id": "steering-support-tubes",
+      "label": "Upper cage's support tubes",
+      "value": "Two tubes, 5/8 in outer diameter and 0.049 in wall, join the cage to the chassis."
+     }
+    ]
+   },
+   "add": true
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "jacket",
+    "sections",
+    2,
+    "items",
+    1,
+    "value"
+   ],
+   "from": "Milled on the CNC mill in about two hours: 16 channels, 6 mm deep, and an O-ring groove.",
+   "value": "Milled on the CNC mill in about two hours: 16 channels, 6 mm deep, and an O-ring groove, its depth and width held to ±0.005 in."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "jacket",
+    "sections",
+    5
+   ],
+   "value": {
+    "id": "jacket-tolerances",
+    "title": "Tolerances",
+    "items": [
+     {
+      "id": "jacket-tolerance-groove",
+      "label": "O-ring groove, depth and width",
+      "value": "±0.005 in. The seal depends on both."
+     },
+     {
+      "id": "jacket-tolerance-face",
+      "label": "Face against the Peltier modules",
+      "value": "No tight flatness needed: thermal grease fills the gap."
+     },
+     {
+      "id": "jacket-tolerance-why",
+      "label": "Why",
+      "value": "The tolerance is spent where the seal needs it."
+     }
+    ]
+   },
+   "add": true
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    0,
+    "paragraphs"
+   ],
+   "from": [
+    "Mk.7 had 5° when new and 10° after approximately 40 km. That made the car unpleasant to drive. On Mk.7 the two screws in the lower steering shaft sheared.",
+    "I was steering lead in the Cockpit subteam and wrote the requirements for the new column."
+   ],
+   "value": [
+    "Mk.7 had 5° when new and 10° after approximately 40 km. That made the car unpleasant to drive. The two screws in its lower shaft also sheared.",
+    "I was steering lead in the Cockpit subteam and wrote the requirements for the new column."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    1,
+    "paragraphs"
+   ],
+   "from": [
+    "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+    "I set both bends to 27.5°, the smallest angle the physical constraints allowed."
+   ],
+   "value": [
+    "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+    "I set both bends to 27.5°, the smallest angle the physical constraints allowed. The linear steering output is calculated, not yet measured."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    2,
+    "paragraphs"
+   ],
+   "from": [
+    "A single bearing cage was lighter, but it could add slop. Two cages tolerated imperfection but were heavier. The V2 layout keeps two, with only one bearing in the lower one.",
+    "Mk.8 uses M4 screws seated on flats machined into the lower shaft. I made every steering part: waterjet-cut rack mounts, lathe-turned shafts, and TIG-welded mounts on the chassis."
+   ],
+   "value": [
+    "Three things took it out. The screws seat on flats, and there are two bearing cages. The lower shaft has its bore diameter held to ±0.003 in for the steering rack. Mk.8 measures about 1°, within the goal.",
+    "A single cage would have been lighter, but it could add slop. I made every steering part: waterjet-cut rack mounts, lathe-turned shafts, and TIG-welded mounts on the chassis. A jig seated on two chassis tubes held the upper bearing cage in place while its two support tubes were welded."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "Peak tire friction and Ackermann geometry gave a calculated worst-case torque of 50 N·m. I sized each shaft by hand and checked it in FEA before making it.",
+    "Free play is now within the goal. Mk.8 measures about 1°."
+   ],
+   "value": [
+    "I sized each shaft by hand and checked it in FEA before making it. The lower shaft was run at 100 N·m, twice the calculated 50 N·m worst case: factor of safety 2.1 on the shaft section. The stress peak is at the fixed cross holes, where the model is held.",
+    "Its two screws are now M4, seated on flats. The fatigue estimate gives them about 5 endurance events."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "jacket",
+    "chapters",
+    2,
+    "paragraphs"
+   ],
+   "from": [
+    "To size the water loop, I used a thermal model I had built for a PC liquid cooler and validated on one Core Ultra 9 285K at four power settings.",
+    "With an offset set by hand for each run, it ended within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot. For the jacket I assumed a different thermal resistance, so those figures are estimates."
+   ],
+   "value": [
+    "To size the water loop, I used a thermal model I had validated on a PC cooler. I had built it for that cooler and checked it on one Core Ultra 9 285K at four power settings.",
+    "With an offset set by hand for each run, it ended within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot. For the jacket I assumed a different thermal resistance, so those figures are estimates."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "jacket",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "I machined the waterblock on the waterjet and the CNC mill, assembled the module, and ran the tests. The cold heatsink started at 23°C and read below 7°C from minute four.",
+    "The module drew a measured 96 W, and no leak was seen."
+   ],
+   "value": [
+    "I machined the waterblock on the waterjet and the CNC mill, and held the depth and width of its O-ring groove to ±0.005 in, where the seal needs it. The face against the Peltier modules needed no tight flatness, because thermal grease fills that gap.",
+    "I assembled the module and ran the tests. The cold heatsink started at 23°C and read below 7°C from minute four, on a measured 96 W. No leak was seen."
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    2,
+    "title"
+   ],
+   "from": "Bearing cages, screws, and fabrication",
+   "value": "What took the free play out"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    3,
+    "title"
+   ],
+   "from": "Shaft sizing and operation",
+   "value": "Shaft and screw strength"
+  }
+ ],
+ "labels": [
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    1,
+    "label"
+   ],
+   "from": "Decisions",
+   "value": "Linear output"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    2,
+    "label"
+   ],
+   "from": "Build",
+   "value": "Free play"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    3,
+    "label"
+   ],
+   "from": "Validation",
+   "value": "Strength"
+  }
+ ]
+}

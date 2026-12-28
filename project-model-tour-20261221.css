@@ -350,3 +350,8 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 @media (max-width: 359px) { .case-tour[data-tour^="education"] .tour-caption { height: 138px; } }
 /* (2026-12-25) the loading line above the picture on narrow stages: at its foot it ran through the caption's last line */
 @media (max-width: 899px), (max-aspect-ratio: 4/5) { .case-tour .tour-wait { top: 8px; bottom: auto; } }
+
+/* order-20270115: jA/Cket's tour has fourteen steps too, with captions no longer than before: its box stays the common one on a tablet, its own on a phone.
+   steering-jig-20270115: steering's three-line captions keep their last line on phones up to 389 px wide. */
+@media (min-width: 701px) and (max-width: 899px), (min-width: 701px) and (max-aspect-ratio: 4/5) { .case-tour[data-tour^="jacket"][data-tour-steps] .tour-caption { height: 108px; } }
+@media (max-width: 389px) { .case-tour[data-tour^="steering"] .tour-caption { height: 116px; } }

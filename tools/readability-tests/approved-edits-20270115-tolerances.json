@@ -1,0 +1,231 @@
+{
+ "status": "owner approval 2026-12-27: tolerances on the brake, scanner and Pool Sniper pages. The brake disc numbers are a specification and 0.1 mm is a target, neither is measured; the scanner's 0.8 mm only adds drag and does not affect use.",
+ "edits": [
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "engineering",
+    "iteration"
+   ],
+   "from": "The X axis ran unevenly near both ends because 3D-printing tolerances left its guide rods slightly out of parallel. Next version: CNC-machined parts, a PCB, and independent geometry checks.",
+   "value": "The X axis has more drag near both ends because 3D-printing tolerances left its guide rods about 0.8 mm further apart at one end than at the other. It still runs, and use is not affected. Next version: rods parallel within 0.1 mm, CNC-machined parts, a PCB, and independent geometry checks."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "scanner",
+    "sections",
+    0,
+    "items"
+   ],
+   "from": [
+    {
+     "id": "SC-01",
+     "label": "Gantry transmission",
+     "value": "Two NEMA 17 motors, commanded to the same position by the firmware, drive Y through the dual 235 mm M8 lead screws, guided by two M8 steel rods; a NEMA 17 24B motor and 2GT belt drive X."
+    },
+    {
+     "id": "SC-02",
+     "label": "Retained pan / tilt",
+     "value": "Two MG996R servos retained for wide-range, lower-precision scanning."
+    },
+    {
+     "id": "SC-03",
+     "label": "Power and cooling",
+     "value": "LRS-150-12 supply and two TL-9015 PWM cooling fans; the fans cool both the drivers and the power supply. A 12 V to 5 V converter feeds the TFmini-S a steady 5.1 V, and each DRV8825’s motor current was set with its on-board potentiometer."
+    },
+    {
+     "id": "SC-04",
+     "label": "Driver protection",
+     "value": "Three DRV8825 drivers, each with a 100 µF VMOT capacitor; one 15 A fuse before the E-stop and three 2 A branch fuses."
+    },
+    {
+     "id": "SC-11",
+     "label": "Circuit",
+     "value": "Three DRV8825 drivers, each on its own mini breadboard, take STEP and DIR from the controller; the emergency stop cuts their 12 V while the controller stays live."
+    },
+    {
+     "id": "SC-07",
+     "label": "Power-up sequence",
+     "value": "Because of how the E-stop and the 12 V-to-5 V converter are wired, the scanner has a fixed start-up order: E-stop engaged, supply on, controller on, E-stop released, then the start button. The order is needed to get correct sensor data."
+    },
+    {
+     "id": "SC-10",
+     "label": "Frame",
+     "value": "The side plates and the top frame are acrylic."
+    }
+   ],
+   "value": [
+    {
+     "id": "SC-01",
+     "label": "Gantry transmission",
+     "value": "Two NEMA 17 motors, commanded to the same position by the firmware, drive Y through the dual 235 mm M8 lead screws, guided by two M8 steel rods; a NEMA 17 24B motor and 2GT belt drive X."
+    },
+    {
+     "id": "SC-02",
+     "label": "Retained pan / tilt",
+     "value": "Two MG996R servos retained for wide-range, lower-precision scanning."
+    },
+    {
+     "id": "SC-03",
+     "label": "Power and cooling",
+     "value": "LRS-150-12 supply and two TL-9015 PWM cooling fans; the fans cool both the drivers and the power supply. A 12 V to 5 V converter feeds the TFmini-S a steady 5.1 V, and each DRV8825’s motor current was set with its on-board potentiometer."
+    },
+    {
+     "id": "SC-04",
+     "label": "Driver protection",
+     "value": "Three DRV8825 drivers, each with a 100 µF VMOT capacitor; one 15 A fuse before the E-stop and three 2 A branch fuses."
+    },
+    {
+     "id": "SC-11",
+     "label": "Circuit",
+     "value": "Three DRV8825 drivers, each on its own mini breadboard, take STEP and DIR from the controller; the emergency stop cuts their 12 V while the controller stays live."
+    },
+    {
+     "id": "SC-07",
+     "label": "Power-up sequence",
+     "value": "Because of how the E-stop and the 12 V-to-5 V converter are wired, the scanner has a fixed start-up order: E-stop engaged, supply on, controller on, E-stop released, then the start button. The order is needed to get correct sensor data."
+    },
+    {
+     "id": "SC-10",
+     "label": "Frame",
+     "value": "The side plates and the top frame are acrylic."
+    },
+    {
+     "id": "SC-12",
+     "label": "X-axis drag",
+     "value": "The guide rods, about 0.8 mm further apart at the right end, only add drag; the axis runs normally and use is not affected. Right is as seen from the front. The animation marks the difference as +0.8 mm and exaggerates it."
+    },
+    {
+     "id": "SC-13",
+     "label": "Guide-rod target",
+     "value": "An improvement for the next version: the two horizontal rods parallel within 0.1 mm over their length."
+    }
+   ]
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "scanner",
+    "sections",
+    2,
+    "items",
+    6,
+    "value"
+   ],
+   "from": "The project changed both the motion architecture and the operating range in response to observed errors. The X axis ran unevenly near both ends of travel: the team traced it to the two horizontal M8 guide rods being slightly out of parallel because of 3D-printing tolerances, which raised resistance at the ends, and planned CNC-machined parts or a design with more tolerance. Unmanaged wiring made first-day faults hard to trace; the whole system was rewired over about three hours before debugging, and testing then went smoothly. Building the software in separate blocks, first a script that only read the LiDAR, then one that only moved a single stepper, then combining them step by step, made debugging much easier. A next version would replace the breadboards with a PCB; independent geometry checks would quantify full point-cloud accuracy.",
+   "value": "The project changed both the motion architecture and the operating range in response to observed errors. The X axis has more drag near both ends of travel, which does not affect use: the team traced it to the two horizontal M8 guide rods being slightly out of parallel, about 0.8 mm further apart at the right end than at the left, because of 3D-printing tolerances, which raised resistance at the ends, and planned CNC-machined parts or a design with more tolerance. Unmanaged wiring made first-day faults hard to trace; the whole system was rewired over about three hours before debugging, and testing then went smoothly. Building the software in separate blocks, first a script that only read the LiDAR, then one that only moved a single stepper, then combining them step by step, made debugging much easier. A next version would replace the breadboards with a PCB; independent geometry checks would quantify full point-cloud accuracy."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    6,
+    "items"
+   ],
+   "from": [
+    {
+     "id": "brakeSim-made-waterjet",
+     "label": "Waterjet",
+     "value": "The rotor is cut on a waterjet."
+    },
+    {
+     "id": "brakeSim-made-ground",
+     "label": "Grinding",
+     "value": "After waterjet cutting, the rotor is surface-ground."
+    }
+   ],
+   "value": [
+    {
+     "id": "brakeSim-made-waterjet",
+     "label": "Waterjet",
+     "value": "The rotor is cut on a waterjet."
+    },
+    {
+     "id": "brakeSim-made-ground",
+     "label": "Grinding",
+     "value": "After waterjet cutting, the rotor is surface-ground, specified at 0.187 ±0.002 in thick, faces parallel within 0.001 in."
+    },
+    {
+     "id": "brakeSim-spec-thickness",
+     "label": "Specified thickness",
+     "value": "0.187 ±0.002 in. Measure with a micrometer at eight points around the pad track."
+    },
+    {
+     "id": "brakeSim-spec-parallel",
+     "label": "Specified parallelism",
+     "value": "The two faces parallel within 0.001 in, because uneven thickness makes the pedal pulse. This is the largest of the eight micrometer readings minus the smallest."
+    },
+    {
+     "id": "brakeSim-spec-flat",
+     "label": "Specified flatness",
+     "value": "0.002 in per face. Rest the disc on three supports on a surface plate and sweep a dial indicator over the face."
+    }
+   ]
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    0,
+    "items",
+    3,
+    "value"
+   ],
+   "from": "I machined the aluminum cue base on a conversational mill.",
+   "value": "I machined the aluminum cue base on a conversational mill. I left 0.005 in of clearance in the base for the epoxy."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "pool",
+    "sections",
+    0,
+    "items",
+    5,
+    "value"
+   ],
+   "from": "Early plasma-cut plates had poorly controlled tolerances.",
+   "value": "Early plasma-cut plates had poorly controlled tolerances. Screw holes needed 0.010 in accuracy; plasma cutting could not even keep them round."
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "chapters",
+    2,
+    "paragraphs"
+   ],
+   "from": [
+    "Each version went through the model. Some were dropped because their temperature was wrong, others because they were hard to make.",
+    "V3 has 22% less mass than Mk.7, and its front rotor is predicted to spend 94.2% of the time in the band after three warm-up laps. Wider pocket corners lower the peak stress."
+   ],
+   "value": [
+    "Each version went through the model. Some were dropped because their temperature was wrong, others because they were hard to make.",
+    "V3 has 22% less mass than Mk.7, and its front rotor is predicted to spend 94.2% of the time in the band after three warm-up laps. Wider pocket corners lower the peak stress. The disc is specified at 0.187 ±0.002 in thick, with faces parallel within 0.001 in and flat within 0.002 in, because uneven thickness makes the pedal pulse."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "pool",
+    "chapters",
+    2,
+    "paragraphs"
+   ],
+   "from": [
+    "Our first plates were plasma-cut and could not hold the tolerances, even after hours of sanding and grinding. We switched to the waterjet, which cuts far more accurately.",
+    "I turned the long cue on a lathe, where the challenge was one consistent diameter, and machined the base on a conversational mill."
+   ],
+   "value": [
+    "Our first plates were plasma-cut and could not hold the tolerances, even after hours of sanding and grinding. Screw holes needed 0.010 in accuracy, and plasma cutting could not even keep them round. We switched to the waterjet, which cuts far more accurately.",
+    "I turned the long cue on a lathe, where the challenge was one consistent diameter, and machined the base on a conversational mill, with 0.005 in of clearance left for the epoxy."
+   ]
+  }
+ ]
+}

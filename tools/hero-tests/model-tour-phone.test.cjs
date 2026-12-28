@@ -24,7 +24,7 @@ let chromium = null;
 try { ({ chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright")); } catch (e) { /* skipped below */ }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const TOURS = { steering: "case-study.html?project=steering", vineRobot: "project-3d.html?project=vineRobot" };
-const EVIDENCE = { steering: ["ripple Calculated", "fea FEA", "stress FEA", "fatigue Estimate"], vineRobot: ["result Completed experiment", "vessel Tested, then simulated", "converters Built + used"] };
+const EVIDENCE = { steering: ["result Measured", "fatigue Estimate", "ripple Calculated"], vineRobot: ["result Completed experiment", "vessel Tested, then simulated", "converters Built + used"] };
 
 function startServer() {
   const server = http.createServer((req, res) => {
@@ -114,7 +114,7 @@ test("the tours on phones", { skip: chromium ? false : "Playwright is not availa
         }
         assert.deepEqual(said, EVIDENCE[tour], "the kind of evidence");
         assert.equal(heights.size, 1, `${tour} ${width}x${height}: the stage keeps its height (${[...heights]})`);
-        assert.ok(leaders >= (tour === "vineRobot" ? 2 : 5), `${leaders} leaders were measured`);
+        assert.ok(leaders >= (tour === "vineRobot" ? 2 : 4), `${leaders} leaders were measured`);
         const spare = -Math.max(...lasts);
         assert.ok(spare >= 10 && spare <= 14, `${tour} ${width}: the box holds the longest caption and ${spare} px more`);
         assert.deepEqual(errors, []);
@@ -125,7 +125,7 @@ test("the tours on phones", { skip: chromium ? false : "Playwright is not availa
     await t.test("the row and the chapters' names from the page's margin; reduced motion: the name in Play's place", async () => {
       for (const tour of Object.keys(TOURS)) for (const [width, height, still] of [[390, 844], [320, 740], [390, 844, true]]) {
         const at = `${tour} ${width}${still ? ", reduced motion" : ""}`, { ctx, page, errors } = await open(width, height, tour, still ? { reducedMotion: "reduce" } : {});
-        await page.evaluate(() => window.__caseTour.seekBeat(8)); await sleep(150); // ("Final hardware", the longest name)
+        await page.evaluate((i) => window.__caseTour.seekBeat(i), tour === "steering" ? 2 : 8); await sleep(150); // ("Sheared screws", the longest name)
         const r = await row(page), b = r.buttons, near = (a, v, what, by = 1.1) => assert.ok(Math.abs(a - v) <= by, `${at}: ${what} (${a}, not ${v})`);
         for (const [name, button] of Object.entries(b)) assert.ok(button.height >= 44 && (button.width >= 44 || /name/.test(name)) && button.clear, `${at}: ${name} is ${button.width} x ${button.height}${button.clear ? "" : ", covered"}`);
         if (still) { assert.equal(b.play, undefined, `${at}: no Play`); near(b.name.words.left, 20, "the name on the margin"); }
@@ -186,7 +186,7 @@ test("the tours on phones", { skip: chromium ? false : "Playwright is not availa
     await t.test("a tablet keeps the label over the title, Play beside it and the smaller words, also after the window was a phone's", async () => {
       const { ctx, page, errors } = await open(768, 1024, "steering", { deviceScaleFactor: 2 });
       const tablet = async (when) => {
-        await page.evaluate(() => window.__caseTour.seekBeat(2)); await sleep(250); // (the bends: the free-play beat before them has no leader)
+        await page.evaluate(() => window.__caseTour.seekBeat(6)); await sleep(250); // (the bends: the one Design beat but the opening with a leader)
         const s = await look(page), r = await row(page);
         assert.deepEqual([s.label > 0, s.sizes, s.caption.height], [true, [17, 14, 13], 108], when);
         assert.ok(r.buttons.play.top < r.buttons.name.top - 100 && r.buttons.previous.left < r.buttons.name.left, `${when}: Play beside the label, the arrows on both sides`);

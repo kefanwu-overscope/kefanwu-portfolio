@@ -1,0 +1,39 @@
+{
+  "project": "jacket",
+  "revision": "home-models-20270115",
+  "what": "The hoses are taken off, the pack opens on its far side, and the battery, the heating module and the cooling module come out and stand beside the jacket, turned to show their fronts.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/jacket/card.mjs",
+  "motionSha256": "118c4111314820841d87a309755ab09e6886ba54270b34ed28b1035c5bc4722b",
+  "sourceManifest": "assets/model-tour/jacket-whole-20270113/manifest.773499ba27f0e999.json",
+  "sourceManifestSha256": "773499ba27f0e9998e4bf1e123f6a68c2a882df5a475dc60e783b20ce3cd6817",
+  "camera": {
+    "position": [
+      -8.801418085654364,
+      4.320143893184498,
+      -8.49853999333381
+    ],
+    "target": [
+      0.2668509078234462,
+      1.2973875620252266,
+      -1.2439247985515656
+    ],
+    "up": [
+      0.1966980114623935,
+      0.9677542163949759,
+      0.15735840916991498
+    ],
+    "zoom": 1,
+    "frameWidth": 12.461751795681234,
+    "frameAspect": 1.4988290398126465
+  },
+  "cover": "assets/editorial/home-models-20270113/jacket-wide-1800.webp?v=193b51411231",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1819210,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

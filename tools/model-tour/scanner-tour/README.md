@@ -18,7 +18,7 @@ Design (nine) and Fabrication (four). The staging, the views, the times and the 
 | Integrated scan | The carriage crosses, the gantry steps up, the carriage crosses back, from low to high. The scan's picture grows beside it: its newest cell is always where the beam is. The first rows are slow, the rest run |
 | Reconstruction | The same scene goes on: the scanner leaves, the view turns to the ring as the sensor saw it, and the cells melt into the smoothed picture |
 | Frame | Close by, the left tower comes down on the base with its clamp and switches and is bolted; its clear side plate comes from behind and is screwed to the clamp. The right side the same, then rods and lead screws; the gantry comes down on the lead screws' ends and they wind it down as they turn. Top clamps, clear top frame, supply and stop |
-| Tolerance | The carriage halts its way to both ends of its travel; over the two horizontal rods their lines, one of them out of parallel |
+| Tolerance | The carriage slows towards both ends of its travel (added drag; the axis runs normally); over the two horizontal rods their lines, further apart at the right end (seen from the front), and a dimension at each end, "+0.8 mm" at the wider one; the 0.8 mm is the owner's, the drawn gap exaggerates it |
 | Electronics | The boards and their wires, already joined, go into the blue box, the back plate and its fan close it, copper foil goes round the outside, the box is set down behind the supply and screwed; the sensor's sleeve comes out of it |
 | Status | Homing once more, a pass across, and back to frame 0 |
 
@@ -37,8 +37,8 @@ Design (nine) and Fabrication (four). The staging, the views, the times and the 
     not taken from the page word for word; "Y" and "X" at the two switches are the page's names of the axes.
   - The scan's rows and cells, their times, the card with its two feet and the rule: see the next section.
   - The lead screws' 8 mm of lift a turn and the stop cap's 4 mm are assumed. The fans stand still.
-  - The two rods out of parallel: how far, which one and which way is not known. The drawn lines are out by 14 mm over 242 mm, far more than printed
-    parts are, and the model's own rods stay parallel under them. The carriage's halting way (five short jerks at each end) stands for the added
+  - The two rods, about 0.8 mm further apart at the right end (owner, 2026-12-27; it only adds drag and does not affect use): which of the two is out is not known. The drawn lines are out by 14 mm over 242 mm, far more than printed
+    parts are, and the model's own rods stay parallel under them. The carriage's slowing towards each end stands for the added
     resistance the page names; no such movement was recorded.
   - The order in which the frame and the box go together, the ways the parts take, how far a screw turns, and that the foil goes on as three
     folded sheets. Every screw the model has as one comes with the part it goes through, started in its hole, and is turned home when that part

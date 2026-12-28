@@ -91,14 +91,14 @@ test("less motion: a still picture a step, with its chart whole", { skip }, asyn
   } finally { await tour.close(); }
 });
 
-test("without WebGL: the cover and the seventeen steps as text, no model asked for; ?story=classic asks for no tour; the 3D page runs the tour", { skip }, async () => {
+test("without WebGL: the cover and the fourteen steps as text, no model asked for; ?story=classic asks for no tour; the 3D page runs the tour", { skip }, async () => {
   const site = await serve(); let browser = await chromium.launch({ channel: "chrome", args: ["--disable-webgl", "--disable-webgl2"] });
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } }), page = await context.newPage(), asked = [], errors = [];
     page.on("request", (request) => asked.push(request.url())); page.on("pageerror", (error) => errors.push(String(error)));
     await page.goto(`${site.base}/case-study.html?project=jacket`, { waitUntil: "load" }); await page.waitForTimeout(2500);
     const bare = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, said: document.querySelector("#tour-instructions").textContent, steps: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).map((li) => li.textContent.replace(/\s+/g, " ").trim()) }));
-    assert.equal(bare.mode, "static"); assert.equal(bare.steps.length, 17); assert.match(bare.said, /steps of the heated and cooled jacket model, in two chapters, Design \(eleven steps\) and Fabrication \(six steps\), are listed below/);
+    assert.equal(bare.mode, "static"); assert.equal(bare.steps.length, 14); assert.match(bare.said, /steps of the heated and cooled jacket model, in two chapters, Design \(nine steps\) and Fabrication \(five steps\), are listed below/);
     for (const both of [/1\.5 to 27°C too hot/, /With an offset set by hand/, /Minimum flows/, /Measured/]) assert(bare.steps.some((step) => both.test(step)), `the text steps say ${both}`);
     assert.equal(asked.filter((url) => /studio-motion\/jacket/.test(url)).length, 0); assert.deepEqual(errors, []);
     await browser.close(); browser = await chromium.launch({ channel: "chrome", args: ["--ignore-gpu-blocklist"] });
@@ -106,6 +106,6 @@ test("without WebGL: the cover and the seventeen steps as text, no model asked f
     await again.goto(`${site.base}/case-study.html?project=jacket&story=classic`, { waitUntil: "load" }); await again.waitForTimeout(2500);
     assert.equal(wanted.filter((url) => /project-model-tour-jacket/.test(url)).length, 0, "the pinned story has no tour"); assert.equal(await again.evaluate(() => Boolean(window.__caseTour)), false);
     await again.goto(`${site.base}/project-3d.html?project=jacket`, { waitUntil: "load" }); await again.waitForFunction(() => window.__caseTour?.getState().playing && window.__caseTour.getState().t > 1, null, { timeout: 60000 });
-    assert.equal(await again.evaluate(() => window.__caseTour.timeline.beats.length), 17); assert.deepEqual(errors, []);
+    assert.equal(await again.evaluate(() => window.__caseTour.timeline.beats.length), 14); assert.deepEqual(errors, []);
   } finally { await browser.close(); await site.close(); }
 });
