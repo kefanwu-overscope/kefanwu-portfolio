@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { buildTimeline, beatIndexAt, cameraAt, captionAt, channelAt, explodeAt, lightAt, overlayDraw, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
 import * as PROPS from '../../project-model-tour-javelin-props-20261225.js';
 import { AIRCRAFT, BENCH, CENTRE, MM, PAIRS, RIG, SCREENED, SLICE, TOUR, attitude, spinOf, strapAt } from '../../project-model-tour-javelin-20261223.js';
+import * as TEST from '../../project-model-tour-javelin-prototype-20270116.js';
 import { QUARTERS, TURNS } from '../../project-model-tour-javelin-rig-20261223.js';
 
 const read = (name) => readFileSync(new URL(`../../${name}`, import.meta.url), 'utf8');
@@ -34,7 +35,7 @@ const snapshot = (t) => { const beat = timeline.beats[beatIndexAt(timeline, t)];
 const turned = ([x, y, z, w], [a, b, c]) => { const tx = 2 * (y * c - z * b), ty = 2 * (z * a - x * c), tz = 2 * (x * b - y * a); return [a + w * tx + y * tz - z * ty, b + w * ty + z * tx - x * tz, c + w * tz + x * ty - y * tx]; };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
-const DESIGN = ['result', 'goal', 'sequence', 'thrust', 'shape', 'inside', 'propellers'], FABRICATION = ['printed', 'tubes', 'assembly', 'bench', 'status'];
+const DESIGN = ['result', 'goal', 'sequence', 'thrust', 'prototype', 'sunroof', 'stabilizers', 'shape', 'inside', 'propellers'], FABRICATION = ['printed', 'tubes', 'assembly', 'bench', 'status'];
 // The few words on stage that are not the page's own sentences: what a picture or a number is.
 const STAGE_ONLY = ['Intended', 'Calculated', '8S, 10% slip assumed', 'Diameter × pitch', '5 × 5 in', '5.25 × 6.25 in', '5.5 × 6.5 in', '6 × 6 in', '6.5 × 6.5 in', 'Pitch speed', 'km/h', 'Pitch speed, km/h', 'Goal 300 km/h', 'Too slow', 'Tip Mach', 'at 300 km/h', 'Tip Mach at 300 km/h', 'Limit 0.80', 'Tip too fast', 'Fits both'];
 
@@ -43,8 +44,10 @@ test('The engine lists the Javelin\'s tour; two chapters; every caption stands l
   assert.equal(TOUR.key, 'javelin'); assert.equal(TOUR.sourceMotion, false);
   assert.deepEqual(timeline.beats.map(({ id }) => id), [...DESIGN, ...FABRICATION]);
   assert.deepEqual(timeline.chapters.map(({ label, count }) => [label, count]), [['Design', DESIGN.length], ['Fabrication', FABRICATION.length]]);
-  assert.equal(new Set(timeline.beats.map(({ eyebrow }) => eyebrow)).size, timeline.beats.length, 'each step has a name of its own in the timeline');
-  assert(timeline.duration >= 65 && timeline.duration <= 120, `${timeline.duration} s`);
+  // (the first prototype's three captions are one scene, under one name)
+  assert.equal(new Set(timeline.beats.map(({ eyebrow }) => eyebrow)).size, timeline.beats.length - 2, 'each step has a name of its own in the timeline');
+  assert.deepEqual(timeline.beats.filter(({ eyebrow }) => eyebrow === 'Prototype').map(({ id }) => id), ['prototype', 'sunroof', 'stabilizers']);
+  assert(timeline.duration >= 65 && timeline.duration <= 127, `${timeline.duration} s`);
   for (const beat of timeline.beats) {
     const [a, b] = beat.caption, longest = Math.max(...['line', 'phoneLine'].filter((key) => beat[key]).map((key) => words(beat.title.text) + words(beat[key].text)));
     assert(b - a >= Math.max(4.3, 0.18 * longest) - 1e-9, `${beat.id}: ${(b - a).toFixed(2)} s for ${longest} words`);
@@ -83,7 +86,7 @@ test('Nothing jumps: from one picture to the next no part moves far, and a part 
       assert(props.length === 0 || props.length === PROPS.shownOn(false).length, 'the row enters and leaves together');
     }
     now.forEach(([name, place], i) => {
-      const old = before[i][1], a = old.visible ? (old.opacity ?? 1) * cleared(beat0, t0, name) : 0, b = place.visible ? (place.opacity ?? 1) * cleared(beat, t, name) : 0;
+      const old = before[i][1], a = old.visible ? (old.opacity ?? old.fade?.presence ?? 1) * cleared(beat0, t0, name) : 0, b = place.visible ? (place.opacity ?? place.fade?.presence ?? 1) * cleared(beat, t, name) : 0;
       if (name === 'wing_slice' && channelsAt(t).slice < 0.05) return; // (it comes out of the inside of the wing)
       if (/^pack_/.test(name) && !channelsAt(t).cover && !channelsAt(t).quarters && !channelsAt(t).nose) return; // (taken out of the closed bay unseen, to be put in again)
       if (Math.min(a, b) < 0.2) { // (the finished strap takes the closing one's place, webbing for webbing: STEPS)
@@ -130,7 +133,7 @@ test('It says what has not happened: nothing has flown, 300 km/h is a target, an
   assert.match(beatOf('sequence').line.text, /intended/);
   assert(!/\b(kgf?|grams?|newtons?|amps?|\d+\s?A|static thrust|thrust stand)\b/i.test(said)); assert(!/clockwise|\bCCW?\b/i.test(said), 'no direction of a rotor is stated');
   assert(!/\b(flew|flown at|reached|achieved|flight-tested)\b/i.test(said)); assert(!/[↗↖↘↙一-鿿]/.test(said));
-  const source = read('project-model-tour-javelin-20261223.js') + read('project-model-tour-javelin-rig-20261223.js');
+  const source = read('project-model-tour-javelin-20261223.js') + read('project-model-tour-javelin-rig-20261223.js') + read('project-model-tour-javelin-prototype-20270116.js');
   assert(!/[A-Z]:[\\/]|Users[\\/]|drive\.google/i.test(source), 'no private path');
   for (const [, file] of source.matchAll(/['"](assets\/[^'"]+)['"]/g)) assert(existsSync(new URL(`../../${file}`, import.meta.url)), file);
 });
@@ -203,4 +206,22 @@ test('"Intended" stands beside the turn, and the propellers compared are rows of
   for (const [d, p] of PROPS.shownOn(false)) { const { p: points, t } = PROPS.propellerMesh(d, p), tip = Math.max(...points.map(([, , z]) => z)); assert(Math.abs(2 * tip - 25.4 * d) < 1e-6, `${d} in across`);
     const s = d / 5, edges = new Map(); for (const f of t) f.forEach((a, i) => { const b = f[(i + 1) % 3], key = [a, b].sort((x, y) => x - y).join(); edges.set(key, (edges.get(key) || 0) + 1); }); assert([...edges.values()].every((n) => n === 2), 'closed');
     assert(Math.abs(PROPS.twistAt(40, d, p) + Math.atan(5 * 25.4 / (2 * Math.PI * 40)) - Math.atan(p * 25.4 / (2 * Math.PI * 40 * s))) < 1e-9); }
+});
+
+test('The first prototype: no stabilizers and no motors, on its stick in the wind and swinging more and more; then the four slide on, one after another, and nothing is claimed after that', () => {
+  const [first, roof, four] = ['prototype', 'sunroof', 'stabilizers'].map(beatOf), fitted = (names) => names.filter((name) => /^(propeller|bell|motor_base|flight_controller|pitot|nose$|tail$)/.test(name));
+  const bare = onStage(first.start + 3.2); assert.deepEqual([...bare].sort(), ['proto_body', ...QUARTERS.map((q) => `proto_wing_${q}`)].sort(), 'the bare printed shape alone');
+  for (let t = roof.start; t < roof.end; t += 0.1) { const shown = onStage(t); assert.deepEqual(fitted(shown), []); assert(!shown.some((name) => /stabilizer/.test(name))); assert(shown.includes('proto_stick') && shown.includes('proto_car')); }
+  // Moving air is drawn in this test and nowhere else.
+  for (let t = 0; t <= timeline.duration; t += 0.05) if (onStage(t).includes('proto_air')) assert.equal(timeline.beats[beatIndexAt(timeline, t)].id, 'sunroof');
+  const yaw = (t) => { const c = channelsAt(t); return Math.abs(TEST.swingAt(c.gust).yaw * c.swing); }, most = (a, b) => { let m = 0; for (let t = a; t < b; t += 0.02) m = Math.max(m, yaw(roof.start + t)); return m; };
+  assert(most(0.5, 1.5) < 8 && most(1.5, 3) < most(3, 6) && most(3, 6) > 30 && most(3, 6) < 60, 'it grows');
+  assert(yaw(roof.end - 0.001) < 0.1, 'and is held still again as the air stops');
+  // The stick goes through the prototype's middle and turns nothing off its place: the hole stays round it at every angle.
+  for (let t = roof.start; t < roof.end; t += 0.05) { const pose = RIG.pose(state, { channels: channelsAt(t), t }), [stick, body] = ['proto_stick', 'proto_body'].map((name) => RIG.transform(state, pose, { name })), place = (part, p) => turned(part.quaternion, p).map((v, k) => v + part.position[k]);
+    if (channelsAt(t).stick < 1) continue; for (const z of [-41, 0, 41]) { const p = [TEST.STICK.x * MM, 0, CENTRE[2] + z * MM], [a, b] = [place(stick, p), place(body, p)]; assert(Math.hypot(...a.map((v, k) => v - b[k])) < 1e-6); } }
+  const on = (t) => TEST.FINS.filter((name) => onStage(four.start + t).includes(name)).length; assert.deepEqual([0.7, 1.35, 1.75, 2.15, 2.7].map(on), [0, 1, 2, 3, 4]);
+  assert.deepEqual(TEST.PROTOTYPE.filter((name) => onStage(four.end + 0.01).includes(name)), []);
+  const said = stageStrings(TOUR).filter(({ beat }) => ['prototype', 'sunroof', 'stabilizers'].includes(beat)).map(({ text }) => text).join(' | ');
+  assert.match(said, /very unstable/); assert(!/\d|\b(stable|steady|solved|fixed|retest|flew|flight)\b/i.test(said), said);
 });

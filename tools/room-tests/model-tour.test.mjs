@@ -78,15 +78,15 @@ const REMOVED = ['goal', 'requirements', 'phasing', 'build'];
 // steering-goals-20261227: the free play and the sheared screws (the owner asked for both): nine Design beats in 60.7 s, 126.3 s in all (at most 8 s longer).
 // reading-pace-20261227: every beat as long as its words need (model-tour-pace.test.mjs): Design 87.84 s (at most 88), 160.1 s in all.
 // clear-order-20261228 (the owner approved the order): problem, goals, what answered them, proof, third goal; eight Design beats in 80.96 s, 156.0 s in all.
-test('Two chapters: eight Design beats in 76.81 s, then six making beats and the outcome; at most 160.1 s; every caption at least 4.3 s and 0.18 s a word', () => {
+test('Two chapters: eight Design beats in 78.96 s, then six making beats and the outcome; at most 162.2 s; every caption at least 4.3 s and 0.18 s a word', () => {
   assert.equal(TOUR_RELEASE, 'wow-20261221');
   assert.equal(STEERING_MODULE_TOUR, STEERING_TOUR, 'the module TOUR is the steering tour');
   assert.equal(TOUR_MODULES.steering, './project-model-tour-steering-20261221.js');
   assert.equal(timeline.beats.length, 15);
   assert.deepEqual(timeline.chapters.map((c) => [c.label, c.first, c.last]), [['Design', 0, 7], ['Fabrication', 8, 14]]);
-  near(DESIGN_END, 76.806, 1e-9, 'the Design chapter');
+  near(DESIGN_END, 78.956, 1e-9, 'the Design chapter');
   // (process-20261222: the two weld beats, staged again, take the 18.3 s they had before; the machining beats 39.75 s, were 37.75, for a look at each machine)
-  assert(timeline.duration <= 160.1 + 1e-9, `${timeline.duration} s in all`);
+  assert(timeline.duration <= 162.2 + 1e-9, `${timeline.duration} s in all`);
   assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'freeplay', 'shear', 'fixes', 'fatigue', 'fea', 'bends', 'ripple',
     'made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-cage', 'made-weld-inserts', 'made-weld-mount', 'validation']);
   assert.deepEqual(timeline.beats.map((beat) => beat.eyebrow), ['Result', 'Goal', 'Sheared screws', 'Three fixes', 'Screw life', 'Shaft strength', 'Linear output', 'Linear output',
@@ -129,9 +129,11 @@ test('Dwell: each 2026-12-03 caption stays at least 1.24 times as long', () => {
 // clear-order-20261228: and but for the start of the bends beat, which now follows the shaft's FEA: the joints come down the shaft while it leaves by its
 // other end, and the wheel comes to the -45 degrees the ripple starts from before they are in the picture's middle.
 test('No travel between views while the mechanism turns, but the way home and the joints\' arrival; the wheel stays within the display range', () => {
-  let max = 0;
+  // (steering-opening-20270116: nor the opening, whose view goes round the steering while it works; its wheel goes to 60, within what the joints clear)
+  let max = 0, opening = 0;
   for (let t = 0; t <= timeline.duration; t += 0.002) {
     const wheel = wheelAt(timeline, t), next = wheelAt(timeline, t + 0.002);
+    if (t < beatOf('result').end) { opening = Math.max(opening, Math.abs(wheel)); continue; }
     if (t <= DESIGN_END || t >= beatOf('validation').start) max = Math.max(max, Math.abs(wheel));
     // (a whole turn back to 0 is the same pose: no motion)
     if (t > beatOf('bends').start - 0.01 && t < beatOf('bends').start + 1.6 * 1.32) continue;
@@ -142,7 +144,7 @@ test('No travel between views while the mechanism turns, but the way home and th
       }
     }
   }
-  near(max, DISPLAY_RANGE_DEG, 1e-9, 'display range');
+  near(max, DISPLAY_RANGE_DEG, 1e-9, 'display range'); near(opening, 60, 1e-9, 'the opening');
 });
 
 test('The end is frame 0: the cover pose, all at full shade, no caption, no drawing', () => {
@@ -261,8 +263,9 @@ test('Every string on stage is the page\'s own words, FEA_RESULT\'s numbers, or 
     // steering-goals-20261227: the free-play dial's four readings, each a number the page's own sentences give, and the two marks on the joint.
     if (item.source.startsWith('freeplay:')) {
       const key = item.source.slice(9), page = ['engineering.goal', 'chapters[0].paragraphs[0]', 'chapters[1].paragraphs[0]'].map((at) => field(`caseStudyData.steering.${at}`)).join(' ');
-      assert.equal(item.text, { new: 'Mk.7 new, 5°', driven: 'Mk.7 after approximately 40 km, 10°', goal: 'Goal, 2°', measured: 'Measured, about 1°' }[key], `${item.beat}/${item.field}`);
-      assert(page.includes(`${FREE_PLAY[key]}°`) && item.text.endsWith(`${FREE_PLAY[key]}°`), `${item.text}: the page's number`);
+      assert.equal(item.text, { new: 'Mk.7 new, 5°', driven: 'Mk.7 after approximately 40 km, 10°', goal: 'Goal, 2°', measured: 'Measured, about 1°', was: 'Mk.7, 5°', now: 'Mk.8, about 1°' }[key], `${item.beat}/${item.field}`);
+      const number = FREE_PLAY[{ was: 'new', now: 'measured' }[key] || key];
+      assert(page.includes(`${number}°`) && item.text.endsWith(`${number}°`), `${item.text}: the page's number`);
       continue;
     }
     if (item.source.startsWith('joint:')) {
@@ -303,7 +306,7 @@ test('Leaders and veils name parts that exist; only the bends and the two welds 
   const names = new Set([...manifest.nodes.map((node) => node.name), ...MADE_PROCEDURAL.map((part) => part.name), ...FATIGUE_PROCEDURAL.map((part) => part.name)]);
   for (const beat of timeline.beats) {
     if (beat.id === 'ripple') assert.equal(beat.leader, null, 'the ripple words are about the plots');
-    else if (['freeplay', 'shear', 'fixes', 'fatigue', 'fea', 'validation'].includes(beat.id)) assert.equal(beat.leader, null, 'no line from the words to a part');
+    else if (['result', 'freeplay', 'shear', 'fixes', 'fatigue', 'fea', 'validation'].includes(beat.id)) assert.equal(beat.leader, null, 'no line from the words to a part');
     // (steering-wow-20261221, the fix round: the mill's went too: its holes are seen being drilled)
     else if (['made-lathe-shaft', 'made-mill-shaft', 'made-lathe-cage', 'made-weld-cage'].includes(beat.id)) assert.equal(beat.leader, null, 'the work is alone on the stage');
     else {
@@ -597,8 +600,8 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
     const html = await read(page);
     assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=order-20270115">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=order-20270115/, page);
-    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=order-20270115"/, page);
+    assert.match(html, /case-study\.js\?v=fixes-20270116/, page);
+    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=fixes-20270116"/, page);
     assert.match(html, /project-case-3d\.js\?v=jacket-20270113/, page);
   }
   assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261227">/);

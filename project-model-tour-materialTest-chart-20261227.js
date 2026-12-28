@@ -111,6 +111,8 @@ function drawing(context) {
     const tickIn = chart === 'rod' && wide > 0 ? smooth((wide - 0.6) / 0.4) : 1;
     for (const v of A.ys) if (v <= A.y[1]) text(`${family}-y${v}`, String(v), x0 - 7, Y(v) + 4, 'end', 'tour-plot-tick', level * tickIn);
     for (const v of A.xs) if (v <= A.x[1]) text(`${family}-x${v}`, String(v), X(v), y0 + 15, 'middle', 'tour-plot-tick', level * tickIn);
+    // (the first axes' numbers stay on their scale while it widens, and are gone before the new ones come)
+    if (family === 'break' && wide < 0.35) { const old = level * (1 - smooth(wide / 0.35)); for (const v of AXES.rod.ys) text(`rod-y${v}`, String(v), x0 - 7, Y(v) + 4, 'end', 'tour-plot-tick', old); for (const v of AXES.rod.xs) text(`rod-x${v}`, String(v), X(v), y0 + 15, 'middle', 'tour-plot-tick', old); }
     report = { chart, beat: beat.id, panel, lift: c.lift, level, curves: {} };
 
     if (chart === 'fabric' || chart === 'film') {
@@ -125,7 +127,8 @@ function drawing(context) {
         const fit = done ? level * (item.fits?.[group] ? at2(item.fits[group], t, state) : 1) : 0, { slope, from } = FITS[group], last = chart === 'film' ? 9 : 20, long = mix(0, last, fit > 0 ? fit / level : 0);
         path(`${group}-fit`, fit > 0 ? line([[0, from], [long, from + slope * long]]) : '', 'tour-plot-ideal', level, chart === 'film' ? '#111316' : colour);
         path(`${group}-curve`, line(points), 'tour-plot-curve', level, colour).style.strokeWidth = '2.4px';
-        if (on && !done && points.length > 1) dot(`${group}-now`, X(points.at(-1)[0]), Y(points.at(-1)[1]), 4.2, colour, level);
+        // (the point comes with the first load and goes as the group's other curves come)
+        const point = done ? (c.tested === test && item.others?.[group] ? level - rest : 0) : on ? level * smooth(c.lift / 0.5) : 0; if (point > 0 && points.length > 1) dot(`${group}-now`, X(points.at(-1)[0]), Y(points.at(-1)[1]), 4.2, colour, point);
         if (points.length) report.curves[lead] = points.at(-1);
         // (the group's name and its mean modulus, upper left where no curve is)
         const named = level * (done ? 1 : on ? smooth(c.lift / 2) : 0);

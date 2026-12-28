@@ -86,8 +86,9 @@ test('The thermal model: measured first; both of its results drawn, named and sa
   assert.deepEqual(DATA.MODEL_RUNS, PAGE.MODEL_RUNS);
   const beat = beatOf('model'), chart = beat.overlays.find((overlay) => overlay.kind === 'runs');
   assert.deepEqual(chart.runs, PAGE.MODEL_RUNS);
-  assert.deepEqual([chart.labels.measured.text, chart.labels.untuned.text, chart.labels.tuned.text], ['Measured', 'Model, no offset', 'Model, with offset']);
-  assert.match(beat.again.line.text, /3\.2°C of the measured maximum; without, it was 1\.5 to 27°C too hot/); assert.equal(beat.again.title.text, 'With an offset set by hand');
+  assert.deepEqual([chart.labels.measured.text, chart.labels.untuned.text, chart.labels.tuned.text], ['Measured', 'Raw model', 'Corrected model']); assert(!stageStrings(TOUR).some(({ text }) => /offset/i.test(text)));
+  for (const run of chart.runs) assert.equal((run.untuned - run.correction).toFixed(1), run.tuned.toFixed(1), 'the number beside the arrow is the arrow\'s length');
+  assert.match(beat.again.line.text, /^1\.5 to 27°C above the measured maximum\.$/); assert.equal(beat.again.title.text, 'The raw model ran too hot'); assert.match(beat.last.line.text, /chosen by hand\. It was then within 3\.2°C\.$/); assert.equal(beat.last.title.text, 'One fixed correction per run');
   assert.equal(beat.again.phoneLine, undefined, 'a phone keeps both halves');
   assert.equal(chart.ticks.length, 4); assert(!chart.ticks.some((tick) => /250|295|300/.test(tick.text)), 'a group is named by its logged power');
   const drawn = (t, still = false) => { const runs = TOOLS.runsAt(chart, t, still); return Object.fromEntries(['measured', 'untuned', 'tuned'].map((key) => [key, runs.map((run) => run[key])])); };
@@ -102,6 +103,7 @@ test('The thermal model: measured first; both of its results drawn, named and sa
   assert([...drawn(0).measured, ...drawn(0).untuned].every((v) => !(v > 0)));
   const still = drawn(beat.hold, true); assert([...still.measured, ...still.untuned, ...still.tuned].every((v) => v >= 1), 'a still picture has all of them');
   // The words that speak of both stand while both are drawn or being drawn.
+  const [last0] = beat.captionLast; assert(Math.abs(last0 - beat.start - chart.tuned[0]) < 1, 'and the line about the correction with the arrows');
   const [a] = beat.captionAgain; assert(Math.abs(a - beat.start - chart.untuned[0]) < 1, `the line about the two results starts with them (${(a - beat.start).toFixed(1)} and ${chart.untuned[0]} s)`);
 });
 

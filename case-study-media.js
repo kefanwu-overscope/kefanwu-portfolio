@@ -40,7 +40,7 @@ window.caseStudyMedia = {
   "assets/jacket-20261223/waterblock-apart.webp": {"kind":"cad","width":1200,"height":1703},
   "assets/jacket-20261223/water-and-air.webp": {"kind":"cad","width":1600,"height":1233},
   "assets/jacket-20261223/width-before-after.webp": {"kind":"cad","width":1600,"height":907},
-  "assets/jacket-20261224/model-before-after-tuning.svg": {"kind":"plot","width":1280,"height":940},
+  "assets/jacket-20270116/model-before-after-correction.svg": {"kind":"plot","width":1280,"height":940},
   "assets/jacket-20261224/thermometer-at-the-outlet.webp": {"kind":"cad","width":1600,"height":1126},
   "assets/jacket-20261224/cold-heatsink-temperature.svg": {"kind":"plot","width":1280,"height":940},
   "assets/scanner-live-1.webp": {"kind":"plot","width":1198,"height":670},

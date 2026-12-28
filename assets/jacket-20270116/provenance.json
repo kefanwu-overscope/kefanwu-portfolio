@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-27",
+  "note": "Pictures of the jA/Cket cooling module's page beside those in assets/jacket-20261223 and assets/jacket-20261224: tools/jacket-page-20261224/README.md.",
+  "pictures": [
+    {
+      "name": "model-before-after-correction.svg",
+      "width": 1280,
+      "height": 940,
+      "bytes": 78903,
+      "sha256": "588666c0d0af72edf945aefa77bb3eb356fcf9e0d32082f8f02bdc36ed04a5bd",
+      "generator": "tools/jacket-page-20261224/charts.mjs",
+      "about": "Drawn from tools/jacket-page-20261224/data.mjs. Measured: the highest average core temperature in the log of each of four runs of one processor. Model: its own maximum, before and after one fixed correction per run: 2, 9, 28 and 27 degrees, chosen by hand and subtracted from the model's curve. The runs stand side by side and not on a power axis: in the last two the model was given 250 and 300 W, while the logs show about 242 and 265 W."
+    }
+  ]
+}

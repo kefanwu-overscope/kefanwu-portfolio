@@ -307,7 +307,7 @@ window.caseStudyData = {
           "Open verification"
         ]
       ],
-      "iteration": "The next gate is controlled flight and fail-safe evidence. The propeller analysis must use the tested battery configuration before it can support a speed claim."
+      "iteration": "The first prototype, printed in PLA, had no rear stabilizers. On a stick out of a car’s sunroof at highway speed it was very unstable, so four were added. The next gate is controlled flight and fail-safe evidence. The propeller analysis must use the tested battery configuration before it can support a speed claim."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/javelin-wide-1800.webp?v=0a01908c1725",
@@ -792,8 +792,8 @@ window.caseStudyData = {
         "label": "Thermal model",
         "title": "A thermal model validated on a PC cooler",
         "paragraphs": [
-          "To size the water loop, I used a thermal model I had validated on a PC cooler. I had built it for that cooler and checked it on one Core Ultra 9 285K at four power settings.",
-          "With an offset set by hand for each run, it ended within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot. For the jacket I assumed a different thermal resistance, so those figures are estimates."
+          "To size the water loop, I used a thermal model, first checked on a PC cooler. I had built it for that cooler and compared it with one Core Ultra 9 285K at four power settings.",
+          "The raw model ran too hot: 1.5 to 27°C above the measured maximum. For each run I chose one fixed correction by hand, 2, 9, 28 and 27°C, and subtracted it from the model’s curve; it was then within 3.2°C. For the jacket I assumed a different thermal resistance, so those figures are estimates."
         ],
         "detailParagraphs": [
           "The model comes from my final project in a thermodynamics course in December 2025, on a 240 mm liquid cooler and a Core Ultra 9 285K. One temperature stands for the processor and one for the coolant and radiator together. Two thermal resistances link them to each other and to the room air. Their total was tuned against the three lower-power runs; the fourth was meant as the prediction, and it was given an offset too.",
@@ -802,7 +802,7 @@ window.caseStudyData = {
         ],
         "image": 5,
         "evidence": "Model against logged data",
-        "note": "One processor at four power settings; each dot is the highest average core temperature of a run, and the model is drawn with and without its offset."
+        "note": "One processor at four power settings; each dot is the highest average core temperature of a run, and the model is drawn before and after its correction."
       },
       {
         "id": "build-test",

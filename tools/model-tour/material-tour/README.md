@@ -15,6 +15,13 @@ It is drawn live, not pasted: their circle, rings (20 to 80 MPa) and open circle
 the curve is what it has passed. The curve is the plane-stress relation through the three measured means; it lies on the blue line of their picture to 0.32 MPa all the way round.
 MD, 45° and TD are measured, their mirrored marks are the same directions half a turn on.
 
+**From step to step** (last-fixes-20261228: the owner found several changes sudden). Six steps used to open on a cut. Now the camera travels all the way and
+what the two steps share goes with it: the MD strip slides out of the jaws and lies down where it was cut from (result to directions); the strip just cut
+stands up into the grips (cut to gauge); the 45 degree strip lies down on the cloth at its own angle and leaves its outline, which turns back to zero (three to
+angle); the outline stands up between the grips and the film slides into it (angle to film); the crosshead drives down from where the film left it, with the
+nose on it (film to setup); whole rods come in as the broken one goes, and the tube closes round them (failure to inputs). Channels `lay`, `piece`, `rest`,
+`swing` in the rig. These ways between steps are drawn for the picture: nobody recorded how a specimen was handled.
+
 **Reconstruction** (not measured; not said on the page as measured):
 - how much a fabric strip narrows (3 percent, 8 at 45 degrees);
 - the film's neck: its place (the middle), its width, how its shoulders run. It starts where the curve bends over (12 mm), its lengths always add up to the

@@ -1,5 +1,5 @@
 // The two drawn charts of the jA/Cket cooling module's page, as vectors:
-//   assets/jacket-20261224/model-before-after-tuning.svg   one processor at four power settings
+//   assets/jacket-20270116/model-before-after-correction.svg   one processor at four power settings
 //   assets/jacket-20261224/cold-heatsink-temperature.svg   the full-loop test, one reading every 30 seconds
 // and their part of assets/jacket-20261224/provenance.json (written by provenance.mjs).
 //
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { MODEL_RUNS, TEST_READINGS } from './data.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const OUT = `${ROOT}assets/jacket-20261224/`;
+const OUT = (name) => `${ROOT}assets/${name.startsWith('model-') ? 'jacket-20270116' : 'jacket-20261224'}/${name}`;
 const W = 640, H = 470;
 const INK = '#111316', TEXT = '#30383f', MUTED = '#4b535b', HAIR = '#d9dde1', ACCENT = '#245cab', CONTROL = '#8a9299';
 const n = (value) => String(Math.round(value * 100) / 100);
@@ -56,7 +56,7 @@ const MARKS = {
   untuned: (x, y, r) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r - 0.75)}" fill="#fff" stroke="${MUTED}" stroke-width="2"/>`,
   tuned: (x, y, r) => `<path d="M${n(x)} ${n(y - r - 1.4)}L${n(x + r + 1.4)} ${n(y)}L${n(x)} ${n(y + r + 1.4)}L${n(x - r - 1.4)} ${n(y)}Z" fill="${ACCENT}"/>`,
 };
-const SERIES = [['measured', 'Measured'], ['untuned', 'Model, no offset'], ['tuned', 'Model, with offset']];
+const SERIES = [['measured', 'Measured'], ['untuned', 'Raw model'], ['tuned', 'Corrected model']];
 
 function modelChart({ name, type, small, values }) {
   const wide = name === 'wide', least = name === 'least', narrow = least || name === 'narrow';
@@ -71,7 +71,7 @@ function modelChart({ name, type, small, values }) {
     if (step) x = step[index];
     const y = narrow ? top + (index ? 1 : 0) * type * 1.35 : top;
     if (narrow) x = [0, 0, least ? 296 : 262][index];
-    const text = narrow ? ['Measured', 'Model, no offset', 'With offset'][index] : words;
+    const text = narrow ? ['Measured', 'Raw model', 'Corrected'][index] : words;
     out.push(MARKS[key](x + r + 1.4, y - type * 0.34, r), label(x + 2 * r + type * 0.7, y, text, { size: type }));
   });
   if (narrow) top += type * 1.35;
@@ -128,8 +128,8 @@ function testChart({ name, type, values }) {
 }
 
 export const CHARTS = {
-  'model-before-after-tuning.svg': file('One processor at four power settings: highest average core temperature, with the model before and after its offset',
-    MODEL_RUNS.map((run) => `${run.about ? 'About ' : ''}${run.loggedW} W logged${run.modelW !== run.loggedW ? `, ${run.modelW} W given to the model` : ''}: measured ${run.measured} °C, model without offset ${run.untuned.toFixed(1)} °C, with offset ${run.tuned.toFixed(1)} °C.`).join(' '), modelChart),
+  'model-before-after-correction.svg': file('One processor at four power settings: highest average core temperature, with the model before and after one fixed correction per run',
+    MODEL_RUNS.map((run) => `${run.about ? 'About ' : ''}${run.loggedW} W logged${run.modelW !== run.loggedW ? `, ${run.modelW} W given to the model` : ''}: measured ${run.measured} °C, raw model ${run.untuned.toFixed(1)} °C, corrected by ${run.correction} °C: ${run.tuned.toFixed(1)} °C.`).join(' '), modelChart),
   'cold-heatsink-temperature.svg': file('Cold heatsink temperature, read by infrared thermometer in the full-loop test',
     TEST_READINGS.map(([minute, value]) => `${minute} min: ${value.toFixed(1)} °C`).join('; ') + '.', testChart),
 };
@@ -138,8 +138,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
   const check = process.argv.includes('--check');
   for (const [name, svg] of Object.entries(CHARTS)) {
     if (check) {
-      if (readFileSync(OUT + name, 'utf8') !== svg) throw new Error(`${name} is not what charts.mjs draws`);
-    } else writeFileSync(OUT + name, svg);
+      if (readFileSync(OUT(name), 'utf8') !== svg) throw new Error(`${name} is not what charts.mjs draws`);
+    } else writeFileSync(OUT(name), svg);
     console.log(`${check ? 'same' : 'wrote'} ${name} ${Buffer.byteLength(svg)} bytes`);
   }
 }

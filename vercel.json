@@ -1959,6 +1959,15 @@
       ]
     },
     {
+      "source": "/assets/jacket-20270116/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/assets/exploded/jacket-20261224/:path*",
       "headers": [
         {

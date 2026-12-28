@@ -1,0 +1,174 @@
+{
+ "status": "owner request 2026-12-27 and 2026-12-28 (each fix asked for by the owner; the wording is ours): how the Javelin got its four rear stabilizers and where its balance is; jA/Cket's thermal model explained by one fixed correction per run.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "jacket",
+    "gallery",
+    5,
+    "src"
+   ],
+   "from": "assets/jacket-20261224/model-before-after-tuning.svg",
+   "value": "assets/jacket-20270116/model-before-after-correction.svg"
+  },
+  {
+   "path": [
+    "projectData",
+    "jacket",
+    "gallery",
+    5,
+    "alt"
+   ],
+   "from": "Chart of one processor at four power settings, logged at 76, 121, about 242 and about 265 W: measured 44, 52, 75 and 94°C; model without offset 45.5, 60.1, 101.7 and 117.8°C; with offset 43.5, 51.1, 73.7 and 90.8°C.",
+   "value": "Chart of one processor at four power settings, logged at 76, 121, about 242 and about 265 W: measured 44, 52, 75 and 94°C; raw model 45.5, 60.1, 101.7 and 117.8°C; corrected by 2, 9, 28 and 27°C, it gives 43.5, 51.1, 73.7 and 90.8°C."
+  },
+  {
+   "path": [
+    "projectData",
+    "jacket",
+    "gallery",
+    5,
+    "caption"
+   ],
+   "from": "One processor at four power settings: highest average core temperature, with the model before and after its offset.",
+   "value": "One processor at four power settings: highest average core temperature, with the model before and after one fixed correction per run."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "javelin",
+    "engineering",
+    "iteration"
+   ],
+   "from": "The next gate is controlled flight and fail-safe evidence. The propeller analysis must use the tested battery configuration before it can support a speed claim.",
+   "value": "The first prototype, printed in PLA, had no rear stabilizers. On a stick out of a car’s sunroof at highway speed it was very unstable, so four were added. The next gate is controlled flight and fail-safe evidence. The propeller analysis must use the tested battery configuration before it can support a speed claim."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "jacket",
+    "chapters",
+    2,
+    "note"
+   ],
+   "from": "One processor at four power settings; each dot is the highest average core temperature of a run, and the model is drawn with and without its offset.",
+   "value": "One processor at four power settings; each dot is the highest average core temperature of a run, and the model is drawn before and after its correction."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "javelin",
+    "sections",
+    5
+   ],
+   "value": {
+    "id": "javelin-first-prototype",
+    "title": "First prototype and the rear stabilizers",
+    "items": [
+     {
+      "id": "javelin-first-prototype-shape",
+      "label": "First prototype",
+      "value": "Printed in PLA, without rear stabilizers."
+     },
+     {
+      "id": "javelin-sunroof-test",
+      "label": "Sunroof test",
+      "value": "The prototype was held out of a car’s sunroof. On a stick through its center of mass, at highway speed, it was very unstable."
+     },
+     {
+      "id": "javelin-stabilizers-added",
+      "label": "Four rear stabilizers",
+      "value": "The four stabilizers at the tail were added after that test."
+     },
+     {
+      "id": "javelin-balance",
+      "label": "Balance",
+      "value": "The center of gravity sits at the center of thrust, level with the propellers."
+     }
+    ]
+   },
+   "add": true
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "jacket",
+    "sections",
+    1,
+    "items",
+    1,
+    "value"
+   ],
+   "from": "One Core Ultra 9 285K at four power settings, drawing 76 to about 265 W. The model was tuned to these runs.",
+   "value": "One Core Ultra 9 285K at four power settings, drawing 76 to about 265 W. The model was tuned to these runs. In the last two it was given 250 and 300 W; the logs show about 242 and 265 W."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "jacket",
+    "sections",
+    1,
+    "items",
+    2,
+    "label"
+   ],
+   "from": "Before and after tuning",
+   "value": "Before and after the correction"
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "jacket",
+    "sections",
+    1,
+    "items",
+    2,
+    "value"
+   ],
+   "from": "Within 3.2°C of the measured maximum with an offset set by hand for each run; 1.5 to 27°C too hot without it.",
+   "value": "One fixed correction per run: 2, 9, 28 and 27°C, subtracted from the model’s curve, chosen by hand. It was then within 3.2°C of the measured maximum; uncorrected, it was 1.5 to 27°C too hot."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "jacket",
+    "sections",
+    4,
+    "items",
+    2,
+    "value"
+   ],
+   "from": "I had built a thermal model of a PC liquid cooler and validated it on real hardware: one Core Ultra 9 285K at four power settings, drawing 76 to about 265 W. It has two energy balances, one for the heat source and one for the coolant and radiator, solved in MATLAB. I tuned the model to match: I adjusted its thermal resistance and set an offset by hand for each run. With the offsets, it ended within 3.2°C of the measured maximum; without them it came out 1.5 to 27°C too hot. It was then used beside energy balances to size the jacket’s water loop. There I assumed a different thermal resistance, so its figures for the jacket are estimates that the validation does not cover. The model describes only how the hot side sheds heat, not the Peltier modules.",
+   "value": "I had built a thermal model of a PC liquid cooler and validated it on real hardware: one Core Ultra 9 285K at four power settings, drawing 76 to about 265 W. It has two energy balances, one for the heat source and one for the coolant and radiator, solved in MATLAB. I tuned the model to match: I adjusted its thermal resistance, and for each run I subtracted one fixed correction from its curve, chosen by hand (2, 9, 28 and 27°C). Corrected, it ended within 3.2°C of the measured maximum; uncorrected, it came out 1.5 to 27°C too hot. It was then used beside energy balances to size the jacket’s water loop. There I assumed a different thermal resistance, so its figures for the jacket are estimates that the validation does not cover. The model describes only how the hot side sheds heat, not the Peltier modules."
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "jacket",
+    "chapters",
+    2,
+    "paragraphs"
+   ],
+   "from": [
+    "To size the water loop, I used a thermal model I had validated on a PC cooler. I had built it for that cooler and checked it on one Core Ultra 9 285K at four power settings.",
+    "With an offset set by hand for each run, it ended within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot. For the jacket I assumed a different thermal resistance, so those figures are estimates."
+   ],
+   "value": [
+    "To size the water loop, I used a thermal model, first checked on a PC cooler. I had built it for that cooler and compared it with one Core Ultra 9 285K at four power settings.",
+    "The raw model ran too hot: 1.5 to 27°C above the measured maximum. For each run I chose one fixed correction by hand, 2, 9, 28 and 27°C, and subtracted it from the model’s curve; it was then within 3.2°C. For the jacket I assumed a different thermal resistance, so those figures are estimates."
+   ]
+  }
+ ],
+ "media": {
+  "from": "assets/jacket-20261224/model-before-after-tuning.svg",
+  "value": "assets/jacket-20270116/model-before-after-correction.svg",
+  "size": {
+   "kind": "plot",
+   "width": 1280,
+   "height": 940
+  }
+ }
+}

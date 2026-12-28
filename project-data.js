@@ -583,9 +583,9 @@ const projectData = {
         "caption": "371 mm wide before, 310 mm after, in the CAD."
       },
       {
-        "src": "assets/jacket-20261224/model-before-after-tuning.svg",
-        "alt": "Chart of one processor at four power settings, logged at 76, 121, about 242 and about 265 W: measured 44, 52, 75 and 94°C; model without offset 45.5, 60.1, 101.7 and 117.8°C; with offset 43.5, 51.1, 73.7 and 90.8°C.",
-        "caption": "One processor at four power settings: highest average core temperature, with the model before and after its offset."
+        "src": "assets/jacket-20270116/model-before-after-correction.svg",
+        "alt": "Chart of one processor at four power settings, logged at 76, 121, about 242 and about 265 W: measured 44, 52, 75 and 94°C; raw model 45.5, 60.1, 101.7 and 117.8°C; corrected by 2, 9, 28 and 27°C, it gives 43.5, 51.1, 73.7 and 90.8°C.",
+        "caption": "One processor at four power settings: highest average core temperature, with the model before and after one fixed correction per run."
       },
       {
         "src": "assets/jacket-20261224/thermometer-at-the-outlet.webp",

@@ -55,9 +55,31 @@ lathes do go out by the top, at the right, as the view goes down to the machine,
   pairs that cross in clearly more places on the way than seated (the pinion in the shaft's end as the wheel turns, as before).
 - Tests: `tools/room-tests/model-tour-choreography.test.mjs`.
 
+### The opening (2026-12-28, `steering-opening-20270116`)
+
+The owner found the first step very boring: the steering stood nearly still for half of it. It is staged anew (agent decisions); its words are the same. 13 s, no
+`pace`, no new file. The picture before it starts, frame 0 and the poster are still the cover.
+
+| Seconds | What happens |
+|---|---|
+| 0.05 to 1.15 | From the cover the column springs apart along its own bent line (`open`) while the view dives to the rack; the cross screws are out before the pinion leaves the shaft |
+| 1.15 to 3.8 | It goes together one part after another from the rack to the wheel (`rise`, the same offsets as `open`, so the change of group moves nothing); the view rides up and draws back. Wide stages lean the view, so the column lies across the stage; phones see it upright |
+| 3.85 to 6.95 | The wheel turns to 60 degrees each way, both joints and the rack with it, while the view goes round to the driver's seat |
+| 6.7 to 9.2 | The Mk.7 steering in its place (`mk7`, already loaded for step 2) rocks through its 5 degrees; its rack stands still; the view closes in on the rim |
+| 9.3 to 10.9 | Back on Mk.8 the range closes from 5 degrees to 1 (`playFrom`, `playTo`: the channel `play`, drawn), and the wheel rocks through that |
+| 10.9 to 12.64 | The view draws back; past its 1 degree the wheel takes the rack along, its travel marked at its end |
+
+- **True size:** both ranges on the dial, and the rack's arrow (its end's own travel, 4.0 in a pinion turn, less the free play). No number is counted.
+- **Staged:** the gaps and the order the parts come in, the tempo of the rocking, and where in the column the play sits (as in `freeplay`, below). The wheel's 60 degrees
+  are the tour's choice: the CAD's lower yokes (parts 4 and 5) meet just past that (from about 60.3 degrees), so it goes no further. 60 is not the car's steering lock.
+- **Hand-over:** the last picture is Mk.8 whole from the driver's side; step 2 brings Mk.7 in on the same spot, its dial with it, and its 5 degrees grow to 10. That step's first swing is
+  one, not one and a half, and its marks come 0.35 s sooner. In each change of car the one gives way to the other within a third of a second, so the stage is never empty.
+- **Without the Mk.7 file** the Mk.8 model stands in for it, as in step 2.
+- **Checks:** `clearance-motion.cjs --beat result --fps 60` and `--beat freeplay`: no new contact. `model-tour-choreography.test.mjs` has the order, the two ranges and the end.
+
 ### A clearer order (2026-12-28, `order-20270115`)
 
-15 steps in 160.0 s: `result` 10.85, `freeplay` 9.1, `shear` 7.7, `fixes` 14.5, `fatigue` 8.8, `fea` 9.05, `bends` 7.59, `ripple` 9.22, `made-lathe-shaft` 13.5, `made-mill-shaft` 12.55, `made-lathe-cage` 14.1, `made-weld-cage` 9, `made-weld-inserts` 8.8, `made-weld-mount` 8.6, `validation` 16.6.
+15 steps in 162.1 s: `result` 13 (10.85 until `steering-opening-20270116`, below), `freeplay` 9.1, `shear` 7.7, `fixes` 14.5, `fatigue` 8.8, `fea` 9.05, `bends` 7.59, `ripple` 9.22, `made-lathe-shaft` 13.5, `made-mill-shaft` 12.55, `made-lathe-cage` 14.1, `made-weld-cage` 9, `made-weld-inserts` 8.8, `made-weld-mount` 8.6, `validation` 16.6.
 `shear` is the Mk.7 half of the old beat, its Mk.8 half opens `fatigue`; `fea` holds displacement and stress; `hardware` (the rack) is gone. `fixes` is new and made from the
 Mk.8 parts that were there: the lower shaft's flats with their screws, the two bearing cages, then the shaft's rack end with its bore. What the CAD draws as the
 cross holes' size and the owner's as-built one differ as before; the bore carries its tolerance, not a size. The sections below tell the beats as they were before.
@@ -2326,7 +2348,7 @@ placed by eye: `tools/jacket-whole-20270113/README.md`. The card, `?story=classi
 | 42.2–54.8 | `heat-path` | **The hot side sets the design** Four Peltier modules move heat. Then: **Peltier module** Takes up heat on one face and gives it off on the other. |
 | 54.8–65.6 | `paths` | **Water loop** Radiator to the pump, through the waterblock and back. Then: **Air path** Along the fins to the round outlet. |
 | 65.6–72.2 | `size` | **Fan trade-off** Gives up some air speed for a smaller module. |
-| 72.2–86.0 | `model` | **Validated on a PC cooler** At four power settings. Then: **With an offset set by hand** Within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot. |
+| 72.2–86.0 | `model` | (since correction-20270116, 22.6 s) **To size the water loop** I used a thermal model, first checked on a PC cooler. Then: **The raw model ran too hot** 1.5 to 27°C above the measured maximum. Then: **One fixed correction per run** Subtracted from the model’s curve, chosen by hand. It was then within 3.2°C. |
 | 86.0–92.9 | `floors` | **Minimum flows** Estimated before the build, for an assumed 103 W of heat. |
 | 92.9–101.0 | `cover` | **Waterblock cover** Cut on the waterjet, with two threaded ports. |
 | 101.0–110.5 | `base` | **Waterblock base** Milled on the CNC mill in about two hours. |
@@ -2523,10 +2545,12 @@ Three figures of the project rest on thermal resistances that were assumed (two 
 
 - **`model`** (chart `runs`): one processor at four power settings, four groups side by side and not a power axis. Each group is named by its
   logged package power (76, 121, about 242, about 265 W). The model was run at 76, 121, 250 and 300 W; its results are drawn as they came out
-  and are not redrawn for the logged powers. Solid dot: the highest average core temperature in the log. Open mark: the model without its
-  offset. Diamond: the model with the offset that was set by hand for each run. Where the model was given another power than the one logged, a
-  note says so; on a phone, or in a panel too narrow for two notes side by side, the row "Model given (W)" does, as in the page's figure. Both results of the model are always drawn, on every stage,
-  and the test holds that.
+  and are not redrawn for the logged powers. Solid dot: the highest average core temperature in the log. Ring: the raw model. From the ring an
+  arrow comes down to the corrected model's blue dot, with the degrees taken off beside it (2, 9, 28, 27: one fixed number a run, chosen by hand
+  and subtracted from the model's curve; raw less correction is the corrected value to the tenth). The dashed line carries the measured level under
+  the model's column. That the model was given 250 and 300 W in the last two runs, where the logs show about 242 and 265 W, stands in the page's
+  figure and in the engineering record, not on the stage. The axis starts at 20°C: dots, not bars, in a 21°C room. The raw and the corrected
+  results are always both drawn, on every stage, and the test holds that. A beat may have a third caption since then (`captionLast`, `last`).
 - **`test`** (chart `curve`): fourteen readings, half a minute apart, read off the team's plot to about 0.1°C and joined by straight lines
   with no smoothing. The team's plot calls the curve the outlet's temperature; the thermometer read the cold heatsink's surface, and the
   axis here says so. The axis starts at 0. No line stands for the 20°C target, because the test did not start at 30°C, and no date is given.
@@ -2861,12 +2885,12 @@ python tools/model-tour/carbon-tour/shimmer.py <frames dir> resin:48:53.6 (of a 
 
 # The Javelin's tour (files dated 20261223; built 2026-12-24)
 
-`project-model-tour-javelin-20261223.js` on the shared engine, with the shared drawing tools for three beats (the propellers' comparison is `project-model-tour-javelin-props-20261225.js`). Twelve beats in two
-chapters, Design (7) and Fabrication (5). The model is the package of `tools/javelin-20261223/README.md`; that file says what is
+`project-model-tour-javelin-20261223.js` on the shared engine, with the shared drawing tools for three beats (the propellers' comparison is `project-model-tour-javelin-props-20261225.js`, the first
+prototype and its test `project-model-tour-javelin-prototype-20270116.js`). Fifteen beats in two chapters, Design (10) and Fabrication (5). The model is the package of `tools/javelin-20261223/README.md`; that file says what is
 CAD, what was read from photographs and what is schematic on the aircraft itself. The owner asked for the tour; its staging is agent judgement.
 
 **Nothing has flown, and nothing here shows it flying.** The aircraft turns in place, about its own middle, on the empty page; there is
-no ground, sky, speed line or moving background. "Intended" stands beside the turn from upright to level for as long as it is on
+no ground, sky, speed line or moving background. Moving air is drawn in one place only, the ground test of the first prototype (below). "Intended" stands beside the turn from upright to level for as long as it is on
 the page. On the stand only the bare motors turn, because no record says that propellers were fitted then; no thrust, current or speed is stated.
 
 | Beat | What it shows | Schematic in it |
@@ -2875,6 +2899,7 @@ the page. On the stand only the bare motors turn, because no record says that pr
 | Goal | the closed aircraft from the side | |
 | Concept | nose up, then over to level; two pale copies of earlier places; the arc the nose goes along, "Intended" | the time it takes, the pause upright |
 | Control | three pairs of rotors turn faster in turn, and the body tips the way their pull turns it | the arrows' lengths (more or less pull, no value), the angles (7 to 9 degrees), how slowly the rotors turn |
+| Prototype (three captions, one scene) | the aircraft turns grey-white and loses its motors and rear stabilizers; on a stick, out of a car's sunroof, it swings more and more in the wind; the air stops, car and stick leave, the four stabilizers slide on one after another, and the present aircraft comes back | see "The first prototype" |
 | Shape | four parts named; a slice of a wing taken out | the slice: the wing's own outline at 61 to 67 mm out, with its two tube passages and the slot; no such piece was made |
 | Inside | cover off, packs in, the front bay's boards and the probe named; then the rear, its skins see-through: a speed controller in each wing root, the transmitter and its antenna in the tail; closed again | packs and boards, how the controllers lie in the roots, the leads' ways, the place of the small identification board beside the transmitter (drawn, not named on the stage); see the model's README |
 | Propellers | the aircraft's own propeller leaves; five candidates of the owner's screening (three on a phone) side by side, each with two short measures: pitch speed against the 300 km/h goal, tip Mach against the 0.80 limit. The ones that miss a line go pale, one after another | the blade's shape: the tour's own propeller, scaled to each diameter and twisted to each pitch (`propellerMesh`); that they stand in a row; how slowly they turn |
@@ -2898,6 +2923,13 @@ under 600 px the first two and the last. Of 5.25 x 6.25 it is the row within its
 that third check is not drawn, so that row is left out and said here. The aircraft has two 4S packs in parallel, so these numbers do not describe it; "Calculated · 8S, 10% slip assumed" stands
 there for as long as the comparison does, on phones too. The aircraft's own propeller has left the page before the row comes in: none of the row is said to be the one bought, fitted or flown. The marks are drawn by the module's
 own overlay kind `compare`, which wraps the shared toolkit; no shared file knows of it. Values on the stage are rounded to whole km/h and hundredths of a Mach number.
+
+**The first prototype** (2027-01-16 files). From the owner: the first version had no four stabilizers at the rear; a prototype printed in grey-white PLA was put on a stick through its center
+of mass and held out of a car's sunroof on the highway, and was very unstable; the four stabilizers were added after that. The center of gravity is at the center of thrust, level with the propellers (from the owner), so the stick stands there, 20 mm behind the middle of the body. Nothing more is known, and nothing more is said: not that the
+aircraft was stable afterwards, nor that the stabilizers were tested. Schematic: that the first shape was otherwise the present one (its wings are the package's own meshes, `body: { of }`; its
+body and stabilizers are built to the package's own radii and sections, without vents and screws); the plain fronts where the motors sit; the stick's size; the car, no real one; the roof's height; the air's streaks; and every angle, time and
+growth of the swing (`swingAt`), which is a picture of "very unstable" and not data. The swing is a plain function of the tour's time, so seeking is exact. The prototype lies over the aircraft by a
+hair and gives way to it, so nothing jumps. The assembly and tube steps lost 1.7 s at their ends in exchange.
 
 **Words.** Every caption, part name and line name is the page's own, with its field beside it in the module. Under a phone's stage there is room for
 three short lines, so five beats show a shorter piece of the same sentence there. Words that stand on the stage only:

@@ -119,14 +119,14 @@ export function buildTimeline(tour) {
     const caption = beat.caption.map(at);
     // (steering-wow-20261221, the fix round: a beat's words may come back over its end, captionAgain, and stand in a window of
     // their own on a narrow stage, phoneCaption, where they never share the stage with the picture)
-    const again = beat.captionAgain?.map(at) || null, phoneCaption = beat.phoneCaption?.map(at) || null;
+    const again = beat.captionAgain?.map(at) || null, last = beat.captionLast?.map(at) || null, phoneCaption = beat.phoneCaption?.map(at) || null;
     const settled = travel ? travel[1] : caption[0];
     const fieldOf = (spec) => (spec ? { ...spec, sweep: spec.sweep?.map(at) || null, stress: spec.stress?.map(at) || null, out: spec.out?.map(at) || null } : null);
     const field = fieldOf(beat.field);
     // 2026-12-15 (steering's fatigue beat): a second field of its own (the cross screws' stress), timed the same way.
     const screwField = beat.screwField ? { screwField: fieldOf(beat.screwField) } : {};
     const channels = Object.fromEntries(Object.entries(beat.channels || {}).map(([name, keys]) => { names.add(name); return [name, keys.map(([time, value, ease]) => (ease ? [at(time), value, ease] : [at(time), value]))]; }));
-    const result = { ...beat, index, start, end: start + beat.duration, travel, caption, ...(again ? { captionAgain: again } : {}), ...(phoneCaption ? { phoneCaption } : {}),
+    const result = { ...beat, index, start, end: start + beat.duration, travel, caption, ...(again ? { captionAgain: again } : {}), ...(last ? { captionLast: last } : {}), ...(phoneCaption ? { phoneCaption } : {}),
       fade: beat.fade ? beat.fade.map(at) : null, holdTime: at(beat.hold),
       // A beat whose part arrives late (vineRobot's swapped converter) may hold its leader until then (leaderAt).
       leaderIn: Math.max(settled, caption[0] + 0.12, beat.leaderAt != null ? at(beat.leaderAt) : -Infinity), leaderOut: caption[1] - LEADER_OUT,
@@ -622,9 +622,10 @@ export function lineWeight(timeline, t, name, group) {
 }
 
 // When a beat's words stand: its caption's window; then captionAgain's, if it has one; on a narrow stage phoneCaption's instead.
-export const captionWindows = (beat, narrow = false) => (narrow && beat.phoneCaption ? [beat.phoneCaption] : beat.captionAgain ? [beat.caption, beat.captionAgain] : [beat.caption]);
-// (jacket-20261224: the second window may hold words of its own, beat.again: { title, line, phoneTitle, phoneLine, evidence })
-export const wordsOf = (beat, second = false) => (second && beat.again ? { ...beat, evidence: null, phoneTitle: null, phoneLine: null, ...beat.again } : beat);
+export const captionWindows = (beat, narrow = false) => (narrow && beat.phoneCaption ? [beat.phoneCaption] : beat.captionAgain ? [beat.caption, beat.captionAgain, ...(beat.captionLast ? [beat.captionLast] : [])] : [beat.caption]);
+// (jacket-20261224: the second window may hold words of its own, beat.again: { title, line, phoneTitle, phoneLine, evidence }; correction-20270116: and a third,
+// captionLast, its own, beat.last: which is 1 for the second and 2 for the third)
+export const wordsOf = (beat, which = 0) => { const own = Number(which) === 2 ? beat.last : which ? beat.again : null; return own ? { ...beat, evidence: null, phoneTitle: null, phoneLine: null, ...own } : beat; };
 // The caption on stage at t: which beat, each line's opacity and rise, the leader's draw.
 export function captionAt(timeline, t, { still = false, narrow = false } = {}) {
   for (const beat of timeline.beats) {
@@ -644,8 +645,8 @@ export function captionAt(timeline, t, { still = false, narrow = false } = {}) {
     else if (t >= beat.leaderIn) leader = t < beat.leaderOut ? smoothstep((t - beat.leaderIn) / LEADER_IN) : 1 - smoothstep((t - beat.leaderOut) / LEADER_OUT);
     // (a beat may say something else in its second window: `then`, a line in place of its own, aura's chain that skipped and what was changed;
     // or `again`, words of its own, wordsOf)
-    const again = shown === beat.captionAgain;
-    return { index: beat.index, parts, leader, ...(beat.then && again ? { then: true } : {}), ...(beat.again && again ? { second: true } : {}) };
+    const again = shown === beat.captionAgain, last = Boolean(beat.last) && shown === beat.captionLast;
+    return { index: beat.index, parts, leader, ...(beat.then && again ? { then: true } : {}), ...(beat.again && again ? { second: 1 } : last ? { second: 2 } : {}) };
   }
   return { index: -1, parts: [], leader: 0 };
 }
@@ -692,6 +693,7 @@ export function stageStrings(tour) {
     for (const name of ['title', 'phoneTitle', 'line', 'phoneLine', 'evidence']) if (beat[name]) list.push({ beat: beat.id, field: name, ...beat[name] });
     if (beat.then) for (const [name, field] of [['line', 'then'], ['phoneLine', 'thenPhone']]) if (beat.then[name]) list.push({ beat: beat.id, field, ...beat.then[name] });
     for (const [name, words] of Object.entries(beat.again || {})) if (words) list.push({ beat: beat.id, field: `again:${name}`, ...words });
+    for (const [name, words] of Object.entries(beat.last || {})) if (words) list.push({ beat: beat.id, field: `last:${name}`, ...words });
     for (const overlay of beat.overlays || []) {
       if (overlay.label) list.push({ beat: beat.id, field: `overlay:${overlay.kind}`, ...overlay.label });
       for (const [k, [, value]] of (overlay.values || []).entries()) list.push({ beat: beat.id, field: `overlay:${overlay.kind}:value${k}`, ...value });
@@ -852,6 +854,7 @@ export function mountTour(section, tour) {
     `<h3>${escapeHTML(beat.title.text)}</h3><p>${escapeHTML(beat.line.text)}${beat.then ? ` ${escapeHTML(beat.then.line.text)}` : ''}${beat.evidence ? ` <span class="tour-evidence">${escapeHTML(beat.evidence.text)}</span>` : ''}</p>` +
     // (jacket-20261224: and the words that follow them in the same step)
     `${beat.again ? `<h3>${escapeHTML(beat.again.title.text)}</h3><p>${escapeHTML(beat.again.line.text)}${beat.again.evidence ? ` <span class="tour-evidence">${escapeHTML(beat.again.evidence.text)}</span>` : ''}</p>` : ''}` +
+    `${beat.last ? `<h3>${escapeHTML(beat.last.title.text)}</h3><p>${escapeHTML(beat.last.line.text)}${beat.last.evidence ? ` <span class="tour-evidence">${escapeHTML(beat.last.evidence.text)}</span>` : ''}</p>` : ''}` +
     // (toolkit-20261223: a figure or chart the step shows, in words)
     `${(tour.toolkit?.say(beat) || []).map((note) => `<p class="tour-step-note">${escapeHTML(note)}</p>`).join('')}</li>`).join('');
   if (caption) caption.innerHTML = '<p class="tour-eyebrow eyebrow"></p><p class="tour-title"></p><p class="tour-line"><span class="tour-line-text"></span><span class="tour-evidence"></span></p>';
@@ -933,7 +936,7 @@ export function mountTour(section, tour) {
   // the tour static for good (fail('motion')).
   const needsMotion = Boolean(tour.motion?.required);
   let shown = false, motionIn = !needsMotion, motionFailed = false, capLeft = MOTION_CAP, capTimer = 0, capFrom = 0;
-  let director = null, startTimer = 0, visible = false, marked = -1, painted = { caption: -2, phone: null, then: false, second: false };
+  let director = null, startTimer = 0, visible = false, marked = -1, painted = { caption: -2, phone: null, then: false, second: 0 };
   section.dataset.tour = tour.id;
   section.dataset.tourState = failed ? 'static' : 'waiting';
   const subject = tour.subject;
@@ -1185,8 +1188,8 @@ export function mountTour(section, tour) {
     if (!caption) return null;
     const narrow = phone();
     const now = captionAt(timeline, state.ended ? -1 : state.t, { still: state.still, narrow });
-    if (now.index !== painted.caption || narrow !== painted.phone || Boolean(now.then) !== painted.then || Boolean(now.second) !== painted.second) {
-      painted.caption = now.index; painted.phone = narrow; painted.then = Boolean(now.then); painted.second = Boolean(now.second);
+    if (now.index !== painted.caption || narrow !== painted.phone || Boolean(now.then) !== painted.then || (now.second || 0) !== painted.second) {
+      painted.caption = now.index; painted.phone = narrow; painted.then = Boolean(now.then); painted.second = now.second || 0;
       const beat = now.index < 0 ? null : wordsOf(timeline.beats[now.index], now.second), small = onPhone();
       captionParts[0].textContent = beat ? `${number(beat)} / ${beat.eyebrow}` : '';
       captionParts[1].textContent = beat ? keepTogether((narrow && beat.phoneTitle ? beat.phoneTitle : beat.title).text, small, timeline.tour?.whole) : '';

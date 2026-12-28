@@ -18,10 +18,10 @@ const roots = { caseStudyData: data.window.caseStudyData, projectData: data.wind
 const field = (path) => path.replace(/\[(\d+)\]/g, '.$1').split('.').reduce((value, key, i) => (i ? value?.[key] : roots[key]), null);
 const channelsAt = (t) => Object.fromEntries(RIG.channels.map((name) => [name, channelAt(timeline, t, name)])), beatOf = (id) => timeline.beats.find((beat) => beat.id === id);
 
-test('Two chapters, 75 to 96.5 seconds; every caption stands long enough; nothing in conflict', () => {
+test('Two chapters, 75 to 100.5 seconds; every caption stands long enough; nothing in conflict', () => {
   assert.equal(TOUR_MODULES.materialTest, './project-model-tour-materialTest-20261227.js');
   assert.deepEqual(timeline.chapters.map(({ label, count }) => [label, count]), [['Tension', 8], ['Bending', 4]]);
-  assert(timeline.duration >= 75 && timeline.duration <= 96.5 + 1e-9, `${timeline.duration} s`);
+  assert(timeline.duration >= 75 && timeline.duration <= 100.5 + 1e-9, `${timeline.duration} s`);
   for (const beat of timeline.beats) { const [a, b] = beat.caption, words = `${beat.title.text} ${beat.line.text}`.split(/\s+/).length; assert(b - a >= Math.max(4.3, 0.18 * words) - 1e-9, `${beat.id}: ${(b - a).toFixed(2)} s for ${words} words`); assert(beat.holdTime > a + 0.6 && beat.holdTime < b - 0.2, beat.id); }
   assert.deepEqual(tourConflicts(timeline), []);
 });

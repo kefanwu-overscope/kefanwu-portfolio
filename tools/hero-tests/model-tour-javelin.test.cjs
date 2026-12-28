@@ -122,7 +122,7 @@ test("Javelin model tour", { skip: chromium ? false : "Playwright is not availab
         const { ctx, page, errors } = await open(options, URL_CS);
         await ready(page);
         const beats = await page.evaluate(() => window.__caseTour.timeline.beats.map((b) => ({ id: b.id })));
-        for (const index of [3, 7, 0, 5, 2, 8, 6, 1, 4, 10, 9, 11]) {
+        for (const index of [3, 7, 0, 5, 2, 8, 6, 1, 4, 10, 9, 14, 12, 11, 13]) {
           await page.evaluate((i) => window.__caseTour.seekBeat(i), index); await sleep(700);
           const beat = beats[index], s = await tourState(page), at = `${size} ${beat.id}`;
           assert.equal(s.caption, index); assert.equal(s.playing, false);
@@ -194,13 +194,13 @@ test("Javelin model tour", { skip: chromium ? false : "Playwright is not availab
       await ctx.close();
     });
 
-    await t.test("a picture is the same from either side: opened, turning over, on the stand, and between two beats", async () => {
+    await t.test("a picture is the same from either side: opened, turning over, the first prototype on its stick, on the stand, and between two beats", async () => {
       for (const options of [DESKTOP, PHONE]) {
         const { ctx, page, errors } = await open(options, URL_CS);
         await ready(page);
         const beats = await beatTimes(page), clip = await stageClip(page);
         await page.evaluate(() => window.__caseTour.pause());
-        for (const time of [beats.result + 4.2, beats.sequence + 5.2, beats.thrust + 4.9, beats.propellers + 0.3, beats.propellers + 8.7, beats.tubes + 5.6, beats.bench + 4.6]) {
+        for (const time of [beats.result + 4.2, beats.sequence + 5.2, beats.thrust + 4.9, beats.prototype + 1.9, beats.sunroof + 4.2, beats.stabilizers + 1.6, beats.stabilizers + 3.6, beats.propellers + 0.3, beats.propellers + 8.7, beats.tubes + 5.6, beats.bench + 4.6]) {
           const shots = [];
           for (const away of [-2, 3]) { for (const at of [time + away, time]) { await page.evaluate((x) => window.__caseTour.seekTime(x), at); await sleep(400); } shots.push(await page.screenshot({ clip })); }
           const diff = await pixelDiff(page, ...shots);
@@ -256,7 +256,7 @@ test("Javelin model tour", { skip: chromium ? false : "Playwright is not availab
         await sleep(2500);
         const s = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, instructions: document.querySelector("#tour-instructions").textContent, steps: Number(document.querySelector(".case-tour").dataset.tourSteps),
           shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length, cover: document.querySelector(".tour-stage .card-media > img").currentSrc }));
-        assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the aircraft model, in two chapters, Design \(seven steps\) and Fabrication \(five steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
+        assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the aircraft model, in two chapters, Design \(ten steps\) and Fabrication \(five steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
         assert.match(s.cover, /javelin-20261223\/javelin-wide-/);
         assert.equal(requests.filter(({ url }) => /studio-motion\/javelin/.test(url)).length, 0, "no model requests");
         assert.deepEqual(errors, []);

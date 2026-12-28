@@ -95,7 +95,7 @@
     // Two chapters (2026-12-24): Design, three steps; Fabrication, eight.
     carbonSeat: { id: 'carbonSeat-20261223', module: '20261223', steps: 11, chapters: [['Design', 3], ['Fabrication', 8]], subject: 'seat shell', footprint: { x0: 0.333, x1: 0.667, y0: 0.182, y1: 0.818 } },
     // Two chapters (2026-12-24): Design, seven steps; Fabrication, five (the bench test stands at its end).
-    javelin: { id: 'javelin-20261223', module: '20261223', steps: 12, chapters: [['Design', 7], ['Fabrication', 5]], subject: 'aircraft', footprint: { x0: 0.326, x1: 0.676, y0: 0.198, y1: 0.799 } },
+    javelin: { id: 'javelin-20261223', module: '20261223', steps: 15, chapters: [['Design', 10], ['Fabrication', 5]], subject: 'aircraft', footprint: { x0: 0.326, x1: 0.676, y0: 0.198, y1: 0.799 } },
     // Two chapters: Design (nine steps) and Fabrication (four).
     scanner: { id: 'scanner-20261223', module: '20261223', steps: 13, chapters: [['Design', 9], ['Fabrication', 4]], subject: 'LiDAR scanner', footprint: { x0: 0.2272, x1: 0.7717, y0: 0.1283, y1: 0.8758 } },
     // Two chapters: Tension (eight steps) and Bending (four).

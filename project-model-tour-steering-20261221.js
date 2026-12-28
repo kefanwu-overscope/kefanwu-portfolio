@@ -4257,6 +4257,10 @@ const CAGE_ALONE = boxPoints(MADE_FRAMES.cage, CAGE_UP, [0, 28.9], [-24, 24], [-
 // Points a view aims at or follows (the rig's points): the shaft's turning tool's tip along the bar.
 const VIEW_POINTS = Object.freeze({
   pool: poolPoint, shaft: alongShaft,
+  // (steering-opening-20270116: the two ends of Mk.7's 5 degrees, and of the free play the pose has; the rack's end where it stands and where it has gone)
+  wasFrom: (state, pose) => dialEdge(pose, -FREE_PLAY.new / 2, PLAY_WAS), wasTo: (state, pose) => dialEdge(pose, FREE_PLAY.new / 2, PLAY_WAS),
+  playFrom: (state, pose) => dialEdge(pose, -playOf(pose), PLAY_NOW), playTo: (state, pose) => dialEdge(pose, playOf(pose), PLAY_NOW),
+  rackFrom: () => RACK_MARK, rackTo: (state, pose) => vAdd(RACK_MARK, [Math.abs(pose?.rack || 0) > 0.5 * MM ? pose.rack : 0.5 * MM, 0, 0]),
   latheTip: (state, pose) => { const v = pose.channels?.lathe || 0, at = v > 1 ? parkedTool('turnTop', v) : null; return at?.visible ? MADE_FRAMES.shaft.point(vDot(vSub(at.position, MADE_FRAMES.shaft.o), MADE_FRAMES.shaft.u) / MM, 9.5, SHAFT_TOOL_PHI) : null; },
 });
 // ==== the hand-overs into the machining beats (steering-wow-20261221, the fix round; agent decisions) ====
@@ -4655,6 +4659,14 @@ const OPENING_APART = Object.freeze([
   { parts: S(24), axis: [1, 0, 0], distance: 34 * MM }, { parts: S(23, 26), axis: [-1, 0, 0], distance: 34 * MM },
   { parts: S(16, 17), axis: [0, 0, -1], distance: 46 * MM },
 ]);
+// (steering-opening-20270116) The opening: the same gaps, wider, and all of them above the rack, which stays where it is: whatever is above a gap
+// rises along the shaft the gap is in. It opens nearly at once (`open`) and goes together one part after another from the rack to the wheel (`rise`);
+// both stand at the same offsets while it is open, so the one takes over from the other in an instant that does not show.
+const RISE_ORDER = [RACK_PARTS, S(20), S(21), [...BEARING(3), ...S(11), ...FASTENERS], CAGE, SENSOR, COLLAR, S(8), S(5), S(4), S(7), S(12), ...[...COLUMN_UP].reverse()];
+const RISE_GAPS = [[AXES.lower, 46], [AXES.lower, 40], [AXES.lower, 18], [AXES.lower, 88], [AXES.lower, 18], [AXES.lower, 16], [AXES.lower, 24], [AXES.lower, 34], [JOINTS.lower, 34], [AXES.middle, 34], [AXES.middle, 22],
+  [AXES.middle, 22], [AXES.middle, 34], [JOINTS.upper, 34], [AXES.upper, 34], [AXES.upper, 22], [AXES.upper, 55], [AXES.upper, 14], [AXES.upper, 62], [AXES.upper, 46], [AXES.upper, 34]];
+const RISE_WIDER = 1.4, OPENING_RISE = Object.freeze(RISE_GAPS.map(([axis, mm], k) => ({ parts: RISE_ORDER.slice(k + 1).flat(), axis, distance: mm * RISE_WIDER * MM })).reverse());
+const OPENING_SIDES = Object.freeze(OPENING_APART.slice(-3));
 // A view by where the eye stands: round the car from its right side (0: +x; 90: the driver's; -90: the front), how far above
 // level, and how far the picture leans clockwise (degrees).
 const orbit = (round, above, leans = 0) => {
@@ -4725,7 +4737,7 @@ const arrivalKeys = ({ at }) => [[0, 0], [0, 1], [at[0], 1], [at[1], 0]];
 const FINE_IN = 0.8;
 function fineAt(t, timeline) {
   const of = (id) => timeline.beats.find((beat) => beat.id === id)?.start ?? Infinity;
-  for (const [from, to] of [[of('result') + 0.7, of(FIRST_MADE) - 0.15], [of(FINALE) + 0.3, of(FINALE) + 9.35]]) {
+  for (const [from, to] of [[of('result') + 0.12, of(FIRST_MADE) - 0.15], [of(FINALE) + 0.3, of(FINALE) + 9.35]]) {
     if (t <= from || t >= to) continue;
     const u = Math.min(1, (t - from) / FINE_IN, (to - t) / FINE_IN);
     return Math.round(8 * u * u * (3 - 2 * u)) / 8;
@@ -4789,6 +4801,16 @@ const DIAL_COMB = dialComb(DIAL), DIAL_COMB_MK7 = dialComb(DIAL_MK7);
 // The Mk.7 steering's corners, as its CAD has them, and room over it for its dial and label.
 const MK7_BOX = Object.freeze([...[-129, 129].flatMap((x) => [[x, 40, -48], [x, -12, 66], [x, -34, 66]]), ...[-232, 225].flatMap((x) => [[x, -305, -300], [x, -290, -345]]), ...[-173, 173].flatMap((x) => [[x, -325, -367], [x, -297, -381]]), ...[-13, 13].flatMap((x) => [[x, -124, -410], [x, -150, -410]])]
   .map((p) => vAdd(DIAL_AT, vScale(p, MM))).concat([dialPoint(1.12, 0, DIAL_MK7)]));
+// (steering-opening-20270116) A point of the dial, `degrees` round and `out` past its arc: of the car in the picture and, as one gives way to the
+// other, between the two. Mk.7's range has its arc PLAY_WAS past the dial's, and the
+// free play the pose has PLAY_NOW past it: beyond the wheel's corners, however far it turns.
+const PLAY_WAS = 0.2, PLAY_NOW = 0.07, playOf = (pose) => pose?.channels?.play || 0.001;
+function dialEdge(pose, degrees, out) {
+  const k = pose?.assets?.has('mk7') ? pose.channels.mk7 || 0 : 0, [a, b] = [DIAL, DIAL_MK7].map((dial) => dialPoint(dial.arc + out, degrees, dial));
+  return a.map((v, c) => v + (b[c] - v) * k);
+}
+// (over the outer tip of the rack's end toward the eye in the opening's last view, at rest: how far the rack has gone is drawn from there, at its true size)
+const RACK_MARK = Object.freeze([1.4, -1.139, 0.46]), RACK_HOME = Object.freeze([[1.4, -1.139, 0.36], [1.4, -1.139, 0.56]]);
 const playRange = (total, label, draw, out, more = {}, dial = DIAL) => ({ kind: 'mark', type: 'wedge', at: dial.centre, from: dialPoint(dial.arc + 0.045, 0, dial), axis: dial.axis, degrees: [-total / 2, total / 2], label, side: 'above', draw, out, ...more });
 // The lower shaft's joint with the pinion, whose shank is inside it: the two cross screws are cut where they pass from the one
 // into the other, at the bore (radius 7.94 mm). (steering-mk7-20270110: on the Mk.7 joint they part there, plain cuts, and the two parts slip a little;
@@ -4819,6 +4841,11 @@ const ringAt = (frame, s, radius) => arcPoints(frame.point(s), frame.point(s, ra
 const CAGE_RINGS = Object.freeze([ringAt(MADE_FRAMES.cage, 14.5, 26), ringAt(MADE_FRAMES.shaft, 58.1, 26)]), BORE_RING = Object.freeze(ringAt(MADE_FRAMES.shaft, -0.15, 8.6));
 const BORE_VIEW = seenFrom(45, -52), NOT_YET = [...RACK_END, ...FASTENERS];
 
+// (steering-opening-20270116) The opening's own points: the pinion's middle, the lower shaft's and the welded shaft's; the wheel's line on the dial; a fan's name.
+const OPEN_AT = Object.freeze({ pinion: MADE_FRAMES.shaft.point(-30), low: MADE_FRAMES.shaft.point(30), shaft: MADE_FRAMES.shaft.point(60), middle: MADE_FRAMES.middle.point(0) });
+const WHOLE = MK8_PARTS.filter((name) => !/^(bearing|cross|lock)_/.test(name)), OVER_DIAL = [dialPoint(1.36)], RIM = [dialPoint(1.21, -17), dialPoint(1.21, 17), dialPoint(0.35)], RIM_PHONE = [dialPoint(1.21, -13), dialPoint(1.21, 13), dialPoint(0.35)];
+const NEEDLE = [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], NEEDLE_MK7 = [[0, 0.40, 0], [0, 0.945, 0]].map(([, r]) => vScale(DIAL_MK7.up, r / MM));
+
 export const STEERING_TOUR = Object.freeze({
   assets: TOUR_ASSETS,
   key: 'steering',
@@ -4828,6 +4855,7 @@ export const STEERING_TOUR = Object.freeze({
   subject: 'steering',
   rig: STEERING_RIG,
   explode: Object.freeze({ apart: Object.freeze({ stagger: APART_STAGGER, members: OPENING_APART }), bare: Object.freeze({ stagger: 0, members: BARE }), cross: CROSS,
+    open: Object.freeze({ stagger: 0.06, members: OPENING_RISE }), rise: Object.freeze({ stagger: 0.3, members: OPENING_RISE }), sides: Object.freeze({ stagger: 0.2, members: OPENING_SIDES }),
     'aside-wheel': Object.freeze({ stagger: 0, members: [ASIDE.wheel] }), 'aside-rack': Object.freeze({ stagger: 0, members: [ASIDE.rack] }),
     // (steering-goals-20261227: the pinion on its own, into the lower shaft and out of it along the shaft)
     // (out again only a little way, going into the white as it leaves: farther, it would pass behind the words)
@@ -4878,23 +4906,44 @@ export const STEERING_TOUR = Object.freeze({
       title: text('Cut steering free play from 5° to about 1°', 'caseStudyData.steering.deck'),
       line: text('Mk.7 had 5° when new.', 'caseStudyData.steering.engineering.checks[0][2]'),
       evidence: text('Measured', 'caseStudyData.steering.engineering.checks[0][3]'),
-      // The plate's upper corner on the caption's side: the leader passes over the column and crosses none of it.
-      leader: { phone: 'left', name: 'mat_printed_part_10', point: [-0.645, 1.178, 2.55] },
-      // (2026-12-15, T2: every caption on screen at least 4.3 s and 0.18 s a word)
-      // wow-20261221: the assembly comes apart and goes together before the words: 3.8 s longer.
-      // steering-goals-20261227: 8.1 s, was 10: it opens and closes a fifth faster, and the wheel's turn at its end is the free-play beat's.
-      duration: 8.1, pace: [[0, 0], [3.9, 3.9], [8.1, 10.85]], travel: [0.2, 1.3], caption: [3.75, 8.09], hold: 6.0,
-      camera: { early: true, ...orbit(-33, 14), fit: ['wheel_and_upper_shaft', 'middle_shaft_and_yokes', 'lower_shaft_and_yoke', RACK_GROUP], margin: 1.28, lens: 26, drift: { arc: 5, push: 0.02, from: 4.05 },
+      leader: null,
+      // steering-opening-20270116 (the owner: the first step was very boring; agent decisions). From frame 0, the cover, the column springs apart along its
+      // own bent line as the view dives to the rack; it goes together part by part from there up, the view riding with it and drawing back; whole,
+      // it turns while the view goes round it to the driver's seat, and the rack runs. Then what the words say: the Mk.7 steering in its place rocks
+      // through its 5 degrees and its rack stands still; back on Mk.8, close, the range closes to 1; and past that the rack goes with the wheel.
+      // The angles are at their true size. The 5-degree range stays on to the end, for the next step grows it to 10.
+      duration: 13, travel: [0.05, 0.7], caption: [4.15, 12.98], hold: 12.66,
+      camera: { early: true, ...orbit(60, 24), fit: WHOLE, points: OVER_DIAL, margin: 1.06, lens: 14,
         path: [
-          { t: 0.2, full: true, ...orbit(-57.5, 24.7), margin: 1.08, at: [0], lens: 0 },
-          { t: 1.25, full: true, ...orbit(-51.5, 24.4, 32), margin: 0.98, at: [1.3], lens: 8, phone: { ...orbit(-54, 20), aim: { name: 'mat_printed_part_10', point: [0, 0.95, 2.45] }, at: [1.55], span: 3.0, margin: 1 } },
-          { t: 2.0, full: true, ...orbit(-46, 24, 50), margin: 1.14, at: [2.15], lens: 12, phone: { ...orbit(-51, 17), aim: { name: 'mat_steel_part_12', point: [0.02, -0.14, 1.73] }, span: 3.0, margin: 1 } },
-          { t: 2.5, full: true, ...orbit(-43, 23, 53), margin: 1.12, at: [2.15], lens: 12, phone: { ...orbit(-48, 15), aim: { name: 'mat_steel_part_11', point: [0.0206, -0.85, 0.6] }, span: 3.2, margin: 1 } },
-          { t: 4.3 },
+          { t: 0.3, full: true, ...orbit(-57.5, 24.7, 6), points: [], margin: 1.02, at: [0], lens: 6, phone: orbit(-57.5, 24.7) },
+          { t: 1.4, full: true, ...orbit(-58, 20, 50), aim: OPEN_AT.low, span: [900 * MM, 350 * MM], lens: 26, phone: { ...orbit(-66, 16), aim: OPEN_AT.pinion, span: [420 * MM, 240 * MM] } },
+          { t: 2.4, full: true, ...orbit(-54, 19, 52), aim: OPEN_AT.shaft, span: [1000 * MM, 420 * MM], lens: 26, phone: { ...orbit(-60, 12), aim: OPEN_AT.shaft, span: [480 * MM, 300 * MM] } },
+          { t: 3.2, full: true, ...orbit(-51, 17, 34), aim: OPEN_AT.middle, span: [1050 * MM, 570 * MM], lens: 24, phone: { ...orbit(-54, 11), aim: OPEN_AT.middle, span: [680 * MM, 460 * MM] } },
+          { t: 4.2, ...orbit(-50, 14), points: [], margin: 1.28, lens: 20, phone: { ...orbit(-50, 14), points: [], margin: 1.16 } },
+          { t: 5.1, ...orbit(-36, 16), points: [], margin: 1.28, lens: 20, phone: { ...orbit(-36, 16), points: [], margin: 1.2 } },
+          { t: 6.05, ...orbit(14, 19), points: [], margin: 1.2, lens: 18, phoneMargin: 1.3 },
+          { t: 6.95, hold: 0.65, fit: [], points: MK7_BOX.concat(OVER_DIAL), margin: 1.04 },
+          { t: 8.5, hold: 2.25, ...orbit(86, 20), fit: [], points: RIM, margin: 1.02, phone: { ...orbit(86, 20), points: RIM_PHONE, margin: 1.02 } },
+          { t: 11.8 },
         ] },
-      light: { softbox: [[0.35, 0], [1.5, 1]], sheen: [[0.3, 1]], roll: [[0.3, 62], [1.3, 62], [8.0, -62]], key: [[0.35, 1], [1.5, 0.5]], fill: [[0.35, 1], [1.5, 0.65]], sky: [[0.35, 1], [1.5, 0.65]] },
-      explode: { apart: [[0.35, 0], [2.0, 1], [2.3, 1], [3.9, 0]], cross: [[0.35, 0], [1.2, 1], [3.1, 1], [3.9, 0]] },
-      pose: [], lines: [],
+      light: { softbox: [[0.35, 0], [1.5, 1]], sheen: [[0.3, 1]], roll: [[0.3, 62], [1.3, 62], [4.2, 0], [6.9, 62], [13, -62]], key: [[0.35, 1], [1.5, 0.5]], fill: [[0.35, 1], [1.5, 0.65]], sky: [[0.35, 1], [1.5, 0.65]] },
+      explode: { open: [[0, 0], [0.05, 0], [1.15, 1], [1.15, 0]], rise: [[0, 0], [1.15, 0], [1.15, 1], [3.8, 0]], sides: [[0.05, 0], [1.0, 1], [1.1, 1], [2.0, 0]], cross: [[0.05, 0], [0.6, 1], [1.85, 1], [2.8, 0]] },
+      clear: [{ parts: MK8_PARTS, once: 'mk7', dissolve: true, out: [6.7, 7.02], in: [9.28, 9.6] }],
+      channels: { mk7: [[6.76, 0], [7.08, 1], [9.3, 1], [9.62, 0]], play: [[6.9, 0], [7.1, 2.5], [9.4, 2.5], [10.0, 0.5], [12.7, 0.5], [12.95, 0]] },
+      pose: [[3.85, 0], [4.55, -60], [5.6, 60], [6.6, 0], [7.15, 0], [7.4, -2.5], [7.9, 2.5], [8.35, -2.5], [8.8, 2.5], [9.2, 0], [10.0, 0], [10.15, -0.5], [10.4, 0.5], [10.65, -0.5], [10.9, 0.5], [11.9, 60], [11.98, 60], [12.64, 0]], lines: [],
+      overlays: [
+        { kind: 'mark', type: 'path', needs: 'mk7', points: DIAL_COMB_MK7, tone: 'ink', weight: 1, casing: 0, draw: [6.95, 7.25], out: [9.2, 9.4] },
+        { kind: 'mark', type: 'path', needs: 'mk7', points: NEEDLE_MK7, on: 'mk7-wheel', tone: 'blue', weight: 1.6, casing: 0, draw: [7.0, 7.25], out: [9.2, 9.4] },
+        { kind: 'mark', type: 'path', needs: 'mk7', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [9.42, 9.62], out: [12.78, 12.98] },
+        { kind: 'mark', type: 'path', needs: 'mk7', points: NEEDLE, on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [9.42, 9.62], out: [12.78, 12.98] },
+        { kind: 'mark', type: 'path', without: 'mk7', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [6.95, 7.25], out: [12.78, 12.98] },
+        { kind: 'mark', type: 'path', without: 'mk7', points: NEEDLE, on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [7.0, 7.25], out: [12.78, 12.98] },
+        { kind: 'mark', type: 'wedge', at: DIAL_AT, from: 'wasFrom', to: 'wasTo', label: free('Mk.7, 5°', 'was'), side: 'above', draw: [7.1, 7.35], out: [12.78, 12.98] },
+        { kind: 'mark', type: 'wedge', at: DIAL_AT, from: 'playFrom', to: 'playTo', tone: 'blue', by: { channel: 'play', from: 0, to: 0.4 }, draw: [9.15, 9.4], out: [12.78, 12.98] },
+        { kind: 'mark', type: 'path', points: [dialPoint(DIAL.arc + PLAY_NOW), dialPoint(DIAL.arc + PLAY_NOW + 1e-4)], weight: 0.01, casing: 0, label: free('Mk.8, about 1°', 'now'), side: 'right', draw: [9.9, 10.15], out: [12.78, 12.98] },
+        { kind: 'mark', type: 'arrow', from: 'rackFrom', to: 'rackTo', tone: 'blue', weight: 2, draw: [11.0, 11.1], out: [12.05, 12.25] },
+        { kind: 'mark', type: 'path', points: RACK_HOME, tone: 'ink', weight: 1, casing: 0, draw: [10.95, 11.15], out: [12.05, 12.25] },
+      ],
     },
     {
       // clear-order-20261228: the first of the three goals, on the Mk.7 steering alone, which stays on for the next beat. From the driver's seat its
@@ -4913,20 +4962,20 @@ export const STEERING_TOUR = Object.freeze({
           { t: 6.1 },
         ] },
       light: { softbox: [[0, 1]], sheen: [[0, 1], [1, 0.6]], roll: [[0, -62], [9.1, 62]] },
-      clear: [{ parts: MK8_PARTS, once: 'mk7', dissolve: true, out: [0, 0.42] }],
-      channels: { play: [[0, 0], [1.1, 5], [5.0, 5], [5.1, 0]], mk7: [[0.34, 0], [0.78, 1], [9.1, 1]] },
-      pose: [[1.12, 0], [1.35, -2.5], [1.95, 2.5], [2.5, -2.5], [2.9, -2.5], [3.45, 5], [4.1, -5], [4.65, 5], [5.0, 0]],
+      clear: [{ parts: MK8_PARTS, once: 'mk7', dissolve: true, out: [0.02, 0.36] }],
+      channels: { play: [[0, 0], [1.1, 5], [5.0, 5], [5.1, 0]], mk7: [[0.08, 0], [0.42, 1], [9.1, 1]] },
+      pose: [[1.12, 0], [1.6, 2.5], [2.2, -2.5], [2.9, -2.5], [3.45, 5], [4.1, -5], [4.65, 5], [5.0, 0]],
       lines: [],
       overlays: [
         // (Mk.7's own dial, on its model; Mk.8's in its place without the file)
-        { kind: 'mark', type: 'path', needs: 'mk7', points: DIAL_COMB_MK7, tone: 'ink', weight: 1, casing: 0, draw: [0.75, 1.1], out: [8.75, 9.0] },
-        { kind: 'mark', type: 'path', needs: 'mk7', points: [[0, 0.40, 0], [0, 0.945, 0]].map(([, r]) => vScale(DIAL_MK7.up, r / MM)), on: 'mk7-wheel', tone: 'blue', weight: 1.6, casing: 0, draw: [0.85, 1.1], out: [8.75, 9.0] },
-        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [0.9, 1.2], [3.2, 3.4], { needs: 'mk7' }, DIAL_MK7),
+        { kind: 'mark', type: 'path', needs: 'mk7', points: DIAL_COMB_MK7, tone: 'ink', weight: 1, casing: 0, draw: [0.4, 0.75], out: [8.75, 9.0] },
+        { kind: 'mark', type: 'path', needs: 'mk7', points: [[0, 0.40, 0], [0, 0.945, 0]].map(([, r]) => vScale(DIAL_MK7.up, r / MM)), on: 'mk7-wheel', tone: 'blue', weight: 1.6, casing: 0, draw: [0.45, 0.75], out: [8.75, 9.0] },
+        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [0.55, 0.9], [3.2, 3.4], { needs: 'mk7' }, DIAL_MK7),
         playRange(FREE_PLAY.driven, free('Mk.7 after approximately 40 km, 10°', 'driven'), [3.45, 3.8], [8.75, 9.0], { needs: 'mk7' }, DIAL_MK7),
         playRange(FREE_PLAY.goal, free('Goal, 2°', 'goal'), [6.15, 6.5], [8.75, 9.0], { needs: 'mk7', from: dialPoint(0.72, 0, DIAL_MK7), side: 'right' }, DIAL_MK7),
         { kind: 'mark', type: 'path', without: 'mk7', points: DIAL_COMB, tone: 'ink', weight: 1, casing: 0, draw: [0.7, 1.1], out: [8.75, 9.0] },
         { kind: 'mark', type: 'path', without: 'mk7', points: [dialPoint(0.4), dialPoint(DIAL.arc + 0.045)], on: 'mat_printed_part_10', tone: 'blue', weight: 1.6, casing: 0, draw: [0.8, 1.1], out: [8.75, 9.0] },
-        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [0.9, 1.2], [3.2, 3.4], { without: 'mk7' }),
+        playRange(FREE_PLAY.new, free('Mk.7 new, 5°', 'new'), [0.55, 0.9], [3.2, 3.4], { without: 'mk7' }),
         playRange(FREE_PLAY.driven, free('Mk.7 after approximately 40 km, 10°', 'driven'), [3.45, 3.8], [8.75, 9.0], { without: 'mk7' }),
         playRange(FREE_PLAY.goal, free('Goal, 2°', 'goal'), [6.15, 6.5], [8.75, 9.0], { without: 'mk7', from: dialPoint(0.72), side: 'right' }),
       ],

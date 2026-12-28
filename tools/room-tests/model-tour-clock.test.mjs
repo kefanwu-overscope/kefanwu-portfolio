@@ -9,10 +9,10 @@ const tours = new Map(await Promise.all(Object.keys(TOUR_MODULES).map(async (key
 const near = (a, b, tolerance, label) => assert(Math.abs(a - b) <= tolerance, `${label}: ${a} differs from ${b}`);
 const count = (item) => { const say = item?.text ?? item; return typeof say === 'string' ? say.trim().split(/\s+/).length : 0; };
 // A window's own words (the engine's wordsOf, and `then`: another line under the same title).
-const words = (beat, k) => (!k ? beat : beat.again ? { ...beat.again } : { title: beat.title, line: beat.then?.line ?? beat.line, evidence: beat.evidence });
+const words = (beat, k) => (!k ? beat : k === 2 ? beat.last : beat.again ? { ...beat.again } : { title: beat.title, line: beat.then?.line ?? beat.line, evidence: beat.evidence });
 const reading = ({ timeline }) => timeline.beats.flatMap((beat) => captionWindows(beat).map(([a, b], k) => {
   const said = words(beat, k), lines = count(said.evidence) ? 2 : 1;
-  return { id: `${beat.id}${k ? ' (second words)' : ''}`, shown: playedTime(timeline, b - CAPTION_OUT) - playedTime(timeline, a + CAPTION_IN + lines * CAPTION_STAGGER), needed: 1 + (count(said.title) + count(said.line) + count(said.evidence)) / 3 };
+  return { id: `${beat.id}${['', ' (second words)', ' (third words)'][k]}`, shown: playedTime(timeline, b - CAPTION_OUT) - playedTime(timeline, a + CAPTION_IN + lines * CAPTION_STAGGER), needed: 1 + (count(said.title) + count(said.line) + count(said.evidence)) / 3 };
 }));
 
 test('All 15 tours: every caption stands in full for 1 s and a third of a second a word', () => {

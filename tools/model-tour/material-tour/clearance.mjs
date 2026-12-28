@@ -19,7 +19,7 @@ export const TOUCHING = [
   ['strip', '*_jaws', 0.02, 'held between the jaws'], ['mt-film', '*_jaws', 0.4, 'held between the jaws'], ['mt-film-edges', '*_jaws', 0.4, 'held between the jaws'],
   ['mt-rod-*', 'mt-fixture', 0.4, 'the rod lies on its two rollers (its bow and its fold are added, not solved together)'], ['mt-rod-*', 'mt-nose', 0.25, 'the nose bears on the rod'],
   ['mt-blade', 'mt-cloth*', 1, 'the cut'], ['mt-blade', 'mt-table', 0.8, 'the blade runs along the steel edge'], ['mt-head', 'mt-table', 99, 'the head rides on its two rails, which run through it'], ['mt-blade', 'mt-head', 3, 'the blade in its head'],
-  ['mt-rod-left', 'mt-rod-right', 99, 'one rod'], ['mt-film', 'mt-film-edges', 99, 'one film'], ['mt-caliper', 'mt-caliper-slide', 0.05, 'the slide on its beam'], ['mt-fixture', 'lower_adapter', 0.05, 'pinned in the adapter'], ['mt-nose', 'load_cell', 0.05, 'screwed to the load cell'],
+  ['mt-rod-left', 'mt-rod-right', 99, 'one rod'], ['mt-film', 'mt-film-edges', 99, 'one film'], ['mt-cloth-strip', 'strip', 99, 'one strip, handed over in the grips'], ['mt-caliper', 'mt-caliper-slide', 0.05, 'the slide on its beam'], ['mt-fixture', 'lower_adapter', 0.05, 'pinned in the adapter'], ['mt-nose', 'load_cell', 0.05, 'screwed to the load cell'],
 ];
 const like = (pattern, name) => new RegExp(`^${pattern.replaceAll('*', '.*')}$`).test(name);
 const DRAWN = /^mt-(line|name|mark|turning|kerf|reading|break|vine)/, body = (name, position, index) => ({ name, position, index, tree: tree(position, index) });
@@ -35,8 +35,8 @@ export function bodiesAt(t) {
     if (!at.scale) { list.push({ ...part, ...place(at), key: at.position.join() }); continue; }
     const key = at.scale.join(); if (still.get(part.name)?.key !== key) still.set(part.name, { key, made: body(part.name, part.position.map((v, i) => v * at.scale[i % 3]), part.index) }); list.push({ ...still.get(part.name).made, ...place(at), key }); }
   for (const { name, file, node } of ASSETS.parts) { const at = RIG.transform(state, pose, { name }); if (at.visible && (at.opacity ?? 1) > 0.02) list.push({ ...kits.find((k) => k.kit === file && k.node === node), name, ...place({ ...at, position: at.position.map((v, i) => v + (control && /caliper/.test(name) && i === 0 ? -4 * S : 0)) }), key: [...at.position, ...at.quaternion].join() }); }
-  for (const spec of RIG.procedural) { if (DRAWN.test(spec.name)) continue; const at = RIG.transform(state, pose, { name: spec.name }); if (!at.visible || (at.opacity ?? 1) < 0.02) continue; const key = spec.changed ? String(spec.changed(pose)) : 'still';
-    if (moved.get(spec.name)?.key !== key) { const made = spec.build ? spec.build() : { position: spec.positions(pose, new Float32Array(3 * spec.vertices)), index: spec.index() }; moved.set(spec.name, { key, made: body(spec.name, Float32Array.from(made.position, (v) => v / S), Uint32Array.from(made.index)) }); }
+  for (const spec of RIG.procedural) { if (DRAWN.test(spec.name)) continue; const at = RIG.transform(state, pose, { name: spec.name }); if (!at.visible || (at.opacity ?? 1) < 0.02) continue; const own = at.scale || [1, 1, 1], key = (spec.changed ? String(spec.changed(pose)) : 'still') + own.join();
+    if (moved.get(spec.name)?.key !== key) { const made = spec.build ? spec.build() : { position: spec.positions(pose, new Float32Array(3 * spec.vertices)), index: spec.index() }; moved.set(spec.name, { key, made: body(spec.name, Float32Array.from(made.position, (v, i) => v / S * own[i % 3]), Uint32Array.from(made.index)) }); }
     list.push({ ...moved.get(spec.name).made, ...place(at), key: key + at.position.join() }); }
   return { beat, list };
 }

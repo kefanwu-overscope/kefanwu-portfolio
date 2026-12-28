@@ -16,18 +16,27 @@ const names = manifest.nodes.map((node) => node.name), timeline = buildTimeline(
 const gone = (name, t) => { const beat = timeline.beats[beatIndexAt(timeline, t)]; return (beat.clear || []).some((spec) => !spec.floor && !spec.in && t >= beat.start + spec.out[1] && (spec.parts ? spec.parts.includes(name) : !spec.except.includes(name))); };
 const offset = (name, t) => explodeOffset(explodeAt(timeline, t), name, groups.get(name)) || [0, 0, 0], far = (name, t) => Math.hypot(...offset(name, t)) / MM;
 
-test('The opening: apart in order from frame 0, a moment open, all but closed as the words come and whole before the leader', () => {
+test('The opening: apart at once from frame 0, together one part after another from the rack to the wheel, whole before the wheel turns and the words come', () => {
   assert.deepEqual(tourConflicts(timeline), []);
   const beat = of('result');
-  assert.equal(explodeAt(timeline, 0), null, 'frame 0 is the cover'); assert.equal(explodeAt(timeline, 0.35), null);
-  const open = names.filter((name) => far(name, 2.15) > 5);
+  assert.equal(explodeAt(timeline, 0), null, 'frame 0 is the cover');
+  const open = names.filter((name) => far(name, 1.15) > 5), rack = 'mat_steel_part_22';
   assert(open.length > 40, `${open.length} parts leave their places`);
-  // the last to go is the first to come back, each a little after its neighbour
-  const starts = open.map((name) => { let t = 0.35; while (far(name, t) < 0.2) t += 0.01; return +t.toFixed(2); });
-  assert(new Set(starts).size > 8, 'one after another'); assert(Math.max(...starts) < 1.7);
-  for (const name of names) assert(far(name, beat.caption[0]) < 10, `${name}: ${far(name, beat.caption[0]).toFixed(2)} mm from its place as the words come`);
-  for (const name of names) assert(far(name, beat.leaderIn) < 1, `${name}: whole as the leader comes`);
+  // (steering-opening-20270116) moving within the first quarter of a second; the change from the group that opens it to the one that closes it moves nothing
+  assert(names.some((name) => far(name, 0.25) > 5)); for (const name of names) assert(Math.abs(far(name, 1.1499) - far(name, 1.1501)) < 0.1, `${name}: no step as it turns round`);
+  for (let t = 0; t < 4; t += 0.05) assert.equal(far(rack, t), 0, 'the rack\'s housing stays: the rest goes together on it');
+  const home = (name) => { let t = beat.pose[0][0]; while (far(name, t) < 0.5) t -= 0.01; return t; };
+  const order = ['mat_steel_part_20', 'mat_steel_part_11', 'mat_steel_part_14', 'mat_steel_part_8', 'mat_steel_part_7', 'mat_steel_part_12', 'mat_steel_part_3', 'mat_steel_part_9', 'mat_steel_part_15', 'mat_steel_part_2', 'mat_printed_part_10'].map(home);
+  for (let k = 1; k < order.length; k++) assert(order[k] > order[k - 1] + 0.05, `from the rack up: ${order.map((t) => t.toFixed(2))}`);
+  for (const name of names) for (const t of [beat.pose[0][0], beat.caption[0], beat.end]) assert.equal(far(name, t), 0, `${name}: whole at ${t}`);
   assert.equal(wheelAt(timeline, 2.15), 0);
+  // The free play: Mk.7 alone rocks through its 5 degrees, Mk.8 alone through its 1, and the wheel leaves neither before it goes on with the rack.
+  const at = (name, t) => channelAt(timeline, t, name), rocks = (a, b) => Array.from({ length: 101 }, (unused, i) => wheelAt(timeline, beat.start + a + (b - a) * i / 100));
+  for (const [a, b, mk7, half] of [[7.15, 9.2, 1, 2.5], [10.0, 10.9, 0, 0.5]]) {
+    assert.equal(at('mk7', a), mk7); assert.equal(at('mk7', b), mk7); assert(Math.abs(at('play', (a + b) / 2) - half) < 1e-9);
+    const all = rocks(a, b); assert(Math.abs(Math.max(...all) - half) < 0.02 && Math.abs(Math.min(...all) + half) < 0.02, `${half} degrees each way`);
+  }
+  assert.equal(wheelAt(timeline, beat.end), 0); assert.equal(at('play', beat.end - 1e-6) < 1e-6, true); assert.equal(at('mk7', beat.end), 0);
   // (the first picture, and the tour's start, wait for no view of this beat: they frame the page's own parts and say so)
   const own = new Set([...names, ...groups.values()]), views = timeline.extraKeys.filter((extra) => extra.beat === beat.index).map((extra) => extra.camera);
   assert(views.length >= 4 && views.every((view) => view.early && view.fit.every((name) => own.has(name))));

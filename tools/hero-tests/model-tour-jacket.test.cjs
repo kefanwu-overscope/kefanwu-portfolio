@@ -48,7 +48,7 @@ for (const size of SIZES) test(`at ${size}: words to read, clear of the caption;
   const tour = await open(size), { page, beats, seek, frames } = tour;
   tour.clip = await tour.clip();
   try {
-    const timeline = await page.evaluate(() => window.__caseTour.timeline.beats.map(({ id, start, end, holdTime, caption, captionAgain }) => ({ id, start, end, holdTime, caption, captionAgain })));
+    const timeline = await page.evaluate(() => window.__caseTour.timeline.beats.map(({ id, start, end, holdTime, caption, captionAgain, captionLast }) => ({ id, start, end, holdTime, caption, captionAgain, captionLast })));
     const go = async (t) => { await seek(t); await frames(4); }, layer = () => shownLayer(page), phone = await page.evaluate(() => getComputedStyle(document.querySelector(".tour-caption")).position !== "absolute");
     const times = timeline.slice(0, -1).flatMap(({ start, end, holdTime }) => [holdTime, start + 0.35 * (end - start), start + 0.62 * (end - start), start + 0.8 * (end - start)]), kept = new Map();
     for (const time of times) {
@@ -64,13 +64,13 @@ for (const size of SIZES) test(`at ${size}: words to read, clear of the caption;
     }
     for (const time of [...times].reverse().filter((unused, k) => k % 3 !== 1)) { await go(time); assert.equal(await layer(), kept.get(time), `${time.toFixed(2)} s, reached backwards`); }
     // The words of a line are whole: nothing of a caption is cut off by its box.
-    for (const { id, caption, captionAgain } of timeline) for (const [a, b] of [caption, captionAgain].filter(Boolean)) {
+    for (const { id, caption, captionAgain, captionLast } of timeline) for (const [a, b] of [caption, captionAgain, captionLast].filter(Boolean)) {
       await go((a + b) / 2); const box = await page.evaluate(() => { const c = document.querySelector(".tour-caption").getBoundingClientRect(), line = document.querySelector(".tour-line").getBoundingClientRect(), title = document.querySelector(".tour-title").textContent; return { over: line.bottom - c.bottom, title }; });
       assert(!phone || box.over <= 0.5, `${id}: "${box.title}" runs ${box.over.toFixed(1)} px out of its box`);
     }
     const chartAt = async (id, kind) => { await go(timeline.find((beat) => beat.id === id).holdTime); return (await page.evaluate(() => window.__caseTourRender.toolState())).charts.find((chart) => chart.kind === kind); };
     const runs = await chartAt("model", "runs"); assert(runs, "the model's chart stands"); assert.deepEqual(["measured", "untuned", "tuned"].map((name) => runs.marks.filter((mark) => mark.name === name && mark.shown > 0.99).length), [4, 4, 4], "all twelve results, on every stage");
-    const said = (await wordsOf(page)).told.map((word) => word.text); for (const name of ["Measured", "Model, no offset", "Model, with offset"]) assert(said.includes(name), `${name} is named`);
+    const said = (await wordsOf(page)).told.map((word) => word.text); for (const name of ["Measured", "Raw model", "Corrected model"]) assert(said.includes(name), `${name} is named`);
     await go(timeline.find((beat) => beat.id === "test").start + 11.5); const curve = (await page.evaluate(() => window.__caseTourRender.toolState())).charts.find((chart) => chart.kind === "curve"); assert.equal(curve?.pen.passed, 13, "the pen has passed all fourteen readings");
     // Where the two flows are named the part under the line's start is the one named.
     await go(timeline.find((beat) => beat.id === "floors").start + 4.2);
@@ -99,7 +99,7 @@ test("without WebGL: the cover and the fourteen steps as text, no model asked fo
     await page.goto(`${site.base}/case-study.html?project=jacket`, { waitUntil: "load" }); await page.waitForTimeout(2500);
     const bare = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, said: document.querySelector("#tour-instructions").textContent, steps: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).map((li) => li.textContent.replace(/\s+/g, " ").trim()) }));
     assert.equal(bare.mode, "static"); assert.equal(bare.steps.length, 14); assert.match(bare.said, /steps of the heated and cooled jacket model, in two chapters, Design \(nine steps\) and Fabrication \(five steps\), are listed below/);
-    for (const both of [/1\.5 to 27°C too hot/, /With an offset set by hand/, /Minimum flows/, /Measured/]) assert(bare.steps.some((step) => both.test(step)), `the text steps say ${both}`);
+    for (const both of [/1\.5 to 27°C above the measured maximum/, /The raw model ran too hot/, /One fixed correction per run/, /Minimum flows/, /Measured/]) assert(bare.steps.some((step) => both.test(step)), `the text steps say ${both}`);
     assert.equal(asked.filter((url) => /studio-motion\/jacket/.test(url)).length, 0); assert.deepEqual(errors, []);
     await browser.close(); browser = await chromium.launch({ channel: "chrome", args: ["--ignore-gpu-blocklist"] });
     const again = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage(), wanted = []; again.on("request", (request) => wanted.push(request.url())); again.on("pageerror", (error) => errors.push(String(error)));

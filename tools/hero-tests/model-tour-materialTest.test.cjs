@@ -89,7 +89,7 @@ test("Material tests model tour", { skip: chromium ? false : "Playwright is not 
       assert.equal((await tourState(page)).playing, true, "autoplay");
       await until(page, () => window.__caseTour?.getState().ended, 200000);
       const s = await tourState(page);
-      assert.ok(s.t === s.duration && s.duration <= 96.5 + 1e-6, `ended at ${s.t}`);
+      assert.ok(s.t === s.duration && s.duration <= 100.5 + 1e-6, `ended at ${s.t}`);
       await sleep(500);
       const last = await page.screenshot({ clip }), diff = await pixelDiff(page, first, last);
       assert.ok(last.equals(first) || same(diff), `the last frame is the first (${JSON.stringify(diff)})`);
@@ -133,11 +133,10 @@ test("Material tests model tour", { skip: chromium ? false : "Playwright is not 
         await ready(page);
         const beats = await page.evaluate(() => window.__caseTour.timeline.beats.map(({ id, start, end }) => ({ id, start, end })));
         await page.evaluate(() => window.__caseTour.pause());
-        // (where a grip, or in bending the load cell, is drawn just before and just after the hand-over; the other steps open on a dissolve)
-        const at = async (time) => { await page.evaluate((x) => window.__caseTour.seekTime(x), time); await sleep(250); return page.evaluate(() => ["lower_grip", "load_cell"].map((name) => window.__caseTourRender.partBox(name)).filter(Boolean)); };
+        // (where a grip, or in bending the load cell, is drawn just before and just after the hand-over; since last-fixes-20261228 every step grows out of the one before it, and the strip, film or rod between them is measured too)
+        const at = async (time) => { await page.evaluate((x) => window.__caseTour.seekTime(x), time); await sleep(250); return page.evaluate(() => ["lower_grip", "load_cell", "strip", "mt-cloth", "mt-cloth-strip", "mt-turning", "mt-film", "mt-rod-left"].filter((name) => window.__caseTourRender.partVisible(name)).map((name) => window.__caseTourRender.partBox(name)).filter(Boolean)); };
         for (const beat of beats.slice(0, -1)) {
-          if (!["gauge", "md", "setup", "stiffness"].includes(beat.id)) continue;
-          const was = await at(beat.end - 0.01), is = await at(beat.end + 0.01);
+                    const was = await at(beat.end - 0.01), is = await at(beat.end + 0.01);
           assert.equal(was.length, is.length, beat.id);
           was.forEach((box, i) => { for (const side of ["x0", "x1", "y0", "y1"]) assert.ok(Math.abs(box[side] - is[i][side]) < 1.5, `${options.viewport.width} after ${beat.id}: ${side} ${box[side]} -> ${is[i][side]}`); });
         }
@@ -152,7 +151,7 @@ test("Material tests model tour", { skip: chromium ? false : "Playwright is not 
         await ready(page);
         const beats = await beatTimes(page), clip = await stageClip(page);
         await page.evaluate(() => window.__caseTour.pause());
-        for (const time of [beats.result + 2.2, beats.cut + 4, beats.md + 4, beats.three + 7.5, beats.angle + 4.4, beats.film + 6, beats.failure + 2.25, beats.failure + 3.6]) {
+        for (const time of [beats.directions + 0.8, beats.gauge + 1.1, beats.angle + 0.9, beats.film + 1.0, beats.setup + 1.8, beats.inputs + 0.9, beats.result + 2.2, beats.cut + 4, beats.md + 4, beats.three + 7.5, beats.angle + 4.4, beats.film + 6, beats.failure + 2.25, beats.failure + 3.6]) {
           const shots = [], places = [];
           for (const away of [-2, 3]) { for (const at of [time + away, time]) { await page.evaluate((x) => window.__caseTour.seekTime(x), at); await sleep(400); } shots.push(await page.screenshot({ clip }));
             places.push(await page.evaluate(async () => { const r = window.__caseTourRender; return JSON.stringify(["strip", "lower_grip", "upper_grip", "mt-film", "mt-film-edges", "mt-rod-whole", "mt-rod-left", "mt-rod-right", "mt-nose", "mt-head", "mt-cloth-strip"].map((name) => (r.partVisible(name) ? [name, r.partPose(name), r.partSums(name)] : name)).concat(r.toolState().live)); })); }

@@ -22,7 +22,23 @@ const about = ([x, y, z], angle) => { const s = Math.sin(angle / 2); return [x *
 // sheet, table, frame, caliper, tools, body: 1 while that set is on the stage. drawn: how many of the three outlines are on the fabric. press: 1 when
 // the clear strip lies on it. head: where the cutter's head is along the cut, mm. free: 0 to 1, the cut strip coming clear. angle: the turning
 // outline's angle from the machine direction. gap: what the caliper reads. rodIn: the rod on its way to the supports.
-export const RESTING = Object.freeze({ lift: 0, cover: 1, machine: 1, named: 0, strip: 0, film: 0, rod: 0, there: 1, tested: 0, sheet: 0, drawn: 0, table: 0, press: 0, head: -126, free: 0, frame: 0, angle: 0, caliper: 0, gap: CALIPER.open, tools: 0, rodIn: 1, body: 0 });
+export const RESTING = Object.freeze({ lift: 0, cover: 1, machine: 1, named: 0, strip: 0, film: 0, rod: 0, there: 1, tested: 0, sheet: 0, drawn: 0, table: 0, press: 0, head: -126, free: 0, frame: 0, angle: 0, caliper: 0, gap: CALIPER.open, tools: 0, rodIn: 1, body: 0, lay: 0, piece: 0, rest: 0, swing: 0 });
+
+// ---- a specimen on its way (last-fixes-20261228) ----
+// lay: 0 upright between the jaws, 1 flat on the cutting table. On the way it first slides forward, out of the jaws, and then tips over (or the other way
+// round), so that the strip a step ends with is the strip the next one begins with. piece: the strip just cut, once the cloth round it has gone.
+// rest: 1 while the cloth lies there without the strip in front. swing: the turning outline's angle on its way from the 45 degree strip to zero, degrees.
+const OUT = 52, MIDDLE = (STRIP.from + STRIP.to) / 2;
+const carriedTo = (lay, [x, y, z], bias = 0) => {
+  const off = smooth(lay / 0.42), tip = smooth((lay - 0.3) / 0.7), turned = smooth((lay - 0.45) / 0.55);
+  return { middle: [x * tip, mix(MIDDLE, y, tip), mix(OUT * off, z, tip)], turn: times(about([0, 0, 1], bias * turned * Math.PI / 180), about([0, -1, 0], tip * Math.PI / 2)), tip };
+};
+const spun = ([x, y, z, w], v) => { const a = [y * v[2] - z * v[1] + w * v[0], z * v[0] - x * v[2] + w * v[1], x * v[1] - y * v[0] + w * v[2]]; return [v[0] + 2 * (y * a[2] - z * a[1]), v[1] + 2 * (z * a[0] - x * a[2]), v[2] + 2 * (x * a[1] - y * a[0])]; };
+// A part whose own middle (mm) is to stand at `middle` (mm), turned and stretched.
+const placed = (own, middle, turn, scale = [1, 1, 1]) => { const from = spun(turn, step(own).map((v, k) => v * scale[k])); return { position: step(middle).map((v, k) => v - from[k]), quaternion: turn }; };
+const FLAT_BACK = about([0, -1, 0], -Math.PI / 2); // (from flat on the table to upright)
+// A specimen comes in and goes out at the front, along its own width, between the open jaws.
+const ASIDE = 46, aside = (there) => ASIDE * (1 - smooth(there));
 
 // ---- white marker letters, as strokes in a box 0.62 wide and 1 high ----
 const arc = (cx, cy, r, from, to, n = 10, k = 1) => Array.from({ length: n + 1 }, (unused, i) => { const t = (from + (to - from) * i / n) * Math.PI / 180; return [cx + r * k * Math.cos(t), cy + r * Math.sin(t)]; });
@@ -69,7 +85,12 @@ const flat = (x0, z0, x1, z1) => () => new Part().plate('cloth', UP, rect(z0, x0
 const onTable = (c, out = 0, more = {}) => here(c.sheet, { position: step([0, TABLE, out]), ...more });
 solid('mt-cloth', flat(-CLOTH.x, CLOTH.back, CLOTH.x, CLOTH.cut), CLOTH_LOOK, ({ channels: c }) => onTable(c));
 export const FREE = 17; // how far the cut strip comes clear, mm
-solid('mt-cloth-strip', flat(-CLOTH.x, CLOTH.cut, CLOTH.x, CLOTH.front), CLOTH_LOOK, ({ channels: c }) => (c.free < 0.999 || c.sheet ? onTable({ sheet: Math.min(c.sheet, 1) * (c.frame ? 0 : 1) }, FREE * smooth(c.free)) : HIDDEN));
+solid('mt-cloth-strip', flat(-CLOTH.x, CLOTH.cut, CLOTH.x, CLOTH.front), CLOTH_LOOK, ({ channels: c }) => {
+  if (c.rest || !(c.sheet || c.piece)) return HIDDEN;
+  if (!c.piece || c.lay >= 1) return onTable({ sheet: Math.max(c.sheet, c.piece) }, FREE * smooth(c.free));
+  const { middle, turn, tip } = carriedTo(c.lay, [0, TABLE + CLOTH.y + CLOTH.thick / 2, (CLOTH.cut + CLOTH.front) / 2 + FREE]), scale = [1, 1, mix(0.45, 1, tip)]; // (drawn thicker on the table than between the jaws)
+  return here(c.piece, { ...placed([0, CLOTH.y + CLOTH.thick / 2, (CLOTH.cut + CLOTH.front) / 2], middle, times(turn, FLAT_BACK), scale), scale });
+});
 // The three outlines and their names. Along the machine direction: the strip in front of the cut; the other two lie further back on the piece.
 const CHALK_Y = CLOTH.y + CLOTH.thick + 0.06;
 const outline = (cx, cz, long, wide, degrees, w = 1.5) => () => {
@@ -79,29 +100,42 @@ const outline = (cx, cz, long, wide, degrees, w = 1.5) => () => {
 };
 const LINES = [['md', 0, (CLOTH.cut + CLOTH.front) / 2, 178.5, 25, 0, 'MD'], ['td', -74, -78, 178, 25, 90, 'TD'], ['bias', 16, -75, 178, 25, 45, '45°']];
 LINES.forEach(([name, x, z, long, wide, degrees, text], k) => {
-  const a = degrees / 180 * Math.PI, u = [Math.cos(a), 0, -Math.sin(a)], v = [-Math.sin(a), 0, -Math.cos(a)], shown = ({ channels: c }) => onTable(c, k ? 0 : FREE * smooth(c.free), { opacity: Math.min(c.sheet, clamp01(c.drawn - k)) * (k ? 1 - c.table * 0.999 : c.frame ? 0 : 1) });
+  const a = degrees / 180 * Math.PI, u = [Math.cos(a), 0, -Math.sin(a)], v = [-Math.sin(a), 0, -Math.cos(a)], shown = ({ channels: c }) => onTable(c, k ? 0 : FREE * smooth(c.free), { opacity: Math.min(c.sheet, clamp01(c.drawn - k)) * (k ? 1 - c.table * 0.999 : c.rest ? 0 : 1) });
   const seen = (pose) => { const p = shown(pose); return { ...p, visible: p.opacity > 0.002 }; };
   solid(`mt-line-${name}`, outline(x, z, long, wide, degrees), { ...CHALK, transparent: true }, seen, { shadow: false, renderOrder: 3.2 });
   solid(`mt-name-${name}`, () => writing(text, 13, (s, up) => [x + u[0] * (s - (text.length * 11.2) / 2) + v[0] * (up - 6.5), CHALK_Y, z + u[2] * (s - (text.length * 11.2) / 2) + v[2] * (up - 6.5)], [0, 1, 0], 1.7).part, { ...CHALK, transparent: true }, seen, { shadow: false, renderOrder: 3.2 });
 });
 // The cut behind the blade: a line that grows with the head, until the strip comes clear.
-solid('mt-kerf', () => new Part().plate('cut', UP, rect(CLOTH.cut - 0.55, 0, CLOTH.cut + 0.55, 1), [], CLOTH.y, CHALK_Y), { color: '#6f9cc0', roughness: 0.6 }, ({ channels: c }) => { const long = Math.min(CLOTH.x, c.head) + CLOTH.x; return c.table > 0.9 && long > 0.5 && c.free < 0.05 ? here(1, { position: step([-CLOTH.x, TABLE, 0]), scale: [long, 1, 1] }) : HIDDEN; }, { shadow: false });
+solid('mt-kerf', () => new Part().plate('cut', UP, rect(CLOTH.cut - 0.55, 0, CLOTH.cut + 0.55, 1), [], CLOTH.y, CHALK_Y), { color: '#6f9cc0', roughness: 0.6 }, ({ channels: c }) => { const long = Math.min(CLOTH.x, c.head) + CLOTH.x; return c.table > 0.9 && long > 0.5 && c.free < 0.2 ? here(1 - smooth(c.free / 0.2), { position: step([-CLOTH.x, TABLE, 0]), scale: [long, 1, 1] }) : HIDDEN; }, { shadow: false });
 // The outline that turns over the fabric, about the middle of what is left of it.
 export const TURN = Object.freeze({ x: 0, z: (CLOTH.back + CLOTH.cut) / 2 });
-solid('mt-turning', outline(0, 0, 178, 25, 0, 3), { color: '#6db7e8', roughness: 0.9, side: 'double', offset: 2, emissive: '#2f7fb5', emissiveIntensity: 0.55 }, ({ channels: c }) => here(c.frame * c.sheet, { position: step([TURN.x, TABLE, TURN.z]), quaternion: about([0, 0, 1], c.angle * Math.PI / 180) }), { shadow: false });
+solid('mt-turning', outline(0, 0, 178, 25, 0, 3), { color: '#6db7e8', roughness: 0.9, side: 'double', offset: 2, emissive: '#2f7fb5', emissiveIntensity: 0.55 }, ({ channels: c }) => {
+  if (!c.frame) return HIDDEN;
+  if (c.lay >= 1) return here(c.frame, { position: step([TURN.x, TABLE, TURN.z]), quaternion: about([0, 0, 1], (c.angle + c.swing) * Math.PI / 180) });
+  // (then it stands up into the grips: the next specimen's outline; its lower end stays over the cloth on the way)
+  const { middle, turn, tip } = carriedTo(c.lay, [TURN.x, TABLE + CHALK_Y, TURN.z]); middle[1] += 240 * tip * (1 - tip);
+  return here(c.frame, placed([0, CHALK_Y, 0], middle, times(turn, FLAT_BACK)));
+}, { shadow: false });
 
 // The writing on the fabric strips in the grips; it stretches with them.
 const along = (c, y) => JAW.low + (y - JAW.low) * (1 + c.lift / GAUGE);
 export const NARROW = Object.freeze([0, 0.03, 0.03, 0.08]); // how much narrower a strip is drawn at 20 mm (not measured)
-const strained = (c) => { const k = 1 + c.lift / GAUGE; return { position: [0, 0, JAW.low * S * (1 - k)], quaternion: STILL, scale: [1, 1 - NARROW[c.strip] * clamp01(c.lift / 20), k] }; };
-['MD-1', 'TD-1', '45-1'].forEach((text, i) => solid(`mt-mark-${text}`, () => writing(text, 11, (s, up) => [STRIP.thick / 2 + 0.12, JAW.low + 22 + s, up - 5.5], [1, 0, 0], 1.25).part, CHALK, ({ channels: c }) => (c.strip === i + 1 && c.there * c.named > 0 ? { ...here(c.there * c.named), ...strained(c) } : HIDDEN), { shadow: false, opening: i === 0 }));
+// (laid down it is as long as it was cut again: the machine cut MD strip onto its own outline, the 45 degree one onto the outline that will turn)
+const LAID = [null, [0, TABLE + 0.9, (CLOTH.cut + CLOTH.front) / 2], null, [TURN.x, TABLE + 0.9, TURN.z]];
+const strained = (c) => {
+  const held = c.lay ? 1 - smooth(c.lay / 0.6) : 1, k = 1 + held * c.lift / GAUGE, scale = [1, 1 - held * NARROW[c.strip] * clamp01(c.lift / 20), k];
+  if (!c.lay) return { position: [0, -aside(c.there) * S, JAW.low * S * (1 - k)], quaternion: STILL, scale };
+  const { middle, turn } = carriedTo(c.lay, LAID[c.strip] || LAID[1], c.strip === 3 ? 45 : 0);
+  return { ...placed([0, MIDDLE, 0], [middle[0], middle[1] + (MIDDLE - JAW.low) * (k - 1), middle[2]], turn, scale), scale };
+};
+['MD-1', 'TD-1', '45-1'].forEach((text, i) => solid(`mt-mark-${text}`, () => writing(text, 11, (s, up) => [STRIP.thick / 2 + 0.12, JAW.low + 22 + s, up - 5.5], [1, 0, 0], 1.25).part, CHALK, ({ channels: c }) => { const seen = c.there * c.named * (1 - smooth(c.lay / 0.35)); return c.strip === i + 1 && seen > 0 ? { ...here(seen), ...strained(c) } : HIDDEN; }, { shadow: false, opening: i === 0 }));
 
 // The film: clear, seen by its two edges and a pale face. Every point follows filmAt(lift).
 const FACES = FILM_ROWS + 1, HALF = FILM.width / 2;
-const inFilm = ({ channels: c }) => (c.film ? here(c.there) : HIDDEN), filmKey = ({ channels: c }) => (c.film ? `${c.lift}` : 'off');
+const inFilm = ({ channels: c }) => (c.film ? here(c.there, { position: step([0, 0, aside(c.there)]) }) : HIDDEN), filmKey = ({ channels: c }) => (c.film ? `${c.lift}` : 'off');
 own({ name: 'mt-film', material: { color: '#a9c3d3', transparent: true, side: 'double', roughness: 0.16, metalness: 0 }, vertices: 2 * FACES, shadow: false, changed: filmKey, renderOrder: 3,
   index: () => Uint32Array.from(Array.from({ length: FILM_ROWS }, (unused, i) => [2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2]).flat()),
-  positions(pose, out) { filmAt(pose.channels.lift).forEach(([y, w], i) => { for (const s of [0, 1]) { const p = toModel([0, JAW.low + y, (s ? 1 : -1) * HALF * w]); for (let k = 0; k < 3; k++) out[6 * i + 3 * s + k] = p[k]; } }); return out; } }, ({ channels: c }) => (c.film ? here(0.42 * c.there) : HIDDEN));
+  positions(pose, out) { filmAt(pose.channels.lift).forEach(([y, w], i) => { for (const s of [0, 1]) { const p = toModel([0, JAW.low + y, (s ? 1 : -1) * HALF * w]); for (let k = 0; k < 3; k++) out[6 * i + 3 * s + k] = p[k]; } }); return out; } }, ({ channels: c }) => (c.film ? here(0.42 * c.there, { position: step([0, 0, aside(c.there)]) }) : HIDDEN));
 const RIM = 4;
 own({ name: 'mt-film-edges', material: { color: '#6f8fa3', roughness: 0.35, side: 'double' }, vertices: 2 * RIM * FACES, shadow: false, changed: filmKey,
   index: () => { const out = []; for (const e of [0, 1]) for (let i = 0; i < FILM_ROWS; i++) for (let k = 0; k < RIM; k++) { const b = e * RIM * FACES, a = b + i * RIM + k, c = b + i * RIM + (k + 1) % RIM; out.push(a, c, a + RIM, c, c + RIM, a + RIM); } return Uint32Array.from(out); },
@@ -189,8 +223,10 @@ own({ name: 'mt-reading', material: { color: '#15181a', roughness: 0.6, side: 'd
   } }, ({ channels: c }) => (c.caliper > 0 ? here(c.caliper, { position: step([42 * (1 - smooth(c.caliper)), c.gap, 0]) }) : HIDDEN));
 
 // The vine robot's bamboo body, short: what the numbers are for.
-const RODS = 9, BODY = bambooBodyParts({ name: 'mt-vine', frame: bodyFrame({ origin: toModel([-118, 470, 0]), x: [1, 0, 0], y: [0, 0, 1], z: [0, -1, 0], unit: S }), progress: ({ channels: c }) => (c.body ? 1 : null), options: { rods: RODS } });
-for (const spec of BODY.parts) own(spec.instances ? { ...spec, fadeInstances: true } : spec, ({ channels: c }) => here(c.body));
+// (body 0 to 1: its rods come in from the right, then the tube closes round them; 1 to 2: the tube clears again and the rods go on to the right)
+export const BODY_AT = 330;
+const RODS = 9, BODY = bambooBodyParts({ name: 'mt-vine', frame: bodyFrame({ origin: toModel([-118, BODY_AT, 0]), x: [1, 0, 0], y: [0, 0, 1], z: [0, -1, 0], unit: S }), progress: ({ channels: c }) => (c.body ? 1 : null), options: { rods: RODS } });
+for (const spec of BODY.parts) own(spec.instances ? { ...spec, fadeInstances: true } : spec, ({ channels: c }) => here(spec.name === 'mt-vine-rods' ? smooth(c.body / 0.5) * (1 - smooth((c.body - 1.45) / 0.55)) : smooth((c.body - 0.35) / 0.65) * (1 - smooth((c.body - 1) / 0.6)), { position: step([150 * (1 - smooth(c.body / 0.7)) + 200 * smooth(c.body - 1), 0, 0]) }));
 export const BODY_PARTS = Object.freeze(BODY.parts.map(({ name }) => name));
 
 // ---- the kits ----
@@ -239,7 +275,7 @@ export const RIG = Object.freeze({
     const group = state.parts.get(part.name), c = pose.channels;
     if (!group) return PLACE.get(part.name)?.(pose) || HIDDEN;
     if (group === 'graph') return HIDDEN;
-    if (group === 'film') return c.cover ? here() : HIDDEN;
+    if (group === 'film') return c.cover ? here(1, { position: step([0, 0, aside(c.cover)]) }) : HIDDEN;
     if (group === 'strip') return c.strip && c.there > 0 ? { ...strained(c), visible: true } : HIDDEN;
     if (ROUND_IT.has(part.name.split(':')[0]) && !c.machine) return HIDDEN;
     const [x, y, z] = part.position;

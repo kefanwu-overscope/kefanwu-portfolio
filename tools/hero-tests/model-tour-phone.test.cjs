@@ -93,6 +93,8 @@ test("the tours on phones", { skip: chromium ? false : "Playwright is not availa
           const at = `${tour} ${width}x${height}, ${step.id}`;
           for (const time of [step.from + 0.16, step.hold]) { // the words on their way in (a leader is measured here first), then still
             await page.evaluate((v) => window.__caseTour.seekTime(v), time); await sleep(70);
+            // (steering-opening-20270116: a jump to where a loaded model is needed within 2 s waits for it, on the picture before)
+            await page.waitForFunction(() => !window.__caseTourRender.assetState?.()?.waiting, null, { timeout: 8000, polling: 30 }); await sleep(40);
             const s = await look(page); heights.add(s.stage.height);
             assert.equal(s.step, step.id);
             assert.equal(s.label, 0, `${at}: the step is named in the row only`);
@@ -114,7 +116,7 @@ test("the tours on phones", { skip: chromium ? false : "Playwright is not availa
         }
         assert.deepEqual(said, EVIDENCE[tour], "the kind of evidence");
         assert.equal(heights.size, 1, `${tour} ${width}x${height}: the stage keeps its height (${[...heights]})`);
-        assert.ok(leaders >= (tour === "vineRobot" ? 2 : 4), `${leaders} leaders were measured`);
+        assert.ok(leaders >= (tour === "vineRobot" ? 2 : 3), `${leaders} leaders were measured`);
         const spare = -Math.max(...lasts);
         assert.ok(spare >= 10 && spare <= 14, `${tour} ${width}: the box holds the longest caption and ${spare} px more`);
         assert.deepEqual(errors, []);
@@ -186,7 +188,7 @@ test("the tours on phones", { skip: chromium ? false : "Playwright is not availa
     await t.test("a tablet keeps the label over the title, Play beside it and the smaller words, also after the window was a phone's", async () => {
       const { ctx, page, errors } = await open(768, 1024, "steering", { deviceScaleFactor: 2 });
       const tablet = async (when) => {
-        await page.evaluate(() => window.__caseTour.seekBeat(6)); await sleep(250); // (the bends: the one Design beat but the opening with a leader)
+        await page.evaluate(() => window.__caseTour.seekBeat(6)); await sleep(250); // (the bends: the one Design beat with a leader)
         const s = await look(page), r = await row(page);
         assert.deepEqual([s.label > 0, s.sizes, s.caption.height], [true, [17, 14, 13], 108], when);
         assert.ok(r.buttons.play.top < r.buttons.name.top - 100 && r.buttons.previous.left < r.buttons.name.left, `${when}: Play beside the label, the arrows on both sides`);

@@ -1,9 +1,10 @@
 // The Javelin's model tour (seven-tours-20261223), on the shared engine (project-model-tour-20261221.js) and renderer.
-// Two chapters: Design (what the aircraft has to do, how it is meant to be flown, its shape, what is inside, its propellers) and
-// Fabrication (printed shell, carbon tubes, assembly, the motors' bench test).
+// Two chapters: Design (what the aircraft has to do, how it is meant to be flown, how it got its rear stabilizers, its shape, what is inside, its
+// propellers) and Fabrication (printed shell, carbon tubes, assembly, the motors' bench test).
 //
-// The aircraft has not flown. Nothing here shows it flying: it turns in place on the empty white page under the word "Intended", no
-// ground, sky, speed or moving air is ever drawn, and on the bench stand only the bare motors turn. Words on stage are the page's own,
+// The aircraft has not flown. Nothing here shows it flying: it turns in place on the empty white page under the word "Intended", without
+// ground, sky or speed, and on the bench stand only the bare motors turn. Moving air is drawn in one place only: the ground test of the first
+// prototype, a bare printed shape held on a stick out of a car's sunroof (project-model-tour-javelin-prototype-20270116.js). Words on stage are the page's own,
 // each with the field it is read from. What is recorded, read from photographs, or schematic: tools/model-tour/README.md, "The Javelin's tour".
 //
 // It poses the package assets/studio-motion/javelin-20261223/ through its own rig (project-model-tour-javelin-rig-20261223.js, the file its
@@ -11,6 +12,7 @@
 import { ONBOARD, QUARTERS, TURNS, UNITS_PER_MM, createJavelinRig } from './project-model-tour-javelin-rig-20261223.js';
 import { arcPoints } from './project-model-tour-toolkit-20261223.js';
 import { APART, GOAL_SPEED, GUTTER, HEADROOM, HIGH, MACH_LIMIT, REACH, SHOWN as SHOWN_PROPS, TURN, across, fails, propellerMesh, sizeText, tools as toolkit } from './project-model-tour-javelin-props-20261225.js';
+import { CHANNELS as TEST_CHANNELS, PARTS as TEST_PARTS, ROOF, STICK, WINGS as PROTO_WINGS, partAt as testPart } from './project-model-tour-javelin-prototype-20270116.js';
 export { SCREENED } from './project-model-tour-javelin-props-20261225.js';
 
 export const MM = UNITS_PER_MM, AXIS = 0.7871454358100891;
@@ -148,11 +150,12 @@ function candidateMesh([d, p]) { const made = propellerMesh(d, p); return { posi
 const PROCEDURAL = Object.freeze([
   ...CANDIDATES.map((name, k) => ({ name, group: name, build: () => candidateMesh(SHOWN_PROPS[k]), material: { like: 'propeller_top_left' } })),
   STRAP_PART,
+  ...TEST_PARTS,
   { name: 'wing_slice', group: 'wing_slice', build: sliceMesh, material: { color: '#ffffff', vertexColors: true, roughness: 0.62, side: 'double' } },
   { name: 'stand_shadow', group: 'stand_shadow', shadow: false, renderOrder: -2, build: () => shadowMesh([-34, 107, -77, 77], { open: [-14, 88, -50, 50] }), material: GROUND },
   { name: 'jig_shadow', group: 'jig_shadow', shadow: false, renderOrder: -2, build: () => shadowMesh([-122, -68, -55, -25], { soft: 14, dark: 0.36 }), material: GROUND },
 ]);
-const OWN = new Set(PROCEDURAL.map(({ name }) => name));
+const OWN = new Set(PROCEDURAL.map(({ name }) => name)), OF_TEST = new Set(TEST_PARTS.map(({ name }) => name));
 
 // ---- The rig ----
 // 0: aircraft; 2: nose (hidden until the comparison ends); 2.5: nose and jig; 3: jig and wing quarter.
@@ -163,7 +166,7 @@ export const CENTRE = at(-7, 0, 0);
 export const attitude = ({ pitch = 0, yaw = 0, roll = 0 }) => times(times(about([0, 0, 1], yaw), about([0, 1, 0], pitch)), about([1, 0, 0], roll));
 const AWAY = Object.freeze({ position: [0, 0, 0], quaternion: [0, 0, 0, 1], visible: false });
 const CHANNELS = Object.freeze(['shown', 'pitch', 'yaw', 'roll', 'spin', 'top', 'right', 'pair', 'screws', 'cover', 'nose', 'tail_screws', 'tail', 'quarters', 'packs', 'nuts', 'propellers', 'props', 'motor_screws', 'motors', 'leads', 'tubes', 'shades',
-  'stand', 'strap', 'tied', 'ground', 'jig', 'feed', 'slice', 'face', 'push_top_left', 'push_bottom_left', 'push_bottom_right', 'push_top_right', 'candidates']);
+  'stand', 'strap', 'tied', 'ground', 'jig', 'feed', 'slice', 'face', 'push_top_left', 'push_bottom_left', 'push_bottom_right', 'push_top_right', 'candidates', ...TEST_CHANNELS]);
 // Rotors: the shared turn, and what the faster pair turns beyond it. Neighbours turn opposite ways.
 export const PAIRS = Object.freeze({ top: ['top_left', 'top_right'], right: ['top_right', 'bottom_right'], pair: ['top_left', 'bottom_right'] });
 export const spinOf = (c, q) => TURNS[q] * ((c.spin || 0) + Object.keys(PAIRS).reduce((sum, name) => sum + (PAIRS[name].includes(q) ? c[name] || 0 : 0), 0));
@@ -178,7 +181,7 @@ export const RIG = Object.freeze({
   // shown: see SHOWN; pitch, yaw, roll: the whole aircraft about its own middle, degrees (nose up, nose to port, starboard side down... each about its axis);
   // spin, top, right, pair: rotors (spinOf); props: 1 while the propellers and their nuts are on the page; leads, shades: 1 shown; stand: 1 away, 0 under the
   // body; strap: 0 open to 1 laid round; tied: 1 the finished strap, with its ring and stitching; ground: the stand's shadow;
-  // slice, face: the wing slice out of the wing, and turned to the reader; push_*: the thrust arrows; candidates: the row of propellers, 0 away, turned to its rest at 1.
+  // slice, face: the wing slice out of the wing, and turned to the reader; push_*: the thrust arrows; candidates: the row of propellers, 0 away, turned to its rest at 1; proto to swing: the first prototype and its test (partAt there).
   // (the parts' shaders, and those of their fading copies, compiled between the first frames: the first part to fade, the aircraft round the one wing,
   // held the picture for 0.7 s)
   deferParts: true, precompile: true,
@@ -188,7 +191,8 @@ export const RIG = Object.freeze({
     const rig = createJavelinRig(manifest.nodes);
     for (const name of [...AIRCRAFT, ...BENCH]) if (!rig.nodes.has(name)) throw new Error(`Javelin tour: part ${name} missing.`);
     const first = new Map(); for (const node of manifest.nodes) if (!first.has(node.group)) first.set(node.group, node.name);
-    return { groups: {}, rig, first };
+    // (its wings are the package's own meshes, each kept about its own place)
+    return { groups: {}, rig, first, wings: Object.fromEntries(PROTO_WINGS.map((name) => [name, rig.nodes.get(name.replace('proto_', ''))])) };
   },
   pose(state, { channels = {}, t = 0 } = {}) {
     const c = channels, body = attitude(c);
@@ -196,6 +200,7 @@ export const RIG = Object.freeze({
   },
   transform(state, pose, part) {
     const { channels: c } = pose, { name } = part;
+    if (OF_TEST.has(name)) return testPart(name, c, state.wings);
     if (OWN.has(name)) return ownPart(name, c);
     const shown = SHOWN[c.shown || 0]; if (shown && !shown.has(name)) return AWAY;
     if (IS.propeller.has(name) && !shown && !((c.props ?? 1) > 0)) return AWAY;
@@ -233,6 +238,7 @@ export const RIG = Object.freeze({
 });
 const REST_OWN = { slice: 0, face: 0 }, NEAR = 0.34; // (how far below the stand is when its strap comes into sight)
 function ownPart(name, c) {
+  if (OF_TEST.has(name)) return testPart(name, c);
   if (CANDIDATES.includes(name)) return candidatePart(name, c);
   if (name === 'strap_closing') return { position: mm(0, 0, -130 * (c.stand ?? 1)), quaternion: [0, 0, 0, 1], visible: (c.stand ?? 1) < NEAR && !((c.tied || 0) >= 1), opacity: 1 - smooth(((c.stand ?? 1) - 0.08) / (NEAR - 0.08)) };
   if (name === 'stand_shadow') return { position: [0, 0, 0], quaternion: [0, 0, 0, 1], visible: (c.ground || 0) > 0, opacity: c.ground || 0 };
@@ -243,7 +249,7 @@ function ownPart(name, c) {
 
 // ---- The tour. Times are seconds from each beat's start. ----
 const text = (value, source) => Object.freeze({ text: value, source });
-const PAGE = 'caseStudyData.javelin', DATA = 'projectData.javelin', MORE = 'caseStudySupplements.javelin';
+const PAGE = 'caseStudyData.javelin', FIRST = 'caseStudySupplements.javelin.sections[5]', DATA = 'projectData.javelin', MORE = 'caseStudySupplements.javelin';
 // A view from az degrees round the body (0 from ahead of the nose, -90 from its port side, the nose to the left) and el degrees up.
 export const view = (az, el) => ({ dir: [-Math.cos(el * DEG) * Math.cos(az * DEG), Math.cos(el * DEG) * Math.sin(az * DEG), Math.sin(el * DEG)] });
 // The slice turned to the reader: its cut face towards the shape beat's view, its chord level, its nose to the left.
@@ -343,6 +349,43 @@ const THRUST = {
     pitch: burst(2.1, TIP.pitch), yaw: burst(4.2, TIP.yaw), roll: burst(6.3, TIP.roll),
     ...Object.fromEntries(QUARTERS.map((q) => [`push_${q}`, pushes(q)])),
   }),
+};
+
+// The first prototype, in three captions under one name in the timeline. The aircraft turns grey-white and loses its motors and its four rear
+// stabilizers; a stick through it, up out of a car's sunroof, and the air: it swings, more and more; the air stops, car and stick leave, the four
+// stabilizers slide on one after another, and the present aircraft comes back from under the grey. It starts and ends in the shape step's view.
+const FITTED = ['cover_joint', ...of(['wing_joints']), ...COVER_SCREWS, ...TAIL_SCREWS, ...motor(), ...propeller(), ...leads(), ...PITOT, ...CAMERA, 'antenna_stub', 'antenna_head'], SHELL = AIRCRAFT.filter((name) => !FITTED.includes(name));
+const ROOFTOP = { ...view(-50, 24), aim: at(STICK.x + 10, 0, -138), span: mm(1060, 560), phoneSpan: mm(720, 660), lens: 14 };
+const ALONE = { ...view(-54, 22), aim: at(20, 0, -4), span: mm(690, 330), phoneSpan: mm(590, 420), lens: 16 };
+const FIRST_SHAPE = {
+  id: 'prototype', eyebrow: 'Prototype',
+  title: text('First prototype', `${FIRST}.items[0].label`),
+  line: text('Printed in PLA, without rear stabilizers.', `${FIRST}.items[0].value`),
+  leader: null, duration: 5, travel: [0, 0.001], caption: [0.45, 4.85], hold: 3.2,
+  camera: { ...JOIN.shape, path: [{ t: 0.001, ...JOIN.shape }, { t: 1.8, ...ALONE }, { t: 3.3, ...ALONE, ...view(-52, 22) }, { t: 5, ...ROOFTOP }] },
+  light: light(5, SHOP), pose: [], lines: [],
+  clear: [{ parts: FITTED, out: [0.1, 0.8] }, { parts: SHELL, out: [1.15, 1.5] }],
+  channels: channels(5, { proto: [[0, 0], [0.1, 0], [1.1, 1]], finned: [[0, 1], [1.5, 1], [2.2, 0]], car: [[0, 0], [3.3, 0], [4.7, 1]], stick: [[0, 0], [4.0, 0], [5, 0.8]] }),
+};
+const ROOF_TEST = {
+  id: 'sunroof', eyebrow: 'Prototype',
+  title: text('Sunroof test', `${FIRST}.items[1].label`),
+  line: text('On a stick through its center of mass, at highway speed, it was very unstable.', `${FIRST}.items[1].value`),
+  leader: null, duration: 7.5, travel: [0, 0.001], caption: [0.05, 7.45], hold: 4.7,
+  camera: { ...ROOFTOP, path: [{ t: 0.001, ...ROOFTOP }, { t: 7.5, ...ROOFTOP, ...view(-46, 27) }] },
+  light: light(7.5, SHOP), pose: [], lines: [],
+  clear: [{ parts: AIRCRAFT, out: [-0.2, -0.1] }],
+  channels: channels(7.5, { proto: [[0, 1]], car: [[0, 1]], stick: [[0, 0.8], [0.4, 1]], air: [[0, 0], [0.4, 0], [1.1, 1], [6.6, 1], [7.4, 0]], gust: [[0, 0], [0.5, 0], [7.5, 7, 'steady']], swing: [[0, 0], [0.5, 0], [0.501, 1], [6.2, 1], [7.5, 0]] }),
+};
+const FOUR = {
+  id: 'stabilizers', eyebrow: 'Prototype',
+  title: text('Four rear stabilizers', `${FIRST}.items[2].label`),
+  line: text('Added after that test.', `${FIRST}.items[2].value`),
+  leader: null, duration: 4.7, travel: [0, 0.001], caption: [0.2, 4.55], hold: 2.75,
+  camera: { ...ALONE, path: [{ t: 0.001, ...ROOFTOP, ...view(-46, 27) }, { t: 1.4, ...ALONE, ...view(-54, 24) }, { t: 3.0, ...ALONE, ...view(-55, 24) }, { t: 4.7, ...JOIN.shape }] },
+  light: light(4.7, SHOP), pose: [], lines: [],
+  clear: [{ parts: SHELL, out: [-0.2, -0.1], in: [2.9, 3.15] }, { parts: FITTED, out: [-0.2, -0.1], in: [3.3, 4.2] }],
+  channels: channels(4.7, { proto: [[0, 1], [3.15, 1], [4.2, 0]], fins: [[0, 0], [0.8, 0], [1.4, 1], [1.8, 2], [2.2, 3], [2.8, 4]], car: [[0, 1], [0.9, 0]], stick: [[0, 1], [0.1, 1], [0.9, 0]] }),
 };
 
 const WING_VIEW = { ...SHAPE_VIEW, aim: at(118, -76, -58), span: mm(240, 158), phoneSpan: mm(205, 200), lens: 18 };
@@ -449,22 +492,22 @@ const TUBES = {
   id: 'tubes', eyebrow: 'Tubes',
   title: text('Designed a dedicated tube-cutting jig.', `${DATA}.details[1].points[2]`),
   line: text('Carbon tubes reinforce the wing and tail, with a dedicated cutting jig.', 'caseStudySupplements.javelin.sections[4].items[1].value'),
-  leader: null, duration: 10, travel: [0, 0.001], caption: [0.8, 9.3], hold: 7.4,
-  camera: { ...JOIN.jig, path: [{ t: 0.001, ...JOIN.jig }, { t: 2.4, ...view(-56, 27), aim: at(-50, -40, -104), span: mm(280, 124), phoneSpan: mm(230, 170), lens: 18 }, { t: 3.6, ...JOIN.quarter }, { t: 8.8, ...view(-68, 25), aim: at(92, -104, -104), span: mm(230, 178), phoneSpan: mm(190, 190), lens: 18 }, { t: 10, ...JOIN.quarter }] },
-  light: light(10, SHOP), pose: [], lines: [],
+  leader: null, duration: 9.1, travel: [0, 0.001], caption: [0.8, 8.5], hold: 7.4,
+  camera: { ...JOIN.jig, path: [{ t: 0.001, ...JOIN.jig }, { t: 2.4, ...view(-56, 27), aim: at(-50, -40, -104), span: mm(280, 124), phoneSpan: mm(230, 170), lens: 18 }, { t: 3.6, ...JOIN.quarter }, { t: 7.9, ...view(-68, 25), aim: at(92, -104, -104), span: mm(230, 178), phoneSpan: mm(190, 190), lens: 18 }, { t: 9.1, ...JOIN.quarter }] },
+  light: light(9.1, SHOP), pose: [], lines: [],
   clear: [{ parts: ['jig', 'jig_tube'], out: [2.4, 2.9], in: [10.5, 10.6], paper: true }, { parts: wing(ONE), out: [-0.2, -0.1], in: [2.65, 3.3], paper: true }, { parts: wing(ONE), out: [4.4, 5.0], in: [8.0, 8.8], floor: 0.24 }, { parts: tubes(ONE), out: [-0.2, -0.1], in: [4.5, 5.0] }],
-  channels: channels(10, { shown: [[0, 3]], jig: [[0, 1], [2.3, 1], [2.95, 0]], feed: [[0, 0], [0.4, 0], [2.4, 1]], quarters: [[0, 1]], tubes: [[0, 0.62], [5.1, 0.62], [7.4, 0]] }),
+  channels: channels(9.1, { shown: [[0, 3]], jig: [[0, 1], [2.3, 1], [2.95, 0]], feed: [[0, 0], [0.4, 0], [2.4, 1]], quarters: [[0, 1]], tubes: [[0, 0.62], [5.1, 0.62], [7.4, 0]] }),
 };
 
 const ASSEMBLY = {
   id: 'assembly', eyebrow: 'Assembly',
   title: text('Integrated hardware', `${PAGE}.engineering.checks[2][0]`),
   line: text('The airframe and CAD are complete, with electronics integrated.', 'caseStudySupplements.javelin.sections[4].items[3].value'),
-  leader: null, duration: 9, travel: [0, 0.001], caption: [1.0, 8.3], hold: 6.6,
-  camera: { ...JOIN.bare, path: [{ t: 0.001, ...JOIN.quarter }, { t: 0.8, ...view(-60, 22), fit: wing(), at: [0.5], margin: 1.18, lens: 17 }, { t: 2.0, ...view(-59, 21), fit: BARE, at: [1.8], margin: 1.02, lens: 16 }, { t: 7.6, ...view(-52, 20), fit: BARE, at: [8], margin: 1.06, lens: 16 }, { t: 9, ...JOIN.stand }] },
-  light: light(9, SHOP), pose: [], lines: [],
+  leader: null, duration: 8.2, travel: [0, 0.001], caption: [1.0, 7.6], hold: 6.6,
+  camera: { ...JOIN.bare, path: [{ t: 0.001, ...JOIN.quarter }, { t: 0.8, ...view(-60, 22), fit: wing(), at: [0.5], margin: 1.18, lens: 17 }, { t: 2.0, ...view(-59, 21), fit: BARE, at: [1.8], margin: 1.02, lens: 16 }, { t: 7.0, ...view(-52, 20), fit: BARE, at: [8], margin: 1.06, lens: 16 }, { t: 8.2, ...JOIN.stand }] },
+  light: light(8.2, SHOP), pose: [], lines: [],
   clear: [{ parts: [...of(['wing', 'wing_inside', 'wing_joints', 'tube_*_1', 'tube_*_2'], QUARTERS.filter((q) => !ONE.includes(q)))], out: [-0.2, -0.1], in: [0.5, 1.1], paper: true }, { parts: controllers(QUARTERS.filter((q) => !ONE.includes(q))), out: [-0.2, -0.1], in: [0.5, 1.1], paper: true }, { parts: controllers(ONE), out: [-0.2, -0.1], in: [0.5, 1.1] }, { parts: [...FRONT, ...REAR], out: [-0.2, -0.1], in: [1.6, 2.4], paper: true }, { parts: motor(), out: [-0.2, -0.1], in: [5.0, 5.7] }, { parts: leads(), out: [-0.2, -0.1], in: [7.0, 7.5] }],
-  channels: channels(9, { props: [[0, 0]], nuts: [[0, 0]], quarters: [[0, 1], [1.05, 1], [2.35, 0]], nose: [[0, 1], [1.7, 1], [3.4, 0]], tail: [[0, 1], [1.7, 1], [3.4, 0]], tail_screws: [[0, 1], [3.4, 1], [4.0, 0]], cover: [[0, 1], [3.3, 1], [4.6, 0]], screws: [[0, 1], [4.5, 1], [5.2, 0]], motors: [[0, 1], [5.2, 1], [6.8, 0]], motor_screws: [[0, 1], [6.7, 1], [7.3, 0]] }),
+  channels: channels(8.2, { props: [[0, 0]], nuts: [[0, 0]], quarters: [[0, 1], [1.05, 1], [2.35, 0]], nose: [[0, 1], [1.7, 1], [3.4, 0]], tail: [[0, 1], [1.7, 1], [3.4, 0]], tail_screws: [[0, 1], [3.4, 1], [4.0, 0]], cover: [[0, 1], [3.3, 1], [4.6, 0]], screws: [[0, 1], [4.5, 1], [5.2, 0]], motors: [[0, 1], [5.2, 1], [6.8, 0]], motor_screws: [[0, 1], [6.7, 1], [7.3, 0]] }),
 };
 
 const RUN = Object.freeze({ from: 3.1, up: 1.0, on: 2.7, down: 0.9 }), RUN_TURNS = 4 * 360; // (whole turns, so that they stop as they stood)
@@ -492,7 +535,7 @@ const STATUS = {
   channels: channels(7.4, { props: [[0, 0], ...step(2.2, 0, 1)], tied: [[0, 1], ...step(0.15, 1, 0.5), ...step(0.55, 0.5, 0)], strap: [[0, 1], [0.5, 1], [1.4, 0]], stand: [[0, 0], [1.3, 0], [2.3, 1]], ground: [[0, 1], [1.2, 1], [1.7, 0]], propellers: [[0, 1], [2.4, 1], [3.7, 0]], nuts: [[0, 1], [3.1, 1], [4.4, 0]] }),
 };
 
-const DESIGN = [RESULT, GOAL, SEQUENCE, THRUST, SHAPE, INSIDE, PROPELLERS], FABRICATION = [PRINTED, TUBES, ASSEMBLY, BENCH_TEST, STATUS];
+const DESIGN = [RESULT, GOAL, SEQUENCE, THRUST, FIRST_SHAPE, ROOF_TEST, FOUR, SHAPE, INSIDE, PROPELLERS], FABRICATION = [PRINTED, TUBES, ASSEMBLY, BENCH_TEST, STATUS];
 export const TOUR = Object.freeze({
   key: 'javelin', id: 'javelin-20261223', subject: 'aircraft', title: 'Javelin VTOL',
   sourceMotion: false, rig: RIG, toolkit, parts: {},

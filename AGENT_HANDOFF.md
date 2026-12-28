@@ -2,6 +2,18 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Steering's opening, the Javelin's first prototype, smoother material tests, jA/Cket's model explained · 2026-12-28
+
+Commit: this release. Parent `5155bbb7` (same tree as `d305db4a`), label `fixes-20270116`.
+
+- **Why.** The owner's notes on the live pages. Wording, seconds and pictures are ours.
+- **Steering (15 steps, 162.1 s as played, was 160.0).** The opening puts the free play result on the car's own parts: Mk.7 rocks through 5°, Mk.8 through about 1°, at true size beside a dial. The tempo and the wheel's 60° each way are staged.
+- **Javelin (15 steps, 126.6 s, was 111.1).** Three new steps after Control: a grey-white PLA prototype without rear stabilizers; held out of a sunroof on a stick through its center of mass, very unstable at highway speed; the four stabilizers added after that. The stick stands at the propellers, where the owner places both center of gravity and center of thrust. The swing's angles and rhythm, the car and the air are schematic. The page gives no speed as a number.
+- **Material testing (12 steps, 112.0 s, was 108.1).** Same steps, order and words. Six steps opened on a hard cut and the charts vanished with their step; now each specimen is carried from one step to the next and the charts fade.
+- **jA/Cket (step 07, 22.6 s, was 16.8).** The model is told in order: the raw model ran 1.5 to 27°C too hot; one fixed correction per run, chosen by hand (2, 9, 28 and 27°C), subtracted; then within 3.2°C. The record adds that the last two runs were given 250 and 300 W while the logs show about 242 and 265 W. The page's chart is redrawn in `assets/jacket-20270116/` (immutable); the old one stays published.
+- **Engine.** `project-model-tour-20261221.js` can show a third caption in a step (`captionLast`). Four modules that had no label, and the new Javelin module, are in both pages' import maps now.
+- **Unchanged.** `detailParagraphs`. The Mk.7 seat: a side-load step is worked out on its own branch and waits for the owner. Approved wording: `tools/readability-tests/approved-edits-20270116-fixes.json`.
+
 ## The steering card's result is the free play · 2026-12-27
 
 Commit: this release. Parent `dfb26c72` (same tree as `8298a871`).

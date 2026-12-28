@@ -27,12 +27,13 @@ test('The model chart shows the four runs of the text: what was logged, what was
   assert.ok(record.includes(`The highest average core temperatures were ${and(MODEL_RUNS.map((r) => r.measured))}°C.`));
   assert.ok(record.includes(`Before the offsets the model gave ${and(MODEL_RUNS.map((r) => one(r.untuned)))}°C; after them, ${and(MODEL_RUNS.map((r) => one(r.tuned)))}°C.`));
   assert.ok(record.includes(`The model was run at ${and(MODEL_RUNS.map((r) => r.modelW))} W; the logs show about ${and(MODEL_RUNS.filter((r) => r.about).map((r) => r.loggedW))} W in the last two runs.`));
-  assert.ok(alt.includes(`logged at 76, 121, about 242 and about 265 W: measured ${and(MODEL_RUNS.map((r) => r.measured))}°C; model without offset ${and(MODEL_RUNS.map((r) => one(r.untuned)))}°C; with offset ${and(MODEL_RUNS.map((r) => one(r.tuned)))}°C.`));
+  assert.ok(alt.includes(`logged at 76, 121, about 242 and about 265 W: measured ${and(MODEL_RUNS.map((r) => r.measured))}°C; raw model ${and(MODEL_RUNS.map((r) => one(r.untuned)))}°C; corrected by ${and(MODEL_RUNS.map((r) => r.correction))}°C, it gives ${and(MODEL_RUNS.map((r) => one(r.tuned)))}°C.`));
+  for (const r of MODEL_RUNS) assert.equal(one(r.untuned - r.correction), one(r.tuned), 'the raw answer less its correction is the corrected one');
   // The sentence's three limits follow from the runs.
   assert.equal(one(Math.max(...MODEL_RUNS.map((r) => Math.abs(r.tuned - r.measured)))), '3.2');
   assert.equal(one(Math.min(...MODEL_RUNS.map((r) => r.untuned - r.measured))), '1.5');
   assert.equal(Math.round(Math.max(...MODEL_RUNS.map((r) => r.untuned - r.measured))), 27);
-  for (const r of MODEL_RUNS) assert.ok(CHARTS['model-before-after-tuning.svg'].includes(`measured ${r.measured} °C, model without offset ${one(r.untuned)} °C, with offset ${one(r.tuned)} °C.`));
+  for (const r of MODEL_RUNS) assert.ok(CHARTS['model-before-after-correction.svg'].includes(`measured ${r.measured} °C, raw model ${one(r.untuned)} °C, corrected by ${r.correction} °C: ${one(r.tuned)} °C.`));
 });
 
 test('The charts are drawn anew for narrow pages, so that no word in them is under 11 px', () => {
@@ -47,7 +48,7 @@ test('The charts are drawn anew for narrow pages, so that no word in them is und
 test('Wherever the tuned result stands, the untuned one and the word for the tuning stand in the same text', () => {
   const tuned = prose.filter(([, value]) => /3\.2°C|90\.8/.test(value));
   assert.ok(tuned.length >= 4, String(tuned.length));
-  for (const [at, value] of tuned) { assert.match(value, /27°C|117\.8/, `${at}: both results`); assert.match(value, /offset/, `${at}: how it was tuned`); }
+  for (const [at, value] of tuned) { assert.match(value, /27°C|117\.8/, `${at}: both results`); assert.match(value, /correct(ion|ed)|offset/, `${at}: how it was tuned`); if (!/detailParagraphs/.test(at)) assert.doesNotMatch(value, /offset/i, at); }
   // The figures for the jacket are never the validated ones.
   for (const [at, value] of prose.filter(([, v]) => /83\.4 CFM|34\.4°C/.test(v))) assert.match(value, /assumed/, at);
   for (const [at, value] of prose.filter(([, v]) => /37\.3 CFM/.test(v))) assert.match(value, /assumed/, at);
@@ -82,10 +83,10 @@ test('Every picture is a render or a drawn chart, is on disk at the size the pag
       assert.deepEqual(size, [media.width, media.height], src); assert.ok(!bytes.includes('Exif') && !bytes.includes('EXIF'), `${src}: no camera data`);
     } else assert.match(bytes.toString('utf8', 0, 400), new RegExp(`viewBox="0 0 ${media.width} ${media.height}"|width="${media.width}" height="${media.height}"`), src);
   }
-  for (const [name, svg] of Object.entries(CHARTS)) assert.equal(text(`assets/jacket-20261224/${name}`).replaceAll('\r\n', '\n'), svg, `${name} is what charts.mjs draws`);
+  for (const [name, svg] of Object.entries(CHARTS)) assert.equal(text(`assets/${name.startsWith('model-') ? 'jacket-20270116' : 'jacket-20261224'}/${name}`).replaceAll('\r\n', '\n'), svg, `${name} is what charts.mjs draws`);
   execFileSync(process.execPath, [fileURLToPath(new URL('tools/jacket-page-20261224/provenance.mjs', root)), '--check']);
-  const listed = JSON.parse(text('assets/jacket-20261224/provenance.json')).pictures;
-  assert.deepEqual(listed.map((p) => p.name).sort(), project.gallery.map((g) => g.src).filter((s) => s.startsWith('assets/jacket-20261224/')).map((s) => s.split('/').at(-1)).sort());
+  const listed = [...JSON.parse(text('assets/jacket-20261224/provenance.json')).pictures.filter(({ name }) => name !== 'model-before-after-tuning.svg'), ...JSON.parse(text('assets/jacket-20270116/provenance.json')).pictures]; // (the chart the new one took the place of is still published)
+  assert.deepEqual(listed.map((p) => p.name).sort(), project.gallery.map((g) => g.src).filter((s) => /^assets\/jacket-(20261224|20270116)\//.test(s)).map((s) => s.split('/').at(-1)).sort());
   assert.ok(existsSync(new URL('tools/jacket-page-20261224/README.md', root)));
 });
 

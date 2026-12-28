@@ -31,8 +31,9 @@ Nothing here overwrites a published file: a changed picture or frame set gets a 
   full-loop test, and the processor temperatures and powers in the logs of the PC cooler.
 - **Reported by the team:** about 40 minutes of run time, 9.59 lb for the whole system.
 - **Observed:** no leak in any orientation tried.
-- **Calculated:** the model's temperatures. It was tuned to the runs it is compared with, and an offset was set by hand for each
-  run. The page and the chart always show both results, without the offset and with it.
+- **Calculated:** the model's temperatures. It was tuned to the runs it is compared with, and one fixed number of degrees, chosen by
+  hand, was subtracted from its curve for each run (2, 9, 28 and 27: the correction). The page and the chart always show both
+  results, before and after it.
 - **Estimated or assumed, before the build:** everything the model and the energy balances say about the jacket: flows, water and
   hot-face temperatures, the 103 W. The validation on the PC cooler does not cover them.
 - **From the CAD:** 371 and 310 mm.

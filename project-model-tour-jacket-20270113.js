@@ -361,24 +361,28 @@ const NODES = ({ seen: [az, el], hot, water, r = 40, draw, out, tags = null, pho
   ];
 };
 const [px, py, pz] = COOLER.processor, [rx, ry, rz] = COOLER.radiator;
-const RUN_LABELS = MODEL_RUNS.map(({ loggedW, about: rounded }) => text(`${rounded ? 'about ' : ''}${loggedW} W`, 'assets/jacket-20261224/model-before-after-tuning.svg')), STEPS_AT = [3.2, 4.1, 5.0, 5.9]; // (seconds as played: a pace moves the windows of a mark, not a chart's own steps)
-const FIGURE = 'assets/jacket-20261224/model-before-after-tuning.svg';
+const RUN_LABELS = MODEL_RUNS.map(({ loggedW, about: rounded }) => text(`${rounded ? 'about ' : ''}${loggedW} W`, 'assets/jacket-20270116/model-before-after-correction.svg')), STEPS_AT = [3.2, 4.1, 5.0, 5.9]; // (seconds as played: a pace moves the windows of a mark, not a chart's own steps)
+const FIGURE = 'assets/jacket-20270116/model-before-after-correction.svg', TUNED = S(1, 2);
+// (correction-20270116: told in order: the measured dots, the raw model above them, then the one number taken off each run. Seconds as played: 8.1 is
+// where the second words begin, 14.4 the third)
+const MODEL_LASTS = 22.6;
 const MODEL = {
   id: 'model', eyebrow: 'Thermal model',
-  title: text('To size the water loop', D('chapters[2].paragraphs[0]')), line: text('I used a thermal model I had validated on a PC cooler.', D('chapters[2].paragraphs[0]')),
-  again: { title: text('With an offset set by hand', D('chapters[2].paragraphs[1]')), line: text('Within 3.2°C of the measured maximum; without, it was 1.5 to 27°C too hot.', D('chapters[2].paragraphs[1]')) },
-  leader: null, duration: 11.8, pace: [[0, 0], [5.2, 8.1], [11, 16], [11.8, 16.8]], travel: [0, 0.001], caption: [0.3, 5.05], captionAgain: [5.15, 11.6], hold: 9.5,
+  title: text('To size the water loop', D('chapters[2].paragraphs[0]')), line: text('I used a thermal model, first checked on a PC cooler.', D('chapters[2].paragraphs[0]')),
+  again: { title: text('The raw model ran too hot', D('chapters[2].paragraphs[1]')), line: text('1.5 to 27°C above the measured maximum.', D('chapters[2].paragraphs[1]')) },
+  last: { title: text('One fixed correction per run', TUNED), line: text('Subtracted from the model’s curve, chosen by hand. It was then within 3.2°C.', TUNED) },
+  leader: null, duration: 11.8, pace: [[0, 0], [5.2, 8.1], [11, 21.8], [11.8, MODEL_LASTS]], travel: [0, 0.001], caption: [0.3, 5.05], captionAgain: [5.15, 7.825], captionLast: [7.867, 11.4], hold: 10.6,
   camera: { ...view(24, 20), lens: 12, fit: [], aim: at(16, 62, 66), span: mm(330, 330), panel: 'chart',
     path: [{ t: 0.001, ...JOIN.model, panel: null }, { t: 1.7, hold: 9.6, ...view(24, 20), aim: at(16, 62, 66), span: mm(330, 330), phoneShift: mm(44, -8) }, { t: 11.8, ...view(23, 20), aim: at(8, 50, 64), span: mm(380, 380), panel: null }] },
   light: light(11.8, PAGE_LIGHT), pose: [], lines: [],
   overlays: [
     ...NODES({ seen: [24, 20], hot: [px, py + 8, pz], water: [rx + 14, ry, rz + 30], draw: [1.7, 2.4], out: [11.2, 11.6], tags: [92, 172] }),
-    { kind: 'runs', runs: MODEL_RUNS, label: text('Highest average core temperature (°C)', FIGURE), labels: { measured: text('Measured', FIGURE), untuned: text('Model, no offset', FIGURE), tuned: text('Model, with offset', FIGURE) },
-      ticks: RUN_LABELS, notes: [null, null, text('model given 250 W', FIGURE), text('model given 300 W', FIGURE)], given: { label: text('Model given (W)', FIGURE), values: [null, null, text('250', FIGURE), text('300', FIGURE)] }, y: { from: 0, to: 120, ticks: [0, 20, 40, 60, 80, 100, 120] }, tall: 0.86, share: 0.56, phone: { share: 0.62 }, say: text('Chart of one processor at four power settings, logged at 76, 121, about 242 and about 265 W: measured 44, 52, 75 and 94°C; model without offset 45.5, 60.1, 101.7 and 117.8°C; with offset 43.5, 51.1, 73.7 and 90.8°C.', 'projectData.jacket.gallery[5].alt'),
-      steps: STEPS_AT, untuned: [8.4, 10.2], tuned: [10.9, 12.7], draw: [1.4, 1.95], out: [11.2, 11.6] },
+    { kind: 'runs', runs: MODEL_RUNS, label: text('Highest average core temperature (°C)', FIGURE), labels: { measured: text('Measured', FIGURE), untuned: text('Raw model', FIGURE), tuned: text('Corrected model', FIGURE) },
+      ticks: RUN_LABELS, y: { from: 20, to: 120, ticks: [20, 40, 60, 80, 100, 120] }, tall: 0.86, share: 0.58, phone: { tall: 0.62, share: 0.66 }, say: text('Chart of one processor at four power settings, logged at 76, 121, about 242 and about 265 W: measured 44, 52, 75 and 94°C; raw model 45.5, 60.1, 101.7 and 117.8°C; corrected by 2, 9, 28 and 27°C, it gives 43.5, 51.1, 73.7 and 90.8°C.', 'projectData.jacket.gallery[5].alt'),
+      steps: STEPS_AT, untuned: [8.4, 10.6], tuned: [14.9, 19.3], draw: [1.4, 1.95], out: [11.2, 11.6] },
     { kind: 'value', at: at(px - 33, py + 40, pz + 33), offset: [-8, -10], anchor: 'end', values: RUN_LABELS.map((label, k) => [STEPS_AT[k] - 0.15, label]), draw: [1.96, 2.12], out: [4.9, 5.2], phone: false },
   ],
-  channels: channels(11.8, { away: [[0, 0], [0.22, 0], [1.5, 1], [11.0, 1], [11.001, -1]], cooler: [[0, 1], [0.02, 1], [1.3, 0]], coolerOn: [[0, 0], [0.01, 0], [0.011, 1]], fans: [[0, 0], [11.8, 11.8 * FAN_SPEED, 'steady']], ...running(LOOP_FAN, 1.5) }),
+  channels: channels(11.8, { away: [[0, 0], [0.22, 0], [1.5, 1], [11.0, 1], [11.001, -1]], cooler: [[0, 1], [0.02, 1], [1.3, 0]], coolerOn: [[0, 0], [0.01, 0], [0.011, 1]], fans: [[0, 0], [11.8, MODEL_LASTS * FAN_SPEED, 'steady']], ...running(LOOP_FAN, 1.5) }),
 };
 
 
@@ -396,7 +400,7 @@ const FLOORS = {
     { kind: 'mark', type: 'path', tone: 'leader', weight: 1.2, draw: [1.8, 2.2], out: [5.8, 6.2], items: [{ points: [at(...FLOW_AT.water), at(FLOW_AT.water[0], 214, FLOW_AT.water[2])], side: 'above', label: text('at least 0.74 L/min', FLOW) }, { type: 'point', shape: 'dot', at: at(...FLOW_AT.water) }] },
     { kind: 'mark', type: 'path', tone: 'leader', weight: 1.2, draw: [2.2, 2.6], out: [5.8, 6.2], items: [{ points: [at(...FLOW_AT.air), at(FLOW_AT.air[0], -168, FLOW_AT.air[2])], side: 'below', label: text('at least 37.3 CFM', FLOW) }, { type: 'point', shape: 'dot', at: at(...FLOW_AT.air) }] },
   ],
-  channels: channels(6.9, { away: [[0, -1], [0.02, -1], [1.35, 0]], cooler: [[0, 0], [0.2, 0], [1.5, -1]], coolerOn: [[0, 1], [1.5, 1], [1.501, 0]], fans: [[0, 11.8 * FAN_SPEED], [1.4, 13.2 * FAN_SPEED, 'steady']], ...running(0, 6.9) }),
+  channels: channels(6.9, { away: [[0, -1], [0.02, -1], [1.35, 0]], cooler: [[0, 0], [0.2, 0], [1.5, -1]], coolerOn: [[0, 1], [1.5, 1], [1.501, 0]], fans: [[0, MODEL_LASTS * FAN_SPEED], [1.4, (MODEL_LASTS + 1.4) * FAN_SPEED, 'steady']], ...running(0, 6.9) }),
 };
 
 // ---- Fabrication ----

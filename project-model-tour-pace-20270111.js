@@ -19,7 +19,7 @@ export function paceMap(pace) {
 }
 // The beat as it is played. `paced` keeps the pace it was given, so that a check can name a moment by its written time: playedAt(beat, 3.9).
 export const playedAt = (beat, t) => paceMap(beat.paced ?? 1)(t);
-const TIMES = ['travel', 'caption', 'captionAgain', 'phoneCaption', 'fade', 'returnHome'], WINDOWS = ['draw', 'out', 'in', 'sweep', 'stress'];
+const TIMES = ['travel', 'caption', 'captionAgain', 'captionLast', 'phoneCaption', 'fade', 'returnHome'], WINDOWS = ['draw', 'out', 'in', 'sweep', 'stress'];
 export function pacedBeat(beat) {
   if (beat.pace === undefined) return beat;
   const { pace, ...own } = beat, at = paceMap(pace), all = (list) => list && list.map(at), over = (spec, names) => Object.fromEntries(names.filter((name) => spec[name]).map((name) => [name, all(spec[name])]));
