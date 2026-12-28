@@ -1,5 +1,9 @@
 # Homepage presentation
 
+## The steering card's result is the free play · 2026-12-27
+
+Parent `dfb26c72`. The result line reads "Steering free play cut from 5° to about 1°.", as on the detail page (it was the reach and the 0.9 kg taken off the bearing cages). The owner approved the change; the wording is ours. The two angles are inked. Title, year, meta, cover and movement are unchanged.
+
 ## The jA/Cket card shows the whole product · 2026-12-27
 
 Label `jacket-card-20270115`, parent `0ed3198b`. The owner asked for the jacket on the homepage cover; every specific is an agent decision, and the owner has not yet seen it.
@@ -474,7 +478,7 @@ not cropped). He has not seen the stills yet; this is an agent decision he can c
   a heading and its content.
 - Cards: 3 / 2 / 1 columns, media boxes unchanged. Hairline, hanging case number 01-16, title
   (Inter Tight 600 24/32), two-line meta (context, role), result; rows aligned by subgrid. Only
-  real results are inked: 0.9 kg, 23%, 19%, 2,206-point, about 400 lb, 33.6%. Javelin has an
+  real results are inked: 5° to about 1°, 23%, 19%, 2,206-point, about 400 lb, 33.6%. Javelin has an
   "In progress" tag; ansysCfd's download is the text link "Workflow (.zip)" in its meta.
   LineFollower is "Olin PIE · Two-person team". Nothing beside a title.
 - Card waiting state: `PENCIL` 0.45 (was 0.3). Everything else from 2026-11-09 stays.

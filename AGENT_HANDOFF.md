@@ -2,6 +2,14 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The steering card's result is the free play · 2026-12-27
+
+Commit: this release. Parent `dfb26c72` (same tree as `8298a871`).
+
+- **For visitors.** The steering card on the homepage now says "Steering free play cut from 5° to about 1°.", the result its detail page opens with. It was "Closer driver reach; 0.9 kg removed from the bearing cages."
+- **Why.** The owner approved the change; the wording is ours.
+- **Unchanged.** The detail page, the engineering record and the 3D studio, where the 0.9 kg stays. No labels: only `index.html`, one room test and the documents changed.
+
 ## Steering and jA/Cket told in one thread, tolerances on five pages, the whole jacket on its card · 2026-12-27
 
 Commit: this release. Parent `0ed3198b` (same tree as `43e07616`).

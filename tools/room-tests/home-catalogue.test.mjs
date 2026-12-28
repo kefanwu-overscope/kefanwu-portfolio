@@ -11,11 +11,11 @@ import { readFileSync, readdirSync } from 'node:fs';
 const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 const ORDER = ['steering', 'vineRobot', 'brakeSim', 'jacket', 'scanner', 'javelin', 'materialTest', 'aura', 'carbonSeat', 'seat', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc'];
 // Each inked figure is checked against the project's verification basis (case-study-data.js):
-// steering 0.9 kg bearing-cage mass (built revision), brakeSim -22 % mass and -21 % inertia (V3 against Mk.7,
+// steering free play 5° to about 1° (measured), brakeSim -22 % mass and -21 % inertia (V3 against Mk.7,
 // calculated), jacket 17 °C drop at the cold heatsink (measured: an infrared thermometer on its surface, not the air),
 // scanner 2,206 readings (measured scan), aura about 400 lb carried (a race car with its driver on the robot, the owner), lineFollower 428 g -> 284 g, -33.6 %
 // (measured).
-const ALLOW = { pool: ['noticeably better'], vineRobot: ['45 test runs'], javelin: ['23 of 26'], seat: ['two years'], telecaster: ['seventeen'], ftc: ['269-point'], steering: ['0.9 kg'], brakeSim: ['22%', '21%'], jacket: ['17°C'], scanner: ['2,206-point'], aura: ['about 400 lb'], lineFollower: ['33.6%'] };
+const ALLOW = { pool: ['noticeably better'], vineRobot: ['45 test runs'], javelin: ['23 of 26'], seat: ['two years'], telecaster: ['seventeen'], ftc: ['269-point'], steering: ['5°', '1°'], brakeSim: ['22%', '21%'], jacket: ['17°C'], scanner: ['2,206-point'], aura: ['about 400 lb'], lineFollower: ['33.6%'] };
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const cards = [...html.matchAll(/<article class="project-card"[^>]*data-project="([^"]+)">([\s\S]*?)<\/article>/g)]
   .map(([, key, body]) => ({ key, body }));
