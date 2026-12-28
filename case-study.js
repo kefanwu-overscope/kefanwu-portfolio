@@ -91,7 +91,7 @@
     // Two chapters: Design (eleven steps) and Fabrication (six).
     jacket: { id: 'jacket-20270113', module: '20270113', steps: 14, chapters: [['Design', 9], ['Fabrication', 5]], subject: 'heated and cooled jacket', footprint: { x0: 0.269, x1: 0.731, y0: 0.146, y1: 0.855 } },
     // Two chapters: Design (five steps) and Fabrication (four).
-    seat: { id: 'seat-20261223', module: '20261223', steps: 9, chapters: [['Design', 5], ['Fabrication', 4]], subject: 'driver seat', footprint: { x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 } },
+    seat: { id: 'seat-20261223', module: '20261223', steps: 10, chapters: [['Design', 6], ['Fabrication', 4]], subject: 'driver seat', footprint: { x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 } },
     // Two chapters (2026-12-24): Design, three steps; Fabrication, eight.
     carbonSeat: { id: 'carbonSeat-20261223', module: '20261223', steps: 11, chapters: [['Design', 3], ['Fabrication', 8]], subject: 'seat shell', footprint: { x0: 0.333, x1: 0.667, y0: 0.182, y1: 0.818 } },
     // Two chapters (2026-12-24): Design, seven steps; Fabrication, five (the bench test stands at its end).

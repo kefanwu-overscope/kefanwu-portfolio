@@ -1,5 +1,5 @@
 // The Mk.7 driver seat's model tour (seven-tours-20261223), on the shared engine (project-model-tour-20261221.js) and renderer.
-// Two chapters: Design (what the seat is, its pads, its side support, its analysis, its belt openings) and Fabrication (cut out with a plasma cutter,
+// Two chapters: Design (what the seat is, its pads, its side support, its analysis under two loads, its belt openings) and Fabrication (cut out with a plasma cutter,
 // bent on a sheet metal bender, bolted in, finished).
 //
 // The rig is project-model-tour-seat-rig-20261223.js. Words on stage are the page's own, each with the field it is read from. What is
@@ -93,16 +93,18 @@ const SUPPORT = {
 };
 
 // ---- The analysis: the bare sheet with the load on its back, and the simulated displacement on the sheet's own surface. The asset and what was
-// analysed: assets/model-tour/seat-fea-20261224/provenance.json. The legend's end is the field's own maximum. ----
+// analysed: assets/model-tour/seat-fea-20270116/provenance.json. Each legend's end is its field's own maximum. ----
 const out = (axis) => axis.map((v) => -v), [, , BACK_UP] = BACK_PLACE, PAN_UP = onPanel('pan', [0, 0, 1 / MM]).map((v, i) => v - onPanel('pan', [0, 0, 0])[i]);
 export const FEA = Object.freeze({
-  provenanceUrl: 'assets/model-tour/seat-fea-20261224/provenance.json',
-  field: Object.freeze({ url: 'assets/model-tour/seat-fea-20261224/back-load-field.bin.gz', part: 'Seat sheet', fields: ['displacement'],
+  provenanceUrl: 'assets/model-tour/seat-fea-20270116/provenance.json',
+  field: Object.freeze({ url: 'assets/model-tour/seat-fea-20270116/load-fields.bin.gz', part: 'Seat sheet', fields: ['displacement', 'sideDisplacement'], // (the second in the place of the stress another tour's asset has)
     axial: Object.freeze({ from: [-1.4, 0, 0], to: [1.4, 0, 0], axis: [1, 0, 0] }), lift: 0.3 * MM }),
-  legend: Object.freeze({ displacementMax: 14.3 }),
-  strings: Object.freeze({ legend: 'Displacement (mm)', legendMin: '0', legendMax: '14.3', fixture: 'Fixed' }),
+  legend: Object.freeze({ displacementMax: 14.3, sideMax: 9.0 }),
+  strings: Object.freeze({ legend: 'Displacement (mm)', legendMin: '0', legendMax: '14.3', sideMax: '9.0', fixture: 'Fixed' }),
   // The load acts square to the whole back, away from the driver; the arrows end on the back between its openings.
   loads: Object.freeze([-75, 75].flatMap((u) => [110, 270, 430].map((v) => Object.freeze({ part: 'Seat sheet', at: onPanel('back', [u, v, 2]), dir: out(BACK_UP), onto: true })))),
+  // The side load acts straight sideways, out of the car's middle, all of it on the flat of the wing on the driver's left; the arrows end on the wing's inner face.
+  sideLoads: Object.freeze([[0.63, -1.03, 1.35], [0.84, -1.0, 1.53], [0.75, -0.85, 1.19], [0.94, -0.887, 1.47], [1.2, -0.88, 1.735], [1.0, -0.79, 1.375]].map((at) => Object.freeze({ part: 'Seat sheet', at, dir: [0, -1, 0], onto: true }))),
   // What the analysis held: three bolt holes in the pan, the top edge, an edge of each ear.
   fixtures: Object.freeze([
     ...[[0, -167.5], [44.9, -212.4], [-44.9, -212.4]].map(([u, v]) => Object.freeze({ part: 'Seat sheet', at: onPanel('pan', [u, v, 1]), normal: PAN_UP })),
@@ -117,14 +119,32 @@ const ANALYSIS = {
   title: text('Straight-line acceleration', `${PAGE}.engineering.checks[2][0]`),
   line: text('Simulated at about 1 g of straight-line acceleration.', `${PAGE}.engineering.checks[2][2]`),
   leader: null, duration: 8.8, travel: [0, CUT], caption: [0.6, 7.4], hold: 5.6,
-  camera: { ...LOADED, legendBand: true, path: [{ t: CUT, ...JOIN.front, ...view(-160, 26), margin: 1.04 }, { t: 1.8, hold: 5.8, ...LOADED }, { t: 8.8, ...JOIN.front, ...view(-160, 26), margin: 1.04 }] },
+  camera: { ...LOADED, legendBand: true, path: [{ t: CUT, ...JOIN.front, ...view(-160, 26), margin: 1.04 }, { t: 1.8, hold: 5.8, ...LOADED }, { t: 8.8, ...LOADED, ...view(-168, 27) }] },
   pose: [], lines: [],
-  channels: run(8.8, { bare: [[0, 0], [0.9, 1], [7.7, 1], [8.6, 0]], frame: [[0, 0], [0.9, 1], [7.7, 1], [8.6, 0]], screws: [[0, 0], [1.1, 2], [7.6, 2], [8.7, 0]] }),
-  field: { part: FEA.field.part, sweep: [2.4, 3.6], out: [7.0, 7.5], clear: { parts: ['Hip bead, left', 'Hip bead, right'], out: [0.0, 0.9], in: [7.7, 8.6] } }, // (the study's sheet has its hip joints open)
+  channels: run(8.8, { bare: [[0, 0], [0.9, 1]], frame: [[0, 0], [0.9, 1]], screws: [[0, 0], [1.1, 2]] }), // (the sheet stays bare for the next load)
+  field: { part: FEA.field.part, sweep: [2.4, 3.6], out: [7.0, 7.5], clear: { parts: ['Hip bead, left', 'Hip bead, right'], out: [0.0, 0.9], in: [7.7, 8.6] } }, // (this load's sheet has its hip joints open, the next one's are welded)
   overlays: [
     { kind: 'support', label: fea('fixture'), points: FEA.fixtures, draw: [1.8, 2.4], out: [7.0, 7.5] },
     { kind: 'loads', label: text('778 N on the back', `${PAGE}.engineering.checks[2][2]`), points: FEA.loads, draw: [2.0, 2.6], out: [7.0, 7.5], phoneBand: true },
     { kind: 'legend', label: fea('legend'), ticks: [fea('legendMin'), fea('legendMax')], draw: [3.0, 3.5], out: [7.0, 7.5] },
+  ],
+};
+
+// The second load: the same sheet and fixings, its hip joints welded as on the real seat (their beads wear the field's colours with it).
+const SIDEWAYS = { ...view(-206, 27), points: SEAT, fit: [], margin: 1.12, lens: 18 };
+const CORNERING = {
+  id: 'cornering', eyebrow: 'Side load',
+  title: text('Cornering at 1.2 g', `${PAGE}.engineering.checks[3][0]`),
+  line: text('Simulated with 934 N, all on one side wing: 9.0 mm at most.', `${PAGE}.engineering.checks[3][2]`),
+  leader: null, duration: 10.0, travel: [0, CUT], caption: [0.6, 8.6], hold: 6.2,
+  camera: { ...SIDEWAYS, legendBand: true, path: [{ t: CUT, ...LOADED, ...view(-168, 27) }, { t: 1.8, hold: 7.0, ...SIDEWAYS }, { t: 10.0, ...JOIN.front, ...view(-160, 26), margin: 1.04 }] },
+  pose: [], lines: [],
+  channels: run(10.0, { bare: [[0, 1], [8.9, 1], [9.8, 0]], frame: [[0, 1], [8.9, 1], [9.8, 0]], screws: [[0, 2], [8.8, 2], [9.9, 0]] }),
+  field: { part: FEA.field.part, sweep: [2.6, 3.9], stress: [-1, -0.5], out: [8.2, 8.7] }, // (the second field from its first moment on)
+  overlays: [
+    { kind: 'support', label: fea('fixture'), points: FEA.fixtures, draw: [1.8, 2.4], out: [8.2, 8.7] },
+    { kind: 'loads', label: text('934 N', `${PAGE}.engineering.checks[3][2]`), points: FEA.sideLoads, tip: true, draw: [2.0, 2.6], out: [8.2, 8.7], phoneBand: true },
+    { kind: 'legend', label: fea('legend'), ticks: [fea('legendMin'), fea('sideMax')], draw: [3.2, 3.7], out: [8.2, 8.7] },
   ],
 };
 
@@ -201,8 +221,8 @@ export const TOUR = Object.freeze({
   parts: Object.freeze({}),
   // Where the seat stands in its 3:2 cover (measured on assets/editorial/seat-mk7-20261224/seat-wide-1800.webp, pixels darker than 245).
   footprint: Object.freeze({ x0: 0.303, x1: 0.697, y0: 0.183, y1: 0.808 }),
-  chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: 5 }]),
+  chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: 6 }]),
   field: FEA.field, legendPicture: true,
-  beats: Object.freeze([RESULT, PADS, SUPPORT, ANALYSIS, BELTS, CUTTING, BENDING, MOUNTING, STATUS]),
+  beats: Object.freeze([RESULT, PADS, SUPPORT, ANALYSIS, CORNERING, BELTS, CUTTING, BENDING, MOUNTING, STATUS]),
 });
 export default TOUR;

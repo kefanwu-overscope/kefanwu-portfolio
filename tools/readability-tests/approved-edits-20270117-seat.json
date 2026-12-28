@@ -1,0 +1,98 @@
+{
+ "status": "owner approval 2026-12-28 (\"侧向 FEA 要按“全部压在侧翼”（9.0 mm，低于屈服）上\"): the side load on one side wing on the page, the shared load in the record; the wording is ours.",
+ "edits": [
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "engineering",
+    "checks",
+    3
+   ],
+   "value": [
+    "Cornering at 1.2 g",
+    "Finite element analysis of the same sheet and fixings, its hip joints welded",
+    "Simulated with 934 N, all on one side wing: 9.0 mm at most.",
+    "Simulated"
+   ],
+   "add": true
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "engineering",
+    "iteration"
+   ],
+   "from": "Drivers’ reports on Mk.6 shaped the side support, and the belt opening fixed a Mk.6 problem. The simulation gives a displacement, not a strength margin.",
+   "value": "Drivers’ reports on Mk.6 shaped the side support, and the belt opening fixed a Mk.6 problem. The simulations give displacements, not a strength margin."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "seat",
+    "sections",
+    2,
+    "items",
+    5,
+    "value"
+   ],
+   "from": "The documented contribution is the Mk.7 seat’s design and fabrication, supported by CAD, cockpit context, and vehicle photographs. The original seat-support analysis image records related engineering work. The build record establishes design and manufacturing responsibility. The simulation gives a displacement, not a strength margin; a detailed rework history still requires its own evidence.",
+   "value": "The documented contribution is the Mk.7 seat’s design and fabrication, supported by CAD, cockpit context, and vehicle photographs. The original seat-support analysis image records related engineering work. The build record establishes design and manufacturing responsibility. The simulations give displacements, not a strength margin; a detailed rework history still requires its own evidence."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "seat",
+    "sections",
+    3
+   ],
+   "value": {
+    "id": "seat-side-load",
+    "title": "Side-load simulation",
+    "items": [
+     {
+      "id": "seat-side-load-what",
+      "label": "Load",
+      "value": "Simulated, not tested: 934 N sideways, cornering at 1.2 g, the highest measured on the car."
+     },
+     {
+      "id": "seat-side-load-model",
+      "label": "Model",
+      "value": "The hip joints are modelled as welded, as on the real seat. The whole side load is put on one side wing. The 1 g study leaves them open: 14.3 mm there, 12.3 mm with the welds."
+     },
+     {
+      "id": "seat-side-load-result",
+      "label": "Result",
+      "value": "The seat moves by up to 9.0 mm, at the front of the hip panel on the loaded side."
+     },
+     {
+      "id": "seat-side-load-shared",
+      "label": "Hip panel and wing together",
+      "value": "With the same 934 N spread evenly over the hip panel and the wing, the hip panel moves by up to 68 mm and the sheet goes past its yield strength; the model has no frame, pads or belts to share the load."
+     }
+    ]
+   },
+   "add": true
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "I simulated about 1 g of straight-line acceleration, 778 N on the back. The back moves by up to 14.3 mm.",
+    "The seat has been in use for two years without a failure."
+   ],
+   "value": [
+    "I simulated about 1 g of straight-line acceleration, 778 N on the back. The back moves by up to 14.3 mm. I also simulated cornering at 1.2 g, the highest measured on the car: 934 N sideways, all on one side wing. The seat moves by up to 9.0 mm.",
+    "The seat has been in use for two years without a failure."
+   ]
+  }
+ ]
+}

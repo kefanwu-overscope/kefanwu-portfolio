@@ -55,7 +55,16 @@ const archiveOrder = (site) => {
   return site;
 };
 const published = archiveOrder(data(sources));
-// The Javelin's first prototype and jA/Cket's corrected model (fixes-20270116, the owner's requests of 2026-12-27 and 2026-12-28), the newest: undone before all others.
+// The Mk.7 seat's side load (seat-20270117, the owner's decision of 2026-12-28), the newest: undone before all others.
+const sideEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270117-seat.json'));
+assert(/^owner approval/.test(sideEdits.status), 'The side-load edits cite the owner approval');
+for (const { path, from, value, add } of [...sideEdits.edits, ...sideEdits.reading].reverse()) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
+  assert(path[1] === 'seat' && !path.includes('detailParagraphs'), `Side-load edit stays with the seat and out of the archives: ${path.join('.')}`);
+  assert.deepEqual(parent?.[at], value, `The approved wording is on the page: ${path.join('.')}`);
+  if (add) { assert(at === parent.length - 1, `Addition is the last entry: ${path.join('.')}`); parent.pop(); } else parent[at] = plain(from);
+}
+// The Javelin's first prototype and jA/Cket's corrected model (fixes-20270116, the owner's requests of 2026-12-27 and 2026-12-28), undone next.
 const lastEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270116-fixes.json'));
 assert(/^owner request/.test(lastEdits.status), 'The last fixes cite the owner request');
 for (const { path, from, value, add } of [...lastEdits.edits, ...lastEdits.reading].reverse()) {
@@ -754,6 +763,13 @@ for (const { path, from, value, add } of lastEdits.edits) {
   parent[path.at(-1)] = plain(value);
 }
 swapMedia(original, lastEdits.media.from, lastEdits.media.value);
+for (const { path, from, value } of sideEdits.reading) { const entry = copyEdits.reading.find((edit) => edit.path.join('.') === path.join('.')); if (entry) { assert.deepEqual(entry.value, from); entry.value = value; } else copyEdits.reading.push({ path, from, value }); }
+for (const { path, from, value, add } of sideEdits.edits) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
+  if (add) { assert.equal(path.at(-1), parent.length); parent.push(plain(value)); continue; }
+  assert.deepEqual(parent[path.at(-1)], from, `Side-load edit replaces the exact published value: ${path.join('.')}`);
+  parent[path.at(-1)] = plain(value);
+}
 
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
   assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
@@ -921,6 +937,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     ['assets/model-tour/jacket-whole-20270113/', 'assets/editorial/home-models-20270113/', 'assets/detail-drawing-home-20270113/'].some(prefix => name.startsWith(prefix)) ||
     // home-models-20270107: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20270107/', 'assets/exploded/home-models-20270107/', 'assets/editorial/lines-20270107/', 'assets/detail-drawing-home-20270107/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270107.json', 'models/room-current/brakeSim.53bc59225fa81851.glb.gz'].includes(name) ||
+    // 2026-12-28 the Mk.7 seat's 1 g and side-load fields (new dated folder).
+    name.startsWith('assets/model-tour/seat-fea-20270116/') ||
     // 2026-12-28 jA/Cket's chart of the thermal model before and after its correction (new dated folder).
     name.startsWith('assets/jacket-20270116/') ||
     // home-models-20270115: jA/Cket's homepage card with the whole product.

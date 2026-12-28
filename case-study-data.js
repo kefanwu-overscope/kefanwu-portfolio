@@ -1113,9 +1113,15 @@ window.caseStudyData = {
           "Finite element analysis of the seat sheet, fixed at its pan bolt holes, its top edge and its two ears",
           "Simulated at about 1 g of straight-line acceleration, 778 N on the back: the back moves by up to 14.3 mm.",
           "Simulated"
+        ],
+        [
+          "Cornering at 1.2 g",
+          "Finite element analysis of the same sheet and fixings, its hip joints welded",
+          "Simulated with 934 N, all on one side wing: 9.0 mm at most.",
+          "Simulated"
         ]
       ],
-      "iteration": "Drivers’ reports on Mk.6 shaped the side support, and the belt opening fixed a Mk.6 problem. The simulation gives a displacement, not a strength margin."
+      "iteration": "Drivers’ reports on Mk.6 shaped the side support, and the belt opening fixed a Mk.6 problem. The simulations give displacements, not a strength margin."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/seat-wide-1800.webp?v=ad9330bcc20e",
@@ -1194,7 +1200,7 @@ window.caseStudyData = {
         "label": "Review",
         "title": "Simulation and two years of use",
         "paragraphs": [
-          "I simulated about 1 g of straight-line acceleration, 778 N on the back. The back moves by up to 14.3 mm.",
+          "I simulated about 1 g of straight-line acceleration, 778 N on the back. The back moves by up to 14.3 mm. I also simulated cornering at 1.2 g, the highest measured on the car: 934 N sideways, all on one side wing. The seat moves by up to 9.0 mm.",
           "The seat has been in use for two years without a failure."
         ],
         "detailParagraphs": [

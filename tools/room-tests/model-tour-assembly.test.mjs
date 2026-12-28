@@ -81,9 +81,7 @@ test('Every instant of all fifteen beats: each bearing stays with its cage or it
       // (switched on and off only out there: as the finale begins, 1.1 m away, and as the rack sets off for the shaft at the ripple's end)
       assert.ok(opacity === 0 || opacity === 1 || beat.id === 'validation' && t < beat.start + 0.05 || beat.id === 'ripple' && t < beat.start + playedAt(beat, 5.06) + 1e-9
         // (steering-mk7-20270110: and with the whole of Mk.8 while the Mk.7 steering has the free-play beat's picture)
-        || beat.id === 'freeplay' && t < beat.start + 0.42 + 1e-9
-        // (steering-opening-20270116: and in the opening, where Mk.7 has the picture for its 5 degrees)
-        || beat.id === 'result' && beat.clear.some(({ out, in: back }) => [out, back].some(([a, b]) => t > beat.start + a - 1e-9 && t < beat.start + b + 1e-9)), `${name} fades in the picture (${when})`);
+        || beat.id === 'freeplay' && t < beat.start + 0.42 + 1e-9, `${name} fades in the picture (${when})`);
       if (!(opacity > 0)) continue;
       // in the shaft or just beside it; or beside the pinion, going where it goes
       const stand = name.startsWith('cross_screw') ? 44 : 30;

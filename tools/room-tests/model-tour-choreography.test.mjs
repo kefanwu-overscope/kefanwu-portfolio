@@ -30,12 +30,11 @@ test('The opening: apart at once from frame 0, together one part after another f
   for (let k = 1; k < order.length; k++) assert(order[k] > order[k - 1] + 0.05, `from the rack up: ${order.map((t) => t.toFixed(2))}`);
   for (const name of names) for (const t of [beat.pose[0][0], beat.caption[0], beat.end]) assert.equal(far(name, t), 0, `${name}: whole at ${t}`);
   assert.equal(wheelAt(timeline, 2.15), 0);
-  // The free play: Mk.7 alone rocks through its 5 degrees, Mk.8 alone through its 1, and the wheel leaves neither before it goes on with the rack.
+  // The free play: Mk.8 alone (Mk.7 is the next step's) rocks through its 1 degree, its rack still, and then goes on with the rack.
   const at = (name, t) => channelAt(timeline, t, name), rocks = (a, b) => Array.from({ length: 101 }, (unused, i) => wheelAt(timeline, beat.start + a + (b - a) * i / 100));
-  for (const [a, b, mk7, half] of [[7.15, 9.2, 1, 2.5], [10.0, 10.9, 0, 0.5]]) {
-    assert.equal(at('mk7', a), mk7); assert.equal(at('mk7', b), mk7); assert(Math.abs(at('play', (a + b) / 2) - half) < 1e-9);
-    const all = rocks(a, b); assert(Math.abs(Math.max(...all) - half) < 0.02 && Math.abs(Math.min(...all) + half) < 0.02, `${half} degrees each way`);
-  }
+  for (let t = beat.start; t <= beat.end; t += 0.02) assert.equal(at('mk7', t), 0, `no Mk.7 at ${t.toFixed(2)}`);
+  const all = rocks(6.95, 8.4); assert(Math.abs(at('play', 7.5) - 0.5) < 1e-9 && Math.abs(Math.max(...all) - 0.5) < 0.02 && Math.abs(Math.min(...all) + 0.5) < 0.02, 'half a degree each way');
+  assert(Math.max(...rocks(8.4, 9.5)) > 59.9, 'and on, with the rack');
   assert.equal(wheelAt(timeline, beat.end), 0); assert.equal(at('play', beat.end - 1e-6) < 1e-6, true); assert.equal(at('mk7', beat.end), 0);
   // (the first picture, and the tour's start, wait for no view of this beat: they frame the page's own parts and say so)
   const own = new Set([...names, ...groups.values()]), views = timeline.extraKeys.filter((extra) => extra.beat === beat.index).map((extra) => extra.camera);

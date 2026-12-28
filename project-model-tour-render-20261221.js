@@ -1506,7 +1506,7 @@ async function loadField(url, axialSpec) {
   const q = take(Uint16Array, 3 * n, 2);
   const nq = take(Int8Array, 3 * n, 1); offset += (4 - (3 * n) % 4) % 4;
   let value = null, stressValue = null, partIndex = null;
-  for (const item of header.fields || []) { const array = take(Uint16Array, n, 2); if (item.name === 'displacement') value = array; else if (item.name === 'vonMises') stressValue = array; else if (item.name === 'partIndex') partIndex = array; }
+  for (const item of header.fields || []) { const array = take(Uint16Array, n, 2); if (item.name === 'displacement') value = array; else if (item.name === 'vonMises' || item.slot === 'second') stressValue = array; else if (item.name === 'partIndex') partIndex = array; } // (seat-side-20270116: slot 'second', a second load's displacement)
   // 2026-12-15: an asset with the stress only (steering's cross screws) shows it in both slots.
   if (!value) value = stressValue;
   // 2026-12-24: and one with the displacement only (the Mk.7 seat's) the other way round.
@@ -3257,7 +3257,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
     else if (first) {
       // Wide stages (fix2/c, VV-9): beside the highest arrow's full-length end, moved out along the row until it
       // stands clear of the model (placed once per layout and beat, from the hold's pose).
-      const start = first.ux >= 0, at = loadLabelAt(camera, label, first, start, pose);
+      // (seat-side-20270116, tip: true: off the arrow's other end, where it points)
+      const start = item.tip ? first.ux < 0 : first.ux >= 0, at = loadLabelAt(camera, label, first, start, pose);
       placeInside(label, start, at.x, at.y);
     }
     label.style.opacity = first ? String(Math.max(0, (f - 0.6) / 0.4).toFixed(3)) : '0';

@@ -1,0 +1,32 @@
+{
+ "schema": "model-tour-fea-provenance-v3",
+ "date": "2026-12-27",
+ "status": "simulated, not measured",
+ "file": "load-fields.bin.gz",
+ "what": "The displacement of the Mk.7 driver seat's bare aluminum sheet under two loads: 778 N on its back, about 1 g of straight-line acceleration; and 934 N sideways on one side wing, cornering at 1.2 g, the highest measured on the car.",
+ "study": "The owner's saved seat study: its part, shell mesh (30,247 nodes, 14,662 six-node triangles), elastic constants (70 GPa, 0.33) and fixtures, large displacement on. The first load is 778 N in all, spread evenly over the back's face, square to it and away from the driver. The second is 934 N in all, spread evenly over the flat of the side wing on the driver's left and straight sideways, out of the car's middle.",
+ "held": "Three bolt holes in the pan, the top edge of the head tab and one edge of each ear.",
+ "leftOut": "Pads, trim, belts and frame. The holes are plain, without formed rims. The whole side load is put on the wing; what the hip panel would take of it is a separate case, not drawn.",
+ "solver": "ANSYS MAPDL 2024 R1, on the saved study's own mesh and fixed nodes.",
+ "checks": {
+  "savedStudy": "At the saved study's own 890 N the same model gives 15.55 mm; the study's saved result is 15.67 mm, the largest value in assets/seat-fea.webp.",
+  "reaction": "The reactions add up to the loads, 778 N and 934 N.",
+  "linearity": "The result is not proportional to the load: displacement is large beside the sheet."
+ },
+ "result": {
+  "backLoad": {
+   "largestDisplacementMm": 14.29,
+   "where": "middle of the lower back"
+  },
+  "sideLoad": {
+   "largestDisplacementMm": 9.04,
+   "where": "front of the hip panel, on the loaded side"
+  }
+ },
+ "notClaimed": "No strength margin: the stress peaks stand at sharp slit ends and a fixed bolt hole, and no stress is given here. No test of the seat.",
+ "drawnOn": "The surface of the tour's own sheet (part 'Seat sheet'), its flat faces divided further; every point takes the value at the nearest point of the study's surface, most within 1 mm and none more than 5 mm away (the formed rims). The colours are the common rainbow from 0 to each load's own largest value; under the side load the drawn weld beads take the colours of the sheet beside them; the shape is not drawn deformed.",
+ "format": "gzip of FEA1 | uint32 header length | JSON header (space-padded to 4) | uint16 positions | int8 normals (padded to 4) | uint16 displacement fraction, first load | uint16 displacement fraction, second load | uint32 indices",
+ "frame": "the seat model's own frame (assets/studio-motion/seat-mk7-20261224)",
+ "builder": "built outside the repository",
+ "hipJoints": "First load: open, as in the study's part. Second load: welded, as on the real seat. On each side the one seam where the panel folded from the back meets the arch folded from the pan is tied node to node along its whole length, web and lip."
+}

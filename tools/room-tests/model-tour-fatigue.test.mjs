@@ -307,13 +307,12 @@ test('The Mk.7 steering and its joint: never in the picture with Mk.8, turned wi
   const eased = (keys, t) => { const [a, b] = keys, x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
   // clear-order-20261228: Mk.7 whole, then its joint, then Mk.8 again in the three fixes; what the Mk.8 parts show, the `once` entries counted.
   const fixes = timeline.beats.find((item) => item.id === 'fixes'), free8 = STEERING_TOUR.beats[free.index].clear[0]; assert.equal(free8.once, 'mk7'); assert.deepEqual([...free8.parts].sort(), [...shown(free.start).keys()].sort(), 'every Mk.8 part');
-  // (steering-opening-20270116: at the free play's start, and twice in the opening, the one gives way to the other in the same third of a second, so the
+  // (steering-opening-20270116: at the free play's start the one gives way to the other in the same third of a second, so the
   // stage is never empty and the two are never both plain to see)
-  const opening = timeline.beats[0], opened = STEERING_TOUR.beats[0].clear[0]; assert.equal(opened.once, 'mk7'); assert.deepEqual([...opened.parts].sort(), [...free8.parts].sort());
-  for (const item of [opening, free, shear, fixes]) for (let t = item.start; t < item.end; t += 1 / 60) {
+  for (const item of [timeline.beats[0], free, shear, fixes]) for (let t = item.start; t < item.end; t += 1 / 60) {
     const c = Object.fromEntries(STEERING_RIG.channels.map((name) => [name, channelAt(timeline, t, name)])), mk8 = Math.max(...shown(t).values());
     const list = [mk8, c.mk7, c.mk7Joint].sort((a, b) => b - a), when = `${item.id} ${(t - item.start).toFixed(2)} s`;
-    const mixes = item === opening || item === free && t < free.start + 0.45;
+    const mixes = item === free && t < free.start + 0.45;
     assert(mixes ? list[1] <= 0.57 && list[0] + list[1] > 0.6 && list[0] + list[1] < 1.3 : list[1] < 0.12, `${when}: ${mk8.toFixed(2)} of Mk.8, ${c.mk7.toFixed(2)} of Mk.7, ${c.mk7Joint.toFixed(2)} of its joint`);
     for (const part of FATIGUE_PROCEDURAL) { const place = part.place(c, live); assert(!place.visible || Math.min(place.opacity ?? 1, Math.max(c.mk7, c.mk7Joint)) < 0.12, `${part.name} at ${when} with Mk.7`); }
   }

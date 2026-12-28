@@ -57,29 +57,28 @@ lathes do go out by the top, at the right, as the view goes down to the machine,
 
 ### The opening (2026-12-28, `steering-opening-20270116`)
 
-The owner found the first step very boring: the steering stood nearly still for half of it. It is staged anew (agent decisions); its words are the same. 13 s, no
-`pace`, no new file. The picture before it starts, frame 0 and the poster are still the cover.
+The owner found the first step very boring: the steering stood nearly still for half of it. It is staged anew (agent decisions); its words are the same. 10.6 s, no
+`pace`, no new file. The picture before it starts, frame 0 and the poster are still the cover. (A first version, 13 s, also showed Mk.7 with its 5 degrees; the owner found that
+it repeated the next step, so the opening is Mk.8 alone and Mk.7 is first seen in `freeplay`.)
 
 | Seconds | What happens |
 |---|---|
 | 0.05 to 1.15 | From the cover the column springs apart along its own bent line (`open`) while the view dives to the rack; the cross screws are out before the pinion leaves the shaft |
 | 1.15 to 3.8 | It goes together one part after another from the rack to the wheel (`rise`, the same offsets as `open`, so the change of group moves nothing); the view rides up and draws back. Wide stages lean the view, so the column lies across the stage; phones see it upright |
-| 3.85 to 6.95 | The wheel turns to 60 degrees each way, both joints and the rack with it, while the view goes round to the driver's seat |
-| 6.7 to 9.2 | The Mk.7 steering in its place (`mk7`, already loaded for step 2) rocks through its 5 degrees; its rack stands still; the view closes in on the rim |
-| 9.3 to 10.9 | Back on Mk.8 the range closes from 5 degrees to 1 (`playFrom`, `playTo`: the channel `play`, drawn), and the wheel rocks through that |
-| 10.9 to 12.64 | The view draws back; past its 1 degree the wheel takes the rack along, its travel marked at its end |
+| 3.85 to 6.15 | The wheel turns to 60 degrees each way, both joints and the rack with it, all of it in the picture, while the view goes round to the driver's side |
+| 5.95 to 8.4 | The view closes in on the rim; the wheel rocks through its 1 degree, "about 1°", and the rack stands still |
+| 8.4 to 10.15 | The view draws back; past its 1 degree the wheel takes the rack along, its travel marked at its end |
 
-- **True size:** both ranges on the dial, and the rack's arrow (its end's own travel, 4.0 in a pinion turn, less the free play). No number is counted.
+- **True size:** the range on the dial, and the rack's arrow (its end's own travel, 4.0 in a pinion turn, less the free play). No number is counted.
 - **Staged:** the gaps and the order the parts come in, the tempo of the rocking, and where in the column the play sits (as in `freeplay`, below). The wheel's 60 degrees
   are the tour's choice: the CAD's lower yokes (parts 4 and 5) meet just past that (from about 60.3 degrees), so it goes no further. 60 is not the car's steering lock.
-- **Hand-over:** the last picture is Mk.8 whole from the driver's side; step 2 brings Mk.7 in on the same spot, its dial with it, and its 5 degrees grow to 10. That step's first swing is
-  one, not one and a half, and its marks come 0.35 s sooner. In each change of car the one gives way to the other within a third of a second, so the stage is never empty.
-- **Without the Mk.7 file** the Mk.8 model stands in for it, as in step 2.
-- **Checks:** `clearance-motion.cjs --beat result --fps 60` and `--beat freeplay`: no new contact. `model-tour-choreography.test.mjs` has the order, the two ranges and the end.
+- **Hand-over:** the last picture is Mk.8 whole from the driver's side, at rest, its marks gone; step 2 brings Mk.7 in on the same spot within a third of a second, then its dial
+  and its 5 degrees, which grow to 10. That step's first swing is one, not one and a half.
+- **Checks:** `clearance-motion.cjs --beat result --fps 60` and `--beat freeplay`: no new contact. `model-tour-choreography.test.mjs` has the order, the range and the end.
 
 ### A clearer order (2026-12-28, `order-20270115`)
 
-15 steps in 162.1 s: `result` 13 (10.85 until `steering-opening-20270116`, below), `freeplay` 9.1, `shear` 7.7, `fixes` 14.5, `fatigue` 8.8, `fea` 9.05, `bends` 7.59, `ripple` 9.22, `made-lathe-shaft` 13.5, `made-mill-shaft` 12.55, `made-lathe-cage` 14.1, `made-weld-cage` 9, `made-weld-inserts` 8.8, `made-weld-mount` 8.6, `validation` 16.6.
+15 steps in 159.7 s: `result` 10.6 (10.85 until `steering-opening-20270116`, above), `freeplay` 9.1, `shear` 7.7, `fixes` 14.5, `fatigue` 8.8, `fea` 9.05, `bends` 7.59, `ripple` 9.22, `made-lathe-shaft` 13.5, `made-mill-shaft` 12.55, `made-lathe-cage` 14.1, `made-weld-cage` 9, `made-weld-inserts` 8.8, `made-weld-mount` 8.6, `validation` 16.6.
 `shear` is the Mk.7 half of the old beat, its Mk.8 half opens `fatigue`; `fea` holds displacement and stress; `hardware` (the rack) is gone. `fixes` is new and made from the
 Mk.8 parts that were there: the lower shaft's flats with their screws, the two bearing cages, then the shaft's rack end with its bore. What the CAD draws as the
 cross holes' size and the owner's as-built one differ as before; the bore carries its tolerance, not a size. The sections below tell the beats as they were before.
@@ -2642,7 +2641,8 @@ It is the Mk.7 aluminum seat only; nothing of the Mk.8 carbon seat is in it.
 | Result | the finished seat opened, pads, strips, edging, screws and the plate under it, and closed again with its pads on | how far the parts stand apart |
 | Pads | the pads come off their strips; the back one goes on and comes off again | the order |
 | Side support | a line along each hip, then up each wing | the lines (16 mm beside the model's own edges) |
-| Analysis | the bare sheet; its fixtures, the load on its back, and the simulated displacement swept over its own surface | the shape is not drawn deformed; what was analysed: `assets/model-tour/seat-fea-20261224/provenance.json` |
+| Analysis | the bare sheet; its fixtures, the load on its back, and the simulated displacement swept over its own surface | the shape is not drawn deformed; what was analysed: `assets/model-tour/seat-fea-20270116/provenance.json` |
+| Side load | the same bare sheet with its hip joints welded: 934 N straight sideways on the flat of the wing on the driver's left, the displacement on its own scale (0 to 9.0 mm); the drawn hip beads wear the colours of the sheet beside them | the shape is not drawn deformed; six arrows stand for a load spread evenly over the wing's flat; no frame, pads or belts; the case with the hip panel taking its share (up to 68 mm, past yield) is in the engineering record, not drawn |
 | Belts | two straps go down through the pan's openings and round the bar under it | the straps: 50 mm wide, plain, their way round the bar; no buckle, no hardware; the pan's four screws drawn up into the round plate for the view from below: the weld nuts the page names are not drawn, their kind is not recorded |
 | Cutting | the sheet on a slat table, the round holes and one belt opening cut already; the torch cuts the other belt opening, then the outline, faster, and lifts away; the rest of the sheet goes and the blank rises | all of the cutter: which one it was and whether a table or a hand moved it is not recorded, so what moves the torch is not drawn; the torch, its lead straight up out of the picture, the slat table, the size of the raw sheet and its ten hold-downs (how it was held is not recorded), the order and pace of the cuts, the width of the slot, the light and the sparks |
 | Bending | the blank goes into the bender; the clamp bar comes down; the leaf brings the pan up, a little past its angle and back; then lips, arches, hips and wings close in groups | which bender it was: the owner said only "sheet metal bender", and the one drawn, a plain magnetic brake without a name, is not confirmed; its column, feet, handles and short bar; the order of the bends, how far they spring back, that the other bends are shown without the machine |

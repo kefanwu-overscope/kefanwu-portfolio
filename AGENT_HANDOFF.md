@@ -2,6 +2,17 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The Mk.7 seat's side load; the steering tour's opening shows the Mk.8 only · 2026-12-28
+
+Commit: this release. Parent `a0e9b29e` (same tree as `c367ee0d`), label `seat-20270117`.
+
+- **For visitors.** A new step 05, "Side load", in the seat tour: cornering at 1.2 g, simulated with 934 N, all on one side wing, 9.0 mm at most. The chapter, the checks and a record section "Side-load simulation" say the same.
+- **Owner's decision.** The page shows the whole load on one side wing; the engineering record also gives the other case, the load spread over hip panel and wing: up to 68 mm and past yield. Wording is ours.
+- **Two hip joints.** The side load has them welded, as on the real seat; the 1 g study leaves them open. The record gives both 1 g results, 14.3 and 12.3 mm.
+- **Assets.** Both fields are in `assets/model-tour/seat-fea-20270116/` (immutable); `seat-fea-20261224` stays published and is no longer asked for. The renderer can draw a second field. The six load arrows are schematic and the shape is not drawn deformed.
+- **Steering.** The owner found the opening close to the step after it: it now shows only the Mk.8 result (10.6 s, was 13; tour 159.7 s, was 162.1), and the Mk.7 first appears in Goal.
+- **Unchanged.** `detailParagraphs`. Approved wording: `tools/readability-tests/approved-edits-20270117-seat.json`.
+
 ## Steering's opening, the Javelin's first prototype, smoother material tests, jA/Cket's model explained · 2026-12-28
 
 Commit: this release. Parent `5155bbb7` (same tree as `d305db4a`), label `fixes-20270116`.

@@ -84,7 +84,7 @@ test('Two chapters: eight Design beats in 78.96 s, then six making beats and the
   assert.equal(TOUR_MODULES.steering, './project-model-tour-steering-20261221.js');
   assert.equal(timeline.beats.length, 15);
   assert.deepEqual(timeline.chapters.map((c) => [c.label, c.first, c.last]), [['Design', 0, 7], ['Fabrication', 8, 14]]);
-  near(DESIGN_END, 78.956, 1e-9, 'the Design chapter');
+  near(DESIGN_END, 76.556, 1e-9, 'the Design chapter');
   // (process-20261222: the two weld beats, staged again, take the 18.3 s they had before; the machining beats 39.75 s, were 37.75, for a look at each machine)
   assert(timeline.duration <= 162.2 + 1e-9, `${timeline.duration} s in all`);
   assert.deepEqual(timeline.beats.map((beat) => beat.id), ['result', 'freeplay', 'shear', 'fixes', 'fatigue', 'fea', 'bends', 'ripple',
@@ -263,8 +263,8 @@ test('Every string on stage is the page\'s own words, FEA_RESULT\'s numbers, or 
     // steering-goals-20261227: the free-play dial's four readings, each a number the page's own sentences give, and the two marks on the joint.
     if (item.source.startsWith('freeplay:')) {
       const key = item.source.slice(9), page = ['engineering.goal', 'chapters[0].paragraphs[0]', 'chapters[1].paragraphs[0]'].map((at) => field(`caseStudyData.steering.${at}`)).join(' ');
-      assert.equal(item.text, { new: 'Mk.7 new, 5°', driven: 'Mk.7 after approximately 40 km, 10°', goal: 'Goal, 2°', measured: 'Measured, about 1°', was: 'Mk.7, 5°', now: 'Mk.8, about 1°' }[key], `${item.beat}/${item.field}`);
-      const number = FREE_PLAY[{ was: 'new', now: 'measured' }[key] || key];
+      assert.equal(item.text, { new: 'Mk.7 new, 5°', driven: 'Mk.7 after approximately 40 km, 10°', goal: 'Goal, 2°', measured: 'Measured, about 1°', now: 'about 1°' }[key], `${item.beat}/${item.field}`);
+      const number = FREE_PLAY[{ now: 'measured' }[key] || key];
       assert(page.includes(`${number}°`) && item.text.endsWith(`${number}°`), `${item.text}: the page's number`);
       continue;
     }
@@ -600,8 +600,8 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
     const html = await read(page);
     assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=order-20270115">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=fixes-20270116/, page);
-    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=fixes-20270116"/, page);
+    assert.match(html, /case-study\.js\?v=seat-20270117/, page);
+    assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=seat-20270117"/, page);
     assert.match(html, /project-case-3d\.js\?v=jacket-20270113/, page);
   }
   assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261227">/);
