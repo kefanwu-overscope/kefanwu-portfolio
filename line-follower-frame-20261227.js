@@ -18,7 +18,7 @@ export const SWITCH = Object.freeze({ hole: [-0.5, -110.3, 2.2], pivot: [-0.5, -
 export const WIRE = Object.freeze({ rings: 26, sides: 6, corners: 26 * 6 + 12 });
 // The seven bars of the scale's digits, as lit for each figure: top, upper right, lower right, bottom, lower left, upper left, middle.
 export const SEGMENTS = Object.freeze(['1111110', '0110000', '1101101', '1111001', '0110011', '1011011', '1011111', '1110000', '1111111', '1111011']);
-export const SCALE_TOP = 22; // the scale's plate over the floor
+export const SCALE_TOP = 18; // the scale's plate over the floor
 // Printing: how far above its bed each printed part begins and ends, in the part's own numbers.
 export const WING = Object.freeze({ from: -47, to: 47, foot: -41, head: 41, middle: [0, 43.4, 19.5] });
 export const PLATE = Object.freeze({ low: -10, high: 7 });

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-28",
+  "used_by": "the steering tour's beat on the upper bearing cage's jig (made-weld-cage)",
+  "source": "The car's own CAD: the jig, the chassis tubes it sits on and the front hoop's upper part, the display triangles of their faces; the jig's lettering is left out.",
+  "units": "mm; x across the car, y toward the driver, z up, from the middle of the upper bearing cage",
+  "files": [
+    {
+      "file": "steering-jig.glb.gz",
+      "bytes": 69654,
+      "sha256": "6acf4bafb71ec5aa3187700286061aae2d089373355a45cc16bbc26dc9c4763b",
+      "triangles": 8560,
+      "nodes": [
+        "bar",
+        "clamp-right",
+        "clamp-left (the other one mirrored)",
+        "chassis (two tube stubs and the front hoop's top)"
+      ]
+    }
+  ],
+  "support_tubes": {
+    "drawn_by": "project-model-tour-steering-jig-20270115.js",
+    "size": "5/8 in outside, 0.049 in wall (the purchase list)",
+    "centre_lines": "from the CAD, each slid 4.72 mm along the cage's axis so that its whole mouth lies on the cage",
+    "end_cuts": "our reading, not from the CAD: cut to the cage's outside and to the hoop"
+  },
+  "simplified": [
+    "the chassis tubes are plain stubs, their own end cuts left out",
+    "the colour of the jig is a drawing colour and names no material"
+  ],
+  "not_known": [
+    "what the jig was made of",
+    "the order of the four welds, how the torch and the rod were held"
+  ],
+  "recoloured": {
+    "from": "assets/model-tour/steering-jig-20270115/steering-jig.glb.gz",
+    "fromSha256": "6acf4bafb71ec5aa3187700286061aae2d089373355a45cc16bbc26dc9c4763b",
+    "sha256": "329c206416237a8f35b707ae51489e9a3a4a52203512238894ad072157f2260a",
+    "change": "material jig-steel to linear 0.264 grey, neutral as the parts in the photographs; meshes unchanged"
+  }
+}

@@ -222,7 +222,7 @@ test("LiDAR scanner model tour", { skip: chromium ? false : "Playwright is not a
         const [a, b, c, d, high] = seen, way = (from, to, k) => [Math.sign(to.cell[k] - from.cell[k]), Math.sign(to.dot[k] - from.dot[k])];
         assert.ok(a.row === b.row && c.row === d.row && c.row === a.row + 1 && high.row > c.row + 3, JSON.stringify(seen));
         assert.deepEqual([way(a, b, 0), way(c, d, 0), way(a, high, 1)], [[-1, -1], [1, 1], [-1, -1]], `${at}: ${JSON.stringify(seen)}`);
-        await seekTo(page, beats.reconstruction + 5);
+        await seekTo(page, beats.reconstruction + 5.7); // (the cells have melted into the surface at 5.4)
         const { box, melt, scan } = await live(page); assert.equal(melt, 1); assert.equal(scan, 16); assert.ok(box.h >= (at === 390 ? 220 : 300), `${at}: ${box.h} px high`);
         // (the published picture's own places: its ground, the spoke that stands up, the two upper windows, the stem)
         const wanted = [[0.05, 0.05, "ground"], [0.47, 0.3, "ring"], [0.25, 0.42, "ground"], [0.68, 0.38, "ground"], [0.48, 0.95, "ring"], [0.95, 0.95, "ground"], [0.02, 0.5, "ring"], [0.97, 0.5, "ground"]];

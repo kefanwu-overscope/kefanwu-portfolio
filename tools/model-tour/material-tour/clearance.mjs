@@ -16,10 +16,10 @@ const STEP = Number(option('step', 1 / 30)), ONLY = option('beats', '')?.split('
 export const timeline = buildTimeline(TOUR);
 // [a, b, deepest mm, why]
 export const TOUCHING = [
-  ['strip', '*_jaws', 0.02, 'held between the jaws'], ['mt-film', '*_jaws', 0.4, 'held between the jaws'], ['mt-film-edges', '*_jaws', 0.4, 'held between the jaws'],
+  ['strip', '*_jaws', 0.02, 'held between the jaws'], ['mt-film', '*_jaws', 0.4, 'held between the jaws'],
   ['mt-rod-*', 'mt-fixture', 0.4, 'the rod lies on its two rollers (its bow and its fold are added, not solved together)'], ['mt-rod-*', 'mt-nose', 0.25, 'the nose bears on the rod'],
-  ['mt-blade', 'mt-cloth*', 1, 'the cut'], ['mt-blade', 'mt-table', 0.8, 'the blade runs along the steel edge'], ['mt-head', 'mt-table', 99, 'the head rides on its two rails, which run through it'], ['mt-blade', 'mt-head', 3, 'the blade in its head'],
-  ['mt-rod-left', 'mt-rod-right', 99, 'one rod'], ['mt-film', 'mt-film-edges', 99, 'one film'], ['mt-cloth-strip', 'strip', 99, 'one strip, handed over in the grips'], ['mt-caliper', 'mt-caliper-slide', 0.05, 'the slide on its beam'], ['mt-fixture', 'lower_adapter', 0.05, 'pinned in the adapter'], ['mt-nose', 'load_cell', 0.05, 'screwed to the load cell'],
+  ['mt-blade', 'mt-cloth*', 1, 'the cut'], ['mt-blade', 'mt-table', 0.8, 'the blade runs along the steel edge'], ['mt-head', 'mt-table', 99, 'the head rides on its two rails, which run through it'], ['mt-blade', 'mt-head', 6, 'the blade in its head, which houses it'],
+  ['mt-rod-left', 'mt-rod-right', 99, 'one rod'], ['mt-splinter-*', 'mt-rod-*', 99, 'the rod\'s own torn fibres'], ['mt-splinter-left', 'mt-splinter-right', 99, 'torn fibres of one rod'], ['mt-splinter-*', 'mt-nose', 0.3, 'the nose bears on the broken place'], ['mt-cloth-strip', 'strip', 99, 'one strip, handed over in the grips'], ['mt-caliper', 'mt-caliper-slide', 0.05, 'the slide on its beam'], ['mt-fixture', 'lower_adapter', 0.05, 'pinned in the adapter'], ['mt-nose', 'load_cell', 0.05, 'screwed to the load cell'],
 ];
 const like = (pattern, name) => new RegExp(`^${pattern.replaceAll('*', '.*')}$`).test(name);
 const DRAWN = /^mt-(line|name|mark|turning|kerf|reading|break|vine)/, body = (name, position, index) => ({ name, position, index, tree: tree(position, index) });

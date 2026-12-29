@@ -6,12 +6,12 @@ import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import { buildTimeline, channelAt, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
-import { BORES, HOLD_SCREWS, POCKETS, PREDRILLED, SCALE, STRIP, STRIPS, STRIP_FROM, fretAt, wayAt } from '../../telecaster-frame-20261229.js';
+import { BORES, HOLD_SCREWS, POCKETS, PREDRILLED, SCALE, STRIP, STRIPS, STRIP_FROM, UNIT, fretAt, wayAt } from '../../telecaster-frame-20261229.js';
 import { GROUP } from '../../project-model-tour-tele-data-20261229.js';
 import { FAR, JOBS, PRE, RIG, WAY_ROUND, boredAt, cutterAt } from '../../project-model-tour-tele-rig-20261229.js';
 import { TOUR } from '../../project-model-tour-telecaster-20261229.js';
 
-const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/telecaster-20261230/';
+const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/telecaster-20270118/';
 const file = readdirSync(new URL(PACKAGE, root)).find((f) => f.startsWith('manifest.')), manifest = JSON.parse(read(PACKAGE + file)), state = RIG.prepare(manifest), timeline = buildTimeline(TOUR);
 const channels = (t) => Object.fromEntries(RIG.channels.map((name) => [name, channelAt(timeline, t, name)])), poseAt = (t) => RIG.pose(state, { channels: channels(t), t });
 const placed = (pose, node) => RIG.transform(state, pose, { name: node.name, group: node.group, position: node.transform.position, quaternion: node.transform.quaternion });
@@ -35,20 +35,20 @@ test('Every sentence on stage is the page\'s own, from the field it names', () =
 
 test('What the owner said: a bought neck, a sealer under the white, spray cans, their own templates, the inner wire holes before the glue-up and only the jack hole with the template, no figure for the scale', () => {
   const page = JSON.stringify([roots.caseStudyData.telecaster, roots.projectData.telecaster, roots.caseStudySupplements.telecaster].map((one) => JSON.parse(JSON.stringify(one, (key, value) => (key === 'detailParagraphs' ? undefined : value))))), all = `${strings.map((s) => s.text).join(' ')} ${page}`;
-  assert.match(page, /The neck was bought finished\./); assert.match(page, /A brown sealer went on the bare walnut first, then primer, sanding, and repeated white coats from spray cans\./); assert.match(page, /Templates I laser-cut myself/);
-  assert.match(page, /The inner wire holes were drilled in the strips before the glue-up, because a drill could not reach them in the finished board\. The slot in the front face was cut directly on the ShopBot, and the output-jack hole in the side was drilled later, located with the template\./);
+  assert.match(page, /The neck was bought finished\./); assert.match(page, /I sprayed a brown sealer on the bare walnut, primed and sanded it, then built up white coats from spray cans\./); assert.match(page, /I laser-cut a template to check the routed pockets and to place the output-jack hole in the side\./);
+  assert.match(page, /I drilled the inner wire holes in the strips before the glue-up, because a drill could not reach them afterward\.(?:.{0,8})Then I screwed the board down at its four corners, and a ShopBot CNC router cut the pockets, the front wire slot, and the outline\./);
   assert.doesNotMatch(all, /25\.5|holes drilled by hand|holes drilled from the side|647|(?:made|carved|shaped|built) the neck|\b(?:his|her|he|she)\b/i);
   assert.match(page, /Walnut\./); assert.match(page, /solo build/);
 });
 
 test('The making in its order: strips, the inner wire holes in them, glue, pockets before the outline, the holes with the template, sealer, primer, sanding, white, then the hardware', () => {
   assert.equal(STRIPS, 17); assert.equal(HOLD_SCREWS.length, 4); assert.ok(JOBS.every((j) => j.to < WAY_ROUND[0])); assert.deepEqual(JOBS.map((j) => j.name).sort(), ['neck', ...Object.keys(POCKETS)].sort());
-  const first = (name, test_, from = span('strips').start + 0.6) => { for (let t = from; t <= timeline.duration; t += 1 / 60) if (test_(channelAt(timeline, t, name))) return t; return NaN; };
+  const first = (name, test_, from = span('strips').start + 0.9) => { for (let t = from; t <= timeline.duration; t += 1 / 60) if (test_(channelAt(timeline, t, name))) return t; return NaN; };
   const order = [first('order', (v) => v > 0.99), first('pre', (v) => v >= PRE.middle.to, span('predrill').start + 0.05), first('glue', (v) => v > 0.99), first('grip', (v) => v > 0.99), first('scrape', (v) => v > 0.9), first('cut', (v) => v > JOBS[0].from && v < 50), first('cut', (v) => v > WAY_ROUND[1] && v < 50), first('template', (v) => v > 0.99), first('ways', (v) => v === 1), first('holes', (v) => v === 1), first('round', (v) => v > 0.99), first('brown', (v) => v === FAR), first('primer', (v) => v === FAR), first('white', (v) => v === FAR), first('kit', (v) => v === 1), first('strung', (v) => v > 0.99)];
   order.forEach((t, i) => assert.ok(Number.isFinite(t) && (i === 0 || t > order[i - 1]), `step ${i}: ${order.map((v) => v.toFixed(1))}`));
   for (let t = 1.9; t < WAY_ROUND[1]; t += 0.05) assert.ok(cutterAt(t).at.every(Number.isFinite));
-  // the body and the strips are never there together, and no bore shows in the wood before it is drilled
-  for (let t = 0; t <= timeline.duration; t += 0.1) { const pose = poseAt(t), there = (name) => placed(pose, manifest.nodes.find((n) => n.name === name)).visible; assert.ok(!(there('body') && there('strip_01')), `${t}`); if (t > span('router').start + 0.1 && channelAt(timeline, t, 'ways') === 0) assert.ok(there('plug_jack'), `${t}`); }
+  // the body and the strips are never in the picture together (the finished one leaves while the first strips are still far out at the side), and no bore shows in the wood before it is drilled
+  for (let t = 0; t <= timeline.duration; t += 0.1) { const pose = poseAt(t), there = (name) => placed(pose, manifest.nodes.find((n) => n.name === name)).visible; if (there('body')) for (const n of [17, 5, 10, 1]) { const at = placed(pose, manifest.nodes.find((own) => own.name === `strip_${String(n).padStart(2, '0')}`)); assert.ok(at.visible === false || at.position[0] > 300 * UNIT, `${t}`); } if (t > span('router').start + 0.1 && channelAt(timeline, t, 'ways') === 0) assert.ok(there('plug_jack'), `${t}`); }
 });
 
 test('The inner ways lie in the strips the drill goes through, open one after the other and stay open; the jack\'s way waits for the template', () => {

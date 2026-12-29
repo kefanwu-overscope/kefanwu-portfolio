@@ -23,7 +23,7 @@ import { triangulate } from '../../project-model-tour-solids-20261224.js';
 import { readBufferView } from '../../studio-motion-runtime.js';
 
 const root = new URL('../../', import.meta.url), read = (name) => readFile(new URL(name, root), 'utf8');
-const catalog = JSON.parse(await read('assets/studio-motion/index.json')), entry = catalog.projects.jacket, own = /jacket: '(assets\/model-tour\/jacket-whole-20270113\/manifest\.[0-9a-f]{16}\.json)'/.exec(await read('project-case-3d.js'))[1], folder = own.replace(/[^/]+$/, '');
+const catalog = JSON.parse(await read('assets/studio-motion/index.json')), entry = catalog.projects.jacket, own = /jacket: '(assets\/model-tour\/jacket-whole-20270118\/manifest\.[0-9a-f]{16}\.json)'/.exec(await read('project-case-3d.js'))[1], folder = own.replace(/[^/]+$/, '');
 const manifest = JSON.parse(await read(own)), module = JSON.parse(await read(`assets/studio-motion/${entry.manifest}`));
 const timeline = buildTimeline(TOUR), beatOf = (id) => timeline.beats.find((beat) => beat.id === id);
 const flowMarks = () => beatOf('floors').overlays.flatMap((o) => o.items || []).filter((item) => item.label && /L\/min|CFM/.test(item.label.text));

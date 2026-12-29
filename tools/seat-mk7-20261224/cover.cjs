@@ -6,7 +6,7 @@ const fs = require('fs'), http = require('http'), path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const ROOT = path.resolve(__dirname, '../..'), [OUT, WIDTHS = '480,960,1200,1800'] = process.argv.slice(2), KEY = 'seat';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp' };
-const FOLDER = 'assets/studio-motion/seat-mk7-20261224', manifest = `/${FOLDER}/${fs.readdirSync(path.join(ROOT, FOLDER)).find((f) => f.startsWith('manifest.'))}`;
+const FOLDER = 'assets/studio-motion/seat-mk7-20270118', manifest = `/${FOLDER}/${fs.readdirSync(path.join(ROOT, FOLDER)).find((f) => f.startsWith('manifest.'))}`;
 const wanted = new Set(WIDTHS.split(',')), got = new Map();
 let done; const finished = new Promise((resolve) => { done = resolve; });
 const server = http.createServer(async (request, response) => {

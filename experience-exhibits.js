@@ -7,19 +7,19 @@ import { installSourceMaterial } from './studio-inspector-materials.js?v=refined
 // GENERATED CATALOG START
 export const ROOM_EXHIBITS = Object.freeze({
   "steering": {
-    "url": "models/room-current/steering.f96a09aaf3c75d73.glb.gz",
-    "bytes": 444600,
-    "triangles": 25552,
+    "url": "models/room-current/steering.c18e59f203e23fd5.glb.gz",
+    "bytes": 365961,
+    "triangles": 28117,
     "bounds": {
       "min": [
-        -1.3999998569488525,
+        -1.4000244140625,
         0,
-        -1.387578010559082
+        -1.40264892578125
       ],
       "max": [
-        1.3999998569488525,
-        2.6226468086242676,
-        1.387578010559082
+        1.4000244140625,
+        2.62255859375,
+        1.40264892578125
       ]
     },
     "frontYaw": -0.5667292443623301
@@ -79,8 +79,8 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": -0.5317240057171826
   },
   "brakeSim": {
-    "url": "models/room-current/brakeSim.53bc59225fa81851.glb.gz",
-    "bytes": 118607,
+    "url": "models/room-current/brakeSim.54dbcdbeae75b290.glb.gz",
+    "bytes": 118502,
     "triangles": 7301,
     "bounds": {
       "min": [
@@ -133,8 +133,8 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": -0.5317239837032438
   },
   "seat": {
-    "url": "models/room-current/seat.ad2622552b67c021.glb.gz",
-    "bytes": 122501,
+    "url": "models/room-current/seat.d7bfdcd35cadccd4.glb.gz",
+    "bytes": 122506,
     "triangles": 9328,
     "bounds": {
       "min": [
@@ -151,9 +151,9 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.9453114442836704
   },
   "materialTest": {
-    "url": "models/room-current/materialTest.3e99db4731e2c3a9.glb.gz",
-    "bytes": 145027,
-    "triangles": 14532,
+    "url": "models/room-current/materialTest.988db29a9757a7a5.glb.gz",
+    "bytes": 153807,
+    "triangles": 15746,
     "bounds": {
       "min": [
         -0.3819580078125,
@@ -187,9 +187,9 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.4636477140325156
   },
   "pool": {
-    "url": "models/room-current/pool.8c500da3ffe0e1c1.glb.gz",
-    "bytes": 181437,
-    "triangles": 17005,
+    "url": "models/room-current/pool.a238cfb78a17fdbe.glb.gz",
+    "bytes": 185554,
+    "triangles": 17403,
     "bounds": {
       "min": [
         -1.5284423828125,
@@ -205,9 +205,9 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.8028514559173914
   },
   "lineFollower": {
-    "url": "models/room-current/lineFollower.e2491e393d9cb7cb.glb.gz",
-    "bytes": 427002,
-    "triangles": 37074,
+    "url": "models/room-current/lineFollower.58a72fdf296b2c39.glb.gz",
+    "bytes": 424922,
+    "triangles": 36318,
     "bounds": {
       "min": [
         -1.2225341796875,
@@ -241,9 +241,9 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": -0.5317239837032438
   },
   "telecaster": {
-    "url": "models/room-current/telecaster.4a8519306e676ab6.glb.gz",
-    "bytes": 170768,
-    "triangles": 16448,
+    "url": "models/room-current/telecaster.62d6feedfdffe454.glb.gz",
+    "bytes": 168284,
+    "triangles": 16103,
     "bounds": {
       "min": [
         -1.40069580078125,
@@ -259,9 +259,9 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.48869219055841207
   },
   "education": {
-    "url": "models/room-current/education.73369d95069a827c.glb.gz",
-    "bytes": 241274,
-    "triangles": 22662,
+    "url": "models/room-current/education.9d2bcde0702ad525.glb.gz",
+    "bytes": 238207,
+    "triangles": 22362,
     "bounds": {
       "min": [
         -1.21728515625,
@@ -277,9 +277,9 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": 0.5410520681182422
   },
   "ftc": {
-    "url": "models/room-current/ftc.ebb7c2170353d991.glb.gz",
-    "bytes": 376088,
-    "triangles": 39178,
+    "url": "models/room-current/ftc.416f0419ff0d6ed3.glb.gz",
+    "bytes": 418308,
+    "triangles": 41263,
     "bounds": {
       "min": [
         -1.35113525390625,

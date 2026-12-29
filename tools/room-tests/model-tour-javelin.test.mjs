@@ -128,7 +128,7 @@ test('Every word on the stage is the page\'s own, from the field it names, but f
 
 test('It says what has not happened: nothing has flown, 300 km/h is a target, and the bench test claims no thrust, current or propeller', () => {
   const said = stageStrings(TOUR).map(({ text }) => text).join(' | ');
-  assert.match(beatOf('bench').line.text, /^The motors have been spun on a white bench stand; the aircraft has not flown\.$/);
+  assert.match(beatOf('bench').line.text, /^The motors have been spun on a white bench stand\.$/);
   assert.match(beatOf('status').line.text, /300 km\/h is a design target, not flight-validated/); assert.match(beatOf('goal').line.text, /targeting 300 km\/h/);
   assert.match(beatOf('sequence').line.text, /intended/);
   assert(!/\b(kgf?|grams?|newtons?|amps?|\d+\s?A|static thrust|thrust stand)\b/i.test(said)); assert(!/clockwise|\bCCW?\b/i.test(said), 'no direction of a rotor is stated');

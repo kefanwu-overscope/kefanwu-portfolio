@@ -1,6 +1,6 @@
 // The Mk.7 driver seat's tour (seven-tours-20261223): how its parts stand at any moment. The beats are in project-model-tour-seat-20261223.js.
 //
-// The package of the page (assets/studio-motion/seat-mk7-20261224/) is posed group by group: opened, its pads off, its screws out, the seat
+// The package of the page (assets/studio-motion/seat-mk7-20270118/) is posed group by group: opened, its pads off, its screws out, the seat
 // over its frame. The sheet that is cut and bent is a mesh of the tour's own (project-model-tour-seat-fold-20261224.js); torch, table and
 // bender are loaded after the start. Every channel at 0 is the page's cover. No state is kept: a seek lands on the same picture either way.
 // What is recorded, read from photographs or schematic: tools/model-tour/README.md, "The Mk.7 driver seat's tour", and tools/seat-mk7-20261224/README.md.
@@ -114,7 +114,9 @@ function placeOfSheet({ rise, enter, press, seat }) {
 // the legs toward the floor. The bender's stand goes white with its depth. (Seen from far above, a distance is a height.) ----
 const FAR = Object.freeze({ focus: [0, 0, 0], near: 1e5, far: 2e5, presence: 1 }), CUT_AT = [TABLE_AT.origin[0] - 1.61, 0.04];
 const growing = (from, to, wide) => from * (to / from) ** wide;
-const rimAt = (wide, presence) => ({ focus: [mix(CUT_AT[0], TABLE_AT.origin[0], wide), mix(CUT_AT[1], 0, wide), TABLE_AT.origin[2] + 2 * FACE], near: growing(0.86, 6.53, wide), far: growing(1.36, 8.27, wide), presence });
+// (near the cut from close to it and over a long way: gone within a hand's width of its rim, the even grey sheet looked as if it had a dark ring of smoke
+// round it. As the view opens the white leaves the middle first)
+const rimAt = (wide, presence) => ({ focus: [mix(CUT_AT[0], TABLE_AT.origin[0], wide), mix(CUT_AT[1], 0, wide), TABLE_AT.origin[2] + 2 * FACE], near: growing(0.1, 6.53, Math.sqrt(wide)), far: growing(1.9, 8.27, wide), presence });
 // The torch and its lead go white upward from where the torch works, no sooner than the sheet behind them in the picture; in the whole view
 // that is over the page past the table.
 const upAt = (wide, focus, presence) => ({ focus, near: growing(130, 990, wide) * MM, far: growing(230, 1390, wide) * MM, presence });

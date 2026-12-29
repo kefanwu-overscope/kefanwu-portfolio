@@ -1,0 +1,27 @@
+{
+ "date": "2027-01-18",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project page (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage card (tools/home-models-20261224/): transparent layers registered on the page's own cover.",
+ "projects": {
+  "brakeSim": {
+   "dir": "assets/detail-drawing-home-20270118/brakeSim.b6498392f0/",
+   "steps": 4,
+   "model": "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json",
+   "cover": "assets/editorial/home-models-20270118/brakeSim-wide-1800.webp",
+   "why": "From the disc outwards: disc, hub with its pins and clips, pads and pistons, caliper.",
+   "bytes": {
+    "900": 35938,
+    "1800": 55134
+   },
+   "files": {
+    "0-1800.webp": "0f2b6446b58186baa2652ad0a30221e7e367610c7074a7f7f10a5cd9720e9d5f",
+    "0-900.webp": "b023ff1d0faaa95320634c222f148ff2ce082d521bce2ee5c9f993507ff58de0",
+    "1-1800.webp": "f05af4dd7f03fa8a314ed8346c1942b582eebad439e905d0fab5291d94d7ed35",
+    "1-900.webp": "ab2d1710b3c8ab6db8a4d570ef9a702eb54715f5c1555298e56a2918698fcfae",
+    "2-1800.webp": "f5c4cc98727d5de0251c1af86f1a7fb767688d3298d4e0e19d526732fbbb4247",
+    "2-900.webp": "8bddf95bf9871aa32ed61eb35a2eeeff4a08a7b047d639cb549c0f4c68a3346f",
+    "3-1800.webp": "85b451f1755326d70e3d15782820d610b4f7667a8325ccdcbe1745a52b788d1a",
+    "3-900.webp": "5662f3567f2e177231eac667a7c4ee8422fa629ced1858cae9400b19f7cd7ebc"
+   }
+  }
+ }
+}

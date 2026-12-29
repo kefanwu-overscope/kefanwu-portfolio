@@ -1,10 +1,11 @@
 {
   "package": {
     "branch": "tour",
-    "commit": "9c142e63",
-    "manifest": "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json"
+    "commit": "ad9c40e9",
+    "manifest": "assets/studio-motion/line-follower-20270118/manifest.545fdff8dc612203.json"
   },
   "arrival": {
+    "plain": ["name:controller_tracks", "name:controller_print", "name:controller_legs", "name:controller_small", "name:controller_small_ends", "name:driver_pads_left", "name:driver_pads_right"],
     "why": "From the frame up: chassis with its motors, wheels and caster, then boards and battery, then breadboard and wires, the ballast wing last.",
     "steps": [
       [
@@ -45,11 +46,15 @@
   },
   "windows": { "phone": { "zoom": 1.18, "cx": 0.5, "cy": 0.47 } },
   "lines": {
+    "hide": ["^controller_(tracks|print|legs|small|small_ends)$", "^driver_pads_"],
     "alpha_levels": 16
   },
   "exhibit": {
-    "ratio": 0.21,
-    "maxError": 0.02
+    "ratio": 0.2,
+    "maxError": 0.02,
+    "leaveOut": ["name:driver_pads_left", "name:driver_pads_right", "name:controller_small", "name:controller_small_ends", "name:controller_legs"],
+    "together": [[["name:controller_board"], 0.35, 0.006, "reshade"]],
+    "budget": { "bytes": 440000, "triangles": 37074, "why": "The board carries its tracks and print; the triangles stay under the released exhibit." }
   },
   "alt": "The second line-following car: black printed chassis, orange wheels, teal controller board and its solid ballast wing."
 }

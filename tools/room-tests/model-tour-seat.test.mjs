@@ -55,7 +55,7 @@ test('The page registers the same tour: its id, steps, chapters and footprint; t
   assert.equal(entry.id, TOUR.id); assert.equal(entry.steps, TOUR.beats.length); assert.deepEqual(entry.chapters, timeline.chapters.map(({ label, count }) => [label, count]));
   assert.deepEqual(entry.footprint, { ...TOUR.footprint }); assert.equal(`./project-model-tour-seat-${entry.module}.js`, TOUR_MODULES.seat);
   const own = Function(`return ${/const TOUR_MODELS = (\{[\s\S]*?\});/.exec(read('project-case-3d.js'))[1]}`)().seat;
-  assert.match(own, /^assets\/studio-motion\/seat-mk7-20261224\/manifest\.[0-9a-f]+\.json$/); assert(existsSync(new URL(`../../${own}`, import.meta.url)));
+  assert.match(own, /^assets\/studio-motion\/seat-mk7-20270118\/manifest\.[0-9a-f]+\.json$/); assert(existsSync(new URL(`../../${own}`, import.meta.url)));
   assert.match(JSON.parse(read('assets/studio-motion/index.json')).projects.seat.manifest, /^seat\/manifest\.[0-9a-f]+\.json$/);
   const [tag, steps, folder] = Function(`return ${/const TOUR_DRAWINGS = (\{.*?\});/.exec(read('project-motion-arrival.js'))[1]}`)().seat;
   for (let k = 0; k < steps; k++) for (const width of [900, 1800]) assert(existsSync(new URL(`../../assets/detail-drawing-${folder}/seat.${tag}/${k}-${width}.webp`, import.meta.url)), 'the arrival\'s drawing');

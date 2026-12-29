@@ -18,6 +18,8 @@ import { assemblyParts, BEARINGS, BEARING_MM, CROSS_SCREWS, SCREW_MM, UNITS_PER_
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), STUDIO = path.join(ROOT, 'assets/studio-motion');
 const BASE = 'steering-steel-20261216/manifest.7c7af81339ed349c.json';
+// The package these checks are about, by name: the live one is made from it since 2026-12-28 (tools/steering-realism-20270118/).
+export const CURRENT = Object.freeze({ manifest: 'steering-assembly-20261223/manifest.c362f11984811a5b.json', sha256: 'c362f11984811a5b7d19aa815d2183df68d1989758658ccf95e7b76efa02123d' });
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => a.map((x) => x / Math.hypot(...a));
@@ -127,7 +129,7 @@ function circle(points, centre, axis) {
 // full turn of each shaft (0: none). The room test asks for fewer; motion is always checked at all 121.
 export function check({ samples = 121, turnStep = 2 } = {}) {
   const failures = [], ok = (value, message) => { if (!value) failures.push(message); };
-  const report = {}, index = JSON.parse(fs.readFileSync(path.join(STUDIO, 'index.json'), 'utf8')).projects.steering;
+  const report = {}, index = CURRENT;
   const base = readPackage(BASE), next = readPackage(index.manifest), A = base.manifest, B = next.manifest, kept = A.nodes.length;
   // 1. unchanged
   ok(next.sha256 === index.sha256, 'index hash');

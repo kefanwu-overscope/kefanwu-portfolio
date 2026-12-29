@@ -1,4 +1,4 @@
-// Pool Sniper's tour rig (2026-12-29): it poses the package assets/studio-motion/pool-20261230/ and draws the cloth, the laser's line and what is being
+// Pool Sniper's tour rig (2026-12-29): it poses the package assets/studio-motion/pool-20270118/ and draws the cloth, the laser's line and what is being
 // made (project-model-tour-pool-making-20261229.js). Millimetres in the launcher's frame (pool-frame-20261229.js); every pose is a function of the
 // channels alone. What is recorded, what is illustrated and what is schematic: tools/pool-20261229/README.md.
 import { BALL, BALL_AT, chainPins, clearing, CUE, FRONT, FULL, HOOK, IDLER, IDLER_SET, LASER, liftOf, MOTOR, OPEN, PIN, PINION, PIVOT, REST, turnOf, UNIT as U } from './pool-frame-20261229.js';
@@ -41,7 +41,7 @@ const reshape = {
 };
 
 // ---- the cloth, a soft patch of it, and the laser's line on it ----
-const linear = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)), CLOTH = linear('#5f93c4');
+const linear = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)), CLOTH = linear('#4972b6');
 const RINGS = 10, SPOKES = 64, PATCH = Object.freeze({ x: -330, y: -10, a: 700, b: 250 });
 const LINE = Object.freeze({ from: -286, to: -900 }); // where the fan of the laser meets the cloth
 const flat = { basic: true, toneMapped: false }, wash = { ...flat, color: '#ffffff', vertexColors: true, multiply: true, transparent: true, side: 'double' }, shy = { shadow: false, cast: false, receive: false };
@@ -81,6 +81,7 @@ export const RIG = Object.freeze({
     if (!own) {
       if (name === 'cloth') return c.table > 0.002 ? free([0, 0, 0]) : HIDDEN;
       if (name === 'laser_line') return c.laser > 0 && c.table > 0 ? free([0, 0, 0]) : HIDDEN;
+      if (name === 'plasma_dross') { if (scene !== SCENE.plasma) return HIDDEN; const { fade, ...on } = PLASMA_KIT.place('plasma-piece', c.plasma, { all: 1, piece: c.piece, sheet: c.bed }); return { ...on, opacity: c.piece }; } // (it goes with the piece it hangs from)
       if (PLASMA_KIT.has(name)) return scene === SCENE.plasma ? PLASMA_KIT.place(name, c.plasma, { all: 1, piece: c.piece, sheet: c.bed }) : HIDDEN;
       if (JET_KIT.has(name)) {
         if (scene !== SCENE.jet) return HIDDEN; const live = JET_MACHINE.live(pose);

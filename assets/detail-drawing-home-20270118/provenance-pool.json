@@ -1,0 +1,29 @@
+{
+ "date": "2027-01-18",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project pages (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage cards (tools/home-models-20261224/): transparent layers registered on each project's own cover.",
+ "projects": {
+  "pool": {
+   "dir": "assets/detail-drawing-home-20270118/pool.3b9c0b5c29/",
+   "steps": 5,
+   "model": "assets/studio-motion/pool-20270118/manifest.5b1802d361f8ca66.json",
+   "cover": "assets/editorial/home-models-20270118/pool-wide-1800.webp",
+   "why": "From the housing up: plates and floor, then rack, wheels, chain and motor, then cue with its tubing and hooks, then trigger, last the cover, laser and battery.",
+   "bytes": {
+    "900": 25476,
+    "1800": 39118
+   },
+   "files": {
+    "0-1800.webp": "4eab7120e1e4d1adcf351917079d38065c2288fdb13b606d353ea5724bd8ea80",
+    "0-900.webp": "3bb3eb5315a62247f6978262cdda38294e1dd4a18914c917c3f0e8206b018f05",
+    "1-1800.webp": "90ffd5e0c8c1779890cde16085c878d0e54573aa8c71bc18413d526f678c124b",
+    "1-900.webp": "3ed5f9c2cb7d97f34fa475717a9d6e138cf15574e60da003807ff47b601cfd3e",
+    "2-1800.webp": "aa3661327b7f29abe94e741ac5e1d9ade0f77f369be1fc3a6344ca0cabe8207d",
+    "2-900.webp": "036c3662b333974769dfd0f27facd78792c1c97963e3605acf9d97be2de2e4c4",
+    "3-1800.webp": "029cc7ed2e7eba9e65c5ce0f8974d67047e98e117abcd337caad4fb0449191f6",
+    "3-900.webp": "1a1287143a445197b5498553c3528f0244a98b5f8893ed1d02440321274e616c",
+    "4-1800.webp": "0db56c3f9a152c281d52879d29877e73e2a2fea878a65e99ce09c3342534b877",
+    "4-900.webp": "c6fc4c3f5af959a27e69fc94d5915f3812a668c4de2da604f0699730911ece82"
+   }
+  }
+ }
+}

@@ -1,8 +1,8 @@
 // Builds the material tests' model and the kits its tour loads later:
 //   node tools/material-test-20261227/build.mjs           write the files (never overwrites: an existing file must be identical) and pin their names
 //   node tools/material-test-20261227/build.mjs --check   write nothing; compare with the files in the tree
-// assets/studio-motion/material-test-20261227/  the machine with a clear film in its grips (and a fabric strip for the tour), in the site's studio-motion-v1 format
-// assets/model-tour/material-test-20261227/     cutter, caliper and bending fixture
+// assets/studio-motion/material-test-20270118/  the machine with a clear film in its grips (and a fabric strip for the tour), in the site's studio-motion-v1 format
+// assets/model-tour/material-test-20270118/     cutter, caliper and bending fixture
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -15,7 +15,7 @@ import { SPECIMENS } from '../../project-model-tour-materialTest-data-20261227.j
 import { SLOTS } from './materials.mjs';
 import { COVER, bending, caliper, cardGraph, machine, trimmer } from './parts.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), FOLDER = 'material-test-20261227', check = process.argv.includes('--check');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), FOLDER = 'material-test-20270118', check = process.argv.includes('--check');
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex'), pack = (raw) => { const bytes = gzipSync(raw, { level: 9, memLevel: 9 }); bytes[9] = 255; return bytes; };
 const linear = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
 // Corners that agree in place and direction become one, in the order the triangles use them.

@@ -9,10 +9,23 @@ const up = (x, z) => ({ ...UP, o: [x, 0, z] }), toFront = (x, y) => ({ ...FRONT,
 const box = (part, slot, a, b, edge = 0) => part.plate(slot, FRONT, rect(a[0], a[1], b[0], b[1]), [], a[2], b[2], { breakTop: edge, breakBottom: edge });
 const rod = (part, slot, F, r, h0, h1, edge = 0.6, sides = 24) => part.turned(slot, F, [[0, h0], [r - edge, h0], [r, h0 + edge], [r, h1 - edge], [r - edge, h1], [0, h1]], { sides });
 const both = (make) => [-1, 1].forEach(make);
-// A spring between two pins: close turns of wire.
-function spring(part, a, b, turns = 9, r = 2.5, wire = 0.55) {
-  const d = b.map((v, k) => v - a[k]), l = Math.hypot(...d), w = d.map((v) => v / l), u = [0, 0, 1], v = [w[1], -w[0], 0], n = turns * 9;
-  part.bar('spring', Array.from({ length: n + 1 }, (unused, i) => { const t = i / n, g = t * turns * TAU, k = r * Math.min(1, 8 * t, 8 * (1 - t)); return a.map((p, c) => p + d[c] * (0.06 + 0.88 * t) + k * (Math.cos(g) * u[c] + Math.sin(g) * v[c])); }), wire, { sides: 5 });
+// An extension spring between two pins (along Z): an open eye round each pin and an even coil of wire between them, as in the lab's photographs.
+function spring(part, a, b, { turns = 19, r = 2.55, wire = 0.5, eye = 2.75 } = {}) {
+  const d = b.map((v, k) => v - a[k]), l = Math.hypot(...d), w = d.map((v) => v / l), v = [-w[1], w[0], 0], path = [], put = (o, along, side, out) => path.push([0, 1, 2].map((c) => o[c] + w[c] * along + v[c] * side + (c === 2 ? out : 0)));
+  const eyeAt = (o, sign) => Array.from({ length: 10 }, (unused, i) => { const t = (50 + 29 * i) / 180 * Math.PI; return [o, sign * eye * Math.cos(t), sign * eye * Math.sin(t), 0]; });
+  for (const p of eyeAt(a, 1).reverse()) put(...p); // (ends beside the axis, where the coil takes over)
+  const from = eye + 2.2, to = l - eye - 2.2, n = turns * 9;
+  for (let i = 0; i <= n; i++) { const t = i / n, g = t * turns * TAU, k = r * Math.min(1, 0.25 + 12 * t, 0.25 + 12 * (1 - t)); put(a, from + (to - from) * t, k * Math.cos(g), k * Math.sin(g)); }
+  for (const p of eyeAt(b, -1)) put(...p);
+  part.bar('spring', path, wire, { sides: 4 });
+}
+// A diamond knurl: small pyramids in a lattice round a cylinder, between two plain bevelled ends.
+function diamond(part, slot, F, r, h0, h1, teeth = 34, rows = 9) {
+  const [put, dir] = into(F), n = 2 * teeth, edge = 0.9, P = [], N = [], T = [], at = (i, j) => { const t = i / n * TAU, k = (i + j) % 2 ? r : r - 0.55; return put([k * Math.cos(t), k * Math.sin(t), h0 + edge + (h1 - h0 - 2 * edge) * j / rows]); };
+  const face = (...q) => { const [a, b, c] = q, u = b.map((v, k) => v - a[k]), v = c.map((x, k) => x - a[k]), m = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...m) || 1; T.push([P.length, P.length + 1, P.length + 2]); P.push(...q); for (let k = 0; k < 3; k++) N.push(m.map((x) => x / l)); };
+  for (let j = 0; j < rows; j++) for (let i = 0; i < n; i++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1); if ((i + j) % 2) { face(a, b, d); face(b, c, d); } else { face(a, b, c); face(a, c, d); } }
+  part.push(slot, P, N, T); void dir;
+  part.turned(slot, F, [[0, h0], [r - 1.2, h0], [r - 0.3, h0 + edge], [r - 0.6, h0 + edge + 0.1], [r - 0.6, h1 - edge - 0.1], [r - 0.3, h1 - edge], [r - 1.2, h1], [0, h1]], { sides: 40 });
 }
 function knurled(part, slot, F, r, h0, h1, teeth = 30) {
   const outline = Array.from({ length: 2 * teeth }, (unused, i) => { const t = i / (2 * teeth) * TAU, k = i % 2 ? r : r - 0.7; return [k * Math.cos(t), k * Math.sin(t)]; });
@@ -88,26 +101,30 @@ function gripBody() {
   both((s) => {
     const plate = [[WEDGE(406) + 0.6, 406], [28, 404], [39, 370], [WEDGE(371) + 1, 371]].map(([x, y]) => [s * x, y]);
     p.plate('nickelSide', FRONT, plate, [], 20, 23, { breakTop: 0.6 });
-    for (const [x, y] of [[24.5, 399], [32, 375]]) p.turned('steel', { ...FRONT, o: [s * x, y, 23] }, [[0, 0], [3, 0], [3, 0.6], [1.6, 1.9], [0, 2.1]], { sides: 14, crease: 60 });
-    rod(p, 'steel', toFront(s * 33, 348), 2.4, 20, 32, 0.5, 14);
+    for (const [x, y] of [[24.5, 399], [32, 375]]) { p.turned('steel', { ...FRONT, o: [s * x, y, 23] }, [[0, 0], [3, 0], [3, 0.6], [2.4, 1.5], [1.6, 1.9], [0, 2]], { sides: 18, crease: 60 }); p.plate('shade', FRONT, circle(s * x, y, 1.15, 6), [], 24.9, 25.06); } // (button heads with a hex socket)
+    rod(p, 'steel', toFront(s * 33, 348), 2.4, 20, 26.6, 0.4, 16); rod(p, 'steel', toFront(s * 33, 348), 1.7, 26.6, 29.4, 0, 14); rod(p, 'steel', toFront(s * 33, 348), 2.4, 29.4, 32.4, 0.6, 16); // (a waist for the spring's eye)
   });
-  p.plate('plate', FRONT, rounded(-15, 337.5, 15, 355, 1.2), [], 20, 20.6);
+  p.plate('plate', FRONT, rounded(-15, 337.5, 15, 355.5, 1.2), [], 20, 20.6, { breakTop: 0.15 });
+  for (const [x, y] of [[-13, 339.6], [13, 339.6], [-13, 353.4], [13, 353.4], [0, 346.5]]) p.turned('blackSteel', { ...FRONT, o: [x, y, 20.6] }, [[0, 0], [1.05, 0], [0.8, 0.5], [0, 0.6]], { sides: 10, crease: 60 }); // (its maker's plate, blank)
   rod(p, 'steel', up(0, 0), 5.5, 330, 383.5, 0.5, 18);
   return p;
 }
 function jaws() {
-  const p = new Part(), inside = (y) => WEDGE(y) - 0.35;
+  const p = new Part(), inside = (y) => WEDGE(y) - 0.35, PITCH = 1.5, TEETH = 30;
+  // The gripping faces are cut with cross teeth: from the front the split between the jaws is a toothed line (the photographs show it).
+  const teeth = Array.from({ length: TEETH }, (unused, k) => [[0.14, 429.4 - PITCH * k], [0.8, 429.4 - PITCH * (k + 0.5)]]).flat();
   both((s) => {
-    p.plate('jaw', FRONT, [[s * 0.14, 384], [s * inside(384), 384], [s * inside(422), 422], [s * JAW.half, 430], [s * 0.14, 430]], [], -JAW.deep, JAW.deep, { breakTop: 0.5, breakBottom: 0.5, rim: (a, b) => Math.abs(a[0]) > 1 || Math.abs(b[0]) > 1 });
-    rod(p, 'steel', toFront(s * 11.5, 397), 2, 15, 31, 0.5, 12); spring(p, [s * 11.5, 397, 28], [s * 33, 348, 28]);
-    for (const y of [424, 408]) p.plate('shade', FRONT, circle(s * 7.3, y, 1.1, 10), [], 15, 15.05);
+    p.plate('jaw', FRONT, [[0.7, 430], ...teeth, [0.14, 384], [inside(384), 384], [inside(422), 422], [JAW.half, 430]].map(([x, y]) => [s * x, y]), [], -JAW.deep, JAW.deep, { breakTop: 0.6, breakBottom: 0.6, rim: (a, b) => Math.abs(a[0]) > 1 && Math.abs(b[0]) > 1 });
+    rod(p, 'steel', toFront(s * 11.5, 397), 2, 15, 26.6, 0.4, 14); rod(p, 'steel', toFront(s * 11.5, 397), 1.5, 26.6, 29.4, 0, 12); rod(p, 'steel', toFront(s * 11.5, 397), 2.2, 29.4, 31.6, 0.6, 14); spring(p, [s * 11.5, 397, 28], [s * 33, 348, 28]);
   });
+  for (const y of [425, 416.5]) p.plate('shade', FRONT, circle(-3.1, y, 0.95, 12), [], 15, 15.05);
+  p.plate('shade', FRONT, rect(-0.75, 384.5, 0.75, 429), [], -14.9, -14.6); // (so that no light comes through the split)
   return p;
 }
 function collar(under) {
   const p = new Part();
   p.turned('nickel', up(0, 0), [[0, 303], [18.5, 303], [20, 304.5], [20, 333], [0, 333]], { sides: 36 });
-  both((s) => { const F = { o: [0, 318, 0], u: [0, 1, 0], v: [-0.5 * s, 0, s * 0.866], w: [0.866 * s, 0, 0.5 * s] }; rod(p, 'nickel', F, 4.6, 18, 74, 0.8, 18); });
+  both((s) => { const F = { o: [0, 318, 0], u: [0, 1, 0], v: [-0.5 * s, 0, s * 0.866], w: [0.866 * s, 0, 0.5 * s] }; rod(p, 'nickel', F, 4.6, 18, 74, 0.8, 20); const n = [-0.5, 0, 0.866]; p.plate('shade', { o: F.w.map((v, k) => 67 * v + (k === 1 ? 318 : 0)), u: [0.866, 0, 0.5], v: [0, 1, 0], w: n }, circle(0, 0, 1.5, 12), [], 4.2, 4.66); }); // (a cross hole near each end)
   knurled(p, under ? 'blackSteel' : 'steel', up(0, 0), 26, 292, 302.5, 40);
   return p;
 }
@@ -124,14 +141,12 @@ function upperLink() { const p = over(collar(false)); p.join(over(adapter('black
 
 const strip = () => { const p = new Part(), t = STRIP.thick / 2, w = STRIP.wide / 2; box(p, 'fabric', [-t, STRIP.from, -w], [t, STRIP.to, w]); return p; };
 
-// The clear film the cover, the card and the exhibit show in the grips (LDPE-1's width), in rows so that a pass can stretch it: a pale face and its two edges.
+// The clear film the cover, the card and the exhibit show in the grips (LDPE-1's width), in rows so that a pass can stretch it: one pale face, no outline;
+// towards its two sides the same film is a little deeper in tone over the last millimetre and a half, as a cut edge gathers light.
 const film = () => {
-  const p = new Part(), half = FILM.width / 2, P = [], F = [];
-  for (let i = 0; i <= COVER_ROWS; i++) for (const s of [1, -1]) P.push([0, JAW.low + GAUGE * i / COVER_ROWS, s * half]);
-  for (let i = 0; i < COVER_ROWS; i++) { const a = 2 * i; F.push([a, a + 1, a + 2], [a + 1, a + 3, a + 2]); }
-  p.push('film', P, P.map(() => [1, 0, 0]), F);
-  for (const s of [1, -1]) { const Q = [], N = [], T = []; for (let i = 0; i <= COVER_ROWS; i++) for (const [x, z] of [[0.7, -0.9], [0.7, 0.9], [-0.7, 0]]) { Q.push([x, JAW.low + GAUGE * i / COVER_ROWS, s * (half - 0.9) + z]); const l = Math.hypot(x, z); N.push([x / l, 0, z / l]); }
-    for (let i = 0; i < COVER_ROWS; i++) for (let k = 0; k < 3; k++) { const a = 3 * i + k, b = 3 * i + (k + 1) % 3; T.push([a, a + 3, b], [b, a + 3, b + 3]); } p.push('filmEdge', Q, N, T); }
+  const p = new Part(), half = FILM.width / 2, side = 1.5;
+  const band = (slot, z0, z1) => { const P = [], F = []; for (let i = 0; i <= COVER_ROWS; i++) for (const z of [z1, z0]) P.push([0, JAW.low + GAUGE * i / COVER_ROWS, z]); for (let i = 0; i < COVER_ROWS; i++) { const a = 2 * i; F.push([a, a + 1, a + 2], [a + 1, a + 3, a + 2]); } p.push(slot, P, P.map(() => [1, 0, 0]), F); };
+  band('film', -half + side, half - side); band('filmEdge', half - side, half); band('filmEdge', -half, -half + side);
   return p;
 };
 const COVER_ROWS = 40;
@@ -162,26 +177,40 @@ export function machine() {
 }
 
 // ---- what comes to the machine later (kits, each about its own origin) ----
-// The cutter, "a large rolling paper trimmer": origin on its table's face, the cut along X at Z 0; only as long as the picture needs.
+// The cutter, "a large rolling paper trimmer", drawn after the picture the owner sent of its kind: a long low blue table with a fine printed grid and a white
+// stop at each end, slim grey end castings that rise at the cut and carry two bright rails, a small faceted head. Origin on the table's face, the cut along X
+// at Z 0. The back stop and the red cap are on that picture too; no name or lettering.
+export const TRIMMER = Object.freeze({ half: 236, end: 20 });
 export function trimmer() {
-  const table = new Part(), head = new Part(), blade = new Part(), press = new Part(), L = 156;
-  table.plate({ top: 'blue', side: 'edge' }, UP, rect(-226, -L, 46, L), [], -14, 0, { breakTop: 0.8 });
-  const line = (z0, x0, z1, x1) => table.plate('print', UP, rect(z0, x0, z1, x1), [], 0.02, 0.06);
-  for (let x = -100; x <= 100; x += 50) line(-216, x - 0.35, -38, x + 0.35);
-  for (let z = -210; z <= -60; z += 50) line(z - 0.35, -L + 6, z + 0.35, L - 6);
-  for (let x = -140; x <= 140; x += 10) line(-37, x - 0.25, x % 50 === 0 ? -29 : -33, x + 0.25);
-  table.plate('steel', UP, rect(0.3, -L, 5, L), [], -13, 0.12);
-  both((s) => { table.plate('edge', SIDE, [[-14, -226], [-14, 50], [4, 50], [50, 26], [56, 16], [56, -20], [48, -28], [4, -52], [4, -226]], [], s < 0 ? -L - 16 : L, s < 0 ? -L : L + 16, { breakTop: 1.5, breakBottom: 1.5, crease: 30 }); });
-  for (const z of [-14, 14]) table.bar('steel', [[-L, 42, z], [L, 42, z]], 5.5, { sides: 22, ends: false });
-  const shell = [[19, -21], [19, -4], [23, -3], [23, 3], [19, 4], [19, 21], [54, 24], [63, 14], [66, 0], [63, -14], [54, -24]];
-  head.plate('head', SIDE, shell.filter(([y, z]) => !(y === 23)), [], -27, 27, { breakTop: 4, breakBottom: 4, crease: 30 });
-  head.plate('red', { ...UP, o: [0, 0, 0] }, rounded(-7, -13, 7, 13, 5), [], 64, 68.5, { breakTop: 1.2 });
+  const table = new Part(), head = new Part(), blade = new Part(), press = new Part(), L = TRIMMER.half, E = TRIMMER.end;
+  table.plate({ top: 'blue', side: 'blueSide' }, UP, rect(-226, -L, 44, L), [], -7, 0, { breakTop: 0.6 });
+  const line = (slot, z0, x0, z1, x1, h = 0.05) => table.plate(slot, UP, rect(z0, x0, z1, x1), [], 0.02, h);
+  for (let x = -190; x <= 190; x += 10) line('grid', -214, x - 0.16, -40, x + 0.16, 0.04);
+  for (let z = -210; z <= -50; z += 10) line('grid', z - 0.16, -198, z + 0.16, 198, 0.035);
+  for (const z of [-214, -132, -40]) { line('print', z - 0.3, -198, z + 0.3, 198); for (let x = -195; x <= 195; x += 5) line('print', z, x - 0.22, z + (x % 50 === 0 ? 7 : x % 10 === 0 ? 5 : 3), x + 0.22); }
+  table.plate('steel', UP, rect(0.3, -L, 5, L), [], -6.5, 0.12);
+  both((s) => {
+    table.plate('edge', UP, rounded(-218, s * 211 - 5.5, -46, s * 211 + 5.5, 1.5), [], 0.05, 3.4, { breakTop: 0.8 });
+    // the end: a thin arm along the table, up at the cut to the rails' ends
+    const arm = [[-9, -230], [-9, 46], [2, 52], [24, 40], [47, 27], [54, 20], [56, 11], [56, -11], [52, -20], [40, -27], [24, -33], [9, -46], [4, -60], [4, -230]];
+    table.plate('edge', SIDE, arm, [], s < 0 ? -L - E : L, s < 0 ? -L : L + E, { breakTop: 2, breakBottom: 2, crease: 34 });
+  });
+  // the back stop on the left-hand bar, with its red clamp
+  table.plate('edge', UP, rounded(-170, -219, -156, -130, 2), [], 3.6, 8.6, { breakTop: 1.2 }); table.plate('red', UP, rounded(-168.5, -217, -157.5, -204, 2), [], 8.6, 13, { breakTop: 1.4 });
+  table.turned('red', { o: [-L - E, 40, 0], u: [0, 0, 1], v: [0, 1, 0], w: [-1, 0, 0] }, [[0, -0.5], [9.5, -0.5], [9.5, 1.2], [8.6, 2], [0, 2.2]], { sides: 30 });
+  for (const z of [-RAIL.z, RAIL.z]) table.bar('rail', [[-L, RAIL.y, z], [L, RAIL.y, z]], RAIL.r, { sides: 30, ends: false });
+  // the head: faceted, its corners cut away
+  const shell = [[19, -19], [19, 19], [30, 26], [48, 26], [61, 14], [61, -14], [48, -26], [30, -26]];
+  head.plate('head', SIDE, shell, [], -23, 23, { breakTop: 7, breakBottom: 7, crease: 12 });
+  head.plate('head', UP, rounded(-9, -12, 9, 12, 4), [], 60, 65, { breakTop: 2.2, crease: 40 });
+  both((s) => head.plate('blackSteel', SIDE, circle(RAIL.y, 0, 5, 24), [], s < 0 ? -23.15 : 22.9, s < 0 ? -22.9 : 23.15));
   blade.turned('jaw', FRONT, [[0, -0.6], [21, -0.6], [22.4, 0], [21, 0.6], [0, 0.6]], { sides: 48, crease: 10 });
   for (let k = 0; k < 3; k++) { const t = k / 3 * TAU; blade.plate('shade', FRONT, circle(15 * Math.cos(t), 15 * Math.sin(t), 1.6, 10), [], -0.75, 0.75); }
-  press.plate('clear', UP, rounded(-27, -L + 4, -3, L - 4, 2), [], 0.75, 3.2, { breakTop: 0.4 });
-  press.plate('print', UP, rect(-3.6, -L + 4, -3, L - 4), [], 0.75, 3.25);
+  press.plate('clear', UP, rounded(-30, -L + 4, -3, L - 4, 2), [], 0.75, 2.6, { breakTop: 0.4 });
+  press.plate('print', UP, rect(-3.6, -L + 4, -3, L - 4), [], 0.75, 2.65);
   return { table, head, blade, press };
 }
+const RAIL = { y: 41, z: 13, r: 7.2 };
 // The digital caliper: origin at its fixed jaw's measuring face; Y along the beam, the display towards X, the jaws reach to -Z.
 export function caliper() {
   const beam = new Part(), slide = new Part(), side = { o: [0, 0, 0], u: [0, 1, 0], v: [0, 0, 1], w: [1, 0, 0] };
@@ -195,22 +224,29 @@ export function caliper() {
   rod(slide, 'case', { o: [0, 79, 60], u: [0, 1, 0], v: [0, 0, 1], w: [1, 0, 0] }, 4, 3.7, 12, 0.6, 18);
   return { beam, slide };
 }
-// The lower bending fixture with its two rollers, where it stands, and the nose about its own tip.
+// The lower bending fixture where it stands, and the nose about its own tip, after the lab's photograph of a broken rod: a ground bar with a small groove at
+// the middle, two bolted-on blocks with rounded cheeks, a pin's end in each cheek and a locating groove at each foot, the rollers between the cheeks; the
+// nose a blade under a turned flange. The paper label on the real bar is left out.
 export function bending() {
-  const fixture = new Part(), nose = new Part(), high = FIXTURE.bar[1], half = SPAN / 2, y = FIXTURE.pin;
-  rod(fixture, 'steel', up(0, 0), 15, 291.6, 300.5, 0.5, 28);
-  fixture.plate('ground', FRONT, rect(-69, 300, 69, high), [], -19, 19, { breakTop: 0.8, breakBottom: 0.8 });
+  const fixture = new Part(), nose = new Part(), high = FIXTURE.bar[1], half = SPAN / 2, y = FIXTURE.pin, CAP = 6.4, CHEEK = 11, DEEP = 19, FOOT = 67;
+  const half0 = (x, h, r, from, to, n = 12) => Array.from({ length: n + 1 }, (unused, i) => { const t = (from + (to - from) * i / n) / 180 * Math.PI; return [x + r * Math.cos(t), h + r * Math.sin(t)]; });
+  rod(fixture, 'steel', up(0, 0), 15, 291.6, 300.5, 0.5, 32);
+  fixture.plate('ground', FRONT, [[-69, 300], [69, 300], [69, high], ...half0(0, high, 3, 0, -180), [-69, high]], [], -DEEP, DEEP, { breakTop: 0.8, breakBottom: 0.8, crease: 30 });
   both((s) => {
-    const cap = Array.from({ length: 9 }, (unused, i) => { const t = Math.PI * (0.22 + 0.78 * i / 8); return [half + 4 * Math.cos(t), y + 4 * Math.sin(t)]; });
-    fixture.plate('ground', FRONT, [[half - 4, high], [69, high], [69, high + 4], ...cap].map(([x, h]) => [s * x, h]), [], -19, 19, { breakTop: 0.5, breakBottom: 0.5 });
-    rod(fixture, 'jaw', toFront(s * half, y), FIXTURE.roller, -21, 21, 0.5, 30);
+    const inner = half - CAP, foot = [FOOT, high + 1.6], d = [foot[0] - half, foot[1] - y], l = Math.hypot(...d), turn = Math.atan2(d[1], d[0]) + Math.acos(CAP / l), cap = half0(half, y, CAP, turn * 180 / Math.PI, 180, 16), lean = (h) => foot[0] + (cap[0][0] - foot[0]) * (h - foot[1]) / (cap[0][1] - foot[1]);
+    const notch = half0(inner, 327.5, 3.4, 90, -90), cheek = [[FOOT, high + 0.12], foot, ...cap, ...notch, [inner, high + 0.12]].map(([x, h]) => [s * x, h]);
+    for (const [a, b] of [[CHEEK, DEEP - 0.25], [-DEEP + 0.25, -CHEEK]]) fixture.plate('block', FRONT, cheek, [], a, b, { breakTop: 0.45, breakBottom: 0.45, crease: 24 });
+    fixture.plate('block', FRONT, [[FOOT - 0.25, high + 0.12], [foot[0] - 0.25, foot[1] - 0.1], [lean(339.5) - 0.25, 339.5], [inner, 339.5], ...notch, [inner, high + 0.12]].map(([x, h]) => [s * x, h]), [], -CHEEK - 0.4, CHEEK + 0.4, { crease: 24 });
+    rod(fixture, 'jaw', toFront(s * half, y), FIXTURE.roller, -CHEEK + 0.2, CHEEK - 0.2, 0.4, 36);
+    for (const front of [1, -1]) { const F = front > 0 ? { ...FRONT, o: [s * half, y, 0] } : { o: [s * half, y, 0], u: [-1, 0, 0], v: [0, 1, 0], w: [0, 0, -1] }; fixture.plate('shade', F, circle(0, 0, 3.35, 28), [], DEEP - 0.4, DEEP - 0.2); fixture.turned('jaw', F, [[0, DEEP - 0.4], [3, DEEP - 0.4], [3, DEEP - 0.15], [2.7, DEEP], [0, DEEP]], { sides: 28 }); }
+    fixture.plate('blackSteel', UP, rect(-DEEP + 1.2, s * (s > 0 ? 3.4 : inner - 0.2), DEEP - 1.2, s * (s > 0 ? inner - 0.2 : 3.4)), [], high, high + 0.25);
   });
-  const tip = Array.from({ length: 13 }, (unused, i) => { const t = -Math.PI + Math.PI * i / 12; return [NOSE.tip * Math.cos(t), NOSE.tip + NOSE.tip * Math.sin(t)]; });
-  nose.plate('ground', FRONT, [...tip, [5, 12], [8, 19.5], [-8, 19.5], [-5, 12]], [], -15, 15, { breakTop: 0.5, breakBottom: 0.5, crease: 24 });
-  nose.turned('ground', up(0, 0), [[0, 19], [19, 19], [20, 20], [20, 26.6], [19.3, 27.2], [20, 27.8], [20, 34], [19, 35], [0, 35]], { sides: 44 });
-  const thread = [[0, 34]]; for (let h = 35; h < 47; h += 2) thread.push([7.2, h], [8.2, h + 1]); thread.push([7.2, 47], [0, 47]); nose.turned('blackSteel', up(0, 0), thread, { sides: 24, crease: 5 });
-  knurled(nose, 'steel', up(0, 0), 12, 47, 60, 26);
-  nose.turned('steel', up(0, 0), [[0, 60], [9, 60], [9, NOSE.long], [0, NOSE.long]], { sides: 28 });
+  const tip = half0(0, NOSE.tip, NOSE.tip, -180, 0, 16), flare = half0(NOSE.tip + 4.6, 14.6, 4.6, 180, 90, 8);
+  nose.plate('nose', FRONT, [...tip, ...flare, ...[...flare].reverse().map(([x, h]) => [-x, h])], [], -15, 15, { breakTop: 0.6, breakBottom: 0.6, crease: 24 });
+  nose.turned('ground', up(0, 0), [[0, 19], [19, 19], [20, 20], [20, 26.6], [19.3, 27.2], [20, 27.8], [20, 34], [19, 35], [0, 35]], { sides: 56 });
+  const thread = [[0, 34], [6.8, 34], [6.8, 38]]; for (let h = 38; h < 46.8; h += 1.1) thread.push([7.3, h], [8, h + 0.55]); thread.push([7.3, 47], [0, 47]); nose.turned('blackSteel', up(0, 0), thread, { sides: 28, crease: 5 });
+  diamond(nose, 'steel', up(0, 0), 12, 47, 60);
+  nose.turned('steel', up(0, 0), [[0, 60], [9, 60], [9, NOSE.long], [0, NOSE.long]], { sides: 32 });
   rod(nose, 'steel', toFront(0, 74), 2, 8, 14, 0.5, 12); nose.bar('spring', [[1, 74, 13], [8, 68, 13.5], [12, 64, 11], [15, 62, 8]], 0.7, { sides: 6 });
   return { fixture: new Part().join(fixture, ([x, h, z]) => [x, h - FIXTURE.origin, z]), nose };
 }

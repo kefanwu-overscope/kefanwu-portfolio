@@ -1,7 +1,7 @@
 // The body: one closed skin with its pockets, slot, drilled ways and string holes. Each piece is { position, normal, uv, index }; uv.x is 1 on
 // what the masks kept bare (pockets and holes), 0 where the coats lie. Normals are exact (flat faces, the edge's own round).
 import { ShapeUtils, Vector2 } from '../../vendor/three/0.185.0/build/three.module.js';
-import { BACK, BORES, BRIDGE_SCREWS, EDGE, NECK_SCREWS, POCKETS, POCKET_END, POCKET_FLOOR, ROUND, STRING_HOLES, TONGUE, TOP } from '../../telecaster-frame-20261229.js';
+import { BACK, BORES, BRIDGE_SCREWS, EDGE, NECK_SCREWS, POCKETS, POCKET_END, POCKET_FLOOR, ROUND, STRING_HOLES, TONGUE, TOP, pocketHalf as half } from '../../telecaster-frame-20261229.js';
 import { circle } from '../scanner-20261223/mesh.mjs';
 
 const area = (loop) => loop.reduce((s, p, i) => { const q = loop[(i + 1) % loop.length]; return s + (p[0] * q[1] - q[0] * p[1]) / 2; }, 0);
@@ -83,15 +83,17 @@ export function body({ round = ROUND, steps = 5 } = {}) {
   skin.flat(ring.at(-1).map(([p]) => p.slice(0, 2)), holes, BACK, -1);
   // the front, round its pockets
   const top = rows(1, line, r, normals, inside).at(-1).map(([p]) => p.slice(0, 2));
-  const front = [...top, [line[n - 1][0], -28], [POCKET_END, -28], [POCKET_END, 28]], loops = Object.values(POCKETS).map((p) => p.loop), small = [...STRING_HOLES.map(([x, y]) => circle(x, y, 1.7, 14)), ...BRIDGE_SCREWS.map(([x, y]) => circle(x, y, 1.3, 10))];
+  const front = [...top, [line[n - 1][0], -half(line[n - 1][0])], [POCKET_END, -half(POCKET_END)], [POCKET_END, half(POCKET_END)]], loops = Object.values(POCKETS).map((p) => p.loop), small = [...STRING_HOLES.map(([x, y]) => circle(x, y, 1.7, 14)), ...BRIDGE_SCREWS.map(([x, y]) => circle(x, y, 1.3, 10))];
   skin.flat(wound(front, 1), [...loops, ...small], TOP, 1);
   // the neck pocket: its walls look into it, its floor runs out on the tongue
-  const walls = [[line[0][0], 28], [POCKET_END, 28], [POCKET_END, -28], [line[n - 1][0], -28], line[n - 1]];
+  const walls = [[line[0][0], half(line[0][0])], [POCKET_END, half(POCKET_END)], [POCKET_END, -half(POCKET_END)], [line[n - 1][0], -half(line[n - 1][0])], line[n - 1]];
   // (the low side's wall ends in the edge's own round)
-  const bend = rows(1, line, r, normals, inside).map((row) => row[0][0]).map(([x, , z]) => [x, z]), side = triangulate([[POCKET_END, POCKET_FLOOR], [line[0][0], POCKET_FLOOR], ...bend, [POCKET_END, TOP]], []), foot = side.points.map(([x, z]) => skin.point([x, 28, z], [0, -1, 0], 1));
+  const bend = rows(1, line, r, normals, inside).map((row) => row[0][0]).map(([x, , z]) => [x, z]), side = triangulate([[POCKET_END, POCKET_FLOOR], [line[0][0], POCKET_FLOOR], ...bend, [POCKET_END, TOP]], []), foot = side.points.map(([x, z]) => skin.point([x, half(x), z], [0, -1, 0], 1));
   for (const t of side.triangles) skin.face(t.map((k) => foot[k]));
   for (let i = 2; i < walls.length; i++) { const [a, b] = [walls[i - 1], walls[i]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), N = [-(b[1] - a[1]) / d, (b[0] - a[0]) / d, 0]; skin.wall([a, b], POCKET_FLOOR, TOP, { bare: 1, normals: [N, N] }); }
-  skin.flat(wound([...tongue, [POCKET_END + 0, 28], [POCKET_END, -28]].filter((p, i, all) => i === 0 || Math.hypot(p[0] - all[i - 1][0], p[1] - all[i - 1][1]) > 1e-6), 1), NECK_SCREWS.map(([x, y]) => circle(x, y, 2.4, 14)), POCKET_FLOOR, 1, 1);
+  const corner = [line[n - 1][0], -half(line[n - 1][0])]; // (beside the neck the floor runs out to the edge: a small corner of it is seen, and has the coats)
+  skin.flat(wound([...TONGUE, line[0], [POCKET_END, half(POCKET_END)], [POCKET_END, -half(POCKET_END)], corner], 1), NECK_SCREWS.map(([x, y]) => circle(x, y, 2.4, 14)), POCKET_FLOOR, 1, 1);
+  skin.flat(wound([line[n - 1], TONGUE[0], corner], 1), [], POCKET_FLOOR, 1);
   // pockets
   const drilled = Object.fromEntries(Object.keys(POCKETS).map((k) => [k, []]));
   for (const bore of Object.values(BORES)) {

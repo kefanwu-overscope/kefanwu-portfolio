@@ -102,8 +102,8 @@ test('A point on the timeline as drawn: with every segment as long as its beat i
     near(trackTimeAt(steering, design, edges, left + 1e-9), beat.start, 1e-6, `${beat.id}: its left edge is its start`);
     near(trackTimeAt(steering, design, edges, left + 0.25 * (right - left)), beat.start + 0.25 * beat.duration, 1e-9, `${beat.id}: a quarter along is a quarter in`);
   });
-  // The widening's bounds (fitSections): a 6 px gap after a name; at most 1.4 times a section's share.
-  assert.equal(LABEL_GAP, 6); assert.equal(LABEL_STRETCH, 1.4);
+  // The widening's bounds (fitSections): a 6 px gap after a name; at most 1.75 times a section's share (1.4 until the names grew to 13 px, 2027-01-18).
+  assert.equal(LABEL_GAP, 6); assert.equal(LABEL_STRETCH, 1.75);
 });
 
 test('The markup: the segments are buttons in a group (no slider role), each named by its full step; the phone gets prev, next and a list', async () => {

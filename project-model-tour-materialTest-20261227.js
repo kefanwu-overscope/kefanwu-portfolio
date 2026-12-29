@@ -22,7 +22,7 @@ const shot = (az, el, at, w, h, phone = null, more = {}) => ({ ...view(az, el), 
 // ---- the package's parts ----
 const GRIPS = ['lower_collar', 'lower_grip', 'lower_jaws', 'upper_link', 'upper_grip', 'upper_jaws'], REST = ['base', 'column', 'crosshead', 'bed', 'lower_adapter', 'load_cell'];
 // every node of the package: a part's further materials are nodes of their own, \"part: material\"
-const NODES = Object.freeze(['base', 'base: rubber', 'base: panel', 'base: yellow', 'base: red', 'base: green', 'column', 'column: bellows', 'column: aluminum', 'column: shade', 'column: yellow', 'column: rubber', 'bed', 'bed: steel', 'bed: shade', 'lower_adapter', 'lower_adapter: shade', 'lower_collar', 'lower_collar: blackSteel', 'lower_grip', 'lower_grip: nickelSide', 'lower_grip: steel', 'lower_grip: plate', 'lower_jaws', 'lower_jaws: steel', 'lower_jaws: spring', 'lower_jaws: shade', 'crosshead', 'crosshead: cable', 'crosshead: steel', 'load_cell', 'load_cell: black', 'upper_link', 'upper_link: steel', 'upper_link: blackSteel', 'upper_link: shade', 'upper_grip', 'upper_grip: nickelSide', 'upper_grip: steel', 'upper_grip: plate', 'upper_jaws', 'upper_jaws: steel', 'upper_jaws: spring', 'upper_jaws: shade', 'strip']);
+const NODES = Object.freeze(['base', 'base: rubber', 'base: panel', 'base: yellow', 'base: red', 'base: green', 'column', 'column: bellows', 'column: aluminum', 'column: shade', 'column: yellow', 'column: rubber', 'bed', 'bed: steel', 'bed: shade', 'lower_adapter', 'lower_adapter: shade', 'lower_collar', 'lower_collar: blackSteel', 'lower_collar: shade', 'lower_grip', 'lower_grip: nickelSide', 'lower_grip: steel', 'lower_grip: plate', 'lower_grip: blackSteel', 'lower_grip: shade', 'lower_jaws', 'lower_jaws: steel', 'lower_jaws: spring', 'lower_jaws: shade', 'crosshead', 'crosshead: cable', 'crosshead: steel', 'load_cell', 'load_cell: black', 'upper_link', 'upper_link: steel', 'upper_link: blackSteel', 'upper_link: shade', 'upper_grip', 'upper_grip: nickelSide', 'upper_grip: steel', 'upper_grip: plate', 'upper_grip: blackSteel', 'upper_grip: shade', 'upper_jaws', 'upper_jaws: steel', 'upper_jaws: spring', 'upper_jaws: shade', 'strip']);
 const nodes = (...parts) => NODES.filter((name) => parts.includes(name.split(':')[0]));
 const MACHINE = nodes(...GRIPS, ...REST), HELD = nodes(...GRIPS), GONE = [-0.2, -0.1], BEHIND = nodes('column', 'crosshead', 'base'), UNDER = nodes('bed', 'lower_adapter', 'lower_collar'), CELL = nodes('load_cell'); // (behind a chart the frame goes white: grips and specimen stand alone beside their curve)
 const alone = (...also) => ({ parts: [...new Set([...BEHIND, ...UNDER, ...also])], out: GONE });
@@ -45,7 +45,7 @@ const at = (t, a, b) => [[0, a], [t, a], [t + 0.01, b, 'steady']];
 
 // ---- the pictures ----
 const BENCH = shot(0, 62, [0, TABLE, -62], 300, 252, { at: [0, TABLE, -62], w: 214, h: 252 }, { lens: 7 });
-const CUTTING = shot(-22, 38, [-6, TABLE + 14, -14], 400, 236, { az: -30, el: 40, at: [0, TABLE + 14, 0], w: 300, h: 250 });
+const CUTTING = shot(-22, 36, [-4, TABLE + 10, -30], 566, 270, { az: -34, el: 38, at: [-12, TABLE + 10, -24], w: 526, h: 300 });
 const GAUGED = shot(58, 9, [6, 512, 22], 300, 292, { w: 236, h: 290 });
 const PULL = shot(56, 8, [0, 492, 0], 210, 232, { at: [0, 460, 0], w: 214, h: 262 }), PULLED = shot(50, 8, [0, 494, 0], 206, 226, { at: [0, 463, 0], w: 210, h: 262 });
 const FILM_NEAR = shot(62, 6, [0, 496, 0], 210, 236, { at: [0, 460, 0], w: 224, h: 262 }), FILM_FAR = shot(56, 6, [0, 586, 0], 330, 420, { at: [0, 552, 0], w: 420, h: 446 });
@@ -185,7 +185,7 @@ const INPUTS = {
   camera: { ...VINE, path: [{ t: 1.2, ...VINE }, { t: 5.1, ...VINE, ...view(-20, 17) }] },
   returnHome: [5.0, 7.3],
   pose: [], lines: [], clear: [{ parts: nodes(...GRIPS, 'base', 'column', 'crosshead', 'bed', 'lower_adapter').concat(FILMS), out: GONE, in: [5.5, 6.25] }, { parts: CELL, out: [0.05, 0.6], in: [5.5, 6.25] }],
-  channels: run(7.6, { cover: at(0.7, 0, 1), named: set(0), tools: from(0.05, 1, 0.6, 0), there: [[0, 1], [0.05, 1], [0.6, 0], [0.66, 0], [0.67, 1, 'steady']], rod: at(0.62, 1, 0), lift: at(0.64, now.lift, 0), body: [[0, 0], [0.25, 0], [1.6, 1, 'steady'], [4.75, 1], [5.75, 2, 'steady'], [5.8, 2], [5.81, 0, 'steady']], tested: set(0), free: set(0), angle: set(0), swing: set(0), rest: set(0), head: at(6.6, now.head, RESTING.head) }), // (the cutter's head, off the stage, goes home once the machine is whole again: a change of pose is what has the shadows drawn anew)
+  channels: run(7.6, { cover: at(0.7, 0, 1), named: set(0), tools: from(0.05, 1, 0.6, 0), there: [[0, 1], [0.05, 1], [0.6, 0], [0.66, 0], [0.67, 1, 'steady']], rod: at(0.62, 1, 0), lift: at(0.64, now.lift, 0), body: [[0, 0], [0.25, 0], [1.6, 1, 'steady'], [4.75, 1], [5.75, 2, 'steady'], [5.8, 2], [5.800001, 0]], tested: set(0), free: set(0), angle: set(0), swing: set(0), rest: set(0), head: at(6.6, now.head, RESTING.head) }), // (the cutter's head, off the stage, goes home once the machine is whole again: a change of pose is what has the shadows drawn anew)
 };
 
 const TENSION = [RESULT, DIRECTIONS, CUTTER, GAUGE, MD, THREE, ANGLE, FILM], BENDING = [SETUP, STIFFNESS, FAILURE, INPUTS];

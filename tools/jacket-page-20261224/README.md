@@ -9,7 +9,7 @@ Everything the seventeenth project's page and card need beside the model: the mo
 | `charts.mjs` | draws the two charts as vectors, each in four sizes that the page's width chooses between, so that no word is under 11 px; `--check` compares |
 | `thermometer.mjs` | renders the figure "How the temperature was read", in Chrome |
 | `crop.py` | cuts the gallery's first picture out of the cover's render |
-| `provenance.mjs` | writes `assets/jacket-20261224/provenance.json`; `--check` compares |
+| `provenance.mjs` | writes `provenance.json` of `assets/jacket-20270116/` and `assets/jacket-20270118/`; `--check` compares |
 | `frames.mjs` | draws the card's 150 frames, the story's 121 frames and the places of the named parts, in Chrome |
 | `pack.py` | turns those into frames, chunks, manifests, the cover list and the callouts' anchors |
 
@@ -47,7 +47,7 @@ the runs side by side, not on a power axis: in the last two the model was given 
 
 ## Schematic, in the pictures of this folder
 
-- **The thermometer:** a plain pistol shape of no make, with a blank display and no hand. Its distance from the outlet is for the
+- **The thermometer:** a plain pistol shape of no make, with a blank display and no hand, in the tour's yellow and black. Its distance from the outlet is for the
   picture only.
 - **The clear outlet** in that figure. The real one is printed and opaque.
 - **The sight line and the ring:** they follow the outlet's axis to the ends of the fins in the model. A real infrared

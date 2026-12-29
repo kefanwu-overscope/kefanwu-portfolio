@@ -1,0 +1,29 @@
+{
+ "date": "2027-01-18",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project pages (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage cards (tools/home-models-20261224/): transparent layers registered on each project's own cover.",
+ "projects": {
+  "materialTest": {
+   "dir": "assets/detail-drawing-home-20270118/materialTest.82fddb85f4/",
+   "steps": 5,
+   "model": "assets/studio-motion/material-test-20270118/manifest.e15b825e71b24c2e.json",
+   "cover": "assets/editorial/home-models-20270118/materialTest-wide-1800.webp",
+   "why": "From the bench up: housing and column, bed and lower grip, the film, upper grip, the crosshead with its load cell.",
+   "bytes": {
+    "900": 16064,
+    "1800": 22696
+   },
+   "files": {
+    "0-1800.webp": "f699ffa0fe202bff8c8aa5ece149860d17b7a253f4bfa69a107e4aa3b4f028f9",
+    "0-900.webp": "86e132e9a4afbd059ea0acbbef30b5d269b7f27307076627c1a3690f98048cd8",
+    "1-1800.webp": "16221a59d0ed2071b6c8f966463c2ab04c0195413673c9f703405607e8ad97b7",
+    "1-900.webp": "3a435958a19c923eb15b3a717837453abad9290fd26d2f88677b3686fa3a7340",
+    "2-1800.webp": "e775979346f668ac1378c25994d130353931d1590306fa2a3113e3cfb9ffd32a",
+    "2-900.webp": "98ac39d9c3d9b8b8a6bb2827b75ebf52830075df7abbbe0e910d906da48852ad",
+    "3-1800.webp": "cf5df8cd7f7cd8767cae30804bf797c2378f1d9ce9554953932d6c940490cf9d",
+    "3-900.webp": "8b6015ff736ceb8a4f89e9c0924aa82b0b16279a336f83161333e3cb59469ef1",
+    "4-1800.webp": "d0d723eaccb135b9e3d809ba2eafcf8ff9ad8742e423be8cea56596957d31050",
+    "4-900.webp": "4ebe70a8c2cdc071fd14d57c25875b63350361623fe31211acc14ca6815d36b8"
+   }
+  }
+ }
+}

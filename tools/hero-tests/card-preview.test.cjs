@@ -508,10 +508,30 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
         assert.deepEqual(errors, []);
         await ctx.close();
       }
-      const { ctx, page, errors } = await open(browser, base, PHONE);
+      for (const width of [PHONE.viewport.width, 540]) {
+      const { ctx, page, errors } = await open(browser, base, { ...PHONE, viewport: { ...PHONE.viewport, width } });
       await centre(page, "pool");
       const cdp = await ctx.newCDPSession(page);
       const s = await page.evaluate(() => { const r = document.querySelector('.project-card[data-project="pool"] .card-explode-controls input').getBoundingClientRect(); return { x: Math.round(r.left + 12), y: Math.round(r.top + r.height / 2), w: r.width }; });
+      if (width <= 480) {
+        // At rest the slider is hidden here and takes no touch (cards-fast-scroll.test.cjs: a tap there opens the project): a
+        // sideways drag over it does nothing, and a hold plays the card and ends on its cover, as anywhere on the picture.
+        const url = page.url();
+        await touch(cdp, "touchStart", s.x, s.y);
+        for (let i = 1; i <= 8; i += 1) { await sleep(16); await touch(cdp, "touchMove", s.x + i * 15, s.y); }
+        await touch(cdp, "touchEnd");
+        await sleep(300);
+        const rested = await card(page, "pool");
+        assert.deepEqual([rested.range, rested.active, page.url()], [0, false, url], "a drag over the hidden slider seeks and opens nothing");
+        await touch(cdp, "touchStart", s.x, s.y);
+        await page.waitForFunction(() => window.cardExplosions.inspect(document.querySelector('.project-card[data-project="pool"]')).playing, null, { timeout: 4000 });
+        await sleep(800);
+        await touch(cdp, "touchEnd");
+        await sleep(600);
+        const over = await card(page, "pool");
+        assert.deepEqual([over.range, over.active, over.shown, page.url()], [0, false, false, url], "a hold on the picture's foot ends on the cover");
+        await page.evaluate(() => document.querySelector('.project-card[data-project="pool"] .card-explode-controls input').focus());   // focus shows it
+      }
       await touch(cdp, "touchStart", s.x, s.y);   // a sideways drag on the slider: a seek
       for (let i = 1; i <= 8; i += 1) { await sleep(16); await touch(cdp, "touchMove", s.x + i * 15, s.y); }
       await touch(cdp, "touchEnd");
@@ -531,6 +551,7 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
       await cdp.detach();
       assert.deepEqual(errors, []);
       await ctx.close();
+      }
     });
 
     await sub(t, "phone, line art on: a hold on a card that is drawing lets it ink in full, then plays", async () => {

@@ -18,16 +18,19 @@ export const toSource = ([u, v, w]) => [CENTRE[0] + w * UNITS_PER_MM, CENTRE[1] 
 const grain = (low, high, scale_, mapping, bump, more = {}) => ({ procedural: { type: 'noise', coordinateSpace: 'object', scale: scale_, mappingScale: mapping, detail: 2, roughness: 0.55, lacunarity: 2.2, ramp: [{ position: 0.25, color: low }, { position: 0.75, color: high }], bumpStrength: bump, bumpDistance: 0.01, ...more } });
 // (the iron is a neutral grey, cut edge and all: the photographs are taken in warm light, and a warm iron turns beige on the white page.
 // tools/room-tests/brake-front-look.test.mjs keeps it so.)
-// (the ground faces: a mid grey, and not a mirror. Brighter or smoother, the softbox of a tour's stage turns half of a face as white as the
-// page. Change this colour, and the share dullFace() takes of it in project-model-tour-brake-rotor-20261223.js has to follow.)
-const IRON = { srgb: '#c6c7c8', metalness: 0.9, roughness: 0.385, ...grain('#c1c2c3', '#cbcccd', 760, [1, 1, 1], 0.0008), finish: { bare: { axis: [1, 0, 0], scale: 1.3, tone: 0.07, cut: 1 } } };
+// (the ground faces: a darker mid grey, and not a mirror, with a grinder's fine crossing lines (realism-20270118). Brighter or smoother, the
+// softbox of a tour's stage turns half of a face as white as the page. Change this colour, and the share dullFace() takes of it in
+// project-model-tour-brake-rotor-20261223.js and METAL in project-model-tour-brake-heat-20261223.js have to follow.)
+const X = [1, 0, 0], HALF = 2.3749 * 0.0146981627;
+const IRON = { srgb: '#a6a6a6', metalness: 0.9, roughness: 0.42, ...grain('#a1a1a1', '#ababab', 760, [1, 1, 1], 0.0008), finish: { bare: { axis: X, scale: 1.3, tone: 0.07, cut: 1 }, ground: { axis: X, unit: 0.0146981627, turn: 12, cross: 68, lines: 1.35, tilt: 1.3 } } };
+const CUT = { bare: { axis: X, scale: 1.3, tone: 0.03, cut: 1 }, streaks: { axis: X, unit: 0.0146981627, faces: [-HALF, HALF], tone: 1.7, lean: 1.4 } };
 export const SLOTS = Object.freeze([
   { name: 'Ground cast iron, outboard face', ...IRON },
   { name: 'Ground cast iron, inboard face', ...IRON },
   // (what the waterjet cut: sandy and quite matte, as light as the face or lighter, so it is the gloss that tells the two apart. Darker, it
   // draws a line round every hole; much lighter, the rim goes into the white page.)
-  { name: 'Waterjet-cut edge', srgb: '#6f7071', metalness: 0.1, roughness: 0.92, ...grain('#656667', '#797a7b', 470, [1, 1, 1], 0.05) },
-  { name: 'Cut hole wall', srgb: '#6c6d6e', metalness: 0.1, roughness: 0.92, ...grain('#626364', '#767778', 470, [1, 1, 1], 0.05) },
+  { name: 'Waterjet-cut edge', srgb: '#727272', metalness: 0.1, roughness: 0.92, ...grain('#686868', '#7c7c7c', 470, [1, 1, 1], 0.05), finish: CUT },
+  { name: 'Cut hole wall', srgb: '#6b6b6b', metalness: 0.1, roughness: 0.92, ...grain('#616161', '#757575', 470, [1, 1, 1], 0.05), finish: CUT },
   { name: 'Hub, black anodised aluminium', srgb: '#424345', metalness: 0.5, roughness: 0.42 },
   { name: 'Hub, machined aluminium', srgb: '#c9cbcd', metalness: 0.92, roughness: 0.34 },
   // (dark steel, a step lighter than the hub and glossier, so that a pin is seen as a piece of its own at the size of a phone too)

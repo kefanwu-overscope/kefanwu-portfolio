@@ -20,6 +20,9 @@ export const releases=[4.919767,8.484922,12.050067,15.648533,19.213678,22.778822
 export const coneBase=100, coneTop=27, nest=31;
 const level0 = baseZ+up-coneBase, raise = 138;
 const correction = z=>arm-Math.sqrt(arm**2-z*z);
+// How far the slide goes past its stroke to keep a rising cone over its stack. The two links reach 910 mm at most, so it levels
+// off at 44 mm (902 mm between their feet). Up to 24 mm it is exact: all the claw needs while it closes round any cone.
+const past = x=>x<24?x:24+20*Math.tanh((x-24)/20);
 export const wheelX=[171,-147], wheelY=165, gearX=87, pitch=19, forkTop=260, winch=[-62,100,138];
 export const at = (...p) => p.map(n=>n*U);
 export const plus = (p,q) => p.map((v,i)=>v+q[i]);
@@ -37,7 +40,7 @@ export function cycle(t,level=0) {
   const pull=step(t,.275,.44)*(1-step(t,.554,.678));
   // On a tall stack the arm rises before it arrives; on a low one it comes down over the cone.
   const early=level>level0, swing=dip*(early?step(t,.05,.115):step(t,.128,.165))*(1-step(t,.21,.275))+rise*(step(t,.21,.275)-step(t,.275,.44))+flip*pull;
-  const extra=correction(arm*sin(Math.min(swing,rise)))*step(t,.06,.13)*(1-step(t,.275,.34));
+  const extra=past(correction(arm*sin(Math.min(swing,rise))))*step(t,.06,.13)*(1-step(t,.275,.34));
   const roll=PI*step(t,.294,.427)*(1-step(t,.554,.678));
   const open=1-step(t,.17,.205)+.5*step(t,.47,.505)+.5*step(t,.6,.66);
   return {rail,swing,roll,open,lift,turn,extra};
@@ -86,7 +89,7 @@ export function transformOf(group,m,j=joints(m)) {
 }
 export const hide={position:[0,0,0],quaternion:[0,0,0,1],visible:false};
 const fixed={position:[0,0,0],quaternion:[0,0,0,1],visible:true};
-export const RESTING={phase:0,field:0,build:0,spin:0,reel:0,panels:0,sequence:0,stack:0,noPole:0,isolate:0,links:0,drive:0};
+export const RESTING={phase:0,field:0,build:0,spin:0,reel:0,panels:0,sequence:0,stack:0,noPole:0,isolate:0,links:0,drive:0,strip:0};
 export function sequence(t){
   const index=releases.filter(r=>t>=r+.194*3.56).length;
   if(index===0)return {index,phase:.531+.275*Math.max(0,Math.min(1,(t-3.53)/(releases[0]-3.53)))+Math.min(.194,Math.max(0,(t-releases[0])/3.56))};
@@ -157,7 +160,8 @@ export const RIG={
         g==='panels'?c.panels:0,
         g.startsWith('knee')?c.links:0,
         /^(claw|jaw)/.test(g)?0:c.isolate,
-        /^(wheel|belts|motors|frame)/.test(g)?0:c.drive
+        /^(wheel|belts|motors|frame)/.test(g)?0:c.drive,
+        g==='frame'?0:c.strip
       );
       if(fade>=1)return hide;
       if(fade)out.opacity=1-fade;
@@ -166,7 +170,7 @@ export const RIG={
         const u=ease(amount,step-(step<3.1?.78:.41),step);
         if(!u)return hide;
         // Lower the rigid U-shaped cover with its brackets and screws.
-        if(g==='panels'){out.opacity=1;out.position[2]+=U*105*(1-u);}
+        if(g==='panels'){out.opacity=ease(u,0,.3);out.position[2]+=U*105*(1-u);}
         else out.opacity=ease(u,0,.45);
         // The screws travel with each component. The claw approaches
         // along the intake axis. The guard drops onto the channel.

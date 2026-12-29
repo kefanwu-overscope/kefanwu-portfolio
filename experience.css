@@ -1811,3 +1811,12 @@ html[data-loader="drawing"]:not(.exp-no-webgl) .exp-loader:not([data-state="fail
   .exp-slowbar__text { flex: 1 0 100%; padding-top: 0.35rem; }
   .exp-slowbar__link { flex: 1; justify-content: center; }
 }
+
+/* layout-20261228: a phone-wide window with a mouse also showed the 2K/4K menu, which pushed the bar past the right edge.
+   There the menu goes, as on touch screens, so the bar keeps its margin; every control in the bar is a 44 px target. */
+@media (max-width: 720px) {
+  .exp-light-toggle, .exp-sound, .exp-classic-link, .exp-quality select { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 480px) {
+  .exp-quality { display: none; }
+}

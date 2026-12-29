@@ -132,38 +132,53 @@ const even = (ring, step) => { const out = []; ring.forEach((p, i) => { const q 
 
 // ---- a soft pad: foam under a cloth, an outline (with openings), flat below, its sides upright, its top full and creased ----
 // base: the height it lies at; under(u, v): how much higher its under side is where something stands there; high: its own height; wall: how high
-// its sides stand before the top rounds in; round: how far that rounding reaches; creases: how deep the cloth's folds are; corners: the places
-// [u, v] where the cloth is folded round a corner; lean(u, v): [du, dv], how far the pad leans there, a millimetre of its height; seed: which folds.
-export function pad(outline, openings, { base, under = () => 0, bumps = [], high, wall = high / 2, round = 6, creases = 1, corners = [], lean = null, seed = 0, step = 8 }) {
+// its sides stand before the top rounds in; round: how far that rounding reaches; crown: how much fuller the middle is than the rounding's end, reached
+// over `reach` mm; creases: how deep the cloth's folds are; corners: the places [u, v] where the cloth is folded round a corner; folds: the long soft
+// folds across it, [[u, v], [u, v], depth, width] each; press(u, v): how far something pushes it down there; lean(u, v): [du, dv], how far the pad leans
+// there, a millimetre of its height; seed: which folds.
+// (2027-01-18: thick, with a crown and puffed edges, as in the photographs. Before, it was a flat plate with a small rounding.)
+export function pad(outline, openings, { base, under = () => 0, bumps = [], high, wall = high / 2, round = 20, crown = 0, reach = 45, creases = 1, corners = [], folds = [], press = () => 0, lean = null, seed = 0, step = 8 }) {
   const ccw = (r) => (area(r) < 0 ? [...r].reverse() : r), border = [ccw(even(outline, 4)), ...openings.map((r) => ccw(even(r, 3.2)).reverse())], inside = (x, y) => within(border[0], x, y) && !border.slice(1).some((r) => within(r, x, y));
-  const points = border.flat(), rim = points.length, band = 26, shoulders = [...[0.06, 0.2, 0.42, 0.72, 1].map((k) => k * round), ...[4, 8.2, 12.8, 18].map((d) => round + d)];
+  const points = border.flat(), rim = points.length, shoulders = [0.02, 0.08, 0.18, 0.32, 0.5, 0.72, 1].map((k) => k * round), band = 14; for (let d = round + 6; d < 40; d += 6.5) shoulders.push(d);
   for (const d of shoulders) for (const ring of border) ring.forEach((p, i) => { const a = ring[(i + ring.length - 1) % ring.length], b = ring[(i + 1) % ring.length], t = unit([b[0] - a[0], b[1] - a[1]]), q = [p[0] - t[1] * d, p[1] + t[0] * d]; if (inside(...q) && far(border, ...q) > d * 0.97) points.push(q); });
   const xs = border[0].map((p) => p[0]), ys = border[0].map((p) => p[1]), low = [Math.min(...xs), Math.min(...ys)], top_ = [Math.max(...xs), Math.max(...ys)];
   const scatter = (all, gap, border_, keep) => { for (let y = low[1], row = 0; y < top_[1]; y += gap * 0.87, row++) for (let x = low[0] + (row % 2) * gap / 2; x < top_[0]; x += gap) if (inside(x, y) && far(border, x, y) > border_ && keep(x, y)) all.push([x + 0.1 * gap * (hash(x, y) - 0.5), y + 0.1 * gap * (hash(y, x) - 0.5)]); };
-  scatter(points, step, round + band - 4, () => true);
+  scatter(points, step, Math.max(shoulders.at(-1), round) + band / 3, () => true);
   // (a point too near a side of the border would take that side out of the net: none inside the circle over it; and at a round corner the rows run together)
   const sides = border.flatMap((ring) => ring.map((p, i) => { const q = ring[(i + 1) % ring.length]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2) / 4 * 1.0001]; })), clear = (all) => { for (let i = all.length - 1; i >= rim; i--) if (sides.some(([x, y, r]) => (all[i][0] - x) ** 2 + (all[i][1] - y) ** 2 < r)) all.splice(i, 1); const seen = new Set(); for (let i = 0; i < all.length; i++) { const [a, b] = all[i].map((x) => Math.floor(x / 0.5)); if (i >= rim && [0, 1, 2, 3, 4, 5, 6, 7, 8].some((k) => seen.has(`${a + k % 3 - 1},${b + Math.floor(k / 3) - 1}`) )) { all.splice(i--, 1); continue; } seen.add(`${a},${b}`); } return all; };
   clear(points);
-  const valley = (n, sharp) => (1 - Math.abs(2 * n - 1)) ** sharp, height = (u, v) => {
-    const [d, ring, along] = nearest(border, u, v), s = Math.min(1, d / round), shoulder = Math.sqrt(Math.max(0, 1 - (1 - s) ** 2)), x = u + 31 * seed, y = v - 17 * seed;
-    // slow swells; folds that run in from the sides, a few centimetres apart; and at a corner three or four that spread out from it
-    const swell = 1.6 * (noise(x * 0.014, y * 0.019) - 0.5) + 0.8 * (noise(x * 0.04 + 9, y * 0.05) - 0.5), pull = noise(along * 0.017 + 7 * ring, seed + 3.1), at = along + 5 * noise(x * 0.05, y * 0.05) + 0.25 * d;
-    let fold = -1.9 * pull * valley(noise(at * 0.045 + 40 * ring, 0.5 + seed + d * 0.012), 3) * Math.exp(-(((d - 2) / 15) ** 2));
-    for (const [cu, cv, on] of corners) { const r = Math.hypot(u - cu, v - cv); if (r > 62) continue; const a = Math.atan2(v - cv, u - cu) - on, k = a * 3.4 + 1.6 * (noise(r * 0.035, seed + cu * 0.01) - 0.5) + seed; fold -= 1.9 * valley(0.5 + 0.5 * Math.sin(k * 2), 3.5) * Math.exp(-r / 24) * Math.min(1, r / 9); }
-    return wall + (high - wall) * shoulder + creases * (shoulder * swell + (0.35 + 0.65 * shoulder) * fold);
+  // How far in a place is, without the mitre lines the plain distance has at corners: every piece of the border counts, the near ones most
+  // (beside a straight edge it is the distance itself).
+  const pieces = border.flatMap((ring) => ring.map((p, i) => { const q = ring[(i + 1) % ring.length]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, Math.hypot(q[0] - p[0], q[1] - p[1])]; }));
+  const soften = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const inward = (u, v, d) => { if (d < 3) return d; let sum = 0; for (const [x, y, l] of pieces) sum += l / ((u - x) ** 2 + (v - y) ** 2) ** 2; const own = (sum * 2 / Math.PI) ** (-1 / 3); return d + (Math.min(own, d) - d) * soften(3, 8, d); };
+  // the folds that run in from the sides: where along the border, how deep, wide and long, and which way each leans
+  const runs = border.map((ring, k) => { const long = ring.reduce((sum, p, i) => sum + Math.hypot(ring[(i + 1) % ring.length][0] - p[0], ring[(i + 1) % ring.length][1] - p[1]), 0), list = []; for (let at = 9, i = 0; at < long - 9; i++) { const h = (n) => hash(i * 1.7 + 31 * k + n, seed * 3.1 + n); list.push([at, 0.35 + 1.15 * h(1) ** 1.6, 5.5 + 5.5 * h(2), 13 + 30 * h(3), 0.9 * (h(4) - 0.5)]); at += 17 + 44 * h(5); } return { long, list }; });
+  // across a fold: a soft hollow with the cloth a little full on both its sides
+  const hollow = (x) => 0.42 * Math.exp(-(((Math.abs(x) - 1.75) / 0.85) ** 2)) - Math.exp(-x * x);
+  const height = (u, v) => {
+    const [d, ring, along] = nearest(border, u, v), own = inward(u, v, d), s = Math.min(1, own / round), shoulder = (1 - (1 - s) ** 2.3) ** 0.55, full = 1 - Math.exp(-Math.max(0, own - 0.45 * round) / reach), x = u + 31 * seed, y = v - 17 * seed;
+    const swell = 1.3 * (noise(x * 0.0125, y * 0.0155) - 0.5) + 0.7 * (noise(x * 0.027 + 9, y * 0.03) - 0.5);
+    let fold = 0;
+    if (d < 75) { const { long, list } = runs[ring], calm = soften(0.55, 0.9, own / Math.max(d, 0.1)); for (const [at, deep, wide, far_, way] of list) { let off = along - at - way * d - 2.5 * (noise(d * 0.09, at) - 0.5); off -= long * Math.round(off / long); const w = wide * (1 + 0.012 * d); if (Math.abs(off) < 4 * w) fold += calm * deep * hollow(off / w) * soften(-2, 7, d) * Math.exp(-((d / far_) ** 2)); } }
+    for (const [cu, cv, on] of corners) { const r = Math.hypot(u - cu, v - cv); if (r > 75) continue; const a = Math.atan2(v - cv, u - cu) - on; for (const [way, deep] of [[-0.42, 1.5], [0.1, 1], [0.5, 1.7]]) { const off = r * Math.sin(a - way - 0.12 * Math.sin(seed + 3 * way)); if (Math.cos(a - way) > 0) fold += deep * hollow(off / (4 + 0.13 * r)) * soften(4, 16, r) * Math.exp(-((r / 38) ** 2)); } }
+    for (const [[au, av], [bu, bv], deep, wide] of folds) { const lu = bu - au, lv = bv - av, l = Math.hypot(lu, lv), t = ((u - au) * lu + (v - av) * lv) / (l * l), off = ((u - au) * lv - (v - av) * lu) / l + 0.09 * l * Math.sin(2.6 * t + deep) + 7 * (noise(t * 3.1, seed + deep) - 0.5); if (t > 0 && t < 1) fold += deep * hollow(off / wide) * soften(0, 0.35, t) * soften(0, 0.45, 1 - t); }
+    return Math.max(wall * 0.6, wall + (high - wall) * shoulder + crown * full + creases * (shoulder * swell * soften(0, 1, s) + (0.3 + 0.7 * shoulder) * fold) - press(u, v) * shoulder);
   };
-  const position = [], normal = [], uv = [], index = [], tops = points.map(([u, v], i) => (i < rim ? wall + creases * 0.35 * (height(u, v) - wall) : Math.max(wall * 0.6, height(u, v))));
+  const position = [], normal = [], uv = [], index = [], tops = points.map(([u, v], i) => (i < rim ? wall : height(u, v)));
   const leant = (u, v, h) => { const [a, b] = lean ? lean(u, v) : [0, 0]; return [u + a * h, v + b * h, base + h]; };
   const outward = []; { let at = 0; for (const ring of border) { ring.forEach((p, i) => { const a = ring[(i + ring.length - 1) % ring.length], b = ring[(i + 1) % ring.length], t = unit([b[0] - a[0], b[1] - a[1]]); outward[at + i] = [t[1], -t[0], 0]; }); at += ring.length; } }
   const triangles = net(points, inside), P = points.map(([u, v], i) => leant(u, v, tops[i])), sum = points.map(() => [0, 0, 0]);
   for (const [a, b, c] of triangles) { const m = cross(minus(P[b], P[a]), minus(P[c], P[a])); for (const i of [a, b, c]) sum[i] = add(sum[i], m); }
-  P.forEach((p, i) => { position.push(...p); normal.push(...unit(i < rim ? add(unit(sum[i]), scale(outward[i], 1.6)) : sum[i])); uv.push(...points[i]); });
+  // (a point's normal is its height's own slope, not that of the triangles round it: light runs over the cloth without their pattern)
+  const slope = ([u, v]) => { const e = 1.2, by = (a, b) => (inside(u + a, v + b) ? height(u + a, v + b) : null), one = (p, q) => { const h = p !== null && q !== null ? 0 : height(u, v); return p === null && q === null ? 0 : p === null ? (h - q) / e : q === null ? (p - h) / e : (p - q) / (2 * e); }; return unit([-one(by(e, 0), by(-e, 0)), -one(by(0, e), by(0, -e)), 1]); };
+  P.forEach((p, i) => { position.push(...p); normal.push(...(i < rim ? unit(add(unit(sum[i]), scale(outward[i], 1.6))) : slope(points[i]))); uv.push(...points[i]); });
   for (const t of triangles) index.push(...t);
   // below: flat but for what stands under it, on fewer points
   const floor = points.slice(0, rim); scatter(floor, 26, 8, (x, y) => !bumps.some(([a, b, r]) => Math.hypot(x - a, y - b) < r + 6)); for (const [a, b, r] of bumps) for (const k of [0, 0.35, 0.6, 0.8, 1]) for (let i = 0; i < (k ? 14 : 1); i++) { const t = 2 * Math.PI * (i + 3 * k) / 14, q = [a + k * r * Math.cos(t), b + k * r * Math.sin(t)]; if (inside(...q)) floor.push(q); }
   clear(floor); const from = position.length / 3; for (const [u, v] of floor) { const h = under(u, v); position.push(...leant(u, v, h)); normal.push(0, 0, -1); uv.push(u, v); } for (const [a, b, c] of net(floor, inside)) index.push(from + a, from + c, from + b);
   // the sides: two bands, so that they too are a little full; the cloth's pattern runs on over the edge
-  let at = 0; for (const ring of border) { const start = position.length / 3, share = [0, 0.4, 1]; ring.forEach((p, i) => { const o = outward[at + i], h1 = tops[at + i], h0 = under(...p); share.forEach((k, r) => { const h = h0 + k * (h1 - h0), q = leant(...p, h), full = r === 1 ? 0.7 : 0; position.push(q[0] + o[0] * full, q[1] + o[1] * full, q[2]); normal.push(...unit(add(o, [0, 0, (k - 0.5) * 0.9]))); uv.push(p[0] + o[0] * (h1 - h), p[1] + o[1] * (h1 - h)); }); });
+  let at = 0; for (const ring of border) { const start = position.length / 3, share = [0, 0.4, 1]; ring.forEach((p, i) => { const o = outward[at + i], h1 = tops[at + i], h0 = under(...p); share.forEach((k, r) => { const h = h0 + k * (h1 - h0), q = leant(...p, h), full = r === 1 ? 1.1 : 0; position.push(q[0] + o[0] * full, q[1] + o[1] * full, q[2]); normal.push(...unit(add(o, [0, 0, (k - 0.5) * 0.9]))); uv.push(p[0] + o[0] * (h1 - h), p[1] + o[1] * (h1 - h)); }); });
     ring.forEach((unused, i) => { const j = (i + 1) % ring.length; for (let r = 0; r < 2; r++) { const [a, b, c, d] = [start + 3 * i + r, start + 3 * j + r, start + 3 * j + r + 1, start + 3 * i + r + 1]; index.push(a, b, c, a, c, d); } }); at += ring.length; }
   return { position, normal, uv, index };
 }

@@ -6,10 +6,10 @@ const projectData = {
     "kicker": "Formula SAE / steering / fabrication",
     "title": "Mk.8 steering system",
     "image": "assets/cover-steering-system.webp",
-    summary: "Redesigned and fabricated the Mk.8 steering system around driver reach, joint kinematics, and service access. Matched 27.5° U-joint bends support ripple cancellation in the model; hand calculations and FEA sized the shafts for a calculated 50 N·m load. The wheel moved 3.5 in closer, bearing cages shed 0.9 kg, and the installed system has run without reported issues.",
+    summary: "Redesigned and fabricated the Mk.8 steering system around driver reach, joint kinematics, and service access. Matched 27.5° U-joint bends support ripple cancellation in the model; hand calculations and FEA sized the shafts for a calculated 50 N·m load. The wheel sits 3.5 in closer and 15° more vertical, bearing cages shed 0.9 kg, and the installed system has run without reported issues.",
     "highlights": [
       "Matched dual U-joint bend angles to reduce rotational velocity ripple through the steering column.",
-      "Moved the wheel 3.5 inches closer and 15 degrees more vertical than Mk.7, improving driver posture and cockpit clearance.",
+      "Mounted the steering rack at a larger angle, so the wheel sits 15 degrees more vertical than on Mk.7. The wheel is also 3.5 inches closer to the driver.",
       "Lightweighted the steering bearing cages, saving 0.9 kg over the previous year's design.",
       "Hand-calculated a 50 N·m worst-case steering torque from peak tire friction and the car's Ackermann geometry.",
       "Sized every steering shaft in torsion by hand and cross-checked each one in FEA.",
@@ -38,7 +38,7 @@ const projectData = {
         "points": [
           "Matched dual U-joint bend angles around 27.5 degrees to better cancel input and output speed variation.",
           "Compared yoke phasing and shaft angles with a speed-ratio ripple model before finalizing column geometry.",
-          "Moved from Mk.7's 60-degree posture toward 55-degree geometry and a closer wheel for better driver reach."
+          "Reduced the operating angle of the two U-joints together from 60 degrees on Mk.7 (30 each) to 55 degrees (27.5 each)."
         ]
       },
       {
@@ -54,7 +54,7 @@ const projectData = {
       {
         "title": "Status and validation",
         "points": [
-          "Column finalized at 55-degree posture (Mk.7: 60 degrees), with the wheel 3.5 inches closer to the driver.",
+          "The wheel sits 15 degrees more vertical than on Mk.7 (78 against 63), because the steering rack is mounted at a larger angle. It is also 3.5 inches closer to the driver (20.5 against 24).",
           "The matched 27.5-degree U-joint pair cancels speed ripple per the gallery's ripple-surface model.",
           "Personally made every steering part, with TIG-welded mounts joining the column to the Mk.8 chassis. The installed system has run without issues."
         ]
@@ -335,6 +335,11 @@ const projectData = {
         "src": "assets/fsae-mk7-shop.webp",
         "alt": "Olin Electric Motorsports car in a paddock setting",
         "caption": "Vehicle context"
+      },
+      {
+        "src": "assets/editorial/seat-sheet-20270118/seat-sheet-1800.webp",
+        "alt": "CAD model of the Mk.7 seat's bent aluminum sheet on white",
+        "caption": "Seat sheet CAD"
       }
     ]
   },
@@ -419,13 +424,13 @@ const projectData = {
     "kicker": "Formula SAE / Brake design / Thermal & structural analysis",
     "title": "FSAE Racecar Brake",
     "image": "assets/editorial/brake-dr-20261005/brakeSim-wide-1800.webp?v=8aba11208295",
-    "summary": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The current version, V3, has 22% less mass and 21% less rotational inertia than Mk.7, with the front rotor predicted to spend 94.2% of the time after three warm-up laps at 350–450°C. Strength on a normal lap is calculated from test-day results and for the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target. Worst-case fatigue life: 15 endurance events of 22 km each, calculated. Rotors are waterjet-cut, then surface-ground; caliper rebuilding and rear-rotor cooling remain next steps.",
+    "summary": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The current version, V3, has 22% less mass and 21% less rotational inertia than Mk.7, with the front rotor predicted to spend 94.2% of the time after three warm-up laps at 350–450°C. Strength over one lap is calculated from test-day results and for the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target. Worst-case fatigue life: 15 endurance events (22 laps of 1 km each), calculated. Rotors are waterjet-cut, then surface-ground; caliper rebuilding and rear-rotor cooling remain next steps.",
     "highlights": [
       "Reduced the design mass from 1.39 to 1.09 lb and rotational inertia from 11.55 to 9.13 lb·in²: 22% and 21% below Mk.7, respectively.",
       "Predicted 94.2% front-rotor time at 350–450°C after three warm-up laps, exceeding the 80% design target in the simulation.",
       "Connected braking-energy input to speed-dependent convection, radiation and finite conduction paths in a lumped thermal model of the endurance cycle.",
       "Compared cooling behavior with a published FSAE brake study to check radiation and conduction; convection remained outside that validation.",
-      "Carried braking heat and pad load into FEA and a fatigue study of a normal lap. Based on test-day results, the lowest factor of safety is 2.95; based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, it is 1.19."
+      "Carried braking heat and pad load into FEA and a fatigue study of the same lap. Based on test-day results, the lowest factor of safety is 2.95; based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, it is 1.19."
     ],
     "tools": [
       "MATLAB",
@@ -464,9 +469,9 @@ const projectData = {
         "title": "Verification and limits",
         "points": [
           "The review compares cooling curves with Luis Alberto Mora’s 2018 MIT FSAE braking-system study. It uses matching component and material context to check radiation and conduction, with convection explicitly excluded from that validation.",
-          "Strength is calculated for a settled normal lap, braking heat and pad load together, against the 276 MPa tensile strength of the iron, reduced for temperature. Based on test-day results: lowest factor of safety 2.95. Based on the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target: 1.19.",
+          "Strength is calculated over one settled lap, braking heat and pad load together, against the 276 MPa tensile strength of the iron, reduced for temperature. Based on test-day results: lowest factor of safety 2.95. Based on the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target: 1.19.",
           "The worst-case margin is small and depends on how hard the car brakes.",
-          "The fatigue study counts the stress history of the worst-case lap to the first crack. Worst-case fatigue life: 15 endurance events of 22 km each, against a goal above three. Calculated, not measured."
+          "The fatigue study counts the stress history of the worst-case lap to the first crack. Worst-case fatigue life: 15 endurance events (22 laps of 1 km each), against a goal above three. Calculated, not measured."
         ]
       },
       {
@@ -507,7 +512,7 @@ const projectData = {
       {
         "src": "assets/brake-v3-maps-20270108/life-worst-case.webp",
         "alt": "Worst-case fatigue life on the front of the V3 rotor, log scale: green to red round the pockets, mostly blue outside them; shortest at a pocket corner",
-        "caption": "Worst-case fatigue life: 15 endurance events of 22 km each (perfect driving, 2,450 N of downforce)"
+        "caption": "Worst-case fatigue life: 15 endurance events, each 22 laps of 1 km (perfect driving, 2,450 N of downforce)"
       },
       {
         "src": "assets/brake-dr-20261005/slide32-image2.png",
@@ -588,7 +593,7 @@ const projectData = {
         "caption": "One processor at four power settings: highest average core temperature, with the model before and after one fixed correction per run."
       },
       {
-        "src": "assets/jacket-20261224/thermometer-at-the-outlet.webp",
+        "src": "assets/jacket-20270118/thermometer-at-the-outlet.webp",
         "alt": "Render of an infrared thermometer pointing into the module’s round outlet; a thin line runs from it to a small ring on the cold heatsink inside.",
         "caption": "How the temperature was read: an infrared thermometer aimed through the outlet at the cold heatsink. Schematic."
       },
@@ -1376,7 +1381,7 @@ const projectData = {
         title: "Drive and autonomous",
         points: [
           "Used belt-drive mecanum for field maneuverability.",
-          "Combined odometry and encoders for autonomous position feedback beyond dead reckoning alone.",
+          "Combined odometry and encoders to give the autonomous program the robot's position.",
           "Designed for repeated competition cycles, quick repairs, and driver practice."
         ]
       },

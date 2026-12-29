@@ -49,10 +49,11 @@ test('A finished part is not drawn beside the stock it is made from', () => {
   for (let k = 0; k < shaft.duration * 120; k++) {
     const u = k / 120; if (u < 1.001 || !drawn(shaft, 'mat_steel_part_11', u)) continue;
     const high = dot(sub(place('mat_steel_part_11', shaft.start + u).position, source.position), up) / MM; over += 1;
-    assert(high > 500, `the finished shaft at ${u.toFixed(2)} s is ${high.toFixed(0)} mm over its bar`);
+    assert(high > 450, `the finished shaft at ${u.toFixed(2)} s is ${high.toFixed(0)} mm over its bar`);
   }
-  assert(over > 40 && over < 60, `the finished shaft goes out over ${over} pictures`);
-  assert(!drawn(shaft, 'mat_steel_part_11', 1.46) && !drawn(shaft, 'mat_steel_part_11', shaft.duration - 0.01), 'and stays out');
+  // (realism-20270118: slower, so that the machine is in before the shaft is out: tools/hero-tests/steering-opening-frame.test.cjs)
+  assert(over > 70 && over < 90, `the finished shaft goes out over ${over} pictures`);
+  assert(!drawn(shaft, 'mat_steel_part_11', 1.71) && !drawn(shaft, 'mat_steel_part_11', shaft.duration - 0.01), 'and stays out');
   // the finished cage: from the instant its turned self goes
   const comes = cage.clear.find((spec) => spec.parts?.includes('mat_steel_part_15')).in;
   for (let u = 0; u < cage.duration; u += 1 / 60) assert.equal(drawn(cage, 'mat_steel_part_15', u), u > comes[0] - 1e-6, `the finished cage at ${u.toFixed(2)} s`);
@@ -61,10 +62,10 @@ test('A finished part is not drawn beside the stock it is made from', () => {
   // the milled shaft over the cage's lathe, and no longer
   const mill = (u) => place('made-mill-body', cage.start + u); let gone = null;
   for (let k = 1; k < 120 && gone === null; k++) if (mill(k / 60)?.visible === false) gone = k / 60;
-  assert(gone > 0.3 && gone < 0.5, `the milled shaft is gone at ${gone} s`);
+  assert(gone > 0.5 && gone < 0.7, `the milled shaft is gone at ${gone} s`);
   // (it only ever rises over the lathe, whose view goes down at the same time: it had dipped 40 mm first, and whipped up from there)
   const rise = axes(HAND_OVERS[1].to)[1]; let height = -Infinity;
-  for (let k = 1; k < gone * 120; k++) { const next = dot(mill(k / 120).position, rise) / MM; assert(next >= height - 1e-6, `the milled shaft goes down at ${(k / 120).toFixed(3)} s`); height = next; }
+  for (let k = 1; k < gone * 120 && mill(k / 120).visible !== false; k++) { const next = dot(mill(k / 120).position, rise) / MM; assert(next >= height - 1e-6, `the milled shaft goes down at ${(k / 120).toFixed(3)} s`); height = next; }
   for (let u = gone; u < cage.duration; u += 1 / 30) assert.equal(mill(u).visible, false, `and stays gone (${u.toFixed(2)} s)`);
 });
 

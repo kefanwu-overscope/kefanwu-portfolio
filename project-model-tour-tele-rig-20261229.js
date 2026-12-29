@@ -1,7 +1,7 @@
-// The guitar tour's rig (2026-12-29): it poses the package assets/studio-motion/telecaster-20261230/ and moves the cutter, the glue, the coats and
+// The guitar tour's rig (2026-12-29): it poses the package assets/studio-motion/telecaster-20270118/ and moves the cutter, the glue, the coats and
 // the strings. Lengths are millimetres in the guitar's frame (telecaster-frame-20261229.js). Everything is a function of the channels alone.
 // What is recorded, what is a standard size and what is schematic: tools/telecaster-20261229/README.md.
-import { ABOUT, BACK, BLANK, BLANK_Y, BORES, BRIDGE_SCREWS, CLAMPS, CONTROLS, CUTTER, EDGE, GLUE_RINGS, GLUE_SIDES, POCKETS, POCKET_END, POCKET_FLOOR, PREDRILLED, ROUND, SADDLE_Z, SCALE, SEAMS, STRING_HOLES, STRIP, STRIPS, STRIP_FROM, TOP, UNCUT, UNIT as U, outside, stringY, wayAt } from './telecaster-frame-20261229.js';
+import { ABOUT, BACK, BLANK, BLANK_Y, BORES, BRIDGE_SCREWS, CLAMPS, CONTROLS, CUTTER, EDGE, GLUE_RINGS, GLUE_SIDES, POCKETS, POCKET_END, POCKET_FLOOR, PREDRILLED, ROUND, SADDLE_Z, SCALE, SEAMS, SPRAY, STRING_HOLES, STRIP, STRIPS, STRIP_FROM, TOP, UNCUT, UNIT as U, outside, pocketHalf, stringY, wayAt } from './telecaster-frame-20261229.js';
 
 export const clamp01 = (v) => Math.min(1, Math.max(0, v)), mix = (a, b, u) => a + (b - a) * u, smooth = (v) => { const u = clamp01(v); return u * u * (3 - 2 * u); };
 const STILL = [0, 0, 0, 1], HIDDEN = Object.freeze({ position: [0, 0, 0], quaternion: STILL, visible: false });
@@ -9,19 +9,19 @@ const about = ([x, y, z], a) => { const s = Math.sin(a / 2); return [x * s, y * 
 const put = ([x, y, z], quaternion = STILL, visible = true) => ({ position: [x * U, y * U, z * U], quaternion, visible });
 const window01 = (t, [a, b]) => smooth((t - a) / (b - a));
 
-export const FAR = 700; // a coat that has passed the whole body
+export const FAR = 700; // a coat with all its strokes done
 // The channels at rest: the finished guitar on a white page.
 export const RESTING = Object.freeze({
   kit: 1, strung: 1, only: 0, // hardware there at all, how far the strings are in, one string alone (its number, 1 to 6)
   neck: 0, screws: 0, guard: 0, front: 0, bridge: 0, rear: 0, controls: 0, jack: 0, ferrules: 0, // how far each unit stands off its place (1: its whole lift)
   frets: 22, slide: 0, swing: 0, phase: 0, lever: 0, wired: 1, // frets there, the bridge along the scale (mm), one string's swing (mm) and its phase, the switch, the wires laid
-  cutY: -400, cutZ: 400, // a section: everything before y (from the high side) or above z is taken away
-  brown: FAR, primer: FAR, white: FAR, round: 1, // the coats' fronts along x, how much of the edge is rounded
+  cutY: -400, cutZ: 5.4, peel: 0, // a section: everything before y (from the high side) is taken away; or everything above z, pared off from the neck's end to the other (0 to 1)
+  brown: FAR, primer: FAR, white: FAR, round: 1, // how many strokes of each coat are on (FAR: all), how much of the edge is rounded
   holes: 1, ways: 1, // the strings' holes drilled (0 to 1, one after another), the jack's way from the edge
   board: 0, order: 1, gap: 0, layout: 0, glue: 0, squeeze: 0, scrape: 0, clamps: 0, grip: 0, // 0 the body, 1 the strips; how far in they are, their gaps (mm)...
   pre: 99, low: 0, high: 0, // the wires' ways drilled in the strips: its clock (0 before, 99 after), how far the low and the high strips concerned stand together before the drill
   mill: 0, cut: 99, lift: 0, offcut: 0, // the router there, its clock, how far it has lifted, how far the offcuts have gone
-  sheet: 0, laser: 0, template: 0, drill: 0, sand: 0, masked: 0, can: 0, spray: 0, carry: 0 });
+  sheet: 0, laser: 0, template: 0, rise: 0, drill: 0, sand: 0, near: 0, masked: 0, can: 0, spray: 0, coat: 0, carry: 0 }); // (sheet: how far it has come in; rise: the template's height, mm; near: a hand's tool on the work, 0: held off it; coat: whose can, 0 the sealer's, 1 the primer's, 2 the white one)
 
 // ---- the hardware's places ----
 const LIFT = { neck: [74, 0, 46], neckScrews: [0, 0, -78], guard: [0, 0, 92], neckPickup: [0, 0, 56], bridge: [0, 0, 60], bridgePickup: [0, 0, 104], controls: [0, 0, 88], jack: [0, -74, 0], ferrules: [0, 0, -34], straps: [0, 0, 0], wires: [0, 0, 0], strings: [0, 0, 0] };
@@ -29,7 +29,7 @@ const OWN = { neck: 'neck', neckScrews: 'screws', guard: 'guard', neckPickup: 'f
 
 // ---- the cutter's way: bands across each pocket, then once round ----
 const inside = (loop, axis, at) => { const hits = []; for (let i = 0; i < loop.length; i++) { const a = loop[i], b = loop[(i + 1) % loop.length]; if ((a[axis] < at) !== (b[axis] < at)) hits.push(a[1 - axis] + (b[1 - axis] - a[1 - axis]) * (at - a[axis]) / (b[axis] - a[axis])); } return hits.length < 2 ? null : [Math.min(...hits), Math.max(...hits)]; };
-const NECK = { floor: POCKET_FLOOR, loop: [[POCKET_END, -28], [244, -28], [244, 28], [POCKET_END, 28]] };
+const NECK = { floor: POCKET_FLOOR, loop: [[POCKET_END, -pocketHalf(POCKET_END)], [244, -pocketHalf(244)], [244, pocketHalf(244)], [POCKET_END, pocketHalf(POCKET_END)]] };
 function job(name, { loop, floor }, axis, from, to, turn = 0) { // axis: 0 the bands run along x, 1 along y; turn: the pocket's own direction
   const c = Math.cos(turn), s = Math.sin(turn), own = loop.map(([x, y]) => [x * c + y * s, y * c - x * s]).map((p) => (axis ? [p[1], p[0]] : p));
   const v = own.map((p) => p[1]), v0 = Math.min(...v), v1 = Math.max(...v), r = Math.min(CUTTER, (v1 - v0) / 2), rows = v1 - v0 <= 2 * r + 0.1 ? 1 : Math.ceil((v1 - v0 - 2 * r) / (1.35 * r)) + 1, pitch = rows > 1 ? (v1 - v0 - 2 * r) / (rows - 1) : 0, u = own.map((p) => p[0]), u0 = Math.min(...u), u1 = Math.max(...u), way = [];
@@ -90,14 +90,18 @@ const laid = (share, { swing = false, k = 0 } = {}) => ({
 export const shapeAt = (x, phase) => { const a = Math.PI * x / SCALE; return (Math.sin(a) * Math.cos(phase) + 0.3 * Math.sin(2 * a) * Math.cos(2 * phase) + 0.16 * Math.sin(3 * a) * Math.cos(3 * phase)) / 1.2; };
 export const widest = (x) => { let w = 0; for (let i = 0; i < 48; i++) w = Math.max(w, Math.abs(shapeAt(x, Math.PI * i / 24))); return w; };
 const stringShare = (k) => (c) => (c.only ? 1 : clamp01(c.strung * 1.5 - 0.1 * k));
-const beads = (tall, reach, name) => ({ // glue: a round bead grows along x; on top it spreads, and goes where the scraper has been
+// The glue as it came out of the joints: thin in places, thick in others, a drop here and there (its places are ours, one rule for every seam).
+const hash = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const drop = (s, i) => { const at = (k) => { const a = hash(17 * s + k), b = hash(5.3 * s + 1.7 * k + 40); return 0.22 + 0.62 * a * a + (b > 0.9 ? 1.5 * (b - 0.9) / 0.1 : 0); }; return 0.25 * at(i - 1) + 0.5 * at(i) + 0.25 * at(i + 1); };
+const BEADS = SEAMS.map((unused, s) => Array.from({ length: GLUE_RINGS }, (unused2, i) => ({ wide: drop(s, i), aside: 1.1 * (hash(3.1 * s + 0.37 * i) - 0.5) + 0.7 * Math.sin(i * 0.31 + s) })));
+const beads = (tall, reach, name) => ({ // glue: a round bead grows along x; on top it comes out unevenly, and goes where the scraper has been
   changed: ({ channels: c }) => [c.glue, c.squeeze, c.scrape, c.gap].join(),
   write({ channels: c }, position, rest) {
     const r = rest.position, per = GLUE_RINGS * GLUE_SIDES; position.set(r);
     for (let s = 0; s < SEAMS.length; s++) for (let i = 0; i < GLUE_RINGS; i++) for (let k = 0; k < GLUE_SIDES; k++) {
-      const v = 3 * (s * per + i * GLUE_SIDES + k), x = r[v] / U, f = i / (GLUE_RINGS - 1), y0 = SEAMS[s], wave = 0.75 + 0.35 * Math.sin(i * 1.7 + s * 2.1) * Math.cos(i * 0.9 + s);
+      const v = 3 * (s * per + i * GLUE_SIDES + k), x = r[v] / U, f = i / (GLUE_RINGS - 1), y0 = SEAMS[s], { wide, aside } = BEADS[s][i], wave = 1.5 * wide;
       const on = name === 'side' ? smooth((c.glue * 1.6 - 0.6 * s / SEAMS.length - f * 0.98) / 0.03) : c.squeeze * wave * (c.scrape > 0 ? smooth((x - mix(BLANK[0] - 30, BLANK[1] + 30, c.scrape)) / 6) : 1);
-      const y = r[v + 1] / U - y0, z = r[v + 2] / U - tall; position[v + 1] = (y0 + shiftOf(s, c.gap) - (name === 'side' ? 0.6 : c.gap / 2) + y * on) * U; position[v + 2] = ((name === 'side' ? 11 : tall) + z * on * reach) * U;
+      const y = r[v + 1] / U - y0, z = r[v + 2] / U - tall; const press = name === 'side' ? clamp01(c.gap / 3) : 1; position[v + 1] = (y0 + shiftOf(s, c.gap) - (name === 'side' ? 0.6 * press : c.gap / 2 - 0.5 * aside * on) + y * on * press) * U; position[v + 2] = ((name === 'side' ? 11 + 2.2 * aside : tall) + z * on * reach) * U;
     }
     return true;
   } });
@@ -105,7 +109,7 @@ const shiftOf = (n, gap) => ((STRIPS - 1) / 2 - n) * gap; // strip n's way out f
 // The strips the wires' ways go through stand pushed together, away from the rest, while they are drilled: 11 to 13 low, 8 and 9 high.
 const TOGETHER = Object.freeze({ low: -42, high: -84 }), stripShift = (n, c) => { const side = n >= 11 && n <= 13 ? 'low' : n === 8 || n === 9 ? 'high' : null, own = shiftOf(n - 1, c.gap); return side ? mix(own, TOGETHER[side], c[side]) : own; };
 // The hand drill's way through them: each way in on [from, to] of the clock and out again by `clear`; s runs along the way from the first strip's face.
-export const PRE = Object.freeze({ bridge: { from: 1.1, to: 2.2, clear: 2.5, side: 'low' }, neck: { from: 2.75, to: 3.7, clear: 4.0, side: 'low' }, middle: { from: 4.45, to: 5.1, clear: 5.4, side: 'high' } }), PRE_END = 5.8;
+export const PRE = Object.freeze({ bridge: { from: 1.1, to: 2.2, clear: 2.5, side: 'low' }, neck: { from: 2.75, to: 3.7, clear: 4.0, side: 'low' }, middle: { from: 4.45, to: 5.1, clear: 5.4, side: 'high' } }), PRE_FROM = 0.55, PRE_END = 5.8;
 const WAYS = PREDRILLED.map(([key, strips]) => { const bore = BORES[key], l = Math.hypot(bore.to[0] - bore.from[0], bore.to[1] - bore.from[1]), u = [(bore.to[0] - bore.from[0]) / l, (bore.to[1] - bore.from[1]) / l], y = STRIP_FROM - STRIP * strips[0]; return { key, ...PRE[key], u, z: bore.z, start: [wayAt(bore, y), y + TOGETHER[PRE[key].side]], long: strips.length * STRIP / u[1] + 6, faces: Object.fromEntries(strips.map((n, i) => [n, i * STRIP / u[1]])) }; });
 const OUTSIDE = -28, deepAt = (w, t) => (t <= w.from ? OUTSIDE : t < w.to ? mix(OUTSIDE, w.long, (t - w.from) / (w.to - w.from)) : mix(w.long, OUTSIDE, smooth((t - w.to) / (w.clear - w.to))));
 export function preAt(t) { // the bit's tip and the way it looks (a unit vector on the level)
@@ -132,7 +136,16 @@ export const sandWay = (f) => { const i = f * (EDGE.length - 1), a = Math.min(ED
 const ANGLES = EDGE.map(([x, y]) => Math.atan2(y - 10, x - 40)); for (let i = 1; i < ANGLES.length; i++) while (ANGLES[i] < ANGLES[i - 1] - Math.PI) ANGLES[i] += 2 * Math.PI;
 const shareOf = (x, y) => { let best = 0, d = Infinity; for (let i = 0; i < EDGE.length; i += 3) { const e = (EDGE[i][0] - x) ** 2 + (EDGE[i][1] - y) ** 2; if (e < d) { d = e; best = i; } } return best / (EDGE.length - 1); };
 const SHARES = new Map(), sandedAt = (x, y, f) => { const key = Math.round(x * 4) * 10007 + Math.round(y * 4); let s = SHARES.get(key); if (s === undefined) SHARES.set(key, s = shareOf(x, y)); return smooth((f * 1.06 - s) / 0.05); };
-const reshape = { ...uncut, body: squareEdge, glue_beads: beads(6, 1, 'side'), glue_seams: beads(TOP, 0.75, 'top'), ...Object.fromEntries(Array.from({ length: 6 }, (unused, k) => [`string_${k + 1}`, laid(stringShare(k), { swing: true, k })])) };
+// the caps that stand for the strings' holes and the bridge's screws not yet drilled: each goes when the bit is at its deepest in it
+const DRILL_LIST = [...BRIDGE_SCREWS.slice().reverse(), ...STRING_HOLES], opened = (c) => Math.max(0, Math.floor(c.holes * DRILL_LIST.length + 0.6)), capOf = new WeakMap();
+const caps = { changed: ({ channels: c }) => opened(c),
+  write({ channels: c }, position, rest) {
+    const r = rest.position, n = opened(c); position.set(r); if (!n) return true;
+    let own = capOf.get(rest); if (!own) { own = Uint8Array.from({ length: r.length / 3 }, (unused, i) => { let best = 0, least = Infinity; DRILL_LIST.forEach(([x, y], k) => { const d = (r[3 * i] / U - x) ** 2 + (r[3 * i + 1] / U - y) ** 2; if (d < least) { least = d; best = k; } }); return best; }); capOf.set(rest, own); }
+    for (let i = 0; i < own.length; i++) if (own[i] < n) { const [x, y] = DRILL_LIST[own[i]]; position[3 * i] = x * U; position[3 * i + 1] = y * U; position[3 * i + 2] = 0; }
+    return true;
+  } };
+const reshape = { ...uncut, plug_strings: caps, body: squareEdge, glue_beads: beads(6, 1, 'side'), glue_seams: beads(TOP, 0.75, 'top'), ...Object.fromEntries(Array.from({ length: 6 }, (unused, k) => [`string_${k + 1}`, laid(stringShare(k), { swing: true, k })])) };
 
 // ---- the hand drill: the jack's way from the edge, then the strings' holes through the template ----
 export const DRILLED = { jack: [0.4, 2.2], holes: [3.0, 5.4] }; // on the drill's clock
@@ -143,12 +156,12 @@ export function drillAt(t) {
   const gone = smooth((t - d) / 0.6), come = 1 - smooth((t - 2.7) / 0.3); return { large: false, i, tip: [mix(p[0], q[0], smooth((u - 0.7) / 0.3)), mix(p[1], q[1], smooth((u - 0.7) / 0.3)), (u < 0.35 ? mix(up, p[2], smooth(u / 0.35)) : mix(p[2], up, smooth((u - 0.35) / 0.35))) + 220 * (gone + come)], turn: t * 14 };
 }
 // ---- the spray can's strokes: across the body from side to side, a little further along x each time ----
-export const STROKES = 7;
-export const canAt = (f) => { const k = f * STROKES, i = Math.min(STROKES - 1, Math.floor(k)), u = k - i, x = mix(-100, 250, clamp01((i + smooth((u - 0.8) / 0.2) * (i < STROKES - 1 ? 1 : 0)) / (STROKES - 1))), side = i % 2 ? -1 : 1; return [x, side * mix(-190, 190, smooth(u / 0.8)), TOP + 150]; };
+export const STROKES = SPRAY.strokes;
+export const canAt = (f) => { const k = f * STROKES, i = Math.min(STROKES - 1, Math.floor(k)), u = k - i, x = mix(SPRAY.from, SPRAY.to, clamp01((i + smooth((u - SPRAY.cross) / (1 - SPRAY.cross)) * (i < STROKES - 1 ? 1 : 0)) / (STROKES - 1))), side = i % 2 ? -1 : 1; return [x, side * SPRAY.half * mix(-1, 1, smooth(u / SPRAY.cross)), TOP + 150]; };
 
 // ---- small things made here: the drawn laser line, the spray, chips ----
 const flat = { basic: true, toneMapped: false };
-const FAN = 26, CHIPS = 110, hash = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const FAN = 26, CHIPS = 110;
 const chip = () => { const p = [], w = 1.5, n = 5; for (let i = 0; i <= n; i++) { const a = 2.4 * i / n; p.push(2.5 * Math.cos(a), 2.5 * Math.sin(a), -w, 2.5 * Math.cos(a), 2.5 * Math.sin(a), w); } const index = []; for (let i = 0; i < n; i++) index.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 2, 2 * i + 1, 2 * i + 3); return { position: Float32Array.from(p, (v) => v * U), index: Uint32Array.from(index) }; };
 function chipsAt(t, out) {
   let n = 0; const every = 0.013, life = 0.62;
@@ -170,11 +183,13 @@ const procedural = [
     changed: ({ channels: c }) => [c.can, c.spray].join(), positions({ channels: c }, out, { color }) { const [x, y, z] = canAt(c.can), way = z - 6; for (let i = 0; i <= FAN; i++) { const a = 2 * Math.PI * i / FAN, k = 0.88 + 0.08 * c.spray * 0; out.set([(x + 9.6) * U, y * U, z * U, (x + 9.6 + 46 * Math.cos(a)) * U, (y + 30 * Math.sin(a)) * U, (z - way * 0.84) * U], 6 * i); for (let n = 0; n < 3; n++) { color.array[6 * i + n] = mix(1, k - 0.07, c.spray); color.array[6 * i + 3 + n] = 1; } } } },
   { name: 'chips', group: 'chips', build: chip, instances: CHIPS, material: { color: '#a4835f', roughness: 0.8, side: 'double' }, shadow: false, changed: ({ channels: c }) => c.cut.toFixed(4), instancesAt: ({ channels: c }, out) => chipsAt(c.cut, out) },
 ];
-const SHEET_TOP = 6.35, laserS = (f) => mix(LASER_FROM, 1, clamp01(f));
+const SHEET_TOP = 6.35, AROUND = ABOUT.reduce((far, [x, y], i) => [...far, far[i] + Math.hypot(ABOUT[(i + 1) % N][0] - x, ABOUT[(i + 1) % N][1] - y)], [0]);
+const laserS = (f) => { if (f >= 1) return 1; const first = AROUND[Math.round(LASER_FROM * N)], want = mix(first, AROUND[N], clamp01(f)); let i = 0; while (AROUND[i + 1] < want) i++; return (i + (want - AROUND[i]) / (AROUND[i + 1] - AROUND[i] || 1)) / N; }; // (at one speed along the outline: its points are not evenly apart)
 const pointOn = (loop, s) => { const k = clamp01(s) * loop.length, i = Math.min(loop.length - 1, Math.floor(k)), a = loop[i], b = loop[(i + 1) % loop.length]; return [mix(a[0], b[0], k - i), mix(a[1], b[1], k - i)]; };
 export const laserPoint = (f) => [...pointOn(ABOUT, laserS(f)), SHEET_TOP];
 
 // ---- where everything is ----
+const CAPS = ['can_cap_sealer', 'can_cap_primer', 'can_cap'], SHEET_FROM = 1000;
 const BOARD = new Set(['uncut', 'offcut_head', 'offcut_tail', 'hold']), ROUTER = new Set(['router', 'brush', 'gantry', 'bed']);
 function place(name, group, c) {
   if (OWN[group] || group === 'wires' || group === 'strings' || group === 'straps') {
@@ -187,11 +202,12 @@ function place(name, group, c) {
     if (name === 'lever' || name === 'lever_tip') { const a = c.lever * 0.95, q = about([0, 1, 0], a), [px, , pz] = [40, 0, TOP - 6], cs = Math.cos(a), sn = Math.sin(a); return put([at[0] + px - (px * cs + pz * sn), at[1], at[2] + pz - (pz * cs - px * sn)], q); }
     return put(at);
   }
-  if (group === 'body') return c.board === 0 ? put([0, 0, 0]) : HIDDEN;
-  if (group.startsWith('strip_')) { if (c.board !== 1 || (name.startsWith('layout') && !c.layout)) return HIDDEN; const n = Number(group.slice(6)), own = clamp01(c.order * 1.9 - 0.9 * ((n * 7) % STRIPS) / STRIPS); return own <= 0 || (name.startsWith('whole_') && boredAt(name.split('_')[1], n, c.pre)) ? HIDDEN : put([(700 + 60 * (n % 3)) * (1 - smooth(own)), stripShift(n, c), 0]); }
+  if (group === 'body') return c.board === 0 || (c.white > 99 && c.order < 0.3) ? // (the finished one still leaves while the first strips are on their way)
+    put([0, 0, 0]) : HIDDEN;
+  if (group.startsWith('strip_')) { if (c.board !== 1 || (name.startsWith('layout') && !c.layout)) return HIDDEN; const n = Number(group.slice(6)), own = clamp01(c.order * 1.9 - 0.9 * ((n * 7) % STRIPS) / STRIPS); return own <= 0 || (name.startsWith('whole_') && boredAt(name.split('_')[1], n, c.pre)) ? HIDDEN : put([(1000 + 60 * (n % 3)) * (1 - own) ** 2, stripShift(n, c), 0]); }
   if (group === 'glue') return c.board === 1 && (name === 'glue_beads' ? c.glue > 0 && c.gap > 0.4 : c.squeeze > 0 && c.scrape < 1) ? put([0, 0, 0]) : HIDDEN;
   if (group.startsWith('clamp_') || group.startsWith('jaw_')) { if (!(c.clamps > 0)) return HIDDEN; const k = Number(group.at(-1)) - 1, [, side] = CLAMPS[k], f = smooth(c.clamps * 1.45 - 0.15 * k), open = 24 * (1 - c.grip), spread = shiftOf(0, c.gap); return put([0, group[0] === 'j' ? -spread - open : spread + open * 0.6, side * 330 * (1 - f)]); }
-  if (group === 'scraper') { if (!(c.scrape > 0 && c.scrape < 1)) return HIDDEN; const f = c.scrape, lanes = 5, k = f * lanes, i = Math.floor(k), y = mix(-130, 130, smooth(0.5 - 0.5 * Math.cos(Math.PI * k))); void i; return put([mix(BLANK[0] - 30, BLANK[1] + 30, f), y, TOP + 0.6], about([0, 1, 0], 0.5)); }
+  if (group === 'scraper') { if (!(c.scrape > 0 && c.scrape < 1)) return HIDDEN; const f = c.scrape, lanes = 3, y = mix(-130, 130, 0.5 - 0.5 * Math.cos(Math.PI * f * lanes)); return put([mix(BLANK[0] - 30, BLANK[1] + 30, f), y, TOP + 0.6 + 70 * (1 - c.near)], about([0, 1, 0], 0.5)); }
   if (ROUTER.has(group)) {
     if (!c.mill) return HIDDEN; if (group === 'bed') return put([0, 0, 0]);
     const { at: [x, y, z] } = cutterAt(c.cut), up = c.lift;
@@ -203,26 +219,34 @@ function place(name, group, c) {
     return put([0, 0, 0]);
   }
   if (group === 'plugs' || group === 'plug_jack' || group === 'plug_ways') { if (c.board !== 0) return HIDDEN; const on = group === 'plugs' ? c.holes < 1 : c.ways < 1; return on ? put([0, 0, 0]) : HIDDEN; }
-  if (group === 'template') return c.template > 0 || c.sheet ? put([0, 0, c.sheet ? 0 : TOP + 0.2 + 260 * (1 - c.template)]) : HIDDEN;
-  if (group === 'sheet' || group === 'laser_line') return c.sheet ? put([0, 0, 0]) : HIDDEN;
-  if (group === 'laser' || group === 'laser_beam') { if (!c.sheet || c.laser >= 1.5) return HIDDEN; if (group === 'laser_beam') return c.laser < 1 && c.laser > 0 ? put([0, 0, 0]) : HIDDEN; const [x, y, z] = laserPoint(c.laser); return put([x, y, z + 300 * smooth((c.laser - 1) / 0.5)]); }
-  if (group === 'bit_way' || (group === 'drill' && c.pre > 0 && c.pre < PRE_END)) { // (level, its tip along the way; the chuck holds this long bit further back)
-    if (!(c.pre > 0 && c.pre < PRE_END)) return HIDDEN; const { tip, u, turn } = preAt(c.pre), lay = times(about([0, 0, 1], -Math.atan2(u[0], u[1])), about([1, 0, 0], Math.PI / 2)), back = group === 'drill' ? 50 : 0;
+  if (group === 'template') return c.template > 0 ? put([SHEET_FROM * (1 - c.sheet), 0, c.rise]) : HIDDEN;
+  if (group === 'sheet' || group === 'laser_line') return c.template > 0 ? put([SHEET_FROM * (1 - c.sheet), 0, 0]) : HIDDEN;
+  if (group === 'laser' || group === 'laser_beam') { if (!(c.template > 0)) return HIDDEN; if (group === 'laser_beam') return c.laser < 1 && c.laser > 0 ? put([0, 0, 0]) : HIDDEN; const [x, y, z] = laserPoint(c.laser); return put([x, y, z + 80 * smooth((c.laser - 1) / 0.5) + 120 * (1 - smooth(c.near))]); }
+  if (group === 'bit_way' || (group === 'drill' && c.pre > PRE_FROM && c.pre < PRE_END)) { // (level, its tip along the way; the chuck holds this long bit further back)
+    if (!(c.pre > PRE_FROM && c.pre < PRE_END)) return HIDDEN; const { tip, u, turn } = preAt(c.pre), lay = times(about([0, 0, 1], -Math.atan2(u[0], u[1])), about([1, 0, 0], Math.PI / 2)), back = group === 'drill' ? 50 : 0;
     return put([tip[0] - u[0] * back, tip[1] - u[1] * back, tip[2]], name === 'drill_body' ? lay : times(lay, about([0, 0, 1], -turn))); }
   if (group === 'drill' || group === 'bit_small' || group === 'bit_large') {
     if (!(c.drill > 0)) return HIDDEN; const { large, tip, turn } = drillAt(c.drill); if ((group === 'bit_small' && large) || (group === 'bit_large' && !large)) return HIDDEN;
     const spin = about([0, 0, 1], name === 'drill_body' ? 0 : -turn), lay = about([1, 0, 0], Math.PI / 2), q = large ? times(lay, spin) : spin; return put(tip, q); }
-  if (group === 'sand') { if (!(c.sand > 0 && c.sand < 1)) return HIDDEN; const { p, n } = sandWay(clamp01(c.sand)), swing = 10 * Math.sin(c.sand * 60); const a = Math.atan2(n[1], n[0]); return put([p[0] - n[0] * 9 + -n[1] * swing, p[1] - n[1] * 9 + n[0] * swing, TOP - 1.2], times(about([0, 0, 1], a + Math.PI / 2), about([1, 0, 0], -0.32))); }
+  if (group === 'sand') { if (!(c.sand > 0 && c.sand < 1)) return HIDDEN; const { p, n } = sandWay(clamp01(c.sand)), swing = 10 * Math.sin(c.sand * 60); const a = Math.atan2(n[1], n[0]); return put([p[0] - n[0] * 9 + -n[1] * swing, p[1] - n[1] * 9 + n[0] * swing, TOP - 1.2 + 90 * (1 - c.near)], times(about([0, 0, 1], a + Math.PI / 2), about([1, 0, 0], -0.32))); }
   if (group === 'masks' || group === 'handle') return c.masked ? put([0, 0, 0]) : HIDDEN;
-  if (group === 'can') { if (!(c.can > 0)) return HIDDEN; const [x, y, z] = canAt(c.can); return put([x, y, z], about([0, 1, 0], Math.PI / 2 - 0)); }
+  if (group === 'can') { if (!(c.can > 0) || (name.startsWith('can_cap') && name !== CAPS[c.coat])) return HIDDEN; const [x, y, z] = canAt(c.can); return put([x, y, z + 110 * (1 - c.near)], about([0, 1, 0], Math.PI / 2 - 0)); }
   if (group === 'spray') return c.can > 0 && c.spray > 0 ? put([0, 0, 0]) : HIDDEN;
   if (group === 'chips') return c.mill && c.cut < WAY_ROUND[1] + 0.7 ? put([0, 0, 0]) : HIDDEN;
   return HIDDEN;
 }
 const times = ([ax, ay, az, aw], [bx, by, bz, bw]) => [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz];
 
+// The section from above: a plane that enters at the neck's end and pares the front face off toward the other end, then comes level at cutZ. (A plane
+// parallel to the face would take the whole face away between two pictures.)
+const ENDS = [-168, 262], STEEP = 0.25;
+export function parted(c, dz = 0) { // the plane: a unit normal and its distance (mm)
+  if (!(c.peel > 0)) return [0, 0, 1, 1e4];
+  const front = mix(ENDS[1], ENDS[0], clamp01(c.peel / 0.8)), deep = TOP - c.cutZ, slope = Math.min(STEEP, deep / Math.max(1, ENDS[1] - front)) * (1 - smooth((c.peel - 0.8) / 0.2)), level = mix(TOP - slope * (ENDS[1] - front), c.cutZ, smooth((c.peel - 0.8) / 0.2)), l = Math.hypot(slope, 1); // (its height at the neck's end)
+  return [slope / l, 0, 1 / l, (level + slope * ENDS[1] - dz) / l];
+}
 function paint(c) {
-  const lay = (kind, dx, dz) => { for (const own of CONTROLS[kind]) { if (c.cutY > -399) own.section.value.set(0, -1, 0, -c.cutY); else own.section.value.set(0, 0, 1, c.cutZ - dz); void dx; } };
+  const lay = (kind, dx, dz) => { for (const own of CONTROLS[kind]) { if (c.cutY > -399) own.section.value.set(0, -1, 0, -c.cutY); else own.section.value.set(...parted(c, dz)); void dx; } };
   for (const own of CONTROLS.body) { own.coats.value.set(c.brown, c.primer, c.white, 0); }
   lay('body', 0, 0); lay('maple', 0, LIFT.neck[2] * c.neck); lay('board', 0, LIFT.neck[2] * c.neck);
 }
@@ -240,7 +264,7 @@ export const RIG = Object.freeze({
   points: Object.freeze({
     cutter: (state, pose) => { const [x, y] = cutterAt(pose.channels.cut).at; return spot([x, y, TOP]); },
     laser: (state, pose) => spot(laserPoint(pose.channels.laser)),
-    drill: (state, pose) => spot((pose.channels.pre > 0 && pose.channels.pre < PRE_END ? preAt(pose.channels.pre) : drillAt(pose.channels.drill)).tip),
+    drill: (state, pose) => spot((pose.channels.pre > PRE_FROM && pose.channels.pre < PRE_END ? preAt(pose.channels.pre) : drillAt(pose.channels.drill)).tip),
     plucked: (state, pose) => { const c = pose.channels, x = 154, k = (c.only || 3) - 1; return spot([x, stringY(k, x) + c.swing * shapeAt(x, c.phase), 36]); },
   }),
   procedural: Object.freeze(procedural.map(Object.freeze)),

@@ -4,7 +4,7 @@
 //   node tools/seat-mk7-20261224/build.mjs --check  write nothing; compare with the files in the tree
 //   node tools/seat-mk7-20261224/build.mjs --out <folder>   a trial copy somewhere else (same names, for looking at)
 //
-// assets/studio-motion/seat-mk7-20261224/      manifest.<sha16>.json, geometry.<sha16>.bin.gz, motion.<sha16>.bin.gz,
+// assets/studio-motion/seat-mk7-20270118/      manifest.<sha16>.json, geometry.<sha16>.bin.gz, motion.<sha16>.bin.gz,
 //                                              initial-motion.<sha16>.bin.gz: the model, in the site's studio-motion-v1 format
 // assets/model-tour/seat-mk7-20261224/         plasma-cutter.<sha16>.glb.gz, sheet-bender.<sha16>.glb.gz: loaded by a tour
 //                                              when it needs them
@@ -17,9 +17,9 @@ import { gzipSync } from 'node:zlib';
 import { kitFiles } from './kits.mjs';
 import { manifestOf } from './package.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), FOLDER = 'seat-mk7-20261224';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), FOLDER = 'seat-mk7-20270118', KITS = 'seat-mk7-20261224'; // (the two kits are as they were)
 const checkOnly = process.argv.includes('--check'), trial = process.argv.includes('--out') ? path.resolve(process.argv[process.argv.indexOf('--out') + 1]) : null;
-const studio = trial || path.join(ROOT, 'assets/studio-motion', FOLDER), tour = trial || path.join(ROOT, 'assets/model-tour', FOLDER);
+const studio = trial || path.join(ROOT, 'assets/studio-motion', FOLDER), tour = trial || path.join(ROOT, 'assets/model-tour', KITS);
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const pack = (raw) => { const bytes = gzipSync(raw, { level: 9, memLevel: 9 }); bytes[9] = 255; return bytes; }; // (the zip's own system byte says nothing, so that it is the same everywhere)
 

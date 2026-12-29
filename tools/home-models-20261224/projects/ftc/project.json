@@ -1,9 +1,9 @@
 {
   "package": {
-    "branch": "ftc-rebuild",
-    "commit": "d3006b6fd7e8d651cd2c9b0f83e84710bb4c08b0",
+    "branch": "real-ftc",
+    "commit": "2070a5d440a9f8ae4c8db87e30afd481a3c4f6ac",
     "storedMotion": false,
-    "manifest": "assets/studio-motion/ftc-20270103/manifest.6ecae8e2f606416f.json"
+    "manifest": "assets/studio-motion/ftc-20270118/manifest.2220b71e4cebb036.json"
   },
   "arrival": {
     "why": "Frame, motors and belt drive, then the slide assemblies, intake and panels.",
@@ -56,26 +56,37 @@
     "ratio": 0.115,
     "together": [
       [["name:slide2_alloy","name:slide2_edge"],0.5,0.045],
-      [["name:frame_alloy","name:frame_edge"],0.2,0.065],
+      [["name:frame_alloy","name:frame_edge"],0.24,0.1],
       [["name:mast_alloy","name:mast_edge"],0.23,0.04],
       [["name:arm_alloy","name:arm_edge"],0.36,0.04],
       [["name:rail2_alloy","name:rail2_edge"],0.24,0.04],
       [["name:claw_alloy","name:claw_edge"],0.38,0.04]
     ],
     "maxError": 0.045,
+    "materials": {
+      "FTC alloy": { "metalness": 0.55, "roughness": 0.4 },
+      "FTC slide": { "metalness": 0.55, "roughness": 0.36 },
+      "FTC gear": { "metalness": 0.55, "roughness": 0.38 },
+      "FTC can": { "metalness": 0.5 },
+      "FTC steel": { "metalness": 0.6 },
+      "FTC edge": { "metalness": 0.5 }
+    },
     "parts": [
-      [["name:panels_red","name:panels_cover","name:electronics_black","name:slide2_fork","name:kneeB_tape","name:kneeA_tape","name:frame_tape","name:arm_black"],1],
-      [["name^:jaw","name^:wheel","name:bucket_white","name:track_alloy","name:rail1_alloy","name:slide1_alloy"],0.3],
+      [["name:panels_red","name:panels_cover","name:electronics_black","name:kneeB_tape","name:kneeA_tape","name:frame_tape","name:arm_black"],1],
+      [["name:slide2_fork"],0.4],
+      [["name:wheelFL_carrier","name:wheelFR_carrier","name:wheelRL_carrier","name:wheelRR_carrier"],0.26],
+      [["name^:jaw","name^:wheel","name:bucket_white","name:slide1_alloy"],0.3],
+      [["name:track_slide","name:rail1_slide","name:rail2_slide","name:mast_slide","name:slide1_slide","name:slide2_slide"],1],
       [["name:frame_alloy","name:frame_edge"],0.095],
       [["name^:loom"],0.15]
     ],
     "leaveOut": [
-      "name:frame_steel","group:belts","name:wheelFL_steel","name:wheelFR_steel","name:wheelRL_steel","name:wheelRR_steel","name:motors_edge","name:motors_brass","name:winch_wire","name:rail2_steel"
+      "name:frame_steel","group:belts","name:wheelFL_steel","name:wheelFR_steel","name:wheelRL_steel","name:wheelRR_steel","name:motors_edge","name:motors_brass","name^:motors_dark","name:winch_wire","name:rail2_steel"
     ],
     "budget": {
-      "bytes": 491894,
-      "triangles": 40682,
-      "why": "Same limits as the previous FTC exhibit."
+      "bytes": 450000,
+      "triangles": 42000,
+      "why": "The wheels have cupped carriers and the chassis keeps the large holes of its channels; the room stays within its total."
     }
   },
   "alt": "FTC robot with an inclined lift, folding black links and a geared intake.",

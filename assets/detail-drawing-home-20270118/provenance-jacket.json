@@ -1,0 +1,27 @@
+{
+ "date": "2027-01-18",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the jA/Cket page (project-motion-arrival.js, TOUR_DRAWINGS), made from the whole product's model (tools/jacket-whole-20270113/) with tools/home-models-20261224/: transparent layers registered on the page's own cover.",
+ "projects": {
+  "jacket": {
+   "dir": "assets/detail-drawing-home-20270118/jacket.1e0cbf9aac/",
+   "steps": 4,
+   "model": "assets/model-tour/jacket-whole-20270118/manifest.0dac81cd302b75b8.json",
+   "cover": "assets/editorial/home-models-20270118/jacket-wide-1800.webp",
+   "why": "From the wearer outwards: the jacket and its light strips, what the bag holds, the two hoses with their clamps, the bag and its straps.",
+   "bytes": {
+    "900": 31604,
+    "1800": 46818
+   },
+   "files": {
+    "0-1800.webp": "f7ada286c89585531dc40386dd906e3be63070d3f7108f548ab41ea14a25b02f",
+    "0-900.webp": "1cb9c1423a8cb4051ff4d939e0cb213aad0159b9feeac0d93e6394966f4682c7",
+    "1-1800.webp": "ad7b19d88ab95547b91728c53ed66a15b649d18c70f8571fc06e53e4cec1f566",
+    "1-900.webp": "375a8e6dd63e5dd3e2da8f76f998ec67cf3f4fe364d8975c7eee067304b74121",
+    "2-1800.webp": "83fcbf82acd50fa566279a281683f686b9445590104d4917d515de923d662b8b",
+    "2-900.webp": "625d45c7438c71b189c9c3fc240b38cc37f8c4219a9e3b38ffdba908d671399f",
+    "3-1800.webp": "3089195d889a7ca0fb6685cdf86418cd9f029fc342b4360a4ee8085d5deddb2f",
+    "3-900.webp": "ddc9ad96667d6c0df760580697b44215a2527f3264e856e568b1201c6de28844"
+   }
+  }
+ }
+}

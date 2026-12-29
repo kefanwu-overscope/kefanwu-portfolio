@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-28",
+  "note": "Pictures of the jA/Cket cooling module's page beside those in assets/jacket-20261223 and assets/jacket-20261224: tools/jacket-page-20261224/README.md.",
+  "pictures": [
+    {
+      "name": "thermometer-at-the-outlet.webp",
+      "width": 1600,
+      "height": 1126,
+      "bytes": 74666,
+      "sha256": "fa24006afe8bfc63e43839cfc05a4504169c354a1b2e0c3f913de6187aba9ef6",
+      "generator": "tools/jacket-page-20261224/thermometer.mjs",
+      "about": "A render, not a photograph. The module is the page's own model. The thermometer is the tour's: a plain, schematic one of no make, in the yellow and black such tools commonly have, and its distance is for the picture only; the outlet is drawn clear so that the line can be followed to the fins."
+    }
+  ]
+}

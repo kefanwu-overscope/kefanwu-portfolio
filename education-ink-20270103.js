@@ -32,7 +32,9 @@ function drawing(context) {
         if(!home)return;
         const [x,y,z]=home,[a,b]=on(camera,[x,y+11,z+9.1]);
         if(a<12||a>width-12||b<12||b>height-12)return;
-        label('bag'+s,s,a,b+(mobile?4:5),1);
+        // (the letter comes and goes with its bag)
+        const f=c['packet'+s],there=c.bags>.5?smooth(1.6*(c.lay-i))*(beat.id==='bags'?smooth((6.05-t)/.36):1):smooth(f/.05)*smooth((.235-f)/.09);
+        if(there>0)label('bag'+s,s,a,b+(mobile?4:5),there);
       });
       // The target follows the actual assembly. Retain a clear view of the
       // working face by taking a short elbow into the nearest edge.
@@ -102,10 +104,11 @@ function drawing(context) {
         const sample=u=>xy(on(camera,[...along(guard,u),25.3]));
         const level=25.3-100*c.withdraw;
         const outline=guard.map(([x,y])=>xy(on(camera,[x,y,level])));
+        const sheet=smooth((t-.08)/.42)*smooth((6.94-t)/.44);
         if(c.stock>.5){
           const corners=[[-45,-119],[190,-119],[190,78],[-45,78]];
-          path('blank','M'+corners.map(p=>xy(on(camera,[...p,level]))).join('L')+'Z',.94,line('#c3d4dd',2));
-          if(c.cut===1)path('open','M'+outline.join('L')+'Z',.92,line('#e7f0f2',1.4));
+          path('blank','M'+corners.map(p=>xy(on(camera,[...p,level]))).join('L')+'Z',.94*sheet,line('#c3d4dd',2));
+          if(c.cut===1)path('open','M'+outline.join('L')+'Z',.92*sheet,line('#e7f0f2',1.4));
         }
         if(c.cut>0&&c.cut<1){
           for(let i=0;i<8;i++){

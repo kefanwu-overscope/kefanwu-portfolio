@@ -1,0 +1,858 @@
+{
+ "status": "owner approval 2026-12-28 (site audit plan, item 19: \"Plan除了1，12，13，都批准\"; the wheel angle, the U-joint angle and the laps of the fatigue life are the owner's answers of the same day, releases/realism-20261228/BRIEF.md): the pages' opening lines, three pages' reading copy and the corrected facts; the wording is ours. Later the same day the owner asked that the Javelin pages say \"in progress\" instead of \"not yet flown\".",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "steering",
+    "summary"
+   ],
+   "from": "Redesigned and fabricated the Mk.8 steering system around driver reach, joint kinematics, and service access. Matched 27.5° U-joint bends support ripple cancellation in the model; hand calculations and FEA sized the shafts for a calculated 50 N·m load. The wheel moved 3.5 in closer, bearing cages shed 0.9 kg, and the installed system has run without reported issues.",
+   "value": "Redesigned and fabricated the Mk.8 steering system around driver reach, joint kinematics, and service access. Matched 27.5° U-joint bends support ripple cancellation in the model; hand calculations and FEA sized the shafts for a calculated 50 N·m load. The wheel sits 3.5 in closer and 15° more vertical, bearing cages shed 0.9 kg, and the installed system has run without reported issues."
+  },
+  {
+   "path": [
+    "projectData",
+    "steering",
+    "highlights",
+    1
+   ],
+   "from": "Moved the wheel 3.5 inches closer and 15 degrees more vertical than Mk.7, improving driver posture and cockpit clearance.",
+   "value": "Mounted the steering rack at a larger angle, so the wheel sits 15 degrees more vertical than on Mk.7. The wheel is also 3.5 inches closer to the driver."
+  },
+  {
+   "path": [
+    "projectData",
+    "steering",
+    "details",
+    1,
+    "points",
+    2
+   ],
+   "from": "Moved from Mk.7's 60-degree posture toward 55-degree geometry and a closer wheel for better driver reach.",
+   "value": "Reduced the operating angle of the two U-joints together from 60 degrees on Mk.7 (30 each) to 55 degrees (27.5 each)."
+  },
+  {
+   "path": [
+    "projectData",
+    "steering",
+    "details",
+    3,
+    "points",
+    0
+   ],
+   "from": "Column finalized at 55-degree posture (Mk.7: 60 degrees), with the wheel 3.5 inches closer to the driver.",
+   "value": "The wheel sits 15 degrees more vertical than on Mk.7 (78 against 63), because the steering rack is mounted at a larger angle. It is also 3.5 inches closer to the driver (20.5 against 24)."
+  },
+  {
+   "path": [
+    "projectData",
+    "brakeSim",
+    "summary"
+   ],
+   "from": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The current version, V3, has 22% less mass and 21% less rotational inertia than Mk.7, with the front rotor predicted to spend 94.2% of the time after three warm-up laps at 350–450°C. Strength on a normal lap is calculated from test-day results and for the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target. Worst-case fatigue life: 15 endurance events of 22 km each, calculated. Rotors are waterjet-cut, then surface-ground; caliper rebuilding and rear-rotor cooling remain next steps.",
+   "value": "Designed a lighter Mk.8 brake rotor around its endurance temperature range. The current version, V3, has 22% less mass and 21% less rotational inertia than Mk.7, with the front rotor predicted to spend 94.2% of the time after three warm-up laps at 350–450°C. Strength over one lap is calculated from test-day results and for the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target. Worst-case fatigue life: 15 endurance events (22 laps of 1 km each), calculated. Rotors are waterjet-cut, then surface-ground; caliper rebuilding and rear-rotor cooling remain next steps."
+  },
+  {
+   "path": [
+    "projectData",
+    "brakeSim",
+    "highlights",
+    4
+   ],
+   "from": "Carried braking heat and pad load into FEA and a fatigue study of a normal lap. Based on test-day results, the lowest factor of safety is 2.95; based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, it is 1.19.",
+   "value": "Carried braking heat and pad load into FEA and a fatigue study of the same lap. Based on test-day results, the lowest factor of safety is 2.95; based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, it is 1.19."
+  },
+  {
+   "path": [
+    "projectData",
+    "brakeSim",
+    "details",
+    3,
+    "points",
+    1
+   ],
+   "from": "Strength is calculated for a settled normal lap, braking heat and pad load together, against the 276 MPa tensile strength of the iron, reduced for temperature. Based on test-day results: lowest factor of safety 2.95. Based on the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target: 1.19.",
+   "value": "Strength is calculated over one settled lap, braking heat and pad load together, against the 276 MPa tensile strength of the iron, reduced for temperature. Based on test-day results: lowest factor of safety 2.95. Based on the worst case, assuming perfect driving conditions and 2,450 N of downforce at 65 mph, the design target: 1.19."
+  },
+  {
+   "path": [
+    "projectData",
+    "brakeSim",
+    "details",
+    3,
+    "points",
+    3
+   ],
+   "from": "The fatigue study counts the stress history of the worst-case lap to the first crack. Worst-case fatigue life: 15 endurance events of 22 km each, against a goal above three. Calculated, not measured.",
+   "value": "The fatigue study counts the stress history of the worst-case lap to the first crack. Worst-case fatigue life: 15 endurance events (22 laps of 1 km each), against a goal above three. Calculated, not measured."
+  },
+  {
+   "path": [
+    "projectData",
+    "brakeSim",
+    "gallery",
+    5,
+    "caption"
+   ],
+   "from": "Worst-case fatigue life: 15 endurance events of 22 km each (perfect driving, 2,450 N of downforce)",
+   "value": "Worst-case fatigue life: 15 endurance events, each 22 laps of 1 km (perfect driving, 2,450 N of downforce)"
+  },
+  {
+   "path": [
+    "projectData",
+    "ftc",
+    "details",
+    2,
+    "points",
+    1
+   ],
+   "from": "Combined odometry and encoders for autonomous position feedback beyond dead reckoning alone.",
+   "value": "Combined odometry and encoders to give the autonomous program the robot's position."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "description"
+   ],
+   "from": "A Mk.7-to-Mk.8 redesign connecting cockpit packaging, U-joint kinematics, shaft sizing, and personally fabricated hardware.",
+   "value": "Mk.7’s free play grew from 5° to 10° after approximately 40 km, and two screws in its lower shaft sheared. For Mk.8 I redesigned the column and made its shafts, bearing cages, and rack mounts."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "engineering",
+    "checks",
+    5,
+    2
+   ],
+   "from": "Wheel 3.5 in closer; bearing cages 0.9 kg lighter.",
+   "value": "Wheel 3.5 in closer; bearing cages 0.9 kg lighter. The wheel also sits 15° more vertical."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "vineRobot",
+    "description"
+   ],
+   "from": "A soft-robot pressure vessel revised after deformation and drivetrain failures, then used for a 45-run cross-section study.",
+   "value": "A vine robot grows by turning itself inside out under air pressure. I built this test rig, reinforced it after the first vessel deformed at 1.2 psi, and ran 45 tests to validate our group’s model."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "javelin",
+    "deck"
+   ],
+   "from": "Translate a speed target into an integrated airframe.",
+   "value": "A four-motor aircraft designed to take off vertically and reach 300 km/h. In progress."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "javelin",
+    "description"
+   ],
+   "from": "A built tail-sitter concept whose 26-item requirements review separates packaging progress from flight performance still to be demonstrated.",
+   "value": "The airframe and electronics are integrated, and 23 of 26 requirements were met in the April 2026 review. Flight tests follow the control and fail-safe work."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "scanner",
+    "description"
+   ],
+   "from": "A two-week scanner build revised from servo scanning to a Cartesian gantry, then checked through calibration and a 2,206-point scan.",
+   "value": "Our first scanner turned on two servos, and its angle was off by more than 10°. We replaced it with a gantry, which took 2,206 readings. After calibration, distance error is below 3% beyond 30 cm."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "description"
+   ],
+   "from": "A Mk.7-to-Mk.8 rotor redesign connects an endurance thermal model to lighter geometry, strength on a normal lap, worst-case fatigue life, and brake-system integration.",
+   "value": "The current rotor, V3, has 22% less mass than Mk.7’s. In the temperature model, the front rotor spends 94.2% of the time at 350–450°C after three warm-up laps."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "engineering",
+    "checks",
+    3,
+    0
+   ],
+   "from": "Strength on a normal lap",
+   "value": "Strength over one lap"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "engineering",
+    "checks",
+    4,
+    2
+   ],
+   "from": "15 endurance events of 22 km each. The target is more than three.",
+   "value": "15 endurance events (22 laps of 1 km each). The target is more than three."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "chapters",
+    3,
+    "cases",
+    "caption"
+   ],
+   "from": "Strength of V3 on a normal lap, based on test-day results and on the worst case, and its worst-case fatigue life.",
+   "value": "Strength of V3 over one lap, based on test-day results and on the worst case, and its worst-case fatigue life."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "chapters",
+    3,
+    "cases",
+    "head",
+    0
+   ],
+   "from": "Normal lap",
+   "value": "One lap"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "chapters",
+    3,
+    "cases",
+    "rows",
+    4,
+    2
+   ],
+   "from": "15 endurance events of 22 km each",
+   "value": "15 endurance events (22 laps of 1 km each)"
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "description"
+   ],
+   "from": "Mk.7 build lessons informed a Mk.8 shell with local reinforcement, practical layup geometry, and planned access for repairs.",
+   "value": "I built the Mk.8 shell from 20 main plies of 3K twill, with small patches where the driver sits. It is trimmed and ready to implement on Mk.8."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "engineering",
+    "iteration"
+   ],
+   "from": "Mk.7 fabrication experience drove the Mk.8 support and service requirements. The completed shell establishes manufacturability and is ready to implement on Mk.8; support, driver fit, and removal are stated as design intent.",
+   "value": "Building Mk.7 set the support and service requirements for Mk.8. The finished shell is ready to implement on Mk.8; support, driver fit, and removal are design goals, not test results."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "recordNote"
+   ],
+   "from": "The tour illustrates how the shell was made; its layers are schematic. The build uses 20 main plies plus 5–10 plies of local reinforcement patches. The record documents fabrication and design intent, without laminate coupon-test results.",
+   "value": "The tour illustrates how the shell was made. Its 20 layers stand for the 20 main plies; the patches between them are schematic in number, size, and place. The build uses 5–10 plies of local reinforcement patches. The record documents fabrication and design intent, without laminate coupon-test results."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "description"
+   ],
+   "from": "A design-and-fabrication project connecting the Mk.7 seat’s folded-panel geometry to the surrounding vehicle package.",
+   "value": "Mk.6 drivers reported sliding around in their seat. For Mk.7 I cut and bent a seat with folded sides from 5052-H32 aluminum. It has been in use for two years without a failure."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "materialTest",
+    "description"
+   ],
+   "from": "Membrane tension and rod bending tests connect specimen preparation, fixture limits, data fitting, and uncertainty to the vine model.",
+   "value": "I tested 30 fabric and film specimens and 11 bamboo rods, so our vine robot model uses measured stiffness instead of values from the literature."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "pool",
+    "description"
+   ],
+   "from": "A compact cue launcher whose working mechanism required changes to plate fabrication, cue machining, and crowded interfaces.",
+   "value": "Beginners and people with hand disabilities played noticeably better with it than with a standard cue. I made the cue and its base."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "description"
+   ],
+   "from": "Material cost, CNC setup, drilling templates, and finish sequencing connected the body geometry to working guitar hardware.",
+   "value": "I glued seventeen walnut strips into one board, routed the body from it, finished it in white, and fitted the neck and electronics."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "engineering",
+    "iteration"
+   ],
+   "from": "Pocket and drilling checks occurred before the finish made rework more costly. Repeated preparation, drying, and coats extended finishing beyond a week, showing how process sequence shaped the final build.",
+   "value": "I checked the pockets and holes before the finish, while rework was still cheap. Sanding, drying, and repeated coats then took more than a week."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "education",
+    "description"
+   ],
+   "from": "A guitar kit with a $100 target price, revised through age-specific build trials and feedback on wiring, instructions, and classroom use.",
+   "value": "The first kit was too easy for ages 8 and 9, so we added assembly steps. One ninth grader and two eighth graders then built the second kit in about 45 minutes."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ftc",
+    "description"
+   ],
+   "from": "Competition robotics connecting intake, transfer, lift, deposit, and autonomous feedback through a championship-winning team season.",
+   "value": "The robot scored six cones in about 25 seconds in one autonomous run. The team earned Massachusetts Championship Tournament Winning Alliance."
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ftc",
+    "engineering",
+    "checks",
+    1,
+    2
+   ],
+   "from": "Position feedback supported motion beyond dead reckoning alone.",
+   "value": "Odometry and encoders gave the autonomous program the robot’s position."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    5,
+    "items",
+    1,
+    "value"
+   ],
+   "from": "About 5 endurance events for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section.",
+   "value": "About 5 endurance events if every corner reaches 100 N·m. That is for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    6,
+    "items",
+    2,
+    "value"
+   ],
+   "from": "The Mk.8 revision moved the wheel 3.5 inches closer to the driver and reduced bearing-cage mass by 0.9 kg relative to Mk.7. As steering lead in the Cockpit subteam, I wrote the system’s requirements document. It required the column to turn steering-wheel motion into wheel motion, to achieve Ackermann geometry together with the front-knuckle steering arms, to minimize steering force, to mount through brackets welded to the chassis, and to stay clear of the suspension and the driver’s legs. Cockpit-template clearance, dashboard space, ingress, and hardware access then set the shaft path before sizing.",
+   "value": "The Mk.8 revision moved the wheel 3.5 inches closer to the driver, 20.5 in against 24 in, and reduced bearing-cage mass by 0.9 kg relative to Mk.7. As steering lead in the Cockpit subteam, I wrote the system’s requirements document. It required the column to turn steering-wheel motion into wheel motion, to achieve Ackermann geometry together with the front-knuckle steering arms, to minimize steering force, to mount through brackets welded to the chassis, and to stay clear of the suspension and the driver’s legs. Cockpit-template clearance, dashboard space, ingress, and hardware access then set the shaft path before sizing."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    6,
+    "items",
+    8,
+    "label"
+   ],
+   "from": "Notes on the record",
+   "value": "Wheel angle and U-joint angle"
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    6,
+    "items",
+    8,
+    "value"
+   ],
+   "from": "The original notes include wheel-orientation and column-posture figures without specifying both angle references. The overview emphasizes the documented 3.5-inch reach change.",
+   "value": "These are two different angles. The wheel itself sits 15° more vertical than on Mk.7, 78° against 63°, because the steering rack is mounted at a larger angle. The 55° is the operating angle of the two U-joints together, 27.5° each; on Mk.7 it was 60°, 30° each."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    0,
+    "items",
+    0,
+    "value"
+   ],
+   "from": "The thermal result covers 22 simulated laps, with the first three laps excluded from the working-temperature assessment.",
+   "value": "The thermal result covers 22 simulated laps, with the first three laps excluded from the working-temperature assessment. Each of these laps is 1,260 m, so the run is 27.7 km."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    4,
+    "items",
+    0,
+    "label"
+   ],
+   "from": "Normal lap",
+   "value": "Calculated lap"
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    4,
+    "items",
+    4,
+    "value"
+   ],
+   "from": "Stress history of the settled worst-case lap: heat stress at the start and end of nine braking zones plus the pad load of each wheel turn, by rainflow count, 22 laps and one warm-up and cool-down for each endurance event. Half of the mean stress is added to the amplitude, the harshest of three mean stress rules compared. Test data for a 228 MPa grey iron from the University of Waterloo fatigue database, scaled to Class 40 and to temperature. Life is read two standard deviations below the mean line.",
+   "value": "Stress history of the settled worst-case lap: heat stress at the start and end of nine braking zones plus the pad load of each wheel turn, by rainflow count, 22 laps of 1,000 m and one warm-up and cool-down for each endurance event. Half of the mean stress is added to the amplitude, the harshest of three mean stress rules compared. Test data for a 228 MPa grey iron from the University of Waterloo fatigue database, scaled to Class 40 and to temperature. Life is read two standard deviations below the mean line."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    4,
+    "items",
+    5,
+    "value"
+   ],
+   "from": "15 endurance events of 22 km each, counted to the first crack and rounded down. The first crack is expected at a pocket corner.",
+   "value": "15 endurance events of 22 km each (22 laps of 1 km), counted to the first crack and rounded down. The first crack is expected at a pocket corner."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    4,
+    "items",
+    7
+   ],
+   "value": {
+    "id": "brakeSim-lap-lengths",
+    "label": "Two lap lengths",
+    "value": "The fatigue life counts one endurance event as 22 laps of 1,000 m: the event’s 22 km divided by its 22 laps, with one warm-up and one cool-down. The temperature model drives 1,260 m a lap, the length of its track segments simplified from the Michigan 2024 map. Its 22 laps are 27.7 km, longer than one event."
+   },
+   "add": true
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    8,
+    "items",
+    4,
+    "value"
+   ],
+   "from": "One lap is based on test-day results, the other on the worst case, assuming perfect driving conditions and 2,450 N of downforce. That is the design target at 65 mph. Both take the braking heat and the pad load of a settled lap. Caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps.",
+   "value": "Strength over one lap is calculated twice: first based on test-day results, then on the worst case, assuming perfect driving conditions and 2,450 N of downforce. That is the design target at 65 mph. Both take the braking heat and the pad load of a settled lap. Caliper rebuilding, line inspection, rear-cooling work, and vehicle-temperature comparison remain next steps."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    8,
+    "items",
+    6,
+    "label"
+   ],
+   "from": "Strength on a normal lap",
+   "value": "Strength over one lap"
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "brakeSim",
+    "sections",
+    8,
+    "items",
+    7,
+    "value"
+   ],
+   "from": "At the February 2026 review the Mk.8 rotor was still a fallback design: a “sure thing” derived from the Mk.7 rotor (30 holes per revolution) and intended to brake much like Mk.7 while the thermal model remained unvalidated. Further iteration with the thermal model led to the lighter 72-hole rotor in the later design review. V3 followed from strength and fatigue on a normal lap: wider pocket corners lower the peak stress, and 60 holes in three sizes keep it light. Caliper rebuilding and brake-line inspection are still ahead. The cold rear rotor keeps airflow integration open; measured vehicle temperatures would complete the model-to-hardware comparison.",
+   "value": "At the February 2026 review the Mk.8 rotor was still a fallback design: a “sure thing” derived from the Mk.7 rotor (30 holes per revolution) and intended to brake much like Mk.7 while the thermal model remained unvalidated. Further iteration with the thermal model led to the lighter 72-hole rotor in the later design review. V3 followed from strength and fatigue over one lap: wider pocket corners lower the peak stress, and 60 holes in three sizes keep it light. Caliper rebuilding and brake-line inspection are still ahead. The cold rear rotor keeps airflow integration open; measured vehicle temperatures would complete the model-to-hardware comparison."
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "telecaster",
+    "sections",
+    2,
+    "items",
+    6,
+    "value"
+   ],
+   "from": "A brown sealer, primer, sanding and white coats from spray cans took more than a week.",
+   "value": "A sprayed brown sealer, primer, sanding and white spray-can coats took more than a week."
+  },
+  {
+   "path": [
+    "projectData",
+    "seat",
+    "gallery",
+    4
+   ],
+   "add": true,
+   "value": {
+    "src": "assets/editorial/seat-sheet-20270118/seat-sheet-1800.webp",
+    "alt": "CAD model of the Mk.7 seat's bent aluminum sheet on white",
+    "caption": "Seat sheet CAD"
+   }
+  },
+  {
+   "path": [
+    "caseStudyMedia",
+    "assets/editorial/seat-sheet-20270118/seat-sheet-1800.webp"
+   ],
+   "add": true,
+   "value": {
+    "kind": "cad",
+    "width": 1800,
+    "height": 1200,
+    "surface": "light"
+   }
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "seat",
+    "chapters",
+    0,
+    "image"
+   ],
+   "from": 0,
+   "value": 4,
+   "why": "item 20 of the same plan: the seat's first chapter shows the present sheet on white; the old picture stays in the gallery"
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "javelin",
+    "sections",
+    3,
+    "items",
+    0,
+    "value"
+   ],
+   "from": "The motors have been spun on a white bench stand; the aircraft has not flown.",
+   "value": "The motors have been spun on a white bench stand."
+  }
+ ],
+ "reading": [
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    1,
+    "paragraphs"
+   ],
+   "from": [
+    "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+    "I set both bends to 27.5°, the smallest angle the physical constraints allowed. The linear steering output is calculated, not yet measured."
+   ],
+   "value": [
+    "Cockpit clearance came first and set the shaft path. The steering rack is mounted at a larger angle than on Mk.7, so the wheel sits 15° more vertical. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+    "I set both bends to 27.5°, the smallest angle the physical constraints allowed. Together they turn the column 55°, against 60° on Mk.7. The linear steering output is calculated, not yet measured."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "steering",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "I sized each shaft by hand and checked it in FEA before making it. The lower shaft was run at 100 N·m, twice the calculated 50 N·m worst case: factor of safety 2.1 on the shaft section. The stress peak is at the fixed cross holes, where the model is held.",
+    "Its two screws are now M4, seated on flats. The fatigue estimate gives them about 5 endurance events."
+   ],
+   "value": [
+    "I sized each shaft by hand and checked it in FEA before making it. The lower shaft was run at 100 N·m, twice the calculated 50 N·m worst case: factor of safety 2.1 on the shaft section. The stress peak is at the fixed cross holes, where the model is held.",
+    "Its two screws are now M4, seated on flats. If every corner reached that 100 N·m, the estimate gives them about 5 endurance events."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "brakeSim",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "I calculated a normal lap twice: based on test-day results, and based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, the design target at 65 mph.",
+    "The table gives both results and the worst-case fatigue life. They are calculated, not measured."
+   ],
+   "value": [
+    "I calculated one lap twice: based on test-day results, and based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, the design target at 65 mph.",
+    "The lowest factor of safety is 2.95 based on test-day results and 1.19 based on the worst case. The worst-case fatigue life is 15 endurance events (22 laps of 1 km each). These figures are calculated, not measured."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "chapters",
+    0,
+    "paragraphs"
+   ],
+   "from": [
+    "The Mk.8 shell adds shoulder and hip support above the seat pan while fitting around harness routing, frame tubes, and bodywork.",
+    "Mk.7 build experience made cockpit access and serviceability design requirements alongside lateral support. The geometry had to accommodate both the driver and the work of installing or repairing the shell."
+   ],
+   "value": [
+    "The Mk.8 seat needs shoulder and hip support above the seat pan. It also has to clear the harness routing, frame tubes, and bodywork.",
+    "Building Mk.7 showed me that access matters too. So the shell is designed to come out for repair and go back in within a race weekend."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "chapters",
+    1,
+    "paragraphs"
+   ],
+   "from": [
+    "Full-shell carbon plies provide the main support, with small patches adding material only in selected regions. This avoids increasing thickness across the entire shell.",
+    "The stiffness-to-weight benefit comes with mold preparation, layup, and trimming work. Practical cloth access constrained which surfaces and edges could be manufactured."
+   ],
+   "value": [
+    "Twenty main plies of 3K twill make up the shell. Small patches, cut from offcuts, add material only where the driver sits.",
+    "There are 5–10 plies of these patches. Adding them only there avoids thickening the whole shell."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "chapters",
+    2,
+    "paragraphs"
+   ],
+   "from": [
+    "The fabricated shell uses EL2 resin and 3K, 200 g/m² twill: 20 main plies plus 5–10 local reinforcing plies.",
+    "Layup, cure, demolding, and trimming produced the cockpit component shown in the photographs. The tour’s 20 layers stand for the 20 main plies; the patches between them are schematic in number, size, and place."
+   ],
+   "value": [
+    "I built a male mold from 3D-printed blocks and filled the gaps with putty. I draped the cloth over it, brushed on EL2 resin by hand, and put the layup under a vacuum bag.",
+    "After the cure I demolded the shell and trimmed it to its final outline."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "The completed, trimmed shell demonstrates that the geometry and layup could be manufactured. Race-weekend removal, repair, and reassembly informed its surrounding interfaces.",
+    "The shell is cured, demolded, and trimmed. It is ready to implement on Mk.8; its cockpit requirements stand as design intent rather than test evidence."
+   ],
+   "value": [
+    "The shell is cured, demolded, and trimmed. It is ready to implement on Mk.8.",
+    "Support, driver fit, and quick removal are design goals, not test results."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    0,
+    "paragraphs"
+   ],
+   "from": [
+    "Smaller walnut pieces made the guitar body more economical than a single large blank. Titebond III and overnight clamping prepared the glue-up for machining.",
+    "That material route traded lower stock cost for preparation and waiting time, while keeping the objective of a playable instrument built from raw materials."
+   ],
+   "value": [
+    "Seventeen small walnut strips cost less than one large blank. I glued them with Titebond III and clamped them overnight.",
+    "That added preparation and a night of waiting before any machining."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    1,
+    "paragraphs"
+   ],
+   "from": [
+    "ShopBot toolpaths cut the body outline, electronics pocket, and wiring channels. Hold-down planning kept the blank controlled while preserving access for those cuts.",
+    "The inner wire holes were drilled in the strips before the glue-up, because a drill could not reach them in the finished board. The slot in the front face was cut directly on the ShopBot, and the output-jack hole in the side was drilled later, located with the template. All of it came before sanding and finishing, while the body remained accessible."
+   ],
+   "value": [
+    "I drilled the inner wire holes in the strips before the glue-up, because a drill could not reach them afterward.",
+    "Then I screwed the board down at its four corners, and a ShopBot CNC router cut the pockets, the front wire slot, and the outline."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    2,
+    "paragraphs"
+   ],
+   "from": [
+    "Templates I laser-cut myself transferred planned hole locations into hand-drilling operations and checked pocket geometry after CNC machining.",
+    "Templates reduced dependence on hand measurements. Checking interfaces before the finish kept fit problems accessible during fabrication and connected assembly features to the body geometry."
+   ],
+   "value": [
+    "I laser-cut a template to check the routed pockets and to place the output-jack hole in the side.",
+    "I did both before the finish went on, while a fit problem was still easy to fix."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "telecaster",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "The completed guitar is strung and playable, with Fender Deluxe Drive pickups, working controls, and an output jack. I built its walnut body from seventeen raw strips.",
+    "A brown sealer went on the bare walnut first, then primer, sanding, and repeated white coats from spray cans. Surface preparation, drying, and the coats took more than a week in a temporary paint setup. Electronics installation followed finishing, completing the sequence from walnut glue-up to a functioning instrument."
+   ],
+   "value": [
+    "The guitar is strung and playable, with a bought neck, Fender Deluxe Drive pickups, and working controls. I built its walnut body from seventeen raw strips.",
+    "The finish took more than a week. I sprayed a brown sealer on the bare walnut, primed and sanded it, then built up white coats from spray cans. The hardware and electronics went on last."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ftc",
+    "chapters",
+    0,
+    "paragraphs"
+   ],
+   "from": [
+    "Intake, transfer, lift, and deposit had to hand cones between mechanisms repeatedly while remaining serviceable during the 2022–2023 season.",
+    "As Senior Mechanical Engineer on Pioneer Robotics FTC Team 12589, I contributed to the linkage extension, claw and arm intake, string-driven slide, rotational deposit, and mecanum drivetrain. I also instructed and onboarded new team members in mechanical design, CAD, prototyping and shop safety."
+   ],
+   "value": [
+    "The robot had to collect, transfer, lift, and place cones, again and again, and stay quick to repair.",
+    "As Senior Mechanical Engineer I worked on the linkage, the claw and arm, the lift, the deposit, and the drivetrain. I also taught new members mechanical design, CAD, prototyping, and shop safety."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ftc",
+    "chapters",
+    1,
+    "paragraphs"
+   ],
+   "from": [
+    "Linkage extension reduced unnecessary autonomous chassis travel. The claw and arm collect and transfer the cone, a string-driven slide provides height, and rotational deposit completes placement.",
+    "Moving positioning work into these mechanisms makes handoff geometry and timing part of the complete scoring sequence, alongside drivetrain motion."
+   ],
+   "value": [
+    "A linkage reaches out for the cones, so the chassis has to move less.",
+    "The claw and arm hand each cone to a ring on the string-driven lift. The ring then turns the cone upright over the pole."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ftc",
+    "chapters",
+    2,
+    "paragraphs"
+   ],
+   "from": [
+    "Belt-driven mecanum wheels provide field maneuverability, while odometry and encoders add autonomous position feedback beyond dead reckoning.",
+    "Driver practice and repeated competition cycles shaped the assembly alongside access for quick repairs. Integration had to support robot movement and maintenance of the mechanisms used throughout the scoring sequence."
+   ],
+   "value": [
+    "Each motor drives a mecanum wheel through a toothed belt, so the robot can move sideways as well as forward.",
+    "Odometry and encoders tell the autonomous program where the robot is."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "ftc",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "The team earned Massachusetts Championship Tournament Winning Alliance, plus Motivate and Gracious Professionalism awards. The scoreboard records a 269-point alliance score shared by two teams in Qualification 5 at the Massachusetts State Championship. Like the awards, it reflects the combined robot, controls, drivers and team effort rather than any single mechanism.",
+    "The season developed mechanism iteration and integration skills later used in Formula SAE. The team scored six cones in about 25 seconds in one autonomous run. That count comes from the recording, not the championship result. Reliability was not measured."
+   ],
+   "value": [
+    "The robot scored six cones in about 25 seconds in one autonomous run, counted from the recording. Reliability was not measured.",
+    "The team earned Massachusetts Championship Tournament Winning Alliance, plus the Motivate and Gracious Professionalism awards. The 269-point score, from Qualification 5 at the state championship, belongs to an alliance of two teams."
+   ]
+  },
+  {
+   "path": [
+    "caseStudyData",
+    "javelin",
+    "chapters",
+    3,
+    "paragraphs"
+   ],
+   "from": [
+    "The airframe is complete, with electronics integrated. The motors have been spun on a bench stand, but the aircraft has not flown.",
+    "300 km/h is still a design target."
+   ],
+   "value": [
+    "The project is in progress. The airframe is complete, with electronics integrated, and the motors have been spun on a bench stand.",
+    "300 km/h is still a design target."
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "path": [
+    "caseStudyData",
+    "carbonSeat",
+    "chapters",
+    3,
+    "title"
+   ],
+   "from": "Completed shell and functional evidence",
+   "value": "Finished shell, ready for Mk.8"
+  }
+ ]
+}

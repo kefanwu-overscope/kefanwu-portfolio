@@ -68,7 +68,7 @@ const POINTS = 9, SPREAD = Array.from({ length: POINTS }, (unused, j) => { const
 const seconds = (c) => c.jig || 0;
 // Colours of the metal beside and on a bead once it has cooled (linear, times the steel's own): schematic, as the tour's other welds.
 const lerpStops = (stops, x) => { let k = 1; while (k < stops.length - 1 && x > stops[k][0]) k += 1; const [a, A] = stops[k - 1], [b, B] = stops[k]; return mix(A, B, clamp((x - a) / (b - a))); };
-const STEEL = [0.2462, 0.26636, 0.29177], BEAD_TINT = [[0, [1.35, 1.12, 0.78]], [0.55, [1.25, 0.95, 0.72]], [0.85, [0.8, 0.72, 0.98]], [1, [0.72, 0.84, 1.12]]];
+const STEEL = [0.264, 0.264, 0.264], BEAD_TINT = [[0, [1.35, 1.12, 0.78]], [0.55, [1.25, 0.95, 0.72]], [0.85, [0.8, 0.72, 0.98]], [1, [0.72, 0.84, 1.12]]];
 const TUBE_TINT = [[0, [0.86, 0.9, 1.0]], [3.5, [0.62, 0.78, 1.16]], [5.5, [0.82, 0.66, 0.98]], [7.5, [1.22, 0.84, 0.52]], [10, [1.24, 1.1, 0.78]], [14, [1, 1, 1]]];
 function beads(pose, out, attributes) {
   const s = seconds(pose.channels), colour = attributes?.color?.array, heat = attributes?.tourHeat?.array; let v = 0;
@@ -110,13 +110,13 @@ const here = (c, pose) => seconds(c) > 0 && (pose?.assets === undefined || pose.
 // (as the next beat brings its shaft, all of this goes into the white)
 const leaving = (c) => 1 - smooth((c.weldStand || 0) / 0.5);
 // (while the view is close on the cage, the jig's two ends and the chassis go into the white before they would come under the words)
-const closeUp = (s) => { const k = during(s, 2.7, 3.25) * (1 - during(s, 5.7, 6.3)); return { focus: JIG_AT, near: 900 * (62 / 900) ** k * MM, far: 1400 * (118 / 1400) ** k * MM, presence: 1 }; };
+const closeUp = (s) => { const k = during(s, 2.1, 3.0) * (1 - during(s, 5.98, 6.5)); return { focus: JIG_AT, near: 900 * (62 / 900) ** k * MM, far: 1400 * (118 / 1400) ** k * MM, presence: 1 }; };
 const loaded = (window, move) => (c, pose) => { const s = seconds(c), seen = here(c, pose) ? window(s) * leaving(c) : 0; return seen > 0 ? { visible: true, opacity: seen, position: move ? scale(move(s), MM) : [0, 0, 0], quaternion: HOME, fade: closeUp(s) } : { visible: false }; };
 const barAt = (s) => 1 - during(s, ...T.bar) + during(s, ...T.off), barSeen = (s) => during(s, T.bar[0], T.bar[0] + 0.45) * (1 - during(s, T.off[1] - 0.4, T.off[1])), barMove = (s) => scale(OFF, 185 * barAt(s));
 const clampMove = (side) => (s) => add(barMove(s), scale(flip(OPENS, side), 34 * (1 - during(s, ...T.clamps) + during(s, ...T.open))));
 const clampSeen = (s) => during(s, T.clamps[0], T.clamps[0] + 0.25) * (1 - during(s, T.off[1] - 0.4, T.off[1]));
 export const JIG_KIT = Object.freeze({
-  files: Object.freeze({ jig: Object.freeze({ file: '../steering-jig-20270115/steering-jig.glb.gz', scale: MM, origin: JIG_AT }) }),
+  files: Object.freeze({ jig: Object.freeze({ file: '../steering-jig-20270118/steering-jig.glb.gz', scale: MM, origin: JIG_AT }) }),
   parts: Object.freeze([['chassis', loaded((s) => during(s, ...T.chassis))], ['bar', loaded(barSeen, barMove)], ['clamp-right', loaded(clampSeen, clampMove(1))], ['clamp-left', loaded(clampSeen, clampMove(-1))]]
     .map(([node, place]) => Object.freeze({ name: `jig-${node}`, file: 'jig', node, place, dissolve: true, material: { arcLit: true, machine: true } }))),
 });

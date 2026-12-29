@@ -1104,7 +1104,7 @@ The beat's title, line and evidence are the page's own supplement section "Fatig
 | Item | Value | Source |
 |---|---|---|
 | Load case | "±100 N·m, fully reversed once per corner: 279 cycles per 22 km endurance event on the Michigan 2024 course (1,260 m lap, 16 corners)." | the owner (100 N·m; one reversal per corner; 22 km; the Michigan 2024 course of the brake simulation); the lap and its 16 corners from that simulation's track; 22 km = 17 laps and 7 corners = 279 cycles (agent arithmetic) |
-| Life | "About 5 endurance events for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section." | the owner ("about 5", class 12.9, fastener data, "predicted infinite life" for the shaft); the agents' estimate gave 4.73 and 6.00 endurance events for the two screws (below) |
+| Life (2026-12-28) | "About 5 endurance events if every corner reaches 100 N·m. That is for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section." | the owner ("about 5", class 12.9, fastener data, "predicted infinite life" for the shaft); the agents' estimate gave 4.73 and 6.00 endurance events for the two screws (below) |
 | Numbers | "Screws: on the order of 10³ cycles. Plain shaft section: 127.6 MPa alternating (von Mises)." | the estimate (1,320 and 1,675 cycles); √3·16T/(πd³) on the plain Ø19.05 mm section at 100 N·m (a von Mises equivalent of the torsional shear) |
 | Screw fit | "Each passes through the shaft, with a nylon lock nut on the far side." | the owner |
 | Basis | "An estimate, not a test. It assumes the screws bear snugly in their holes; the tightening torque is not known and was assumed; the 100 N·m case is twice the 50 N·m design load." | the analysis' assumptions; the owner (the torque not remembered, an assumed value allowed); the page's 50 N·m calculated design load |
@@ -1116,7 +1116,7 @@ ever fatigue-tested (the owner said only that he does not remember the torque); 
 
 On stage: the title is the load case's first clause ("±100 N·m, fully reversed once per corner"; narrow stages
 "±100 N·m, fully reversed"), the line is the life item (narrow stages: its first clause, "About 5 endurance events
-for the two M4 class 12.9 cross screws"), the evidence "Estimate" (the basis item's word), the eyebrow "Fatigue".
+if every corner reaches 100 N·m"), the evidence "Estimate" (the basis item's word), the eyebrow "Fatigue".
 The legend reads "Von Mises stress (MPa)", "0" and "1,100+". No line names a material, says which screw fails first,
 or states a pass or fail; the page's factor of safety 2.1 is not restated or changed.
 
@@ -2927,7 +2927,7 @@ own overlay kind `compare`, which wraps the shared toolkit; no shared file knows
 **The first prototype** (2027-01-16 files). From the owner: the first version had no four stabilizers at the rear; a prototype printed in grey-white PLA was put on a stick through its center
 of mass and held out of a car's sunroof on the highway, and was very unstable; the four stabilizers were added after that. The center of gravity is at the center of thrust, level with the propellers (from the owner), so the stick stands there, 20 mm behind the middle of the body. Nothing more is known, and nothing more is said: not that the
 aircraft was stable afterwards, nor that the stabilizers were tested. Schematic: that the first shape was otherwise the present one (its wings are the package's own meshes, `body: { of }`; its
-body and stabilizers are built to the package's own radii and sections, without vents and screws); the plain fronts where the motors sit; the stick's size; the car, no real one; the roof's height; the air's streaks; and every angle, time and
+body and stabilizers are built to the package's own radii and sections, without vents and screws); the plain fronts where the motors sit; the stick's size; the car, no real one (realism-20261228: a plain painted roof with its two channels, windscreen, side glass, roof rails and the glass panel slid back, no maker's shape or name; its lacquer and glass mirror a drawn sky, `lacquer`); the roof's height; the air's streaks; and every angle, time and
 growth of the swing (`swingAt`), which is a picture of "very unstable" and not data. The swing is a plain function of the tour's time, so seeking is exact. The prototype lies over the aircraft by a
 hair and gives way to it, so nothing jumps. The assembly and tube steps lost 1.7 s at their ends in exchange.
 

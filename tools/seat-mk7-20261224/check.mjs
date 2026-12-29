@@ -21,7 +21,7 @@ import { crossing, selfCrossing } from './contact.mjs';
 import { OPEN, placeAt, share, UNITS_PER_MM } from './parts.mjs';
 import { join } from './solids.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), FOLDER = 'seat-mk7-20261224';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), FOLDERS = { 'studio-motion': 'seat-mk7-20270118', 'model-tour': 'seat-mk7-20261224' };
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex'), own = (bytes) => new Uint8Array(bytes).buffer; // (a buffer of its own, from byte 0)
 const round = (v, digits = 3) => +v.toFixed(digits), mm = (v) => v / UNITS_PER_MM;
 
@@ -100,7 +100,7 @@ export const FREE = [['pan', 'made', 'short', 0], ['pan', 'flat', 'long', 0], ['
 
 export function check({ folder = null, opening = 40, folds = 10, torch = 420, stroke = 24 } = {}) {
   const failures = [], fail = (ok, text) => { if (!ok) failures.push(text); return ok; }, out = {};
-  const dir = (kind) => folder || path.join(ROOT, 'assets', kind, FOLDER), one = (kind, test) => { const all = fs.readdirSync(dir(kind)).filter((f) => test.test(f)); fail(all.length === 1, `${kind}: ${all.length} files of a kind`); return path.join(dir(kind), all[0]); };
+  const dir = (kind) => folder || path.join(ROOT, 'assets', kind, FOLDERS[kind]), one = (kind, test) => { const all = fs.readdirSync(dir(kind)).filter((f) => test.test(f)); fail(all.length === 1, `${kind}: ${all.length} files of a kind`); return path.join(dir(kind), all[0]); };
 
   // 1. files
   const pack = readPackage(one('studio-motion', /^manifest\./)), kits = { plasma: one('model-tour', /^plasma-cutter\./), bender: one('model-tour', /^sheet-bender\./) };

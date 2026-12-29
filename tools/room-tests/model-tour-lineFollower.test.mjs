@@ -12,7 +12,7 @@ import { WORDS } from '../../project-model-tour-line-live-20261227.js';
 import { LAP, RIG } from '../../project-model-tour-line-rig-20261227.js';
 import { TOUR } from '../../project-model-tour-lineFollower-20261227.js';
 
-const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/line-follower-20261227/';
+const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/line-follower-20270118/';
 const file = readdirSync(new URL(PACKAGE, root)).find((f) => f.startsWith('manifest.')), manifest = JSON.parse(read(PACKAGE + file)), state = RIG.prepare(manifest), timeline = buildTimeline(TOUR);
 const poseAt = (t) => RIG.pose(state, { channels: Object.fromEntries(RIG.channels.map((name) => [name, channelAt(timeline, t, name)])), t });
 const placed = (pose, node) => RIG.transform(state, pose, { name: node.name, group: node.group, position: node.transform.position, quaternion: node.transform.quaternion });
@@ -56,5 +56,5 @@ test('The first picture is the cover and the last one too, and everything is fou
   assert.deepEqual(tourConflicts(timeline), []);
   assert.ok(existsSync(new URL('assets/model-tour/line-follower-fea-20261227/side-load-field.bin.gz', root)));
   assert.match(read('project-case-3d.js'), new RegExp(`lineFollower: '${PACKAGE}${file.replaceAll('.', '\\.')}'`));
-  const arrival = JSON.parse(read('assets/detail-drawing-home-20261227/provenance.json')).projects.lineFollower, row = /lineFollower: \['(\w+)', (\d), 'home-20261227'\]/.exec(read('project-motion-arrival.js')); assert.ok(JSON.stringify(arrival).includes(row[1])); assert.equal(+row[2], 5);
+  const row = /lineFollower: \['(\w+)', (\d), 'home-(\d+)'\]/.exec(read('project-motion-arrival.js')), arrival = JSON.parse(read(`assets/detail-drawing-home-${row[3]}/provenance${row[3] === '20261227' ? '' : '-lineFollower'}.json`)).projects.lineFollower; assert.ok(JSON.stringify(arrival).includes(row[1])); assert.equal(+row[2], 5);
 });

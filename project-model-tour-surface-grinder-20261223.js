@@ -26,10 +26,11 @@ const stepOf = (passes) => -2 * PASS.first / (passes - 1);
 // The magnetic table's, the paint's and the wheel's finishes: slots as a model's manifest writes them (sRGB here, made linear below).
 const paint = (color, more = {}) => ({ color, metalness: 0, roughness: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.3, ...more }), axis = [0, 0, 1];
 export const MACHINE_SLOTS = Object.freeze({
-  'Machine paint, cream': paint('#bcb493'), 'Machine paint, blue': paint('#0c1050', { roughness: 0.4 }), 'Machine paint, dark': paint('#33363b', { roughness: 0.5 }), 'Machine black': paint('#17181a', { roughness: 0.34 }),
+  // (every coat a neutral grey since realism-20270118, `blue` too, whose name the file's parts ask for: the owner wants no violet or blue on the page, and the disc is what is looked at)
+  'Machine paint, cream': paint('#b9b8b4'), 'Machine paint, blue': paint('#5c5d5e', { roughness: 0.46 }), 'Machine paint, dark': paint('#353636', { roughness: 0.5 }), 'Machine black': paint('#17181a', { roughness: 0.34 }),
   'Machine cover, black cloth': paint('#1c1d1f', { roughness: 0.92, clearcoat: 0 }), 'Machine button, green': paint('#1d7a45'), 'Machine button, red': paint('#b3261e'),
   'Machined steel': { color: '#b9bcbf', metalness: 0.92, roughness: 0.32 },
-  'Magnetic table, ground steel': { color: '#85888b', metalness: 0.88, roughness: 0.36, finish: { bare: { axis, scale: 1.4, tone: 0.06, cut: 0.95 } } },
+  'Magnetic table, ground steel': { color: '#868686', metalness: 0.88, roughness: 0.36, finish: { bare: { axis, scale: 1.4, tone: 0.06, cut: 0.95 } } },
   'Magnetic table, brass lines': { color: '#b3934f', metalness: 0.9, roughness: 0.38 },
   'Grinding wheel, abrasive': { color: '#d9d2c6', metalness: 0, roughness: 0.96, procedural: { type: 'noise', coordinateSpace: 'object', scale: 75, mappingScale: [1, 1, 1], detail: 2, roughness: 0.6, lacunarity: 2.3, ramp: [{ position: 0.3, color: '#b9b0a2' }, { position: 0.72, color: '#eee9e0' }], bumpStrength: 0.6, bumpDistance: 0.01 } },
 });
@@ -70,13 +71,13 @@ const FLOOR = Object.freeze({ key: 'brake-grinder-floor', fade: true, uniforms: 
 //           how far the table stands off its stroke, mm to the operator's right and away from them (while the disc is laid on it: 0 as soon as a
 //           pass begins);
 //           where the machine goes white with its distance from the wheel, mm (its guard never does); and how much of the saddle's colour is left, of
-//           which a close view would show no more than a blue haze under the table
+//           which a close view would show no more than a haze under the table
 //   passes  how many strokes take the wheel across the disc (15: one every 12.5 mm, less than its width). Fewer are a time lapse, each still
 //           from side to side; `pass` then runs from 0 to that
 //   side    1: the first stroke begins with the disc at the operator's right; -1: at the left
 //   frame   where the magnetic table's middle stands in the model's units, and its units a millimetre: by default so that the disc
 //           lies at the model's own middle
-export function surfaceGrinder({ shown, name = 'grinder', base = './assets/model-tour/brake-front-20270107/', manifest = `./assets/studio-motion/${PACKAGE}`, wait = 4000, passes = PASSES, side = 1, frame = { origin: [0, 0, FRAME.origin[2] - DISC.thickness / 2 * FRAME.unit], unit: FRAME.unit } } = {}) {
+export function surfaceGrinder({ shown, name = 'grinder', base = './assets/model-tour/brake-front-20270118/', manifest = `./assets/studio-motion/${PACKAGE}`, wait = 4000, passes = PASSES, side = 1, frame = { origin: [0, 0, FRAME.origin[2] - DISC.thickness / 2 * FRAME.unit], unit: FRAME.unit } } = {}) {
   if (typeof shown !== 'function') throw new Error('Surface grinder: shown(pose) says how far the work is.');
   const { unit } = frame, point = (at) => at.map((v, k) => frame.origin[k] + v * unit), focus = point([0, 0, DISC.thickness]), still = [0, 0, 0, 1];
   const about = (a, degrees) => { const half = degrees * Math.PI / 360; return [a[0] * Math.sin(half), a[1] * Math.sin(half), a[2] * Math.sin(half), Math.cos(half)]; };

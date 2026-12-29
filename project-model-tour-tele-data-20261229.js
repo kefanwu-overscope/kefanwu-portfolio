@@ -61,6 +61,6 @@ export const PARTS = Object.freeze({
   sand: [false, 'sand_block', 'sand_paper'],
   masks: [false, 'masks'],
   handle: [false, 'handle', 'handle_screws'],
-  can: [false, 'can', 'can_cap'],
+  can: [false, 'can', 'can_cap_sealer', 'can_cap_primer', 'can_cap'],
 });
 export const GROUP = Object.freeze(Object.fromEntries(Object.entries(PARTS).flatMap(([group, [, ...names]]) => names.map((name) => [name, group]))));

@@ -75,5 +75,5 @@ test('The pail is drawn once, far wall before near wall, and only a slot that as
   for (const [name, source] of [['studio-inspector.js', inspector], ['the tour', tour]]) assert.ok(source.includes("from './studio-finishes-20261223.js'"), name);
   // no other published live model asks for one, but those of the tours of the same weeks (their own look tests)
   const { projects } = JSON.parse(read('assets/studio-motion/index.json'));
-  for (const [project, entry] of Object.entries(projects)) if (!['vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim'].includes(project)) assert.ok(JSON.parse(read(`assets/studio-motion/${entry.manifest}`)).materials.every((m) => !m.finish), project);
+  for (const [project, entry] of Object.entries(projects)) if (!['steering', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim'].includes(project)) assert.ok(JSON.parse(read(`assets/studio-motion/${entry.manifest}`)).materials.every((m) => !m.finish), project);
 });

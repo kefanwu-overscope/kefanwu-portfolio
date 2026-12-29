@@ -1,0 +1,39 @@
+{
+  "project": "steering",
+  "revision": "home-models-20270118",
+  "what": "The wheel turns to one side and the other, and the shafts, joints and rack follow.",
+  "renderer": "Three.js r185 WebGL, the project inspector of the pages (tools/home-models-20261224)",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/steering/card.mjs",
+  "motionSha256": "ff764e3ad7c88b5d7c072340e1cde5f4b68b10e602e3724cdc043104743eb79c",
+  "sourceManifest": "assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json",
+  "sourceManifestSha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297",
+  "camera": {
+    "position": [
+      5.688638687133791,
+      6.244581222534176,
+      9.365671157836916
+    ],
+    "target": [
+      -0.16391944885253906,
+      1.2281055450439453,
+      0.16879463195800803
+    ],
+    "up": [
+      -0.22443523578674512,
+      0.9084287710088637,
+      -0.3526839845253447
+    ],
+    "zoom": 1,
+    "frameWidth": 8.000280263699034,
+    "frameAspect": 1.4988290398126465
+  },
+  "cover": "assets/editorial/home-models-20270118/steering-wide-1800.webp?v=1961fde7a187",
+  "frameCount": 121,
+  "fps": 40,
+  "width": 640,
+  "height": 427,
+  "bytes": 695298,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "chrome": "159.0.8154.58"
+}

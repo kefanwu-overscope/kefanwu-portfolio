@@ -38,7 +38,7 @@ test('The page section: five items, the beat quotes them verbatim; no material, 
   assert.equal(section.title, 'Fatigue estimate');
   assert.deepEqual(Array.from(section.items, (item) => item.value), [
     '±100 N·m, fully reversed once per corner: 279 cycles per 22 km endurance event on the Michigan 2024 course (1,260 m lap, 16 corners).',
-    'About 5 endurance events for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section.',
+    'About 5 endurance events if every corner reaches 100 N·m. That is for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section.',
     'Screws: on the order of 10³ cycles. Plain shaft section: 127.6 MPa alternating (von Mises).',
     'Each passes through the shaft, with a nylon lock nut on the far side.',
     'An estimate, not a test. It assumes the screws bear snugly in their holes; the tightening torque is not known and was assumed; the 100 N·m case is twice the 50 N·m design load.',
@@ -63,7 +63,7 @@ test('The page section: five items, the beat quotes them verbatim; no material, 
   // (clear-order-20261228: the title is what was decided about the screws, the page's own check; the load case and the shaft are on the page)
   assert.equal(byField.title.text, 'M4 screws on machined flats');
   assert.equal(byField.title.source, 'caseStudyData.steering.engineering.checks[4][2]');
-  assert.equal(byField.line.text, 'About 5 endurance events for the two M4 class 12.9 cross screws');
+  assert.equal(byField.line.text, 'About 5 endurance events if every corner reaches 100 N·m');
   assert.equal(byField.evidence.text, 'Estimate');
   assert.equal(beat.eyebrow, 'Screw life');
 });
@@ -198,7 +198,7 @@ test('The screws appear in the sheared-screws, three-fixes and fatigue beats onl
   const legend = beat.overlays.find((overlay) => overlay.kind === 'legend');
   assert.deepEqual([legend.label.text, ...legend.ticks.map((tick) => tick.text)], ['Von Mises stress (MPa)', '0', '1,100+']);
   assert(legend.draw[0] > beat.screwField.sweep[0] && legend.out[1] <= beat.screwField.out[0] + 0.1);
-  assert.equal(beat.overlays.length, 1, 'no arrows, fixtures or leaders: the legend only');
+  assert.equal(beat.overlays.filter(({ kind }) => kind !== 'edge').length, 1, 'no arrows, fixtures or leaders: the legend only (and the edge of the picture let go)');
 });
 
 test('Captions read: at least 4.3 s and 0.18 s a word, wide and narrow; the camera settles before the field sweeps', () => {

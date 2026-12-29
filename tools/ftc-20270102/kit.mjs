@@ -34,10 +34,24 @@ export function kit(add){
     const d=depth/2,w=width/2,k=Math.min(3,d*.32),q=Math.min(3.6,w*.3),j=Math.min(3,d*.36);
     const o=[[-d,-w],[-j,-w],[-j,-w+2.4],[j,-w+2.4],[j,-w],[d,-w],[d,-q],[d-k,-q],[d-k,q],[d,q],[d,w],[j,w],[j,w-2.4],[-j,w-2.4],[-j,w],[-d,w],[-d,q],[-d+k,q],[-d+k,-q],[-d,-q]];
     const s=new T.Shape(o.map(([x,y])=>new T.Vector2(x,y)));
-    for(const [x,y] of [[-d+k*.95,-w+k*1.05],[d-k*.95,-w+k*1.05],[-d+k*.95,w-k*1.05],[d-k*.95,w-k*1.05]]){const h=new T.Path();h.absarc(x,y,1.25,0,tau,true);s.holes.push(h);}
     const b=new T.ExtrudeGeometry(s,{depth:len,bevelEnabled:false,curveSegments:3}).translate(0,0,-len/2);
     if(along===X)b.rotateY(Math.PI/2);
-    put(g,'alloy',b,p,a);
+    // The sawn ends are a finish of their own: as bright as the sides they burn out, and only specks of the profile are left of them.
+    for(const [slot,{start,count}] of [['cut',b.groups[0]],['slide',b.groups[1]]]){
+      const part=new T.BufferGeometry();
+      for(const k of ['position','normal'])part.setAttribute(k,new T.BufferAttribute(b.attributes[k].array.slice(start*3,(start+count)*3),3));
+      if(slot==='cut'){put(g,slot,part,p,a);continue;}
+      // (the open grooves lie in their own shade: in the photographs they are the dark lines along the slides)
+      const [q3,n3]=['position','normal'].map(k=>part.attributes[k].array),[u,v3]=along===X?[2,1]:[0,1];
+      const all=(i,axis,size)=>[0,1,2].every(j=>Math.abs(Math.abs(q3[3*(i+j)+axis])-size)<.01),deep=i=>!all(i,u,d)&&!all(i,v3,w);
+      const sides={slide:[],groove:[]};
+      for(let i=0;i<q3.length/3;i+=3)sides[deep(i)?'groove':'slide'].push(i,i+1,i+2);
+      for(const [name,list] of Object.entries(sides)){
+        const own=new T.BufferGeometry();
+        for(const [k,from] of [['position',q3],['normal',n3]])own.setAttribute(k,new T.BufferAttribute(Float32Array.from(list.flatMap(i=>[from[3*i],from[3*i+1],from[3*i+2]])),3));
+        put(g,name,own,p,a);
+      }
+    }
   }
   function wire(g,s,pts,r,n=28,m=7){put(g,s,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v)),n,r,m),[0,0,0]);}
   function ringPlate(g,s,p,ro,ri,h,from,to,a=0){      // part of a flat ring, h high, about the vertical

@@ -1659,6 +1659,9 @@ export async function createTourDirector({ host, viewport, canvas }) {
   const tour = await tourReady(section);
   const data = tour.tour;
   const timeline = tour.timeline;
+  // (stage-20270118: the tour's stage, its files loaded only for a tour that has one; without them it is drawn in the page's own light)
+  const stageKit = data.stage && (data.stage.finishes || data.stage.occlusion) ? await import('./project-tour-stage-20270118.js').catch(() => null) : null;
+  const shadeKit = stageKit && data.stage.occlusion ? await import('./project-tour-occlusion-20270118.js').catch(() => null) : null;
   const stage = tour.stage, overlay = tour.overlay;
   let inspector = null, model = null, disposed = false, free = false;
   let qaRoute = null; // QA only: a narrow-stage leader route to try (window.__caseTourRender.leaderRoute)
@@ -1830,7 +1833,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
     prepHandle = idleCall(prepareRig);
   }
   const framesRigParts = (camera) => Boolean(rigChannels) && (!data.rig.wheelFraming || Boolean(camera.at));
-  const deferredLeft = () => Boolean(model) && (!model.built || pendingKeys.length > 0 || followsLeft() || lightLeft() || (data.rig?.deferParts && ((data.rig.precompile && !model.compiled) || stillCompiling() || model.bakes.length > 0 || model.weldSwaps.length > 0)));
+  const deferredLeft = () => Boolean(model) && (!model.built || pendingKeys.length > 0 || followsLeft() || lightLeft() || occlusionLeft() || (data.rig?.deferParts && ((data.rig.precompile && !model.compiled) || stillCompiling() || model.bakes.length > 0 || model.weldSwaps.length > 0)));
   function fillPendingKey() {
     const [index, beat] = pendingKeys.shift();
     keys[index] = beatKey(beat, layout.home, layout.width, layout.height, layout.zone);
@@ -1952,6 +1955,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
       else if (pendingKeys.length && layout) fillPendingKey();
       else if (followsLeft()) fillFollows(end);
       else if (lightLeft() && !lightAsked) readyLight();
+      else if (occlusionLeft()) readyOcclusion();
       else if (data.rig?.precompile && !model.compiled) {
         compileQueue ??= queueCompiles();
         if (compileQueue.length) compileOne(compileQueue.shift());
@@ -2577,6 +2581,56 @@ export async function createTourDirector({ host, viewport, canvas }) {
   // The light track's copy of the page's environment, made in the deferred queue (its small program linked first).
   let light = timeline.light ? createLight(data.light) : null, lightAsked = false;
   const lightLeft = () => Boolean(light) && !light.ready;
+  // ---- the tour's stage (2027-01-18; project-tour-stage-20270118.js, tour.stage): how its metals take the stage light, and the shade in
+  // the gaps and holes (project-tour-occlusion-20270118.js). Null for every tour without an entry there. ----
+  const finishes = stageKit && data.stage.finishes ? stageKit.createFinishes(data.stage.finishes, hookedCopy) : null;
+  let occlusion = shadeKit ? shadeKit.createOcclusion(data.stage.occlusion) : null, occlusionAsked = false;
+  const watch = occlusion ? stageKit.createWatch() : null, hush = { amount: 0, parts: [], on: true, soft: 1 };
+  const skipped = new Set(data.stage?.occlusion?.skip || []), covers = new Set(data.stage?.occlusion?.covers || []), solidLook = new WeakMap();
+  const occlusionLeft = () => Boolean(occlusion) && !occlusionAsked;
+  function readyOcclusion() {
+    occlusionAsked = true;
+    const { renderer, camera } = deferredContext;
+    try { occlusion.warm({ renderer, camera, geometry: model.parts[0].object.geometry, ask: askCompile }); } catch (error) { console.warn('Model tour: no shade in the gaps', error); occlusion.dispose(); occlusion = null; }
+  }
+  // Whether a part can shade and be shaded at all: solid, lit, not a film, not acrylic or glass, not whitened by a machine's fade.
+  function solidPart(part) {
+    const own = part.baseMaterial || field.cleared.get(part)?.material || part.object.material;
+    let solid = solidLook.get(own);
+    if (solid === undefined) solidLook.set(own, solid = (Array.isArray(own) ? own : [own]).every((material) => material && material.isMeshStandardMaterial && !material.transparent && !(material.transmission > 0.02) && !(material.opacity < 1) && !material.userData.tourFade && !filmIn(material)));
+    return solid && !skipped.has(part.name) && !skipped.has(part.group) && !part.spec?.instances && !part.spec?.unlined;
+  }
+  // How far a part is there now, 0 to 1: its grain, or its see-through copy's opacity less the white it goes to.
+  function thereNow(part) {
+    if (!part.object.visible || !part.object.material) return 0;
+    const now = Array.isArray(part.object.material) ? part.object.material[0] : part.object.material;
+    // (a milky wall keeps its look: no shade on it, and none of what is behind it drawn over it)
+    if (covers.has(part.name) || covers.has(part.group)) return -1;
+    // (a machine, a fixture, a coloured part: without shade, but what is behind it has none to show through it)
+    if (!solidPart(part)) return !now.transparent && now.depthWrite && !(now.transmission > 0.02) && (now.userData.tourDither?.value ?? 1) > 0.5 ? -1 : 0;
+    if (now.userData.tourDither) return now.userData.tourDither.value;
+    return now.transparent ? now.opacity * (1 - (now.userData.tourVeil?.value || 0)) : 1;
+  }
+  const stageView = new THREE.Vector4();
+  function applyStage(renderer, scene, camera, state) {
+    // (three rounds the canvas's viewport when it is set and cuts it down when a render target is put away: set again, so that the light's
+    // surroundings, built between two pictures, do not make the next one a fraction of a pixel narrower)
+    renderer.setViewport(renderer.getViewport(stageView));
+    if (finishes) finishes.apply(model.parts, light?.state ? light.state.softbox / data.stage.full : 0);
+    if (!occlusion) return;
+    // (none over a coloured analysis field, which keeps its own colours; none at the tour's two ends)
+    const quiet = Math.max(...[field, screws].map(({ state: { mix, sweep } }) => mix * ease(sweep / 0.1)));
+    hush.amount = state.ended || !hush.on ? 0 : data.stage.amount(state.t) * (1 - quiet) * watch.level;
+    hush.parts = hush.amount > 0 ? model.parts.map((part) => ({ object: part.object, weight: thereNow(part), clear: Boolean((Array.isArray(part.object.material) ? part.object.material[0] : part.object.material)?.transparent) })) : [];
+    scene.onBeforeRender = hush.amount > 0 ? () => occlusion.prepare({ renderer, scene, camera, parts: hush.parts }) : THREE.Object3D.prototype.onBeforeRender;
+    softShadow(scene, 1 + ((data.stage.occlusion.shadow || 1) - 1) * hush.amount);
+  }
+  // The edge of the parts' shadows on each other: the same number of looks at the shadow map, over a wider ring.
+  let shadowLight = null;
+  function softShadow(scene, radius) {
+    if (!shadowLight) scene.traverse((item) => { if (item.isDirectionalLight && item.castShadow) shadowLight ||= item; });
+    if (shadowLight) { hush.soft = radius; shadowLight.shadow.radius = radius; }
+  }
   function readyLight() {
     const { renderer, scene } = deferredContext;
     if (!lightAsked) { lightAsked = true; askCompile(light.program.quad, light.program.eye, light.program.quad); return; }
@@ -4015,6 +4069,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
     if (lines) for (const part of model.parts) text += `${weights[part.index]},`;
     for (const { film } of model.films) text += `${film.veil.value},`;
     if (light?.state) text += `|${Object.values(light.state)}`;
+    if (occlusion) text += `|${hush.amount}`;
     if (tools) text += `|${tools.signature()}`;
     return text;
   }
@@ -4028,6 +4083,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
     paintLeader(camera, state, pose, captionState);
     section.dataset.tourBeat = String(state.ended ? -1 : beatIndexAt(timeline, state.t));
   }
+  let lastT = null, lastDrawn = 0; // (stage-20270118: the time of the last picture asked for, for the shade's watch)
   let held = false; // the last picture was kept while something it needs was on its way
   // ---- (steering-wow-20261221, the fix round) A phone's shadows ----
   // The stage's shadow map is 512 across on a small window, 1024 on others, with one offset for both, and round steel that lies nearly along the light
@@ -4050,6 +4106,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
       firstDrawn(); // (left over from a frame that was not drawn after all)
       ensureModel(nodes, manifest);
       tools?.dress(model);
+      if (finishes) for (const part of model.parts) finishes.dress(part);
       deferredContext = { renderer, scene, camera };
       if (data.rig?.precompile && !model.compiled && !data.rig.deferParts) precompileParts(renderer, scene, camera);
       // (merge round, the start: a deferring rig's first frame asks for every program the scene has then at once, so the
@@ -4111,6 +4168,12 @@ export async function createTourDirector({ host, viewport, canvas }) {
       if (unwarmed.length) warmLayers(renderer, scene, camera);
       tools?.stage(state, scene);
       if (light?.ready) { light.apply(renderer, scene, light.state = state.ended ? null : lightAt(timeline, state.t), camera); steadyTones(light.state?.softbox || 0); }
+      if (data.stage && (data.stage.full || data.stage.occlusion)) { // (a soft edge alone needs nothing here)
+        // (only the wait after a drawn picture counts, while the tour plays on)
+        watch?.frame(state.playing && lastT !== null && state.t > lastT && state.t - lastT < 1 && (watch.off || counts.renders > lastDrawn) ? performance.now() : null);
+        lastT = state.t; lastDrawn = counts.renders;
+        applyStage(renderer, scene, camera, state);
+      }
       if (assets?.live.size && assets.kit.library()?.frame) {
         const shown = model.parts.filter((part) => part.kit && part.object.visible);
         if (shown.length) assets.kit.library().frame({ camera, materials: [...new Set(shown.map((part) => part.object.material))], light: light?.state || null });
@@ -4135,6 +4198,7 @@ export async function createTourDirector({ host, viewport, canvas }) {
       if (disposed || !model || !layout || !lastState) return false;
       lastCamera = camera;
       firstDrawn();
+      if (hush?.amount > 0) occlusion.apply(renderer, hush.amount);
       if (lines) {
         if (!director.pass) director.pass = createLinePass();
         director.pass.draw({ renderer, scene, camera, parts: model.parts, weights: lines, grains: field.grains, hide: [...(field.mesh ? [field.mesh, ...field.skins.map((skin) => skin.mesh)] : []), ...(screws.mesh ? [screws.mesh] : []), ...field.fading, ...partFading.map((part) => part.object), ...model.films.map((wall) => wall.object),
@@ -4311,6 +4375,8 @@ export async function createTourDirector({ host, viewport, canvas }) {
       tour.disconnect(director);
       director.pass?.dispose();
       light?.dispose(deferredContext?.scene);
+      if (occlusion) { if (deferredContext) { deferredContext.scene.onBeforeRender = THREE.Object3D.prototype.onBeforeRender; softShadow(deferredContext.scene, 1); } occlusion.dispose(); }
+      finishes?.dispose();
       if (assets) { if (assets.handle !== null) idleCancel(assets.handle); assets.kit?.dispose(); for (const target of assets.rooms) target.dispose(); }
       if (field.mesh) { field.mesh.removeFromParent(); field.mesh.material.dispose(); }
       if (screws.mesh) { screws.mesh.removeFromParent(); screws.mesh.material.dispose(); }
@@ -4338,6 +4404,10 @@ export async function createTourDirector({ host, viewport, canvas }) {
   window.addEventListener('case-tour-layout', () => { layoutKey = ''; captionGeometryKey = ''; director.invalidate(); }, { signal: events.signal });
   window.__caseTourRender = { getState: () => director.getState(), leaderHit: () => director.leaderHit(), partBox: (name, exact) => director.partBox(name, exact),
     fieldState: () => director.fieldState(), screwFieldState: () => director.screwFieldState(), tourPartBoxes: () => director.tourPartBoxes(), partPose: (name) => director.partPose(name), pick: (x, y) => director.pick(x, y), rippleState: () => director.rippleState(),
+    // QA (stage-20270118): the tour's stage as last drawn, and its shade put out or back.
+    stageState: () => (data.stage ? { light: light?.state || null, finishes: finishes ? finishes.missing().map((finish) => finish.of || finish.parts) : null, occlusion: occlusion ? { ...occlusion.stats, amount: hush.amount, soft: hush.soft, watch: watch.stats() } : null } : null),
+    stageScene: () => ({ parts: model?.parts || [], camera: deferredContext?.camera }),
+    shade: (on) => { hush.on = Boolean(on); director.invalidate(); },
     toolState: () => tools?.report() || null, // QA (toolkit-20261223): the tour's further tools as last drawn
     figureState: () => director.figureState(), motionState: () => director.motionState(), partSums: (name) => director.partSums(name),
     fieldCoverage: (step, names) => director.fieldCoverage(step, names),

@@ -1,16 +1,29 @@
 {
-  "//": "The proof that this folder draws what the site already shows: steering's published package, from the published commit. Nothing new comes out of it (README.md, Proof).",
-  "proof": true,
-  "package": { "branch": "main", "commit": "e9f07ada1989eba0ad3a5b74d40a0f8c50b41ddc", "manifest": "assets/studio-motion/steering-assembly-20261223/manifest.c362f11984811a5b.json" },
-  "published": {
-    "cover": "assets/editorial/steering-assembly-20261223/steering-wide-",
-    "frames": "assets/exploded/steering-assembly-20261223/sd/steering/",
-    "lines": "assets/editorial/lines-20261223/steering",
-    "arrival": "assets/detail-drawing-20261223/steering.ff8132b861/",
-    "exhibit": "models/room-current/steering.f96a09aaf3c75d73.glb.gz"
+  "package": {
+    "branch": "real-steering",
+    "commit": "c32da97cbe198cd00ee762ecd5a776f043c89e99",
+    "manifest": "assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json"
   },
   "arrival": {
     "why": "Torque path: wheel, upper shaft, U-joints, bearing cage, lower shaft, rack.",
-    "steps": [["name:mat_printed_part_10"], ["group:wheel_and_upper_shaft"], ["group:middle_shaft_and_yokes"], ["group:fixed_frame"], ["group:lower_shaft_and_yoke"], ["group:rack_and_tie_rod_ends"]]
+    "steps": [
+      ["name:mat_printed_part_10", "name^:wheel_grip"],
+      ["group:wheel_and_upper_shaft"],
+      ["group:middle_shaft_and_yokes"],
+      ["group:fixed_frame"],
+      ["group:lower_shaft_and_yoke"],
+      ["group:rack_and_tie_rod_ends"]
+    ]
+  },
+  "exhibit": {
+    "parts": [
+      [["name:mat_printed_part_10"], 0.24],
+      [["name:wheel_grips"], 0.18],
+      [["name:wheel_grip_screws"], 0.12]
+    ],
+    "together": [[["name:middle_shaft_welds"], 0.05, 0.02]],
+    "oneFinish": [[["name:mat_printed_part_10"], "Dark carbon steering wheel - supported by original CAD cover"]],
+    "materials": { "Dark carbon steering wheel - supported by original CAD cover": { "baseColor": [0.0092, 0.0092, 0.0092, 1] } },
+    "budget": { "bytes": 480000, "triangles": 28200, "why": "the two grips and their screws, and the plate's windows round beside them" }
   }
 }

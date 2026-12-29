@@ -27,6 +27,7 @@ nose on it (film to setup); whole rods come in as the broken one goes, and the t
 - the film's neck: its place (the middle), its width, how its shoulders run. It starts where the curve bends over (12 mm), its lengths always add up to the
   crosshead's travel, and the film keeps its volume. That it necks and stays clear is the owner's own word;
 - the rod's break: under the nose, as deep as the share of the peak load it no longer carries; its bow is load over stiffness, the rest is the fold;
+  the torn strands and the long slivers under it are after the photograph of a broken rod, their number, places and lengths drawn (realism-20261228);
 - time: the pulls are far quicker than they were; between two specimens the crosshead returns empty;
 - the weave is drawn about four times coarser than it is; the letters on the strips and the outlines on the cloth are drawn for the picture;
 - the vine robot's bamboo body in the last step is that project's own model, not to the scale of the machine.

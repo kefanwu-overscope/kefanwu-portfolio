@@ -1,28 +1,28 @@
 {
   "key": "brakeSim",
   "package": {
-    "branch": "main",
-    "commit": "ed215fa1a243d8206c1ee01a3030869eb8dbb20d",
-    "manifest": "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json",
-    "sha256": "1078f1f7d99ae0996670b1275f886cca2c0aba1f7807d7eea809b750fc50cb40"
+    "branch": "real-seat-brake",
+    "commit": "5f7d85780461f71b6cf7f25fbd3b94d06a3a44e4",
+    "manifest": "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json",
+    "sha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4"
   },
   "cover": {
     "srcset": [
       {
         "width": 480,
-        "url": "assets/editorial/home-models-20270107/brakeSim-wide-480.webp?v=74bbcb55f245"
+        "url": "assets/editorial/home-models-20270118/brakeSim-wide-480.webp?v=dde62673273d"
       },
       {
         "width": 960,
-        "url": "assets/editorial/home-models-20270107/brakeSim-wide-960.webp?v=13978da69443"
+        "url": "assets/editorial/home-models-20270118/brakeSim-wide-960.webp?v=12ba9d62d185"
       },
       {
         "width": 1200,
-        "url": "assets/editorial/home-models-20270107/brakeSim-wide-1200.webp?v=eebc7f5ec7ec"
+        "url": "assets/editorial/home-models-20270118/brakeSim-wide-1200.webp?v=ed3d9cf6562c"
       },
       {
         "width": 1800,
-        "url": "assets/editorial/home-models-20270107/brakeSim-wide-1800.webp?v=b4952e83bcac"
+        "url": "assets/editorial/home-models-20270118/brakeSim-wide-1800.webp?v=19543411b311"
       }
     ],
     "of": "made here",
@@ -55,11 +55,12 @@
       "frameAspect": 1.4988290398126465
     },
     "drew": {
-      "assets/studio-motion/brake-front-20270107/geometry.62edd0cc51e145d5.bin.gz": "ba4c5646d721",
-      "assets/studio-motion/brake-front-20270107/initial-motion.d317a97606628f56.bin.gz": "a95ef907a632",
-      "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json": "8d7fee8e73ca",
-      "assets/studio-motion/brake-front-20270107/motion.36cfdfdb4f1f99c7.bin.gz": "1c10fd338f03",
-      "studio-finishes-20261223.js": "69f8456e8955",
+      "assets/studio-motion/brake-front-20270118/geometry.62edd0cc51e145d5.bin.gz": "ba4c5646d721",
+      "assets/studio-motion/brake-front-20270118/initial-motion.d317a97606628f56.bin.gz": "a95ef907a632",
+      "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json": "4b4a1125113e",
+      "assets/studio-motion/brake-front-20270118/motion.36cfdfdb4f1f99c7.bin.gz": "1c10fd338f03",
+      "studio-finish-ground-20270118.js": "20816a805cba",
+      "studio-finishes-20261223.js": "f25ae93963f0",
       "studio-inspector-camera.js": "06ae28d8d1b3",
       "studio-inspector-loader.js": "73cde63f461e",
       "studio-inspector-materials.js": "36d2fee09dbb",
@@ -68,12 +69,12 @@
       "studio-photo-materials.js": "7b42d903e0d9",
       "studio-steering-motion.js": "1aaa65fe7ba0"
     },
-    "manifestSha256": "1078f1f7d99ae0996670b1275f886cca2c0aba1f7807d7eea809b750fc50cb40",
+    "manifestSha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4",
     "placed": [
-      "assets/editorial/home-models-20270107/brakeSim-wide-480.webp",
-      "assets/editorial/home-models-20270107/brakeSim-wide-960.webp",
-      "assets/editorial/home-models-20270107/brakeSim-wide-1200.webp",
-      "assets/editorial/home-models-20270107/brakeSim-wide-1800.webp"
+      "assets/editorial/home-models-20270118/brakeSim-wide-480.webp",
+      "assets/editorial/home-models-20270118/brakeSim-wide-960.webp",
+      "assets/editorial/home-models-20270118/brakeSim-wide-1200.webp",
+      "assets/editorial/home-models-20270118/brakeSim-wide-1800.webp"
     ]
   },
   "frames": {
@@ -82,987 +83,987 @@
       "label": "Assembly view",
       "width": 640,
       "height": 427,
-      "poster": "assets/exploded/home-models-20270107/sd/brakeSim/000.webp?v=7d404213e7de",
+      "poster": "assets/exploded/home-models-20270118/sd/brakeSim/000.webp?v=6656c451466e",
       "frames": [
-        "assets/exploded/home-models-20270107/sd/brakeSim/000.webp?v=7d404213e7de",
-        "assets/exploded/home-models-20270107/sd/brakeSim/001.webp?v=113ebdcb1d38",
-        "assets/exploded/home-models-20270107/sd/brakeSim/002.webp?v=36a3d0b65a20",
-        "assets/exploded/home-models-20270107/sd/brakeSim/003.webp?v=00cb1d55d2aa",
-        "assets/exploded/home-models-20270107/sd/brakeSim/004.webp?v=afd774d098e0",
-        "assets/exploded/home-models-20270107/sd/brakeSim/005.webp?v=5881d1264de2",
-        "assets/exploded/home-models-20270107/sd/brakeSim/006.webp?v=85b08a038226",
-        "assets/exploded/home-models-20270107/sd/brakeSim/007.webp?v=e9b8aab8548d",
-        "assets/exploded/home-models-20270107/sd/brakeSim/008.webp?v=42cdbfe79335",
-        "assets/exploded/home-models-20270107/sd/brakeSim/009.webp?v=269e152d13d8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/010.webp?v=e981b85aabed",
-        "assets/exploded/home-models-20270107/sd/brakeSim/011.webp?v=7bba3a00d5e5",
-        "assets/exploded/home-models-20270107/sd/brakeSim/012.webp?v=f1f9ea9348cb",
-        "assets/exploded/home-models-20270107/sd/brakeSim/013.webp?v=93bc7ec35fe4",
-        "assets/exploded/home-models-20270107/sd/brakeSim/014.webp?v=427ae013915b",
-        "assets/exploded/home-models-20270107/sd/brakeSim/015.webp?v=16d05abbe7c6",
-        "assets/exploded/home-models-20270107/sd/brakeSim/016.webp?v=cf077cb8a3da",
-        "assets/exploded/home-models-20270107/sd/brakeSim/017.webp?v=465beb11f68a",
-        "assets/exploded/home-models-20270107/sd/brakeSim/018.webp?v=0f8cfcced4a8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/019.webp?v=c7bb23d92bec",
-        "assets/exploded/home-models-20270107/sd/brakeSim/020.webp?v=0b6936b8d0ef",
-        "assets/exploded/home-models-20270107/sd/brakeSim/021.webp?v=08207691e5db",
-        "assets/exploded/home-models-20270107/sd/brakeSim/022.webp?v=7126be38050d",
-        "assets/exploded/home-models-20270107/sd/brakeSim/023.webp?v=c3def806d5ee",
-        "assets/exploded/home-models-20270107/sd/brakeSim/024.webp?v=0caee3b3d2fd",
-        "assets/exploded/home-models-20270107/sd/brakeSim/025.webp?v=2e3af217f6c1",
-        "assets/exploded/home-models-20270107/sd/brakeSim/026.webp?v=708236284a17",
-        "assets/exploded/home-models-20270107/sd/brakeSim/027.webp?v=55a55aa89355",
-        "assets/exploded/home-models-20270107/sd/brakeSim/028.webp?v=2df700f9396a",
-        "assets/exploded/home-models-20270107/sd/brakeSim/029.webp?v=baf56f45b4da",
-        "assets/exploded/home-models-20270107/sd/brakeSim/030.webp?v=cead8a5d3560",
-        "assets/exploded/home-models-20270107/sd/brakeSim/031.webp?v=2642810f77b1",
-        "assets/exploded/home-models-20270107/sd/brakeSim/032.webp?v=d90dcdd212a8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/033.webp?v=562bf0b0194c",
-        "assets/exploded/home-models-20270107/sd/brakeSim/034.webp?v=4ac033a1d55b",
-        "assets/exploded/home-models-20270107/sd/brakeSim/035.webp?v=e61a0aec2d6a",
-        "assets/exploded/home-models-20270107/sd/brakeSim/036.webp?v=de4f8ca5aadf",
-        "assets/exploded/home-models-20270107/sd/brakeSim/037.webp?v=697c380a67ef",
-        "assets/exploded/home-models-20270107/sd/brakeSim/038.webp?v=834378a49cb8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/039.webp?v=83adc043a879",
-        "assets/exploded/home-models-20270107/sd/brakeSim/040.webp?v=3ff6a216260c",
-        "assets/exploded/home-models-20270107/sd/brakeSim/041.webp?v=bce1d9f2353c",
-        "assets/exploded/home-models-20270107/sd/brakeSim/042.webp?v=a099aba4f2c1",
-        "assets/exploded/home-models-20270107/sd/brakeSim/043.webp?v=eb3600d43671",
-        "assets/exploded/home-models-20270107/sd/brakeSim/044.webp?v=507c17589418",
-        "assets/exploded/home-models-20270107/sd/brakeSim/045.webp?v=1414c52e535d",
-        "assets/exploded/home-models-20270107/sd/brakeSim/046.webp?v=741d4e840da5",
-        "assets/exploded/home-models-20270107/sd/brakeSim/047.webp?v=9af6a9556def",
-        "assets/exploded/home-models-20270107/sd/brakeSim/048.webp?v=4381e7c8d201",
-        "assets/exploded/home-models-20270107/sd/brakeSim/049.webp?v=2d3e41ea3712",
-        "assets/exploded/home-models-20270107/sd/brakeSim/050.webp?v=dc34ee875adf",
-        "assets/exploded/home-models-20270107/sd/brakeSim/051.webp?v=5dd354be08bb",
-        "assets/exploded/home-models-20270107/sd/brakeSim/052.webp?v=67638d9f2991",
-        "assets/exploded/home-models-20270107/sd/brakeSim/053.webp?v=4db2e85be4f8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/054.webp?v=b0797cf6f345",
-        "assets/exploded/home-models-20270107/sd/brakeSim/055.webp?v=b430ef258d42",
-        "assets/exploded/home-models-20270107/sd/brakeSim/056.webp?v=e63e31e6b693",
-        "assets/exploded/home-models-20270107/sd/brakeSim/057.webp?v=e253365642e3",
-        "assets/exploded/home-models-20270107/sd/brakeSim/058.webp?v=0edb4c7cb064",
-        "assets/exploded/home-models-20270107/sd/brakeSim/059.webp?v=c02dbda89f70",
-        "assets/exploded/home-models-20270107/sd/brakeSim/060.webp?v=3fe4dd4b6907",
-        "assets/exploded/home-models-20270107/sd/brakeSim/061.webp?v=9a556cb073af",
-        "assets/exploded/home-models-20270107/sd/brakeSim/062.webp?v=012d6952c200",
-        "assets/exploded/home-models-20270107/sd/brakeSim/063.webp?v=48ed9a463657",
-        "assets/exploded/home-models-20270107/sd/brakeSim/064.webp?v=20ebd0436aec",
-        "assets/exploded/home-models-20270107/sd/brakeSim/065.webp?v=fad03ee898c8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/066.webp?v=d36416325a3b",
-        "assets/exploded/home-models-20270107/sd/brakeSim/067.webp?v=a1fe90198ea6",
-        "assets/exploded/home-models-20270107/sd/brakeSim/068.webp?v=3239fb6b5e1f",
-        "assets/exploded/home-models-20270107/sd/brakeSim/069.webp?v=3c72762e9d1f",
-        "assets/exploded/home-models-20270107/sd/brakeSim/070.webp?v=ac8f500e51ac",
-        "assets/exploded/home-models-20270107/sd/brakeSim/071.webp?v=56f67eae9186",
-        "assets/exploded/home-models-20270107/sd/brakeSim/072.webp?v=80bfe6c2dcb9",
-        "assets/exploded/home-models-20270107/sd/brakeSim/073.webp?v=0db898365ef4",
-        "assets/exploded/home-models-20270107/sd/brakeSim/074.webp?v=71c9c230eb47",
-        "assets/exploded/home-models-20270107/sd/brakeSim/075.webp?v=f3db1fa94f56",
-        "assets/exploded/home-models-20270107/sd/brakeSim/076.webp?v=e7938d7b7508",
-        "assets/exploded/home-models-20270107/sd/brakeSim/077.webp?v=a3efb34d7bd1",
-        "assets/exploded/home-models-20270107/sd/brakeSim/078.webp?v=fd22a08a0b42",
-        "assets/exploded/home-models-20270107/sd/brakeSim/079.webp?v=ad2cd663460e",
-        "assets/exploded/home-models-20270107/sd/brakeSim/080.webp?v=cf3eaea96c4b",
-        "assets/exploded/home-models-20270107/sd/brakeSim/081.webp?v=17530a4291c3",
-        "assets/exploded/home-models-20270107/sd/brakeSim/082.webp?v=4bdfa865c218",
-        "assets/exploded/home-models-20270107/sd/brakeSim/083.webp?v=f31237ac28fc",
-        "assets/exploded/home-models-20270107/sd/brakeSim/084.webp?v=9d6de3428520",
-        "assets/exploded/home-models-20270107/sd/brakeSim/085.webp?v=0276e7ab78d8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/086.webp?v=2186367bd202",
-        "assets/exploded/home-models-20270107/sd/brakeSim/087.webp?v=91247c60fd8f",
-        "assets/exploded/home-models-20270107/sd/brakeSim/088.webp?v=2f18f64b09b0",
-        "assets/exploded/home-models-20270107/sd/brakeSim/089.webp?v=c97c3b1538af",
-        "assets/exploded/home-models-20270107/sd/brakeSim/090.webp?v=f9be8a1cdebe",
-        "assets/exploded/home-models-20270107/sd/brakeSim/091.webp?v=9af3f515037d",
-        "assets/exploded/home-models-20270107/sd/brakeSim/092.webp?v=cbc028e3c6a1",
-        "assets/exploded/home-models-20270107/sd/brakeSim/093.webp?v=4eba8acffe98",
-        "assets/exploded/home-models-20270107/sd/brakeSim/094.webp?v=dec3d0670daa",
-        "assets/exploded/home-models-20270107/sd/brakeSim/095.webp?v=b1142f784dc7",
-        "assets/exploded/home-models-20270107/sd/brakeSim/096.webp?v=d494cbf5041d",
-        "assets/exploded/home-models-20270107/sd/brakeSim/097.webp?v=6b522ecc92c4",
-        "assets/exploded/home-models-20270107/sd/brakeSim/098.webp?v=4dfb83d2f63b",
-        "assets/exploded/home-models-20270107/sd/brakeSim/099.webp?v=71a557792419",
-        "assets/exploded/home-models-20270107/sd/brakeSim/100.webp?v=f00ef0cac6fc",
-        "assets/exploded/home-models-20270107/sd/brakeSim/101.webp?v=5d4c41690446",
-        "assets/exploded/home-models-20270107/sd/brakeSim/102.webp?v=c0a3674e0b86",
-        "assets/exploded/home-models-20270107/sd/brakeSim/103.webp?v=083a7bfd4ecc",
-        "assets/exploded/home-models-20270107/sd/brakeSim/104.webp?v=899012c59fbc",
-        "assets/exploded/home-models-20270107/sd/brakeSim/105.webp?v=15cf752b723d",
-        "assets/exploded/home-models-20270107/sd/brakeSim/106.webp?v=e1ccd898e4bd",
-        "assets/exploded/home-models-20270107/sd/brakeSim/107.webp?v=e19629038ab0",
-        "assets/exploded/home-models-20270107/sd/brakeSim/108.webp?v=fac26a7f7a43",
-        "assets/exploded/home-models-20270107/sd/brakeSim/109.webp?v=b0911fe27a10",
-        "assets/exploded/home-models-20270107/sd/brakeSim/110.webp?v=a1d18efa5c54",
-        "assets/exploded/home-models-20270107/sd/brakeSim/111.webp?v=5db9c794f9b7",
-        "assets/exploded/home-models-20270107/sd/brakeSim/112.webp?v=6d1acd429ee5",
-        "assets/exploded/home-models-20270107/sd/brakeSim/113.webp?v=373500779b70",
-        "assets/exploded/home-models-20270107/sd/brakeSim/114.webp?v=2444bda95241",
-        "assets/exploded/home-models-20270107/sd/brakeSim/115.webp?v=efa6ccf655c1",
-        "assets/exploded/home-models-20270107/sd/brakeSim/116.webp?v=313882f70f3b",
-        "assets/exploded/home-models-20270107/sd/brakeSim/117.webp?v=eff7d904a2bf",
-        "assets/exploded/home-models-20270107/sd/brakeSim/118.webp?v=20904632bbc4",
-        "assets/exploded/home-models-20270107/sd/brakeSim/119.webp?v=1c24a7aa5cc5",
-        "assets/exploded/home-models-20270107/sd/brakeSim/120.webp?v=9bb66092e134",
-        "assets/exploded/home-models-20270107/sd/brakeSim/121.webp?v=37c6f472c3f7",
-        "assets/exploded/home-models-20270107/sd/brakeSim/122.webp?v=c877f3bb5c7d",
-        "assets/exploded/home-models-20270107/sd/brakeSim/123.webp?v=2ac2693befee",
-        "assets/exploded/home-models-20270107/sd/brakeSim/124.webp?v=ce8c7380e18a",
-        "assets/exploded/home-models-20270107/sd/brakeSim/125.webp?v=6e7b0ade1e6b",
-        "assets/exploded/home-models-20270107/sd/brakeSim/126.webp?v=42da9ff39666",
-        "assets/exploded/home-models-20270107/sd/brakeSim/127.webp?v=72cd4d4e1229",
-        "assets/exploded/home-models-20270107/sd/brakeSim/128.webp?v=3092783bb6ad",
-        "assets/exploded/home-models-20270107/sd/brakeSim/129.webp?v=22d0b3c4c869",
-        "assets/exploded/home-models-20270107/sd/brakeSim/130.webp?v=52f5062a1af8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/131.webp?v=9cb18b03fcc8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/132.webp?v=d9b4e623aef8",
-        "assets/exploded/home-models-20270107/sd/brakeSim/133.webp?v=d2792cc26067",
-        "assets/exploded/home-models-20270107/sd/brakeSim/134.webp?v=01cf367df2c7",
-        "assets/exploded/home-models-20270107/sd/brakeSim/135.webp?v=f898d06bb4c3",
-        "assets/exploded/home-models-20270107/sd/brakeSim/136.webp?v=491b3eecf628",
-        "assets/exploded/home-models-20270107/sd/brakeSim/137.webp?v=8cbbb4478451",
-        "assets/exploded/home-models-20270107/sd/brakeSim/138.webp?v=70922da1be29",
-        "assets/exploded/home-models-20270107/sd/brakeSim/139.webp?v=b40f002e197c",
-        "assets/exploded/home-models-20270107/sd/brakeSim/140.webp?v=eeb7905125be",
-        "assets/exploded/home-models-20270107/sd/brakeSim/141.webp?v=86cf041bbbbb",
-        "assets/exploded/home-models-20270107/sd/brakeSim/142.webp?v=3af1a6d90b12",
-        "assets/exploded/home-models-20270107/sd/brakeSim/143.webp?v=2401b76852d2",
-        "assets/exploded/home-models-20270107/sd/brakeSim/144.webp?v=818d6ba5ba0a",
-        "assets/exploded/home-models-20270107/sd/brakeSim/145.webp?v=d2d5a88c6b22",
-        "assets/exploded/home-models-20270107/sd/brakeSim/146.webp?v=d2d5a88c6b22",
-        "assets/exploded/home-models-20270107/sd/brakeSim/147.webp?v=d2d5a88c6b22",
-        "assets/exploded/home-models-20270107/sd/brakeSim/148.webp?v=d2d5a88c6b22",
-        "assets/exploded/home-models-20270107/sd/brakeSim/149.webp?v=d2d5a88c6b22"
+        "assets/exploded/home-models-20270118/sd/brakeSim/000.webp?v=6656c451466e",
+        "assets/exploded/home-models-20270118/sd/brakeSim/001.webp?v=a457810dbb75",
+        "assets/exploded/home-models-20270118/sd/brakeSim/002.webp?v=ed2ca614b4af",
+        "assets/exploded/home-models-20270118/sd/brakeSim/003.webp?v=06e82df7050e",
+        "assets/exploded/home-models-20270118/sd/brakeSim/004.webp?v=bdbfa0232a63",
+        "assets/exploded/home-models-20270118/sd/brakeSim/005.webp?v=3b8c60316b2a",
+        "assets/exploded/home-models-20270118/sd/brakeSim/006.webp?v=d9f8aae76269",
+        "assets/exploded/home-models-20270118/sd/brakeSim/007.webp?v=c956c255b33a",
+        "assets/exploded/home-models-20270118/sd/brakeSim/008.webp?v=5233eba6ea8c",
+        "assets/exploded/home-models-20270118/sd/brakeSim/009.webp?v=97a0fd4c388b",
+        "assets/exploded/home-models-20270118/sd/brakeSim/010.webp?v=8d62f80131b0",
+        "assets/exploded/home-models-20270118/sd/brakeSim/011.webp?v=c4f44e941bc1",
+        "assets/exploded/home-models-20270118/sd/brakeSim/012.webp?v=ec94915b1e29",
+        "assets/exploded/home-models-20270118/sd/brakeSim/013.webp?v=d0cfb114d543",
+        "assets/exploded/home-models-20270118/sd/brakeSim/014.webp?v=5c4224a7b2e2",
+        "assets/exploded/home-models-20270118/sd/brakeSim/015.webp?v=22bf9f7b87b3",
+        "assets/exploded/home-models-20270118/sd/brakeSim/016.webp?v=7e5e8df4d286",
+        "assets/exploded/home-models-20270118/sd/brakeSim/017.webp?v=296422f50d5d",
+        "assets/exploded/home-models-20270118/sd/brakeSim/018.webp?v=fb3f59ea1166",
+        "assets/exploded/home-models-20270118/sd/brakeSim/019.webp?v=872a46116f3d",
+        "assets/exploded/home-models-20270118/sd/brakeSim/020.webp?v=7a919ec5ddda",
+        "assets/exploded/home-models-20270118/sd/brakeSim/021.webp?v=23741361541f",
+        "assets/exploded/home-models-20270118/sd/brakeSim/022.webp?v=b69d72562b90",
+        "assets/exploded/home-models-20270118/sd/brakeSim/023.webp?v=532d919b6851",
+        "assets/exploded/home-models-20270118/sd/brakeSim/024.webp?v=b23097bbcfc4",
+        "assets/exploded/home-models-20270118/sd/brakeSim/025.webp?v=a7ff3a00aed5",
+        "assets/exploded/home-models-20270118/sd/brakeSim/026.webp?v=9454de9f0664",
+        "assets/exploded/home-models-20270118/sd/brakeSim/027.webp?v=8083cb22a9a7",
+        "assets/exploded/home-models-20270118/sd/brakeSim/028.webp?v=c3a10521ce65",
+        "assets/exploded/home-models-20270118/sd/brakeSim/029.webp?v=79fe71e4123a",
+        "assets/exploded/home-models-20270118/sd/brakeSim/030.webp?v=7fb5a6abbd0e",
+        "assets/exploded/home-models-20270118/sd/brakeSim/031.webp?v=65901ae89bf6",
+        "assets/exploded/home-models-20270118/sd/brakeSim/032.webp?v=527f47a98e02",
+        "assets/exploded/home-models-20270118/sd/brakeSim/033.webp?v=a8078762fd98",
+        "assets/exploded/home-models-20270118/sd/brakeSim/034.webp?v=541ff7859030",
+        "assets/exploded/home-models-20270118/sd/brakeSim/035.webp?v=27df3c82d8ef",
+        "assets/exploded/home-models-20270118/sd/brakeSim/036.webp?v=9e3a3f8f4421",
+        "assets/exploded/home-models-20270118/sd/brakeSim/037.webp?v=51630c52c5eb",
+        "assets/exploded/home-models-20270118/sd/brakeSim/038.webp?v=78a1cf16755e",
+        "assets/exploded/home-models-20270118/sd/brakeSim/039.webp?v=f9c952230bc4",
+        "assets/exploded/home-models-20270118/sd/brakeSim/040.webp?v=25706a7e7fb1",
+        "assets/exploded/home-models-20270118/sd/brakeSim/041.webp?v=dea5406822ae",
+        "assets/exploded/home-models-20270118/sd/brakeSim/042.webp?v=fa4e6761d6c9",
+        "assets/exploded/home-models-20270118/sd/brakeSim/043.webp?v=60bb72067f36",
+        "assets/exploded/home-models-20270118/sd/brakeSim/044.webp?v=db03bed2fb08",
+        "assets/exploded/home-models-20270118/sd/brakeSim/045.webp?v=2d55c8f994a5",
+        "assets/exploded/home-models-20270118/sd/brakeSim/046.webp?v=be93795156ae",
+        "assets/exploded/home-models-20270118/sd/brakeSim/047.webp?v=84070ddb33bd",
+        "assets/exploded/home-models-20270118/sd/brakeSim/048.webp?v=6fe7791923d3",
+        "assets/exploded/home-models-20270118/sd/brakeSim/049.webp?v=678b09d4dec9",
+        "assets/exploded/home-models-20270118/sd/brakeSim/050.webp?v=d51b8af22afa",
+        "assets/exploded/home-models-20270118/sd/brakeSim/051.webp?v=2495a0904d3d",
+        "assets/exploded/home-models-20270118/sd/brakeSim/052.webp?v=ab926b9c3629",
+        "assets/exploded/home-models-20270118/sd/brakeSim/053.webp?v=94ebf7b08e47",
+        "assets/exploded/home-models-20270118/sd/brakeSim/054.webp?v=11b1dbad5d2f",
+        "assets/exploded/home-models-20270118/sd/brakeSim/055.webp?v=9ffc92617307",
+        "assets/exploded/home-models-20270118/sd/brakeSim/056.webp?v=9d3444d0c7d2",
+        "assets/exploded/home-models-20270118/sd/brakeSim/057.webp?v=75f738663a2e",
+        "assets/exploded/home-models-20270118/sd/brakeSim/058.webp?v=e3e14a62b869",
+        "assets/exploded/home-models-20270118/sd/brakeSim/059.webp?v=03e00f922e80",
+        "assets/exploded/home-models-20270118/sd/brakeSim/060.webp?v=4a18e9dd8250",
+        "assets/exploded/home-models-20270118/sd/brakeSim/061.webp?v=d55c693bd410",
+        "assets/exploded/home-models-20270118/sd/brakeSim/062.webp?v=489861104d85",
+        "assets/exploded/home-models-20270118/sd/brakeSim/063.webp?v=b8cc357367ec",
+        "assets/exploded/home-models-20270118/sd/brakeSim/064.webp?v=92da91c3ecbd",
+        "assets/exploded/home-models-20270118/sd/brakeSim/065.webp?v=a5cf924fffef",
+        "assets/exploded/home-models-20270118/sd/brakeSim/066.webp?v=1ee3f7342dd6",
+        "assets/exploded/home-models-20270118/sd/brakeSim/067.webp?v=218a2e3a88b1",
+        "assets/exploded/home-models-20270118/sd/brakeSim/068.webp?v=ef6b585d9e5d",
+        "assets/exploded/home-models-20270118/sd/brakeSim/069.webp?v=dd3f348a4f5d",
+        "assets/exploded/home-models-20270118/sd/brakeSim/070.webp?v=26f409eaa40a",
+        "assets/exploded/home-models-20270118/sd/brakeSim/071.webp?v=984126f9d4c8",
+        "assets/exploded/home-models-20270118/sd/brakeSim/072.webp?v=a1ee31fc7296",
+        "assets/exploded/home-models-20270118/sd/brakeSim/073.webp?v=754408ce1261",
+        "assets/exploded/home-models-20270118/sd/brakeSim/074.webp?v=0956bd503d2b",
+        "assets/exploded/home-models-20270118/sd/brakeSim/075.webp?v=1c74d6a4232f",
+        "assets/exploded/home-models-20270118/sd/brakeSim/076.webp?v=87218312013a",
+        "assets/exploded/home-models-20270118/sd/brakeSim/077.webp?v=484214506b39",
+        "assets/exploded/home-models-20270118/sd/brakeSim/078.webp?v=a57417ca9b81",
+        "assets/exploded/home-models-20270118/sd/brakeSim/079.webp?v=017adf755ac2",
+        "assets/exploded/home-models-20270118/sd/brakeSim/080.webp?v=1cec16681d80",
+        "assets/exploded/home-models-20270118/sd/brakeSim/081.webp?v=a7289df55532",
+        "assets/exploded/home-models-20270118/sd/brakeSim/082.webp?v=2058c7c8bfd4",
+        "assets/exploded/home-models-20270118/sd/brakeSim/083.webp?v=34aa0acc5ed1",
+        "assets/exploded/home-models-20270118/sd/brakeSim/084.webp?v=900e631b6247",
+        "assets/exploded/home-models-20270118/sd/brakeSim/085.webp?v=528c34d58f54",
+        "assets/exploded/home-models-20270118/sd/brakeSim/086.webp?v=bba68a24f6bc",
+        "assets/exploded/home-models-20270118/sd/brakeSim/087.webp?v=0e1e7f03983a",
+        "assets/exploded/home-models-20270118/sd/brakeSim/088.webp?v=f45275ddf4a7",
+        "assets/exploded/home-models-20270118/sd/brakeSim/089.webp?v=ca6847d8140c",
+        "assets/exploded/home-models-20270118/sd/brakeSim/090.webp?v=95e60822ba8c",
+        "assets/exploded/home-models-20270118/sd/brakeSim/091.webp?v=7347dd12ccde",
+        "assets/exploded/home-models-20270118/sd/brakeSim/092.webp?v=663826172f1b",
+        "assets/exploded/home-models-20270118/sd/brakeSim/093.webp?v=584f0053bfcc",
+        "assets/exploded/home-models-20270118/sd/brakeSim/094.webp?v=06524e267029",
+        "assets/exploded/home-models-20270118/sd/brakeSim/095.webp?v=d8b3dc6b1853",
+        "assets/exploded/home-models-20270118/sd/brakeSim/096.webp?v=452064fb6629",
+        "assets/exploded/home-models-20270118/sd/brakeSim/097.webp?v=1f604b946a15",
+        "assets/exploded/home-models-20270118/sd/brakeSim/098.webp?v=0f2e832f3841",
+        "assets/exploded/home-models-20270118/sd/brakeSim/099.webp?v=8822b23a006c",
+        "assets/exploded/home-models-20270118/sd/brakeSim/100.webp?v=f57dee5cee22",
+        "assets/exploded/home-models-20270118/sd/brakeSim/101.webp?v=4ef48cee1aeb",
+        "assets/exploded/home-models-20270118/sd/brakeSim/102.webp?v=92d725446030",
+        "assets/exploded/home-models-20270118/sd/brakeSim/103.webp?v=184dcc941ea7",
+        "assets/exploded/home-models-20270118/sd/brakeSim/104.webp?v=3b3505f7ecb7",
+        "assets/exploded/home-models-20270118/sd/brakeSim/105.webp?v=0b3508b28373",
+        "assets/exploded/home-models-20270118/sd/brakeSim/106.webp?v=89bce38e3c43",
+        "assets/exploded/home-models-20270118/sd/brakeSim/107.webp?v=16c1aa15b56d",
+        "assets/exploded/home-models-20270118/sd/brakeSim/108.webp?v=412da9728a09",
+        "assets/exploded/home-models-20270118/sd/brakeSim/109.webp?v=7f1449318236",
+        "assets/exploded/home-models-20270118/sd/brakeSim/110.webp?v=307bf2d6abe1",
+        "assets/exploded/home-models-20270118/sd/brakeSim/111.webp?v=f86c48db8a44",
+        "assets/exploded/home-models-20270118/sd/brakeSim/112.webp?v=fdbfe45f204c",
+        "assets/exploded/home-models-20270118/sd/brakeSim/113.webp?v=eca52610d92a",
+        "assets/exploded/home-models-20270118/sd/brakeSim/114.webp?v=87e6d667845d",
+        "assets/exploded/home-models-20270118/sd/brakeSim/115.webp?v=6067431cb360",
+        "assets/exploded/home-models-20270118/sd/brakeSim/116.webp?v=05842f9c72f1",
+        "assets/exploded/home-models-20270118/sd/brakeSim/117.webp?v=f13605c79226",
+        "assets/exploded/home-models-20270118/sd/brakeSim/118.webp?v=4a6f10e5a890",
+        "assets/exploded/home-models-20270118/sd/brakeSim/119.webp?v=5257bc33a9e3",
+        "assets/exploded/home-models-20270118/sd/brakeSim/120.webp?v=f131723e8c81",
+        "assets/exploded/home-models-20270118/sd/brakeSim/121.webp?v=1ac05bb64a21",
+        "assets/exploded/home-models-20270118/sd/brakeSim/122.webp?v=04409065f3cf",
+        "assets/exploded/home-models-20270118/sd/brakeSim/123.webp?v=f4449eec58ca",
+        "assets/exploded/home-models-20270118/sd/brakeSim/124.webp?v=0b93fc6091b5",
+        "assets/exploded/home-models-20270118/sd/brakeSim/125.webp?v=e20d11c096b3",
+        "assets/exploded/home-models-20270118/sd/brakeSim/126.webp?v=83ff1bc2fcde",
+        "assets/exploded/home-models-20270118/sd/brakeSim/127.webp?v=41786aa644c0",
+        "assets/exploded/home-models-20270118/sd/brakeSim/128.webp?v=cc64ff01b509",
+        "assets/exploded/home-models-20270118/sd/brakeSim/129.webp?v=8eb76e7bd2b7",
+        "assets/exploded/home-models-20270118/sd/brakeSim/130.webp?v=d12b9d28c6f8",
+        "assets/exploded/home-models-20270118/sd/brakeSim/131.webp?v=8a626df2775c",
+        "assets/exploded/home-models-20270118/sd/brakeSim/132.webp?v=ad119ea526aa",
+        "assets/exploded/home-models-20270118/sd/brakeSim/133.webp?v=ccf52b8b0b58",
+        "assets/exploded/home-models-20270118/sd/brakeSim/134.webp?v=a9c5c82c03e2",
+        "assets/exploded/home-models-20270118/sd/brakeSim/135.webp?v=413febfaf239",
+        "assets/exploded/home-models-20270118/sd/brakeSim/136.webp?v=c3f2e9de57a2",
+        "assets/exploded/home-models-20270118/sd/brakeSim/137.webp?v=8f1ec87339a2",
+        "assets/exploded/home-models-20270118/sd/brakeSim/138.webp?v=2523b275ed4f",
+        "assets/exploded/home-models-20270118/sd/brakeSim/139.webp?v=231bb94c5760",
+        "assets/exploded/home-models-20270118/sd/brakeSim/140.webp?v=c96cfae91996",
+        "assets/exploded/home-models-20270118/sd/brakeSim/141.webp?v=aa0996b9149b",
+        "assets/exploded/home-models-20270118/sd/brakeSim/142.webp?v=4f35e3e1c091",
+        "assets/exploded/home-models-20270118/sd/brakeSim/143.webp?v=63afc7df0913",
+        "assets/exploded/home-models-20270118/sd/brakeSim/144.webp?v=12ca95f5a9e6",
+        "assets/exploded/home-models-20270118/sd/brakeSim/145.webp?v=8e183a4f31be",
+        "assets/exploded/home-models-20270118/sd/brakeSim/146.webp?v=8e183a4f31be",
+        "assets/exploded/home-models-20270118/sd/brakeSim/147.webp?v=8e183a4f31be",
+        "assets/exploded/home-models-20270118/sd/brakeSim/148.webp?v=8e183a4f31be",
+        "assets/exploded/home-models-20270118/sd/brakeSim/149.webp?v=8e183a4f31be"
       ],
-      "provenance": "assets/exploded/home-models-20270107/sd/brakeSim/provenance.json",
-      "bytes": 2711328,
+      "provenance": "assets/exploded/home-models-20270118/sd/brakeSim/provenance.json",
+      "bytes": 2808564,
       "chunks": [
         {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/000.bin?v=4ea6a0ba7d2a",
-          "bytes": 66322,
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/000.bin?v=301a2cd327e6",
+          "bytes": 71418,
           "frames": [
             {
               "index": 0,
               "offset": 0,
-              "length": 16832
+              "length": 17892
             },
             {
               "index": 1,
-              "offset": 16832,
-              "length": 16854
+              "offset": 17892,
+              "length": 17884
             },
             {
               "index": 2,
-              "offset": 33686,
-              "length": 16330
+              "offset": 35776,
+              "length": 17826
             },
             {
               "index": 3,
-              "offset": 50016,
-              "length": 16306
+              "offset": 53602,
+              "length": 17816
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/001.bin?v=59f7cee2a0ee",
-          "bytes": 246802,
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/001.bin?v=8273039e0242",
+          "bytes": 261276,
           "frames": [
             {
               "index": 4,
               "offset": 0,
-              "length": 16258
+              "length": 17762
             },
             {
               "index": 5,
-              "offset": 16258,
-              "length": 16834
+              "offset": 17762,
+              "length": 17098
             },
             {
               "index": 6,
-              "offset": 33092,
-              "length": 16240
+              "offset": 34860,
+              "length": 17078
             },
             {
               "index": 7,
-              "offset": 49332,
-              "length": 16188
+              "offset": 51938,
+              "length": 17094
             },
             {
               "index": 8,
-              "offset": 65520,
-              "length": 16226
+              "offset": 69032,
+              "length": 17024
             },
             {
               "index": 9,
-              "offset": 81746,
-              "length": 16926
+              "offset": 86056,
+              "length": 17122
             },
             {
               "index": 10,
-              "offset": 98672,
-              "length": 16278
+              "offset": 103178,
+              "length": 17134
             },
             {
               "index": 11,
-              "offset": 114950,
-              "length": 16302
+              "offset": 120312,
+              "length": 17808
             },
             {
               "index": 12,
-              "offset": 131252,
-              "length": 16454
+              "offset": 138120,
+              "length": 17340
             },
             {
               "index": 13,
-              "offset": 147706,
-              "length": 16396
+              "offset": 155460,
+              "length": 17938
             },
             {
               "index": 14,
-              "offset": 164102,
-              "length": 16388
+              "offset": 173398,
+              "length": 17246
             },
             {
               "index": 15,
-              "offset": 180490,
-              "length": 16456
+              "offset": 190644,
+              "length": 17436
             },
             {
               "index": 16,
-              "offset": 196946,
-              "length": 16524
+              "offset": 208080,
+              "length": 17488
             },
             {
               "index": 17,
-              "offset": 213470,
-              "length": 16698
+              "offset": 225568,
+              "length": 18136
             },
             {
               "index": 18,
-              "offset": 230168,
-              "length": 16634
+              "offset": 243704,
+              "length": 17572
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/002.bin?v=80fe633bc1ea",
-          "bytes": 248074,
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/002.bin?v=2b153404fa27",
+          "bytes": 259910,
           "frames": [
             {
               "index": 19,
               "offset": 0,
-              "length": 16586
+              "length": 17374
             },
             {
               "index": 20,
-              "offset": 16586,
-              "length": 16596
+              "offset": 17374,
+              "length": 17486
             },
             {
               "index": 21,
-              "offset": 33182,
-              "length": 16640
+              "offset": 34860,
+              "length": 17638
             },
             {
               "index": 22,
-              "offset": 49822,
-              "length": 16448
+              "offset": 52498,
+              "length": 17382
             },
             {
               "index": 23,
-              "offset": 66270,
-              "length": 16472
+              "offset": 69880,
+              "length": 17350
             },
             {
               "index": 24,
-              "offset": 82742,
-              "length": 16526
+              "offset": 87230,
+              "length": 17448
             },
             {
               "index": 25,
-              "offset": 99268,
-              "length": 16532
+              "offset": 104678,
+              "length": 17304
             },
             {
               "index": 26,
-              "offset": 115800,
-              "length": 16960
+              "offset": 121982,
+              "length": 17748
             },
             {
               "index": 27,
-              "offset": 132760,
-              "length": 16286
+              "offset": 139730,
+              "length": 17210
             },
             {
               "index": 28,
-              "offset": 149046,
-              "length": 16116
+              "offset": 156940,
+              "length": 17036
             },
             {
               "index": 29,
-              "offset": 165162,
-              "length": 16366
+              "offset": 173976,
+              "length": 17180
             },
             {
               "index": 30,
-              "offset": 181528,
-              "length": 16872
+              "offset": 191156,
+              "length": 17162
             },
             {
               "index": 31,
-              "offset": 198400,
-              "length": 16310
+              "offset": 208318,
+              "length": 17304
             },
             {
               "index": 32,
-              "offset": 214710,
-              "length": 17090
+              "offset": 225622,
+              "length": 17240
             },
             {
               "index": 33,
-              "offset": 231800,
-              "length": 16274
+              "offset": 242862,
+              "length": 17048
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/003.bin?v=d3b8a8626d08",
-          "bytes": 261464,
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/003.bin?v=de04941c24c4",
+          "bytes": 257376,
           "frames": [
             {
               "index": 34,
               "offset": 0,
-              "length": 16370
+              "length": 17152
             },
             {
               "index": 35,
-              "offset": 16370,
-              "length": 16370
+              "offset": 17152,
+              "length": 17202
             },
             {
               "index": 36,
-              "offset": 32740,
-              "length": 16310
+              "offset": 34354,
+              "length": 17254
             },
             {
               "index": 37,
-              "offset": 49050,
-              "length": 16376
+              "offset": 51608,
+              "length": 17270
             },
             {
               "index": 38,
-              "offset": 65426,
-              "length": 16288
+              "offset": 68878,
+              "length": 17210
             },
             {
               "index": 39,
-              "offset": 81714,
-              "length": 16270
+              "offset": 86088,
+              "length": 17130
             },
             {
               "index": 40,
-              "offset": 97984,
-              "length": 16282
+              "offset": 103218,
+              "length": 17170
             },
             {
               "index": 41,
-              "offset": 114266,
-              "length": 16308
+              "offset": 120388,
+              "length": 17130
             },
             {
               "index": 42,
-              "offset": 130574,
-              "length": 16396
+              "offset": 137518,
+              "length": 17214
             },
             {
               "index": 43,
-              "offset": 146970,
-              "length": 16298
+              "offset": 154732,
+              "length": 17150
             },
             {
               "index": 44,
-              "offset": 163268,
-              "length": 16250
+              "offset": 171882,
+              "length": 17108
             },
             {
               "index": 45,
-              "offset": 179518,
-              "length": 16280
+              "offset": 188990,
+              "length": 17150
             },
             {
               "index": 46,
-              "offset": 195798,
-              "length": 16462
+              "offset": 206140,
+              "length": 17144
             },
             {
               "index": 47,
-              "offset": 212260,
-              "length": 16680
+              "offset": 223284,
+              "length": 17024
             },
             {
               "index": 48,
-              "offset": 228940,
-              "length": 16202
-            },
-            {
-              "index": 49,
-              "offset": 245142,
-              "length": 16322
+              "offset": 240308,
+              "length": 17068
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/004.bin?v=b97bc9be11ad",
-          "bytes": 262104,
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/004.bin?v=c2552e640593",
+          "bytes": 256856,
           "frames": [
             {
-              "index": 50,
+              "index": 49,
               "offset": 0,
-              "length": 16368
+              "length": 17038
+            },
+            {
+              "index": 50,
+              "offset": 17038,
+              "length": 17194
             },
             {
               "index": 51,
-              "offset": 16368,
-              "length": 16544
+              "offset": 34232,
+              "length": 17168
             },
             {
               "index": 52,
-              "offset": 32912,
-              "length": 16960
+              "offset": 51400,
+              "length": 17022
             },
             {
               "index": 53,
-              "offset": 49872,
-              "length": 16370
+              "offset": 68422,
+              "length": 17150
             },
             {
               "index": 54,
-              "offset": 66242,
-              "length": 16322
+              "offset": 85572,
+              "length": 17148
             },
             {
               "index": 55,
-              "offset": 82564,
-              "length": 16280
+              "offset": 102720,
+              "length": 17092
             },
             {
               "index": 56,
-              "offset": 98844,
-              "length": 16118
+              "offset": 119812,
+              "length": 17028
             },
             {
               "index": 57,
-              "offset": 114962,
-              "length": 16156
+              "offset": 136840,
+              "length": 17048
             },
             {
               "index": 58,
-              "offset": 131118,
-              "length": 15992
+              "offset": 153888,
+              "length": 16916
             },
             {
               "index": 59,
-              "offset": 147110,
-              "length": 16106
+              "offset": 170804,
+              "length": 17220
             },
             {
               "index": 60,
-              "offset": 163216,
-              "length": 16086
+              "offset": 188024,
+              "length": 17078
             },
             {
               "index": 61,
-              "offset": 179302,
-              "length": 16122
+              "offset": 205102,
+              "length": 17098
             },
             {
               "index": 62,
-              "offset": 195424,
-              "length": 16446
+              "offset": 222200,
+              "length": 17330
             },
             {
               "index": 63,
-              "offset": 211870,
-              "length": 16418
-            },
+              "offset": 239530,
+              "length": 17326
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/005.bin?v=ee3d5fd59ff7",
+          "bytes": 252514,
+          "frames": [
             {
               "index": 64,
-              "offset": 228288,
-              "length": 16774
+              "offset": 0,
+              "length": 17626
             },
             {
               "index": 65,
-              "offset": 245062,
-              "length": 17042
-            }
-          ]
-        },
-        {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/005.bin?v=150d32c093f9",
-          "bytes": 254334,
-          "frames": [
+              "offset": 17626,
+              "length": 17760
+            },
             {
               "index": 66,
-              "offset": 0,
-              "length": 17478
+              "offset": 35386,
+              "length": 18192
             },
             {
               "index": 67,
-              "offset": 17478,
-              "length": 17596
+              "offset": 53578,
+              "length": 18272
             },
             {
               "index": 68,
-              "offset": 35074,
-              "length": 17986
+              "offset": 71850,
+              "length": 18576
             },
             {
               "index": 69,
-              "offset": 53060,
-              "length": 18478
+              "offset": 90426,
+              "length": 18942
             },
             {
               "index": 70,
-              "offset": 71538,
-              "length": 19022
+              "offset": 109368,
+              "length": 19304
             },
             {
               "index": 71,
-              "offset": 90560,
-              "length": 19530
+              "offset": 128672,
+              "length": 19844
             },
             {
               "index": 72,
-              "offset": 110090,
-              "length": 20066
+              "offset": 148516,
+              "length": 20336
             },
             {
               "index": 73,
-              "offset": 130156,
-              "length": 20318
+              "offset": 168852,
+              "length": 20580
             },
             {
               "index": 74,
-              "offset": 150474,
-              "length": 20586
+              "offset": 189432,
+              "length": 20872
             },
             {
               "index": 75,
-              "offset": 171060,
-              "length": 20884
+              "offset": 210304,
+              "length": 21168
             },
             {
               "index": 76,
-              "offset": 191944,
-              "length": 20870
-            },
-            {
-              "index": 77,
-              "offset": 212814,
-              "length": 20676
-            },
-            {
-              "index": 78,
-              "offset": 233490,
-              "length": 20844
+              "offset": 231472,
+              "length": 21042
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/006.bin?v=5e8ecf5d6718",
-          "bytes": 258436,
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/006.bin?v=86ac262d0a98",
+          "bytes": 259138,
           "frames": [
             {
-              "index": 79,
+              "index": 77,
               "offset": 0,
-              "length": 21150
+              "length": 21084
+            },
+            {
+              "index": 78,
+              "offset": 21084,
+              "length": 21274
+            },
+            {
+              "index": 79,
+              "offset": 42358,
+              "length": 21484
             },
             {
               "index": 80,
-              "offset": 21150,
-              "length": 21206
+              "offset": 63842,
+              "length": 21548
             },
             {
               "index": 81,
-              "offset": 42356,
-              "length": 21832
+              "offset": 85390,
+              "length": 22104
             },
             {
               "index": 82,
-              "offset": 64188,
-              "length": 21436
+              "offset": 107494,
+              "length": 21794
             },
             {
               "index": 83,
-              "offset": 85624,
-              "length": 21374
+              "offset": 129288,
+              "length": 21572
             },
             {
               "index": 84,
-              "offset": 106998,
-              "length": 21376
+              "offset": 150860,
+              "length": 21476
             },
             {
               "index": 85,
-              "offset": 128374,
-              "length": 21560
+              "offset": 172336,
+              "length": 21652
             },
             {
               "index": 86,
-              "offset": 149934,
-              "length": 21738
+              "offset": 193988,
+              "length": 21770
             },
             {
               "index": 87,
-              "offset": 171672,
+              "offset": 215758,
               "length": 21698
             },
             {
               "index": 88,
-              "offset": 193370,
-              "length": 21666
-            },
-            {
-              "index": 89,
-              "offset": 215036,
-              "length": 21684
-            },
-            {
-              "index": 90,
-              "offset": 236720,
-              "length": 21716
+              "offset": 237456,
+              "length": 21682
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/007.bin?v=460fa05d7afc",
-          "bytes": 259922,
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/007.bin?v=c6c8e655a743",
+          "bytes": 260516,
           "frames": [
             {
-              "index": 91,
+              "index": 89,
               "offset": 0,
-              "length": 21818
+              "length": 21722
+            },
+            {
+              "index": 90,
+              "offset": 21722,
+              "length": 21782
+            },
+            {
+              "index": 91,
+              "offset": 43504,
+              "length": 21816
             },
             {
               "index": 92,
-              "offset": 21818,
-              "length": 21772
+              "offset": 65320,
+              "length": 21822
             },
             {
               "index": 93,
-              "offset": 43590,
+              "offset": 87142,
               "length": 21714
             },
             {
               "index": 94,
-              "offset": 65304,
-              "length": 21774
+              "offset": 108856,
+              "length": 21748
             },
             {
               "index": 95,
-              "offset": 87078,
-              "length": 21738
+              "offset": 130604,
+              "length": 21724
             },
             {
               "index": 96,
-              "offset": 108816,
-              "length": 21602
+              "offset": 152328,
+              "length": 21638
             },
             {
               "index": 97,
-              "offset": 130418,
-              "length": 21612
+              "offset": 173966,
+              "length": 21710
             },
             {
               "index": 98,
-              "offset": 152030,
-              "length": 21484
+              "offset": 195676,
+              "length": 21568
             },
             {
               "index": 99,
-              "offset": 173514,
-              "length": 21694
+              "offset": 217244,
+              "length": 21658
             },
             {
               "index": 100,
-              "offset": 195208,
-              "length": 21520
-            },
+              "offset": 238902,
+              "length": 21614
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/008.bin?v=0159ab498456",
+          "bytes": 257870,
+          "frames": [
             {
               "index": 101,
-              "offset": 216728,
-              "length": 21522
+              "offset": 0,
+              "length": 21610
             },
             {
               "index": 102,
-              "offset": 238250,
-              "length": 21672
-            }
-          ]
-        },
-        {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/008.bin?v=d443ee7e821c",
-          "bytes": 253714,
-          "frames": [
+              "offset": 21610,
+              "length": 21662
+            },
             {
               "index": 103,
-              "offset": 0,
-              "length": 21392
+              "offset": 43272,
+              "length": 21662
             },
             {
               "index": 104,
-              "offset": 21392,
-              "length": 21332
+              "offset": 64934,
+              "length": 21662
             },
             {
               "index": 105,
-              "offset": 42724,
-              "length": 21382
+              "offset": 86596,
+              "length": 21628
             },
             {
               "index": 106,
-              "offset": 64106,
-              "length": 21220
+              "offset": 108224,
+              "length": 21560
             },
             {
               "index": 107,
-              "offset": 85326,
-              "length": 21248
+              "offset": 129784,
+              "length": 21688
             },
             {
               "index": 108,
-              "offset": 106574,
-              "length": 21254
+              "offset": 151472,
+              "length": 21488
             },
             {
               "index": 109,
-              "offset": 127828,
-              "length": 21310
+              "offset": 172960,
+              "length": 21382
             },
             {
               "index": 110,
-              "offset": 149138,
-              "length": 21108
+              "offset": 194342,
+              "length": 21228
             },
             {
               "index": 111,
-              "offset": 170246,
-              "length": 21036
+              "offset": 215570,
+              "length": 21158
             },
             {
               "index": 112,
-              "offset": 191282,
-              "length": 21252
-            },
+              "offset": 236728,
+              "length": 21142
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/009.bin?v=0c82ff4cd78a",
+          "bytes": 250562,
+          "frames": [
             {
               "index": 113,
-              "offset": 212534,
-              "length": 20754
+              "offset": 0,
+              "length": 20996
             },
             {
               "index": 114,
-              "offset": 233288,
-              "length": 20426
-            }
-          ]
-        },
-        {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/009.bin?v=4481f7b1aca9",
-          "bytes": 252278,
-          "frames": [
+              "offset": 20996,
+              "length": 20596
+            },
             {
               "index": 115,
-              "offset": 0,
-              "length": 20296
+              "offset": 41592,
+              "length": 20500
             },
             {
               "index": 116,
-              "offset": 20296,
-              "length": 19842
+              "offset": 62092,
+              "length": 20080
             },
             {
               "index": 117,
-              "offset": 40138,
-              "length": 19530
+              "offset": 82172,
+              "length": 20002
             },
             {
               "index": 118,
-              "offset": 59668,
-              "length": 19116
+              "offset": 102174,
+              "length": 19518
             },
             {
               "index": 119,
-              "offset": 78784,
-              "length": 18722
+              "offset": 121692,
+              "length": 19270
             },
             {
               "index": 120,
-              "offset": 97506,
-              "length": 18364
+              "offset": 140962,
+              "length": 18904
             },
             {
               "index": 121,
-              "offset": 115870,
-              "length": 17936
+              "offset": 159866,
+              "length": 18520
             },
             {
               "index": 122,
-              "offset": 133806,
-              "length": 17588
+              "offset": 178386,
+              "length": 18346
             },
             {
               "index": 123,
-              "offset": 151394,
-              "length": 17524
+              "offset": 196732,
+              "length": 18266
             },
             {
               "index": 124,
-              "offset": 168918,
-              "length": 17090
+              "offset": 214998,
+              "length": 17830
             },
             {
               "index": 125,
-              "offset": 186008,
-              "length": 16856
-            },
+              "offset": 232828,
+              "length": 17734
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/010.bin?v=4e33f9372c4c",
+          "bytes": 260838,
+          "frames": [
             {
               "index": 126,
-              "offset": 202864,
-              "length": 16716
+              "offset": 0,
+              "length": 17582
             },
             {
               "index": 127,
-              "offset": 219580,
-              "length": 16444
+              "offset": 17582,
+              "length": 17348
             },
             {
               "index": 128,
-              "offset": 236024,
-              "length": 16254
-            }
-          ]
-        },
-        {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/010.bin?v=eafb86bbbe1f",
-          "bytes": 246172,
-          "frames": [
+              "offset": 34930,
+              "length": 17214
+            },
             {
               "index": 129,
-              "offset": 0,
-              "length": 16080
+              "offset": 52144,
+              "length": 17032
             },
             {
               "index": 130,
-              "offset": 16080,
-              "length": 16098
+              "offset": 69176,
+              "length": 16976
             },
             {
               "index": 131,
-              "offset": 32178,
-              "length": 16046
+              "offset": 86152,
+              "length": 17082
             },
             {
               "index": 132,
-              "offset": 48224,
-              "length": 15996
+              "offset": 103234,
+              "length": 16946
             },
             {
               "index": 133,
-              "offset": 64220,
-              "length": 16544
+              "offset": 120180,
+              "length": 16868
             },
             {
               "index": 134,
-              "offset": 80764,
-              "length": 16072
+              "offset": 137048,
+              "length": 17482
             },
             {
               "index": 135,
-              "offset": 96836,
-              "length": 16234
+              "offset": 154530,
+              "length": 17676
             },
             {
               "index": 136,
-              "offset": 113070,
-              "length": 16232
+              "offset": 172206,
+              "length": 17644
             },
             {
               "index": 137,
-              "offset": 129302,
-              "length": 16866
+              "offset": 189850,
+              "length": 17644
             },
             {
               "index": 138,
-              "offset": 146168,
-              "length": 16404
+              "offset": 207494,
+              "length": 17778
             },
             {
               "index": 139,
-              "offset": 162572,
-              "length": 16344
+              "offset": 225272,
+              "length": 17784
             },
             {
               "index": 140,
-              "offset": 178916,
-              "length": 16944
-            },
-            {
-              "index": 141,
-              "offset": 195860,
-              "length": 17078
-            },
-            {
-              "index": 142,
-              "offset": 212938,
-              "length": 16390
-            },
-            {
-              "index": 143,
-              "offset": 229328,
-              "length": 16844
+              "offset": 243056,
+              "length": 17782
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270107/sd/chunks/brakeSim/011.bin?v=a30a77aeae23",
-          "bytes": 101706,
+          "url": "assets/exploded/home-models-20270118/sd/chunks/brakeSim/011.bin?v=02c879149c85",
+          "bytes": 160290,
           "frames": [
             {
-              "index": 144,
+              "index": 141,
               "offset": 0,
-              "length": 16976
+              "length": 17756
+            },
+            {
+              "index": 142,
+              "offset": 17756,
+              "length": 17776
+            },
+            {
+              "index": 143,
+              "offset": 35532,
+              "length": 17800
+            },
+            {
+              "index": 144,
+              "offset": 53332,
+              "length": 17838
             },
             {
               "index": 145,
-              "offset": 16976,
-              "length": 16946
+              "offset": 71170,
+              "length": 17824
             },
             {
               "index": 146,
-              "offset": 33922,
-              "length": 16946
+              "offset": 88994,
+              "length": 17824
             },
             {
               "index": 147,
-              "offset": 50868,
-              "length": 16946
+              "offset": 106818,
+              "length": 17824
             },
             {
               "index": 148,
-              "offset": 67814,
-              "length": 16946
+              "offset": 124642,
+              "length": 17824
             },
             {
               "index": 149,
-              "offset": 84760,
-              "length": 16946
+              "offset": 142466,
+              "length": 17824
             }
           ]
         }
       ],
       "chunkVersion": 1,
-      "chunkBytes": 2711328,
+      "chunkBytes": 2808564,
       "fps": 60
     },
     "what": "One braking: the disc turns, the pads squeeze it, it slows and warms in colour; they let go and it cools and comes to rest.",
@@ -1075,9 +1076,9 @@
     ],
     "zero": "the cover, byte for byte",
     "motion": {
-      "largestChange": 2.727,
+      "largestChange": 3.096,
       "atFrame": 24,
-      "first": 0.2811,
+      "first": 0.2408,
       "last": 0,
       "jumps": []
     },
@@ -1150,10 +1151,11 @@
       "frameAspect": 1.4988290398126465
     },
     "drew": {
-      "assets/studio-motion/brake-front-20270107/geometry.62edd0cc51e145d5.bin.gz": "ba4c5646d721",
-      "assets/studio-motion/brake-front-20270107/initial-motion.d317a97606628f56.bin.gz": "a95ef907a632",
-      "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json": "8d7fee8e73ca",
-      "studio-finishes-20261223.js": "69f8456e8955",
+      "assets/studio-motion/brake-front-20270118/geometry.62edd0cc51e145d5.bin.gz": "ba4c5646d721",
+      "assets/studio-motion/brake-front-20270118/initial-motion.d317a97606628f56.bin.gz": "a95ef907a632",
+      "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json": "4b4a1125113e",
+      "studio-finish-ground-20270118.js": "20816a805cba",
+      "studio-finishes-20261223.js": "f25ae93963f0",
       "studio-inspector-camera.js": "06ae28d8d1b3",
       "studio-inspector-loader.js": "73cde63f461e",
       "studio-inspector-materials.js": "36d2fee09dbb",
@@ -1162,10 +1164,10 @@
       "studio-photo-materials.js": "7b42d903e0d9",
       "studio-steering-motion.js": "1aaa65fe7ba0"
     },
-    "manifestSha256": "1078f1f7d99ae0996670b1275f886cca2c0aba1f7807d7eea809b750fc50cb40",
+    "manifestSha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4",
     "placed": [
-      "assets/exploded/home-models-20270107/sd/brakeSim/",
-      "assets/exploded/home-models-20270107/sd/chunks/brakeSim/"
+      "assets/exploded/home-models-20270118/sd/brakeSim/",
+      "assets/exploded/home-models-20270118/sd/chunks/brakeSim/"
     ]
   },
   "lines": {
@@ -1176,18 +1178,18 @@
       0.82,
       0.316,
       0.73,
-      "assets/editorial/lines-20270107/"
+      "assets/editorial/lines-20270118/"
     ],
     "fit": {
       "linePixels": 26459,
-      "meanDistanceToCoverEdgePx": 0.379,
+      "meanDistanceToCoverEdgePx": 0.367,
       "medianDistanceToCoverEdgePx": 0,
       "p90DistanceToCoverEdgePx": 0,
-      "shareWithin1PxOfCoverEdge": 0.9374,
-      "shareWithin2PxOfCoverEdge": 0.9515,
+      "shareWithin1PxOfCoverEdge": 0.941,
+      "shareWithin2PxOfCoverEdge": 0.9526,
       "silhouetteLinePixels": 14849,
-      "meanSilhouetteDistanceToCoverOutlinePx": 0.497,
-      "maskIoUWithCoverNonWhite": 0.986,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.512,
+      "maskIoUWithCoverNonWhite": 0.9859,
       "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
     },
     "bytes": [
@@ -1217,11 +1219,12 @@
       "frameAspect": 1.4988290398126465
     },
     "drew": {
-      "assets/studio-motion/brake-front-20270107/geometry.62edd0cc51e145d5.bin.gz": "ba4c5646d721",
-      "assets/studio-motion/brake-front-20270107/initial-motion.d317a97606628f56.bin.gz": "a95ef907a632",
-      "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json": "8d7fee8e73ca",
-      "assets/studio-motion/brake-front-20270107/motion.36cfdfdb4f1f99c7.bin.gz": "1c10fd338f03",
-      "studio-finishes-20261223.js": "69f8456e8955",
+      "assets/studio-motion/brake-front-20270118/geometry.62edd0cc51e145d5.bin.gz": "ba4c5646d721",
+      "assets/studio-motion/brake-front-20270118/initial-motion.d317a97606628f56.bin.gz": "a95ef907a632",
+      "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json": "4b4a1125113e",
+      "assets/studio-motion/brake-front-20270118/motion.36cfdfdb4f1f99c7.bin.gz": "1c10fd338f03",
+      "studio-finish-ground-20270118.js": "20816a805cba",
+      "studio-finishes-20261223.js": "f25ae93963f0",
       "studio-inspector-camera.js": "06ae28d8d1b3",
       "studio-inspector-loader.js": "73cde63f461e",
       "studio-inspector-materials.js": "36d2fee09dbb",
@@ -1230,17 +1233,17 @@
       "studio-photo-materials.js": "7b42d903e0d9",
       "studio-steering-motion.js": "1aaa65fe7ba0"
     },
-    "manifestSha256": "1078f1f7d99ae0996670b1275f886cca2c0aba1f7807d7eea809b750fc50cb40",
+    "manifestSha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4",
     "placed": [
-      "assets/editorial/lines-20270107/brakeSim.webp",
-      "assets/editorial/lines-20270107/brakeSim-600.webp"
+      "assets/editorial/lines-20270118/brakeSim.webp",
+      "assets/editorial/lines-20270118/brakeSim-600.webp"
     ]
   },
   "arrival": {
     "row": [
       "b6498392f0",
       4,
-      "home-20270107"
+      "home-20270118"
     ],
     "why": "From the disc outwards: disc, hub with its pins and clips, pads and pistons, caliper.",
     "loose": [],
@@ -1271,11 +1274,12 @@
       "frameAspect": 1.4988290398126465
     },
     "drew": {
-      "assets/studio-motion/brake-front-20270107/geometry.62edd0cc51e145d5.bin.gz": "ba4c5646d721",
-      "assets/studio-motion/brake-front-20270107/initial-motion.d317a97606628f56.bin.gz": "a95ef907a632",
-      "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json": "8d7fee8e73ca",
-      "assets/studio-motion/brake-front-20270107/motion.36cfdfdb4f1f99c7.bin.gz": "1c10fd338f03",
-      "studio-finishes-20261223.js": "69f8456e8955",
+      "assets/studio-motion/brake-front-20270118/geometry.62edd0cc51e145d5.bin.gz": "ba4c5646d721",
+      "assets/studio-motion/brake-front-20270118/initial-motion.d317a97606628f56.bin.gz": "a95ef907a632",
+      "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json": "4b4a1125113e",
+      "assets/studio-motion/brake-front-20270118/motion.36cfdfdb4f1f99c7.bin.gz": "1c10fd338f03",
+      "studio-finish-ground-20270118.js": "20816a805cba",
+      "studio-finishes-20261223.js": "f25ae93963f0",
       "studio-inspector-camera.js": "06ae28d8d1b3",
       "studio-inspector-loader.js": "73cde63f461e",
       "studio-inspector-materials.js": "36d2fee09dbb",
@@ -1284,17 +1288,17 @@
       "studio-photo-materials.js": "7b42d903e0d9",
       "studio-steering-motion.js": "1aaa65fe7ba0"
     },
-    "manifestSha256": "1078f1f7d99ae0996670b1275f886cca2c0aba1f7807d7eea809b750fc50cb40",
+    "manifestSha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4",
     "placed": [
-      "assets/detail-drawing-home-20270107/brakeSim.b6498392f0/"
+      "assets/detail-drawing-home-20270118/brakeSim.b6498392f0/"
     ]
   },
   "exhibit": {
     "entry": {
-      "url": "models/room-current/brakeSim.53bc59225fa81851.glb.gz",
-      "sha256": "53bc59225fa818518308fba3b3ee90ba6328b161278dda2ffaebf5ddc8528e14",
-      "bytes": 118607,
-      "glbBytes": 284120,
+      "url": "models/room-current/brakeSim.54dbcdbeae75b290.glb.gz",
+      "sha256": "54dbcdbeae75b2906333fc3d90741b904a690f3af87171bb39e00c25cf29a9b0",
+      "bytes": 118502,
+      "glbBytes": 284144,
       "compression": "gzip",
       "triangles": 7301,
       "bounds": {
@@ -1311,21 +1315,23 @@
       },
       "frontYaw": -1.2924967077927758,
       "source": {
-        "manifest": "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json",
-        "manifestSha256": "1078f1f7d99ae0996670b1275f886cca2c0aba1f7807d7eea809b750fc50cb40",
+        "manifest": "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json",
+        "manifestSha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4",
         "geometrySha256": "62edd0cc51e145d520e2459cad9b05907cd35577e1915af79aa4bbbfaceb2ca5",
         "initialMotionSha256": "d317a97606628f568af6c472359e353b5189a758ca455ec4cd826db875e185f0"
       }
     },
     "published": {
-      "bytes": 87399,
-      "triangles": 5751
+      "bytes": 118607,
+      "triangles": 7301
     },
     "meshes": 10,
     "sourceTriangles": 26477,
     "plainFinishes": [
       "Ground cast iron, outboard face",
-      "Ground cast iron, inboard face"
+      "Ground cast iron, inboard face",
+      "Waterjet-cut edge",
+      "Cut hole wall"
     ],
     "leftOut": 11,
     "together": [
@@ -1447,9 +1453,9 @@
         222
       ]
     ],
-    "manifestSha256": "1078f1f7d99ae0996670b1275f886cca2c0aba1f7807d7eea809b750fc50cb40",
+    "manifestSha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4",
     "placed": [
-      "models/room-current/brakeSim.53bc59225fa81851.glb.gz"
+      "models/room-current/brakeSim.54dbcdbeae75b290.glb.gz"
     ]
   }
 }

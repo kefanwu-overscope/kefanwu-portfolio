@@ -59,11 +59,11 @@ const JOIN = Object.freeze({
   open: { ...view(46, 31), fit: ['layers'], at: [4.6], margin: 1.04, lens: 14 },
   goal: { ...view(-24, 13), points: UPRIGHT, fit: [], margin: 1.1, lens: 14 },
   wide: { ...view(24, 33), points: WIDE, fit: [], margin: 1.03, lens: 14 },
-  between: { ...view(16, 31), aim: at(-10, -70, 246), span: mm(1060, 606), phoneSpan: mm(560, 760), lens: 14 },
+  between: { ...view(16, 31), points: WIDE, fit: [], margin: 1.02, lens: 14 },
   mold: { ...view(30, 20), points: [...box(290, [-330, 330], [0, 690])], fit: [], margin: 1.06, lens: 16 },
   stand: { ...view(24, 34), points: ON_STAND, fit: [], margin: 1.06, lens: 16 },
   cloth: { ...view(24, 38), points: FALLING, fit: [], margin: 1.04, lens: 16 },
-  brush: { ...view(20, 40), aim: at(-10, -225, 612), span: mm(700, 455), phoneSpan: mm(560, 540), lens: 18 },
+  brush: { ...view(20, 40), aim: at(-10, -225, 510), span: mm(930, 660), phoneSpan: mm(620, 640), lens: 18 },
   round: { ...view(100, 34), points: box(285, [-430, 430], [70, 700]), fit: [], margin: 1.04, lens: 16 },
   // (from behind the pan: from there the whole ply and the patch on it are seen)
   laying: { ...view(150, 35), points: [...box(285, [-430, 430], [70, 800])], fit: [], margin: 1.02, lens: 16 },
@@ -105,16 +105,17 @@ const GOAL = {
 
 // (where the work or the brush goes on above the stage, its last px fade to the page's white instead of ending in a line under the page's title)
 const TOP_EDGE = { kind: 'edge', draw: [0.02, 0.2] };
+// (realism-20270118: the view keeps the whole stack in the picture, so nothing dissolves at its top any more)
 // Opened wide: ply 1, plies 2 and 3, and the rest, with the first two patches between them (opened evenly, the plies hide every patch from every side).
 const TRADEOFF = {
   id: 'plies', eyebrow: 'Tradeoff',
   title: text('Full-shell plies and local patches', `${PAGE}.chapters[1].title`),
-  line: text('Full-shell carbon plies provide the main support, with small patches adding material only in selected regions.', `${PAGE}.chapters[1].paragraphs[0]`),
+  line: text('Small patches, cut from offcuts, add material only where the driver sits.', `${PAGE}.chapters[1].paragraphs[0]`),
   phoneLine: text('Local patches reinforce selected areas; they are not additional full-shell plies.', 'projectData.carbonSeat.details[1].points[2]'),
   leader: null, duration: 7.5, travel: [0, CUT], caption: [0.9, 6.0], hold: 3.4,
-  camera: { ...JOIN.wide, path: [{ t: CUT, ...JOIN.goal, ...view(-20, 11) }, { t: 1.8, ...JOIN.wide }, { t: 2.9, ...JOIN.between }, { t: 4.5, ...JOIN.between, ...view(10, 30), aim: at(-10, -70, 214) }, { t: 6.0, ...view(18, 24), points: [...box(275, [-300, 420], [5, 660])], fit: [], margin: 1.08, lens: 14 }, { t: 7.4, ...JOIN.mold }] },
+  camera: { ...JOIN.wide, path: [{ t: CUT, ...JOIN.goal, ...view(-20, 11) }, { t: 1.8, ...JOIN.wide }, { t: 2.9, ...JOIN.between }, { t: 4.5, ...JOIN.between, ...view(10, 30) }, { t: 6.0, ...view(18, 24), points: [...box(275, [-300, 420], [5, 660])], fit: [], margin: 1.08, lens: 14 }, { t: 7.4, ...JOIN.mold }] },
   pose: [], lines: [], // (the key light is low while the plies stand apart: at full strength each one throws a hard edge across the patch under it, which reads as one piece more)
-  light: { roll: [[0, 30], [2, -30], [4.4, 0]], key: [[0.35, 1], [1.45, 0.12], [4.5, 0.12], [5.7, 1]], environment: [[0, 1], [1.6, 1.25], [4.5, 1.25], [5.8, 1]] }, overlays: [{ ...TOP_EDGE, draw: [0.9, 1.2], out: [5.4, 5.7] }],
+  light: { roll: [[0, 30], [2, -30], [4.4, 0]], key: [[0.35, 1], [1.45, 0.12], [4.5, 0.12], [5.7, 1]], environment: [[0, 1], [1.6, 1.25], [4.5, 1.25], [5.8, 1]] }, overlays: [],
   channels: run(7.5, { wide: [[0, 0], [0.35, 0], [1.9, 1], [4.4, 1], [5.8, 0]] }),
 };
 
@@ -150,7 +151,7 @@ const RESIN = {
   line: text('Resin was brushed on by hand.', `${MADE}[2].value`),
   leader: null, duration: 5.6, travel: [0, CUT], caption: [0.55, 5.05], hold: 2.4,
   camera: { ...JOIN.brush, path: [{ t: CUT, ...JOIN.stand, ...view(22, 38), margin: 1.01 }, { t: 1.35, ...JOIN.brush }, { t: 3.5, ...JOIN.brush, ...view(24, 38) }, { t: 5.6, ...JOIN.round }] },
-  pose: [], lines: [], light: { roll: [[0, -30], [5.4, 0]], softbox: [[0, 0.8], [1.5, 0]] }, overlays: [{ ...TOP_EDGE, out: [5.3, 5.5] }],
+  pose: [], lines: [], light: { roll: [[0, -30], [5.4, 0]], softbox: [[0, 0.8], [1.5, 0]] }, overlays: [{ ...TOP_EDGE, foot: true, out: [5.3, 5.5] }], // (foot: the stand's legs run over the stage's end)
   channels: run(5.6, { brush: [[0, 0], [T1, 0], [BRUSHED, BRUSH.end, 'steady']] }),
 };
 
@@ -210,7 +211,7 @@ const TRIM = {
 const STATUS = {
   id: 'status', eyebrow: 'Status',
   title: text('Ready to implement on Mk.8', `${PAGE}.summary[2][1]`),
-  line: text('The shell is cured, demolded, and trimmed.', `${PAGE}.chapters[3].paragraphs[1]`),
+  line: text('The shell is cured, demolded, and trimmed.', `${PAGE}.chapters[3].paragraphs[0]`),
   leader: null, duration: 8.5, travel: [0, CUT], caption: [1.4, 7.0], hold: 3.4,
   camera: { ...JOIN.status, path: [{ t: CUT, ...JOIN.trim, ...view(40, 32) }, { t: 1.3, ...view(58, 28), points: [...box(276, [-430, 430], [40, 660])], fit: [], margin: 1.06, lens: 15 }, { t: 2.8, ...JOIN.status, ...view(58, 32) }, { t: 5.2, ...JOIN.status, ...view(48, 30) }] },
   returnHome: [5.2, 7.6],

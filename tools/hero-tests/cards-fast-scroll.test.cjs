@@ -354,8 +354,9 @@ test("a fast scroll no longer loses a card's drawing", { skip: !chromium && "Pla
       await ctx.close();
     });
 
-    await sub(t, "a phone flick that starts on a card's slider is not intent; a tap on the slider is", async () => {
-      const { ctx, page, errors } = await open(PHONE);
+    await sub(t, "a phone flick that starts on a card's slider is not intent; a tap on the slider is, and up to 480 px, where the resting slider is hidden, it opens the project", async () => {
+      for (const width of [PHONE.viewport.width, 540]) {
+      const { ctx, page, errors } = await open({ ...PHONE, viewport: { ...PHONE.viewport, width } });
       await ready(page);
       const cdp = await ctx.newCDPSession(page);
       const slider = (k) => page.evaluate((key) => {
@@ -378,20 +379,26 @@ test("a fast scroll no longer loses a card's drawing", { skip: !chromium && "Pla
       const flicked = await state(page);
       assert.ok(drew(flicked.cards.scanner), `the scanner still drew (${flicked.cards.scanner.phase}:${flicked.cards.scanner.why}/${flicked.cards.scanner.settledBy})`);
       assert.equal(flicked.cards.scanner.settledBy, "");
-      // A tap on the pool card's slider while it draws settles it to its cover (and the slider takes over).
+      // A tap on the pool card's slider while it draws settles it to its cover (and the slider takes over). Up to 480 px the
+      // resting slider is hidden and takes no touch: the same tap opens the project, like a tap anywhere else on the picture.
       await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), await stopKeyTop(page, "pool", 0.3));
       await page.waitForFunction(() => window.__cardDraw.cards.pool.phase === "playing", null, { timeout: 6000 });
       const tap = await slider("pool");
       await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: tap.x, y: tap.y, id: 1 }] });
       await sleep(60);
       await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-      await sleep(500);
-      const tapped = await state(page);
-      assert.equal(tapped.cards.pool.settledBy, "touch-control", line(tapped));
-      assert.equal(tapped.cards.pool.overlays, 0);
+      if (width <= 480) {
+        await page.waitForURL(/case-study\.html\?project=pool$/, { timeout: 5000 });
+      } else {
+        await sleep(500);
+        const tapped = await state(page);
+        assert.equal(tapped.cards.pool.settledBy, "touch-control", line(tapped));
+        assert.equal(tapped.cards.pool.overlays, 0);
+      }
       await cdp.detach();
       assert.deepEqual(errors, []);
       await ctx.close();
+      }
     });
 
     await sub(t, "reduced motion and data saver keep the covers", async () => {

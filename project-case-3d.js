@@ -37,13 +37,13 @@ function mount() {
   const TOUR_MODELS = {
     vineRobot: 'assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json',
     aura: 'assets/studio-motion/aura-20261223/sets-manifest.6d119418da212eaa.json',
-    education: 'assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json',
-    telecaster: 'assets/studio-motion/telecaster-20261230/manifest.d671f3929fee3392.json',
-    lineFollower: 'assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json',
-    pool: 'assets/studio-motion/pool-20261230/manifest.9b4a764cc55d6b09.json',
-    ftc: 'assets/studio-motion/ftc-20270103/manifest.6ecae8e2f606416f.json',
-    seat: 'assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json',
-    jacket: 'assets/model-tour/jacket-whole-20270113/manifest.773499ba27f0e999.json',
+    education: 'assets/studio-motion/education-20270118/manifest.be55236462f6a567.json',
+    telecaster: 'assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json',
+    lineFollower: 'assets/studio-motion/line-follower-20270118/manifest.545fdff8dc612203.json',
+    pool: 'assets/studio-motion/pool-20270118/manifest.5b1802d361f8ca66.json',
+    ftc: 'assets/studio-motion/ftc-20270118/manifest.2220b71e4cebb036.json',
+    seat: 'assets/studio-motion/seat-mk7-20270118/manifest.df7c2bd215572ca9.json',
+    jacket: 'assets/model-tour/jacket-whole-20270118/manifest.0dac81cd302b75b8.json',
   };
   const ownModel = tourMode ? TOUR_MODELS[key] : undefined;
   // The pinned story (?story=classic) keeps the model it was written for where the tour has a newer one (seven-tours-20261223).
@@ -372,7 +372,7 @@ function mount() {
     receiveStatus({ state: 'loading' });
     const current = () => ticket === generation && !disposed && !suspended;
     try {
-      const { createStudioInspector } = await import('./studio-inspector.js?v=tours-20261227');
+      const { createStudioInspector } = await import('./studio-inspector.js?v=real-20270118');
       if (!current() || signal.aborted) return;
       let pixelRatio = null;
       if (tourMode) {

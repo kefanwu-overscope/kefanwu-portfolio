@@ -12,10 +12,10 @@ import { makePackage, toPackage, UNITS_PER_MM, SHIFT } from '../jacket-model-202
 import { BATTERY, HEATER } from '../../project-model-tour-jacket-whole-20270113.js';
 import { cross, dot, sub } from '../jacket-model-20261223/solids.mjs';
 
-const FOLDER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../assets/model-tour/jacket-whole-20270113');
+const FOLDER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../assets/model-tour/jacket-whole-20270118');
 const option = (name) => { const i = process.argv.indexOf(name); return i < 0 ? null : process.argv[i + 1]; }, checkOnly = process.argv.includes('--check');
 export const CAMERA = [-0.75, 0.60, 0.25]; // from the model towards the viewer, package axes: from the wearer's front, on the side of the cool hose
-const TWO_SIDED = new Set(['shell', 'heaterTube']);
+const TWO_SIDED = new Set(['shell', 'hood', 'heaterTube']);
 // Every face of a one-sided part turned the way its corners' normals point.
 export function outward(parts) {
   for (const { part } of parts) for (const [slot, m] of part.slots) {

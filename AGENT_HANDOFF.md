@@ -2,6 +2,20 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Models, light and motion closer to the photographs; phone cards on white; shorter copy · 2026-12-28
+
+Commit: this release. Parent `9cafc3b1` (same tree as `6c2c4ad7`), label `real-20270118`.
+
+- **Owner.** Approved an audit's plan except its items 1 (ground shadows), 12 and 13. Later: "用白底的b，继续" for the phone cards. AURA keeps its shading; the Javelin's own surface and the wiring were not touched. How each thing is drawn, and the wording, are ours.
+- **Stage.** `project-tour-stage-20270118.js` holds one entry a tour: light, finishes, contact shade (`project-tour-occlusion-20270118.js`) and a soft edge where a machine, table, floor or tool is cut, and in jA/Cket's cooling step the see-through pack and jacket. A slow device drops the contact shade by itself. `?stage=off` shows a tour without it.
+- **Models.** Rebuilt or refinished after photographs: steering, brake, jA/Cket, material testing, Mk.7 seat, LineFollower, Pool Sniper, Telecaster, education kit, FTC. New packages, covers, card frames, line drawings, arrival drawings and studio exhibits under `*-20270118`; manifest `manifest-white-20270118.json`. The detail manifest and its name are unchanged.
+- **Motion.** Parts no longer appear or vanish in one picture; `tools/room-tests/one-frame-swaps.test.mjs` measures all 15 tours and holds six of them. The kept exceptions are listed there with reasons. Scanner, seat, Telecaster and Pool Sniper: cameras stand back so that the object itself is not cut. Step order is unchanged; caption times and tour lengths too, except the Telecaster's (129.8 s, was 126.7: its template and finish captions stand longer).
+- **Phone cards.** `HOMEPAGE_PRESENTATION.md`, top entry.
+- **Copy.** Shorter chapters for carbon seat, Telecaster, FTC and parts of steering and brake. The steering wheel's 15° come from the rack's larger mounting angle; the two U-joints together turn 55° (60° on Mk.7). Approved wording: `tools/readability-tests/approved-edits-20270118-copy.json`. `detailParagraphs` unchanged.
+- **Javelin's words (owner, 2026-12-28).** "把javelin的not fly yet改为in progress": opening line, Review paragraph and bench caption say "In progress" or nothing, no longer "not yet flown". The homepage card says "Designed to take off vertically and reach 300 km/h, steered only by its four motors." and "In progress" (the owner took off "flight testing pending" and then the 23 of 26; the sentence is ours). 300 km/h stays a design target, not flight-validated; nothing may say that it flew.
+- **Pictures.** The gallery's thermometer at jA/Cket's outlet is drawn again in the tour's yellow and black, `assets/jacket-20270118/` (immutable); the old one stays published. The waterjet's water is pale and ends in white.
+- **Open.** The screw estimate uses 22 km on a 1,260 m lap (about 279 cycles an event); 22 laps of 16 corners would be 352. The page keeps the recorded "about 5 endurance events, if every corner reaches 100 N·m".
+
 ## The Mk.7 seat's side load; the steering tour's opening shows the Mk.8 only · 2026-12-28
 
 Commit: this release. Parent `a0e9b29e` (same tree as `c367ee0d`), label `seat-20270117`.

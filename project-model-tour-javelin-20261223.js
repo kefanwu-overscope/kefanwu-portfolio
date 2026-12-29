@@ -514,7 +514,7 @@ const RUN = Object.freeze({ from: 3.1, up: 1.0, on: 2.7, down: 0.9 }), RUN_TURNS
 const BENCH_TEST = {
   id: 'bench', eyebrow: 'Test',
   title: text('Bench test', `${MORE}.sections[3].title`),
-  line: text('The motors have been spun on a white bench stand; the aircraft has not flown.', `${MORE}.sections[3].items[0].value`),
+  line: text('The motors have been spun on a white bench stand.', `${MORE}.sections[3].items[0].value`),
   leader: null, duration: 9, travel: [0, 0.001], caption: [1.0, 8.3], hold: 5.4,
   camera: { ...JOIN.stand, path: [{ t: 0.001, ...JOIN.stand }, { t: 1.4, ...JOIN.stand }, { t: 3.4, ...view(-32, 11), aim: at(5, 0, -16), span: mm(470, 262), phoneSpan: mm(410, 330), lens: 16 }, { t: 9, ...JOIN.run }] },
   light: light(9, SHOP), pose: [], lines: [],

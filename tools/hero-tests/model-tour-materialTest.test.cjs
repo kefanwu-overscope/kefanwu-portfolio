@@ -21,7 +21,7 @@ const DESKTOP = { viewport: { width: 1440, height: 900 } };
 const LAPTOP = { viewport: { width: 1486, height: 750 } };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 const URL_CS = "case-study.html?project=materialTest";
-const KITS = /assets\/model-tour\/material-test-20261227\/[^/]+\.glb\.gz/;
+const KITS = /assets\/model-tour\/material-test-20270118\/[^/]+\.glb\.gz/;
 
 function startServer() {
   const server = http.createServer((req, res) => {
@@ -234,7 +234,7 @@ test("Material tests model tour", { skip: chromium ? false : "Playwright is not 
       const s = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, instructions: document.querySelector("#tour-instructions").textContent, steps: Number(document.querySelector(".case-tour").dataset.tourSteps),
         shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length, cover: document.querySelector(".tour-stage .card-media > img").currentSrc }));
       assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the testing machine model, in two chapters, Tension \(eight steps\) and Bending \(four steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
-      assert.match(s.cover, /home-models-20261227\/materialTest-wide-/);
+      assert.match(s.cover, /home-models-20270118\/materialTest-wide-/);
       assert.equal(requests.filter(({ url }) => /studio-motion\/material/.test(url)).length, 0, "no model requests");
       assert.deepEqual(errors, []);
       await ctx.close(); await bare.close();
@@ -245,7 +245,7 @@ test("Material tests model tour", { skip: chromium ? false : "Playwright is not 
       await sleep(6000);
       assert.equal(await page.evaluate(() => Boolean(window.__caseTour)), false);
       assert.ok(requests.some(({ url }) => /studio-motion\/materialTest\/manifest/.test(url)), "its own model");
-      assert.equal(requests.filter(({ url }) => /(studio-motion|model-tour)\/material-test-20261227|project-model-tour-(materialTest|render|toolkit)/.test(url)).length, 0, "nothing of the tour");
+      assert.equal(requests.filter(({ url }) => /(studio-motion|model-tour)\/material-test-(20261227|20270118)|project-model-tour-(materialTest|render|toolkit)/.test(url)).length, 0, "nothing of the tour");
       assert.deepEqual(errors, []);
       await ctx.close();
     });

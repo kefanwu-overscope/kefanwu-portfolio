@@ -37,7 +37,7 @@ not a measure of the seat: nothing may be read from it, and no text may give a n
 
 ## The package
 
-`assets/studio-motion/seat-mk7-20261224/`: 130 parts in 56 groups, 365,464 triangles, 1.2 MB
+`assets/studio-motion/seat-mk7-20270118/`: 130 parts in 56 groups, 366,430 triangles, 1.2 MB
 compressed with its movement (and 20 KB for the manifest). The six screws share one mesh. There is no lighter set for phones.
 
 | Group (moves as one) | Parts | Seen by default |
@@ -218,6 +218,9 @@ are left out.
 - The cut, at 420 places: the torch meets neither hold-downs nor table, the tip stays 1.5 mm or more above the sheet, no slot
   crosses itself, and 59.9 mm or more of the raw sheet is left all round.
 - The bender, at 24 places of each stroke in the table: the sheet meets neither bar, bed nor leaf.
+- Package 20270118 (2026-12-28): the pads are modelled cushions (`pad()` in `soft.mjs`: a rounded edge, a crown, long and short folds, a dent under the buckle, normals from
+  the height itself) and their finish only adds grain, small wrinkles and a dull light; the belts have ribs. The sheet's light now changes more from one
+  end of a panel to the other. The numbers of brightness in the next two points are those of the finish before it (2026-12-24) and were not measured again.
 - The bare sheet's brightness, in Chrome with the site's inspector, from eight sides all round, of 255: 90 % of its pixels lie between 80 and 195,
   the middle one between 114 and 154, none above 208, and red and blue are equal. Inside one flat panel, seen from one side, 90 % of the
   pixels spread over 64 levels in the middle case; panels seen at a low angle, and the small head tab, less. The near room's part of

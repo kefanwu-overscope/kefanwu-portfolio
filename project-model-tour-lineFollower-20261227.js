@@ -38,10 +38,12 @@ const TURN = (mm) => mm; // a wheel's way is given in the millimetres it rolls
 const FULL = [0, -52.7, 22];
 const JOIN = Object.freeze({
   rolled: see(-40, 27, FULL, 300, 200, [262, 240]),
-  weighed: see(-16, 33, [0, -80, 45], 430, 300, [300, 380]),
-  rear: see(-146, 24, [0, -30, 22], 320, 205, [246, 230]),
-  geared: see(-152, 27, [0, -32, 30], 330, 220, [250, 250]),
-  sensing: see(-8, 34, [0, -146, 18], 225, 140, [172, 200]),
+  // (from the car's left, where the scale's display is, so that its figures can be read)
+  weighed: see(52, 36, [6, -66, 40], 400, 262, [262, 300]),
+  // (slip: low and close behind the wheels, over the seam they stand on; ballast: from the side, where the floor's seams go by the car)
+  rear: see(150, 15, [30, -14, 16], 232, 142, [204, 190]),
+  geared: see(-106, 17, [0, -46, 34], 352, 214, [268, 250]),
+  sensing: see(-8, 36, [-14, -146, 14], 240, 150, [172, 200], { phoneShift: [14 * U, 0] }),
   pitch: see(-8, 40, [6, -150, 0], 225, 138, [180, 180]),
   circuit: see(-24, 56, [0, -47, 6], 400, 256, [212, 268]),
   above: see(180, 80, [0, -64, 0], 440, 304, [252, 340], { lens: 8 }),
@@ -60,7 +62,7 @@ const RESULT = {
 const GENERATION = {
   id: 'first', eyebrow: 'First car', title: text('Two robot generations in two weeks', `${PAGE}description`), line: text('The second is much lighter.', 'caseStudySupplements.lineFollower.sections[6].items[2].value'),
   leader: null, duration: 5.6, travel: [0, CUT], caption: [0.8, 5.2], hold: 3.4,
-  camera: { ...JOIN.weighed, path: [{ t: CUT, ...JOIN.rolled, ...view(-34, 28) }, { t: 1.5, ...JOIN.weighed, ...view(-22, 31) }, { t: 5.6, ...JOIN.weighed }] },
+  camera: { ...JOIN.weighed, path: [{ t: CUT, ...JOIN.rolled, ...view(-34, 28) }, { t: 1.5, ...JOIN.weighed, ...view(46, 34) }, { t: 5.6, ...JOIN.weighed }] },
   pose: [], lines: [], clear: [grain(CAR.filter((name) => !SHARED.includes(name)), [0, 0.5]), grain(SHARED, [0, 0.5], [0.9, 1.4]), grain(of('first'), null, [0.9, 1.4]), grain(of('scale'), null, [0.5, 1.0])],
   channels: run(5.6, { first: at(0.6, 0, 1), wing: at(0.6, 1, 0), scale: at(0.3, 0, 1), up: [[0, 0], [0.6, 0], [0.601, 70], [1.1, 70], [2.1, SCALE]], reading: [[0, 0], [2.05, 0], [2.6, 428]] }),
   overlays: [line(['weights'], [2.6, 3.1], [5.2, 5.6])],
@@ -68,7 +70,7 @@ const GENERATION = {
 const SECOND = {
   id: 'second', eyebrow: 'Second car', title: text('33.6% lighter before the tail wing', `${PAGE}summary[1][1]`), line: text('Battery and chassis changes reduced total mass.', 'caseStudySupplements.lineFollower.sections[6].items[2].value'),
   leader: null, duration: 7, travel: [0, CUT], caption: [0.8, 6.5], hold: 4.6,
-  camera: { ...JOIN.weighed, path: [{ t: CUT, ...JOIN.weighed }, { t: 7, ...JOIN.weighed, ...view(-24, 32) }] },
+  camera: { ...JOIN.weighed, path: [{ t: CUT, ...JOIN.weighed }, { t: 7, ...JOIN.weighed, ...view(60, 35) }] },
   pose: [], lines: [], clear: [grain(of('first'), [0.4, 0.9]), grain(SHARED, [0.4, 0.9], [1.2, 1.7]), grain(LIGHT.filter((name) => !SHARED.includes(name)), null, [1.2, 1.7])],
   channels: run(7, { first: at(1.0, 1, 0), up: [[0, SCALE], [0.2, SCALE], [0.9, 60], [1.0, 60], [1.001, 70], [1.4, 70], [2.4, SCALE]], reading: [[0, 428], [0.2, 428], [0.45, 0], [2.35, 0], [2.9, 284]] }),
   overlays: [line(['weights'], [0.02, 0.4], [6.4, 6.8])],
@@ -76,33 +78,34 @@ const SECOND = {
 const SLIP = {
   id: 'slip', eyebrow: 'Problem', title: text('Rear-wheel grip', `${MORE}[2].items[3].label`), line: text('The second car was so light that its rear wheels lost grip.', `${MORE}[2].items[3].value`),
   leader: null, duration: 5.2, travel: [0, CUT], caption: [0.8, 4.8], hold: 3.4,
-  camera: { ...JOIN.rear, path: [{ t: CUT, ...JOIN.weighed, ...view(-24, 32) }, { t: 1.7, ...JOIN.rear, ...view(-140, 23) }, { t: 5.2, ...JOIN.rear }] },
+  camera: { ...JOIN.rear, path: [{ t: CUT, ...JOIN.weighed, ...view(60, 35) }, { t: 1.7, ...JOIN.rear, ...view(142, 16) }, { t: 5.2, ...JOIN.rear }] },
   pose: [], lines: [], clear: [grain(of('scale'), [0, 0.5])],
-  // (the wheels race, the floor hardly goes by; how much they slipped was never measured)
+  // (the wheels race over a seam of the floor that hardly moves away from under them; how much they slipped was never measured)
   channels: run(5.2, { scale: at(0.55, 1, 0), reading: at(0.55, 284, 0), up: [[0, SCALE], [0.4, SCALE], [1.1, 0]], floor: [[0, 0], [0.7, 0], [1.4, 1]], spin: [[0, 0], [1.8, 0], [2.2, 90, 'start'], [4.7, 1300, 'steady'], [5.0, 1370, 'stop']], slide: [[0, 0], [1.9, 0], [5.0, 46, 'steady']] }),
   overlays: [line(['slip'], [1.8, 2.2], [4.7, 5.0])],
 };
 const BALLAST = {
   id: 'ballast', eyebrow: 'Fix', title: text('Tail ballast', `${MORE}[2].items[4].label`), line: text('It is ballast for the rear wheels and has no aerodynamic effect.', `${MORE}[2].items[4].value`),
   leader: null, duration: 7.4, travel: [0, CUT], caption: [0.6, 6.9], hold: 4.2,
-  camera: { ...JOIN.geared, path: [{ t: CUT, ...JOIN.rear }, { t: 1.6, ...JOIN.geared }, { t: 7.4, ...JOIN.geared, ...view(-146, 28) }] },
+  camera: { ...JOIN.geared, path: [{ t: CUT, ...JOIN.rear }, { t: 1.6, ...JOIN.geared }, { t: 7.4, ...JOIN.geared, ...view(-114, 20) }] },
   pose: [], lines: [], clear: [grain(WING, null, [0.4, 0.8])],
-  channels: run(7.4, { wing: at(0.2, 0, 1), wingUp: [[0, 60], [0.6, 60], [2.0, 0]], spin: [[0, 1370], [2.9, 1370], [6.9, 1370 + 640]], slide: [[0, 46], [2.9, 46], [6.9, 46 + 640]] }),
-  overlays: [line(['mass'], [1.9, 2.3], [6.7, 7.1]), line(['grip'], [2.8, 3.2], [6.7, 7.1])],
+  channels: run(7.4, { wing: at(0.2, 0, 1), wingUp: [[0, 60], [0.6, 60], [2.0, 0]], spin: [[0, 1370], [2.5, 1370], [7.0, 1370 + 900]], slide: [[0, 46], [2.5, 46], [7.0, 46 + 900]] }),
+  overlays: [line(['mass'], [1.9, 2.3], [6.7, 7.1]), line(['grip'], [2.5, 2.9], [6.7, 7.1])],
 };
 const SENSING = {
   id: 'sensing', eyebrow: 'Sensing', title: text('14 reflectance channels', `${MORE}[1].items[0].value`), line: text('White tape read 80 to 270 on the 0 to 1023 scale.', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
   leader: null, duration: 6.8, travel: [0, CUT], caption: [0.8, 6.3], hold: 5.2,
-  camera: { ...JOIN.sensing, path: [{ t: CUT, ...JOIN.geared, ...view(-146, 28) }, { t: 2.0, ...JOIN.sensing, ...view(-20, 32) }, { t: 6.8, ...JOIN.sensing }] },
+  camera: { ...JOIN.sensing, path: [{ t: CUT, ...JOIN.geared, ...view(-114, 20), phoneShift: [0, 0] }, { t: 1.5, ...JOIN.sensing, ...view(-20, 34) }, { t: 6.8, ...JOIN.sensing }] },
   pose: [], lines: [], clear: [grain(CAR.filter((name) => !ARRAYS.includes(name)), [0.6, 1.3])],
-  channels: run(6.8, { bare: at(1.4, 0, 1), shift: [[0, 0], [1.6, 0], [2.4, -64], [5.6, 64]] }),
+  // (the floor goes while the view turns and comes back under the boards: turning, it would pass behind the words)
+  channels: run(6.8, { bare: at(1.4, 0, 1), floor: [[0, 1], [0.2, 1], [0.7, 0], [1.3, 0], [1.9, 1]], shift: [[0, 0], [1.6, 0], [2.4, -64], [5.6, 64]] }),
   overlays: [line(['lamps', 'gauge'], [1.8, 2.3], [6.2, 6.6])],
 };
 const PITCH = {
   id: 'pitch', eyebrow: 'Iteration', title: text('8 mm sensor spacing replaced 4 mm', 'caseStudySupplements.lineFollower.sections[6].items[3].value'), line: text('For wider sharp-turn coverage.', 'caseStudySupplements.lineFollower.sections[6].items[3].value'),
   leader: null, duration: 7.4, travel: [0, CUT], caption: [0.6, 6.9], hold: 6.0,
   camera: { ...JOIN.pitch, path: [{ t: CUT, ...JOIN.sensing }, { t: 1.2, ...JOIN.pitch }, { t: 7.4, ...JOIN.pitch, ...view(-4, 42) }] },
-  pose: [], lines: [], clear: [grain(ARRAYS, [0, 0.4], [3.7, 4.1]), grain(of('array4'), [3.2, 3.6], [0.5, 0.9])],
+  pose: [], lines: [], clear: [grain(ARRAYS, [0, 0.4], [3.7, 4.1]), grain(of('array4'), null, [0.5, 0.9]), grain(of('array4'), [3.2, 3.6])],
   // (the same turning tape under both: past the narrow boards' last sensor, still under the wide ones')
   channels: run(7.4, { narrow: [[0, 0], [0.45, 0], [0.451, 1], [3.65, 1], [3.651, 0]], shift: [[0, 64], [0.45, 24], [1.2, 24], [2.6, 58], [3.3, 58], [3.7, 24], [4.4, 24], [5.8, 58], [7.4, 58]], turn: [[0, 0], [1.2, 0], [2.6, -0.5], [3.3, -0.5], [3.7, 0], [4.4, 0], [5.8, -0.5]] }),
   overlays: [line(['lamps', 'pitch'], [0.9, 1.2], [3.1, 3.3]), line(['lamps', 'pitch'], [4.0, 4.3], [6.9, 7.2])],
@@ -161,7 +164,7 @@ const STUDY = {
   camera: { ...JOIN.study, legendBand: true, path: [{ t: CUT, ...JOIN.corner }, { t: 0.55, ...JOIN.corner }, { t: 0.56, ...JOIN.study, ...view(-34, 42), cut: true }, { t: 2.3, hold: 4.3, ...JOIN.study }, { t: 6.8, ...JOIN.study }] },
   pose: [], lines: [], clear: [grain(CAR.filter((name) => name !== 'chassis'), [0, 0.45]), grain(['chassis'], [0, 0.45], [0.65, 1.1])],
   channels: run(6.8, { corner: at(0.5, CORNER_LONG, 0), course: at(0.5, 0.3, 0), wide: at(0.5, 0.5, 0), floor: [[0, 1], [0.45, 0]], wing: at(0.5, 1, 0) }),
-  field: { part: 'chassis', sweep: [2.2, 3.4], out: [6.1, 6.5] },
+  field: { part: 'chassis', sweep: [2.2, 5.3], out: [6.1, 6.5] },
   overlays: [
     { kind: 'support', label: fea('fixture'), points: FEA.fixtures, draw: [1.3, 1.8], out: [6.1, 6.5] },
     { kind: 'loads', label: text('100 N load on one side', `${MORE}[3].items[1].value`), points: FEA.loads, draw: [1.6, 2.1], out: [6.1, 6.5], phoneBand: true },

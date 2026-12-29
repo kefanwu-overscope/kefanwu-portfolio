@@ -50,15 +50,16 @@ put('spacer_screws', 'spacers', 'screw', join(screws(HOLES.spacer.map((p) => [..
   // (the bought sprocket's plate, turned so that a pin of the chain lies in its gap)
   const plate = drive(inPlace('3310-0014-0028.step-1')); let best = [Infinity, 0]; for (let i = 0; i < plate.position.length; i += 3) { const x = plate.position[i] - at[0], z = plate.position[i + 2] - at[2], r = Math.hypot(x, z); if (r > 31.5 && r < best[0]) best = [r, Math.atan2(z, x)]; }
   const gap = TAU / TEETH.rack, by = (((GAPS.rack - best[1]) % gap) + gap) % gap, spun = map(plate, ([x, y, z]) => { const u = x - at[0], v = z - at[2]; return [at[0] + u * Math.cos(by) - v * Math.sin(by), y, at[2] + u * Math.sin(by) + v * Math.cos(by)]; });
-  put('sprocket_rack', 'pinion', 'sprocket', thin(spun, 0.5), { at });
+  put('sprocket_rack', 'pinion', 'sprocket', thin(spun, 0.8, 0.0012), { at });
   put('pinion_screws', 'pinion', 'screw', join(...[[-8.5, -7.6], [7.3, 8.4], [8.4, -7.5], [-7.5, 7.4]].map(([x, z]) => along(socketScrew({ head: 7, high: 4, flats: 3, shank: 4, long: 6 }), [at[0] + x, -5.95 + DRIVE, at[2] + z], [0, -1, 0]))), { at });
   put('shaft', 'pinion', 'steel', along(cylinder(3.45, -31.5, 27, 28, 0.4), [at[0], 0, at[2]]), { at });
   put('shaft_collars', 'pinion', 'steel', join(...[[-24.4, -20.4], [18.9, 22.6]].map(([a, b]) => along(ring(3.5, 7, a, b, 28, 0.5), [at[0], 0, at[2]]))), { at });
   put('bearings', 'bearings', 'steel', join(...[-1, 1].map((s) => along(join(ring(3.55, 6.3, -26.7, -23.4, 28, 0.2), ring(3.55, 7.4, -27.9, -26.7, 28, 0.2)), [at[0], 0, at[2]], [0, s, 0]))));
   // (the motor's sprocket: the plate in one plane with the other, its hub towards the motor)
-  const gapped = (n, outer) => { const r = PITCH / 2 / Math.sin(Math.PI / n), out = []; for (let k = 0; k < n; k++) { const g = k * TAU / n, c = [r * Math.cos(g), r * Math.sin(g)]; for (let i = 0; i <= 6; i++) { const a = g + Math.PI + (i / 6 - 0.5) * 2.3; out.push([c[0] + 2.62 * Math.cos(a), c[1] + 2.62 * Math.sin(a)]); } for (const s of [-1, 1]) { const a = g + Math.PI / n + s * 0.06; out.push([outer * Math.cos(a), outer * Math.sin(a)]); } } return out; };
-  const order = gapped(TEETH.motor, 19.4); // (each gap is walked from its far flank: the outline must go round one way)
-  const outline = Array.from({ length: TEETH.motor }, (unused, k) => { const own = order.slice(9 * k, 9 * k + 9); return [...own.slice(0, 7).reverse(), ...own.slice(7)]; }).flat(), flatOutline = outline.reduce((s, p, i) => s + p[0] * outline[(i + 1) % outline.length][1] - p[1] * outline[(i + 1) % outline.length][0], 0) < 0 ? outline.reverse() : outline;
+  // (a tooth as a roller chain's sprocket has it: the seat a roller lies in, then a flank that curves away to a narrow tip)
+  const SEAT = 2.6, FLANK = [[2.68, -0.25], [2.98, 0.75], [3.4, 1.65], [3.85, 2.35]];
+  const toothed = (n) => { const r = PITCH / 2 / Math.sin(Math.PI / n), out = []; for (let k = 0; k < n; k++) { const g = k * TAU / n, own = [...FLANK.map(([a, u]) => [-a, u]).reverse(), ...Array.from({ length: 9 }, (unused, i) => { const a = (i / 8 - 0.5) * 2.2; return [SEAT * Math.sin(a), -SEAT * Math.cos(a)]; }), ...FLANK]; for (const [a, u] of own) out.push([(r + u) * Math.cos(g) - a * Math.sin(g), (r + u) * Math.sin(g) + a * Math.cos(g)]); } return out; };
+  const flatOutline = toothed(TEETH.motor);
   const turned = (points) => points.map(([x, y]) => [x * Math.cos(GAPS.motor) - y * Math.sin(GAPS.motor), x * Math.sin(GAPS.motor) + y * Math.cos(GAPS.motor)]);
   // (drawn in x and z, given a thickness across)
   const upright = (outlines, y0, y1) => { const m = extrude(outlines[0], outlines.slice(1), y0, y1, 0.15); return flip(map(m, ([x, z, y]) => [M[0] + x, y, M[2] + z])); };
@@ -79,27 +80,30 @@ put('spacer_screws', 'spacers', 'screw', join(screws(HOLES.spacer.map((p) => [..
 }
 // The chain: every link the same number of corners, so that the page can lay them (pool-shapes-20261229.js); drawn here where they stand in the CAD's pose.
 {
-  const eight = (() => { const out = [], n = 9; for (let i = 0; i <= n; i++) { const a = Math.PI / 2 + 0.42 + (Math.PI - 0.84) * i / n; out.push([3.45 * Math.cos(a), 3.45 * Math.sin(a)]); } for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + 0.42 + (Math.PI - 0.84) * i / n; out.push([PITCH + 3.45 * Math.cos(a), 3.45 * Math.sin(a)]); } return out; })();
-  const plate = extrude(eight, [], 0, 0.8, 0.12), roller = lathe([[1.6, -1.5], [2.2, -1.5], [2.2, 1.5], [1.6, 1.5]], 12), pin = cylinder(1.25, -4.1, 4.1, 10, 0.15), slack = 0.02;
+  // (an 8 mm roller chain as it is sold: waisted plates, inside and outside links in turn, rollers (5 mm; drawn 4.4 mm, clear of the teeth), the riveted ends of the pins standing out)
+  const END = 3.4, WAIST = 2.35, eight = (() => { const out = [], n = 7, from = Math.PI / 2 - 0.62; for (let i = 0; i <= n; i++) { const a = from + (TAU - 2 * from) * i / n; out.push([END * Math.cos(a), END * Math.sin(a)]); } out.push([PITCH / 2, -WAIST]); for (let i = 0; i <= n; i++) { const a = -(Math.PI - from) + 2 * (Math.PI - from) * i / n; out.push([PITCH + END * Math.cos(a), END * Math.sin(a)]); } out.push([PITCH / 2, WAIST]); return out; })();
+  const plate = extrude(eight, [], 0, 0.8, 0.12), roller = lathe([[1.3, -1.5], [2.05, -1.5], [2.2, -1.35], [2.2, 1.35], [2.05, 1.5], [1.3, 1.5]], 14), pin = cylinder(1.16, -4.1, 4.1, 12, 0.22);
+  const linear = (hex) => [1, 3, 5].map((i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }), TONE = { outer: linear('#55585b'), inner: linear('#767a7e'), roller: linear('#c6cace'), pin: linear('#d6d9dc') };
   const link = (kind) => { // 0 inner, 1 outer, 2 from an inner to an outer one (for an odd count)
-    const w = (x) => { const u = Math.min(1, Math.max(0, (x - 2.6) / (PITCH - 5.2))); return kind === 0 ? 1.62 : kind === 1 ? 2.62 : 1.62 + u; };
-    return crease(tidy(join(map(plate, ([x, y, z]) => [x, y, z + w(x) - slack * 0]), map(flip(plate), ([x, y, z]) => [x, y, -z - w(x)]), roller, pin), 1e-5), 33);
+    const w = (x) => { const u = Math.min(1, Math.max(0, (x - 2.6) / (PITCH - 5.2))); return kind === 0 ? 1.62 : kind === 1 ? 2.62 : 1.62 + u; }, tone = kind === 0 ? TONE.inner : TONE.outer, out = { position: [], normal: [], index: [], color: [] };
+    for (const [mesh, colour] of [[map(plate, ([x, y, z]) => [x, y, z + w(x)]), tone], [map(flip(plate), ([x, y, z]) => [x, y, -z - w(x)]), tone], [roller, TONE.roller], [pin, TONE.pin]]) { const own = crease(tidy(mesh, 1e-5), 33), base = out.position.length / 3; out.position.push(...own.position); out.normal.push(...own.normal); out.index.push(...own.index.map((v) => v + base)); for (let i = 0; i < own.position.length; i += 3) out.color.push(...colour); }
+    return out;
   };
-  const kinds = [link(0), link(1), link(2)]; if (new Set(kinds.map((k) => k.position.length)).size > 1) throw new Error('The links differ in their corners');
-  const pins = chainPins(IDLER.loose, 0), all = { position: [], normal: [], index: [] }; let base = 0;
-  for (let k = 0; k < LINKS; k++) { const own = kinds[LINKS % 2 && k === LINKS - 1 ? 2 : k % 2], to = linkPlace(pins, k); for (let i = 0; i < own.position.length; i += 3) { all.position.push(...to.point(own.position[i], own.position[i + 1], own.position[i + 2])); all.normal.push(...to.way(own.normal[i], own.normal[i + 1], own.normal[i + 2])); } all.index.push(...own.index.map((v) => v + base)); base += own.position.length / 3; }
-  put('chain', 'chain', 'chain', all, { done: true });
+  const kinds = [link(0), link(1), ...(LINKS % 2 ? [link(2)] : [])]; if (new Set(kinds.map((k) => k.position.length)).size > 1) throw new Error('The links differ in their corners');
+  const pins = chainPins(IDLER.loose, 0), all = { position: [], normal: [], index: [] }, colours = []; let base = 0;
+  for (let k = 0; k < LINKS; k++) { const own = kinds[LINKS % 2 && k === LINKS - 1 ? 2 : k % 2], to = linkPlace(pins, k); for (let i = 0; i < own.position.length; i += 3) { all.position.push(...to.point(own.position[i], own.position[i + 1], own.position[i + 2])); all.normal.push(...to.way(own.normal[i], own.normal[i + 1], own.normal[i + 2])); } all.index.push(...own.index.map((v) => v + base)); colours.push(...own.color); base += own.position.length / 3; }
+  put('chain', 'chain', 'chain', all, { done: true, color: colours });
 }
 // ---- the rack on its drawer slide, the two latches on their pin ----
 const rackAcross = (mesh) => move(mesh, [0, RACK_ACROSS, 0]);
 put('rack', 'rack', 'blue', rackAcross(inPlace('RackPart-1')));
-put('slide_inner', 'rack', 'bar', join(block([9.6, -14, 14.4], [226, 14, 15.6], 0, 0.15), block([9.6, -14, 6.2], [226, -12.9, 14.4], 0, 0.15), block([9.6, 12.9, 6.2], [226, 14, 14.4], 0, 0.15)));
-put('slide_outer', 'slide', 'bar', join(block([12, -16.4, 3.6], [246, 16.4, 4.8], 0, 0.15), block([12, -16.4, 4.8], [246, -15.2, 13], 0, 0.15), block([12, 15.2, 4.8], [246, 16.4, 13], 0, 0.15)));
+put('slide_inner', 'rack', 'rail', join(block([9.6, -14, 14.4], [226, 14, 15.6], 0, 0.15), block([9.6, -14, 6.2], [226, -12.9, 14.4], 0, 0.15), block([9.6, 12.9, 6.2], [226, 14, 14.4], 0, 0.15)));
+put('slide_outer', 'slide', 'rail', join(block([12, -16.4, 3.6], [246, 16.4, 4.8], 0, 0.15), block([12, -16.4, 4.8], [246, -15.2, 13], 0, 0.15), block([12, 15.2, 4.8], [246, 16.4, 13], 0, 0.15)));
 const pivot = [PIVOT[0], 0, PIVOT[1]];
 put('latch_near', 'latches', 'latch', drive(inPlace('Latch-1')), { at: pivot }); put('latch_far', 'latches', 'latch', drive(inPlace('LatchR-1')), { at: pivot });
 put('latch_pin', 'rack', 'steel', drive(inPlace('LatchPin-1')));
 // ---- the trigger: two slotted bars, two printed frames, three spacers ----
-for (const n of [1, 2]) { put(`trigger_bar_${n}`, 'trigger', 'bar', inPlace(`TriggerSlide-${n}`)); put(`trigger_frame_${n}`, 'trigger', 'blueUp', inPlace(`Trigger_Structure_${n}-1`)); }
+for (const n of [1, 2]) { put(`trigger_bar_${n}`, 'trigger', 'rail', inPlace(`TriggerSlide-${n}`)); put(`trigger_frame_${n}`, 'trigger', 'blueUp', inPlace(`Trigger_Structure_${n}-1`)); }
 put('trigger_spacers', 'trigger', 'bar', join(...[1, 2, 3].map((n) => inPlace(`Trigger_standoff-${n}`))));
 for (const [name, side] of [['near', -1], ['far', 1]]) put(`trigger_screws_${name}`, 'trigger', 'screw', join(...[1, 2, 3].map((n) => { const p = inPlace(`Trigger_standoff-${n}`).position; let x = 0, z = 0; for (let i = 0; i < p.length; i += 3) { x += p[i]; z += p[i + 2]; } x *= 3 / p.length; z *= 3 / p.length; return along(socketScrew({ head: 6, high: 3, flats: 2.5, shank: 3, long: 5 }), [x, side * 35.45, z], [0, side, 0]); })));
 

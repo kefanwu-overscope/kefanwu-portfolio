@@ -39,6 +39,7 @@ import * as THREE from 'three';
 // creased: limp coated film: { unit, size (mm, of its broad folds), depth }: soft ridges and hollows in its highlights. They keep their
 //   places in the model's space, as a tube's wall does while it grows out at its tip.
 // worn: a rubbed black print (studio-finish-worn-print-20261223.js).
+// ground, streaks: a ground face and a water-cut wall (studio-finish-ground-20270118.js).
 // specular: how strongly the surface mirrors the room (three's specularIntensity), 0 to 1.
 // The finishes of one project's model alone (studio-finishes-seat-20261224.js, studio-finishes-carbon-20261223.js) are fetched with the first model that has a slot asking for one:
 // await finishesFor(manifest) before its slots are made; every other page never asks for that file.
@@ -54,9 +55,11 @@ const MORE = [
   [['twill', 'plies', 'layers', 'bristles', 'wood', 'creases', 'run'], async () => (await import('./studio-finishes-carbon-20261223.js')).installCarbonFinish],
   [['timber'], async () => (await import('./studio-finishes-guitar-20261229.js')).installGuitarFinish],
   // (worn: a part of the shader like the ones below, so it goes with them)
+  // (two finishes of a cut and ground plate, the brake disc's: parts of the shader too)
+  [['ground', 'streaks'], async () => { plate = await import('./studio-finish-ground-20270118.js'); return () => null; }],
   [['worn'], async () => { ({ worn } = await import('./studio-finish-worn-print-20261223.js')); return () => null; }],
 ], installers = [];
-let worn = null;
+let worn = null, plate = null;
 export async function finishesFor(manifest) {
   await Promise.all(MORE.map(async ([kinds, load], i) => { if (!installers[i] && manifest.materials?.some(({ finish }) => finish && kinds.some((kind) => finish[kind]))) installers[i] = await load(); }));
 }
@@ -75,6 +78,8 @@ export function installStudioFinish(material, source) {
   if (finish.wound) parts.push(wound(finish.wound));
   if (finish.creased) parts.push(creased(finish.creased));
   if (finish.worn && worn) parts.push(worn(finish.worn));
+  if (finish.ground && plate) parts.push(plate.ground(finish.ground));
+  if (finish.streaks && plate) parts.push(plate.streaks(finish.streaks));
   const single = () => installers[MORE.findIndex(([kinds]) => kinds.some((kind) => finish[kind]))]?.(material, source);
   if (!parts.length) { const own = single(); if (own) FINISHES.set(material, { patch: own.patch, key: own.key, film: null }); return; }
   const patch = (shader, renderer) => { for (const part of parts) part.patch(shader, renderer); }, name = `studio-finish-1:${parts.map((part) => part.name).join('+')}`;

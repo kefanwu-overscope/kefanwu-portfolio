@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import {buildTimeline, channelAt, tourConflicts, stageStrings, TOUR_MODULES} from '../../project-model-tour-20261221.js';
 import {TOUR} from '../../project-model-tour-education-20270103.js';
 import {RIG, rest} from '../../education-rig-20270103.js';
+import {PARTS} from '../../education-data-20270118.js';
 
 const read = file => fs.readFileSync(new URL('../../'+file,import.meta.url),'utf8');
 const file = read('project-case-3d.js').match(/education: '([^']+)'/)[1];
@@ -65,4 +66,12 @@ test('The same poses in reverse, including hardware appearance and the home fram
   assert.ok(manifest.materials[manifest.nodes.find(n=>n.name==='pickguard_clear').materialIndices[0]].finish.film);
   assert.equal(manifest.nodes.filter(n=>n.group==='strings').length,6);
   assert.ok(!manifest.nodes.some(n=>n.name.includes('neck_screw')));
+});
+
+test('The dissolves name the package\'s own parts, and the bags\' step never stands still',()=>{
+  const groups={}; for(const n of manifest.nodes)(groups[n.group]||=[]).push(n.name);
+  assert.deepEqual(PARTS,groups);
+  for(const beat of timeline.beats)for(const own of beat.clear||[])assert.ok(own.parts.length&&own.dissolve,beat.id);
+  const bags=timeline.beats.find(b=>b.id==='bags'),path=bags.camera.path;
+  for(let i=1;i<path.length;i++)assert.notDeepEqual(path[i].dir,path[i-1].dir);
 });

@@ -2,7 +2,7 @@
 // Two chapters: Design (what the rotor has to do, its iron, its heat, its versions, the results of the design review) and
 // Fabrication (waterjet, surface grinder, and the brake it belongs to).
 //
-// It poses the front brake's package (assets/studio-motion/brake-front-20270107/) itself, and after its first frame fetches the
+// It poses the front brake's package (assets/studio-motion/brake-front-20270118/) itself, and after its first frame fetches the
 // rotor's versions and the shop's machines (tour.assets). Words on stage are the page's own, each with the field it is read from.
 // What is recorded, what is read from photographs and what is schematic: tools/model-tour/README.md, "The brake rotor's tour".
 //
@@ -13,6 +13,7 @@ import { rotorVersions } from './project-model-tour-brake-rotor-20261223.js';
 import { toolkit } from './project-model-tour-toolkit-20261223.js';
 import { CUTTING, rotorCut } from './project-model-tour-brake-cut-20261223.js';
 import { heatBeats, withHeat } from './project-model-tour-brake-heat-20261223.js';
+import { withLoad } from './project-model-tour-load-20270118.js'; // the braking load comes on while the strength map is watched
 import { DISC, surfaceGrinder } from './project-model-tour-surface-grinder-20261223.js';
 import { grinderShown, leaving, makingBeats, SHOWN_VERSIONS, STROKES, VERSIONS_SHOWN } from './project-model-tour-brake-making-20261223.js';
 
@@ -272,7 +273,7 @@ const MASS = {
 // (project-model-tour-brake-heat-20261223.js).
 const { heatIn: MODEL, live: THERMAL } = heatBeats({ text, at, mm, view, light, channels, pageLight: PAGE_LIGHT, join: JOIN, faceOn: FACE_ON, massEnd: MASS_END, parts: PARTS, brake: BRAKE, mount: MOUNT, caliperAll: CALIPER_ALL, alone: ALONE, stopped: STOPPED });
 
-// Strength of V3 on a normal lap, twice on one disc and one colour scale: the result based on test-day results comes on, the one based on the worst case
+// Strength of V3 over one lap, twice on one disc and one colour scale: the result based on test-day results comes on, the one based on the worst case
 // (perfect driving conditions, 2,450 N of downforce) wipes over it. Then one map, the worst-case fatigue life. The fields are the analysis' own values at its own nodes on the
 // outboard face (assets/model-tour/brake-v3-20270108/, tools/brake-v3-20270107/). The disc stands still; both beats have one view, so that the three
 // maps are seen in the same place. Words and numbers are the page's.
@@ -285,14 +286,14 @@ const mapped = ({ key, label, source, scale = source, ticks, name, results, on, 
 ];
 const FEA = {
   id: 'strength', eyebrow: 'Strength',
-  title: text('Strength on a normal lap', `${CHECK}[3][0]`),
-  line: text('One lap is based on test-day results, the other on the worst case', 'caseStudySupplements.brakeSim.sections[8].items[4].value'),
+  title: text('Strength over one lap', `${CHECK}[3][0]`),
+  line: text('First based on test-day results, then on the worst case', 'caseStudySupplements.brakeSim.sections[8].items[4].value'),
   evidence: text('Calculated', `${CHECK}[3][3]`),
   leader: null, duration: 9.4, travel: [0, 0.001], caption: [0.9, 8.8], hold: 3.8,
   camera: { ...MAPPED, fit: [], margin: 1, legendBand: true, path: [{ t: 0.001, ...JOIN.disc, legendBand: false }, { t: 1.3, ...MAPPED, hold: 8.0 }, { t: 9.4, ...MAPPED }] },
   light: light(9.4, { ...PAGE_LIGHT, softbox: [[0, 1], [1.2, 0]], environment: [[0, 1.1], [1.2, 1]] }), pose: [], lines: [],
-  field: { part: 'rotor_face_outboard', sweep: [1.35, 2.35], stress: [4.9, 5.7], out: [8.9, 9.3] },
-  overlays: mapped({ key: 'strength', label: 'Factor of safety', source: `${MAPS}[0].evidence`, scale: `${MAPS}[0].note`, ticks: ['6+', '1'], name: text('Lowest factor of safety', `${CASES}.rows[3][0]`), on: 1.9, off: 8.75, results: [
+  field: { part: 'rotor_face_outboard', load: 'safety', sweep: [1.35, 1.75], stress: [4.9, 5.7], out: [8.9, 9.3] },
+  overlays: mapped({ key: 'strength', label: 'Factor of safety', source: `${MAPS}[0].evidence`, scale: `${MAPS}[0].note`, ticks: ['6+', '1'], name: text('Lowest factor of safety', `${CASES}.rows[3][0]`), on: 2.3, off: 8.75, results: [
     [0, text('2.95', `${CHECK}[3][2]`), [text('Based on test-day results', `${CASES}.head[1]`)]],
     [5.3, text('1.19', `${CHECK}[3][2]`), [text('Based on the worst case', `${CASES}.head[2]`), text('Perfect driving, 2,450 N of downforce', 'caseStudySupplements.brakeSim.sections[8].items[6].value')]],
   ] }),
@@ -308,7 +309,7 @@ const LIFE = {
   light: light(5.6, { ...PAGE_LIGHT, softbox: [[0, 0], [4.55, 0], [5.5, 1]], environment: [[0, 1], [4.55, 1], [5.5, 1.1]] }), pose: [], lines: [],
   screwField: { sweep: [0.3, 1.3], out: [4.1, 4.5] },
   overlays: mapped({ key: 'life', label: 'Endurance events to the first crack, log scale', source: `${MAPS}[1].note`, ticks: ['100 million+', '15'], name: text('Shortest life', `${MAPS}[1].note`), on: 0.8, off: 4.0, results: [
-    [0, text('15', `${CHECK}[4][2]`), [text('endurance events of 22 km each', `${CHECK}[4][2]`)]],
+    [0, text('15', `${CHECK}[4][2]`), [text('endurance events', `${CHECK}[4][2]`), text('22 laps of 1 km each', `${CHECK}[4][2]`)]],
   ] }),
   channels: channels(5.6, { ...ALONE }),
 };
@@ -342,7 +343,7 @@ export function tourWith(strength) {
   const design = [...DESIGN, ...(strength || [])];
   return Object.freeze({
     key: 'brakeSim', id: 'brakeSim-20261223', subject: 'brake', title: 'FSAE Racecar Brake', whole: Object.freeze(['surface-ground', 'warm-up', 'rear-cooling']),
-    sourceMotion: false, rig: RIG, toolkit: withHeat(toolkit), assets: ASSETS, explode: EXPLODE, parts: {}, field: FIELD('strength', ['displacement', 'vonMises']), screwField: FIELD('life', ['vonMises']), legendPicture: true,
+    sourceMotion: false, rig: RIG, toolkit: withLoad(withHeat(toolkit)), assets: ASSETS, explode: EXPLODE, parts: {}, field: FIELD('strength', ['displacement', 'vonMises']), screwField: FIELD('life', ['vonMises']), legendPicture: true,
     footprint: Object.freeze({ x0: 0.237, x1: 0.819, y0: 0.108, y1: 0.893 }),
     chapters: Object.freeze([{ id: 'design', label: 'Design', from: 0 }, { id: 'fabrication', label: 'Fabrication', from: design.length }]),
     beats: Object.freeze([...design, ...FABRICATION]),

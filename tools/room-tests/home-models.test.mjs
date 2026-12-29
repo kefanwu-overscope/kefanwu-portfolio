@@ -27,7 +27,8 @@ test('Every set comes from one package, and every file has the bytes its record 
       let total = 0;
       const files = entry.frames.map((url) => { const data = same(url, key); total += data.length; return data; });
       assert.equal(entry.bytes, total); assert.equal(entry.chunkBytes, total); assert.equal(entry.poster, entry.frames[0]);
-      assert.equal(entry.frames.length, 150, `${key}: frames`); assert.equal(entry.fps, 60);
+      // (steering, 2026-12-28: its published movement as it was, 121 steps at 40 a second, of the new model)
+      const [count, fps] = key === 'steering' ? [121, 40] : [150, 60]; assert.equal(entry.frames.length, count, `${key}: frames`); assert.equal(entry.fps, fps);
       const seen = [];
       for (const chunk of entry.chunks) {
         const data = same(chunk.url, key); assert.equal(data.length, chunk.bytes); assert.ok(chunk.frames.length <= (seen.length ? 16 : 4) && chunk.bytes <= 256 * 1024);

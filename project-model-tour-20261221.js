@@ -787,18 +787,22 @@ export function trackTimeAt(timeline, group, edges, x) {
 }
 // A section's name that does not fit its share of the timeline (with a 6 px gap after it) widens the section, to at most
 // 1.4 times its share, so the name fits; the other segments give the room (fitSections).
-export const LABEL_GAP = 6, LABEL_STRETCH = 1.4;
+export const LABEL_GAP = 6, LABEL_STRETCH = 1.75;
 
 // A project's tour data, loaded once (its module registers nothing: the engine keeps the result).
 const loaded = new Map();
+const edges = new Map(); // (stage-20270118: tour id -> what puts its soft edges on the stage)
 export function loadTour(key) {
   if (!Object.prototype.hasOwnProperty.call(TOUR_MODULES, key)) return Promise.reject(new Error(`No model tour for ${key}.`));
   if (!loaded.has(key)) {
     // (reading-pace-all-20261228: with its clock, where it has one; a table that does not load leaves the tour at the pace it is written in)
-    const request = Promise.all([import(TOUR_MODULES[key]), import('./project-model-tour-clock-20270112.js').catch(() => null)]).then(([module, clocks]) => {
+    // (stage-20270118: and its stage, where it has one: light, finishes, shade, soft edge; without its file the tour is drawn in the page's own light)
+    const request = Promise.all([import(TOUR_MODULES[key]), import('./project-model-tour-clock-20270112.js').catch(() => null), import('./project-tour-stage-20270118.js').catch(() => null)]).then(([module, clocks, stages]) => {
       const tour = module.TOUR, clock = clocks?.CLOCKS[tour?.id];
       if (!tour || tour.key !== key) throw new Error(`The ${key} tour module is not a tour.`);
-      return clock ? Object.freeze({ ...tour, clock }) : tour;
+      const paced = clock ? Object.freeze({ ...tour, clock }) : tour;
+      if (stages) edges.set(paced.id, stages.mountEdge);
+      return stages ? stages.staged(paced) : paced;
     });
     loaded.set(key, request);
     request.catch(() => { if (loaded.get(key) === request) loaded.delete(key); });
@@ -837,6 +841,7 @@ export function mountTour(section, tour) {
   const controls = section.querySelector('.tour-controls');
   const list = section.querySelector('.tour-beats');
   const live = host?.dataset.tourMode !== 'static';
+  const edge = tour.stage?.edge ? edges.get(tour.id)?.(stage, tour.stage.edge, tour.beats) : null;
   // Wide stages carry the caption over their left side; narrow and portrait ones put it
   // under the stage (project-model-tour-20261221.css decides; this reads the result).
   let stacked = null;
@@ -1060,13 +1065,18 @@ export function mountTour(section, tour) {
     });
     // The sections held at their names' widths, as the flex layout will draw them: one at a time, the first whose share,
     // scaled to the room the held ones leave, is too short for its name (and not more than LABEL_STRETCH too short).
-    const share = group.sections.map((section) => (section.to - section.from) * width), held = new Set();
+    const share = group.sections.map((section) => (section.to - section.from) * width), held = new Set(), barred = new Set();
     for (;;) {
       const fixed = [...held].reduce((sum, k) => sum + need[k], 0), rest = share.reduce((sum, w, k) => held.has(k) ? sum : sum + w, 0);
       const scale = rest > 0 ? (width - fixed) / rest : 0;
-      const next = share.findIndex((w, k) => !held.has(k) && w * scale < need[k] && need[k] <= w * LABEL_STRETCH);
+      const next = share.findIndex((w, k) => !held.has(k) && !barred.has(k) && w * scale < need[k] && need[k] <= w * LABEL_STRETCH);
       if (next < 0) break;
       held.add(next);
+      // (all the names together can be longer than the line: then the one stretched most goes without, and the line keeps its end)
+      if ([...held].reduce((sum, k) => sum + need[k], 0) + 8 * (share.length - held.size) > width) {
+        const most = [...held].reduce((a, b) => (need[b] / share[b] > need[a] / share[a] ? b : a));
+        held.delete(most); barred.add(most);
+      }
     }
     // (never more than a sixth of the timeline in all, so the other segments keep most of their length)
     if ([...held].reduce((sum, k) => sum + need[k] - share[k], 0) <= width / 6) {
@@ -1180,6 +1190,7 @@ export function mountTour(section, tour) {
       const beat = timeline.beats[marked];
       segments[marked]?.style.setProperty('--fill', clamp01((playedTime(timeline, t) - playedTime(timeline, beat.start)) / (playedTime(timeline, beat.end) - playedTime(timeline, beat.start))).toFixed(4));
     }
+    edge?.show(ended || free ? -1 : t);
     return { t, playing, ended, free, still: reduced.matches };
   }
 

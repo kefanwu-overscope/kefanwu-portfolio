@@ -1,0 +1,9 @@
+{
+  "picture": "seat-sheet-1800.webp",
+  "sha256": "16a67f8505c912d5d2043c37de56b5607d0fc970b7c2c717150a1d3d96937c01",
+  "shows": "The Mk.7 seat's bent aluminum sheet with its hip beads, without pads, edging, belts and frame, on white.",
+  "madeFrom": "assets/studio-motion/seat-mk7-20270118/manifest.df7c2bd215572ca9.json",
+  "madeWith": "tools/seat-mk7-20261224/sheet.cjs: the page's own viewer at frame 0 and the package's own view, drawn 2400 px wide; the middle 1800 x 1200 of it",
+  "standsFor": "assets/editorial/seat-wide.webp, an earlier render of the seat's CAD sheet on black, which stays in the gallery",
+  "schematic": ["the sheet's rolling grain, fine scratches and sheen, by eye beside photographs", "the raised rims of the holes and the hip beads, as in the package (see tools/seat-mk7-20261224/README.md)"]
+}

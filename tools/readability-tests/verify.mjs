@@ -55,7 +55,27 @@ const archiveOrder = (site) => {
   return site;
 };
 const published = archiveOrder(data(sources));
-// The Mk.7 seat's side load (seat-20270117, the owner's decision of 2026-12-28), the newest: undone before all others.
+// jA/Cket's picture of the thermometer, drawn again in the tour's yellow and black (jacket-20270118), undone first.
+const thermometerEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270118-thermometer.json'));
+assert(/^owner approval/.test(thermometerEdits.status), 'The new picture cites the owner approval');
+for (const { path, from, value } of thermometerEdits.edits) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
+  assert(path[1] === 'jacket' && at === 'src', `Only a picture's path changes: ${path.join('.')}`); assert.equal(parent?.[at], value, `The new picture is on the page: ${path.join('.')}`);
+  parent[at] = from;
+}
+const swapThermometer = (site, from, to) => { const list = site.caseStudyMedia; assert.deepEqual(plain(list[from]), thermometerEdits.media.size); assert.equal(list[to], undefined); list[to] = list[from]; delete list[from]; };
+swapThermometer(published, thermometerEdits.media.value, thermometerEdits.media.from);
+// The opening lines, three pages' reading copy, and the steering's and the brake's corrected facts (copy-20270118, the owner's approval of 2026-12-28), the newest:
+// undone before all others, the last first.
+const plainEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270118-copy.json'));
+assert(/^owner approval/.test(plainEdits.status), 'The plain-words edits cite the owner approval');
+for (const { path, from, value, add } of [...plainEdits.edits, ...plainEdits.reading, ...plainEdits.titles].reverse()) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
+  assert(!path.includes('detailParagraphs'), `Plain-words edit stays out of the archives: ${path.join('.')}`);
+  assert.deepEqual(parent?.[at], value, `The approved wording is on the page: ${path.join('.')}`);
+  if (add && !Array.isArray(parent)) delete parent[at]; else if (add) { assert(at === parent.length - 1, `Addition is the last entry: ${path.join('.')}`); parent.pop(); } else parent[at] = plain(from);
+}
+// The Mk.7 seat's side load (seat-20270117, the owner's decision of 2026-12-28), undone next.
 const sideEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270117-seat.json'));
 assert(/^owner approval/.test(sideEdits.status), 'The side-load edits cite the owner approval');
 for (const { path, from, value, add } of [...sideEdits.edits, ...sideEdits.reading].reverse()) {
@@ -770,6 +790,18 @@ for (const { path, from, value, add } of sideEdits.edits) {
   assert.deepEqual(parent[path.at(-1)], from, `Side-load edit replaces the exact published value: ${path.join('.')}`);
   parent[path.at(-1)] = plain(value);
 }
+for (const [kind, list] of [['reading', plainEdits.reading], ['titles', plainEdits.titles]]) for (const { path, from, value } of list) {
+  const entry = copyEdits[kind].find((edit) => edit.path.join('.') === path.join('.')); if (entry) { assert.deepEqual(entry.value, from, path.join('.')); entry.value = value; } else copyEdits[kind].push({ path, from, value });
+}
+for (const { path, from, value, add } of plainEdits.edits) {
+  const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original);
+  if (add && !Array.isArray(parent)) { assert(!(path.at(-1) in parent)); parent[path.at(-1)] = plain(value); continue; }
+  if (add) { assert.equal(path.at(-1), parent.length); parent.push(plain(value)); continue; }
+  assert.deepEqual(parent[path.at(-1)], from, `Plain-words edit replaces the exact published value: ${path.join('.')}`);
+  parent[path.at(-1)] = plain(value);
+}
+for (const { path, from, value } of thermometerEdits.edits) { const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original); assert.equal(parent[path.at(-1)], from); parent[path.at(-1)] = value; }
+swapThermometer(original, thermometerEdits.media.from, thermometerEdits.media.value);
 
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
   assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
@@ -904,6 +936,8 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // ... its line drawings (card and project pages) drawn again, and the studio's exhibit exported again with the same parts.
     ['assets/editorial/lines-20261223/', 'assets/detail-drawing-20261223/'].some(prefix => name.startsWith(prefix)) ||
     name === 'models/room-current/steering.f96a09aaf3c75d73.glb.gz' ||
+    // 2026-12-28 (realism-20270118): the live steering package with the wheel's grips, twill, neutral steel and welds, and the jig in the same steel.
+    ['assets/studio-motion/steering-realism-20270118/', 'assets/model-tour/steering-jig-20270118/'].some(prefix => name.startsWith(prefix)) ||
     // home-models-20261224: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20261224/', 'assets/exploded/home-models-20261224/', 'assets/editorial/lines-20261224/', 'assets/detail-drawing-home-20261224/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20261224.json', 'models/room-current/aura.e85c650cb61022f2.glb.gz', 'models/room-current/seat.ad2622552b67c021.glb.gz'].includes(name) ||
     // home-models-20261225: new models on the homepage and in the studio.
@@ -934,15 +968,21 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // 2026-12-27 the rotor's V3: the front brake's model and the tour's kit with it, its line drawing and the homepage's picture of it (tools/brake-front-20261223/README.md).
     ['assets/studio-motion/brake-front-20270107/', 'assets/model-tour/brake-front-20270107/', 'assets/brake-iterations-20270107/', 'assets/home-20270107/', 'assets/model-tour/brake-v3-20270107/', 'assets/model-tour/brake-heat-20270107/', 'assets/brake-v3-maps-20270107/', 'assets/model-tour/brake-v3-20270108/', 'assets/brake-v3-maps-20270108/'].some(prefix => name.startsWith(prefix)) ||
     // jacket-20270113 jA/Cket as a whole: the tour's model, and the page's cover and line drawing of it (tools/jacket-whole-20270113/README.md).
-    ['assets/model-tour/jacket-whole-20270113/', 'assets/editorial/home-models-20270113/', 'assets/detail-drawing-home-20270113/'].some(prefix => name.startsWith(prefix)) ||
+    ['assets/model-tour/jacket-whole-20270118/', 'assets/model-tour/jacket-whole-20270113/', 'assets/editorial/home-models-20270118/', 'assets/detail-drawing-home-20270118/', 'assets/editorial/home-models-20270113/', 'assets/detail-drawing-home-20270113/'].some(prefix => name.startsWith(prefix)) ||
     // home-models-20270107: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20270107/', 'assets/exploded/home-models-20270107/', 'assets/editorial/lines-20270107/', 'assets/detail-drawing-home-20270107/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270107.json', 'models/room-current/brakeSim.53bc59225fa81851.glb.gz'].includes(name) ||
     // 2026-12-28 the Mk.7 seat's 1 g and side-load fields (new dated folder).
     name.startsWith('assets/model-tour/seat-fea-20270116/') ||
     // 2026-12-28 jA/Cket's chart of the thermal model before and after its correction (new dated folder).
     name.startsWith('assets/jacket-20270116/') ||
+    // 2027-01-18 jA/Cket's thermometer in the tour's colours (new dated folder).
+    name.startsWith('assets/jacket-20270118/') ||
     // home-models-20270115: jA/Cket's homepage card with the whole product.
-    ['assets/exploded/home-models-20270115/', 'assets/editorial/lines-20270115/'].some(prefix => name.startsWith(prefix)) || name === 'assets/exploded/manifest-white-20270115.json';
+    ['assets/exploded/home-models-20270115/', 'assets/editorial/lines-20270115/'].some(prefix => name.startsWith(prefix)) || name === 'assets/exploded/manifest-white-20270115.json' ||
+    // 2027-01-18 the brake's tour with its new surfaces, and the Mk.7 seat's sheet on white (new dated folders).
+    ['assets/studio-motion/brake-front-20270118/', 'assets/model-tour/brake-front-20270118/', 'assets/editorial/seat-sheet-20270118/', 'assets/model-tour/material-test-20270118/', 'assets/studio-motion/education-20270118/', 'assets/studio-motion/ftc-20270118/', 'assets/studio-motion/line-follower-20270118/', 'assets/studio-motion/material-test-20270118/', 'assets/studio-motion/pool-20270118/', 'assets/studio-motion/seat-mk7-20270118/', 'assets/studio-motion/telecaster-20270118/'].some(prefix => name.startsWith(prefix)) ||
+    // home-models-20270118: new models on the homepage and in the studio.
+    ['assets/editorial/home-models-20270118/', 'assets/exploded/home-models-20270118/', 'assets/editorial/lines-20270118/', 'assets/detail-drawing-home-20270118/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270118.json', 'models/room-current/steering.c18e59f203e23fd5.glb.gz', 'models/room-current/brakeSim.54dbcdbeae75b290.glb.gz', 'models/room-current/seat.d7bfdcd35cadccd4.glb.gz', 'models/room-current/materialTest.988db29a9757a7a5.glb.gz', 'models/room-current/pool.a238cfb78a17fdbe.glb.gz', 'models/room-current/lineFollower.58a72fdf296b2c39.glb.gz', 'models/room-current/telecaster.62d6feedfdffe454.glb.gz', 'models/room-current/education.9d2bcde0702ad525.glb.gz', 'models/room-current/ftc.416f0419ff0d6ed3.glb.gz'].includes(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 
@@ -1068,7 +1108,7 @@ await check('All original gallery items remain accessible through lightbox navig
     }
   }
   // 100 until polish-20261222, when one CFD screenshot left (approved-edits-20261222-cfd.json).
-  assert.equal(references, 110); // FTC render and three Pool Sniper stills; one worst-case life map instead of two (2026-12-27).
+  assert.equal(references, 111); // the Mk.7 seat's sheet on white (2027-01-18); FTC render and three Pool Sniper stills; one worst-case life map instead of two (2026-12-27).
   for (const key of keys) for (const h of Object.values(rendered.get(key))) assert.doesNotMatch(h.root.innerHTML, /ansys-cfd-(agent-orchestration|smooth-cp-validation)/, `${key}: the replaced chat screenshots stay out`);
 });
 

@@ -40,7 +40,8 @@ export const STEEL = createSheetCut({
 });
 export const STEEL_CLAMPS = Object.freeze([-1, 1].flatMap((side) => [-300, -462].map((y) => Object.freeze({ at: [side * 319, y], out: [side, 0] }))));
 const clock = (pose) => pose.channels.cut, jet = { standoff: STANDOFF, wide: 1.6 }, spray = { size: 2.2, splash: 2.4 };
-export const KIT = createCutParts(CUT, { name: 'cut', frame: SHEET_FRAME, metal: SHEETS.aluminium, clock, water: { ...basinAt(MIDDLE), toward: [0, -1] }, jet, spray, clamps: CLAMPS });
+// (its water is pale, not basinAt's dark grey, which going white round the plate looked like a ring of smoke)
+export const KIT = createCutParts(CUT, { name: 'cut', frame: SHEET_FRAME, metal: SHEETS.aluminium, clock, water: { ...basinAt(MIDDLE), tone: '#8b9694', toward: [0, -1] }, jet, spray, clamps: CLAMPS });
 export const STEEL_KIT = createCutParts(STEEL, { name: 'steel', frame: SHEET_FRAME, metal: SHEETS.scale, clock, water: false, jet, spray, clamps: STEEL_CLAMPS });
 // (until then all of it comes up out of the page's white at once, seconds)
 const ARRIVES = 1;

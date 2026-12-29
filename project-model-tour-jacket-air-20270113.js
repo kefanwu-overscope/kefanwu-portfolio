@@ -9,7 +9,7 @@ const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), cross = (a, b) => [a
 const SIDES = { cold: 'cool', hot: 'warm' }, slots = (name, ...labels) => [name, ...labels.map((label) => `${name}: ${label}`)];
 const clampNames = (side, end) => [`Clamp, ${SIDES[side]} side, ${end} end`], hoseName = (side) => `Hose, ${SIDES[side]} side`;
 export const WHOLE = Object.freeze({
-  shell: [...Object.keys(PIECES), 'Jacket trim', 'Jacket zip'], strips: ['Light strips'], straps: ['Backpack straps'], bag: ['Backpack', 'Backpack trim'],
+  shell: [...Object.keys(PIECES), 'Jacket trim'], hood: ['Jacket hood'], strips: ['Light strips'], straps: ['Backpack straps'], bag: [...slots('Backpack', 'bag'), ...slots('Backpack trim', 'webbing')],
   coolHose: [hoseName('cold')], coolClamps: ['bag', 'jacket'].flatMap((end) => clampNames('cold', end)), warmHose: [hoseName('hot')], warmClamps: ['bag', 'jacket'].flatMap((end) => clampNames('hot', end)),
   heater: ['Heater tube', 'Heater coil', 'Heater funnels', 'Heater fan frame', 'Heater fan rotor'], battery: slots('Battery', 'lid'),
 });

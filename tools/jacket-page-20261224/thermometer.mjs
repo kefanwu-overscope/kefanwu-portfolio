@@ -2,7 +2,8 @@
 //
 //   PLAYWRIGHT_MODULE=<path of playwright> node tools/jacket-page-20261224/thermometer.mjs [--out DIR] [--port 47334]
 //
-// It is written to assets/jacket-20261224/thermometer-at-the-outlet.webp and never overwrites it; with --out it goes into DIR, for
+// It is written to assets/jacket-20270118/thermometer-at-the-outlet.webp and never overwrites it (assets/jacket-20261224 keeps the first one,
+// whose thermometer was light grey); with --out it goes into DIR, for
 // trying things out. Run provenance.mjs afterwards.
 //
 // Schematic: the thermometer (a plain pistol shape of no make, blank display, no hand), its distance to the outlet, the clear outlet,
@@ -16,25 +17,29 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { moduleParts } from '../jacket-model-20261223/parts.mjs';
 import { makePackage, toPackage, UNITS_PER_MM } from '../jacket-model-20261223/package.mjs';
+import { SLOTS } from '../jacket-model-20261223/materials.mjs';
 import { FRONT, Part, frame, rounded } from '../jacket-model-20261223/solids.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), option = (name, other) => { const i = process.argv.indexOf(name); return i < 0 ? other : process.argv[i + 1]; };
-const TRIAL = option('--out'), PORT = Number(option('--port', 47334)), NAME = 'thermometer-at-the-outlet.webp', FILE = path.join(TRIAL ? path.resolve(TRIAL) : path.join(ROOT, 'assets/jacket-20261224'), NAME);
+const TRIAL = option('--out'), PORT = Number(option('--port', 47334)), NAME = 'thermometer-at-the-outlet.webp', FILE = path.join(TRIAL ? path.resolve(TRIAL) : path.join(ROOT, 'assets/jacket-20270118'), NAME);
 if (!TRIAL && fs.existsSync(FILE)) throw new Error(`${NAME} is there already`);
 const SIZE = [1600, 1126], VIEW = [-0.62, -0.78, 0.34]; // (package axes, from the model towards the viewer)
 
 // The outlet's axis, its mouth and the ends of the cold fins, millimetres in the CAD's axes (parts.mjs).
 const AXIS = { y: 62.585, z: 71.825 }, FINS = -110, FRONT_END = -222, RING = 8;
+// (the tour's own: project-model-tour-jacket-kit-20261224.js, 'Thermometer', in the yellow and black such tools commonly have)
+const linear = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+const paint = (name, color, roughness) => ({ label: name, material: { ...SLOTS.plasticBlack.material, name, baseColor: [...linear(color), 1], roughness } });
+Object.assign(SLOTS, { gunShell: paint('Thermometer shell', '#e3ab14', 0.5), gunGrip: paint('Thermometer grip', '#222427', 0.78), gunNose: paint('Thermometer nose', '#17191b', 0.4) });
 function thermometer() {
-  const p = new Part(), x = (v) => FRONT_END + v, side = { ...FRONT, o: [x(0), AXIS.y, AXIS.z] }, body = 'plasticFrame', dark = 'plasticBlack', tip = frame([x(0), AXIS.y, AXIS.z], [0, 1, 0], [0, 0, 1]);
-  const slab = (slot, outline, half, edge) => p.plate(slot, side, outline, [], -half, half, { breakTop: edge, breakBottom: edge });
-  slab(body, [[-4, -17], [-4, 17], [-8, 21], [-82, 27], [-104, 22], [-108, 16], [-108, -6], [-100, -17]], 20, 5);                   // housing
-  slab(body, [[-52, -14], [-94, -14], [-112, -104], [-106, -111], [-80, -111], [-74, -106], [-62, -40]], 16, 4.5);                  // grip
-  slab(dark, [[-43, -14], [-52, -14], [-60.5, -40], [-53, -43], [-50, -34], [-44, -27]], 7, 2);                                    // trigger
-  p.turned(dark, tip, [[0, -6], [15.5, -6], [15.5, 1], [14, 2.5], [9.5, 2.5], [8.5, -1.5], [0, -1.5]], { sides: 40 });              // front with its opening
+  const p = new Part(), { y, z } = AXIS, X = (v) => FRONT_END + v, F = { o: [X(0), y, z], u: [0, 1, 0], v: [0, 0, 1], w: [1, 0, 0] };
+  p.plate('gunShell', FRONT, [[X(-118), y - 13], [X(-112), y - 20], [X(-20), y - 20], [X(-9), y - 15], [X(-9), y + 15], [X(-20), y + 19], [X(-84), y + 24], [X(-114), y + 21], [X(-118), y + 14]], [], z - 17, z + 17, { breakTop: 3, breakBottom: 3 });
+  p.turned('gunNose', F, [[0, -9.5], [16.5, -9.5], [17.5, -8], [17.5, -1.2], [16.3, 0], [10, 0], [9, -5], [0, -5]], { sides: 40 });
+  p.turned('gunNose', F, [[0, -5], [7.4, -5], [6.2, -3.9], [0, -3.2]], { sides: 32 });
+  p.plate('gunGrip', FRONT, [[X(-101), y - 18], [X(-124), y - 104], [X(-118), y - 111], [X(-84), y - 114], [X(-79), y - 108], [X(-66), y - 40], [X(-52), y - 18]], [], z - 14.5, z + 14.5, { breakTop: 3.4, breakBottom: 3.4 });
+  p.plate('gunNose', FRONT, [[X(-62), y - 19], [X(-58), y - 34], [X(-63), y - 47], [X(-57), y - 45], [X(-51), y - 33], [X(-50), y - 19]], [], z - 5, z + 5, { breakTop: 1, breakBottom: 1 });
   // The blank display on the end that faces the user.
-  const back = frame([x(-108.2), AXIS.y + 5, AXIS.z], [0, 0, 1], [0, 1, 0]);
-  p.plate(dark, back, rounded(-14, -9.5, 14, 9.5, 3), [], -0.2, 0.9, { breakTop: 0.3 });
+  p.plate('gunNose', frame([X(-118.2), y + 1, z], [0, 0, 1], [0, 1, 0]), rounded(-12, -10, 12, 11, 2, 3), [], 0, 0.7, { breakTop: 0.3 });
   return p;
 }
 const clear = { opacity: 0.17, transparent: true, depthWrite: false, doubleSide: false, surfaceDetail: undefined };

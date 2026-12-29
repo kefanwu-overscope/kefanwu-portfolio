@@ -104,7 +104,7 @@ test('It says no more than is recorded: no sanding, pump, pressure, time, temper
   const said = stageStrings(TOUR).map(({ text }) => text).join(' | '), made = roots.caseStudySupplements.carbonSeat.sections[1].items.map(({ label, value }) => `${label} ${value}`).join(' | ');
   for (const text of [said, made]) { assert(!/\b(sand(ed|ing)?|pump|gauge|pressure|kpa|psi|bar|hours?|minutes?|°|degrees?|oven|post-?cure|weigh|grams|kg|lb|strength|stiff(ness)?|aluminum|Mk\.7|flawless|perfect)\b/i.test(text), text); assert(!/\b(ten|10) (local |reinforcement )?patches|\bmm\b|thicker/i.test(text), text); assert(!/[↗↖↘↙一-鿿]/.test(text)); }
   assert.equal(beatOf('status').title.text, 'Ready to implement on Mk.8'); assert.match(beatOf('status').line.text, /^The shell is cured, demolded, and trimmed\.$/);
-  assert.match(roots.caseStudyData.carbonSeat.recordNote, /schematic/); assert.match(roots.caseStudyData.carbonSeat.chapters[2].paragraphs[1], /the patches between them are schematic in number, size, and place\.$/);
+  assert.match(roots.caseStudyData.carbonSeat.recordNote, /schematic/); assert.match(roots.caseStudyData.carbonSeat.recordNote, /Its 20 layers stand for the 20 main plies; the patches between them are schematic in number, size, and place\./);
   const source = ['project-model-tour-carbonSeat-20261223.js', 'project-model-tour-carbonSeat-rig-20261223.js', 'project-model-tour-package-20261223.js'].map(read).join('\n');
   assert(!/[A-Z]:[\\/]|Users[\\/]|drive\.google/i.test(source), 'no private path');
   for (const [, file] of source.matchAll(/['"](assets\/[^'"]+)['"]/g)) assert(existsSync(new URL(`../../${file}`, import.meta.url)), file);

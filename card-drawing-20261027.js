@@ -106,22 +106,22 @@
   // drawn again on 2026-12-23 with the bearings and the lower shaft's cross screws, and so does the jacket, new on 2026-12-24 and drawn as the whole product on 2026-12-27.
   const DIR = "assets/editorial/lines-20261027/";
   const LINES = {
-    steering: ["6ae15aa37246", "f99b9ad38f3a", 0.298, 0.702, 0.384, 0.626, "assets/editorial/lines-20261223/"],
+    steering: ["5d0899f26a45", "9c75b3e0b560", 0.298, 0.702, 0.386, 0.63, "assets/editorial/lines-20270118/"],
     vineRobot: ["da032e26e158", "e87da6fd6f8d", 0.332, 0.668, 0.364, 0.614, "assets/editorial/lines-20261224/"],
-    brakeSim: ["5bbd1222f54f", "0762667e5e06", 0.235, 0.82, 0.316, 0.73, "assets/editorial/lines-20270107/"],
-    jacket: ["14c50d896567", "5291bf430b49", 0.267, 0.733, 0.354, 0.656, "assets/editorial/lines-20270115/"],
+    brakeSim: ["5bbd1222f54f", "0762667e5e06", 0.235, 0.82, 0.316, 0.73, "assets/editorial/lines-20270118/"],
+    jacket: ["f8aae5f2c323", "05e2c81e865b", 0.273, 0.727, 0.357, 0.648, "assets/editorial/lines-20270118/"],
     scanner: ["e98d05ecd1c3", "a62a081424fa", 0.225, 0.773, 0.306, 0.696, "assets/editorial/lines-20261224/"],
     javelin: ["1fe613f4af65", "af92157f17a4", 0.323, 0.677, 0.358, 0.639, "assets/editorial/lines-20261224/"],
-    materialTest: ["98d1a5d56d2b", "5fad162ea6fb", 0.382, 0.618, 0.481, 0.577, "assets/editorial/lines-20261227/"],
+    materialTest: ["be23c1d9d687", "37716d9af7f5", 0.382, 0.618, 0.481, 0.577, "assets/editorial/lines-20270118/"],
     aura: ["ab68791d2a62", "b1ed4f7bb2a3", 0.218, 0.782, 0.284, 0.674, "assets/editorial/lines-20261224/"],
     carbonSeat: ["08b334949d25", "ddafad45c256", 0.332, 0.668, 0.375, 0.626, "assets/editorial/lines-20261224/"],
-    seat: ["ced28d00403e", "0e58725366c0", 0.302, 0.698, 0.381, 0.63, "assets/editorial/lines-20261224/"],
-    pool: ["92417cb21516", "29127d99b9f5", 0.075, 0.925, 0.308, 0.791, "assets/editorial/lines-20261229/"],
-    lineFollower: ["8231ef6fe889", "96c015db8453", 0.127, 0.873, 0.237, 0.737, "assets/editorial/lines-20261227/"],
+    seat: ["ced28d00403e", "0e58725366c0", 0.302, 0.698, 0.381, 0.63, "assets/editorial/lines-20270118/"],
+    pool: ["dab31bc5d542", "a77431cc8fac", 0.075, 0.925, 0.308, 0.791, "assets/editorial/lines-20270118/"],
+    lineFollower: ["4865d8500e3c", "d36bc543cb4e", 0.127, 0.873, 0.239, 0.735, "assets/editorial/lines-20270118/"],
     formlabs: ["6c3b232ab44b", "9b08a092188e", 0.182, 0.818, 0.331, 0.701],
-    telecaster: ["21b168e51fb7", "9df70fe73950", 0.13, 0.87, 0.281, 0.72, "assets/editorial/lines-20261229/"],
-    education: ["a3cab3e78929", "fbf995883641", 0.15, 0.85, 0.221, 0.688, "assets/editorial/lines-20270103/"],
-    ftc: ["d090f6907f96", "f0a99721fbb3", 0.255, 0.745, 0.397, 0.648, "assets/editorial/lines-20270103/"],
+    telecaster: ["fb6c67d3461f", "bca7ac72f5a6", 0.13, 0.87, 0.281, 0.72, "assets/editorial/lines-20270118/"],
+    education: ["bca9a1cddcec", "cc31d5b1ab9a", 0.15, 0.85, 0.221, 0.687, "assets/editorial/lines-20270118/"],
+    ftc: ["c1506f437068", "5d7bb68de73f", 0.255, 0.745, 0.397, 0.649, "assets/editorial/lines-20270118/"],
   };
 
   const WIPE_MS = 600;                        // lines ink in

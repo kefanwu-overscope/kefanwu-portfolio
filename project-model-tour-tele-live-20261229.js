@@ -42,7 +42,8 @@ function drawing(context) {
       const tick = (name, x, level) => path(name, `M${xy(at(x, side - 9))}L${xy(at(x, side + 9))}`, a * level, line(INK, 1.6));
       path('half-1', `M${xy(nut)}L${xy(got)}`, a, line(BLUE, 2.6)); if (h > 0) path('half-2', `M${xy(mid)}L${xy(reach)}`, a, line(BLUE, 2.6)); tick('half-nut', SCALE, 1); tick('half-mid', twelve, g); tick('half-end', 0, h);
       path('half-fret', `M${xy(at(twelve, side - 10))}L${xy(at(twelve, 28))}`, a * g, `${line(INK, 1.2)};stroke-dasharray:3 4`);
-      const name = (key, x, level, size, under = false, dx = 0) => { const [px, py] = at(x); text(`half-${key}`, WORDS[key].text, px + dx, py + (under ? 20 : -10), 'middle', size === big ? 'tour-plot-title' : '', a * level, size); };
+      const name = (key, x, level, size, under = false, dx = 0) => { const [px, py] = at(x); text(`half-${key}`, WORDS[key].text, narrow ? px - 13 : px + dx, narrow ? py + 5 : py + (under ? 20 : -10), narrow ? 'end' : 'middle', // (on a phone the guitar stands steeply: the words beside the line)
+        size === big ? 'tour-plot-title' : '', a * level, size); };
       name('half', (SCALE + twelve) / 2, smooth((g - 0.6) / 0.4), big); name('other', twelve / 2, smooth((h - 0.6) / 0.4), big); name('twelfth', twelve, g, small, narrow); name('seat', 0, h, small, narrow, narrow ? 8 : 0);
       report.halves = { nut, mid, end };
     }

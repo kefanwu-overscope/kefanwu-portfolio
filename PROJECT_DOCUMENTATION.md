@@ -1,5 +1,9 @@
 # Portfolio Website Project Documentation
 
+## The tours' stage; models closer to the photographs · 2026-12-28
+
+Every tour but AURA's takes its light, finishes, contact shade and soft edge from `project-tour-stage-20270118.js` (with `project-tour-occlusion-20270118.js`); the Javelin's has the soft edge only, and a tour without an entry is drawn as before. Ten projects have models rebuilt or refinished after photographs, used alike by tour, cover, card, line drawing and studio exhibit: `assets/*/*-20270118/`, sources in each model's `tools/` folder. Tools: `tools/tour-stage-20270118/` (views and edges), `tools/phone-cards-20270118/crops.py` (the phone cards' crops), `tools/release-20270118/labels.py` (every `?v=` label). Release notes: `AGENT_HANDOFF.md`, 2026-12-28.
+
 ## Pool Sniper and Telecaster: guided tours · 2026-12-25
 
 Two more projects open with a tour of their own model (Design, Fabrication), which makes thirteen. `pool`: how motor, chain, rack, hook, tubing and trigger work together, then the turned cue, the milled cue base, the epoxy joint and the plates. `telecaster`: one routed body for every part, frets and bridge, two pickup positions, the bought neck's joint, the ways for the wires, then the body's making from 17 walnut strips, the inner wire holes drilled in them before the glue-up, to the white finish. Corrected the same day on the owner's word (`tours-20261230`): Pool Sniper had no two test-fit prototypes (14 steps now), its lathe step shows a support at the bar's far end, and the guitar's tour has 15 steps. The homepage cards, line drawings and studio exhibits show the same models. Sources and what is schematic: `tools/pool-20261229/README.md`, `tools/telecaster-20261229/README.md`. Release notes: `AGENT_HANDOFF.md` (2026-12-25).
@@ -152,8 +156,8 @@ provenance JSONs in the new asset folders; evidence: ../releases/tour-machining-
 
 The steering tour's Design chapter gains a beat after the von Mises stress (17 beats, 131.85 s in all): the lower
 shaft turns see-through and the two M4 class 12.9 cross screws (drawn; they are not in the CAD) are coloured by the
-static von Mises stress at 100 N·m, with the caption "About 5 endurance events for the two M4 class 12.9 cross screws,
-from fastener fatigue data; infinite life predicted in the plain shaft section." Its words are a new supplement
+static von Mises stress at 100 N·m, with the caption "About 5 endurance events if every corner reaches 100 N·m" (the words of 2026-12-28; until
+then "for the two M4 class 12.9 cross screws, from fastener fatigue data; infinite life predicted in the plain shaft section"). Its words are a new supplement
 section, "Fatigue estimate", which states the load case (±100 N·m, fully reversed once per corner, 279 cycles per
 22 km endurance event on the Michigan 2024 course) and that it is an estimate, not a test. The owner asked for the
 fatigue animation, set the load case, the course, the screws' grade and fit, allowed "predicted infinite life" for

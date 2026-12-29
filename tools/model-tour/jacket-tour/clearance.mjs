@@ -11,7 +11,7 @@ import { gunzipSync } from 'node:zlib';
 import { readdirSync, readFileSync } from 'node:fs';
 const root = new URL('../../../', import.meta.url), CONTROL = process.argv.includes('--control'), [FPS = '12', ONE] = process.argv.slice(2).filter((v) => v !== '--control');
 const { TOUR, RIG } = await import(new URL('project-model-tour-jacket-20270113.js', root)), { buildTimeline, channelAt } = await import(new URL('project-model-tour-20261221.js', root)), { readBufferView } = await import(new URL('studio-motion-runtime.js', root)), { U, shift } = await import(new URL('project-model-tour-jacket-kit-20261224.js', root));
-const folder = new URL('assets/model-tour/jacket-whole-20270113/', root), file = (start) => readFileSync(new URL(readdirSync(folder).find((name) => name.startsWith(start)), folder));
+const folder = new URL('assets/model-tour/jacket-whole-20270118/', root), file = (start) => readFileSync(new URL(readdirSync(folder).find((name) => name.startsWith(start)), folder));
 const manifest = JSON.parse(file('manifest')), bytes = gunzipSync(file('geometry')), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), timeline = buildTimeline(TOUR);
 // What is meant to run into what: a cutter into its metal, a ring pressed into its groove, a screw's thread into its hole; the metal still to cut stands in the finished base,
 // the turning spindle in its nose and head, the head on its column, and the vise's fixed jaw on its body.

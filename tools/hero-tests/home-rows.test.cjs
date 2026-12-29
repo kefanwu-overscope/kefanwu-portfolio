@@ -6,7 +6,9 @@
 //  - a card's status stays by its own sentence, the three methods' tools and links line up, the LinkedIn address keeps
 //    one line, the leadership text does not end on two words, and its photo is sharp, or the largest public copy;
 //  - the cards' words are one step larger from 1101px up only;
-//  - up to 600px the projects are compact rows: about four a phone screen, one crop shared by the cover, the line
+//  - up to 480px one card a project (phone-cards-20270118): number, name and year, the picture across the whole window, the
+//    result under it, white ground, one hairline between two cards; no pose is cut, nothing passes the page's margins;
+//  - from 481 to 600px the projects are compact rows: about four a phone screen, one crop shared by the cover, the line
 //    drawing and the moving frames, a 44px slider on the row's rule that the next row does not cover, no number
 //    parted from its unit, nothing cut off or past the page's margins;
 //  - above 600px six cards enlarge the same kind of plate (guides-20261222), the others draw it at the picture's
@@ -123,7 +125,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
         else assert.ok(got.foot > 100, `${width} px: the photo stands above the text`);
         assert.equal(await page.evaluate(lines, "leadership-title"), 2, `${width} px: leadership title`);
         assert.equal(await page.evaluate(lines, "contact-title"), 2, `${width} px: contact title`);
-        assert.deepEqual([got.meta, got.card], width > 1100 ? ["15px", "18px"] : width > 370 ? ["14px", "16px"] : ["13px", "15px"], `${width} px: card text`);
+        assert.deepEqual([got.meta, got.card], width > 1100 ? ["15px", "18px"] : width > 480 ? ["14px", "16px"] : width > 370 ? ["15px", "17px"] : ["14px", "17px"], `${width} px: card text`);
         if (width > 1100) assert.equal(got.keep[1], 1, `${width} px: "19% less" stays together`);
         else assert.equal(got.keep[0], "normal", `${width} px: the card's lines break as before`);
       }
@@ -198,7 +200,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
       }
     });
 
-    for (const [name, opts, fit] of [["320x568", phone(320, 568, 2), 2], ["360x740", phone(360, 740, 3), 3], ["390x844", phone(390, 844, 3), 4], ["430x932", phone(430, 932, 3), 4], ["600x900", phone(600, 900, 2), 4]]) {
+    for (const [name, opts, fit] of [["481x900", phone(481, 900, 2), 4], ["600x900", phone(600, 900, 2), 4]]) {
       await t.test(`rows ${name}`, async () => {
         const { ctx, page, errors } = await open(opts);
         const rows = await page.evaluate(async () => {
@@ -271,6 +273,50 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
       });
     }
 
+    for (const [name, opts] of [["320x568", phone(320, 568, 2)], ["360x740", phone(360, 740, 3)], ["390x844", phone(390, 844, 3)], ["430x932", phone(430, 932, 3)], ["480x900", phone(480, 900, 2)]]) {
+      await t.test(`cards ${name}`, async () => {
+        const { ctx, page, errors } = await open(opts);
+        const got = await page.evaluate(async () => {
+          const R = (el) => el.getBoundingClientRect(), out = [];
+          for (const card of document.querySelectorAll("#project-cards .project-card[data-project]")) {
+            card.scrollIntoView({ block: "center", behavior: "instant" });
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            const media = card.querySelector(".card-media"), range = card.querySelector("input[type=range]"), title = R(card.querySelector("h3")), sub = card.querySelector("p.project-sub"), year = R(card.querySelector(".project-year")), meta = R(card.querySelector(".project-meta"));
+            const c = R(card), m = R(media), s = R(range), w = R(sub), cover = R(media.querySelector(".card-explode-poster")), stage = R(media.querySelector(".card-explode-stage")), line = getComputedStyle(card, "::before");
+            const at = (x, y) => { const el = document.elementFromPoint(x, y); return el === range ? "slider" : el?.closest(".project-card") === card ? el.className : `other: ${el?.className}`; };
+            const words = [...card.querySelectorAll("h3, p")].filter((el) => R(el).height).map(R);
+            out.push({
+              key: card.dataset.project, order: title.bottom <= m.top + 0.5 && meta.bottom <= m.top + 0.5 && w.top >= m.bottom - 11, titleLines: Math.round(title.height / 28),
+              wide: [m.left, innerWidth - m.right], shape: m.width / (m.height - 10),
+              crop: Math.max(...["left", "top", "width", "height"].map((k) => Math.abs(cover[k] - stage[k]))), ratio: cover.width / cover.height,
+              ground: getComputedStyle(card).backgroundColor, tint: getComputedStyle(card, "::after").content, line: line.display === "none" ? 0 : parseFloat(line.borderTopWidth),
+              slider: [s.width, s.height], gone: getComputedStyle(card.querySelector(".card-explode-controls")).opacity,
+              hits: [at(m.left + m.width / 2, m.top + 20), at(title.left + 20, title.top + 10), at(w.left + 30, w.top + 12)],
+              left: Math.min(...words.map((q) => q.left)), right: Math.max(...words.map((q) => q.right)), apart: year.left >= title.right - 1 || year.top >= title.bottom - 1 || (() => { const r = document.createRange(); r.selectNodeContents(card.querySelector("h3")); return year.left - r.getBoundingClientRect().right >= 6; })(),
+              cut: sub.scrollHeight - sub.clientHeight,
+            });
+          }
+          return { cards: out, over: document.documentElement.scrollWidth - innerWidth, inner: innerWidth };
+        });
+        assert.equal(got.cards.length, 15);
+        assert.ok(got.over <= 0, `no sideways overflow (${got.over} px)`);
+        got.cards.forEach((r, i) => {
+          const label = `${name} ${r.key} ${JSON.stringify(r)}`;
+          assert.ok(r.order && r.titleLines === 1, `title over the picture on one line, result under it: ${label}`);
+          assert.ok(Math.abs(r.wide[0]) < 1 && Math.abs(r.wide[1]) < 1 && Math.abs(r.shape - 1.8) < 0.01, `the picture runs from edge to edge, 1.8 to 1: ${label}`);
+          assert.ok(r.crop < 0.1 && Math.abs(r.ratio - 640 / 427) < 0.003, `the cover and the moving frames share one plate: ${label}`);
+          assert.ok(r.ground === "rgba(0, 0, 0, 0)" && r.tint === "none", `white ground, no tile: ${label}`);
+          assert.equal(r.line, i ? 1 : 0, `one hairline between two cards: ${label}`);
+          assert.ok(Math.abs(r.slider[0] - (got.inner - 40)) <= 1 && r.slider[1] >= 44, `a 44px slider inside the margins: ${label}`);
+          assert.equal(r.gone, "0", `no lone dot at rest: ${label}`);
+          assert.deepEqual(r.hits, ["card-open", "card-open", "card-open"], `picture and words open the project: ${label}`);
+          assert.ok(r.left >= 19.5 && r.right <= got.inner - 19.5 && r.apart && r.cut <= 1, `inside the margins, the year clear of the name: ${label}`);
+        });
+        assert.deepEqual(errors, []);
+        await ctx.close();
+      });
+    }
+
     const LARGER = { steering: 1.21, jacket: 1.06, javelin: 1.35, carbonSeat: 1.24, seat: 1.18, ftc: 1.33, materialTest: 1.045 };
     await t.test("cards above 600px: seven larger models, the rule is the slider", async () => {
       for (const [name, opts] of [["640x900 touch", phone(640, 900, 2)], ["768x1024 touch", phone(768, 1024, 2)], ["1024x768", { viewport: { width: 1024, height: 768 } }], ["1440x900", { viewport: { width: 1440, height: 900 } }], ["2000x1000", { viewport: { width: 2000, height: 1000 } }]]) {
@@ -335,10 +381,11 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
     await t.test("keyboard focus on a slider rings its dot, whole at both ends, clear of the model and the title; a click shows no ring", async () => {
       for (const [name, opts] of [["1440x900", { viewport: { width: 1440, height: 900 } }], ["390x844", phone(390, 844, 3)]]) {
         const { ctx, page, errors } = await open(opts), at = await placed(page, "javelin");   // a black and grey model: the ring is the only blue
+        const inset = opts.hasTouch ? 20 : 0, x0 = Math.max(0, Math.floor(at.left) - 10);   // (the phone card's picture runs to the screen's edges, its slider keeps the margins)
         const blue = async () => {
           await sleep(500);
-          const dots = (await pixels(page, { x: Math.floor(at.left) - 10, y: Math.floor(at.foot) - 60, width: Math.ceil(at.width) + 20, height: 76 })).filter(([, , r, g, b]) => b > 140 && b - r > 90 && b - g > 50);
-          const X = dots.map((d) => d[0] + Math.floor(at.left) - 10 - at.left), Y = dots.map((d) => d[1] + Math.floor(at.foot) - 60 - at.foot);
+          const dots = (await pixels(page, { x: x0, y: Math.floor(at.foot) - 60, width: Math.min(opts.viewport.width - x0, Math.ceil(at.width) + 20), height: 76 })).filter(([, , r, g, b]) => b > 140 && b - r > 90 && b - g > 50);
+          const X = dots.map((d) => d[0] + x0 - at.left), Y = dots.map((d) => d[1] + Math.floor(at.foot) - 60 - at.foot);
           return { count: dots.length, left: Math.min(...X), right: Math.max(...X) - at.width, top: Math.min(...Y), bottom: Math.max(...Y), size: [Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)] };
         };
         await page.evaluate(() => document.querySelector("#project-javelin .card-open").focus({ preventScroll: true }));
@@ -352,7 +399,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
           assert.ok(ring.count > 100 && ring.size.every((v) => v >= 16 && v <= 19), `an 18px ring: ${info}`);
           assert.ok(ring.top >= -11 && ring.bottom <= 11, `about the rule: ${info}`);
         }
-        assert.ok(Math.abs(first.count - last.count) <= first.count * 0.12 && Math.abs(first.left) <= 1.5 && Math.abs(last.right) <= 1.5, `nothing cuts it at either end: ${info}`);
+        assert.ok(Math.abs(first.count - last.count) <= first.count * 0.12 && Math.abs(first.left - inset) <= 1.5 && Math.abs(last.right + inset) <= 1.5, `nothing cuts it at either end: ${info}`);
         if (!opts.hasTouch) {
           await page.evaluate(() => document.activeElement.blur());
           await page.mouse.click(at.left + at.width / 2, at.foot);

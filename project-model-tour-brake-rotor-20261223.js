@@ -9,7 +9,7 @@
 // without a disc. The line starts at the top (or at `start` degrees) and runs clockwise as seen from outboard.
 export const ROTOR_VERSIONS = Object.freeze(['mk7', 'diamond', 'small-holes', 'fallback', 'design-review', 'v3']);
 export const FILE = 'rotor-versions.cb3a3d8dddf70bab.glb.gz';
-export const PACKAGE = 'brake-front-20270107/manifest.1078f1f7d99ae099.json'; // whose finishes the disc wears
+export const PACKAGE = 'brake-front-20270118/manifest.5da6a552da115e78.json'; // whose finishes the disc wears
 // The model's own frame: the disc's middle, and its units a millimetre. A file's step: its numbers a millimetre (a file's node has the
 // model's axes, or the machine's).
 export const FRAME = Object.freeze({ origin: Object.freeze([0, 0, 1.425]), unit: 0.0146981627 });
@@ -27,7 +27,8 @@ export function fileShader({ step, unit, origin = [0, 0, 0] }) {
 }
 // Materials made as the page makes them, from slots as a model's manifest writes them.
 export async function slotFinishes({ THREE, slots, both = false }) {
-  const [{ installSourceMaterial }, { installStudioFinish }] = await Promise.all([import('./studio-inspector-materials.js?v=refined-20260930'), import('./studio-finishes-20261223.js')]), made = new Map();
+  const [{ installSourceMaterial }, { installStudioFinish, finishesFor }] = await Promise.all([import('./studio-inspector-materials.js?v=refined-20260930'), import('./studio-finishes-20261223.js')]), made = new Map();
+  await finishesFor({ materials: slots });
   return {
     get(name) {
       const own = slots.find((slot) => slot.name === name);
@@ -57,7 +58,7 @@ float dullUneven(vec2 p) { return 0.40 * dullNoise(mat2(0.82, 0.57, -0.57, 0.82)
 	+ 0.19 * dullNoise(mat2(0.96, -0.27, 0.27, 0.96) * p * 0.163 + 11.0) + 0.14 * dullNoise(mat2(0.62, -0.78, 0.78, 0.62) * p * 0.41 + 53.0); }`;
 export const dullFace = (done) => ['#include <clearcoat_normal_fragment_begin>', `if (abs(normalize(vFileNormal).x) > 0.9) {
 		float dullTone = dullUneven(vFileAt.yz);
-		diffuseColor.rgb *= mix(vec3(0.198, 0.199, 0.201) * (0.83 + 0.34 * dullTone), vec3(1.0), ${done}); roughnessFactor = mix(0.66 + 0.12 * dullTone, roughnessFactor, ${done}); metalnessFactor = mix(0.45, metalnessFactor, ${done});
+		diffuseColor.rgb *= mix(vec3(0.295) * (0.83 + 0.34 * dullTone), vec3(1.0), ${done}); roughnessFactor = mix(0.66 + 0.12 * dullTone, roughnessFactor, ${done}); metalnessFactor = mix(0.45, metalnessFactor, ${done});
 	}\n#include <clearcoat_normal_fragment_begin>`];
 
 // The two versions at a place on the way and what each shows: presence p up to 1: the part of the disc the line has passed, p of a
@@ -89,7 +90,7 @@ function lineShader(start, unit) {
 //   base     the folder of FILE; manifest: the model's (its finishes)
 //   start    where the line starts, degrees clockwise from the top
 //   order    which versions are shown and in what order, by their places in ROTOR_VERSIONS (all six); `at` counts through these
-export function rotorVersions({ shown, order = ALL, name = 'brake-rotor', base = './assets/model-tour/brake-front-20270107/', manifest = `./assets/studio-motion/${PACKAGE}`, start = 0, wait = 4000, frame = FRAME } = {}) {
+export function rotorVersions({ shown, order = ALL, name = 'brake-rotor', base = './assets/model-tour/brake-front-20270118/', manifest = `./assets/studio-motion/${PACKAGE}`, start = 0, wait = 4000, frame = FRAME } = {}) {
   if (typeof shown !== 'function') throw new Error('Brake rotor: shown(pose) says which version is on the stage.');
   const id = (k) => `${name}-${ROTOR_VERSIONS[k]}`, material = Object.freeze({ shader: lineShader(start, frame.unit) });
   const place = (k, pose) => {

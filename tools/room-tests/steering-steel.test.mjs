@@ -55,18 +55,18 @@ test('Every importer of a changed module carries its release label, and the inde
   // 2026-12-23: the index names another steering package (steering-assembly-20261223), so it is asked for by a new label, and so
   // are the inspector that asks and the module that imports it. One specifier each: a second one would be a second download.
   // 2026-12-24: the index has one more project (jacket-20261224), so all of these moved on together once more.
-  assert.match(inspector, /const RELEASE = 'tours-20261227';/);
+  assert.match(inspector, /const RELEASE = 'real-20270118';/);
   const page = read('project-3d.html'), controller = read('project-case-3d.js');
-  assert.match(page, /href="assets\/studio-motion\/index\.json\?v=tours-20261227"/);
-  assert.match(page, /<link rel="modulepreload" href="studio-inspector\.js\?v=tours-20261227">/);
-  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=tours-20261227'\)/);
+  assert.match(page, /href="assets\/studio-motion\/index\.json\?v=real-20270118"/);
+  assert.match(page, /<link rel="modulepreload" href="studio-inspector\.js\?v=real-20270118">/);
+  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=real-20270118'\)/);
   for (const file of ['project-case-3d.js', 'project-motion-story.js']) assert.match(read(file), /from '\.\/project-motion-labels\.js\?v=tours-20261224'/, file);
   assert.match(read('experience-exhibits.js'), /from '\.\/studio-photo-materials\.js\?v=steel-20261216'/);
   // 2026-12-23: the exhibit's catalogue changed (steering-assembly-20261223), so the chain that imports it has a newer label.
-  assert.match(read('experience.js'), /from "\.\/experience-exhibits\.js\?v=rotor-v3-20270107"/);
-  assert.match(read('experience-entry.js'), /import\('\.\/experience\.js\?v=resume-20270114'\)/);
+  assert.match(read('experience.js'), /from "\.\/experience-exhibits\.js\?v=real-20270118"/);
+  assert.match(read('experience-entry.js'), /import\('\.\/experience\.js\?v=real-20270118'\)/);
   const studio = read('experience.html');
-  for (const [ref, tag] of [['experience.js', 'resume-20270114'], ['experience-exhibits.js', 'rotor-v3-20270107'], ['studio-photo-materials.js', 'steel-20261216'], ['experience-entry.js', 'resume-20270114']]) {
+  for (const [ref, tag] of [['experience.js', 'real-20270118'], ['experience-exhibits.js', 'real-20270118'], ['studio-photo-materials.js', 'steel-20261216'], ['experience-entry.js', 'real-20270118']]) {
     assert.ok(studio.includes(`${ref}?v=${tag}`), ref);
     assert.ok(!new RegExp(`${ref.replace('.', '\\.')}\\?v=(?!${tag})`).test(studio), `${ref}: one tag only`);
   }
@@ -87,8 +87,10 @@ function exhibit(url) {
 }
 
 test('The room exhibit keeps every triangle of the matte export and has the bearings, cross screws and lock nuts added', () => {
-  const index = json('models/room-current/index.json').projects.steering, source = json('assets/studio-motion/index.json').projects.steering;
-  assert.equal(index.url, 'models/room-current/steering.f96a09aaf3c75d73.glb.gz');
+  // (realism-20270118: this exhibit and its package by name; what the room shows since is held together by home-models.test.mjs)
+  const live = json('models/room-current/index.json').projects.steering, source = { manifest: 'steering-assembly-20261223/manifest.c362f11984811a5b.json', sha256: 'c362f11984811a5b7d19aa815d2183df68d1989758658ccf95e7b76efa02123d' };
+  const index = { url: 'models/room-current/steering.f96a09aaf3c75d73.glb.gz', sha256: 'f96a09aaf3c75d7396906d5f35278eff597e9da94fe50d1df84074b28242db56', bytes: 444600, glbBytes: 827480, triangles: 25552, frontYaw: -0.5667292443623301,
+    bounds: { min: [-1.3999998569488525, 0, -1.387578010559082], max: [1.3999998569488525, 2.6226468086242676, 1.387578010559082] }, source: { manifest: `assets/studio-motion/${source.manifest}`, manifestSha256: source.sha256 } };
   const gz = bytes(index.url), { doc, sets, glb } = exhibit(index.url), before = exhibit('models/room-current/steering.b065bc84d245ad8a.glb.gz');
   assert.equal(sha(gz), index.sha256); assert.equal(gz.length, index.bytes); assert.equal(glb.length, index.glbBytes);
   assert.equal(index.source.manifest, `assets/studio-motion/${source.manifest}`); assert.equal(index.source.manifestSha256, source.sha256);
@@ -109,7 +111,7 @@ test('The room exhibit keeps every triangle of the matte export and has the bear
   assert.deepEqual(box(doc), box(before.doc));
   assert.deepEqual(index.bounds, { min: box(doc).map((b) => b[0]), max: box(doc).map((b) => b[1]) }); assert.equal(index.frontYaw, -0.5667292443623301);
   const catalog = read('experience-exhibits.js');
-  assert.ok(catalog.includes(`"url": "${index.url}",\n    "bytes": ${index.bytes},\n    "triangles": ${index.triangles},`));
+  assert.ok(catalog.includes(`"url": "${live.url}",\n    "bytes": ${live.bytes},\n    "triangles": ${live.triangles},`));
   assert.equal(catalog.match(/room-current\/steering\./g).length, 1);
   const rule = json('vercel.json').headers.find((r) => r.source === `/${index.url}`);
   assert.ok(rule && rule.headers.some((h) => h.value === 'public, max-age=31536000, immutable'), 'vercel.json: immutable rule for the exhibit');
@@ -136,6 +138,7 @@ for (const [set, before] of [['steering-steel-20261216', 'scanner-color-20261024
   const { jacket, ...others } = json(list).projects; assert.ok(jacket); assert.deepEqual(others, next.projects);
   for (const page of ['case-study.html', 'project-3d.html']) assert.ok(read(page).includes(`k==="steering"?"${set}/"`), `${page}: cover preload`);
   const home = read('index.html');
-  for (const v of entry.variants) assert.ok(home.includes(`${v.src}?v=${v.sha256.slice(0, 12)} ${v.width}w`), `homepage card ${v.width}w`);
+  // 2027-01-18: the homepage card shows the wheel with its grips (home-models-20270118); this set stays under the pinned story's page.
+  for (const v of json('tools/home-models-20261224/sets/steering.json').cover.srcset) assert.ok(v.url.startsWith('assets/editorial/home-models-20270118/steering-wide-') && home.includes(`${v.url} ${v.width}w`), `homepage card ${v.width}w`);
   assert.ok(!/editorial\/white-20261011\/steering-wide|(?:white-20261022|steering-steel-20261216)\/steering-wide/.test(home));
 });

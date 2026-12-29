@@ -8,7 +8,7 @@ const fs = require('fs'), http = require('http'), path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const [OUT, SIZE = '1440x900', TIMES = 'before:0.5', QUERY = ''] = process.argv.slice(2), ROOT = path.resolve(__dirname, '../..'), PACK = process.env.PACK;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const folder = (name) => PACK || path.join(ROOT, 'assets', name, 'seat-mk7-20261224');
+const folder = (name) => PACK || path.join(ROOT, 'assets', name, name === 'studio-motion' ? 'seat-mk7-20270118' : 'seat-mk7-20261224');
 const manifest = fs.readdirSync(folder('studio-motion')).find((f) => f.startsWith('manifest.')), kits = Object.fromEntries((fs.existsSync(folder('model-tour')) ? fs.readdirSync(folder('model-tour')) : []).filter((f) => f.endsWith('.glb.gz')).map((f) => [f.split('.')[0], f]));
 // (the tour checks whose model it has: the package is served as that page's)
 const model = fs.readFileSync(path.join(folder('studio-motion'), manifest), 'utf8').replace('"project":"seat"', '"project":"vineRobot"');

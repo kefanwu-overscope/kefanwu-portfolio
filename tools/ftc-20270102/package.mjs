@@ -16,7 +16,19 @@ export function parts(){
     if(geom.index)for(const i of geom.index.array)a.index.push(i+start);
     else for(let i=0;i<geom.attributes.position.count;i++)a.index.push(start+i);
   });
+  for(const part of all.values())if(['alloy','slide'].includes(part.slot))sway(part);
   return [...all.values()];
+}
+// A flat face with one normal mirrors one spot of the room: one even grey, like paint. Drawn and folded aluminium is never that
+// flat, and in the photographs a soft run from dark to light lies along every channel and slide. So the shading normals (not the
+// shape) lean by a few degrees, slowly, over about 40 cm.
+function sway({position:p,normal:n}){
+  const lean=(at,length,from)=>.16*Math.sin(Math.PI*2*(at/length+from));
+  for(let i=0;i<p.length;i+=3){
+    const [x,y,z]=p.slice(i,i+3),t=[lean(x+.3*z,410,.1),lean(y-.2*x,370,.35),lean(z+.25*y,430,.6)],d=t[0]*n[i]+t[1]*n[i+1]+t[2]*n[i+2];
+    const m=t.map((k,j)=>n[i+j]+k-d*n[i+j]),l=Math.hypot(...m);
+    for(let j=0;j<3;j++)n[i+j]=m[j]/l;
+  }
 }
 export function manifestOf(){
   const nodes=[],geometry=writer(),weight={};
@@ -38,6 +50,8 @@ export function manifestOf(){
     materials:Object.entries(finishes).map(([name,[srgb,roughness,metalness=0]])=>({
       ...materialOf({name:'FTC '+name,srgb,roughness,metalness}),
       ...(['red','cone','tape'].includes(name)?{ior:1.22}:{}),
+      // (tape and sheet seen along their face mirrored the white page and went pink)
+      ...(['red','tape'].includes(name)?{finish:{specular:.35}}:{}),
       ...(name==='green'?{emissive:[.012,.64,.086],emissiveIntensity:.65}:{})
     })),
     source:{pipeline:'tools/ftc-20270102/build.mjs',unitsPerMm:U,from:'Sizes measured on the team\'s CAD turntable; colours, covers, tape and wiring from the build photographs and the autonomous run.'},

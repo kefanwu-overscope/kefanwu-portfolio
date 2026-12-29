@@ -7,6 +7,8 @@ export const fretAt = (n) => SCALE * 2 ** (-n / 12); // from the saddles: each f
 export const FRETS = 22, BOARD_END = 171.6, BOARD_TOP = 31.75;
 export const NUT_HALF = 21.4, END_HALF = 28;
 export const boardHalf = (x) => END_HALF + (NUT_HALF - END_HALF) * (x - BOARD_END) / (SCALE - BOARD_END);
+// The body's neck pocket takes the bought neck closely: its walls follow the neck's own taper (half its width at x), the wood under the neck ends flush with it.
+export const pocketHalf = (x) => boardHalf(x) + 0.15;
 // strings: 0 the low E ... 5 the high E
 export const STRING_R = [0.62, 0.5, 0.4, 0.28, 0.22, 0.18].map((r) => r * 1.12);
 export const stringY = (k, x) => { const at = 27 - 10.8 * k, nut = 17.3 - 6.92 * k; return at + (nut - at) * x / SCALE; };
@@ -24,9 +26,9 @@ export function smooth(points, per = 6, closed = false) { // (centripetal enough
 }
 // The body's edge from the photograph of the bare body (both perspectives taken out by the strips' and the holes' spacing), from the neck pocket's
 // low side, round the tail, to the pocket's high side.
-const TRACE = [[234.6, 28], [235.2, 36], [240.4, 50], [247, 64], [251.6, 78.5], [253.8, 93.6], [252.6, 108], [247, 121.4], [236.8, 131.5], [223.4, 137.5], [209, 140], [194.4, 139.8], [180.1, 137.1], [166, 133.2], [151.9, 128.8], [138.3, 123.7], [124.9, 118.4], [110.8, 115], [96.3, 115.4], [82.2, 119.6], [68.7, 125.5], [55.7, 132], [42.6, 138.6], [29.4, 145], [16, 150.7], [2.2, 155.6], [-11.9, 159.4], [-26.3, 161.9], [-40.9, 163], [-55.5, 162.8], [-70.1, 160.9], [-84.1, 157], [-97.4, 151], [-109.6, 143], [-120.6, 133.4], [-130.4, 122.6], [-138.5, 110.4], [-144.2, 97], [-147.9, 82.9], [-150.2, 68.5], [-151.4, 53.9], [-151.9, 39.3], [-152.1, 24.7], [-152.1, 10.1], [-152.1, -4.6], [-151.9, -19.2], [-151.3, -33.8], [-150.4, -48.5], [-149, -62.9], [-147, -77.4], [-143.8, -91.7], [-139, -105.6], [-131.7, -118.1], [-122.6, -129.5], [-112, -139.6], [-99.8, -148], [-87, -154.8], [-73.5, -159.6], [-59.1, -162.2], [-44.4, -162.8], [-29.9, -161.4], [-15.5, -158.8], [-1.4, -155], [12.4, -150.1], [25.9, -144.5], [39.2, -138.3], [52.3, -131.8], [65.5, -125.3], [78.9, -119.6], [92.9, -115.6], [107.4, -114.6], [121.8, -117], [135.5, -121.7], [149, -127.2], [162.8, -132.2], [176.8, -136.3], [191.2, -138.9], [205.8, -139.4], [220.2, -137], [233.6, -131.2], [243, -121.4], [243.8, -108.8], [234.8, -98.4], [220.9, -92], [207.1, -86.8], [194.6, -79.4], [185, -68.8], [180.4, -55.4], [182.8, -41.6], [191, -32.6]];
+const TRACE = [[234.6, pocketHalf(234.6)], [235.2, 36], [240.4, 50], [247, 64], [251.6, 78.5], [253.8, 93.6], [252.6, 108], [247, 121.4], [236.8, 131.5], [223.4, 137.5], [209, 140], [194.4, 139.8], [180.1, 137.1], [166, 133.2], [151.9, 128.8], [138.3, 123.7], [124.9, 118.4], [110.8, 115], [96.3, 115.4], [82.2, 119.6], [68.7, 125.5], [55.7, 132], [42.6, 138.6], [29.4, 145], [16, 150.7], [2.2, 155.6], [-11.9, 159.4], [-26.3, 161.9], [-40.9, 163], [-55.5, 162.8], [-70.1, 160.9], [-84.1, 157], [-97.4, 151], [-109.6, 143], [-120.6, 133.4], [-130.4, 122.6], [-138.5, 110.4], [-144.2, 97], [-147.9, 82.9], [-150.2, 68.5], [-151.4, 53.9], [-151.9, 39.3], [-152.1, 24.7], [-152.1, 10.1], [-152.1, -4.6], [-151.9, -19.2], [-151.3, -33.8], [-150.4, -48.5], [-149, -62.9], [-147, -77.4], [-143.8, -91.7], [-139, -105.6], [-131.7, -118.1], [-122.6, -129.5], [-112, -139.6], [-99.8, -148], [-87, -154.8], [-73.5, -159.6], [-59.1, -162.2], [-44.4, -162.8], [-29.9, -161.4], [-15.5, -158.8], [-1.4, -155], [12.4, -150.1], [25.9, -144.5], [39.2, -138.3], [52.3, -131.8], [65.5, -125.3], [78.9, -119.6], [92.9, -115.6], [107.4, -114.6], [121.8, -117], [135.5, -121.7], [149, -127.2], [162.8, -132.2], [176.8, -136.3], [191.2, -138.9], [205.8, -139.4], [220.2, -137], [233.6, -131.2], [243, -121.4], [243.8, -108.8], [234.8, -98.4], [220.9, -92], [207.1, -86.8], [194.6, -79.4], [185, -68.8], [180.4, -55.4], [182.8, -41.6], [191, -32.6]];
 export const EDGE = smooth(TRACE, 3);
-export const TONGUE = [[199, -28.6], [208, -28], [237, -28], [241.8, -25.6], [243.2, -21], [243.2, 21], [241.8, 25.6], [237, 28]]; // the neck pocket's floor, on to the edge
+export const TONGUE = [[199, -28.3], [208, 0.1 - boardHalf(208)], [237, 0.1 - boardHalf(237)], [241.8, -24.9], [243.2, -20.4], [243.2, 20.4], [241.8, 24.9], [237, boardHalf(237) - 0.1]]; // the neck pocket's floor, on to the edge
 export const POCKET_END = 178.5, POCKET_FLOOR = TOP - 15.9;
 const round = (points, r, n = 5) => { // a polygon with round corners
   const N = points.length;
@@ -70,7 +72,8 @@ export const GUARD = (() => {
   const right = high.map((p, i) => { const a = high[Math.max(0, i - 1)], b = high[Math.min(n - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [p[0] - (b[1] - a[1]) / d * 7, p[1] + (b[0] - a[0]) / d * 7]; }).filter(([, y]) => y < -30).reverse();
   const notch = Array.from({ length: 19 }, (unused, k) => { const t = (-104 + 208 * k / 18) * Math.PI / 180; return [58 + 16.8 * Math.cos(t), -92.5 + 16.8 * Math.sin(t)]; }); // round the control plate
   const [bx, by] = [66, 39.5]; // and round the bridge
-  return [...left, [left.at(-1)[0], 28.9], [170.6, 28.9], [170.6, -28.9], [right[0][0] - 2, -28.9], ...right, ...notch, [51.5, -by], [bx, -by], [bx, by], [51.5, by], [51.5, left[0][1] - 3]];
+  const beside = (x) => boardHalf(x) + 0.9; // along the neck
+  return [...left, [left.at(-1)[0], beside(left.at(-1)[0])], [170.6, beside(170.6)], [170.6, -beside(170.6)], [right[0][0] - 2, -beside(right[0][0] - 2)], ...right, ...notch, [51.5, -by], [bx, -by], [bx, by], [51.5, by], [51.5, left[0][1] - 3]];
 })();
 export const GUARD_SCREWS = [[56.5, -47], [57, 66], [58, -113.5], [121, 82], [218, 36], [180, -40], [152, -120], [226, -118]];
 
@@ -83,10 +86,12 @@ export const HOLD_SCREWS = [[-158, 151], [-158, -152], [255, 152], [255, -152]];
 export const CLAMPS = [[-128, -1], [-20, 1], [92, -1], [204, 1]]; // x, and under (-1) or over (1) the board
 export const PIPE = 30; // how far a clamp's pipe stands off the board's face
 export const SEAMS = Array.from({ length: STRIPS - 1 }, (unused, k) => STRIP_FROM - STRIP * (k + 1));
-export const GLUE_RINGS = 34, GLUE_SIDES = 6;
+export const GLUE_RINGS = 96, GLUE_SIDES = 6;
 export const SHEET = [-186, -196, 284, 196]; // the fibreboard sheet the template is cut from
 // The skins of what is still to be cut, as bands of point pairs: a pocket's [top ahead of the cutter's round, the wall before it, the untouched rest,
 // the wall along that]; the way round's [the untouched way, the top before the round, the wall before it].
 export const UNCUT = { lanes: 13, pocket: [13, 13, 2, 2], way: [ABOUT.length + 1, 13, 13, ABOUT.length + 1] };
 // The timber finish leaves each material's controls here (studio-finishes-guitar-20261229.js), and the tour's rig sets them all.
-export const CONTROLS = { body: [], walnut: [], maple: [], board: [], pearl: [] };
+// The can's strokes over the body: from side to side, a step further along x each time (millimetres); this share of a stroke crosses, the rest steps on.
+export const SPRAY = Object.freeze({ strokes: 7, from: -100, to: 250, half: 190, cross: 0.8 });
+export const CONTROLS = { body: [], walnut: [], maple: [], board: [], pearl: [], foil: [], printed: [], mirror: [] };

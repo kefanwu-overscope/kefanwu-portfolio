@@ -134,8 +134,8 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
 .case-tour .tour-controls .tour-segment:hover:not(:disabled) .tour-segment-bar { background: #b9c2ca; }
 .case-tour .tour-track[data-disabled] .tour-segment-bar { opacity: .45; }
 .case-tour .tour-controls .tour-segment:disabled { cursor: default; }
-.tour-sections { position: absolute; left: 0; right: 0; top: 21px; height: 16px; pointer-events: none; }
-.tour-section { position: absolute; top: 0; padding-left: 1px; font: 400 11px/16px "Inter", "Inter Fallback", sans-serif; letter-spacing: .02em; color: #68747f; white-space: nowrap; }
+.tour-sections { position: absolute; left: 0; right: 0; top: 20px; height: 18px; pointer-events: none; }
+.tour-section { position: absolute; top: 0; padding-left: 1px; font: 400 13px/18px "Inter", "Inter Fallback", sans-serif; letter-spacing: -.01em; color: #68747f; white-space: nowrap; }
 .tour-section[data-current] { color: #15232f; }
 .tour-section-text { display: inline-block; }
 /* The tip over the timeline (a mouse over it, a focused step): the step's number, section and full title. */
@@ -213,7 +213,7 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
   .case-tour .tour-step:disabled, .case-tour .tour-current:disabled { opacity: .45; }
   .case-tour .tour-current { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 4px !important;
     font: 500 13px/1 "Inter", "Inter Fallback", sans-serif !important; color: #15232f !important; white-space: nowrap; }
-  .tour-current-number { font: 11px/1 var(--font-mono); letter-spacing: .04em; color: #5c6670; }
+  .tour-current-number { font: 400 13px/1 "Inter", "Inter Fallback", sans-serif; font-variant-numeric: tabular-nums; color: #5c6670; }
   .case-tour .tour-current svg { width: 12px; height: 12px; flex: none; }
   .case-tour .tour-current[aria-expanded=true] svg { transform: rotate(180deg); }
   /* The list of every step: over the stage, above the row (no layout moves); it scrolls inside itself. */
@@ -224,8 +224,8 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
   .tour-list-chapter { margin: 0; padding: 12px var(--gutter) 4px; font: 500 15px/20px "Inter", "Inter Fallback", sans-serif; color: #4b535b; }
   .case-tour .tour-controls .tour-list-item { display: block; width: 100%; min-height: 44px; padding: 7px var(--gutter) 8px !important; text-align: left; color: #15232f; }
   .case-tour .tour-controls .tour-list-item[aria-current=step] { box-shadow: inset 2px 0 0 #15232f; }
-  .tour-list-head { display: block; font: 11px/1.4 "Inter", "Inter Fallback", sans-serif; letter-spacing: .02em; color: #5c6670; }
-  .tour-list-number { font-family: var(--font-mono); letter-spacing: .04em; }
+  .tour-list-head { display: block; font: 13px/1.4 "Inter", "Inter Fallback", sans-serif; color: #5c6670; }
+  .tour-list-number { font-variant-numeric: tabular-nums; }
   .tour-list-title { display: block; margin-top: 1px; font: 500 14px/1.35 "Inter", "Inter Fallback", sans-serif; color: #15232f; }
   .tour-list-item[aria-current=step] .tour-list-title { font-weight: 600; }
   /* No free orbit on narrow screens: a full-width stage under the thumb must keep scrolling. */
@@ -293,7 +293,7 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
   .case-tour .tour-nav { padding: 0 calc(var(--gutter) - 18px) 0 calc(var(--gutter) + 22px); }
   .case-tour.is-still .tour-nav { padding-left: calc(var(--gutter) - 10px); }
   .case-tour .tour-current { justify-content: flex-start; padding: 0 4px 0 10px !important; font-size: 15px !important; }
-  .case-tour .tour-current-number { margin-right: 2px; font-size: 12px; word-spacing: -.25em; }
+  .case-tour .tour-current-number { margin-right: 2px; }
   .case-tour .tour-step { order: 1; }
   .case-tour .tour-controls :is(.tour-toggle, .tour-step, .tour-current):focus-visible { outline-offset: -6px; }
   .case-tour[data-tour-chapters] .tour-chapters { gap: 4px; padding: 0 calc(var(--gutter) - 12px); }
@@ -305,10 +305,9 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
    changes 3 px before that); at 320 px a step's name and a title need a little less width. */
 @media (max-width: 367px) { .case-tour:not([data-tour-steps="14"]) .tour-caption { height: 116px; } }
 @media (max-width: 359px) { .case-tour[data-tour-steps="14"] .tour-caption { height: 138px; } }
-@media (max-width: 330px) {
-  .case-tour .tour-title { letter-spacing: -.028em; }
-  .case-tour .tour-current { font-size: 14px !important; }
-}
+@media (max-width: 330px) { .case-tour .tour-title { letter-spacing: -.028em; } }
+/* There the two longest step names ("Template and drilling", "Working prototype") take a second line and keep clear of the arrows. */
+@media (max-width: 350px) { .case-tour .tour-current { gap: 5px; font-size: 14px !important; line-height: 17px !important; text-align: left; white-space: normal; } }
 
 /* ---- the AURA module's tour (seven-tours-20261223): its longest phone captions take three lines, or two under a title of two. ---- */
 @media (max-width: 700px) { .case-tour[data-tour^="aura"] .tour-caption { height: 116px; } }
@@ -355,3 +354,19 @@ html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-m
    steering-jig-20270115: steering's three-line captions keep their last line on phones up to 389 px wide. */
 @media (min-width: 701px) and (max-width: 899px), (min-width: 701px) and (max-aspect-ratio: 4/5) { .case-tour[data-tour^="jacket"][data-tour-steps] .tour-caption { height: 108px; } }
 @media (max-width: 389px) { .case-tour[data-tour^="steering"] .tour-caption { height: 116px; } }
+
+/* layout-20261228: room between a caption's last line and the Design / Fabrication names. Measured over every step of every tour from
+   320 to 600 px, each box is at least 8 px taller than its longest caption. The brake rotor's was 0 to 2 px. */
+@media (max-width: 479px) { .case-tour[data-tour^="brakeSim"] .tour-caption { height: 116px; } }
+@media (max-width: 339px) { .case-tour[data-tour^="brakeSim"] .tour-caption { height: 138px; } }
+@media (min-width: 701px) and (max-width: 899px), (min-width: 701px) and (max-aspect-ratio: 4/5) { .case-tour[data-tour^="brakeSim"] .tour-caption { height: 108px; } }
+/* A narrow window with a mouse: its scrollbar takes 15 px of the page that a phone of the same width has, so some sentences take a
+   line more than on that phone and ran into the chapter names. Phones keep their boxes, and with them their taller stage. */
+@media (max-width: 408px) and (hover: hover) and (pointer: fine) { .case-tour:is([data-tour^="steering"], [data-tour^="javelin"]) .tour-caption { height: 116px; } }
+@media (max-width: 388px) and (hover: hover) and (pointer: fine) { .case-tour[data-tour^="carbonSeat"] .tour-caption { height: 116px; } }
+@media (max-width: 385px) and (hover: hover) and (pointer: fine) { .case-tour[data-tour^="materialTest"] .tour-caption { height: 138px; } }
+@media (max-width: 358px) and (hover: hover) and (pointer: fine) { .case-tour[data-tour^="brakeSim"] .tour-caption { height: 138px; } }
+@media (max-width: 335px) and (hover: hover) and (pointer: fine) {
+  .case-tour:is([data-tour^="javelin"], [data-tour^="carbonSeat"]) .tour-caption { height: 138px; }
+  .case-tour[data-tour^="vineRobot"] .tour-caption { height: 160px; }
+}

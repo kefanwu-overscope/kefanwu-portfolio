@@ -9,7 +9,7 @@ window.caseStudyData = {
     title: 'Mk.8 steering system.',
     label: 'Formula SAE / Design & fabrication',
     deck: "Cut steering free play from 5° to about 1°.",
-    description: "A Mk.7-to-Mk.8 redesign connecting cockpit packaging, U-joint kinematics, shaft sizing, and personally fabricated hardware.",
+    description: "Mk.7’s free play grew from 5° to 10° after approximately 40 km, and two screws in its lower shaft sheared. For Mk.8 I redesigned the column and made its shafts, bearing cages, and rack mounts.",
     engineering: {
       "goal": "The main goal: steering free play within 2°. Second goal: lower-shaft screws that do not shear. Third goal: a steering output as linear as possible.",
       "constraints": [
@@ -42,7 +42,7 @@ window.caseStudyData = {
           "Observed operation"
         ],
     ["Lower-shaft screws","Redesigned after the two Mk.7 screws sheared","M4 screws on machined flats, run without reported issues.","Built revision"],
-    ["Driver reach and mass","Mk.7-to-Mk.8 geometry and component comparison","Wheel 3.5 in closer; bearing cages 0.9 kg lighter.","Built revision"]
+    ["Driver reach and mass","Mk.7-to-Mk.8 geometry and component comparison","Wheel 3.5 in closer; bearing cages 0.9 kg lighter. The wheel also sits 15° more vertical.","Built revision"]
       ],
       "iteration": "Joint alignment and phasing matter as much as shaft strength. Next step: measure steering input and output with encoders, to check the predicted ripple."
     },
@@ -109,7 +109,7 @@ window.caseStudyData = {
         "title": "Shaft and screw strength",
         "paragraphs": [
           "I sized each shaft by hand and checked it in FEA before making it. The lower shaft was run at 100 N·m, twice the calculated 50 N·m worst case: factor of safety 2.1 on the shaft section. The stress peak is at the fixed cross holes, where the model is held.",
-          "Its two screws are now M4, seated on flats. The fatigue estimate gives them about 5 endurance events."
+          "Its two screws are now M4, seated on flats. If every corner reached that 100 N·m, the estimate gives them about 5 endurance events."
         ],
         "detailParagraphs": [
           "Peak tire friction and Ackermann geometry produced a calculated worst-case torque of 50 N·m. I sized each shaft in torsion by hand and cross-checked it in FEA before fabricating the assembly.",
@@ -124,8 +124,8 @@ window.caseStudyData = {
         "label": "Linear output",
         "title": "U-joint angles and phasing",
         "paragraphs": [
-          "Cockpit clearance came first and set the shaft path. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
-          "I set both bends to 27.5°, the smallest angle the physical constraints allowed. The linear steering output is calculated, not yet measured."
+          "Cockpit clearance came first and set the shaft path. The steering rack is mounted at a larger angle than on Mk.7, so the wheel sits 15° more vertical. A bent U-joint makes the shaft speed ripple, so the output is not linear. Two joints cancel that ripple only when their bends are equal and their yokes are in phase.",
+          "I set both bends to 27.5°, the smallest angle the physical constraints allowed. Together they turn the column 55°, against 60° on Mk.7. The linear steering output is calculated, not yet measured."
         ],
         "detailParagraphs": [
           "A bent U-joint introduces rotational speed variation. I compared shaft angles and yoke phasing, choosing matched bends around 27.5° to cancel that variation in the ideal paired-joint model.",
@@ -143,7 +143,7 @@ window.caseStudyData = {
     title: 'Vine everting robot.',
     label: 'Olin Vine Robotics Lab / Summer 2026',
     deck: "A pressurized rig for testing soft vine robots with interchangeable bodies.",
-    description: "A soft-robot pressure vessel revised after deformation and drivetrain failures, then used for a 45-run cross-section study.",
+    description: "A vine robot grows by turning itself inside out under air pressure. I built this test rig, reinforced it after the first vessel deformed at 1.2 psi, and ran 45 tests to validate our group’s model.",
     engineering: {
       "goal": "Our group builds a model that predicts how soft vines of different shapes deform under pressure and load. It needed a test rig and test data to validate it.",
       "constraints": [
@@ -273,8 +273,8 @@ window.caseStudyData = {
     "number": "06",
     "title": "Javelin VTOL drone.",
     "label": "Aerospace / Airframe & integration",
-    deck: "Translate a speed target into an integrated airframe.",
-    description: "A built tail-sitter concept whose 26-item requirements review separates packaging progress from flight performance still to be demonstrated.",
+    deck: "A four-motor aircraft designed to take off vertically and reach 300 km/h. In progress.",
+    description: "The airframe and electronics are integrated, and 23 of 26 requirements were met in the April 2026 review. Flight tests follow the control and fail-safe work.",
     engineering: {
       "goal": "Combine vertical takeoff with a low-drag forward-flight airframe, targeting 300 km/h.",
       "constraints": [
@@ -386,7 +386,7 @@ window.caseStudyData = {
         "label": "Review",
         "title": "Airframe and planned flight tests",
         "paragraphs": [
-          "The airframe is complete, with electronics integrated. The motors have been spun on a bench stand, but the aircraft has not flown.",
+          "The project is in progress. The airframe is complete, with electronics integrated, and the motors have been spun on a bench stand.",
           "300 km/h is still a design target."
         ],
         "detailParagraphs": [
@@ -405,7 +405,7 @@ window.caseStudyData = {
     title: 'LiDAR scanner.',
     label: 'Olin PIE / Motion & measurement',
     deck: "A Cartesian gantry that scans an object with a calibrated LiDAR sensor.",
-    description: "A two-week scanner build revised from servo scanning to a Cartesian gantry, then checked through calibration and a 2,206-point scan.",
+    description: "Our first scanner turned on two servos, and its angle was off by more than 10°. We replaced it with a gantry, which took 2,206 readings. After calibration, distance error is below 3% beyond 30 cm.",
     engineering: {
       "goal": "Reconstruct an object’s geometry by pairing each LiDAR distance reading with a known scanner position.",
       "constraints": [
@@ -531,7 +531,7 @@ window.caseStudyData = {
     "title": "FSAE Racecar Brake.",
     "label": "Formula SAE / Thermal & structural design",
     "deck": "Reduce rotor mass while keeping the brakes in their working temperature range.",
-    "description": "A Mk.7-to-Mk.8 rotor redesign connects an endurance thermal model to lighter geometry, strength on a normal lap, worst-case fatigue life, and brake-system integration.",
+    "description": "The current rotor, V3, has 22% less mass than Mk.7’s. In the temperature model, the front rotor spends 94.2% of the time at 350–450°C after three warm-up laps.",
     "engineering": {
       "goal": "Reduce rotor mass and rotational inertia while keeping the front rotor at 350–450°C for at least 80% of endurance after warm-up.",
       "constraints": [
@@ -559,7 +559,7 @@ window.caseStudyData = {
           "Reference comparison"
         ],
         [
-          "Strength on a normal lap",
+          "Strength over one lap",
           "FEA of braking heat and pad load on a settled lap",
           "Lowest factor of safety: 2.95 based on test-day results, 1.19 based on the worst case.",
           "Calculated"
@@ -567,7 +567,7 @@ window.caseStudyData = {
         [
           "Worst-case fatigue life",
           "Assuming perfect driving conditions and 2,450 N of downforce, counted to the first crack",
-          "15 endurance events of 22 km each. The target is more than three.",
+          "15 endurance events (22 laps of 1 km each). The target is more than three.",
           "Calculated"
         ]
       ],
@@ -653,8 +653,8 @@ window.caseStudyData = {
         "label": "Checks & next steps",
         "title": "Strength and worst-case fatigue life",
         "paragraphs": [
-          "I calculated a normal lap twice: based on test-day results, and based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, the design target at 65 mph.",
-          "The table gives both results and the worst-case fatigue life. They are calculated, not measured."
+          "I calculated one lap twice: based on test-day results, and based on the worst case, assuming perfect driving conditions and 2,450 N of downforce, the design target at 65 mph.",
+          "The lowest factor of safety is 2.95 based on test-day results and 1.19 based on the worst case. The worst-case fatigue life is 15 endurance events (22 laps of 1 km each). These figures are calculated, not measured."
         ],
         "detailParagraphs": [
           "The structural case uses 14.93 kN pad force from a 2 kN pedal load, 1,517.96 N·m torque and 450°C. The design review reports a 2.455 factor of safety and 0.52 mm maximum deformation.",
@@ -669,14 +669,14 @@ window.caseStudyData = {
           { "images": [5], "evidence": "Worst-case fatigue life", "note": "Endurance events to the first crack, log scale: blue 100 million+ to red 15. The ring marks the shortest life." }
         ],
         "cases": {
-          "caption": "Strength of V3 on a normal lap, based on test-day results and on the worst case, and its worst-case fatigue life.",
-          "head": ["Normal lap", "Based on test-day results", "Based on the worst case"],
+          "caption": "Strength of V3 over one lap, based on test-day results and on the worst case, and its worst-case fatigue life.",
+          "head": ["One lap", "Based on test-day results", "Based on the worst case"],
           "rows": [
             ["Condition", "Average braking from the test-day log", "Perfect driving conditions, 2,450 N of downforce at 65 mph, the design target"],
             ["Disc temperature", "197–279°C", "346–525°C"],
             ["Peak tension", "88 MPa at 227°C", "199 MPa at 412°C"],
             ["Lowest factor of safety", "2.95", "1.19"],
-            ["Worst-case fatigue life", "", "15 endurance events of 22 km each"]
+            ["Worst-case fatigue life", "", "15 endurance events (22 laps of 1 km each)"]
           ]
         }
       }
@@ -961,7 +961,7 @@ window.caseStudyData = {
     "title": "Carbon fiber seat.",
     "label": "Formula SAE / Composites & serviceability",
     deck: "A carbon fiber seat shell with shoulder and hip support for Mk.8.",
-    description: "Mk.7 build lessons informed a Mk.8 shell with local reinforcement, practical layup geometry, and planned access for repairs.",
+    description: "I built the Mk.8 shell from 20 main plies of 3K twill, with small patches where the driver sits. It is trimmed and ready to implement on Mk.8.",
     engineering: {
       "goal": "Add shoulder and hip support above the seat pan while preserving cockpit access and practical composite fabrication.",
       "constraints": [
@@ -988,7 +988,7 @@ window.caseStudyData = {
           "Design intent"
         ]
       ],
-      "iteration": "Mk.7 fabrication experience drove the Mk.8 support and service requirements. The completed shell establishes manufacturability and is ready to implement on Mk.8; support, driver fit, and removal are stated as design intent."
+      "iteration": "Building Mk.7 set the support and service requirements for Mk.8. The finished shell is ready to implement on Mk.8; support, driver fit, and removal are design goals, not test results."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/carbonSeat-wide-1800.webp?v=9947d45e1ef7",
@@ -1019,8 +1019,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Torso support and cockpit access",
         "paragraphs": [
-          "The Mk.8 shell adds shoulder and hip support above the seat pan while fitting around harness routing, frame tubes, and bodywork.",
-          "Mk.7 build experience made cockpit access and serviceability design requirements alongside lateral support. The geometry had to accommodate both the driver and the work of installing or repairing the shell."
+          "The Mk.8 seat needs shoulder and hip support above the seat pan. It also has to clear the harness routing, frame tubes, and bodywork.",
+          "Building Mk.7 showed me that access matters too. So the shell is designed to come out for repair and go back in within a race weekend."
         ],
         "detailParagraphs": [
           "The shell adds shoulder and hip support above the seat pan, where lateral loads act on the driver. It also has to coexist with harness routing, frame tubes, and bodywork.",
@@ -1035,8 +1035,8 @@ window.caseStudyData = {
         "label": "Tradeoffs",
         "title": "Full-shell plies and local patches",
         "paragraphs": [
-          "Full-shell carbon plies provide the main support, with small patches adding material only in selected regions. This avoids increasing thickness across the entire shell.",
-          "The stiffness-to-weight benefit comes with mold preparation, layup, and trimming work. Practical cloth access constrained which surfaces and edges could be manufactured."
+          "Twenty main plies of 3K twill make up the shell. Small patches, cut from offcuts, add material only where the driver sits.",
+          "There are 5–10 plies of these patches. Adding them only there avoids thickening the whole shell."
         ],
         "detailParagraphs": [
           "Carbon fiber offered stiffness-to-weight benefits for the upper support shell, at the cost of mold preparation, layup labor, and trimming. Practical cloth access constrained the surfaces and edges that could be manufactured.",
@@ -1051,8 +1051,8 @@ window.caseStudyData = {
         "label": "Build",
         "title": "Carbon layup and fabrication",
         "paragraphs": [
-          "The fabricated shell uses EL2 resin and 3K, 200 g/m² twill: 20 main plies plus 5–10 local reinforcing plies.",
-          "Layup, cure, demolding, and trimming produced the cockpit component shown in the photographs. The tour’s 20 layers stand for the 20 main plies; the patches between them are schematic in number, size, and place."
+          "I built a male mold from 3D-printed blocks and filled the gaps with putty. I draped the cloth over it, brushed on EL2 resin by hand, and put the layup under a vacuum bag.",
+          "After the cure I demolded the shell and trimmed it to its final outline."
         ],
         "detailParagraphs": [
           "I used Easy Composites EL2 resin and 3K, 200 g/m² twill cloth. The main layup has 20 plies, plus another 5–10 plies of small patches for local reinforcement.",
@@ -1065,10 +1065,10 @@ window.caseStudyData = {
       {
         "id": "service",
         "label": "Review",
-        "title": "Completed shell and functional evidence",
+        "title": "Finished shell, ready for Mk.8",
         "paragraphs": [
-          "The completed, trimmed shell demonstrates that the geometry and layup could be manufactured. Race-weekend removal, repair, and reassembly informed its surrounding interfaces.",
-          "The shell is cured, demolded, and trimmed. It is ready to implement on Mk.8; its cockpit requirements stand as design intent rather than test evidence."
+          "The shell is cured, demolded, and trimmed. It is ready to implement on Mk.8.",
+          "Support, driver fit, and quick removal are design goals, not test results."
         ],
         "detailParagraphs": [
           "The completed, trimmed shell establishes that the geometry and layup could be manufactured. Removal, repair, and reassembly within a race weekend informed the surrounding interfaces.",
@@ -1079,7 +1079,7 @@ window.caseStudyData = {
         "note": "The trimmed support shell after curing."
       }
     ],
-    "recordNote": "The tour illustrates how the shell was made; its layers are schematic. The build uses 20 main plies plus 5–10 plies of local reinforcement patches. The record documents fabrication and design intent, without laminate coupon-test results.",
+    "recordNote": "The tour illustrates how the shell was made. Its 20 layers stand for the 20 main plies; the patches between them are schematic in number, size, and place. The build uses 5–10 plies of local reinforcement patches. The record documents fabrication and design intent, without laminate coupon-test results.",
     "next": "seat"
   },
   seat: {
@@ -1087,7 +1087,7 @@ window.caseStudyData = {
     "title": "Mk.7 driver seat.",
     "label": "Formula SAE / Mk.7 seat design & fabrication",
     deck: "An aluminum driver seat for the team's Formula SAE car, designed and made by me.",
-    description: "A design-and-fabrication project connecting the Mk.7 seat’s folded-panel geometry to the surrounding vehicle package.",
+    description: "Mk.6 drivers reported sliding around in their seat. For Mk.7 I cut and bent a seat with folded sides from 5052-H32 aluminum. It has been in use for two years without a failure.",
     engineering: {
       "goal": "Design and make a Mk.7 driver seat that holds the driver in place, comes out easily, and fits drivers of all sizes.",
       "constraints": [
@@ -1159,7 +1159,7 @@ window.caseStudyData = {
           "My responsibility was designing and making the 5052-H32 aluminum driver seat for the Mk.7 Formula SAE car. The seat geometry includes a perforated pan and back with folded side panels.",
           "That defines a design-and-fabrication task: develop the seat form and carry it into a physical component for the cockpit. Numerical validation of the seat is separate from the scope presented here."
         ],
-        "image": 0,
+        "image": 4,
         "evidence": "Seat CAD",
         "note": "The complete seat geometry, shown without cropping its edges."
       },
@@ -1219,7 +1219,7 @@ window.caseStudyData = {
     "title": "Material measurements.",
     "label": "Olin Vine Robotics Lab / Instron testing",
     deck: "Tensile and bending tests that give the vine model measured stiffness.",
-    description: "Membrane tension and rod bending tests connect specimen preparation, fixture limits, data fitting, and uncertainty to the vine model.",
+    description: "I tested 30 fabric and film specimens and 11 bamboo rods, so our vine robot model uses measured stiffness instead of values from the literature.",
     engineering: {
       "goal": "Measure the membrane and rod stiffness used by the cross-section model instead of assuming literature values.",
       "constraints": [
@@ -1488,7 +1488,7 @@ window.caseStudyData = {
     "title": "Pool Sniper.",
     "label": "Assistive mechanism / Powertrain",
     deck: "A compact pool cue launcher with laser aiming and adjustable shot strength.",
-    description: "A compact cue launcher whose working mechanism required changes to plate fabrication, cue machining, and crowded interfaces.",
+    description: "Beginners and people with hand disabilities played noticeably better with it than with a standard cue. I made the cue and its base.",
     engineering: {
       "goal": "Reduce the need for a traditional pool stance and striking motion while keeping aim and shot strength under user control.",
       "constraints": [
@@ -1877,7 +1877,7 @@ window.caseStudyData = {
     "title": "Telecaster guitar.",
     "label": "CNC / Woodworking & electronics",
     deck: "A playable electric guitar with a body I built from raw walnut.",
-    description: "Material cost, CNC setup, drilling templates, and finish sequencing connected the body geometry to working guitar hardware.",
+    description: "I glued seventeen walnut strips into one board, routed the body from it, finished it in white, and fitted the neck and electronics.",
     engineering: {
       "goal": "Make a playable electric guitar by fabricating the body and integrating the purchased hardware and electronics.",
       "constraints": [
@@ -1904,7 +1904,7 @@ window.caseStudyData = {
           "Functional result"
         ]
       ],
-      "iteration": "Pocket and drilling checks occurred before the finish made rework more costly. Repeated preparation, drying, and coats extended finishing beyond a week, showing how process sequence shaped the final build."
+      "iteration": "I checked the pockets and holes before the finish, while rework was still cheap. Sanding, drying, and repeated coats then took more than a week."
     },
     "cover": {
       "src": "assets/editorial/neutral-20260915/telecaster-wide-1800.webp?v=878b56f5406b",
@@ -1935,8 +1935,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Walnut glue-up and stock cost",
         "paragraphs": [
-          "Smaller walnut pieces made the guitar body more economical than a single large blank. Titebond III and overnight clamping prepared the glue-up for machining.",
-          "That material route traded lower stock cost for preparation and waiting time, while keeping the objective of a playable instrument built from raw materials."
+          "Seventeen small walnut strips cost less than one large blank. I glued them with Titebond III and clamped them overnight.",
+          "That added preparation and a night of waiting before any machining."
         ],
         "detailParagraphs": [
           "The objective was a playable guitar with a body made from raw materials. Smaller walnut pieces provided a cost-effective alternative to sourcing a single large blank.",
@@ -1951,8 +1951,8 @@ window.caseStudyData = {
         "label": "Manufacturing",
         "title": "Body routing and wiring access",
         "paragraphs": [
-          "ShopBot toolpaths cut the body outline, electronics pocket, and wiring channels. Hold-down planning kept the blank controlled while preserving access for those cuts.",
-          "The inner wire holes were drilled in the strips before the glue-up, because a drill could not reach them in the finished board. The slot in the front face was cut directly on the ShopBot, and the output-jack hole in the side was drilled later, located with the template. All of it came before sanding and finishing, while the body remained accessible."
+          "I drilled the inner wire holes in the strips before the glue-up, because a drill could not reach them afterward.",
+          "Then I screwed the board down at its four corners, and a ShopBot CNC router cut the pockets, the front wire slot, and the outline."
         ],
         "detailParagraphs": [
           "ShopBot toolpaths routed the body outline, electronics pocket, and wiring channels. Hold-down planning had to preserve access for machining while controlling the blank.",
@@ -1967,8 +1967,8 @@ window.caseStudyData = {
         "label": "Verification",
         "title": "Templates for drilling and fit",
         "paragraphs": [
-          "Templates I laser-cut myself transferred planned hole locations into hand-drilling operations and checked pocket geometry after CNC machining.",
-          "Templates reduced dependence on hand measurements. Checking interfaces before the finish kept fit problems accessible during fabrication and connected assembly features to the body geometry."
+          "I laser-cut a template to check the routed pockets and to place the output-jack hole in the side.",
+          "I did both before the finish went on, while a fit problem was still easy to fix."
         ],
         "detailParagraphs": [
           "Laser-cut templates checked drilling locations and pocket geometry after CNC. They carried the planned hole positions into operations that otherwise depended on individual hand measurements.",
@@ -1983,8 +1983,8 @@ window.caseStudyData = {
         "label": "Result",
         "title": "A finished, playable guitar",
         "paragraphs": [
-          "The completed guitar is strung and playable, with Fender Deluxe Drive pickups, working controls, and an output jack. I built its walnut body from seventeen raw strips.",
-          "A brown sealer went on the bare walnut first, then primer, sanding, and repeated white coats from spray cans. Surface preparation, drying, and the coats took more than a week in a temporary paint setup. Electronics installation followed finishing, completing the sequence from walnut glue-up to a functioning instrument."
+          "The guitar is strung and playable, with a bought neck, Fender Deluxe Drive pickups, and working controls. I built its walnut body from seventeen raw strips.",
+          "The finish took more than a week. I sprayed a brown sealer on the bare walnut, primed and sanded it, then built up white coats from spray cans. The hardware and electronics went on last."
         ],
         "detailParagraphs": [
           "Sanding, drying, and repeated white coats took more than a week in a temporary paint setup. The time was driven by surface preparation and successive coats, not just the machining stage.",
@@ -2002,7 +2002,7 @@ window.caseStudyData = {
     "title": "Guitar education kit.",
     "label": "STEAM hardware / User testing",
     deck: "An electric guitar kit that students assemble, with a target price of $100.",
-    description: "A guitar kit with a $100 target price, revised through age-specific build trials and feedback on wiring, instructions, and classroom use.",
+    description: "The first kit was too easy for ages 8 and 9, so we added assembly steps. One ninth grader and two eighth graders then built the second kit in about 45 minutes.",
     engineering: {
       "goal": "Offer a hands-on guitar kit at a target price of $100 that students can assemble into a working instrument while learning engineering concepts.",
       "constraints": [
@@ -2133,7 +2133,7 @@ window.caseStudyData = {
     "title": "FTC robot.",
     "label": "Pioneer Robotics / Team 12589",
     deck: "A competition robot that collects, lifts and places cones.",
-    description: "Competition robotics connecting intake, transfer, lift, deposit, and autonomous feedback through a championship-winning team season.",
+    description: "The robot scored six cones in about 25 seconds in one autonomous run. The team earned Massachusetts Championship Tournament Winning Alliance.",
     engineering: {
       "goal": "Collect, transfer, lift, and deposit cones reliably through repeated driver-controlled and autonomous scoring cycles.",
       "constraints": [
@@ -2150,7 +2150,7 @@ window.caseStudyData = {
         [
           "Autonomous positioning",
           "Odometry and encoders with belt-driven mecanum drive",
-          "Position feedback supported motion beyond dead reckoning alone.",
+          "Odometry and encoders gave the autonomous program the robot’s position.",
           "System architecture"
         ],
         [
@@ -2191,8 +2191,8 @@ window.caseStudyData = {
         "label": "Requirements",
         "title": "Cone handoffs and subsystem scope",
         "paragraphs": [
-          "Intake, transfer, lift, and deposit had to hand cones between mechanisms repeatedly while remaining serviceable during the 2022–2023 season.",
-          "As Senior Mechanical Engineer on Pioneer Robotics FTC Team 12589, I contributed to the linkage extension, claw and arm intake, string-driven slide, rotational deposit, and mecanum drivetrain. I also instructed and onboarded new team members in mechanical design, CAD, prototyping and shop safety."
+          "The robot had to collect, transfer, lift, and place cones, again and again, and stay quick to repair.",
+          "As Senior Mechanical Engineer I worked on the linkage, the claw and arm, the lift, the deposit, and the drivetrain. I also taught new members mechanical design, CAD, prototyping, and shop safety."
         ],
         "detailParagraphs": [
           "The 2022–2023 game required intake, transfer, lift, and deposit to work repeatedly. A successful subsystem had to deliver the cone in a position the next mechanism could use, while remaining serviceable during competition.",
@@ -2207,8 +2207,8 @@ window.caseStudyData = {
         "label": "Decisions",
         "title": "Linkage reach and scoring sequence",
         "paragraphs": [
-          "Linkage extension reduced unnecessary autonomous chassis travel. The claw and arm collect and transfer the cone, a string-driven slide provides height, and rotational deposit completes placement.",
-          "Moving positioning work into these mechanisms makes handoff geometry and timing part of the complete scoring sequence, alongside drivetrain motion."
+          "A linkage reaches out for the cones, so the chassis has to move less.",
+          "The claw and arm hand each cone to a ring on the string-driven lift. The ring then turns the cone upright over the pole."
         ],
         "detailParagraphs": [
           "Linkage extension reduced unnecessary autonomous chassis movement. The claw and arm handled collection and transfer, and a string-driven slide supplied the vertical reach for scoring.",
@@ -2223,8 +2223,8 @@ window.caseStudyData = {
         "label": "Integration",
         "title": "Mecanum drive and position feedback",
         "paragraphs": [
-          "Belt-driven mecanum wheels provide field maneuverability, while odometry and encoders add autonomous position feedback beyond dead reckoning.",
-          "Driver practice and repeated competition cycles shaped the assembly alongside access for quick repairs. Integration had to support robot movement and maintenance of the mechanisms used throughout the scoring sequence."
+          "Each motor drives a mecanum wheel through a toothed belt, so the robot can move sideways as well as forward.",
+          "Odometry and encoders tell the autonomous program where the robot is."
         ],
         "detailParagraphs": [
           "Belt-driven mecanum wheels provided field maneuverability, while odometry and encoders supplied autonomous position feedback beyond dead reckoning alone.",
@@ -2239,8 +2239,8 @@ window.caseStudyData = {
         "label": "Season",
         "title": "Team season results",
         "paragraphs": [
-          "The team earned Massachusetts Championship Tournament Winning Alliance, plus Motivate and Gracious Professionalism awards. The scoreboard records a 269-point alliance score shared by two teams in Qualification 5 at the Massachusetts State Championship. Like the awards, it reflects the combined robot, controls, drivers and team effort rather than any single mechanism.",
-          "The season developed mechanism iteration and integration skills later used in Formula SAE. The team scored six cones in about 25 seconds in one autonomous run. That count comes from the recording, not the championship result. Reliability was not measured."
+          "The robot scored six cones in about 25 seconds in one autonomous run, counted from the recording. Reliability was not measured.",
+          "The team earned Massachusetts Championship Tournament Winning Alliance, plus the Motivate and Gracious Professionalism awards. The 269-point score, from Qualification 5 at the state championship, belongs to an alliance of two teams."
         ],
         "detailParagraphs": [
           "The team earned Massachusetts Championship Tournament Winning Alliance, along with Motivate and Gracious Professionalism awards. Those are the documented season outcomes of the combined robot, controls, drivers, and team effort.",

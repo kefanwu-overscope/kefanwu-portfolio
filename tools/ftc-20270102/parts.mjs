@@ -16,7 +16,7 @@ export function robot(add){
     const out=[0,side,0];
     rail('track',[32,side*171.5,148],464,27,13,0,X);
     rail('rail1',[32,side*158,148],464,27,12,0,X);
-    box('rail2','steel',[42,side*148.5,148],464,5,25);
+    box('rail2','slide',[42,side*148.5,148],464,5,25);
     for(const x of [120,205])cyl('track','dark',[x,side*178.1,148],2,.4,Y,10);
     rounded('track','white',[255,side*171.5,164.6],52,17,6,2);box('track','white',[262,side*171.5,133],38,15,3);
     rounded('rail1','white',[252,side*158,164.6],44,11,6,2);box('rail1','white',[260,side*158,133],34,11,3);
@@ -27,7 +27,7 @@ export function robot(add){
     strip('rail2',[296.4,side*146,128],Z,Y,106,14);
     cyl('rail2','steel',[baseX+toe,side*127,footZ],4,42,Y,12);
     box('rail2','alloy',[290,side*146,footZ],16,10,14);
-    box('rail2','alloy',[283,side*148.5,148],24,5,24);
+    box('rail2','alloy',[283,side*148.5,148],24,5.8,24);
     channel('rail2',side>0?[262,66,158]:[262,-82,158],Y,X,side>0?48:18,{leg:40,bare:side>0?'':'lr'});
     // The folding pair: square black tube, rubber on the upper face, hinge bolts, red tape at the ends.
     for(const [g,y] of [['kneeA',134.5],['kneeB',117]]){
@@ -72,7 +72,7 @@ export function robot(add){
   const w=[-hand,0,-up-6];
   const cube=(g,c,l)=>{for(const s of [-1,1]){face(g,[c[0],s*(l/2-1.2),c[2]],X,s>0?back(Z):Z,l,l);face(g,[c[0]+s*(l/2-1.2),0,c[2]],s>0?Y:back(Y),Z,l-5,l);}};
   cube('claw',w,42);cube('claw',[w[0]+45,0,w[2]],42);
-  face('claw',[w[0]+22,0,w[2]+20],X,Y,86,42);
+  face('claw',[w[0]+22,0,w[2]+20.2],X,Y,85,41);
   cyl('claw','steel',[-hand,0,-up],4,50,Y,6);
   box('claw','servo',[w[0]+26,0,-80],56,21,32);box('claw','label',[w[0]+26,0,-96.3],50,18,.6);box('claw','black',[w[0]+26,0,-94],57,22,2);
   for(const s of [-1,1])for(const x of [w[0]+6,w[0]+50])bolt('claw',[x,s*21,w[2]+(x>-90?9:-9)],[0,s,0],2.6);
@@ -103,7 +103,7 @@ export function robot(add){
   for(const z of [70,110,380])bolt('mast',[-91.5,34.8,z],back(Y),3);
   box('mast','black',lean(122,82.2,526),20,2.4,24,mast);
   const pulley=(g,x,y,s)=>{cyl(g,'dark',lean(x,y,s),8,5,Y,24);cyl(g,'steel',lean(x,y,s),3,9,Y,12);for(const d of [-3,3])cyl(g,'dark',lean(x,y+d,s),9.6,1,Y,24);};
-  pulley('mast',133,86,528);pulley('slide1',155,88,502);box('slide1','black',lean(152,83,496),16,2.4,26,mast);
+  pulley('mast',133,86,528);pulley('slide1',155,88,502);box('slide1','black',lean(152,83.4,496),16,2.2,26,mast);
   for(let i=0;i<3;i++)cyl('rope'+i,'wire',[0,0,200],1,400,Z,8);
   wire('mast','wire',[[winch[0]-15,90,winch[2]+6],[-100,88,300],lean(141.6,86,500),lean(141.6,86,528)],1,20,6);
   // Winch: a printed two-step spool on the left, its gearmotor outside it.
@@ -142,14 +142,14 @@ export function robot(add){
   cyl('bucket','steel',[0,59,0],6,4,Y,16);
   strip('bucket',[dir[0]*len*.5,52.6,dir[2]*len*.5],dir,side,len+26,13);
   for(const k of [-7,9])bolt('bucket',[dir[0]*k,51.4,dir[2]*k],back(Y),2.6);
-  ringPlate('bucket','white',[ring[0],0,ring[2]],53,48.4,28,.88,tau-.88);
+  ringPlate('bucket','white',[ring[0],0,ring[2]],53,48.4,28,1.04,tau-1.04);
   box('bucket','white',[ring[0],49.6,ring[2]],30,3,27);
   for(const k of [-7,7])bolt('bucket',[ring[0]+dir[0]*k,47.6,ring[2]+dir[2]*k],back(Y),2.4);
 
   // Black battery tray, the control hub in its cover, connectors and status lights.
   const tray=[-143.5,-8.5];
-  for(const s of [-1,1]){box('electronics','black',[tray[0]+s*27.5,tray[1],148],3,115,166);box('electronics','black',[tray[0],tray[1]+s*56,148],52,3,166);}
-  box('electronics','black',[tray[0],tray[1],67],56,113,4);rounded('electronics','dark',[tray[0],tray[1]-10,196],40,78,52,6);
+  for(const s of [-1,1]){box('electronics','black',[tray[0]+s*27.5,tray[1],148],3,115.8,166);box('electronics','black',[tray[0],tray[1]+s*56.4,148],52,3,166);}
+  box('electronics','black',[tray[0],tray[1],67],56,113.8,4);rounded('electronics','dark',[tray[0],tray[1]-10,196],40,78,52,6);
   rounded('electronics','black',[56,-70,128],150,92,46,7);
   rounded('electronics','black',[66,-70,176],126,88,50,9);
   rounded('electronics','dark',[66,-70,202],112,74,3,6);

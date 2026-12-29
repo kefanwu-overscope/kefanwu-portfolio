@@ -66,9 +66,9 @@ test('The grinder stands whole on its floor, tray and all, before the view goes 
   for (let t = 2.7; t <= 4; t += 0.1) for (const id of ['table', 'cross']) assert.equal(seen(start + t, `grinder-handwheel-${id}`), seen(start + t, 'grinder-saddle'), `${id} at ${t.toFixed(1)}`);
   // Nothing of it is white with its distance while it is seen whole: its far corners are nearer than where the white begins.
   const shown = grinderShown(false)({ channels: { grinder: 1, near: 0 } }); assert(shown.fade[0] > 1700); assert.equal(shown.tray, 1); assert.equal(STROKES, 8);
-  // Its cream is a paint and not the page's white, its tray a deep blue; its folded cover takes no light like metal.
+  // Its paints are neutral greys and not the page's white (realism-20270118: no blue, no violet); its folded cover takes no light like metal.
   const level = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)), cream = level(MACHINE_SLOTS['Machine paint, cream'].color), blue = level(MACHINE_SLOTS['Machine paint, blue'].color);
-  assert(Math.max(...cream) < 215 && cream[0] - cream[2] > 25); assert(blue[2] > 2 * blue[0] && blue[2] > 2 * blue[1]); assert(MACHINE_SLOTS['Machine cover, black cloth'].roughness > 0.85);
+  for (const paint of [cream, blue]) assert(Math.max(...paint) < 215 && Math.max(...paint) - Math.min(...paint) < 10); assert(MACHINE_SLOTS['Machine cover, black cloth'].roughness > 0.85);
   // The kit has each of them, and the two folded covers are folded: far more points than a flat slab's.
   const raw = gunzipSync(readFileSync(new URL(`../../assets/model-tour/brake-front-20261223/${FILE}`, import.meta.url))), json = JSON.parse(raw.toString('latin1', 20, 20 + raw.readUInt32LE(12))), names = json.nodes.map(({ name }) => name);
   for (const name of all.filter((id) => id !== 'grinder-floor')) assert(names.includes(name), name);

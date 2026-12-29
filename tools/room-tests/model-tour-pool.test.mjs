@@ -12,7 +12,7 @@ import { WORDS } from '../../project-model-tour-pool-live-20261229.js';
 import { mechanism, RIG, SCENE } from '../../project-model-tour-pool-rig-20261229.js';
 import { TOUR } from '../../project-model-tour-pool-20261229.js';
 
-const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/pool-20261230/';
+const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/pool-20270118/';
 const file = readdirSync(new URL(PACKAGE, root)).find((f) => f.startsWith('manifest.')), manifest = JSON.parse(read(PACKAGE + file)), state = RIG.prepare(manifest), timeline = buildTimeline(TOUR);
 const channelsAt = (t) => Object.fromEntries(RIG.channels.map((name) => [name, channelAt(timeline, t, name)])), poseAt = (t) => RIG.pose(state, { channels: channelsAt(t), t });
 const placed = (pose, node) => RIG.transform(state, pose, { name: node.name, group: node.group, position: node.transform.position, quaternion: node.transform.quaternion });
@@ -79,8 +79,8 @@ test('The first picture is the cover and the last one too, and everything is fou
   for (const t of [0, timeline.duration]) { const pose = poseAt(t); for (const node of manifest.nodes) { const at = placed(pose, node); assert.equal(at.visible !== false, node.visible !== false, `${t}: ${node.name}`); if (node.visible !== false) node.transform.position.forEach((v, k) => assert.ok(Math.abs(at.position[k] - v) < 1e-6, node.name)); } }
   assert.deepEqual(tourConflicts(timeline), []);
   assert.match(read('project-case-3d.js'), new RegExp(`pool: '${PACKAGE}${file.replaceAll('.', '\\.')}'`));
-  const arrival = JSON.parse(read('assets/detail-drawing-home-20261229/provenance.json')).projects.pool, row = /pool: \['(\w+)', (\d), 'home-20261229'\]/.exec(read('project-motion-arrival.js')); assert.ok(arrival.dir.includes(row[1])); assert.equal(+row[2], arrival.steps);
-  assert.match(arrival.model, /pool-20261229\/manifest\.1219c67db0452c4b\.json/); // (the line picture was drawn from the package before this one; what it shows is the same, node by node: tools/pool-20261229/README.md)
+  const row = /pool: \['(\w+)', (\d), 'home-(\d+)'\]/.exec(read('project-motion-arrival.js')), arrival = JSON.parse(read(`assets/detail-drawing-home-${row[3]}/provenance${row[3] === '20261229' ? '' : '-pool'}.json`)).projects.pool; assert.ok(arrival.dir.includes(row[1])); assert.equal(+row[2], arrival.steps);
+  assert.match(arrival.model, row[3] === '20261229' ? /pool-20261229\/manifest\.1219c67db0452c4b\.json/ : /pool-20270118\/manifest\.\w{16}\.json/); // (the first line picture was drawn from the package before this one; what it shows is the same, node by node: tools/pool-20261229/README.md)
 });
 
 test('an early seek finishes a partially prepared milling path exactly', async () => {

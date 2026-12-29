@@ -96,7 +96,7 @@ export function pressing(windows) {
 // The colour of a temperature: cool steel blue, pale where the disc comes near its working range, rose in it, crimson and plum above. A scale laid on the metal, not the colour hot iron has.
 export const HEAT = Object.freeze({ range: [AMBIENT, 800], ramp: ['#5f8fbf', '#7fa6cb', '#a3c0d6', '#cbd6d9', '#e6d7d2', '#e6b1a9', '#da7b7a', '#c54c60', '#a9325a', '#8c2656', '#702155', '#581e52', '#47204f'] });
 // How light each of the disc's finishes stands under the page's light (0 to 1): its colour keeps that light and shade.
-const METAL = Object.freeze({ 'Ground cast iron, outboard face': 0.74, 'Ground cast iron, inboard face': 0.74, 'Waterjet-cut edge': 0.5, 'Cut hole wall': 0.5 });
+const METAL = Object.freeze({ 'Ground cast iron, outboard face': 0.55, 'Ground cast iron, inboard face': 0.55, 'Waterjet-cut edge': 0.52, 'Cut hole wall': 0.48 });
 // The toolkit lays a colour on a part as on paper; here it is laid on the metal: darker where the metal is, up to white where it shines.
 export const FLAT = /gl_FragColor\.rgb = mix\(gl_FragColor\.rgb, uTourTint \*[^\n]*?, uTourTintMix\);/;
 const ON_METAL = `float heatLight = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722)) / uHeatMetal;

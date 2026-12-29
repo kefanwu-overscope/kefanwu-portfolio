@@ -85,8 +85,8 @@ test('Every picture is a render or a drawn chart, is on disk at the size the pag
   }
   for (const [name, svg] of Object.entries(CHARTS)) assert.equal(text(`assets/${name.startsWith('model-') ? 'jacket-20270116' : 'jacket-20261224'}/${name}`).replaceAll('\r\n', '\n'), svg, `${name} is what charts.mjs draws`);
   execFileSync(process.execPath, [fileURLToPath(new URL('tools/jacket-page-20261224/provenance.mjs', root)), '--check']);
-  const listed = [...JSON.parse(text('assets/jacket-20261224/provenance.json')).pictures.filter(({ name }) => name !== 'model-before-after-tuning.svg'), ...JSON.parse(text('assets/jacket-20270116/provenance.json')).pictures]; // (the chart the new one took the place of is still published)
-  assert.deepEqual(listed.map((p) => p.name).sort(), project.gallery.map((g) => g.src).filter((s) => /^assets\/jacket-(20261224|20270116)\//.test(s)).map((s) => s.split('/').at(-1)).sort());
+  const listed = [...JSON.parse(text('assets/jacket-20261224/provenance.json')).pictures.filter(({ name }) => !['model-before-after-tuning.svg', 'thermometer-at-the-outlet.webp'].includes(name)), ...['jacket-20270116', 'jacket-20270118'].flatMap((f) => JSON.parse(text(`assets/${f}/provenance.json`)).pictures)]; // (the two pictures that the new ones took the place of are still published)
+  assert.deepEqual(listed.map((p) => p.name).sort(), project.gallery.map((g) => g.src).filter((s) => /^assets\/jacket-(20261224|20270116|20270118)\//.test(s)).map((s) => s.split('/').at(-1)).sort());
   assert.ok(existsSync(new URL('tools/jacket-page-20261224/README.md', root)));
 });
 
@@ -97,7 +97,7 @@ test('The page stands at place 04 in every list, with one name', () => {
   const card = /<article class="project-card" id="project-jacket"[\s\S]*?<\/article>/.exec(home)[0];
   assert.ok(card.includes(`<h3><a class="card-open" href="case-study.html?project=jacket">${project.title}</a></h3>`));
   // The card shows the whole product (jacket-card-20270115), the cover the page opens on; ?story=classic and the record keep the module's.
-  assert.match(card, /alt="A translucent white jacket worn under a black backpack, [^"]+"/);
+  assert.match(card, /alt="A translucent white jacket worn under a (dark green and )?black backpack, [^"]+"/);
   for (const file of ['case-study.html', 'project-3d.html']) {
     const html = text(file), links = [...html.matchAll(new RegExp(`<a href="${file}\\?project=(\\w+)">([^<]+) →</a>`, 'g'))]; assert.deepEqual(links.map((m) => m[1]), pages, `${file}: links without JavaScript`); assert.equal(links[3][2], project.title);
     const start = /\^\(([\w|]+)\)\$/.exec(html); if (start) assert.deepEqual(start[1].split('|'), pages, `${file}: covers that start early`);
@@ -108,7 +108,7 @@ test('The page stands at place 04 in every list, with one name', () => {
   const studio = text('experience.js'), list = (name) => Function(`return ${new RegExp(`const ${name} = (\\[[^\\]]*\\]);`).exec(studio)[1]}`)();
   assert.deepEqual(list('CASE_ORDER'), order); assert.deepEqual(list('UNNUMBERED'), ['formlabs', 'ansysCfd']); assert.deepEqual([...list('PROJECT_ORDER')].sort(), pages.filter((k) => k !== 'jacket').sort());
   assert.match(text('experience.html'), />16 exhibits\. Built to explore\.</); assert.match(text('experience.html'), />View all 15 projects</);
-  for (const w of [480, 960, 1200, 1800]) { const file = `assets/editorial/home-models-20270113/jacket-wide-${w}.webp`, hash = createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex').slice(0, 12); assert.ok(card.includes(`${file}?v=${hash} ${w}w`), file); }
+  for (const w of [480, 960, 1200, 1800]) { const file = `assets/editorial/${/home-models-\d{8}/.exec(card)[0]}/jacket-wide-${w}.webp`, hash = createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex').slice(0, 12); assert.ok(card.includes(`${file}?v=${hash} ${w}w`), file); }
 });
 
 test('The card and the page draw this project in with lines and frames of its own, at paths that may be cached for good', () => {

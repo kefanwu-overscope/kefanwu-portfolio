@@ -1,0 +1,25 @@
+{
+ "status": "owner approval 2026-12-28 of the site audit plan (releases/realism-20261228/BRIEF.md); this picture is point 5 of its Step 3, our own follow-up list, not a request in the owner's words: the page's picture of the thermometer shows the same yellow and black one as the tour; its words do not change.",
+ "edits": [
+  {
+   "path": [
+    "projectData",
+    "jacket",
+    "gallery",
+    6,
+    "src"
+   ],
+   "from": "assets/jacket-20261224/thermometer-at-the-outlet.webp",
+   "value": "assets/jacket-20270118/thermometer-at-the-outlet.webp"
+  }
+ ],
+ "media": {
+  "from": "assets/jacket-20261224/thermometer-at-the-outlet.webp",
+  "value": "assets/jacket-20270118/thermometer-at-the-outlet.webp",
+  "size": {
+   "kind": "cad",
+   "width": 1600,
+   "height": 1126
+  }
+ }
+}

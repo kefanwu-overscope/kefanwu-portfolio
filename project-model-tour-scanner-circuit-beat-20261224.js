@@ -48,7 +48,7 @@ export const CIRCUIT_BEAT = Object.freeze({
   leader: null, duration: TIMES.end, travel: [0, 0.001], caption: [1.7, 13.5], hold: 10.7,
   camera: { ...view(0, 62), ...PLANE, lens: 14, phoneSpan: PLANE.span,
     path: [
-      { t: 0.001, ...view(-18, 17), aim: cad([80, 95, 150]), span: mm(290, 182), margin: 1.08, lens: 14, phoneSpan: mm(262, 230), phoneShift: mm(24, 0) }, // (Homing's last view)
+      { t: 0.001, ...view(-18, 17), aim: cad([128, 150, 150]), span: mm(420, 372), margin: 1.03, lens: 14, phoneSpan: mm(300, 400), phoneShift: mm(-30, 0) }, // (Homing's last view)
       { t: TALL ? 0.85 : 0.95, ...view(-9, 42), aim: at(TALL ? -28 : 4, TALL ? -52 : -88, TALL ? 84 : 100), span: TALL ? mm(470, 517) : mm(600, 396), margin: 1.04, lens: 14, phoneSpan: mm(470, 517) }, // (wide enough for what is in the air)
       { t: TALL ? 2.1 : 1.75, ...view(-1.2, 61), ...PLANE, margin: 1.04, lens: 14, phoneSpan: PLANE.span }, { t: 13.2, ...view(1.2, 63), ...PLANE, margin: 1.04, lens: 14, phoneSpan: PLANE.span },
       { t: 14.05, ...view(-58, 52), aim: cad([230, 92, 140]), span: TALL ? mm(440, 540) : mm(680, 450), margin: 1.04, lens: 14, phoneSpan: mm(440, 540) },

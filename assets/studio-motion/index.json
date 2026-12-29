@@ -3,8 +3,8 @@
   "release": "brake-dr-20261005",
   "projects": {
     "steering": {
-      "manifest": "steering-assembly-20261223/manifest.c362f11984811a5b.json",
-      "sha256": "c362f11984811a5b7d19aa815d2183df68d1989758658ccf95e7b76efa02123d"
+      "manifest": "steering-realism-20270118/manifest.f74fe26697f0b007.json",
+      "sha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297"
     },
     "vineRobot": {
       "manifest": "vineRobot/manifest.b9a288a0d3a38c69.json",
@@ -19,8 +19,8 @@
       "sha256": "2e67cf2ce1a9782d5670c816f3c371f4cbcef1ca36ed785d06ae73f574460684"
     },
     "brakeSim": {
-      "manifest": "brake-front-20270107/manifest.1078f1f7d99ae099.json",
-      "sha256": "1078f1f7d99ae0996670b1275f886cca2c0aba1f7807d7eea809b750fc50cb40"
+      "manifest": "brake-front-20270118/manifest.5da6a552da115e78.json",
+      "sha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4"
     },
     "jacket": {
       "manifest": "jacket-20261223/manifest.664ed1690b242e1b.json",
@@ -39,8 +39,8 @@
       "sha256": "23366eabc26a43567dbab95f1f4c3bc0ce1b86049b7708ebcbb6c1d3693ceb6a"
     },
     "materialTest": {
-      "manifest": "material-test-20261227/manifest.ef00e12ac5ffb1d0.json",
-      "sha256": "ef00e12ac5ffb1d0165b0d4476fc80db7c897d32b351d218c436d9456b72343d"
+      "manifest": "material-test-20270118/manifest.e15b825e71b24c2e.json",
+      "sha256": "e15b825e71b24c2ed9fdc1bece6217adc00589b3be376e5aeeb9ea81e490d04d"
     },
     "ansysCfd": {
       "manifest": "ansysCfd/manifest.cf5210b57d16cd5a.json",

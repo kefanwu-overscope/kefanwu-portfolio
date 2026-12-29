@@ -8,7 +8,7 @@ import { partsAt } from '../home-models-20261224/projects/education/card.mjs';
 import { UNIT } from '../../telecaster-frame-20261229.js';
 import { TOUR } from '../../project-model-tour-education-20270103.js';
 import {RIG,rest} from '../../education-rig-20270103.js';
-const root = new URL('../../', import.meta.url), folder = 'assets/studio-motion/education-20270103/', file = /education-20270103\/(manifest\.\w+\.json)/.exec(readFileSync(new URL('project-case-3d.js',root),'utf8'))[1];
+const root = new URL('../../', import.meta.url), folder = 'assets/studio-motion/education-20270118/', file = /education-20270118\/(manifest\.\w+\.json)/.exec(readFileSync(new URL('project-case-3d.js',root),'utf8'))[1];
 const { manifest, parts } = readPackage(fileURLToPath(new URL(folder + file, root))), at = process.argv.indexOf('--fps'), fps = at > 0 ? Number(process.argv[at + 1]) : 15, state = RIG.prepare(manifest), nodes = new Map(manifest.nodes.map((n) => [n.name, n]));
 // The reader gives the brake's millimetres about the brake's middle: back to this package's own (every part here is stored in its place in the finished guitar).
 for (const part of parts) { const { position, quaternion } = nodes.get(part.name).transform; if ([...position, ...quaternion.slice(0, 3)].some((v) => Math.abs(v) > 1e-9)) throw new Error(`${part.name}: stored out of its place`); part.position = part.position.map((v, i) => (v * UNITS_PER_MM + CENTRE[i % 3]) / UNIT); }

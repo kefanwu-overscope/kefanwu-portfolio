@@ -1,7 +1,7 @@
 {
   "package": {
     "branch": "tour",
-    "manifest": "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json"
+    "manifest": "assets/studio-motion/pool-20270118/manifest.5b1802d361f8ca66.json"
   },
   "arrival": {
     "why": "From the housing up: plates and floor, then rack, wheels, chain and motor, then cue with its tubing and hooks, then trigger, last the cover, laser and battery.",
@@ -44,7 +44,7 @@
     "alpha_levels": 16
   },
   "exhibit": {
-    "ratio": 0.13,
+    "ratio": 0.12,
     "maxError": 0.05,
     "leaveOut": [
       "name:clear_glint",

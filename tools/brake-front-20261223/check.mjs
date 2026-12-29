@@ -164,7 +164,7 @@ export function check({ folder, fine = 60, open = 48, turn = 180, passes = 12 } 
   const failures = [], ok = (value, message) => { if (!value) failures.push(message); }, report = {};
   const where = (kind, name) => (folder ? path.join(folder, fs.readdirSync(folder).find((f) => f.startsWith(kind))) : path.join(ROOT, name));
   // 1. files
-  const files = { package: where('manifest', `assets/studio-motion/${PACKAGE}`), versions: where('rotor-versions', `assets/model-tour/brake-front-20270107/${VERSIONS_FILE}`), grinder: where('surface-grinder', `assets/model-tour/brake-front-20270107/${GRINDER_FILE}`) };
+  const files = { package: where('manifest', `assets/studio-motion/${PACKAGE}`), versions: where('rotor-versions', `assets/model-tour/brake-front-20270118/${VERSIONS_FILE}`), grinder: where('surface-grinder', `assets/model-tour/brake-front-20270118/${GRINDER_FILE}`) };
   for (const [kind, file] of Object.entries(files)) ok(path.basename(file).includes(sha(fs.readFileSync(file)).slice(0, 16)), `${kind}: its name is not its hash`);
   const brake = readPackage(files.package), versions = readKit(files.versions), machine = readKit(files.grinder), { manifest, parts } = brake;
   report.package = { file: path.basename(files.package), nodes: parts.length, groups: [...new Set(parts.map((p) => p.group))], triangles: parts.reduce((s, p) => s + p.index.length / 3, 0), bytes: Object.values(manifest.buffers).reduce((s, b) => s + b.compressedBytes, 0) };

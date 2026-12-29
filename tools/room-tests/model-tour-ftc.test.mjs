@@ -4,10 +4,11 @@ import {readFileSync} from 'node:fs';
 import {buildTimeline, channelAt, tourConflicts} from '../../project-model-tour-20261221.js';
 import {gearProfile} from '../ftc-20270102/grip.mjs';
 import {pattern} from '../ftc-20270102/channel.mjs';
+import {bodies,coplanar} from '../ftc-20270102/coplanar.mjs';
 import {TOUR} from '../../project-model-tour-ftc-20270102.js';
 import {U,RIG,cycle,held,joints,ropeSpec,releases,sequence,poleX,upper,reach,seat,knee,footX,footZ} from '../../project-model-tour-ftc-rig-20270102.js';
 const read=f=>readFileSync(new URL('../../'+f,import.meta.url),'utf8');
-const file=/ftc: '(assets\/studio-motion\/ftc-20270103\/manifest\.\w+.json)'/.exec(read('project-case-3d.js'))[1];
+const file=/ftc: '(assets\/studio-motion\/ftc-20270118\/manifest\.\w+.json)'/.exec(read('project-case-3d.js'))[1];
 const manifest=JSON.parse(read(file)), state=RIG.prepare(manifest), timeline=buildTimeline(TOUR);
 const poseAt=t=>RIG.pose(state,{channels:Object.fromEntries(RIG.channels.map(n=>[n,channelAt(timeline,t,n)]))});
 test('FTC: the sequence clock counts the releases in the authorized recording',()=>{
@@ -84,5 +85,24 @@ test('FTC: webs and returns have a repeating bore pattern and real interior wall
   }
   for(const name of ['frame_edge','mast_edge','arm_edge','claw_edge','wheelFL_roller','guard_black','loom_tape','loom_wire','slide2_fork']){
     assert.ok(manifest.nodes.some(n=>n.name===name&&n.geometry.index.count>0),name);
+  }
+});
+test('FTC: the camera stays on the front side; no step leaves from behind and swings over the top',()=>{
+  const ends=TOUR.beats.map(({camera})=>[camera.path?.[0]||camera,camera.path?.at(-1)||camera].map(k=>k.dir));
+  const turn=(a,b)=>Math.acos(a.reduce((s,n,i)=>s+n*b[i],0)/Math.hypot(...a)/Math.hypot(...b))*180/Math.PI;
+  for(let i=1;i<ends.length;i++)assert.ok(turn(ends[i-1][1],ends[i][0])<80,TOUR.beats[i].id);
+  for(const {id,camera} of TOUR.beats)for(const {dir} of camera.path||[camera])if(dir)assert.ok(dir[0]>-.8&&dir[1]<.75,id);
+});
+test('FTC: no two faces of different finish share a plane, which would flicker',()=>{
+  assert.deepEqual(coplanar(bodies(),{phases:[0,.213,.531,.75]}).hits.map(h=>`${h.a.group}_${h.a.slot} ${h.b.group}_${h.b.slot}`),[]);
+});
+test('FTC: every part has a place at every moment, and the links are never asked for more than their length',()=>{
+  for(let level=0;level<=4;level++)for(let k=0;k<=1000;k++){
+    const j=joints(cycle(k/1000,level*31));
+    assert.ok(2*(j.midX-footX)<2*knee-5,`stack of ${level}, phase ${k/1000}`);
+  }
+  for(let t=0;t<timeline.duration;t+=1/60){
+    const pose=poseAt(t);
+    for(const node of manifest.nodes){const {position,quaternion}=RIG.transform(state,pose,node);assert.ok([...position,...quaternion].every(Number.isFinite),`${node.name} at ${t}`)}
   }
 });

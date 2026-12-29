@@ -117,7 +117,7 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
       await page.click(".tour-toggle"); await sleep(400);
       const again = await tourState(page);
       assert.ok(again.playing && again.t < 1, "replay from the start");
-      assert.equal(requests.filter(({ url }) => /studio-motion\/seat-mk7-20261224\/manifest/.test(url)).length, 1, "its own model, once");
+      assert.equal(requests.filter(({ url }) => /studio-motion\/seat-mk7-20270118\/manifest/.test(url)).length, 1, "its own model, once");
       assert.equal(requests.filter(({ url }) => /studio-motion\/seat\//.test(url)).length, 0, "never the earlier model");
       assert.equal(requests.filter(({ url }) => MACHINES.test(url)).length, 2, "each machine once");
       assert.deepEqual(errors, []);
@@ -234,7 +234,9 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
           // those this machine's still gives edges seen through the fading pads one of two values, 1,000 to 1,700 of them, all but 5 by 1 or 2 levels
           // and those by 7, the same way reached twice as much as from the other side; 2026-12-24, ten times: up to 10 levels from the same side too)
           assert.ok(drawn[0]?.length > 0, "the draws were recorded");
-          const noise = options === PHONE && time === beats.result + 2.4 && isDeepStrictEqual(...drawn) && diff.max <= 16 && diff.changed <= diff.pixels * 0.0015;
+          // (on a desktop too since the pads are modelled cushions: 570 to 890 pixels by 1 or 2 levels, three times from each side, as much from the same side as
+          // from the other, and as much with ?stage=off; 2026-12-28)
+          const noise = time === beats.result + 2.4 && isDeepStrictEqual(...drawn) && diff.max <= 16 && diff.changed <= diff.pixels * 0.0015;
           // (the coloured sheet: reached again from the same side it also differs in 70 to 450 edge pixels, once in fourteen times by 23 levels, with the same draws)
           const edges = [beats.analysis + 5.6, beats.cornering + 6.2].includes(time) && isDeepStrictEqual(...drawn) && diff.max <= 32 && diff.changed <= diff.pixels * 0.0005;
           assert.ok(shots[0].equals(shots[1]) || same(diff, 4) || noise || edges, `${options.viewport.width} at ${time.toFixed(2)}: ${JSON.stringify(diff)}`);
@@ -305,7 +307,7 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
         const s = await page.evaluate(() => ({ mode: document.querySelector(".case-animation-host").dataset.tourMode, instructions: document.querySelector("#tour-instructions").textContent, steps: Number(document.querySelector(".case-tour").dataset.tourSteps),
           shown: [...document.querySelectorAll(".tour-beats li")].filter((li) => li.getBoundingClientRect().height > 0).length, cover: document.querySelector(".tour-stage .card-media > img").currentSrc }));
         assert.equal(s.mode, "static"); assert.match(s.instructions, /^The steps of the driver seat model, in two chapters, Design \(six steps\) and Fabrication \(four steps\), are listed below\.$/); assert.equal(s.shown, s.steps);
-        assert.match(s.cover, /seat-mk7-20261224\/seat-wide-/);
+        assert.match(s.cover, /home-models-20270118\/seat-wide-/);
         assert.equal(requests.filter(({ url }) => /studio-motion\/seat/.test(url)).length, 0, "no model requests");
         assert.deepEqual(errors, []);
       } finally { await bare.close(); } // (left open after a failure it would keep the run from ending)
@@ -316,7 +318,7 @@ test("Driver seat model tour", { skip: chromium ? false : "Playwright is not ava
       await sleep(6000);
       assert.equal(await page.evaluate(() => Boolean(window.__caseTour)), false);
       assert.ok(requests.some(({ url }) => /studio-motion\/seat\/manifest/.test(url)), "its own model");
-      assert.equal(requests.filter(({ url }) => /seat-mk7-20261224\/|project-model-tour-(seat|render|toolkit|plasma|sheet)|studio-finishes-seat/.test(url)).length, 0, "nothing of the tour");
+      assert.equal(requests.filter(({ url }) => /seat-mk7-(20261224|20270118)\/|project-model-tour-(seat|render|toolkit|plasma|sheet)|studio-finishes-seat/.test(url)).length, 0, "nothing of the tour");
       assert.deepEqual(errors, []);
       await ctx.close();
     });

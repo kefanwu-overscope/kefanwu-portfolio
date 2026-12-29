@@ -219,3 +219,10 @@ levels, 25 at most: slivers of shadow inside the holes, which only the package's
   iron does not glow.
 - The cover, the detail and card frames, the line drawing and the 3D studio's exhibit are pictures and meshes of the published disc,
   5.08 mm thick and alone. They are to be made again with the package, or the page shows two different brakes.
+
+## 2027-01-18: the ground face and the cut edge (folder `brake-front-20270118`)
+
+Finish only: the geometry, the motion and both kits are the same bytes as in `brake-front-20270107`. The faces are a darker neutral grey with a
+surface grinder's fine crossing lines, the cut edge and the hole walls are matt with streaks through the plate, as the owner's photographs of the cast
+iron disc show them (`studio-finish-ground-20270118.js`, finishes `ground` and `streaks`). The lines' pitch and direction and the streaks are drawn by
+eye: schematic, not measured. The photographs are taken in warm light; the page's iron stays neutral grey.

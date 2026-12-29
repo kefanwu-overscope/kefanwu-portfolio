@@ -1,4 +1,4 @@
-// The line follower tour's rig (2026-12-27): it poses the package assets/studio-motion/line-follower-20261227/ and draws the floor and the
+// The line follower tour's rig (2026-12-27): it poses the package assets/studio-motion/line-follower-20270118/ and draws the floor and the
 // tape. Lengths are millimetres in the car's frame (line-follower-frame-20261227.js); the floor's frame is the car's at home.
 // What is recorded, what is illustrated and what is schematic: tools/line-follower-20261227/README.md.
 import { LEAN, MIDDLE, RADIUS, SCALE_TOP, SEGMENTS, SENSORS, SWITCH, TRACK, UNIT as U, WIRE } from './line-follower-frame-20261227.js';
@@ -103,7 +103,7 @@ const reshape = {
 };
 
 // ---- the floor and the tape on it ----
-const linear = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)), GREY = linear('#a6abb0'), SEAM = linear('#cdd0d3');
+const linear = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)), GREY = linear('#a6abb0'), SEAM = linear('#aeb2b6'), WIDE = 2.6 / 2;
 const RINGS = 12, SPOKES = 56, BOUNDS = COURSE.reduce((b, [x, y]) => [Math.min(b[0], x), Math.max(b[1], x), Math.min(b[2], y), Math.max(b[3], y)], [Infinity, -Infinity, Infinity, -Infinity]);
 const patch = (c) => ({ x: mix(0, (BOUNDS[0] + BOUNDS[1]) / 2, c.wide), y: mix(-MIDDLE, (BOUNDS[2] + BOUNDS[3]) / 2, c.wide), a: mix(180, (BOUNDS[1] - BOUNDS[0]) * 0.71, c.wide), b: mix(225, (BOUNDS[3] - BOUNDS[2]) * 0.71, c.wide) });
 const shade = (p, x, y) => 1 - smooth((Math.hypot((x - p.x) / p.a, (y - p.y) / p.b) - 0.7) / 0.3);
@@ -120,7 +120,7 @@ const procedural = [
     changed: floorKey, positions({ channels: c, state: s }, out, { color }) {
       const p = patch(c), gap = 300, half = LINES / 2;
       for (let l = 0; l < LINES; l++) { const across = l < half, base = across ? Math.ceil((p.y - p.b - s.slide) / gap) * gap + s.slide + (l) * gap : Math.ceil((p.x - p.a - 110) / gap) * gap + 110 + (l - half) * gap;
-        for (let i = 0; i <= CUTS; i++) for (const side of [0, 1]) { const u = 2 * i / CUTS - 1, x = across ? p.x + p.a * u : base + 1.6 * side, y = across ? base + 1.6 * side : p.y + p.b * u, k = l * (CUTS + 1) * 2 + 2 * i + side, inside = Math.abs(across ? (base - p.y) / p.b : (base - p.x) / p.a) < 1, f = inside ? c.floor * shade(p, x, y) : 0; out.set(model(x, y, inside ? 0.1 : -1), 3 * k); for (let n = 0; n < 3; n++) color.array[3 * k + n] = mix(1, SEAM[n], f); } }
+        for (let i = 0; i <= CUTS; i++) for (const side of [0, 1]) { const u = 2 * i / CUTS - 1, x = across ? p.x + p.a * u : base + WIDE * (2 * side - 1), y = across ? base + WIDE * (2 * side - 1) : p.y + p.b * u, k = l * (CUTS + 1) * 2 + 2 * i + side, inside = Math.abs(across ? (base - p.y) / p.b : (base - p.x) / p.a) < 1, f = inside ? c.floor * shade(p, x, y) : 0; out.set(model(x, y, inside ? 0.1 : -1), 3 * k); for (let n = 0; n < 3; n++) color.array[3 * k + n] = mix(1, SEAM[n], f); } }
     } },
   { name: 'tape', group: 'floor', vertices: 4, index: () => Uint32Array.from([0, 1, 2, 2, 1, 3]), material: { ...flat, color: '#ffffff', side: 'double' }, shadow: false, cast: false, receive: false,
     changed: ({ channels: c, state: s }) => [s.shift, c.turn, c.course].join(), positions({ channels: c, state: s }, out) { const k = Math.cos(c.turn), n = Math.sin(c.turn), at = (i, side, far) => { const x = side * 10, y = far; out.set(model(s.shift + x * k - y * n, -143.5 + x * n + y * k, 0.8), 3 * i); }; const tail = mix(420, 83.5, clamp01(c.course * 12)); at(0, -1, -300); at(1, 1, -300); at(2, -1, tail); at(3, 1, tail); } },
@@ -174,7 +174,7 @@ export const RIG = Object.freeze({
     seen: (state, { channels: c, state: s }) => carPlace(s, c, [s.error ?? 0, SENSORS[0][1], SENSORS[0][2]]).position, ahead: (state, { channels: c, state: s }) => carPlace(s, c, [0, -190, SENSORS[0][2]]).position,
     left: (state, { channels: c, state: s }) => carPlace(s, c, [86, 0, 0]).position, right: (state, { channels: c, state: s }) => carPlace(s, c, [-86, 0, 0]).position,
     left_back: (state, { channels: c, state: s }) => carPlace(s, c, [73, 0, 0]).position, right_back: (state, { channels: c, state: s }) => carPlace(s, c, [-73, 0, 0]).position,
-    board: () => model(-96, 40, 138), board_end: () => model(96, 40, 138),
+    board: () => model(-62, -142, 152), board_end: () => model(62, 22, 152),
     wing: (state, { channels: c, state: s }) => carPlace(s, c, [44, 52, 30 + c.wingUp]).position,
   }),
   procedural: Object.freeze(procedural),

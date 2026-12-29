@@ -1,4 +1,4 @@
-// brake-front-20270107 (its first form was brake-front-20261223): the front brake as a package (the disc 4.75 mm thick with its hub, pins, clips, pads and caliper), and the two
+// brake-front-20270118 (its first form was brake-front-20261223): the front brake as a package (the disc 4.75 mm thick with its hub, pins, clips, pads and caliper), and the two
 // kits a tour loads: the disc's six versions and the surface grinder. tools/brake-front-20261223/check.mjs does the checking on the
 // files' own decoded bytes; here with fewer looks along each movement. These tests hold whether or not the site uses the package yet.
 import assert from 'node:assert/strict';
@@ -19,8 +19,8 @@ const MODULES = ['project-model-tour-brake-rotor-20261223.js', 'project-model-to
 test('The files are what the generator makes, and every check on their bytes holds', () => {
   execFileSync(process.execPath, [fileURLToPath(at(`${TOOL}build.mjs`)), '--check'], { encoding: 'utf8' });
   assert.deepEqual(report.failures, []);
-  for (const f of [`assets/studio-motion/${PACKAGE}`, `assets/model-tour/brake-front-20270107/${FILE}`, `assets/model-tour/brake-front-20270107/${GRINDER_FILE}`]) assert.ok(existsSync(at(f)), f);
-  assert.equal(readdirSync(at('assets/model-tour/brake-front-20270107')).length, 2); assert.equal(readdirSync(at('assets/studio-motion/brake-front-20270107')).length, 4);
+  for (const f of [`assets/studio-motion/${PACKAGE}`, `assets/model-tour/brake-front-20270118/${FILE}`, `assets/model-tour/brake-front-20270118/${GRINDER_FILE}`]) assert.ok(existsSync(at(f)), f);
+  assert.equal(readdirSync(at('assets/model-tour/brake-front-20270118')).length, 2); assert.equal(readdirSync(at('assets/studio-motion/brake-front-20270118')).length, 4);
 });
 
 test('29 parts in groups that move on their own, under the weight and the count asked for', () => {

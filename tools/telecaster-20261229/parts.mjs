@@ -29,9 +29,11 @@ const RADIUS = 241, crown = (y) => -(y * y) / (2 * RADIUS); // the fingerboard's
   const back = (x) => { const t = Math.min(1, Math.max(0, (x - 262) / (610 - 262))); return 23.4 - 2.9 * t; }; // how deep the neck is under the board's top
   const ease = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const n = 22, ringAt = (x) => { // from the low side under the board, round the back
-    const half = F.boardHalf(x), z0 = F.BOARD_TOP - 5 + crown(half) + 1.6, heel = 1 - ease(244, 272, x), deep = back(x), points = [];
+    const half = F.boardHalf(x), z0 = F.BOARD_TOP - 5 + Math.min(-0.02, crown(half) + 1.6), // (never up into the board it is glued to)
+      heel = 1 - ease(244, 272, x), deep = back(x), points = [];
     for (let k = 0; k <= n; k++) { const a = Math.PI * k / n, c = Math.cos(a), s = Math.sin(a), roundY = half * Math.sign(c) * Math.abs(c) ** 0.82, roundZ = F.BOARD_TOP - 5 - (deep - 5) * s ** 0.78;
-      const e = 9, boxY = half * Math.sign(c) * Math.min(1, Math.abs(c) ** (2 / e) * 1.0), boxZ = F.BOARD_TOP - 5 - (F.BOARD_TOP - 5 - F.POCKET_FLOOR) * Math.min(1, s ** (2 / e) * 1.0); points.push([x, roundY + (boxY - roundY) * heel, Math.min(z0, roundZ + (boxZ - roundZ) * heel)]); }
+      // (the heel is square, its corners eased by 1.5 mm: down the side, round the corner, along the floor)
+      const j = Math.min(k, n - k), e = 1.5, floor = F.POCKET_FLOOR, t = Math.PI / 2 * (j - 4) / 3, [across, boxZ] = j < 4 ? [half, F.BOARD_TOP - 5 - (F.BOARD_TOP - 5 - floor - e) * j / 4] : j <= 7 ? [half - e * (1 - Math.cos(t)), floor + e * (1 - Math.sin(t))] : [(half - e) * (1 - (j - 7) / 4), floor], boxY = across * (k <= n / 2 ? 1 : -1); points.push([x, roundY + (boxY - roundY) * heel, Math.min(z0, roundZ + (boxZ - roundZ) * heel)]); }
     return points; };
   const xs = [F.POCKET_END + 0.4, 200, 225, 240, 246, 252, 258, 264, 272, 285, 310, 360, 420, 480, 540, 600, 632, SCALE - 2];
   put('neck', 'neck', 'maple', loft(xs.map(ringAt)), { angle: 40 });
@@ -45,7 +47,7 @@ const RADIUS = 241, crown = (y) => -(y * y) / (2 * RADIUS); // the fingerboard's
   const wire = (x) => { const h = F.boardHalf(x) - 0.4, path = Array.from({ length: 9 }, (unused, k) => { const y = -h + 2 * h * k / 8; return [x, y, F.BOARD_TOP + crown(y) - 0.1]; }); return tube(path, 1, 6, { outline: [[1.25, 0], [0.8, 0.85], [0, 1.15], [-0.8, 0.85], [-1.25, 0]].map(([a, b]) => [a, -b]).reverse(), up: [1, 0, 0] }); };
   for (let k = 1; k <= F.FRETS; k++) put(`fret_${String(k).padStart(2, '0')}`, 'neck', 'nickel', wire(F.fretAt(k)), { angle: 50 });
   const dots = [3, 5, 7, 9, 12, 15, 17, 19, 21].flatMap((k) => { const x = (F.fretAt(k) + F.fretAt(k - 1)) / 2; return k === 12 ? [[x, 13], [x, -13]] : [[x, 0]]; });
-  put('dots', 'neck', 'dot', join(dots.map(([x, y]) => move(cylinder(3.1, -0.4, 0.06, 20), [x, y, F.BOARD_TOP + crown(y)]))));
+  put('dots', 'neck', 'dot', join(dots.map(([x, y]) => place(cylinder(3.1, -0.4, 0.06, 20), [x, y, F.BOARD_TOP + crown(y)], [[1, 0, 0], [0, 1, -y / RADIUS], [0, y / RADIUS, 1]])))); // (they follow the board's round)
   put('nut', 'neck', 'bone', block([SCALE - 2.6, -21.3, F.BOARD_TOP - 5], [SCALE + 0.9, 21.3, F.NUT_Z + 0.5], 0, 0.5));
   // keys: post, washer, housing, shaft and button (one mesh on each side of the blade)
   const key = ([x, y], k) => { const out = F.stringY(0, SCALE) + 13.8 - 7.2 * k + 7.5, button = [x, out + 9, F.HEAD_FACE - F.HEAD_THICK - 6.5];
@@ -56,7 +58,7 @@ const RADIUS = 241, crown = (y) => -(y * y) / (2 * RADIUS); // the fingerboard's
 }
 const screw = (at, head = 5.4, long = 9, axes = undefined) => place(panScrew({ head, high: 1.7, shank: 2.6, long, segments: 18 }), at, axes);
 // ---- the neck's plate and its four screws, from the back ----
-put('neck_plate', 'neckScrews', 'chrome', place(extrude(roundedRect(178.5, -25.5, 240, 25.5, 4, 5), F.NECK_SCREWS.map(([x, y]) => circle(x, y, 2.6, 14)), 0, 1.6, 0.4), [0, 0, BACK], [[1, 0, 0], [0, 1, 0], [0, 0, -1]]).index.length ? map(extrude(roundedRect(178.5, -25.5, 240, 25.5, 4, 5), F.NECK_SCREWS.map(([x, y]) => circle(x, y, 2.6, 14)), 0, 1.6, 0.4), (p) => [p[0], p[1], BACK - 1.6 + p[2]]) : null);
+put('neck_plate', 'neckScrews', 'mirror', place(extrude(roundedRect(178.5, -25.5, 240, 25.5, 4, 5), F.NECK_SCREWS.map(([x, y]) => circle(x, y, 2.6, 14)), 0, 1.6, 0.4), [0, 0, BACK], [[1, 0, 0], [0, 1, 0], [0, 0, -1]]).index.length ? map(extrude(roundedRect(178.5, -25.5, 240, 25.5, 4, 5), F.NECK_SCREWS.map(([x, y]) => circle(x, y, 2.6, 14)), 0, 1.6, 0.4), (p) => [p[0], p[1], BACK - 1.6 + p[2]]) : null);
 F.NECK_SCREWS.forEach(([x, y], k) => put(`neck_screw_${k + 1}`, 'neckScrews', 'steel', place(panScrew({ head: 8, high: 2.6, shank: 4, long: 44, segments: 20 }), [x, y, BACK - 1.6], DOWN)));
 // ---- the pickguard: white, black, white and the pearl on top (the sheet's edge is cut at a slant, so its layers show) ----
 {
@@ -66,7 +68,7 @@ F.NECK_SCREWS.forEach(([x, y], k) => put(`neck_screw_${k + 1}`, 'neckScrews', 's
   put('guard_screws', 'guard', 'steel', join(F.GUARD_SCREWS.map(([x, y]) => screw([x, y, TOP + 2.3]))));
 }
 // ---- the neck pickup: a bright cover on its base, two small screws ----
-put('neck_pickup', 'neckPickup', 'chrome', extrude(F.stadium([154.4, -26], [154.4, 26], 7.7, 9), [], TOP - 10, TOP + 6.2, 1.1), { angle: 30 });
+put('neck_pickup', 'neckPickup', 'mirror', extrude(F.stadium([154.4, -26], [154.4, 26], 7.7, 9), [], TOP - 10, TOP + 6.2, 1.1), { angle: 30 });
 put('neck_pickup_base', 'neckPickup', 'bobbin', extrude(F.stadium([154.4, -36], [154.4, 36], 7.4, 8), [], TOP - 12, TOP - 10));
 put('neck_pickup_screws', 'neckPickup', 'steel', join([-38.4, 38.4].map((y) => screw([154.4, y, TOP + 2.3], 5.2, 16))));
 // ---- the bridge: a plate with three raised sides, three brass barrels on height screws, each drawn back by a screw in a spring ----
@@ -76,7 +78,7 @@ const PICKUP = { a: [44.5, 25.2], b: [28.5, -25.6], r: 8.6 };
   const loop = (d) => { const R = Math.max(0.5, 6 - d); return [[62, -37 + d], ...roundedRect(-29 + d, -37 + d, 62, 37 - d, [0, 0, R, R], 6).slice(1)].filter((p, i, all) => i === 0 || Math.hypot(p[0] - all[i - 1][0], p[1] - all[i - 1][1]) > 1e-6); };
   // (the raised sides: a strip round three sides, open to the neck)
   const outer = loop(0), inner = loop(t), way = (l) => { const k = l.findIndex((p) => p[0] === 62 && p[1] > 0), out = []; for (let i = 0; i < l.length; i++) out.push(l[(k + i) % l.length]); return out; };
-  put('bridge', 'bridge', 'chrome', join(extrude(plate, holes, TOP + 0.02, TOP + t), extrude([...way(outer), ...way(inner).reverse()], [], TOP + 0.02, TOP + H, 0.35)), { angle: 28 });
+  put('bridge', 'bridge', 'mirror', join(extrude(plate, holes, TOP + 0.02, TOP + t), extrude([...way(outer), ...way(inner).reverse()], [], TOP + 0.02, TOP + H, 0.35)), { angle: 28 });
   const BAR = [17.8, 0, -17.8], axisZ = F.SADDLE_Z - 4.1, along = [[1, 0, 0], [0, 0, 1], [0, -1, 0]];
   put('saddles', 'bridge', 'brass', join(BAR.map((y) => place(lathe([[0, -8.6], [3.6, -8.6], [4, -8.2], [4, 8.2], [3.6, 8.6], [0, 8.6]], 28), [0, y, axisZ], along))));
   put('saddle_screws', 'bridge', 'steel', join(BAR.flatMap((y) => [
@@ -92,7 +94,7 @@ const PICKUP = { a: [44.5, 25.2], b: [28.5, -25.6], r: 8.6 };
 // ---- the controls on their plate: a lever switch and two knobs, their bodies under it ----
 {
   const c = -92.5, slot = F.stadium([33, c], [47, c], 1.2, 5);
-  put('control_plate', 'controls', 'chrome', extrude(F.stadium([58, c], [-72, c], 16, 14), [slot, circle(-2, c, 4, 16), circle(-62, c, 4, 16)], TOP + 0.02, TOP + 1.4, 0.3));
+  put('control_plate', 'controls', 'mirror', extrude(F.stadium([58, c], [-72, c], 16, 14), [slot, circle(-2, c, 4, 16), circle(-62, c, 4, 16)], TOP + 0.02, TOP + 1.4, 0.3));
   put('control_screws', 'controls', 'steel', join([[66.5, c], [-81, c]].map(([x, y]) => screw([x, y, TOP + 1.4], 5.2, 12)), [[55, c], [25, c]].map(([x, y]) => screw([x, y, TOP + 1.4], 4.8, 8))));
   const tip = [30.5, c, TOP + 20], root = [40, c, TOP - 6];
   put('lever', 'controls', 'steel', tube([root, add(root, scale(sub(tip, root), 0.86))], 1, 4, { outline: [[1, 1.4], [-1, 1.4], [-1, -1.4], [1, -1.4]].map(([a, b]) => [a * 0.8, b]), up: [0, 1, 0] }));

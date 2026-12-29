@@ -130,40 +130,55 @@ const strained = (c) => {
 };
 ['MD-1', 'TD-1', '45-1'].forEach((text, i) => solid(`mt-mark-${text}`, () => writing(text, 11, (s, up) => [STRIP.thick / 2 + 0.12, JAW.low + 22 + s, up - 5.5], [1, 0, 0], 1.25).part, CHALK, ({ channels: c }) => { const seen = c.there * c.named * (1 - smooth(c.lay / 0.35)); return c.strip === i + 1 && seen > 0 ? { ...here(seen), ...strained(c) } : HIDDEN; }, { shadow: false, opening: i === 0 }));
 
-// The film: clear, seen by its two edges and a pale face. Every point follows filmAt(lift).
+// The film: clear, without an outline. Every point follows filmAt(lift). On a white page a clear sheet shows by its sheen and by its cut sides: soft light bands
+// lie along it, a little aslant and wandering as on the photographed strip, between a thin grey; over the last millimetres the tone deepens towards the cut
+// (light runs to a sheet's edge). Drawn out it keeps them, closer together.
 const FACES = FILM_ROWS + 1, HALF = FILM.width / 2;
-const inFilm = ({ channels: c }) => (c.film ? here(c.there, { position: step([0, 0, aside(c.there)]) }) : HIDDEN), filmKey = ({ channels: c }) => (c.film ? `${c.lift}` : 'off');
-own({ name: 'mt-film', material: { color: '#a9c3d3', transparent: true, side: 'double', roughness: 0.16, metalness: 0 }, vertices: 2 * FACES, shadow: false, changed: filmKey, renderOrder: 3,
-  index: () => Uint32Array.from(Array.from({ length: FILM_ROWS }, (unused, i) => [2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2]).flat()),
-  positions(pose, out) { filmAt(pose.channels.lift).forEach(([y, w], i) => { for (const s of [0, 1]) { const p = toModel([0, JAW.low + y, (s ? 1 : -1) * HALF * w]); for (let k = 0; k < 3; k++) out[6 * i + 3 * s + k] = p[k]; } }); return out; } }, ({ channels: c }) => (c.film ? here(0.42 * c.there, { position: step([0, 0, aside(c.there)]) }) : HIDDEN));
-const RIM = 4;
-own({ name: 'mt-film-edges', material: { color: '#6f8fa3', roughness: 0.35, side: 'double' }, vertices: 2 * RIM * FACES, shadow: false, changed: filmKey,
-  index: () => { const out = []; for (const e of [0, 1]) for (let i = 0; i < FILM_ROWS; i++) for (let k = 0; k < RIM; k++) { const b = e * RIM * FACES, a = b + i * RIM + k, c = b + i * RIM + (k + 1) % RIM; out.push(a, c, a + RIM, c, c + RIM, a + RIM); } return Uint32Array.from(out); },
-  positions(pose, out) { filmAt(pose.channels.lift).forEach(([y, w], i) => { for (const e of [0, 1]) for (let k = 0; k < RIM; k++) { const t = (k + 0.5) / RIM * 2 * Math.PI, p = toModel([0.32 * Math.cos(t), JAW.low + y, (e ? 1 : -1) * (HALF * w - 0.3) + 0.32 * Math.sin(t)]), o = 3 * (e * RIM * FACES + i * RIM + k); for (let c = 0; c < 3; c++) out[o + c] = p[c]; } }); return out; } }, inFilm);
+const filmKey = ({ channels: c }) => (c.film ? `${c.lift}` : 'off');
+const ACROSS = [-1, -0.965, -0.91, -0.83, ...Array.from({ length: 17 }, (unused, k) => -0.72 + 0.09 * k), 0.83, 0.91, 0.965, 1], COLS = ACROSS.length;
+const bell = (d) => Math.exp(-d * d);
+const FILM_TONE = [[0.33, 0.42, 0.47], [0.9, 0.95, 0.97], [0.075, 0.13, 0.17]]; // the sheet, its sheen, its cut side (linear)
+function filmTone(row, at) {
+  const v = row / FILM_ROWS, wander = 0.1 * Math.sin(5.2 * v + 0.6) + 0.05 * Math.sin(13 * v);
+  const sheen = 0.85 * bell((at + 0.42 - 0.5 * (v - 0.5) - wander) / 0.17) * (0.6 + 0.4 * Math.sin(4.1 * v + 1)) + 0.5 * bell((at - 0.38 - 0.35 * (v - 0.5) + wander) / 0.1) * (0.5 + 0.5 * Math.sin(6.3 * v - 0.7));
+  const side = 0.85 * smooth((Math.abs(at) - 0.86) / 0.14), body = FILM_TONE[0].map((c, k) => mix(c, FILM_TONE[1][k], clamp01(sheen)));
+  return body.map((c, k) => mix(c, FILM_TONE[2][k], side));
+}
+own({ name: 'mt-film', material: { color: '#ffffff', vertexColors: true, transparent: true, side: 'double', roughness: 0.16, metalness: 0 }, vertices: COLS * FACES, shadow: false, changed: filmKey, renderOrder: 3,
+  index: () => { const out = []; for (let i = 0; i < FILM_ROWS; i++) for (let k = 0; k < COLS - 1; k++) { const a = i * COLS + k; out.push(a, a + 1, a + COLS, a + 1, a + COLS + 1, a + COLS); } return Uint32Array.from(out); },
+  colors: () => Float32Array.from(Array.from({ length: FACES }, (unused, i) => ACROSS.flatMap((at) => filmTone(i, at))).flat()),
+  positions(pose, out) { filmAt(pose.channels.lift).forEach(([y, w], i) => ACROSS.forEach((at, k) => { const p = toModel([0, JAW.low + y, at * HALF * w]); for (let c = 0; c < 3; c++) out[3 * (i * COLS + k) + c] = p[c]; })); return out; } }, ({ channels: c }) => (c.film ? here(0.6 * c.there, { position: step([0, 0, aside(c.there)]) }) : HIDDEN));
 
 // The intact specimen has one continuous skin. After peak load only the
 // tension side opens. The flat cut faces use their own normals at the rim.
 export const travelOf = (c) => Math.max(0, NOSE_DOWN - c.lift);
-const LONG = ROD.length / 2, ROUND = 48;
+const LONG = ROD.length / 2, ROUND = 72, RINGS = [1, 0.8, 0.58, 0.32];
 const STATIONS = [0, 0.25, 0.5, 0.8, 1.2, 1.7, 2.3, 3, 4, 5.2, 7, 10, 14, 19, 25, 31, 37, 44, 60, 80, 100, 120, 140, LONG];
+const chance = (i, seed) => { const x = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x); };
 const fibres = Array.from({ length: ROUND }, (_, i) => {
-  const angle = i * 2 * Math.PI / ROUND;
-  const noise = (seed) => { const x = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x); };
-  return { up: ROD.radius * Math.cos(angle), side: ROD.radius * Math.sin(angle), grain: noise(2), split: noise(4), phase: noise(6) * 6.28 };
+  const angle = i * 2 * Math.PI / ROUND, noise = (seed) => chance(i, seed);
+  // (a strand here and there is darker than the rest, as on the photographed rods)
+  return { cos: Math.cos(angle), sin: Math.sin(angle), up: ROD.radius * Math.cos(angle), side: ROD.radius * Math.sin(angle), grain: noise(2) * (noise(8) > 0.84 ? 0.35 : 1), split: noise(4), phase: noise(6) * 6.28 };
 });
+// How far a level of the section is broken through, 0 to 1: the lower fibres go first.
+const brokenAt = (crack, up) => smooth((crack - (1 + up / ROD.radius) / 2) * 5);
 function specimen(half) {
   const left = STATIONS.slice(1).reverse().map(x => -x);
   const rows = half === 0 ? [...left, ...STATIONS] : half < 0 ? [...left, 0] : STATIONS;
-  const count = rows.length * ROUND, vertices = count + 2 * (ROUND + 1);
+  // Each end is closed by rings of its own, so that a broken one is as rough as torn wood.
+  const count = rows.length * ROUND, face = RINGS.length * ROUND + 1, vertices = count + 2 * face;
   function index() {
     const faces = [];
     for (let i = 0; i < count - ROUND; i++) {
       const next = (i + 1) % ROUND ? i + 1 : i + 1 - ROUND;
       faces.push(i, next, i + ROUND, next, next + ROUND, i + ROUND);
     }
-    for (let k = 0; k < ROUND; k++) {
-      const a = count + k, b = count + (k + 1) % ROUND;
-      faces.push(count + ROUND, b, a, vertices - 1, a + ROUND + 1, b + ROUND + 1);
+    for (const last of [0, 1]) {
+      const from = count + last * face, add = (a, b, c) => (last ? faces.push(a, b, c) : faces.push(a, c, b));
+      for (let r = 0; r < RINGS.length; r++) for (let k = 0; k < ROUND; k++) {
+        const a = from + r * ROUND + k, b = from + r * ROUND + (k + 1) % ROUND;
+        if (r === RINGS.length - 1) add(a, b, from + face - 1); else { add(a, b, a + ROUND); add(b, b + ROUND, a + ROUND); }
+      }
     }
     return Uint32Array.from(faces);
   }
@@ -171,10 +186,14 @@ function specimen(half) {
     const color = new Float32Array(3 * vertices);
     for (let i = 0; i < count; i++) {
       const { grain, phase } = fibres[i % ROUND], x = rows[Math.floor(i / ROUND)];
-      const tone = 0.78 + 0.35 * grain + 0.07 * Math.sin(x / 23 + phase) + 0.035 * Math.sin(x / 43);
+      const tone = 0.6 + 0.4 * grain + 0.07 * Math.sin(x / 23 + phase) + 0.035 * Math.sin(x / 43);
       color.set([0.65 * tone, 0.46 * tone, 0.22 * tone], 3 * i);
     }
-    for (let i = count; i < vertices; i++) color.set([0.51, 0.31, 0.14], 3 * i);
+    for (const last of [0, 1]) for (let i = 0; i < face; i++) {
+      // (torn: pale fresh strands and the brown between them; a sawn end is even)
+      const torn = half && (last ? rows.at(-1) : rows[0]) === 0, pick = torn ? chance(i, 11) : 0.55, brown = torn && chance(i, 13) > 0.72;
+      color.set(brown ? [0.2, 0.105, 0.04] : [mix(0.3, 0.6, pick), mix(0.17, 0.42, pick), mix(0.06, 0.2, pick)], 3 * (count + last * face + i));
+    }
     return color;
   }
   function positions({ channels }, out) {
@@ -189,26 +208,61 @@ function specimen(half) {
     for (const x of rows) for (const { up, side, split } of fibres) {
       // A positive setback on each half keeps broken fibres out of the
       // opposite face. Feather it along the grain away from the split.
-      const open = smooth((shape.crack - (1 + up / ROD.radius) / 2) * 5);
-      put(x + half * open * split * 1.35 * Math.max(0, 1 - Math.abs(x) / 7), up, side);
+      put(x + half * brokenAt(shape.crack, up) * split * 1.9 * Math.max(0, 1 - Math.abs(x) / 7), up, side);
     }
-    for (const i of [0, count - ROUND]) {
-      out.copyWithin(offset, i * 3, (i + ROUND) * 3);
-      offset += ROUND * 3;
-      put(i ? rows.at(-1) : rows[0], 0, 0);
+    for (const last of [0, 1]) {
+      const from = last ? count - ROUND : 0, x = last ? rows.at(-1) : rows[0];
+      out.copyWithin(offset, from * 3, (from + ROUND) * 3); offset += ROUND * 3;
+      const deep = (up, seed) => (x === 0 ? half * brokenAt(shape.crack, up) * chance(seed, 17) * 2.3 : 0);
+      for (let r = 1; r < RINGS.length; r++) fibres.forEach(({ up, side }, k) => put(x + deep(up * RINGS[r], r * ROUND + k), up * RINGS[r], side * RINGS[r]));
+      put(x + deep(0, 5), 0, 0);
     }
     return out;
   }
   const name = half ? (half < 0 ? 'mt-rod-left' : 'mt-rod-right') : 'mt-rod-whole';
-  own({ name, material: { color: '#ffffff', vertexColors: true, roughness: 0.86 },
-    vertices, index, colors, positions, changed: ({ channels }) => travelOf(channels) },
-  ({ channels: c }) => {
-    if (!c.rod || (rodAt(travelOf(c)).crack > 0) !== Boolean(half)) return HIDDEN;
-    const approach = 1 - smooth(c.rodIn);
-    return here(c.there, { position: step([0, 34 * approach, 95 * approach]) });
-  });
+  own({ name, material: { color: '#ffffff', vertexColors: true, roughness: 0.8 },
+    vertices, index, colors, positions, changed: ({ channels }) => travelOf(channels) }, rodPlace(half));
 }
+const rodPlace = (half) => ({ channels: c }) => {
+  if (!c.rod || (rodAt(travelOf(c)).crack > 0) !== Boolean(half)) return HIDDEN;
+  const approach = 1 - smooth(c.rodIn);
+  return here(c.there, { position: step([0, 34 * approach, 95 * approach]) });
+};
 for (const half of [0, -1, 1]) specimen(half);
+
+// The torn fibres: thin tapering strands standing out of each half's broken face, along that half's own grain; the lower ones longer, and on the underside a
+// few long slivers that peeled off (the lab's photograph of a broken rod shows both). Each comes out as the break passes its level, so a time gives one picture.
+// Their number, places and lengths are drawn, not measured.
+const STRANDS = 60, SLIVERS = [[-1, 0.95, 0.35, 8, 5.6, 0.34], [-1, 0.93, -0.5, 6, 3.4, 0.26], [1, 0.95, -0.2, 7, 3.9, 0.3], [1, 0.92, 0.62, 5, 2.4, 0.24]]; // [half, how low (share of the radius), side, root, how far out, half width]
+const strandsOf = (half) => {
+  const list = [];
+  for (let i = 0; i < STRANDS; i++) {
+    const k = i + (half < 0 ? 0 : 200), r = 0.94 * Math.sqrt(chance(k, 21)), a = 2 * Math.PI * chance(k, 22), low = (1 - r * Math.cos(a)) / 2;
+    if (low < 0.22) continue; // (under the nose the wood is crushed, not torn)
+    list.push({ up: r * Math.cos(a) * ROD.radius, side: r * Math.sin(a) * ROD.radius, root: 2.8, out: (0.25 + 2.7 * chance(k, 23) ** 1.8) * (0.35 + 0.65 * low), wide: mix(0.1, 0.3, chance(k, 24)), thin: mix(0.07, 0.16, chance(k, 25)), tip: (chance(k, 26) - 0.5) * 0.34, yaw: (chance(k, 27) - 0.5) * 0.3, tone: chance(k, 28) });
+  }
+  SLIVERS.forEach(([own, low, side, root, out, wide], i) => { if (own === half) list.push({ up: -low * ROD.radius * Math.sqrt(1 - side * side * 0.98), side: side * low * ROD.radius, root, out, wide, thin: 0.11, tip: -0.1 - 0.05 * i, yaw: 0.05 * (i % 2 ? 1 : -1), tone: 0.8 }); });
+  return list;
+};
+const ALONG = [0, 0.45, 0.8, 1], TAPER = [1, 0.85, 0.5, 0.04];
+for (const half of [-1, 1]) {
+  const strands = strandsOf(half), each = ALONG.length * 4;
+  own({ name: `mt-splinter-${half < 0 ? 'left' : 'right'}`, material: { color: '#ffffff', vertexColors: true, roughness: 0.85, side: 'double' }, vertices: strands.length * each, changed: ({ channels }) => travelOf(channels),
+    index: () => Uint32Array.from(strands.flatMap((unused, n) => ALONG.slice(1).flatMap((u, i) => [0, 1, 2, 3].flatMap((k) => { const a = n * each + 4 * i + k, b = n * each + 4 * i + (k + 1) % 4; return [a, b, a + 4, b, b + 4, a + 4]; })))),
+    colors: () => Float32Array.from(strands.flatMap(({ tone }) => ALONG.flatMap((u) => Array(4).fill([mix(0.3, 0.6, tone * 0.7 + 0.3 * u), mix(0.17, 0.42, tone * 0.7 + 0.3 * u), mix(0.06, 0.2, tone * 0.7 + 0.3 * u)]).flat()))),
+    positions({ channels }, out) {
+      const shape = rodAt(travelOf(channels)), profile = rodProfile(shape), P = [0, 0, 0], Q = [0, 0, 0]; let o = 0;
+      for (const { up, side, root, out: far, wide, thin, tip, yaw } of strands) {
+        profile(half * root, up, side, half, P); profile(half * (root + 2.5), up, side, half, Q);
+        const l = Math.hypot(P[0] - Q[0], P[1] - Q[1]) || 1, d = [(P[0] - Q[0]) / l, (P[1] - Q[1]) / l], open = brokenAt(shape.crack, up), long = root - 0.4 + (far + 0.4) * open;
+        ALONG.forEach((u, i) => {
+          const run = long * u, lift = tip * open * run * u * Math.sign(d[0] || 1) * -half, over = yaw * open * run * u, w = wide * TAPER[i], h = thin * TAPER[i], x = P[0] + d[0] * run - d[1] * lift, y = P[1] + d[1] * run + d[0] * lift;
+          for (const [a, b] of [[-w, -h], [w, -h], [w, h], [-w, h]]) { out[o++] = (x - d[1] * b * -half) * S; out[o++] = -(P[2] + over + a) * S; out[o++] = (y + Math.abs(d[0]) * b + ROD.y) * S; }
+        });
+      }
+      return out;
+    } }, rodPlace(half));
+}
 
 // The caliper's reading: five digits of seven segments and a point, on its display.
 const SEGMENTS = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcfgd', ' ': '' };
@@ -236,26 +290,41 @@ const corners = ([x0, y0, z0], [x1, y1, z1]) => [x0, x1].flatMap((x) => [y0, y1]
 const bend = (position) => ({ channels: c }) => (c.tools > 0.002 ? KIT(c, position(c), { opacity: c.tools }) : HIDDEN);
 const gauge = (position) => ({ channels: c }) => (c.caliper > 0.002 ? KIT(c, position(c), { opacity: c.caliper }) : HIDDEN);
 const FINISHES = Object.freeze({
-  'Blue table': ['#28557e', 0.6, 0], 'Printed line': ['#dfe8ee', 0.6, 0], 'Light grey casting': ['#bcc0c3', 0.5, 0.1], 'Grey head': ['#a3a8ac', 0.45, 0.05], 'Red stop button': ['#c3242a', 0.4, 0], 'Clear strip': ['#cfe2ee', 0.1, 0, 0.34],
-  'Turned steel': ['#b2b6b9', 0.32, 0.85], 'Ground tool steel': ['#9ea2a3', 0.42, 0.8], 'Blackened steel': ['#2c2e30', 0.46, 0.5], 'Hardened steel': ['#b4b8ba', 0.36, 0.85], 'Spring wire': ['#b5b8ba', 0.3, 0.85], 'Dark recess': ['#26282a', 0.6, 0.2], 'Black chrome case': ['#2a2c2f', 0.28, 0.6], 'Grey display': ['#a9b1aa', 0.35, 0],
+  'Blue table': ['#1c4871', 0.55, 0], 'Printed line': ['#dfe8ee', 0.6, 0], 'Light grey casting': ['#96999d', 0.55, 0], 'Grey head': ['#8f9397', 0.5, 0], 'Red stop button': ['#c3242a', 0.4, 0], 'Clear strip': ['#cfe2ee', 0.1, 0, 0.34],
+  'Blue table edge': ['#173a5a', 0.6, 0], 'Printed grid': ['#4d7ea8', 0.6, 0], 'Bright rail': ['#c4c8cb', 0.24, 0.85],
+  'Turned steel': ['#b2b6b9', 0.32, 0.85], 'Ground tool steel': ['#8f8a86', 0.42, 0.8, 0, 'x'], 'Ground support block': ['#9a948f', 0.45, 0.8, 0, 'd'], 'Dark tool steel': ['#625b56', 0.46, 0.75, 0, 'y'], 'Blackened steel': ['#2c2e30', 0.46, 0.5], 'Hardened steel': ['#b4b8ba', 0.36, 0.85], 'Spring wire': ['#b5b8ba', 0.3, 0.85], 'Dark recess': ['#26282a', 0.6, 0.2], 'Black chrome case': ['#2a2c2f', 0.28, 0.6], 'Grey display': ['#a9b1aa', 0.35, 0],
 });
+// Ground and worn steel (the bending fixture): fine scratches the way it was ground, along the bar ('x'), up the blade ('y') or slantwise ('d'), and faint
+// blotches (a kit file's whole numbers are brought back to millimetres first); both fade out before they are finer than the screen's pixels.
+function groundLook(material, way) {
+  const along = { x: 'vec3(p.x * 0.07, p.y * 3.4, p.z * 3.4)', y: 'vec3(p.x * 1.9, p.y * 0.07, p.z * 1.9)', d: 'vec3((p.x + p.y) * 0.09, (p.x - p.y) * 2.4, p.z * 2.4)' }[way];
+  material.userData.ground = way; material.customProgramCacheKey = () => `material-ground-${way}`;
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec3 vGround;\nvoid main() {').replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvGround = (position - 32768.0) * 0.01;');
+    shader.fragmentShader = shader.fragmentShader.replace('void main() {', `varying vec3 vGround;
+float groundHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float groundNoise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(groundHash(i), groundHash(i + vec3(1, 0, 0)), f.x), mix(groundHash(i + vec3(0, 1, 0)), groundHash(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(groundHash(i + vec3(0, 0, 1)), groundHash(i + vec3(1, 0, 1)), f.x), mix(groundHash(i + vec3(0, 1, 1)), groundHash(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
+float groundTone(vec3 p) { vec3 q = ${along}; float fine = max(length(dFdx(q)), length(dFdy(q))); return (groundNoise(q) - 0.5) * (1.0 - smoothstep(0.35, 0.9, fine)) + 0.55 * (groundNoise(p * 0.11 + 7.0) - 0.5); }
+void main() {`).replace('#include <color_fragment>', '#include <color_fragment>\n\tfloat groundAt = groundTone(vGround);\n\tdiffuseColor.rgb *= 1.0 + 0.12 * groundAt;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\troughnessFactor = clamp(roughnessFactor + 0.13 * groundAt, 0.12, 1.0);');
+  };
+}
 const KITS = [
-  { name: 'mt-table', file: 'cutter', node: 'table', frame: corners([-172, -14, -226], [172, 56, 50]), place: table(() => [0, TABLE, CLOTH.cut]) },
-  { name: 'mt-press', file: 'cutter', node: 'press', frame: corners([-152, 0, -27], [152, 3, -3]), place: table((c) => [0, TABLE + 14 * (1 - smooth(c.press)), CLOTH.cut]) },
-  { name: 'mt-head', file: 'cutter', node: 'head', frame: corners([-27, 19, -24], [27, 68, 24]), place: table((c) => [c.head, TABLE, CLOTH.cut]) },
+  { name: 'mt-table', file: 'cutter', node: 'table', frame: corners([-259, -9, -230], [256, 56, 52]), place: table(() => [0, TABLE, CLOTH.cut]) },
+  { name: 'mt-press', file: 'cutter', node: 'press', frame: corners([-232, 0, -30], [232, 3, -3]), place: table((c) => [0, TABLE + 14 * (1 - smooth(c.press)), CLOTH.cut]) },
+  { name: 'mt-head', file: 'cutter', node: 'head', frame: corners([-24, 14, -26], [24, 65, 26]), place: table((c) => [c.head, TABLE, CLOTH.cut]) },
   { name: 'mt-blade', file: 'cutter', node: 'blade', frame: corners([-22, -22, -1], [22, 22, 1]), place: table((c) => [c.head, TABLE + 21.9, CLOTH.cut], (c) => ({ quaternion: times(FLAT, about([0, 0, 1], -c.head / 22.4)) })) },
   { name: 'mt-caliper', file: 'caliper', node: 'beam', frame: corners([0, -26, -8], [4, 212, 56]), place: gauge((c) => [CALIPER.x + 42 * (1 - smooth(c.caliper)), JAW.low, 0]) },
   { name: 'mt-caliper-slide', file: 'caliper', node: 'slide', frame: corners([0, 0, -8], [13, 84, 64]), place: gauge((c) => [CALIPER.x + 42 * (1 - smooth(c.caliper)), JAW.low + c.gap, 0]) },
-  { name: 'mt-fixture', file: 'bending', node: 'fixture', frame: corners([-69, -9, -21], [69, 52, 21]), place: bend(() => [0, FIXTURE.origin, 0]) },
+  { name: 'mt-fixture', file: 'bending', node: 'fixture', frame: corners([-69, -9, -19], [69, 54, 19]), place: bend(() => [0, FIXTURE.origin, 0]) },
   { name: 'mt-nose', file: 'bending', node: 'nose', frame: corners([-20, 0, -20], [20, 105, 20]), place: bend((c) => [0, CELL_FOOT - NOSE.long + c.lift, 0]) },
 ];
 export const ASSETS = Object.freeze({
-  base: 'assets/model-tour/material-test-20261227/', wait: 1500, sets: [['cutter'], ['caliper'], ['bending']],
-  files: { cutter: { file: 'cutter.b4508de956d686f6.glb.gz', scale: S }, caliper: { file: 'caliper.a0d972096a56f05b.glb.gz', scale: S }, bending: { file: 'bending.0cdf4e8e4209c44f.glb.gz', scale: S } },
-  parts: KITS.map(({ place, ...part }) => ({ ...part, material: { machine: true } })),
+  base: 'assets/model-tour/material-test-20270118/', wait: 1500, sets: [['cutter'], ['caliper'], ['bending']],
+  files: { cutter: { file: 'cutter.42b990c2ce8d7054.glb.gz', scale: S }, caliper: { file: 'caliper.a0d972096a56f05b.glb.gz', scale: S }, bending: { file: 'bending.b6fd1990d8fba06d.glb.gz', scale: S } },
+  parts: KITS.map(({ place, ...part }) => ({ ...part, material: {} })), // (no distance fade: a part that has one takes no part in the shade, and what stands behind it would shade it)
   finish: ({ THREE }) => {
     const made = new Map();
-    return { get(name) { const f = FINISHES[name]; if (!f) return null; if (!made.has(name)) made.set(name, new THREE.MeshPhysicalMaterial({ name, color: f[0], roughness: f[1], metalness: f[2], ...(f[3] ? { transparent: true, opacity: f[3], depthWrite: false } : {}) })); return made.get(name); }, dispose() { for (const m of made.values()) m.dispose(); made.clear(); } };
+    return { get(name) { const f = FINISHES[name]; if (!f) return null; if (!made.has(name)) made.set(name, new THREE.MeshPhysicalMaterial({ name, color: f[0], roughness: f[1], metalness: f[2], ...(f[3] ? { transparent: true, opacity: f[3], depthWrite: false } : {}) })); if (f[4] && !made.get(name).userData.ground) groundLook(made.get(name), f[4]); return made.get(name); }, dispose() { for (const m of made.values()) m.dispose(); made.clear(); } };
   },
 });
 

@@ -211,18 +211,19 @@ test('The matte steel (round 3): the machined and welded parts and their stock, 
   assert.match(rendererText, /if \(look\.plate\) plateFinish\(material, look\.plate(, arcUniforms|, weldSet)?\);/);
   assert.match(rendererText, /float tourGrain = \(tourPlateNoise\(tourStreak\) - 0\.5\) \* \(1\.0 - smoothstep\(0\.25, 0\.5, fwidth\(tourStreak\.y\)\)\);/);
   for (const look of looks) {
-    // the site's shared matte steel, revision 2: linear [0.2462, 0.2664, 0.2918] (sRGB #888d93, a slight cool bias;
+    // the site's matte steel, neutral since realism-20270118: linear 0.264 (it was a slight cool bias, linear [0.2462, 0.2664, 0.2918]; as light as before)
     // revision 1, the neutral 0.26225 = #8c8c8c, is withdrawn), darker than the published satin
     // steel (linear 0.42-0.53, bluish); roughness 0.55 (a broad, soft highlight), metalness 0.85, environment 1
-    assert.deepEqual([...look.color], [0.24620132670783548, 0.26635560480286247, 0.29177064981753587]); assert.equal(look.metalness, 0.85); assert.equal(look.roughness, 0.55);
+    assert.deepEqual([...look.color], [0.264, 0.264, 0.264]); assert.equal(look.metalness, 0.85); assert.equal(look.roughness, 0.55);
     assert.equal(look.envMapIntensity, 1);
     assert.equal(look.color, TOUR_STEEL.color); assert.equal(look.roughness, TOUR_STEEL.roughness);
   }
   // the bar darker and duller, its cut faces lighter, never smoother than roughness 0.5
   // (steering-process-20261222, its second round: lighter by up to 0.3, was 0.08: side by side on one bar the raw and the cut were hard to tell apart)
-  assert(TOUR_STOCK.bar.tone < 1 && TOUR_STOCK.bar.roughness > 0 && TOUR_STOCK.cut.tone > 1 && TOUR_STOCK.cut.tone <= 1.3);
+  // (realism-20270118: both darker, in the same proportion: under the machines' lights the cut faces had gone near white; the marks deeper, 24 %, was 7)
+  assert(TOUR_STOCK.bar.tone < 0.5 && TOUR_STOCK.bar.roughness > 0 && TOUR_STOCK.cut.tone > 2 * TOUR_STOCK.bar.tone && TOUR_STOCK.cut.tone < 1);
   assert(TOUR_STEEL.roughness + TOUR_STOCK.cut.roughness >= 0.5, 'nothing shiny');
-  assert(TOUR_STOCK.marks.depth > 0 && TOUR_STOCK.marks.depth <= 0.08);
+  assert(TOUR_STOCK.marks.depth > 0 && TOUR_STOCK.marks.depth <= 0.25);
   assert(!STEERING_RIG.channels.includes('gloss') && !('gloss' in STEERING_RIG), 'the earlier highlight is gone');
   assert(!('gloss' in poseAt(70)));
   // each stock vertex: the bar's own outside and its sawn ends are bar; turned, faced and bored faces are cut

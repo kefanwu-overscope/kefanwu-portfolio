@@ -1,5 +1,5 @@
 {
-  "package": { "branch": "main", "commit": "ed215fa1", "manifest": "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json" },
+  "package": { "branch": "real-seat-brake", "commit": "5f7d8578", "manifest": "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json" },
   "arrival": {
     "why": "From the disc outwards: disc, hub with its pins and clips, pads and pistons, caliper.",
     "steps": [["group:rotor"], ["group:hub", "group:pins", "group:clips"], ["group:pad_outboard", "group:pad_inboard", "group:piston_outboard", "group:piston_inboard"], ["group:caliper_outboard", "group:caliper_inboard", "group:caliper_screws", "group:pad_pins"]]

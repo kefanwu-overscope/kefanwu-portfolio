@@ -14,7 +14,7 @@ export const rest = {
   body:1,copper:1,neck:1,guard:1,front:1,bridge:1,rear:1,controls:1,jack:1,shield:1,
   fix1:1,fix2:1,fixA:1,fixB:1,fixC:1,fixD:1,fixE:1,
   liftA:0,liftB:0,liftC:0,liftD:0,liftE:0,liftN:0,lift1:0,lift2:0,foil:0,
-  ...Object.fromEntries(bags.map(id=>["packet"+id,1])),bags:0,plug:0,frontWire:1,rearWire:1,wires:1,strung:1,swing:0,tone:0,print:1,nozzle:0,bed:0,deck:0,laser:0,cut:0,stock:0,withdraw:0
+  ...Object.fromEntries(bags.map(id=>["packet"+id,1])),bags:0,lay:7,plug:0,frontWire:1,rearWire:1,wires:1,strung:1,swing:0,tone:0,print:1,nozzle:0,bed:0,deck:0,laser:0,cut:0,stock:0,withdraw:0
 };
 const rise = {guard:'A',front:'A',bridge:'B',rear:'B',controls:'C',jack:'D',shield:'E',neck:'N'};
 const lift = (c,id) => ({A:94,B:98,C:115,D:-64,E:-110,N:104})[id]*c['lift'+id];
@@ -23,8 +23,10 @@ const trays={
   1:[204,9,145],2:[-60,12,144],A:[105,27,108],B:[-17,24,76],
   C:[68,-53,81],D:[-37,-55,63],E:[87,-42,78]
 };
+// How far bag i of the set still hangs over its place: they are laid down one after another.
+export const over=(i,c)=>54*(1-smooth(c.lay-i));
 export function pouch(i,c){
-  if(c.bags>.5)return bagAt(i);
+  if(c.bags>.5){const [x,y,z]=bagAt(i);return [x,y,z+over(i,c)];}
   const id=bags[i],f=c['packet'+id];
   return f>0&&f<.24 ? trays[id] : null;
 }
@@ -39,7 +41,7 @@ function fastener(id,k,spring,c){
   const z=(id==='1'?lift(c,'A'):id==='2'?lift(c,'B'):0)+(spring?-c['lift'+id]*15:h);
   const angle=spring?0:id==='B'?Math.min(9,h*1.5):(1-fix)*10;
   if(!inSet&&f>=.99999)return turn([x,y],angle,z,1);
-  const base=inSet?bagAt(bags.indexOf(id)):trays[id];
+  const base=inSet?pouch(bags.indexOf(id),c):trays[id];
   const u=smooth((f-.24)/.68);
   const [dx,dy,dz]=inBag(id,k,spring);
   // Turn a horizontal screw upright about its middle before going down

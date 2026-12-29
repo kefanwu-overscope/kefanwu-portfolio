@@ -344,7 +344,7 @@ const DRIVE_BEAT = {
   leader: null, duration: 9, travel: [0, 0.001], caption: [1.6, 8.2], hold: 4.6,
   camera: { ...view(-170, 7), lens: 14, fit: [], aim: at(-38, -78, 84), span: mm(400, 262), phoneSpan: mm(400, 300), margin: 1,
     path: [
-      { t: 0.001, ...view(-128, 13), fit: WHOLE, at: [0.1], margin: 1.2 },
+      { t: 0.001, ...view(-104, 13), fit: WHOLE, at: [0.1], margin: 1.3 }, // (realism-20270118: the view the beat before ends on)
       { t: 2.0, ...view(-168, 8) },
       { t: 7.2, ...view(-179, 6) },
       { t: 9, ...view(-132, 34), fit: WHOLE, at: [8.9], margin: 1.12 },

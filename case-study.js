@@ -229,9 +229,9 @@
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
   // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
-  const TOUR_COVERS = { vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', jacket: 'assets/editorial/home-models-20270113/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/seat-mk7-20261224/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20270107/', materialTest: 'assets/editorial/home-models-20261227/', lineFollower: 'assets/editorial/home-models-20261227/', pool: 'assets/editorial/home-models-20261229/', telecaster: 'assets/editorial/home-models-20261229/', education: 'assets/editorial/home-models-20270103/', ftc: 'assets/editorial/home-models-20270103/' };
+  const TOUR_COVERS = { steering: 'assets/editorial/home-models-20270118/', vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', jacket: 'assets/editorial/home-models-20270118/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/home-models-20270118/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20270118/', materialTest: 'assets/editorial/home-models-20270118/', lineFollower: 'assets/editorial/home-models-20270118/', pool: 'assets/editorial/home-models-20270118/', telecaster: 'assets/editorial/home-models-20270118/', education: 'assets/editorial/home-models-20270118/', ftc: 'assets/editorial/home-models-20270118/' };
   // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
-  const NEW_CARDS = ['aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc', 'jacket'];
+  const NEW_CARDS = ['steering', 'aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc', 'jacket'];
   const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
   const coverFiles = (key) => {
     const coverDirectory = tourCover(key) ? TOUR_COVERS[key] : key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-assembly-20261223/' : key === 'jacket' ? 'assets/editorial/jacket-20261223/' : 'assets/editorial/white-20261011/';
@@ -244,7 +244,7 @@
   const cover = { ...editorial.cover, ...coverFiles(key) };
   const nextCover = coverFiles(nextKey);
   // The jacket's tour opens on the whole product; the published cover, and its words, show the cooling module alone.
-  if (tourKey === 'jacket') cover.alt = 'A translucent white jacket with a black backpack on its back; a flexible grey hose runs from the backpack into the side of the jacket.';
+  if (tourKey === 'jacket') cover.alt = 'A translucent white jacket with a dark green and black backpack on its back; a gloss black hose runs from the backpack into the side of the jacket.';
   // The kit was the last low-framed cover. Keep the optional crop table empty for the current set.
   const nextFrame = {}[nextKey];
   const nextZoom = nextFrame ? nextFrame[0] : 1;
@@ -748,7 +748,7 @@
       poster.addEventListener('load', onDecoded, { once: true });
       poster.addEventListener('error', onDecoded, { once: true });
     }
-    import('./project-motion-arrival.js?v=jacket-20270113').then(({ frameArrival }) => {
+    import('./project-motion-arrival.js?v=real-20270118').then(({ frameArrival }) => {
       if (done) return;
       claimed = true;
       stop();

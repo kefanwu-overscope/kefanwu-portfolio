@@ -572,21 +572,21 @@ own({ name: 'Chips', material: steel('#c6cbce', 0.85, 0.3), instances: CHIPS, ca
     return n;
   } }, (pose) => (pose.channels.mill > 0.5 && pose.channels.cut > 0 && pose.channels.cut < PROGRAM.after + LIFE ? HERE : null));
 
-// ---- the infrared thermometer: a plain pistol shape, a blank display, no maker's shape, colours or lettering ----
+// ---- the infrared thermometer: a plain pistol shape in the yellow and black such tools commonly have, a blank display, no maker's shape or lettering ----
 // It aims along the outlet's axis (to the right). `thermometer` 0 away to the left, 1 on its place before the outlet.
 export const SIGHT = Object.freeze({ y: 62.585, z: 71.825, lens: -238, fins: -110.4, ring: 11 });
 const gun = (pose) => (pose.channels.thermometer > 0.001 ? { ...HERE, position: shift([-430 * (1 - pose.channels.thermometer), -26 * (1 - pose.channels.thermometer), 0]) } : null);
-solid('Thermometer', { shell: paint('#8b9195', 0.55), grip: paint('#838a8e', 0.7), nose: paint('#1d1f21', 0.45), display: paint('#17191b', 0.35), trigger: paint('#24272a', 0.5) }, () => {
+solid('Thermometer', { shell: paint('#e3ab14', 0.5), grip: paint('#222427', 0.78), nose: paint('#17191b', 0.4) }, () => {
   const p = new Part(), { y, z, lens } = SIGHT, F = { o: [lens, y, z], u: [0, 1, 0], v: [0, 0, 1], w: [1, 0, 0] }, X = (v) => lens + v;
   // The barrel, its nose with the lens set back in it.
   p.plate('shell', FRONT, [[X(-118), y - 13], [X(-112), y - 20], [X(-20), y - 20], [X(-9), y - 15], [X(-9), y + 15], [X(-20), y + 19], [X(-84), y + 24], [X(-114), y + 21], [X(-118), y + 14]], [], z - 17, z + 17, { breakTop: 3, breakBottom: 3 });
   p.turned('nose', F, [[0, -9.5], [16.5, -9.5], [17.5, -8], [17.5, -1.2], [16.3, 0], [10, 0], [9, -5], [0, -5]], { sides: 40 });
-  p.turned('display', F, [[0, -5], [7.4, -5], [6.2, -3.9], [0, -3.2]], { sides: 32 });
+  p.turned('nose', F, [[0, -5], [7.4, -5], [6.2, -3.9], [0, -3.2]], { sides: 32 });
   // The grip leans back, the trigger in front of it.
   const lean = [[X(-101), y - 18], [X(-124), y - 104], [X(-118), y - 111], [X(-84), y - 114], [X(-79), y - 108], [X(-66), y - 40], [X(-52), y - 18]];
   p.plate('grip', FRONT, lean, [], z - 14.5, z + 14.5, { breakTop: 3.4, breakBottom: 3.4 });
-  p.plate('trigger', FRONT, [[X(-62), y - 19], [X(-58), y - 34], [X(-63), y - 47], [X(-57), y - 45], [X(-51), y - 33], [X(-50), y - 19]], [], z - 5, z + 5, { breakTop: 1, breakBottom: 1 });
+  p.plate('nose', FRONT, [[X(-62), y - 19], [X(-58), y - 34], [X(-63), y - 47], [X(-57), y - 45], [X(-51), y - 33], [X(-50), y - 19]], [], z - 5, z + 5, { breakTop: 1, breakBottom: 1 });
   // The display at the back, facing the hand that is not there: blank.
-  const back = frame([X(-118.2), y + 1, z], [0, 0.985, 0.0001], [0, 0, 1]); p.plate('display', back.w[0] < 0 ? back : { ...back, u: back.v, v: back.u, w: mul(back.w, -1) }, rounded(-10, -12, 11, 12, 2, 3), [], 0, 0.7, { breakTop: 0.3 });
+  const back = frame([X(-118.2), y + 1, z], [0, 0.985, 0.0001], [0, 0, 1]); p.plate('nose', back.w[0] < 0 ? back : { ...back, u: back.v, v: back.u, w: mul(back.w, -1) }, rounded(-10, -12, 11, 12, 2, 3), [], 0, 0.7, { breakTop: 0.3 });
   return p;
 }, gun);

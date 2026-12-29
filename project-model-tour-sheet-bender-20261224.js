@@ -15,7 +15,7 @@ export const STEP = 1 / 24;
 // leaf goes than the bend (a share of it)
 export const BENDER = Object.freeze({ long: 1290, short: 372, nose: 0.8, spring: 0.02, working: 930 });
 export const SLOTS = Object.freeze({
-  'Bed, dark slate paint': { color: '#3f4346', metalness: 0.05, roughness: 0.5 },
+  'Bed, dark slate paint': { color: '#424343', metalness: 0.05, roughness: 0.5 },
   'Bed top, ground steel': { color: '#a3a6a8', metalness: 0.92, roughness: 0.34 },
   'Bed slots, black resin': { color: '#1d1d1f', metalness: 0, roughness: 0.6 },
   'Clamp bar, steel': { color: '#716c65', metalness: 0.86, roughness: 0.44, finish: { spangle: { size: 40 } } },

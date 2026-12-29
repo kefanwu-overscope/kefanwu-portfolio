@@ -71,7 +71,7 @@ for (const size of ["1440x900", "390x844x2", "768x1024", "320x568x2"]) test(`at 
       for (const word of now.told) { assert(word.size >= 11, `${where}: ${word.text} ${word.size} px`); assert(word.x0 >= -1 && word.x1 <= now.w + 1 && word.y0 >= -1 && word.y1 <= now.h + 1, `${where}: ${word.text} leaves the stage ${JSON.stringify(word)}`); for (const line of now.lines) assert(!meet(word, line), `${where}: ${word.text} on the caption`); }
       now.told.forEach((a, i) => now.told.slice(i + 1).forEach((b) => assert(!meet(a, b), `${where}: ${a.text} on ${b.text}`)));
       if (beat.id === "trials" && t === beat.holdTime) assert.deepEqual(now.told.map(w => w.text), ["First kit: ages 8 and 9", "~10 min", "Too easy, so we added steps", "Second kit: grades 8 and 9", "~45 min", "The right level"]);
-      if (beat.id === "bags" && t === beat.holdTime) assert.deepEqual(now.told.map(w => w.text), ["1","2","A","B","C","D","E"]);
+      if (beat.id === "bags" && t === beat.holdTime) assert.deepEqual(now.told.map(w => w.text).sort(), ["1","2","A","B","C","D","E"]); // (the bags come one by one: the order in the page is the order they were first seen in)
       kept.set(t, now.live);
     }
     for (const t of [...kept.keys()].reverse()) { await go(page, t); assert.equal((await seen(page)).live, kept.get(t), `${t.toFixed(2)} s, reached backwards`); }

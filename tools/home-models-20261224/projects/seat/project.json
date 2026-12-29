@@ -1,8 +1,9 @@
 {
-  "package": {"branch": "seat-tour", "commit": "58b93ee0", "manifest": "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json"},
-  "published": {"cover": "assets/editorial/seat-mk7-20261224/seat-wide-", "arrival": "assets/detail-drawing-20261224-seat/seat.21a124c17a/"},
+  "package": {"branch": "real-seat-brake", "commit": "e031130d", "manifest": "assets/studio-motion/seat-mk7-20270118/manifest.df7c2bd215572ca9.json"},
+  "published": {"arrival": "assets/detail-drawing-20261224-seat/seat.21a124c17a/"},
   "arrival": {"why": "One folded sheet: drawn top to bottom, then built.", "steps": [["*"]]},
   "exhibit": {
+    "budget": {"bytes": 122510, "triangles": 9328, "why": "The meshes are the published ones, byte for byte; the names of the new package in its record compress 5 bytes worse."},
     "maxError": 0.05,
     "leaveOut": ["group:screws-pan", "group:screws-head", "name:Tube ends, under", "name:Tube ends, upper", "name:Slanting tube, left", "name:Slanting tube, right"],
     "parts": [

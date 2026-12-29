@@ -14,7 +14,7 @@ import { check } from '../seat-mk7-20261224/check.mjs';
 import { OPEN, placeAt, share, UNITS_PER_MM } from '../seat-mk7-20261224/parts.mjs';
 
 const root = new URL('../../', import.meta.url), at = (f) => new URL(f, root), read = (f) => readFileSync(at(f), 'utf8').replace(/\r\n/g, '\n');
-const STUDIO = 'assets/studio-motion/seat-mk7-20261224/', TOUR = 'assets/model-tour/seat-mk7-20261224/', TOOL = 'tools/seat-mk7-20261224/';
+const STUDIO = 'assets/studio-motion/seat-mk7-20270118/', TOUR = 'assets/model-tour/seat-mk7-20261224/', TOOL = 'tools/seat-mk7-20261224/';
 const manifestName = readdirSync(at(STUDIO)).find((f) => f.startsWith('manifest.')), manifest = JSON.parse(read(STUDIO + manifestName));
 const MODULES = ['seat-sheet-20261224.js', 'studio-finishes-seat-20261224.js', 'project-model-tour-seat-fold-20261224.js', 'project-model-tour-seat-kits-20261224.js', 'project-model-tour-plasma-cutter-20261224.js', 'project-model-tour-sheet-bender-20261224.js'];
 const near = (a, b, by = 1e-9) => assert.ok(a.length === b.length && a.every((v, k) => Math.abs(v - b[k]) <= by), `${a} is not ${b}`);

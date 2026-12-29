@@ -26,12 +26,12 @@ export const SLOTS = Object.freeze([
   { name: 'Aluminium bead', srgb: '#8f8f8f', metalness: 0.94, roughness: 0.36, finish: { rolled: { tone: 0, grain: 0, marks: 0, wave: 0, gloss: 1 } } },
   { name: 'Edging, black rubber', srgb: '#1b1b1d', metalness: 0, roughness: 0.62, finish: { dark: { top: 0.36 } } },
   { name: 'Hook-and-loop tape', srgb: '#1b1b1d', metalness: 0, roughness: 0.95, finish: { loops: { pitch: 1.6 } } },
-  { name: 'Pad, black leather-like cloth', srgb: '#171615', metalness: 0, roughness: 0.47, finish: { hide: { size: 1.3, depth: 0.1, dent: 1 } } },
+  { name: 'Pad, black leather-like cloth', srgb: '#171615', metalness: 0, roughness: 0.47, finish: { hide: { size: 2.4, depth: 0.5, dent: 1 } } },
   { name: 'Pad, raw edge of the cloth', srgb: '#b3ada0', metalness: 0, roughness: 0.9 },
-  { name: 'Belt, blue webbing', srgb: '#26409a', metalness: 0, roughness: 0.6, finish: { webbing: { rib: 1.6, depth: 0.5, edge: 25 }, specular: 0.3 } },
+  { name: 'Belt, blue webbing', srgb: '#26409a', metalness: 0, roughness: 0.6, finish: { webbing: { rib: 1.55, depth: 0.4, edge: 25, sheen: 0.5 }, specular: 0.3 } },
   { name: 'Belt stitching, light blue', srgb: '#6d86d2', metalness: 0, roughness: 0.7 },
   { name: 'Belt patch, black', srgb: '#0f0f11', metalness: 0, roughness: 0.72, finish: { patch: { edge: 19.6, long: 171 }, specular: 0.4 } },
-  { name: 'Belt pad, black webbing', srgb: '#1a1a1c', metalness: 0, roughness: 0.78, finish: { webbing: { rib: 2.7, depth: 0.55, edge: 36 } } },
+  { name: 'Belt pad, black webbing', srgb: '#1a1a1c', metalness: 0, roughness: 0.78, finish: { webbing: { rib: 1.55, depth: 0.4, edge: 29, sheen: 0.1 } } },
   { name: 'Latch plate, bright steel', srgb: '#a3a6a9', metalness: 0.95, roughness: 0.27, finish: { bright: { scale: 3.4, low: 0.44, span: 0.36 } } },
   { name: 'Buckle, black', srgb: '#1c1c1e', metalness: 0.1, roughness: 0.38, finish: { dark: { top: 0.46 } } },
   { name: 'Adjuster, black steel', srgb: '#202124', metalness: 0.45, roughness: 0.36, finish: { dark: { top: 0.46 } } },
@@ -124,9 +124,13 @@ const strips = () => STRIPS.map(([name, panel, at, long, wide, way]) => ({ name:
 
 // ---- pads: each to its panel's edges. Where two panels meet at a bend the two pads meet too, in the plane half way between the panels ----
 const LIE = FACE + TAPE + 0.06, SCREWS = [[44.9, -212.4], [-44.9, -212.4], [0, -167.5], [0, -257.3]];
-const BACK_HIGH = 19, PAN_HIGH = 9, WING_HIGH = 17, EAR_HIGH = 23, half = (degrees) => Math.tan(degrees * Math.PI / 360), WING = half(45), EAR = half(55), PAN = half(51.255675);
+// (the height the belts lie at: the back's pad is a little lower at its border and fuller in its middle)
+const BACK_HIGH = 23.2, PAN_HIGH = 11, half = (degrees) => Math.tan(degrees * Math.PI / 360), WING = half(45), EAR = half(55), PAN = half(51.255675);
 // where, along a panel, the face of the next one would cut its own: how far a pad may come at the height it lies at (a hair short of the other)
 const upTo = (edge, tangent) => edge + ROLL[0] / MM * tangent - tangent * (LIE - FACE) - 0.35, fade = (d, over = 34) => Math.max(0, 1 - Math.max(0, d) / over);
+// (the few long soft folds of the cloth, as they lie in the photographs, by eye: from, to, depth, half width)
+const BACK_FOLDS = [[[182, 520], [70, 372], 2.2, 11], [[-184, 512], [-48, 440], 2, 12], [[-160, 318], [62, 366], 1.9, 16], [[30, 284], [180, 246], 2, 14], [[-184, 222], [-20, 168], 2, 13], [[176, 138], [38, 78], 1.9, 12], [[-74, 92], [44, 34], 1.4, 14], [[-40, 486], [84, 452], 1.6, 15]];
+const WING_FOLDS = [[[205, 452], [272, 404], 1.9, 9], [[300, 330], [232, 300], 1.7, 10], [[214, 372], [290, 366], 1.2, 12]];
 function pads(sheet) {
   const mirror = (ring, s) => (s > 0 ? ring : ring.map(([u, v]) => [-u, v])), windows = sheet.loops.slice(1).map((l) => l.map(([u, v]) => [u / MM, v / MM])).filter(isWindow);
   const side = upTo(190.5, WING), foot = -upTo(74.2, PAN), inner = 2 * 192.25 - upTo(190.5, WING), panTop = -(2 * 76.19 - upTo(74.2, PAN)), outer = upTo(308.9, EAR), ear0 = 2 * 311.05 - outer; // (the foot of each pad's border at the bends)
@@ -137,14 +141,15 @@ function pads(sheet) {
   // (the pan's screw heads press up into the foam from below; its top does not show them)
   const bump = (u, v) => 4.9 * SCREWS.reduce((m, [a, b]) => Math.max(m, Math.min(1, Math.max(0, (13 - Math.hypot(u - a, v - b)) / 5))), 0);
   const list = [
-    { name: 'Pad, back', group: 'pad-back', mesh: onPanel('back', pad(rounded([[-side, foot, 3], [side, foot, 3], [side, 529, 8], [-side, 529, 8]], 18), [], { base: LIE, high: BACK_HIGH, wall: 11, round: 8, creases: 1, seed: 1, step: 9.5, corners: [[side, 529, -2.36], [-side, 529, -0.79], [side, foot, 2.36], [-side, foot, 0.79]],
+    { name: 'Pad, back', group: 'pad-back', mesh: onPanel('back', pad(rounded([[-side, foot, 3], [side, foot, 3], [side, 529, 8], [-side, 529, 8]], 18), [], { base: LIE, high: 18.8, wall: 8.5, round: 27, crown: 5.4, reach: 60, creases: 1.6, seed: 1, step: 7.5, folds: BACK_FOLDS, corners: [[side, 529, -2.36], [-side, 529, -0.79], [side, foot, 2.36], [-side, foot, 0.79]],
+      press: (u, v) => 3 * Math.exp(-((u / 75) ** 2) - ((v - 4) / 70) ** 2), // (soft under the buckle and the belts that leave it)
       lean: (u, v) => [-Math.sign(u) * WING * fade(side - Math.abs(u)) * Math.min(1, Math.max(0, (v - 196) / 14)), PAN * fade(v - foot)] })) },
-    { name: 'Pad, pan', group: 'pad-pan', mesh: onPanel('pan', pad(rounded([[-189, -379, 5], [189, -379, 5], [189, panTop, 3], [-189, panTop, 3]], 18), windows.map(wavy), { base: LIE, under: bump, bumps: SCREWS.map(([a, b]) => [a, b, 13.5]), high: PAN_HIGH, wall: 4.6, round: 5, creases: 0.8, seed: 2, step: 8.5, corners: [[189, -379, 2.36], [-189, -379, 0.79]], lean: (u, v) => [0, -PAN * fade(panTop - v)] })) },
+    { name: 'Pad, pan', group: 'pad-pan', mesh: onPanel('pan', pad(rounded([[-189, -379, 5], [189, -379, 5], [189, panTop, 3], [-189, panTop, 3]], 18), windows.map(wavy), { base: LIE, under: bump, bumps: SCREWS.map(([a, b]) => [a, b, 13.5]), high: 10, wall: 4.6, round: 15, crown: 3, reach: 40, creases: 0.85, seed: 2, step: 7, corners: [[189, -379, 2.36], [-189, -379, 0.79]], lean: (u, v) => [0, -PAN * fade(panTop - v)] })) },
   ];
   for (const [n, s] of [['L', 1], ['R', -1]]) {
     const name = s > 0 ? 'left' : 'right', flip = (corners) => corners.map(([u, v, on]) => (s > 0 ? [u, v, on] : [-u, v, Math.PI - on])), lean = (f) => (u, v) => { const [a, b] = f(s * u, v); return [s * a, b]; };
-    list.push({ name: `Pad, wing, ${name}`, group: `pad-wing-${name}`, mesh: onPanel(`wing${n}`, pad(mirror(wing, s), [], { base: LIE, high: WING_HIGH, wall: 10, round: 7, creases: 1, seed: 3 + s, step: 8.5, corners: flip([[inner, 487, -0.9], [outer, 447, -2.3], [215.5, 213, 1.4]]), lean: lean((u) => [WING * fade(u - inner) - EAR * fade(outer - u), 0]) })) });
-    list.push({ name: `Pad, ear, ${name}`, group: `pad-ear-${name}`, mesh: onPanel(`ear${n}`, pad(mirror(ear, s), [], { base: LIE, high: EAR_HIGH, wall: 11, round: 11, creases: 1.25, seed: 6 + s, step: 7, corners: flip([[ear0, 450, -0.8], [ear0, 299, 0.8], [374, 304, 2.36], [372, 424, -2.5]]), lean: lean((u) => [EAR * fade(u - ear0, 26), 0]) })) });
+    list.push({ name: `Pad, wing, ${name}`, group: `pad-wing-${name}`, mesh: onPanel(`wing${n}`, pad(mirror(wing, s), [], { base: LIE, high: 16, wall: 8, round: 21, crown: 4, reach: 40, creases: 1.5, seed: 3 + s, step: 6.5, folds: WING_FOLDS.map(([[a, b], [c, d], ...own]) => [[s * a, b], [s * c, d], ...own]), corners: flip([[inner, 487, -0.9], [outer, 447, -2.3], [215.5, 213, 1.4]]), lean: lean((u) => [WING * fade(u - inner) - EAR * fade(outer - u), 0]) })) });
+    list.push({ name: `Pad, ear, ${name}`, group: `pad-ear-${name}`, mesh: onPanel(`ear${n}`, pad(mirror(ear, s), [], { base: LIE, high: 20, wall: 8.5, round: 22, crown: 3.5, reach: 20, creases: 1.5, seed: 6 + s, step: 6, corners: flip([[ear0, 450, -0.8], [ear0, 299, 0.8], [374, 304, 2.36], [372, 424, -2.5]]), lean: lean((u) => [EAR * fade(u - ear0, 26), 0]) })) });
   }
   return list.map((p) => ({ ...p, slot: 'Pad, black leather-like cloth', visible: false }));
 }
@@ -249,7 +254,7 @@ function beads(sheet) {
 }
 // The pale raw edge of the cloth that shows where a wing's pad lies against the back's.
 function rawEdges() {
-  return both([(n, s) => { const u = 2 * 192.25 - upTo(190.5, WING), rows = Array.from({ length: 41 }, (unused, k) => { const t = k / 40; return { at: [s * (u + 5.35 + 0.35 * Math.sin(9 * t + s)), 222 + 256 * t, LIE + 13.2 + 0.8 * Math.sin(14 * t + 2 * s) + 0.5 * Math.sin(31 * t)], x: [0.924, 0, 0.383 * s].map((v, c) => (c ? v : v)), y: [-0.383 * s, 0, 0.924] }; });
+  return both([(n, s) => { const u = 2 * 192.25 - upTo(190.5, WING), rows = Array.from({ length: 41 }, (unused, k) => { const t = k / 40; return { at: [s * (u + 5.35 + 0.35 * Math.sin(9 * t + s)), 222 + 256 * t, LIE + 13.3 + 0.5 * Math.sin(14 * t + 2 * s) + 0.3 * Math.sin(31 * t)], x: [0.924, 0, 0.383 * s].map((v, c) => (c ? v : v)), y: [-0.383 * s, 0, 0.924] }; });
     return { name: `Pad, raw edge, ${s > 0 ? 'left' : 'right'}`, group: `pad-wing-${s > 0 ? 'left' : 'right'}`, slot: 'Pad, raw edge of the cloth', visible: false, mesh: onPanel(`wing${n}`, sweep(rows.map((r) => ({ ...r, x: scale(r.x, -1) })), [[-0.35, -1.3], [0.35, -1.3], [0.35, 1.3], [-0.35, 1.3]], { crease: 30 })) }; }]);
 }
 

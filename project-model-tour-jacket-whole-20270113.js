@@ -4,9 +4,10 @@
 // tools/jacket-whole-20270113/README.md. Move the battery or the heater here, then run the build.
 export const BATTERY = Object.freeze({ at: [-52, -87.5, 32.4], size: [151, 95, 65] }); // its middle: on the board's free corner, under the cold-side fan
 export const HEATER = Object.freeze({ at: [5, 231, 78], tube: 30, fanSide: -1 });      // its tube's middle, across the top of the bag; the fan at the left end (-1)
-export const HOSE = Object.freeze({ crest: 55.5, valley: 51.2, pitch: 12 });
+export const HOSE = Object.freeze({ crest: 56.6, valley: 51.2, pitch: 33 }); // pitch: from one turn of its wire to the next (photographs: about a third of its width)
 export const OPENING = Object.freeze({ cold: { at: [-180.77, -205, -81.42], out: [-0.8, 0, 0.6] }, hot: { at: [180.77, -205, -81.42], out: [0.8, 0, 0.6] }, radius: 50.8 });
 export const PIECES = Object.freeze({ 'Jacket shell': [0, 20, -172], 'Jacket sleeve, left': [-285, 20, -200], 'Jacket sleeve, right': [285, 20, -200] }); // the shell's three pieces, each stored about this place
+export const HOOD = Object.freeze([0, 366, -90]); // the hood, stored about this place
 export const MIDDLE = Object.freeze([0, 0, -168]); // the jacket's own upright
 const PORT = { cold: { at: [-170, 63, 71.825], out: [-1, 0, 0] }, hot: { at: [HEATER.at[0] + 173, HEATER.at[1], HEATER.at[2]], out: [1, 0, 0] } };
 export const ports = PORT;

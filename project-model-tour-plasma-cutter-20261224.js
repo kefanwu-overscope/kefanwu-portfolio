@@ -19,7 +19,7 @@ export const LEAD = 400; // where the lead leaves the torch, mm over its tip
 export const TABLE = Object.freeze({ half: Object.freeze([452, 550]), kerf: 1.8, standoff: 2.6, lift: 9, middle: 107.5 });
 export const SLOTS = Object.freeze({
   'Slats, burnt steel': { color: '#6b5f55', metalness: 0.45, roughness: 0.78, finish: { spangle: { size: 26 } } },
-  'Table, grey paint': { color: '#4d5660', metalness: 0.05, roughness: 0.55 },
+  'Table, grey paint': { color: '#565757', metalness: 0.05, roughness: 0.55 },
   'Pan, galvanised': { color: '#55585b', metalness: 0.35, roughness: 0.75, finish: { spangle: { size: 34 } } }, // (dull and in the slats' shade)
   'Hold-down, black oxide': { color: '#2b2b2d', metalness: 0.55, roughness: 0.42 },
   'Stud and nut, zinc': { color: '#a9acb0', metalness: 0.92, roughness: 0.34 },

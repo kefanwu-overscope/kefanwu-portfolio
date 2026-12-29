@@ -125,6 +125,9 @@ async function exhibit({ key, project, source, folder }) {
     changes.push(material.name);
   }
   for (const wanted of Object.keys(wish.materials || {})) if (!manifest.materials.some((material) => material.name === wanted)) throw new Error(`exhibit.materials names "${wanted}", which this package does not have`);
+  // oneFinish: [[selectors, material], ...]   a part of two finishes in one of them, so that it can be thinned as one piece (steering's wheel plate and its edge)
+  for (const [selectors, finish] of wish.oneFinish || []) for (const node of manifest.nodes) if (matches(selectors, part(node))) { const slot = manifest.materials.findIndex((material) => material.name === finish);
+    if (slot < 0) throw new Error(`exhibit.oneFinish names "${finish}", which this package does not have`); Object.assign(node, { materialIndices: [slot] }); node.geometry.groups = [{ start: 0, count: node.geometry.index.count, materialIndex: 0 }]; changes.push(`${node.name}: ${finish}`); }
   const left = manifest.nodes.filter((node) => wish.leaveOut && matches(wish.leaveOut, part(node)));
   for (const node of left) { node.visible = false; delete node.initialTracks?.visible; }
   // Flat coordinates that only a finish of the page's own drew on are weight the room never uses.

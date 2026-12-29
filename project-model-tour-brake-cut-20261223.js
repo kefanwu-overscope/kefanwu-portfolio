@@ -68,14 +68,16 @@ export function rotorCut({ mm, middle, upright = false, shown }) {
   const c = Math.cos(60 * DEG), s = Math.sin(60 * DEG), frame = { origin: [middle[0], middle[1], middle[2] + ROTOR.thickness / 2 * mm], x: [c, s, 0], y: [-s, c, 0], z: [0, 0, 1], unit: mm };
   const jet = { standoff: 4, wide: 1.5 }, spray = { size: 1.9, splash: 1.4 }, stays = CUT.loops.filter((loop) => loop.index === BORE || OVER.includes(loop.index));
   for (const loop of stays) loop.slug = false;
-  const kit = createCutParts(CUT, { name: 'cut', frame, metal: PLATE_IRON, clock: (pose) => pose.channels.cut, water: { ...basinAt(MIDDLE), toward: [0, -1] }, jet, spray, clamps: CLAMPED });
+  // (its water is pale, not basinAt's dark grey, which going white round the plate looked like a ring of smoke)
+  const kit = createCutParts(CUT, { name: 'cut', frame, metal: PLATE_IRON, clock: (pose) => pose.channels.cut, water: { ...basinAt(MIDDLE), tone: '#8b9694', toward: [0, -1] }, jet, spray, clamps: CLAMPED });
   const rooms = upright ? [150, 250] : [170, 300], room = (near) => [2400 + (rooms[0] - 2400) * near ** 0.5, 3600 + (rooms[1] - 3600) * near ** 0.5];
   const machine = waterjetMachine(kit, { middle: MIDDLE, standoff: jet.standoff, file: '../waterjet-20261223/waterjet.glb.gz', head: { start: 100, down: 0.8, away: 180, up: 0.7, park: upright ? [560, 120] : [420, 200], leave: 0.9 },
     shown: ({ channels }) => { const now = shown(channels); return { bed: now.bed, bridge: now.bridge, head: now.head, fade: room(now.near) }; } });
   // What is cut out of the middle and what lies on a slat: the kit's own slugs, let go never.
   const { lift } = CUT.pieces[0];
   // (they stay, so the gap round each stays dark until the disc is lifted from it: for the kit a loop's gap opens to the light when its middle drops)
-  const parts = kit.parts.map((part) => (part.name !== 'cut-piece' ? part : { ...part, build: () => { const closes = stays.map((loop) => loop.closes); for (const loop of stays) loop.closes = lift.from - CUT.drop.after; try { return part.build(); } finally { stays.forEach((loop, k) => { loop.closes = closes[k]; }); } } }));
+  // (the bar clamps in a neutral dark grey: the kit's own coat is a violet slate, which other tours still wear)
+  const parts = kit.parts.map((part) => (part.name === 'cut-clamps' ? { ...part, material: { ...part.material, color: '#38393a' } } : part.name !== 'cut-piece' ? part : { ...part, build: () => { const closes = stays.map((loop) => loop.closes); for (const loop of stays) loop.closes = lift.from - CUT.drop.after; try { return part.build(); } finally { stays.forEach((loop, k) => { loop.closes = closes[k]; }); } } }));
   const slugs = kit.parts.find((part) => part.name === 'cut-slugs'), CORE = { ...slugs, name: 'cut-core', cast: true, build: () => slugGeometry({ ...CUT, loops: stays.map((loop) => ({ ...loop, slug: true })), drop: { ...CUT.drop, after: 1e5 } }) };
   // The shade in the plate's opening while the disc rises out of it: without it the opening's edge under the disc reads as the disc's own thickness.
   // A flat dark plane as wide as the disc, just over the slats; the middle and the cut-outs that stay lie on top of it.

@@ -96,7 +96,10 @@ test('Steering weave stays source-local, opaque and restricted to its existing c
   assert.equal(JSON.stringify(input), original);
   const assigned = manifests.steering.nodes.filter(node => (node.geometry.groups || []).some(group =>
     manifests.steering.materials[node.materialIndices[group.materialIndex]] === input));
-  assert.deepEqual(assigned.map(node => node.name), ['mat_printed_part_10']);
+  // (realism-20270118: the live plate carries the twill by its own coordinates; the slot stays for the packages before it, on no part)
+  assert.deepEqual(assigned.map(node => node.name), []);
+  const plate = manifests.steering.nodes.find(node => node.name === 'mat_printed_part_10');
+  assert.deepEqual(plate.materialIndices.map(i => manifests.steering.materials[i].name), ['Carbon twill wheel plate', 'Carbon wheel plate, cut edge']); assert(plate.geometry.uv);
   material.dispose();
 });
 

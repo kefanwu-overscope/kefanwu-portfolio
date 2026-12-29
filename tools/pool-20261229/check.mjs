@@ -13,7 +13,7 @@ import { aboutY, writeChain, writeTube } from '../../pool-shapes-20261229.js';
 import { TOUR } from '../../project-model-tour-pool-20261229.js';
 import { channelsAt } from '../home-models-20261224/projects/pool/card.mjs';
 import { RESTING, RIG, SCENE } from '../../project-model-tour-pool-rig-20261229.js';
-const root = new URL('../../assets/studio-motion/pool-20261230/', import.meta.url), manifest = JSON.parse(readFileSync(new URL(readdirSync(root).find((name) => name.startsWith('manifest.')), root)));
+const root = new URL('../../assets/studio-motion/pool-20270118/', import.meta.url), manifest = JSON.parse(readFileSync(new URL(readdirSync(root).find((name) => name.startsWith('manifest.')), root)));
 const fps = Number(process.argv[process.argv.indexOf('--fps') + 1]) || 30, list = process.argv.includes('--list'), state = RIG.prepare(manifest);
 const SOFT = new Set(['chain', 'tube_0', 'tube_1', 'clear_glint', 'clear_line', 'mark_motor', 'mark_rack', 'ball', 'test_bolt', 'epoxy', 'rocker_marks']);
 const all = parts().filter((p) => p.mesh), bodies = all.filter((p) => !SOFT.has(p.name)).map((p) => ({ name: p.name, group: p.group, position: Float64Array.from(atRest(p).position), index: Array.from(p.mesh.index) }));

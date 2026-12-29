@@ -1,5 +1,15 @@
 # Homepage presentation
 
+## Phones: one card a project, on white · 2026-12-28
+
+Label `real-20270118`, parent `9cafc3b1`. The owner saw two drafts and answered: "用白底的b，继续" (draft B, on a white ground). Draft A, the grey tile and the `?cards=` switch are gone. The sizes, the 480 px limit, the hairline and the hidden dot are agent decisions.
+
+- **Up to 480 px.** Number, name and year on one line (up to 370 px the year stands a line lower, beside the team), the team and role under them, then the picture across the whole window (1.8:1), then the result at 17 px. Space and one hairline part two cards; the first has none above it. The list is about 6,500 px long at 390 px; the rows were 2,900.
+- **481 to 600 px** keeps the compact rows, wider windows their columns.
+- **Crops** come from every frame of each card's pass: `python tools/phone-cards-20270118/crops.py --write` measures them again and writes both the rule and the first step of each cover's `sizes`. Run it after a project's card frames change.
+- **Movement** is as before (hold the picture; it never takes the scroll). At rest the slider's dot is hidden, because no line stands under it here; it comes with the preview or the keyboard focus, and takes no touch before that, so a tap on the picture's foot opens the project. The preview frames are 640 px wide, so on a phone with a 3x screen the moving picture is softer than the cover.
+- **New models** on ten cards (steering, brake, jA/Cket, material testing, Mk.7 seat, LineFollower, Pool Sniper, Telecaster, education kit, FTC): covers, frames and line drawings of `home-models-20270118`, manifest `assets/exploded/manifest-white-20270118.json`.
+
 ## The steering card's result is the free play · 2026-12-27
 
 Parent `dfb26c72`. The result line reads "Steering free play cut from 5° to about 1°.", as on the detail page (it was the reach and the 0.9 kg taken off the bearing cages). The owner approved the change; the wording is ours. The two angles are inked. Title, year, meta, cover and movement are unchanged.

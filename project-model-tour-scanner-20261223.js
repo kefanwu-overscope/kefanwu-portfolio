@@ -65,7 +65,7 @@ const JOIN = Object.freeze({
   servo: { ...view(-62, 15), fit: SCANNER, at: [4], points: [...FIELD, SLEEVE], margin: 1.05, lens: 12, phone: { ...view(-76, 14) } },
   drive: { ...view(-30, 42), fit: [...SCANNER, 'target'], points: [SLEEVE], at: [2.4], margin: 1.04, lens: 12, phone: { ...view(-58, 34) } },
   homing: { ...view(-20, 15), fit: FRAME_GROUPS, points: [SLEEVE], at: [0.1], margin: 1.04, lens: 14 },
-  stop: { ...view(-18, 17), aim: cad([80, 95, 150]), span: mm(290, 182), margin: 1.08, lens: 14, phoneSpan: mm(262, 230), phoneShift: mm(24, 0) },
+  stop: { ...view(-18, 17), aim: cad([128, 150, 150]), span: mm(420, 372), margin: 1.03, lens: 14, phoneSpan: mm(300, 400), phoneShift: mm(-30, 0) },
   calibration: { ...view(-118, 46), aim: cad([240, 140, 95]), span: mm(660, 470), margin: 1.04, lens: 14, phoneSpan: mm(560, 560) }, // (all of the scanner)
   raster: { ...view(-126, 18), ...SCANNED },
   box: { ...view(48, 20), fit: SCANNER, at: [0.1], margin: 1.08, lens: 13 },
@@ -126,11 +126,11 @@ const DRIVE = {
   title: text('Gantry transmission', 'caseStudySupplements.scanner.sections[0].items[0].label'),
   line: text('Dual lead screws drive Y; a belt-driven carriage controls X.', `${WORD}chapters[0].note`),
   leader: null, duration: 8, travel: [0, CUT], caption: [0.9, 7.0], hold: 3.4,
-  camera: { ...view(-28, 13), aim: cad([62, 135, 155]), span: mm(300, 238), lens: 16,
+  camera: { ...view(-28, 13), aim: cad([110, 150, 155]), span: mm(420, 372), lens: 16,
     path: [
       { t: CUT, ...JOIN.drive, ...view(-26, 40), at: [0.1], phone: { ...view(-54, 32) } },
-      { t: 1.7, ...view(-30, 13), aim: cad([62, 135, 155]), span: mm(300, 238), lens: 16, phoneSpan: mm(210, 260) },
-      { t: 4.0, ...view(-25, 13), aim: cad([64, 150, 155]), span: mm(300, 240), lens: 16, phoneSpan: mm(210, 260) },
+      { t: 1.7, ...view(-30, 13), aim: cad([110, 150, 155]), span: mm(420, 372), lens: 16, phoneSpan: mm(290, 400) },
+      { t: 4.0, ...view(-25, 13), aim: cad([110, 152, 155]), span: mm(420, 372), lens: 16, phoneSpan: mm(290, 400) },
       { t: 5.8, ...view(-22, 15), fit: FRAME_GROUPS, points: [SLEEVE], at: [6], margin: 1.04, lens: 14 },
       { t: 8, ...JOIN.homing, at: [7.9] },
     ] },
@@ -193,9 +193,9 @@ const RECONSTRUCTION = {
   title: text('Measured samples and reconstruction', `${WORD}chapters[3].title`),
   line: text('The scan reconstructs the test object’s outline.', `${WORD}engineering.checks[2][2]`),
   evidence: text('Processed measurement', `${WORD}engineering.checks[2][3]`),
-  leader: null, duration: 8, travel: [0, CUT], caption: [0.8, 7.2], hold: 5.0,
-  camera: { ...FACED, panel: 'picture', path: [{ t: CUT, ...JOIN.raster, panel: 'scan' }, { t: 2.0, ...FACED }, { t: 8, ...FACED }] },
-  overlays: [scanPicture(null, [7.4, 7.98], { moves: [0.1, 1.9], melt: [1.9, 3.7] })],
+  leader: null, duration: 8, travel: [0, CUT], caption: [0.8, 7.2], hold: 5.8, // (the surface takes its time, and the view keeps turning a little: nothing stands still)
+  camera: { ...FACED, panel: 'picture', path: [{ t: CUT, ...JOIN.raster, panel: 'scan' }, { t: 2.0, ...FACED }, { t: 8, ...FACED, ...view(-164, 7) }] },
+  overlays: [scanPicture(null, [7.4, 7.98], { moves: [0.1, 1.9], melt: [1.9, 5.4] })],
   pose: [], lines: [], clear: [{ parts: PACKAGE, out: [0.05, 0.6], dissolve: true }],
   channels: run(8, { object: [[0, 1], [7.4, 1], [7.98, 0]], across: [[0, now.across], [6, now.across], [6.001, 0]], lift: [[0, now.lift], [6, now.lift], [6.001, 0]], scan: [[0, RASTER.rows], [7.9, RASTER.rows], [7.901, 0]] }),
 };
@@ -214,12 +214,12 @@ const FRAME_BEAT = {
   camera: { ...view(8, 20), fit: FRAME_GROUPS, at: [9.6], margin: 1.02, lens: 14,
     path: [
       { t: CUT, ...view(26, 24), aim: cad([215, 70, 110]), span: mm(520, 230), margin: 1.03, lens: 14 },
-      { t: 1.15, ...view(38, 20), aim: cad([96, 72, 135]), span: mm(300, 178), margin: 1, lens: 16, phoneSpan: mm(230, 260) }, // one tower, and its bolts
-      { t: 1.9, ...view(41, 19), aim: cad([98, 80, 130]), span: mm(300, 200), margin: 1, lens: 16, phoneSpan: mm(230, 270) },
-      { t: 2.7, ...view(60, 16), aim: cad([110, 170, 100]), span: mm(420, 360), margin: 1, lens: 15, phone: { aim: cad([110, 122, 100]), span: mm(290, 490) } }, // its side plate, from the inside, where its screws are
+      { t: 1.15, ...view(38, 20), aim: cad([200, 50, 120]), span: mm(600, 390), margin: 1, lens: 16, phoneSpan: mm(400, 330) }, // one tower, and its bolts
+      { t: 1.9, ...view(41, 19), aim: cad([200, 70, 120]), span: mm(600, 400), margin: 1, lens: 16, phoneSpan: mm(400, 340) },
+      { t: 2.7, ...view(60, 16), aim: cad([205, 135, 100]), span: mm(600, 460), margin: 1, lens: 15, phone: { aim: cad([140, 122, 100]), span: mm(400, 490) } }, // its side plate, from the inside, where its screws are
       { t: 4.7, ...view(20, 19), fit: FRAME_GROUPS, at: [9.6], points: ABOVE, margin: 1.02, lens: 14 },
-      { t: 5.9, ...view(12, 14), aim: cad([200, 282, 150]), span: mm(430, 240), margin: 1, lens: 15, phone: { aim: cad([212, 200, 150]), span: mm(400, 480) } }, // the nuts on their lead screws
-      { t: 7.1, ...view(13, 16), aim: cad([215, 250, 150]), span: mm(450, 260), margin: 1, lens: 15, phone: { aim: cad([215, 195, 150]), span: mm(420, 480) } },
+      { t: 5.9, ...view(12, 14), aim: cad([215, 172, 150]), span: mm(480, 385), margin: 1, lens: 15, phone: { aim: cad([212, 200, 150]), span: mm(400, 480) } }, // the nuts on their lead screws
+      { t: 7.1, ...view(13, 16), aim: cad([215, 170, 150]), span: mm(480, 385), margin: 1, lens: 15, phone: { aim: cad([215, 195, 150]), span: mm(420, 480) } },
       { t: 8.6, ...view(10, 20), fit: FRAME_GROUPS, at: [9.6], margin: 1.02, lens: 14 },
       { t: 10.2, ...view(6, 19), fit: FRAME_GROUPS, at: [9.6], margin: 1.02, lens: 14 },
     ] },
@@ -240,11 +240,11 @@ const TOLERANCE = {
   title: text('X-axis drag', 'caseStudySupplements.scanner.sections[0].items[7].label'),
   line: text('The guide rods, about 0.8 mm further apart at the right end, only add drag.', 'caseStudySupplements.scanner.sections[0].items[7].value'),
   leader: null, duration: 6.8, travel: [0, CUT], caption: [0.9, 6.3], hold: 3.6,
-  camera: { ...view(1, 9), aim: cad([244, 222, 146]), span: mm(430, 190), margin: 1, lens: 14, phoneSpan: mm(400, 200),
+  camera: { ...view(1, 9), aim: cad([222, 158, 146]), span: mm(490, 372), margin: 1, lens: 14, phoneSpan: mm(560, 372),
     path: [
       { t: CUT, ...view(6, 19), fit: FRAME_GROUPS, at: [0.1], margin: 1.02, lens: 14 },
-      { t: 1.4, ...view(2, 10), aim: cad([244, 222, 146]), span: mm(430, 190), margin: 1, lens: 14, phoneSpan: mm(400, 200) },
-      { t: 5.5, ...view(0, 8), aim: cad([244, 222, 146]), span: mm(430, 190), margin: 1, lens: 14, phoneSpan: mm(400, 200) },
+      { t: 1.4, ...view(2, 10), aim: cad([222, 158, 146]), span: mm(490, 372), margin: 1, lens: 14, phoneSpan: mm(560, 372) },
+      { t: 5.5, ...view(0, 8), aim: cad([222, 158, 146]), span: mm(490, 372), margin: 1, lens: 14, phoneSpan: mm(560, 372) },
       { t: 6.8, ...JOIN.box, ...view(24, 21), at: [6.7] },
     ] },
   pose: [], lines: [],

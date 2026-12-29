@@ -68,7 +68,8 @@ const SIZES = (zoom) => `(max-width: 600px) min(64vw, 308px), ${[[720, 60, 2], [
 for (const key of whole) {
   const img = picture(text('index.html'), key), { srcset } = sets[key].cover, wide = settings[key].windows?.wide;
   let next = img.replace(/ src="[^"]*"/, ` src="${srcset.find((one) => one.width === 960).url}"`).replace(/ srcset="[^"]*"/, ` srcset="${srcset.map((one) => `${one.url} ${one.width}w`).join(', ')}"`);
-  if (wide) next = next.replace(/ sizes="[^"]*"/, ` sizes="${SIZES(wide.zoom)}"`);
+  // (the first step, up to 480 px, is the phone card's: tools/phone-cards-20270118/crops.py writes it with the crop, after this)
+  if (wide) next = next.replace(/ sizes="(\(max-width: 480px\) \d+vw, )?[^"]*"/, (_, phoneCard = '') => ` sizes="${phoneCard}${SIZES(wide.zoom)}"`);
   if (settings[key].alt) next = next.replace(/ alt="[^"]*"/, ` alt="${settings[key].alt}"`);
   else byHand.push({ key, where: 'index.html', what: `the cover's alt text still says ${/ alt="[^"]*"/.exec(img)[0].trim()}: does it fit the new picture? (project.json, "alt")` });
   edit('index.html', img, next, `${key}: the card's cover${wide ? ', and the size it is drawn at' : ''}`);
@@ -207,6 +208,7 @@ if (process.env.HOME_MODELS_WORK) fs.writeFileSync(path.join(process.env.HOME_MO
 console.log(`${whole.join(', ') || 'nothing whole yet'}: ${newManifest} (${manifest.chunkTransport.frameCount} frames, ${manifest.chunkTransport.chunkCount} chunks, ${manifest.chunkTransport.bytes} bytes)`);
 console.log(`room: ${before.bytes} -> ${total.bytes} bytes, ${before.triangles} -> ${total.triangles} triangles${total.bytes > before.bytes || total.triangles > before.triangles ? '   HEAVIER THAN PUBLISHED' : ''}`);
 for (const one of new Set(edits.map(({ file, what }) => `  ${file}: ${what}`))) console.log(one);
+if (whole.length) byHand.push({ key: whole.join(', '), where: 'home-20261120.css and index.html', what: 'the phone cards\' crops (up to 480 px): python tools/phone-cards-20270118/crops.py --write, after --apply' });
 if (byHand.length) console.log('By hand:'); for (const { key, where, what } of byHand) console.log(`  ${key}, ${where}: ${what}`);
 if (left.length) console.log('Still named (the pinned story, records and history may keep them):'); for (const { key, file, names } of left) console.log(`  ${key}, ${file}: ${names.slice(0, 2).join(', ')}${names.length > 2 ? ` and ${names.length - 2} more` : ''}`);
 if (!whole.length && !problems.length) problems.push('nothing to join: no project in sets/ has all five steps');

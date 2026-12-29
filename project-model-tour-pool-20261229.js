@@ -42,33 +42,37 @@ const PULLED = FULL.rack, HALF = (FULL.rack + REST.rack) / 2, ROCK = 0.16;
 const COVERS = ['clear', 'cover', 'battery', 'laser'], NEAR = ['trigger_frame_2', 'trigger_bar_1', 'trigger_screws_near'];
 const LAUNCHER = ['side', 'floor', 'front', 'spacers', 'pinion', 'bearings', 'motor_turns', 'motor', 'idler', 'chain', 'rack', 'slide', 'latches', 'trigger', 'cue', 'tubes', 'switch', 'rocker', ...COVERS];
 const DRIVING = ['pinion', 'motor_turns', 'motor', 'idler', 'chain', 'rack', 'slide'];
+// On a phone the stage stands upright and the launcher is long: there its wide views look more along the cue and from higher up, so that it runs up the
+// stage and fills it (camera.phone, the renderer's own field; every key of one view carries the same, so the views still meet at each beat's end).
+const tall = (az, el, wide, high, at) => ({ phone: { ...view(az, el), phoneSpan: [wide * U, high * U], ...(at ? { aim: poolAt(...at) } : {}) } });
 const JOIN = Object.freeze({
-  whole: see(-46, 24, [-8, 10, 62], 510, 330, [450, 400]),
-  long: see(-24, 21, [-8, 10, 62], 600, 330, [560, 430]),
-  apart: see(-24, 20, [0, 10, 86], 800, 480, [640, 620]),
+  whole: see(-46, 24, [-8, 10, 62], 510, 330, [450, 400], tall(-60, 38, 300, 430, [-20, 0, 60])),
+  long: see(-24, 21, [-8, 10, 62], 600, 330, [560, 430], tall(-66, 42, 300, 440, [-20, 0, 60])),
+  apart: see(-24, 20, [0, 10, 86], 800, 480, [640, 620], tall(-60, 34, 520, 600, [0, -50, 86])),
   drive: see(-10, 8, [104, 0, 62], 330, 190, [320, 250]),
   pull: see(-8, 9, [-6, 0, 108], 590, 330, [545, 420]),
   hook: see(-8, 9, [-80, 0, 38], 315, 160, [214, 190], { phoneShift: [44 * U, 0] }),
   shots: see(-6, 12, [-262, 0, 130], 1080, 470, [1060, 640]),
-  laser: see(-38, 24, [-200, 0, 30], 860, 420, [720, 640]),
+  laser: see(-38, 24, [-200, 0, 30], 860, 420, [720, 640], tall(-54, 25, 640, 640, [-300, 0, -20])),
 });
 
+const LONG_ON = { ...JOIN.long, ...view(-15, 20), ...tall(-60, 38, 300, 440, [-20, 0, 60]) }, LONG_OFF = { ...JOIN.long, ...view(-20, 16), ...tall(-65, 40, 390, 480, [-14, -26, 64]) }, LASER_ON = { ...JOIN.laser, ...view(-46, 22), ...tall(-58, 27, 640, 640, [-300, 0, -20]) }; // (where one beat ends and the next begins)
 const GOAL = {
   id: 'goal', eyebrow: 'Goal', title: text('Adjustable cue power and aiming', `${PAGE}chapters[0].title`), line: text('Reduce the need for a traditional pool stance and striking motion.', `${PAGE}engineering.goal`),
   leader: null, duration: 5.9, travel: [0.2, 1.4], caption: [0.6, 5.5], hold: 3.2,
-  camera: { early: true, ...JOIN.whole, path: [{ t: 3.4, ...JOIN.long }, { t: 5.9, ...JOIN.long, ...view(-15, 20) }] },
+  camera: { early: true, ...JOIN.whole, path: [{ t: 3.4, ...JOIN.long }, { t: 5.9, ...LONG_ON }] },
   pose: [], lines: [], channels: run(5.9),
 };
 const PACKAGE = {
   id: 'package', eyebrow: 'Layout', title: text('Compact package', `${LOADING}[1].label`), line: text('Drive, rack, trigger and cue share a housing 53 mm wide.', `${LOADING}[1].value`),
   leader: null, duration: 7.0, travel: [0, CUT], caption: [0.6, 6.5], hold: 3.4,
-  camera: { ...JOIN.apart, path: [{ t: CUT, ...JOIN.long, ...view(-15, 20) }, { t: 1.7, ...JOIN.apart }, { t: 4.2, ...JOIN.apart, ...view(-30, 21) }, { t: 6.6, ...JOIN.long, ...view(-20, 16) }, { t: 7.0, ...JOIN.long, ...view(-20, 16) }] },
+  camera: { ...JOIN.apart, path: [{ t: CUT, ...LONG_ON }, { t: 1.7, ...JOIN.apart }, { t: 4.2, ...JOIN.apart, ...view(-30, 21), ...tall(-66, 37, 570, 640, [0, -84, 84]) }, { t: 6.6, ...LONG_OFF }, { t: 7.0, ...LONG_OFF }] },
   pose: [], lines: [], explode: { whole: [[0.2, 0], [2.0, 1], [4.2, 1], [6.5, 0]] }, channels: run(7.0),
 };
 const DRIVE = {
   id: 'drive', eyebrow: 'Drive', title: text('Drive ratio', `${LOADING}[2].label`), line: text('The 2:1 chain drive halves the motor’s speed and doubles its torque at the pinion.', `${LOADING}[2].value`),
   leader: null, duration: 11.0, travel: [0, CUT], caption: [0.6, 10.5], hold: 8.4,
-  camera: { ...JOIN.drive, path: [{ t: CUT, ...JOIN.long, ...view(-20, 16) }, { t: 1.7, ...JOIN.drive }, { t: 11.0, ...JOIN.drive, ...view(-2, 5) }] },
+  camera: { ...JOIN.drive, path: [{ t: CUT, ...LONG_OFF }, { t: 1.7, ...JOIN.drive }, { t: 11.0, ...JOIN.drive, ...view(-2, 5) }] },
   pose: [], lines: [], clear: [grain(LAUNCHER.filter((name) => !DRIVING.includes(name)), [0, 0.6])],
   channels: run(11.0, { solo: at(0.65, 0, 1), open: at(0.65, 0, 1), marks: at(0.65, 0, 1), idler: [[0, IDLER_SET], [0.8, IDLER_SET], [1.6, IDLER.loose], [2.4, IDLER.loose], [3.5, IDLER_SET]], rocker: [[0, 0], [4.2, 0], [4.4, ROCK], [9.6, ROCK], [9.8, 0]], rack: [[0, REST.rack], [4.4, REST.rack], [9.6, REST.rack + 20 * Math.PI, 'steady']] }),
   overlays: [pool(['tension'], [1.5, 1.9], [3.7, 4.0]), pool(['turns'], [4.1, 4.4], [10.5, 10.9])],
@@ -105,31 +109,32 @@ const SHOTS = {
 const LASER = {
   id: 'laser', eyebrow: 'Aim', title: text('Laser', `${LOADING}[5].label`), line: text('A laser line on the cloth shows the shot direction.', `${LOADING}[5].value`),
   leader: null, duration: 5.4, travel: [0, CUT], caption: [0.6, 5.0], hold: 3.0,
-  camera: { ...JOIN.laser, path: [{ t: CUT, ...JOIN.shots }, { t: 1.8, ...JOIN.laser }, { t: 5.4, ...JOIN.laser, ...view(-46, 22) }] },
+  camera: { ...JOIN.laser, path: [{ t: CUT, ...JOIN.shots }, { t: 1.8, ...JOIN.laser }, { t: 5.4, ...LASER_ON }] },
   pose: [], lines: [], clear: [grain(['ball'], [0, 0.35], [0.6, 1.0])],
   channels: run(5.4, { chart: at(0.02, 1, 0), ghost: at(0.02, 0.5, 0), full: at(0.02, 1, 0), ball: at(0.45, 1 + ROLL, 1), rack: [[0, PULLED], [0.4, PULLED], [1.4, LOW], [1.6, CATCH], [1.85, REST.rack]], held: at(1.6, 0, 1), laser: [[0, 0], [1.9, 0], [3.1, 1]] }),
 };
 const PLATE = {
   id: 'plasma', eyebrow: 'Plasma', title: text('First plates', `${CUE_WORK}[5].label`), line: text('Screw holes needed 0.010 in accuracy; plasma cutting could not even keep them round.', `${CUE_WORK}[5].value`),
   leader: null, duration: 8.0, travel: [0, CUT], caption: [0.8, 7.5], hold: 5.0,
-  camera: { ...see(-14, 48, [0, 0, 2], 292, 200, [230, 270]), path: [{ t: CUT, ...JOIN.laser, ...view(-46, 22) }, { t: 0.55, ...JOIN.laser, ...view(-45, 22) }, { t: 0.56, ...see(-22, 40, [0, 0, 6], 340, 230, [250, 300]), cut: true }, { t: 4.9, ...see(-14, 48, [-14, 0, 6], 320, 214, [230, 270], { phoneShift: [14 * U, 0] }) }, { t: 6.2, ...see(-62, 42, [44, 26, 106], 150, 100, [96, 116]) }, { t: 8.0, ...see(-64, 42, [44, 26, 106], 144, 96, [94, 112]) }] },
-  pose: [], lines: [], clear: [grain([...LAUNCHER, 'ball'], [0, 0.5]), grain(['torch'], [4.8, 5.1], [0.6, 1.0]), grain(['plasma_table'], null, [0.6, 1.0])],
+  camera: { ...see(-14, 48, [0, 0, 2], 292, 200, [230, 270]), path: [{ t: CUT, ...LASER_ON }, { t: 0.55, ...LASER_ON }, { t: 0.56, ...see(-22, 40, [0, 0, 14], 360, 244, [250, 300]), cut: true }, { t: 4.9, ...see(-14, 48, [-14, 0, 14], 342, 234, [230, 270], { phoneShift: [14 * U, 0] }) }, { t: 6.2, ...see(-62, 42, [0, 0, 92], 300, 200, [240, 270]) }, { t: 8.0, ...see(-64, 42, [0, 0, 92], 294, 196, [236, 266]) }] },
+  overlays: [{ kind: 'edge', draw: [0.6, 1.0], out: [4.8, 5.1] }], // (the torch runs out over the stage's top)
+  pose: [], lines: [], clear: [grain([...LAUNCHER, 'ball'], [0, 0.5]), grain(['torch'], null, [0.6, 1.0]), grain(['torch'], [4.8, 5.1]), grain(['plasma_table'], null, [0.6, 1.0])],
   channels: run(8.0, { scene: flip(0, [0.55, SCENE.plasma]), table: [[0, 1], [0.45, 0]], laser: [[0, 1], [0.35, 0]], ball: at(0.52, 1, 0), bed: [[0, 0], [0.56, 0], [1.0, 1]], piece: [[0, 0], [0.56, 0], [1.0, 1]], plasma: [[0, 0], [0.6, 0], [5.6, 5.0, 'steady']], torch: [[0, 40], [0.7, 40], [1.25, 0], [4.65, 0], [5.15, 260]], bolt: [[0, 0], [5.5, 0], [5.501, 0.01], [6.4, 1, 'stop'], [6.7, 0.93], [7.0, 1]] }),
 };
 const T = 8.6, MM = (...v) => v.map((n) => n * U);
 const JETTED = {
   id: 'waterjet', eyebrow: 'Waterjet', title: text('Side plate', `${CUE_WORK}[6].label`), line: text('The aluminum side plate was then cut on a waterjet, and its parts fit.', `${CUE_WORK}[6].value`),
   leader: null, duration: T, travel: [0, CUT], caption: [2.0, 8.2], hold: 5.0,
-  camera: { ...see(-14, 47, [0, 0, 0], 480, 300, [330, 480]), path: [{ t: CUT, ...see(-64, 42, [44, 26, 106], 144, 96, [94, 112]) }, { t: 0.5, ...see(-64, 42, [44, 26, 106], 144, 96, [94, 112]) },
+  camera: { ...see(-14, 47, [0, 0, 0], 480, 300, [330, 480]), path: [{ t: CUT, ...see(-64, 42, [0, 0, 92], 294, 196, [236, 266]) }, { t: 0.5, ...see(-64, 42, [0, 0, 92], 294, 196, [236, 266]) },
     { t: 0.51, ...view(-24, 19), aim: poolAt(-40, -60, 235), span: MM(3000, 2840), phoneSpan: MM(2900, 3000), lens: 28, cut: true, phone: { ...view(-26, 20) } }, { t: 1.6, ...view(-20, 20), aim: poolAt(-40, -60, 235), span: MM(2900, 2780), phoneSpan: MM(2800, 2900), lens: 28, phone: { ...view(-30, 22) } },
-    { t: 3.1, ...see(-12, 44, [-24, -4, 0], 570, 350, [330, 480], { phoneShift: [24 * U, 0] }), phone: { ...view(-72, 46) } }, { t: 5.75, ...see(-8, 46, [-24, 0, 0], 550, 340, [320, 470], { phoneShift: [24 * U, 0] }), phone: { ...view(-76, 48) } }, { t: 5.76, ...see(-58, 42, [146, 44, 168], 164, 110, [104, 124]), cut: true }, { t: T, ...see(-64, 42, [146, 44, 168], 144, 96, [94, 112]) }] },
-  pose: [], lines: [], clear: [grain(['plasma_table', 'torch'], [0, 0.45]), grain(['test_bolt'], [0, 0.4], [6.4, 6.7])],
-  channels: run(T, { scene: flip(SCENE.plasma, [0.5, SCENE.jet]), piece: [[0, 1], [0.45, 0], [0.5, 0], [0.51, 1], [5.5, 1], [5.75, 0], [5.76, 0], [6.1, 1]], bolt: flip(1, [0.42, 0], [6.4, 0.01]).concat([[7.0, 0.01], [7.7, 1]]), bed: [[0, 1], [0.45, 0], [0.5, 0], [0.501, 1], [5.5, 1], [5.75, 0]], jet: [[0, 0], [0.55, 0], [T, T - 0.55, 'steady']], bridge: [[0, 1], [1.7, 1], [2.3, 0]], jetHead: [[0, 1], [5.6, 1], [6.1, 0]], jetNear: [[0, 0], [1.6, 0], [2.9, 1]] }),
+    { t: 3.1, ...see(-12, 44, [-24, -4, 0], 570, 350, [330, 480], { phoneShift: [24 * U, 0] }), phone: { ...view(-72, 46) } }, { t: 5.75, ...see(-8, 46, [-24, 0, 0], 550, 340, [320, 470], { phoneShift: [24 * U, 0] }), phone: { ...view(-76, 48) } }, { t: 5.76, ...see(-58, 42, [0, 0, 124], 520, 350, [360, 430]), cut: true }, { t: T, ...see(-64, 42, [0, 0, 124], 510, 340, [350, 420]) }] },
+  pose: [], lines: [], clear: [grain(['plasma_table'], [0, 0.45]), grain(['torch']), grain(['test_bolt'], [0, 0.4], [6.4, 6.7])],
+  channels: run(T, { scene: flip(SCENE.plasma, [0.5, SCENE.jet]), piece: [[0, 1], [0.45, 0], [0.62, 0], [1.25, 1], [5.5, 1], [5.75, 0], [5.76, 0], [6.1, 1]], bolt: flip(1, [0.42, 0], [6.4, 0.01]).concat([[7.0, 0.01], [7.7, 1]]), bed: [[0, 1], [0.45, 0], [0.52, 0], [1.15, 1], [5.5, 1], [5.75, 0]], jet: [[0, 0], [0.55, 0], [T, T - 0.55, 'steady']], bridge: [[0, 1], [0.3, 1], [0.45, 0], [0.52, 0], [1.15, 1], [1.7, 1], [2.3, 0]], jetHead: [[0, 1], [0.3, 1], [0.45, 0], [0.52, 0], [1.15, 1], [5.6, 1], [6.1, 0]], jetNear: [[0, 0], [1.6, 0], [2.9, 1]] }),
 };
 const BENT = {
   id: 'cover', eyebrow: 'Sheet metal', title: text('Cover and clear side', `${CUE_WORK}[7].label`), line: text('The steel top was bent from sheet; the clear side is laser-cut acrylic.', `${CUE_WORK}[7].value`),
   leader: null, duration: 4.8, travel: [0, CUT], caption: [0.6, 4.4], hold: 2.6,
-  camera: { ...see(-30, 24, [70, 0, 70], 470, 260, [420, 400]), path: [{ t: CUT, ...see(-64, 42, [146, 44, 168], 144, 96, [94, 112]) }, { t: 0.45, ...see(-64, 42, [146, 44, 168], 144, 96, [94, 112]) }, { t: 0.46, ...see(-36, 26, [40, 0, 120], 640, 400, [470, 560]), cut: true }, { t: 2.4, ...see(-32, 24, [60, 0, 88], 520, 320, [430, 460]) }, { t: 4.8, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }] },
+  camera: { ...see(-30, 24, [70, 0, 70], 470, 260, [420, 400]), path: [{ t: CUT, ...see(-64, 42, [0, 0, 124], 510, 340, [350, 420]) }, { t: 0.45, ...see(-64, 42, [0, 0, 124], 510, 340, [350, 420]) }, { t: 0.46, ...see(-36, 26, [40, 0, 120], 640, 400, [470, 560]), cut: true }, { t: 2.4, ...see(-32, 24, [60, 0, 88], 520, 320, [430, 460]) }, { t: 4.8, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }] },
   pose: [], lines: [], clear: [grain(['test_bolt'], [0, 0.35]), grain(['cover'], null, [0.5, 0.9]), grain(['clear'], null, [3.0, 3.6])],
   channels: run(4.8, { scene: flip(SCENE.jet, [0.45, SCENE.cover]), piece: [[0, 1], [0.4, 0]], bolt: at(0.35, 1, 0), bend1: [[0, 0], [1.1, 0], [1.75, 1]], bend2: [[0, 0], [1.75, 0], [2.4, 1]], bend3: [[0, 0], [2.4, 0], [3.05, 1]] }),
 };
@@ -138,7 +143,7 @@ const TURNED = {
   id: 'cue', eyebrow: 'Lathe', title: text('Turning the cue', `${CUE_WORK}[2].label`), line: text('I turned the cue from solid 6061 aluminum on a lathe.', `${CUE_WORK}[2].value`),
   leader: null, duration: 8.6, travel: [0, CUT], caption: [0.6, 8.2], hold: 6.6,
   camera: { ...see(-14, 22, BAR, 330, 184, [330, 262]), path: [{ t: CUT, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }, { t: 0.45, ...see(-28, 22, [70, 0, 78], 450, 250, [410, 380]) }, { t: 0.46, ...see(-30, 26, BAR, 380, 226, [310, 300]), cut: true }, { t: 2.2, ...see(-14, 20, BAR, 326, 182, [330, 262]) }, { t: 8.6, ...see(-6, 13, BAR, 312, 174, [330, 262]) }] },
-  pose: [], lines: [], clear: [grain(['cover'], [0, 0.4]), grain(['chuck', 'tailstock', 'live_centre', 'turning_tool'], null, [0.5, 0.9])],
+  pose: [], lines: [], clear: [grain(['cover', 'clear'], [0, 0.4]), grain(['chuck', 'tailstock', 'live_centre', 'turning_tool'], null, [0.5, 0.9])],
   channels: run(8.6, { scene: flip(SCENE.cover, [0.45, SCENE.lathe]), made: [[0, 0], [0.46, 0], [0.9, 1]], spin: [[0, 0], [0.9, 0], [7.9, 147, 'steady'], [8.4, 151, 'stop']], back: [[0, 1], [0.95, 1], [1.3, 0], [5.5, 0], [6.1, 1]], turn: [[0, 0], [1.35, 0], [5.5, 1, 'steady']] }),
   overlays: [pool(['gauge'], [5.6, 6.0], [8.0, 8.4])],
 };
@@ -147,7 +152,7 @@ const MILLED = {
   id: 'base', eyebrow: 'Mill', title: text('Milling the cue base', `${CUE_WORK}[3].label`), line: text('I left 0.005 in of clearance in the base for the epoxy.', `${CUE_WORK}[3].value`),
   leader: null, duration: 9.0, travel: [0, CUT], caption: [0.6, 8.6], hold: 6.0,
   camera: { ...see(-24, 40, BLOCK, 158, 112, [126, 140]), path: [{ t: CUT, ...see(-6, 13, BAR, 312, 174, [330, 262]) }, { t: 0.45, ...see(-6, 13, BAR, 312, 174, [330, 262]) }, { t: 0.46, ...see(-34, 32, [0, -6, 70], 240, 170, [180, 210]), cut: true }, { t: 2.4, ...see(-26, 44, BLOCK, 170, 122, [134, 150]) }, { t: 9.0, ...see(-14, 48, BLOCK, 152, 110, [122, 138]) }] },
-  pose: [], lines: [], clear: [grain(['chuck', 'tailstock', 'live_centre', 'turning_tool'], [0, 0.4]), grain(['vise', 'vise_jaw'], null, [0.5, 0.9]), grain(['end_mill'], [8.0, 8.4], [0.5, 0.9])],
+  pose: [], lines: [], clear: [grain(['chuck', 'tailstock', 'live_centre', 'turning_tool'], [0, 0.4]), grain(['vise', 'vise_jaw'], null, [0.5, 0.9]), grain(['end_mill'], null, [0.5, 0.9]), grain(['end_mill'], [8.0, 8.4])],
   channels: run(9.0, { scene: flip(SCENE.lathe, [0.45, SCENE.mill]), made: [[0, 1], [0.4, 0], [0.46, 0], [0.9, 1]], grip: [[0, 7], [0.9, 7], [1.4, 0]], seconds: [[0, 0], [9.0, 9.0, 'steady']], raise: [[0, 40], [1.2, 40], [1.8, 0], [7.8, 0], [8.4, 46]], mill: [[0, 0], [1.8, 0], [7.8, 1, 'steady']], rate: at(0.1, 1, 1 / 6) }),
 };
 const BONDED = {
@@ -155,14 +160,14 @@ const BONDED = {
   leader: null, duration: 8.4, travel: [0, CUT], caption: [0.6, 4.6], hold: 3.0,
   camera: { ...see(-30, 22, [-118, 0, 20], 190, 106, [160, 136]), path: [{ t: CUT, ...see(-14, 48, BLOCK, 152, 110, [122, 138]) }, { t: 0.45, ...see(-14, 48, BLOCK, 152, 110, [122, 138]) }, { t: 0.46, ...see(-40, 24, [-124, 0, 20], 215, 120, [170, 150]), cut: true }, { t: 3.2, ...see(-30, 20, [-118, 0, 20], 186, 104, [160, 136]) }, { t: 5.0, ...JOIN.apart }, { t: 8.4, ...JOIN.whole }] },
   pose: [], lines: [], explode: { whole: [[0, 0], [3.9, 0], [3.901, 1], [5.0, 1], [7.7, 0]] },
-  clear: [grain(['vise', 'vise_jaw'], [0, 0.4]), grain(['cue'], null, [0.5, 0.9]), grain(['epoxy'], [3.0, 3.6], [0.5, 0.9]), grain(LAUNCHER.filter((name) => name !== 'cue'), null, [4.0, 4.8])],
+  clear: [grain(['vise', 'vise_jaw'], [0, 0.4]), grain(['end_mill']), grain(['cue'], null, [0.5, 0.9]), grain(['epoxy'], null, [0.5, 0.9]), grain(['epoxy'], [3.0, 3.6]), grain(LAUNCHER.filter((name) => name !== 'cue'), null, [4.0, 4.8])],
   channels: run(8.4, { scene: flip(SCENE.mill, [0.45, SCENE.join], [3.95, SCENE.launcher]), made: [[0, 1], [0.4, 0], [0.5, 0], [0.501, 1]], gap: [[0, 44], [1.1, 44], [2.8, 0]], glue: flip(0, [0.45, 1], [3.7, 0]) }),
 };
 const LAST = shot({ t: 4.2, from: PULLED, back: 4.9, home: 6.0 });
 const SHOOT = {
   id: 'shot', eyebrow: 'Working prototype', title: text('Working build', `${PAGE}engineering.checks[0][3]`), line: text('Working cue-loading and release mechanism with laser aiming and adjustable shot strength.', `${PAGE}summary[1][1]`),
   leader: null, duration: 8.0, travel: [0, CUT], caption: [0.7, 6.8], hold: 4.6,
-  camera: { ...see(-24, 17, [-250, 0, 70], 1080, 460, [900, 640]), path: [{ t: CUT, ...JOIN.whole }, { t: 1.9, ...see(-24, 17, [-250, 0, 70], 1080, 460, [900, 640]) }, { t: 5.8, ...see(-26, 18, [-240, 0, 70], 1060, 452, [900, 640]) }, { t: 7.2, ...JOIN.whole }] },
+  camera: { ...see(-24, 17, [-250, 0, 70], 1080, 460, [900, 640], tall(-54, 25, 640, 640, [-300, 0, -20])), path: [{ t: CUT, ...JOIN.whole }, { t: 1.9, ...see(-24, 17, [-250, 0, 70], 1080, 460, [900, 640], tall(-54, 25, 640, 640, [-300, 0, -20])) }, { t: 5.8, ...see(-26, 18, [-240, 0, 70], 1060, 452, [900, 640], tall(-58, 27, 640, 640, [-300, 0, -20])) }, { t: 7.2, ...JOIN.whole }] },
   returnHome: [6.9, 7.9], pose: [], lines: [], clear: [grain(['ball'], [5.7, 6.0], [0.4, 0.8])],
   channels: run(8.0, { table: [[0, 0], [0.3, 0], [1.2, 1], [5.6, 1], [6.5, 0]], ball: joined([[0, 0], [0.3, 0], [0.301, 1], [4.29, 1], [5.7, 1 + ROLL, 'stop'], [6.05, 1 + ROLL], [6.051, 0]]), laser: [[0, 0], [1.0, 0], [1.7, 1], [5.4, 1], [5.8, 0]], rocker: [[0, 0], [1.6, 0], [1.8, ROCK], [3.7, ROCK], [3.9, 0]],
     rack: joined([[0, REST.rack], [1.8, REST.rack], [3.7, PULLED]], LAST.rack), lift: joined([[0, 0]], LAST.lift), held: joined([[0, 1]], LAST.held), cue: joined([[0, PULLED + HOOK]], LAST.cue, [[6.9, FRONT], [7.0, REST.cue]]), bend1: at(0.05, 1, 0), bend2: at(0.05, 1, 0), bend3: at(0.05, 1, 0), plasma: at(0.05, now.plasma, 0), torch: at(0.05, now.torch, 0), jet: at(0.05, now.jet, 0), bed: at(0.05, 0, 1), piece: at(0.05, 0, 1), bridge: at(0.05, 0, 1), jetHead: at(0.05, 0, 1), jetNear: at(0.05, 1, 0),

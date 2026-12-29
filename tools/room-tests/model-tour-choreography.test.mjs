@@ -27,6 +27,8 @@ test('The opening: apart at once from frame 0, together one part after another f
   for (let t = 0; t < 4; t += 0.05) assert.equal(far(rack, t), 0, 'the rack\'s housing stays: the rest goes together on it');
   const home = (name) => { let t = beat.pose[0][0]; while (far(name, t) < 0.5) t -= 0.01; return t; };
   const order = ['mat_steel_part_20', 'mat_steel_part_11', 'mat_steel_part_14', 'mat_steel_part_8', 'mat_steel_part_7', 'mat_steel_part_12', 'mat_steel_part_3', 'mat_steel_part_9', 'mat_steel_part_15', 'mat_steel_part_2', 'mat_printed_part_10'].map(home);
+  // (realism-20270118: the welded middle shaft, parts 7 and 12, is one piece here, so its two arrive as one)
+  assert.equal(order[4], order[5]); order.splice(5, 1);
   for (let k = 1; k < order.length; k++) assert(order[k] > order[k - 1] + 0.05, `from the rack up: ${order.map((t) => t.toFixed(2))}`);
   for (const name of names) for (const t of [beat.pose[0][0], beat.caption[0], beat.end]) assert.equal(far(name, t), 0, `${name}: whole at ${t}`);
   assert.equal(wheelAt(timeline, 2.15), 0);

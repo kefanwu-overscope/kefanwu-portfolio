@@ -5,14 +5,13 @@ import { SLOTS as OPTICAL } from '../scanner-20261223/slots.mjs';
 import { SLOTS as PRINT } from '../pool-20261229/slots.mjs';
 export const SLOTS = {
   ...TELE,
-  chrome:{...TELE.chrome,srgb:'#9ca3ab',metalness:.94,roughness:.31},
   zip:{name:'Folded seam',srgb:'#91a2ae',roughness:.42,finish:{film:{tint:'#9eacb5',edge:'#68808f',wall:.5,most:.84,gloss:.35}}},
   plate:{name:'Print bed',srgb:'#393e45',roughness:.81,surface:{scale:620,bumpStrength:.14,bumpDistance:.0004,roughnessVariation:.1}},
   fill:{name:'PLA web',srgb:'#496189',roughness:.64},
   graphite:{name:'Fan housing',srgb:'#333941',roughness:.52},
-  navy: {...PRINT.blueUp, name:'Navy PLA',srgb:'#172546', finish:{...PRINT.blueUp.finish,print:{...PRINT.blueUp.finish.print,pitch:.22*.0028,width:.21,line:'#101c34'}}},
-  gray: {...PRINT.blueUp,name:'Gray printed cover',srgb:'#78818c',finish:{specular:.28}},
-  copper:{name:'Copper shielding',srgb:'#d0845b',metalness:.96,roughness:.305,finish:{creased:{unit:.0028,size:5.6,depth:.57}}},
+  navy: {...PRINT.blueUp, name:'Navy PLA',srgb:'#1f2536', finish:{timber:'printed',specular:.2}},
+  gray: {...PRINT.blueUp,name:'Gray printed cover',srgb:'#78818c',finish:{timber:'printed',specular:.28}},
+  copper:{name:'Copper shielding',srgb:'#cf9573',metalness:1,roughness:.24,finish:{timber:'foil'}},
   clear:OPTICAL.acrylicFace, edge:{...OPTICAL.acrylicEdge,vertexColors:false,finish:{film:{tint:'#78929e',edge:'#587585',wall:.43,most:.71,shade:.18,gloss:.42}}},
   black:{name:'Blackened screws',srgb:'#303337',metalness:.6,roughness:.4},
   yellow:{name:'Yellow lead',srgb:'#ffc11b'}, white:{name:'White lead',srgb:'#eeeeea'},
@@ -54,8 +53,39 @@ put('body','body','navy',join(extrude(foot,drill(strings,1.6),BACK,FLOOR,.45),
   extrude([...main,...shoulder,...tail],drill([...strings,...mount]),FLOOR,F.POCKET_FLOOR),
   extrude(perimeter,drill([...strings,...mount]),F.POCKET_FLOOR,TOP,.35)));
 const copperLoops = [bridgeWell,neckWell,[[54,-65],[128,6],[128,-5],[65,-65]],[[33,-65],[40,-65],[40,-40],[33,-40]]];
-// Short strips on the floors, then folds following the open walls. The small
-// return sits in the air gap below the bridge and guard. Distances in mm.
+// Tape in strips on the floors, then along the open walls and folded some 5 mm over
+// the body's face, cut at the corners. The face lies flat below the bridge and
+// guard, and keeps clear of the bolts. Distances in mm.
+const bolts=Object.values(holes).flat();
+const outward=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [-(b[1]-a[1])/l,(b[0]-a[0])/l];};
+// (one length of tape along a run of the wall's corners, its free edge cut by hand)
+const lip=(run,j,wide=4.8)=>{
+  const inner=[],outer=[],turn=run.slice(1).map((b,i)=>outward(run[i],b));
+  run.forEach((p,i)=>{
+    const mean=[0,1].map(k=>(turn[i-1]||turn[i])[k]+(turn[i]||turn[i-1])[k]),l=Math.hypot(...mean),way=mean.map(v=>v/l);
+    const steps=i===run.length-1?1:Math.max(1,Math.ceil(Math.hypot(run[i+1][0]-p[0],run[i+1][1]-p[1])/6));
+    inner.push([p[0]-.58*way[0],p[1]-.58*way[1]]);
+    for(let k=0;k<steps;k++){
+      const at=k?[0,1].map(c=>p[c]+(run[i+1][c]-p[c])*k/steps):p,to=k?turn[i]:way,u=at[0]*.21+at[1]*.17;
+      let r=wide+.7*Math.sin(j*13)+.12*Math.sin(j*5+u*2.9);
+      while(r>1&&bolts.some(b=>Math.hypot(b[0]-at[0]-r*to[0],b[1]-at[1]-r*to[1])<2.8))r-=.1;
+      outer.push([at[0]+r*to[0],at[1]+r*to[1]]);
+    }
+  });
+  return extrude([...inner,...outer.reverse()],[],TOP+.004+.002*(j%2),TOP+.019+.002*(j%2));
+};
+// Where one length ends and the next begins: at the corners, not oftener than the tape needs to lie flat.
+function runs(loop,most=1.1){
+  const out=[[loop[0]]];let turned=0;
+  loop.slice(1).forEach((p,i)=>{
+    out.at(-1).push(p);const next=loop[i+2];if(!next)return;
+    const a=outward(loop[i],p),b=outward(p,next),angle=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]));
+    turned+=angle;if(turned>most){out.push([p]);turned=0;}
+  });
+  // (a hair's gap at each cut)
+  const near=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [a[0]+(b[0]-a[0])*.12/l,a[1]+(b[1]-a[1])*.12/l];};
+  return out.map(run=>[near(run[0],run[1]),...run.slice(1,-1),near(run.at(-1),run.at(-2))]);
+}
 function clip(loop,y,side){
   const points=[];
   loop.forEach((p,i)=>{
@@ -68,7 +98,11 @@ function clip(loop,y,side){
 for(const [i,loop] of copperLoops.entries()){
   const floor=inset(loop,-.38);
   if(i>1){
-    put('foil_'+(i+6),'copper','copper',extrude(floor,[],FLOOR+.06,FLOOR+.35));
+    const strip=extrude(floor,[],FLOOR+.06,FLOOR+.35);
+    // (the long channel's walls and folds, up to the neck pickup's own)
+    const wall=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),o=[-(b[1]-a[1])/d,(b[0]-a[0])/d],at=(p,r)=>[p[0]+r*o[0],p[1]+r*o[1]];return extrude([at(a,-.58),at(b,-.58),at(b,-.34),at(a,-.34)],[],FLOOR+.4,TOP-.04);};
+    const long=(j,from,to)=>{const p=loop[j-1],q=loop[j],at=u=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];return [wall(at(from),at(to)),lip([at(from),at(to)],j,3.6)];};
+    put('foil_'+(i+6),'copper','copper',i===2?join(strip,...long(1,.03,.92),...long(3,.1,.96)):strip);
     continue;
   }
   for(let k=0;k<3;k++){
@@ -77,15 +111,8 @@ for(const [i,loop] of copperLoops.entries()){
   }
   const edge=inset(loop,-.34), inner=inset(loop,-.58);
   const walls=extrude([...edge,...inner.slice().reverse()],[],FLOOR+.4,TOP-.04);
-  const lips=[];
-  for(let j=1;j<loop.length;j++){
-    const [x,y]=loop[j-1],dx=loop[j][0]-x,dy=loop[j][1]-y,l=Math.hypot(dx,dy);
-    const at=(u,r)=>[x+u*dx-r*dy/l,y+u*dy+r*dx/l];
-    const hem=Array.from({length:Math.ceil(l/1.25)+1},(_,n)=>n);
-    const outer=hem.map(n=>at(.04+.92*n/(hem.length-1),1.8+.48*Math.sin(j*13+n*2.1)+.39*Math.sin(n*4.8)));
-    lips.push(extrude([at(.04,-.58),at(.96,-.58),...outer.reverse()],[],TOP+.004,TOP+.019));
-  }
-  put('foil_'+(4*i+3),'copper','copper',join(walls,lips));
+  const lips=runs(loop).map((run,j)=>lip(run,j+1));
+  put('foil_'+(4*i+3),'copper','copper',join(walls,...lips));
 }
 const neckSlot=F.stadium([150,-26],[150,26],8.35);
 const panelSlot=F.stadium([30,-88],[142,-88],12.6);
@@ -103,7 +130,7 @@ const RADIUS = 241, crown = (y) => -(y * y) / (2 * RADIUS); // the fingerboard's
   const back = (x) => { const t = Math.min(1, Math.max(0, (x - 262) / (610 - 262))); return 23.4 - 2.9 * t; }; // how deep the neck is under the board's top
   const ease = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const n = 22, ringAt = (x) => { // from the low side under the board, round the back
-    const half = F.boardHalf(x), z0 = F.BOARD_TOP - 5 + crown(half) + 1.6, heel = 1 - ease(244, 272, x), deep = back(x), points = [];
+    const half = F.boardHalf(x), z0 = F.BOARD_TOP - 5 + Math.min(-0.02, crown(half) + 1.6), heel = 1 - ease(244, 272, x), deep = back(x), points = [];
     for (let k = 0; k <= n; k++) { const a = Math.PI * k / n, c = Math.cos(a), s = Math.sin(a), roundY = half * Math.sign(c) * Math.abs(c) ** 0.82, roundZ = F.BOARD_TOP - 5 - (deep - 5) * s ** 0.78;
       const e = 9, boxY = half * Math.sign(c) * Math.min(1, Math.abs(c) ** (2 / e) * 1.0), boxZ = F.BOARD_TOP - 5 - (F.BOARD_TOP - 5 - (F.POCKET_FLOOR+.15)) * Math.min(1, s ** (2 / e) * 1.0); points.push([x, roundY + (boxY - roundY) * heel, Math.min(z0, roundZ + (boxZ - roundZ) * heel)]); }
     return points; };
@@ -119,7 +146,7 @@ const RADIUS = 241, crown = (y) => -(y * y) / (2 * RADIUS); // the fingerboard's
   const wire = (x) => { const h = F.boardHalf(x) - 0.4, path = Array.from({ length: 9 }, (unused, k) => { const y = -h + 2 * h * k / 8; return [x, y, F.BOARD_TOP + crown(y) - 0.1]; }); return tube(path, 1, 6, { outline: [[1.25, 0], [0.8, 0.85], [0, 1.15], [-0.8, 0.85], [-1.25, 0]].map(([a, b]) => [a, -b]).reverse(), up: [1, 0, 0] }); };
   for (let k = 1; k <= F.FRETS; k++) put(`fret_${String(k).padStart(2, '0')}`, 'neck', 'nickel', wire(F.fretAt(k)), { angle: 50 });
   const dots = [3, 5, 7, 9, 12, 15, 17, 19, 21].flatMap((k) => { const x = (F.fretAt(k) + F.fretAt(k - 1)) / 2; return k === 12 ? [[x, 13], [x, -13]] : [[x, 0]]; });
-  put('dots', 'neck', 'dot', join(dots.map(([x, y]) => move(cylinder(3.1, -0.4, 0.06, 20), [x, y, F.BOARD_TOP + crown(y)]))));
+  put('dots', 'neck', 'dot', join(dots.map(([x, y]) => place(cylinder(3.1, -0.4, 0.06, 20), [x, y, F.BOARD_TOP + crown(y)], [[1, 0, 0], [0, 1, -y / RADIUS], [0, y / RADIUS, 1]]))));
   put('nut', 'neck', 'bone', block([SCALE - 2.6, -21.3, F.BOARD_TOP - 5], [SCALE + 0.9, 21.3, F.NUT_Z + 0.5], 0, 0.5));
   // keys: post, washer, housing, shaft and button (one mesh on each side of the blade)
   const key = ([x, y], k) => { const out = F.stringY(0, SCALE) + 13.8 - 7.2 * k + 7.5, button = [x, out + 9, F.HEAD_FACE - F.HEAD_THICK - 6.5];
@@ -133,7 +160,7 @@ const post=(x,y,r,z,h)=>move(cylinder(r,z,h,20,.2),[x,y,0]);
 const screws=(key,pts,z,long)=>pts.forEach(([x,y],k)=>put('bolt_'+key+'_'+k,'fix'+key,'black',join(screw([x,y,z+.025],5.15,long),tube(Array.from({length:Math.floor((long-1)*7)},(_,i)=>[x+1.35*Math.cos(i*.78),y+1.35*Math.sin(i*.78),z-.56-i/7]),.16,4))));
 const springs=(key,pts,from,to)=>pts.forEach(([x,y],k)=>put('coil_'+key+'_'+k,'spring'+key,'steel',tube(
   Array.from({length:81},(_,i)=>[x+2.15*Math.cos(i*Math.PI/8),y+2.15*Math.sin(i*Math.PI/8),from+.39+(to-from-.78)*i/80]),.36,7)));
-put('neck_pickup','front','chrome',extrude(F.stadium([150,-26],[150,26],7.6,12),[],9.6,29,1.1));
+put('neck_pickup','front','mirror',extrude(F.stadium([150,-26],[150,26],7.6,12),[],9.6,29,1.1));
 put('front_base','front','bobbin',extrude(roundedRect(143,-41,157,41,3),drill(holes.primary),7.4,9.5,.24));
 springs('1',holes.primary,9.5,TOP); screws('1',holes.primary,TOP+3,18.5);
 put('rear_pickup','rear','bobbin',extrude(F.stadium(pickup.a,pickup.b,8.45,12),[],10,28.8,.78));
@@ -142,7 +169,7 @@ put('rear_poles','rear','pole',join(Array.from({length:6},(_,i)=>post(30+2.8*i,-
 springs('2',holes.secondary,10,TOP); screws('2',holes.secondary,TOP+1.6,17);
 const bridge=roundedRect(-29,-37,62,37,4);
 const throughHoles=[...drill(holes.secondary),...drill(strings,1.5),...drill(holes.B),F.stadium(pickup.a,pickup.b,9.2)];
-put('baseplate','bridge','chrome',join(extrude(bridge,throughHoles,TOP+.03,TOP+1.6,.26),
+put('baseplate','bridge','mirror',join(extrude(bridge,throughHoles,TOP+.03,TOP+1.6,.26),
   ...[-37,35.5].map(y=>block([-26,y,TOP+1.6],[58,y+1.5,TOP+9],.55,.22)),
   block([-29,-35,TOP+1.6],[-27.5,35,TOP+9],.6,.28)));
 const ys=F.STRING_HOLES.map(p=>p[1]),axis=F.SADDLE_Z-3.75;
@@ -156,7 +183,7 @@ screws('A',holes.A,TOP+3,11); screws('B',holes.B,TOP+1.6,13);
 const panelZ=TOP+3;
 {
   const c = -88, slot = F.stadium([33, c], [47, c], 1.2, 5);
-  put('control_plate', 'controls', 'chrome', extrude(F.stadium([58, c], [-72, c], 16, 14), [...drill([[66.5,c],[-81,c]]),slot, circle(-2, c, 4, 16), circle(-62, c, 4, 16)], panelZ + 0.02, panelZ + 1.4, 0.3));
+  put('control_plate', 'controls', 'mirror', extrude(F.stadium([58, c], [-72, c], 16, 14), [...drill([[66.5,c],[-81,c]]),slot, circle(-2, c, 4, 16), circle(-62, c, 4, 16)], panelZ + 0.02, panelZ + 1.4, 0.3));
   const tip = [30.5, c, panelZ + 20], root = [40, c, panelZ - 6];
   put('lever', 'controls', 'steel', tube([root, add(root, scale(sub(tip, root), 0.86))], 1, 4, { outline: [[1, 1.4], [-1, 1.4], [-1, -1.4], [1, -1.4]].map(([a, b]) => [a * 0.8, b]), up: [0, 1, 0] }));
   put('lever_tip', 'controls', 'bobbin', place(lathe([[0, -9], [3.4, -9], [4, -8.2], [4.4, 2], [4.4, 3.6], [3.6, 4.6], [0, 5]], 22), tip, frame(unit(sub(tip, root)))));

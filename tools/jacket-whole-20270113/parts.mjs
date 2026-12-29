@@ -1,12 +1,12 @@
 // What stands round the cooling module, as parts of the same small modeller: jacket, bag, straps, hoses, clamps, heater, battery.
-// The two cloth shells come from cloth.py (cloth/*.json.gz, millimetres in the module's CAD axes); the rest is drawn here from numbers.
+// The cloth comes from cloth.py (jacket, sack) and cloth-soft.py (hood, lid, front pocket): cloth/*.json.gz, millimetres in the module's CAD axes; the rest is drawn here from numbers.
 import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { Part, FRONT, SIDE, add, sub, mul, dot, cross, unit, frame, at, circle, rect, rounded } from '../jacket-model-20261223/solids.mjs';
 import { moduleParts } from '../jacket-model-20261223/parts.mjs';
-import { BATTERY, HEATER, HOSE, OPENING, PIECES, ports, hoseCurve } from '../../project-model-tour-jacket-whole-20270113.js';
+import { BATTERY, HEATER, HOOD, HOSE, OPENING, PIECES, ports, hoseCurve } from '../../project-model-tour-jacket-whole-20270113.js';
 import './materials.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), TAU = 2 * Math.PI;
@@ -20,6 +20,11 @@ function shell(part, slot, { position, index }) {
   for (const [a, b, c] of T) { const n = cross(sub(P[b], P[a]), sub(P[c], P[a])); for (const v of [a, b, c]) for (let k = 0; k < 3; k++) N[v][k] += n[k]; }
   return part.push(slot, P, N.map(unit), T);
 }
+// Where a line lies on a cloth: each point's nearest corner with its way out; or, seen from the front (or the back, face -1), the cloth's outermost corner near (x, y).
+const cornersOf = ({ position, index }) => { const P = triples(position), N = P.map(() => [0, 0, 0]); for (const [a, b, c] of triples(index)) { const n = cross(sub(P[b], P[a]), sub(P[c], P[a])); for (const v of [a, b, c]) for (let k = 0; k < 3; k++) N[v][k] += n[k]; } return { P, N: N.map(unit) }; };
+const nearest = ({ P, N }, p) => { let best = Infinity, at = 0; P.forEach((q, i) => { const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; if (d < best) { best = d; at = i; } }); return [P[at], N[at]]; };
+const outermost = ({ P, N }, x, y, face = 1, within = 9) => { let best = -1; P.forEach((q, i) => { if (Math.abs(q[0] - x) < within && Math.abs(q[1] - y) < within && (best < 0 || (q[2] - P[best][2]) * face > 0)) best = i; }); if (best < 0) return null; const [, ny, nz] = N[best]; return [[x, y, P[best][2]], unit([N[best][0], ny, Math.abs(nz) * face])]; };
+const ringed = (line) => [...line, line[0], line[1]]; // (a closed line for a bar: its end over its beginning)
 const softened = (list, times, closed = false) => { let v = list; const n = v.length; for (let i = 0; i < times; i++) v = v.map((p, k) => { if (!closed && (k === 0 || k === n - 1)) return p; const a = v[(k + n - 1) % n], b = v[(k + 1) % n]; return p.map((q, j) => (a[j] + 2 * q + b[j]) / 4); }); return v; };
 const spaced = (points, step, closed = false) => { const P = closed ? [...points, points[0]] : points, run = [0]; for (let i = 1; i < P.length; i++) run.push(run[i - 1] + Math.hypot(...sub(P[i], P[i - 1]))); const L = run.at(-1), n = Math.max(2, Math.round(L / step)); let j = 0; return Array.from({ length: closed ? n : n + 1 }, (unused, i) => { const s = i / n * L; while (j < P.length - 2 && run[j + 1] < s) j++; const t = (s - run[j]) / (run[j + 1] - run[j] || 1); return P[j].map((v, k) => v + (P[j + 1][k] - v) * t); }); };
 // A band along a line on cloth: a flat, soft-edged section, `wide` across and `thick` out from the cloth, its underside `off` over it.
@@ -68,7 +73,7 @@ function pieces({ position, index, rims, lines }) {
 }
 
 function jacket(put) {
-  const C = cloth('jacket'), L = C.lines, trim = new Part(), zip = new Part();
+  const C = cloth('jacket'), L = C.lines, trim = new Part();
   { const { P, N, pieces: three } = pieces(C), own = ([x, y, z]) => [x, -z, y]; // (each piece about its own middle, in the package's axes, so that its place there is a plain shift)
     for (const { name, o, faces } of three) {
       const at = new Map(), points = [], normals = [], corner = (v) => { if (!at.has(v)) { at.set(v, points.length); points.push(own(sub(P[v], o))); normals.push(own(N[v])); } return at.get(v); };
@@ -80,48 +85,90 @@ function jacket(put) {
   for (const s of ['-1', '1']) { cord(trim, 'shellTrim', L[`armhole${s}`], 1.1, 0.4, 8); cord(trim, 'shellTrim', L[`side${s}`], 1.0, 0.4, 6); }
   cord(trim, 'shellTrim', L.yoke, 1.0, 0.4, 6);
   if (L.opening) trim.bar('shellTrim', spaced(softened(L.opening.map(([p]) => p), 3), 5), 1.9, { sides: 8 });
-  band(trim, 'shellTrim', L.zip, 17, 1.4, { off: 0.6, smoothing: 10 }); cord(zip, 'zipTeeth', L.zip, 2.0, 2.2, 10);
-  { const [p, n] = L.zip.at(-1); zip.plate('zipTeeth', frame(add(p, mul(n, 4)), [1, 0, 0], cross(n, [1, 0, 0])), rounded(-3.6, -26, 3.6, 2, 2), [], 0, 1.8, { breakTop: 0.4 }); }
-  put('Jacket zip', zip);
+  band(trim, 'shellTrim', L.zip, 17, 1.4, { off: 0.6, smoothing: 10 }); cord(trim, 'shellTrim', L.zip, 2.0, 2.2, 10);
+  { const [p, n] = L.zip.at(-1); trim.plate('shellTrim', frame(add(p, mul(n, 4)), [1, 0, 0], cross(n, [1, 0, 0])), rounded(-3.6, -26, 3.6, 2, 2), [], 0, 1.8, { breakTop: 0.4 }); }
+  // The hood, down behind the collar: a milky wall of its own, drawn before or after the shell by where it stands.
+  { const H = cloth('hood'), { P, N } = cornersOf(H), own = ([x, y, z]) => [x, -z, y], T = triples(H.index);
+    put('Jacket hood', new Part().push('hood', P.map((p) => own(sub(p, HOOD))), N.map(own), [...T.map(([a, b, c]) => [a, c, b]), ...T]), { pivot: { o: HOOD, u: [1, 0, 0], v: [0, 0, -1], w: [0, 1, 0] } });
+    trim.bar('shellTrim', spaced(softened(H.lines.edge, 3), 4), 1.7, { sides: 7 }); }
   const strips = new Part(); for (const s of ['-1', '1']) band(strips, 'strip', L[`led${s}`].map(([p, n]) => [add(p, mul(n, -5)), n]), 11, 3, { smoothing: 14 }); put('Light strips', strips);
   const straps = new Part();
   for (const side of ['cold', 'hot']) {
     const { at: o, out } = OPENING[side], F = across(o, out), r = OPENING.radius;
     trim.turned('shellTrim', F, [[r - 3.2, -9], [r - 0.9, -9], [r - 0.9, 1], [r + 9, 1], [r + 9, 3], [r - 0.9, 3], [r - 0.9, 27], [r - 3.2, 27]], { sides: 56, ring: true });
   }
-  // the bag's straps, over the shoulders and back under the arms
+  // the bag's straps, over the shoulders and back under the arms: a wide pad with a bound edge and webbing sewn on it, a ladder buckle at its end, thin webbing on, and its loose end hanging
+  const front = cornersOf(C);
   for (const s of ['-1', '1']) {
-    const k = Number(s), top = [[k * 58, 252, -29], [0, 0.35, -0.94]], low = [[k * 128, -134, -28], [k * 0.7, 0, -0.7]], line = [top, ...L[`strap${s}`].slice(4), low], cut = Math.round(line.length * 0.66); // (sewn to the bag at both ends)
-    band(straps, 'webbing', line.slice(0, cut), 54, 9, { off: 2, smoothing: 16 }); band(straps, 'webbing', line.slice(cut - 4), 24, 2.4, { off: 5, smoothing: 8 });
-    { const [o, n] = line[cut + 1], t = unit(sub(line[cut + 3][0], line[cut - 1][0])), F = frame(add(o, mul(n, 3)), t, cross(n, t)); straps.plate('webbing', F, rounded(-15, -17, 15, 17, 4), [], 0, 7, { breakTop: 1 }); }
+    const k = Number(s), top = [[k * 58, 252, -29], [0, 0.35, -0.94]], low = [[k * 128, -134, -28], [k * 0.7, 0, -0.7]], line = [top, ...L[`strap${s}`].slice(4), low], cut = Math.round(line.length * 0.62); // (sewn to the bag at both ends)
+    band(straps, 'webbing', line.slice(0, cut), [66, 54], 10, { off: 2, smoothing: 16 }); band(straps, 'webbing', line.slice(cut - 4), 24, 2.4, { off: 5, smoothing: 8 });
+    band(straps, 'webbing', line.slice(8, cut), 25, 1.6, { off: 11.6, smoothing: 16 });
+    for (const [i, off] of [[Math.round(cut * 0.72), 12.6], [cut, 4]]) { const [o, n] = line[i], t = unit(sub(line[i + 2][0], line[i - 2][0])), F = frame(add(o, mul(n, off)), t, cross(n, t)); buckle(straps, F, 34, 30); }
+    const [[x, y]] = line[cut], tail = Array.from({ length: 16 }, (unused, i) => { const u = i / 15, there = outermost(front, x + k * (4 + 7 * Math.sin(3.4 * u)), y - 6 - 158 * u, -1, 12); return [add(there[0], [0, 0, -(9 + 3 * Math.sin(5 * u))]), [0.12 * k, 0, -1]]; });
+    band(straps, 'webbing', tail, 17, 2, { smoothing: 5 }); band(straps, 'webbing', tail.slice(-3), 19, 5, { off: -1.4, smoothing: 1 }); // (its end sewn double)
   }
   put('Jacket trim', trim); put('Backpack straps', straps);
 }
 
+// A ladder buckle, flat on the plane of F, u along the webbing: a frame and two bars.
+function buckle(part, F, long, wide) {
+  const a = long / 2, b = wide / 2 + 4; part.plate('webbing', F, rounded(-a, -b, a, b, 4), [-1, 0, 1].map((k) => rounded(k * long * 0.29 - 3.1, -b + 4, k * long * 0.29 + 3.1, b - 4, 1.2, 3)), 0, 4.4, { breakTop: 0.9 });
+}
+// A side-release buckle: its two halves, the lower one with the two pressed-in sides.
+function clip(part, F) {
+  part.plate('webbing', F, rounded(-25, -14.5, 3, 14.5, 4), [], 0, 8, { breakTop: 1.6 }); part.plate('webbing', F, rounded(2, -10.5, 11, 10.5, 1.5), [], 0.8, 7, { breakTop: 1 });
+  part.plate('webbing', F, rounded(10, -14.5, 25, 14.5, 4), [rounded(17, -9.5, 21, 9.5, 1.2, 3)], 0, 8, { breakTop: 1.6 }); part.plate('webbing', F, rounded(-17, -7, -2, 7, 2.5), [], 7.6, 8.8, { breakTop: 0.5 });
+}
+
+// The bag after the photographs of it worn: a dark green sack, over it a loose black lid that falls low in front, a deep black pocket on its front with
+// a zip over its top and a flat sleeve on it, a strap with a release buckle from the lid to either side of the pocket, the hip belt's two loose ends.
+// Its side pockets and its maker's mark are left out: the first cannot be made out in any photograph.
 function bag(put) {
-  const C = cloth('bag'), L = C.lines, trim = new Part();
-  put('Backpack', shell(new Part(), 'bag', C));
-  band(trim, 'bagTrim', L.lid, 15, 2.2, { off: 0.3, smoothing: 14 }); cord(trim, 'bagTrim', L.lid, 1.5, 2.6, 14);
-  band(trim, 'bagTrim', L.pocket, 13, 2.2, { off: 0.3, smoothing: 10 }); cord(trim, 'bagTrim', L.pocket, 1.4, 2.6, 10);
-  for (const k of ['cornerLeft', 'cornerRight', 'foot']) cord(trim, 'bagTrim', L[k], 2.4, 0.6, 14);
-  { const [[a], [b]] = L.handle, arc = Array.from({ length: 15 }, (unused, i) => { const t = i / 14; return [add(add(a, mul(sub(b, a), t)), [0, -4 + 30 * Math.sin(Math.PI * t) ** 0.7, 0]), [0, Math.sin(Math.PI * t) + 0.2, 0].map((v, k) => (k === 0 ? -Math.cos(Math.PI * t) : v))]; }); band(trim, 'bagTrim', arc, 24, 5, { smoothing: 2, step: 4 }); }
-  for (const k of ['outlet', 'warm', 'intake']) trim.bar('bagTrim', softened([...C.rims[k]].sort((p, q) => { const o = k === 'outlet' ? [63, 72] : [231, 78]; return Math.atan2(p[2] - o[1], p[1] - o[0]) - Math.atan2(q[2] - o[1], q[1] - o[0]); }), 3, true).flatMap((p, i, all) => (i === all.length - 1 ? [p, all[0], all[1]] : [p])), 2.6, { sides: 8, ends: false });
+  const C = cloth('bag'), L = C.lines, trim = new Part(), sack = new Part(), lid = cloth('lid'), pocket = cloth('pocket'), onSack = cornersOf(C), onPocket = cornersOf(pocket);
+  shell(shell(shell(sack, 'bagSack', C), 'bag', lid), 'bag', pocket); put('Backpack', sack);
+  trim.bar('bagTrim', ringed(softened(lid.lines.edge, 3, true)), 2.3, { sides: 7, ends: false }); trim.bar('bagTrim', ringed(softened(pocket.lines.edge, 2, true)), 1.9, { sides: 7, ends: false });
+  { const zip = pocket.lines.zip.filter(([, y]) => y > -40), from = zip.findIndex((p, i) => i && Math.hypot(...sub(p, zip[i - 1])) > 40), line = (from < 0 ? zip : [...zip.slice(from), ...zip.slice(0, from)]).map((p) => nearest(onPocket, p));
+    band(trim, 'bagTrim', line, 15, 1.8, { off: 0.2, smoothing: 12 }); cord(trim, 'bagTrim', line, 1.7, 2.4, 12); pull(trim, line[Math.round(line.length * 0.9)]); }
+  { const at = (x, y) => outermost(onPocket, 6.5 + x, y), top = Array.from({ length: 30 }, (unused, i) => { const x = -88 + 176 * i / 29; return at(x, 56 - 3 * Math.cos(x / 88 * 1.57)); }), side = (k) => Array.from({ length: 24 }, (unused, i) => at(k * 88, 54 - 168 * i / 23));
+    band(trim, 'bagTrim', top, 11, 2.4, { off: 0.6, smoothing: 10 }); for (const k of [-1, 1]) cord(trim, 'bagTrim', side(k), 1.3, 0.5, 10); pull(trim, top[11]); }
+  for (const k of ['foot']) cord(trim, 'bagTrim', L[k], 2.4, 0.6, 14);
+  for (const k of [-1, 1]) {
+    const spot = (x, y) => outermost(onSack, 6.5 + k * x, y) || outermost(onSack, 6.5 + k * (x - 8), y), line = Array.from({ length: 12 }, (unused, i) => spot(114 + 0.4 * i, 220 - 8.4 * i)), [o, n] = line[6], t = unit(sub(line[8][0], line[4][0]));
+    band(trim, 'webbing', line, 20, 2, { off: 2.6, smoothing: 5 }); clip(trim, frame(add(o, mul(n, 3)), t, cross(n, t)));
+    const drop = Array.from({ length: 18 }, (unused, i) => { const u = i / 17; return [[k * (146 + 6 * Math.sin(2.6 * u + 0.6)) + 6.5 * (1 - u), -122 - 196 * u, 6 - 9 * Math.sin(2.2 * u)], [k * 0.75, 0, 0.66]]; }); band(trim, 'webbing', drop, 23, 2.2, { smoothing: 3 }); band(trim, 'webbing', drop.slice(-3), 25, 5, { off: -1.4, smoothing: 1 });
+  }
+  for (const k of ['outlet', 'warm', 'intake']) trim.bar('bagTrim', ringed(softened([...C.rims[k]].sort((p, q) => { const o = k === 'outlet' ? [63, 72] : [231, 78]; return Math.atan2(p[2] - o[1], p[1] - o[0]) - Math.atan2(q[2] - o[1], q[1] - o[0]); }), 3, true)), 2.6, { sides: 8, ends: false });
   // the open side in front of the module's radiator, behind the bag's own side netting
   { const [y0, y1, z0, z1] = [-114, 150, 16, 128], x = 161; for (let y = y0; y <= y1; y += 8.8) trim.box('bagTrim', [x - 0.7, y - 0.7, z0], [x + 0.7, y + 0.7, z1]); for (let z = z0; z <= z1; z += 8) trim.box('bagTrim', [x - 0.7, y0, z - 0.7], [x + 0.7, y1, z + 0.7]);
     trim.plate('bagTrim', { ...SIDE }, rounded(y0 - 6, z0 - 6, y1 + 6, z1 + 6, 14, 6), [rounded(y0, z0, y1, z1, 9, 6)], x - 2, x + 1.6, { breakTop: 0.5 }); }
   put('Backpack trim', trim);
 }
 
+// A zip's pull: a short knotted cord, hanging.
+function pull(part, [p, n]) { const o = add(p, mul(n, 4)); part.bar('bagTrim', [o, add(o, [1, -12, 2]), add(o, [0, -26, 2.5]), add(o, [-1, -36, 2])], 1.3, { sides: 7 }); part.bar('bagTrim', [add(o, [-1, -34, 2]), add(o, [-1.4, -47, 2])], 2.6, { sides: 8 }); }
+
 function hose(side) {
-  const curve = hoseCurve(side), p = new Part(), S = 26, { crest: R, valley: r, pitch } = HOSE, count = Math.round((curve.length - 40) / pitch), step = (curve.length - 40) / count;
-  // [distance, radius, the lean of its normal]: a plain cuff at either end, ribs between
-  const rows = [[0, r - 0.6, -1], [0, r + 1.4, -0.5], [19, r + 1.4, 0]];
-  for (let i = 0; i < count; i++) { const s = 20 + i * step; rows.push([s + step * 0.08, r, 0], [s + step * 0.34, R - 0.4, -0.5], [s + step * 0.66, R - 0.4, 0.5]); }
-  rows.push([curve.length - 19, r + 1.4, 0], [curve.length, r + 1.4, 0.5], [curve.length, r - 0.6, 1]);
-  const P = [], N = [], T = [];
-  for (const [s, radius, lean] of rows) { const q = s / curve.length * curve.n, k = Math.min(curve.n - 1, Math.floor(q)), a = curve.frames[k], b = curve.frames[k + 1], u = q - k, mix = (m) => a[m].map((v, i) => v + (b[m][i] - v) * u); const o = mix('o'), t = unit(mix('t')), e = unit(mix('u')), f = cross(t, e); for (let i = 0; i < S; i++) { const g = i / S * TAU, d = add(mul(e, Math.cos(g)), mul(f, Math.sin(g))); P.push(add(o, mul(d, radius))); N.push(unit(add(d, mul(t, lean)))); } }
-  for (let i = 0; i < rows.length - 1; i++) for (let k = 0; k < S; k++) { const a = i * S + k, b = i * S + (k + 1) % S; T.push([a, b, a + S], [b, b + S, a + S]); }
-  return p.push('hose', P, N, T);
+  // A coated film over one steel wire that winds along the hose (wide turns, as on the photographs): the film stands up over the wire, hangs between its
+  // turns and is crumpled. The mesh runs along the wire, so that a turn is one clean line; a plain cuff at either end.
+  const curve = hoseCurve(side), p = new Part(), S = 60, { crest: R, valley: r } = HOSE, END = 21, turns = Math.round((curve.length - 2 * END) / HOSE.pitch), pitch = (curve.length - 2 * END) / turns, ACROSS = [0, 0.055, 0.12, 0.24, 0.38, 0.52, 0.66, 0.79, 0.895, 0.95], K = ACROSS.length;
+  const dice = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7 + (side === 'cold' ? 0 : 19.3)) * 43758.5453; return v - Math.floor(v); }, ease3 = (t) => t * t * (3 - 2 * t);
+  const noise = (round, x, y) => { const i = Math.floor(x), j = Math.floor(y), u = ease3(x - i), v = ease3(y - j), q = (a, b) => dice(((a % round) + round) % round + 1000 * round, b); return (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - v) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * v; };
+  const fold = (round, x, y) => 1 - Math.abs(2 * noise(round, x, y) - 1); // (a sharp ridge where the noise crosses its middle)
+  const film = (g, s, share) => { const a = g / TAU, wire = Math.exp(-((Math.min(share, 1 - share) * pitch / 2.3) ** 2)), sag = Math.sin(Math.PI * share), rough = 3.4 * (fold(13, a * 13 + 0.03 * s, s / 21) - 0.5) + 3.0 * (fold(29, a * 29 - 0.05 * s, s / 9.5) - 0.5) + 1.6 * (noise(48, a * 48, s / 5) - 0.5); return r + 1.9 - 1.5 * sag + rough * (0.25 + 0.75 * sag) * (1 - wire) + (R - r - 1.9) * wire; };
+  const place3 = (s, g, radius) => { const q = s / curve.length * curve.n, k = Math.min(curve.n - 1, Math.floor(q)), a = curve.frames[k], b = curve.frames[k + 1], u = q - k, mix = (m) => a[m].map((v, i) => v + (b[m][i] - v) * u), t = unit(mix('t')), e = unit(mix('u')), f = cross(t, e); return add(mix('o'), mul(add(mul(e, Math.cos(g)), mul(f, Math.sin(g))), radius)); };
+  const P = [], T = [], N = [], rows = [], row = (make) => { const from = P.length; for (let k = 0; k < S; k++) P.push(make(k / S * TAU, k / S)); rows.push(from); };
+  const cuff = (g, s) => r + 1.4 + 0.5 * (noise(29, g / TAU * 29, s / 6) - 0.5);
+  row((g) => place3(0, g, r - 0.6)); for (const s of [0, 7, 14, END - 2]) row((g) => place3(s, g, s ? cuff(g, s) : r + 1.4));
+  for (let i = -K; i <= turns * K; i++) row((g, a) => { const j = Math.floor(i / K), share = ACROSS[((i % K) + K) % K], s = END + (j + share + a) * pitch, on = Math.min(curve.length - END, Math.max(END, s)), blend = Math.min(1, Math.min(on - END, curve.length - END - on) / 7); return place3(on, g, cuff(g, on) + (film(g, on, share) - cuff(g, on)) * ease3(Math.max(0, blend))); });
+  for (const s of [curve.length - END + 2, curve.length - 14, curve.length - 7, curve.length]) row((g) => place3(s, g, s < curve.length ? cuff(g, s) : r + 1.4)); row((g) => place3(curve.length, g, r - 0.6));
+  // (round the seam a row of the winding goes on in the row one turn further on)
+  const first = 5, last = first + (turns + 1) * K, next = (i) => (i >= first && i <= last ? Math.min(last, i + K) : i);
+  for (let i = 0; i < rows.length - 1; i++) for (let k = 0; k < S; k++) { const wrap = k === S - 1, a = rows[i] + k, c = rows[i + 1] + k, b = wrap ? rows[next(i)] : a + 1, d = wrap ? rows[i + 1 > last ? i + 1 : next(i + 1)] : c + 1; T.push([a, b, c], [b, d, c]); }
+  for (let i = 0; i < P.length; i++) N.push([0, 0, 0]); const flat = (a, b, c) => { const n = cross(sub(P[b], P[a]), sub(P[c], P[a])); return n; }, key = (q) => q.map((v) => Math.round(v * 50)).join(), same = new Map();
+  for (const [a, b, c] of T) { const n = flat(a, b, c); for (const v of [a, b, c]) N[v] = add(N[v], n); }
+  P.forEach((q, i) => { const k = key(q); same.set(k, add(same.get(k) || [0, 0, 0], N[i])); });
+  const solid = T.filter(([a, b, c]) => Math.hypot(...flat(a, b, c)) > 0.02);
+  return p.push('hose', P, P.map((q) => unit(same.get(key(q)))), solid);
 }
 // A worm-drive clamp on a hose's end: about the hose's own line, its screw on top. Drawn about the origin (its place is its pivot), closed.
 function clamp() {

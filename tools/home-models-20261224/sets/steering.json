@@ -1,0 +1,1206 @@
+{
+  "key": "steering",
+  "package": {
+    "branch": "real-steering",
+    "commit": "c32da97cbe198cd00ee762ecd5a776f043c89e99",
+    "manifest": "assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json",
+    "sha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297"
+  },
+  "cover": {
+    "srcset": [
+      {
+        "width": 480,
+        "url": "assets/editorial/home-models-20270118/steering-wide-480.webp?v=63e991147555"
+      },
+      {
+        "width": 960,
+        "url": "assets/editorial/home-models-20270118/steering-wide-960.webp?v=0cf72b9e3b00"
+      },
+      {
+        "width": 1200,
+        "url": "assets/editorial/home-models-20270118/steering-wide-1200.webp?v=f4d302acc292"
+      },
+      {
+        "width": 1800,
+        "url": "assets/editorial/home-models-20270118/steering-wide-1800.webp?v=1961fde7a187"
+      }
+    ],
+    "of": "made here",
+    "ink": [
+      0.3,
+      0.1593,
+      0.7,
+      0.8407
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        5.688638687133791,
+        6.244581222534176,
+        9.365671157836916
+      ],
+      "target": [
+        -0.16391944885253906,
+        1.2281055450439453,
+        0.16879463195800803
+      ],
+      "up": [
+        -0.22443523578674512,
+        0.9084287710088637,
+        -0.3526839845253447
+      ],
+      "zoom": 1,
+      "frameWidth": 8.000280263699034,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/steering-realism-20270118/geometry.3f8f67f72db39daa.bin.gz": "222cc4fdd2a6",
+      "assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json": "c6d8fcfda38b",
+      "assets/studio-motion/steering/initial-motion.c0592ed4ddf75a8f.bin.gz": "e1d12b640b5f",
+      "assets/studio-motion/steering/motion.d71f45413616affc.bin.gz": "e42c283bb190",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-finishes-carbon-20261223.js": "86a5ff4f3aa7",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297",
+    "placed": [
+      "assets/editorial/home-models-20270118/steering-wide-480.webp",
+      "assets/editorial/home-models-20270118/steering-wide-960.webp",
+      "assets/editorial/home-models-20270118/steering-wide-1200.webp",
+      "assets/editorial/home-models-20270118/steering-wide-1800.webp"
+    ]
+  },
+  "exhibit": {
+    "entry": {
+      "url": "models/room-current/steering.c18e59f203e23fd5.glb.gz",
+      "sha256": "c18e59f203e23fd5189d9ffcb1f18f81b181f10075a1a913db32ef6f04e97cb8",
+      "bytes": 365961,
+      "glbBytes": 906968,
+      "compression": "gzip",
+      "triangles": 28117,
+      "bounds": {
+        "min": [
+          -1.4000244140625,
+          0,
+          -1.40264892578125
+        ],
+        "max": [
+          1.4000244140625,
+          2.62255859375,
+          1.40264892578125
+        ]
+      },
+      "frontYaw": -0.5667292443623301,
+      "source": {
+        "manifest": "assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json",
+        "manifestSha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297",
+        "geometrySha256": "3f8f67f72db39daa282df0f7a38a4b35b0ab5e7d1254de1659dddb264bf2edf1",
+        "initialMotionSha256": "c0592ed4ddf75a8fd122df9e79afc82adb57ee467d73104e8446f5c4ca9b2700"
+      }
+    },
+    "published": {
+      "bytes": 444600,
+      "triangles": 25552
+    },
+    "meshes": 10,
+    "sourceTriangles": 185526,
+    "plainFinishes": [
+      "Dark carbon steering wheel - supported by original CAD cover",
+      "Carbon twill wheel plate",
+      "mat_printed_part_10: Dark carbon steering wheel - supported by original CAD cover"
+    ],
+    "leftOut": 0,
+    "together": [
+      {
+        "parts": [
+          "middle_shaft_welds"
+        ],
+        "triangles": 8960,
+        "kept": 448,
+        "error": 0.00268
+      }
+    ],
+    "heaviest": [
+      [
+        "mat_printed_part_7",
+        2172
+      ],
+      [
+        "wheel_grips",
+        1269
+      ],
+      [
+        "mat_printed_part_1",
+        1094
+      ],
+      [
+        "mat_printed_part_0",
+        1093
+      ],
+      [
+        "mat_steel_part_20",
+        988
+      ],
+      [
+        "mat_printed_part_10",
+        904
+      ],
+      [
+        "mat_steel_part_23",
+        782
+      ],
+      [
+        "mat_steel_part_24",
+        782
+      ],
+      [
+        "mat_steel_part_0",
+        664
+      ],
+      [
+        "mat_steel_part_1",
+        624
+      ],
+      [
+        "mat_steel_part_22",
+        612
+      ],
+      [
+        "mat_steel_part_2",
+        602
+      ]
+    ],
+    "manifestSha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297",
+    "placed": [
+      "models/room-current/steering.c18e59f203e23fd5.glb.gz"
+    ]
+  },
+  "frames": {
+    "entry": {
+      "mode": "steering",
+      "label": "Steering linkage",
+      "width": 640,
+      "height": 427,
+      "poster": "assets/exploded/home-models-20270118/sd/steering/000.webp?v=52ba553d65d6",
+      "frames": [
+        "assets/exploded/home-models-20270118/sd/steering/000.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/001.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/002.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/003.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/004.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/005.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/006.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/007.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/008.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/009.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/010.webp?v=c1346c0326b8",
+        "assets/exploded/home-models-20270118/sd/steering/011.webp?v=f4140ef616a1",
+        "assets/exploded/home-models-20270118/sd/steering/012.webp?v=a3415f7183b8",
+        "assets/exploded/home-models-20270118/sd/steering/013.webp?v=3fb9662669c9",
+        "assets/exploded/home-models-20270118/sd/steering/014.webp?v=d00beba13cd1",
+        "assets/exploded/home-models-20270118/sd/steering/015.webp?v=3384a935ae20",
+        "assets/exploded/home-models-20270118/sd/steering/016.webp?v=78047afa9753",
+        "assets/exploded/home-models-20270118/sd/steering/017.webp?v=336ea88096ec",
+        "assets/exploded/home-models-20270118/sd/steering/018.webp?v=af8119c8d6c8",
+        "assets/exploded/home-models-20270118/sd/steering/019.webp?v=ca672d733aa5",
+        "assets/exploded/home-models-20270118/sd/steering/020.webp?v=8c1a1c537c2c",
+        "assets/exploded/home-models-20270118/sd/steering/021.webp?v=10c544840479",
+        "assets/exploded/home-models-20270118/sd/steering/022.webp?v=4c44c2e9b093",
+        "assets/exploded/home-models-20270118/sd/steering/023.webp?v=9f5f0968fdc6",
+        "assets/exploded/home-models-20270118/sd/steering/024.webp?v=14c405233a0c",
+        "assets/exploded/home-models-20270118/sd/steering/025.webp?v=cba45243a9f4",
+        "assets/exploded/home-models-20270118/sd/steering/026.webp?v=f3fb89d4ffeb",
+        "assets/exploded/home-models-20270118/sd/steering/027.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/028.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/029.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/030.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/031.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/032.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/033.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/034.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/035.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/036.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/037.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/038.webp?v=002125abc267",
+        "assets/exploded/home-models-20270118/sd/steering/039.webp?v=fb2ab961bea9",
+        "assets/exploded/home-models-20270118/sd/steering/040.webp?v=acbe63306209",
+        "assets/exploded/home-models-20270118/sd/steering/041.webp?v=4711f913153f",
+        "assets/exploded/home-models-20270118/sd/steering/042.webp?v=5696aac8897b",
+        "assets/exploded/home-models-20270118/sd/steering/043.webp?v=1f0c65196ab6",
+        "assets/exploded/home-models-20270118/sd/steering/044.webp?v=85fab51c9c41",
+        "assets/exploded/home-models-20270118/sd/steering/045.webp?v=721e51af7367",
+        "assets/exploded/home-models-20270118/sd/steering/046.webp?v=fa2770b422db",
+        "assets/exploded/home-models-20270118/sd/steering/047.webp?v=c1e79758ab66",
+        "assets/exploded/home-models-20270118/sd/steering/048.webp?v=c104f403d6cf",
+        "assets/exploded/home-models-20270118/sd/steering/049.webp?v=5832298e1c89",
+        "assets/exploded/home-models-20270118/sd/steering/050.webp?v=16eb65feb46c",
+        "assets/exploded/home-models-20270118/sd/steering/051.webp?v=da825ba7e891",
+        "assets/exploded/home-models-20270118/sd/steering/052.webp?v=617df299e168",
+        "assets/exploded/home-models-20270118/sd/steering/053.webp?v=eba857531e97",
+        "assets/exploded/home-models-20270118/sd/steering/054.webp?v=81c28b317764",
+        "assets/exploded/home-models-20270118/sd/steering/055.webp?v=d8f89a19893b",
+        "assets/exploded/home-models-20270118/sd/steering/056.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/057.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/058.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/059.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/060.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/061.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/062.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/063.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/064.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/065.webp?v=bc4b8a973408",
+        "assets/exploded/home-models-20270118/sd/steering/066.webp?v=3c5ba209569d",
+        "assets/exploded/home-models-20270118/sd/steering/067.webp?v=bb41e4f88e18",
+        "assets/exploded/home-models-20270118/sd/steering/068.webp?v=ce3b6c313684",
+        "assets/exploded/home-models-20270118/sd/steering/069.webp?v=410f3a7c590b",
+        "assets/exploded/home-models-20270118/sd/steering/070.webp?v=b366d9245d8b",
+        "assets/exploded/home-models-20270118/sd/steering/071.webp?v=d43df507e89e",
+        "assets/exploded/home-models-20270118/sd/steering/072.webp?v=a6c5185c59a6",
+        "assets/exploded/home-models-20270118/sd/steering/073.webp?v=dcc3ce8ba806",
+        "assets/exploded/home-models-20270118/sd/steering/074.webp?v=c3fd45353343",
+        "assets/exploded/home-models-20270118/sd/steering/075.webp?v=106c5c885671",
+        "assets/exploded/home-models-20270118/sd/steering/076.webp?v=f39031f1afd0",
+        "assets/exploded/home-models-20270118/sd/steering/077.webp?v=76d043226a31",
+        "assets/exploded/home-models-20270118/sd/steering/078.webp?v=2b5372bba908",
+        "assets/exploded/home-models-20270118/sd/steering/079.webp?v=89ce79c2cf9f",
+        "assets/exploded/home-models-20270118/sd/steering/080.webp?v=740b0671be34",
+        "assets/exploded/home-models-20270118/sd/steering/081.webp?v=00e006b90429",
+        "assets/exploded/home-models-20270118/sd/steering/082.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/083.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/084.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/085.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/086.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/087.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/088.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/089.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/090.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/091.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/092.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/093.webp?v=9740048e5c28",
+        "assets/exploded/home-models-20270118/sd/steering/094.webp?v=9a8ab288600d",
+        "assets/exploded/home-models-20270118/sd/steering/095.webp?v=b04bcd0eab92",
+        "assets/exploded/home-models-20270118/sd/steering/096.webp?v=dee5fa35d5dd",
+        "assets/exploded/home-models-20270118/sd/steering/097.webp?v=02ae52c3cbbd",
+        "assets/exploded/home-models-20270118/sd/steering/098.webp?v=c1f585981935",
+        "assets/exploded/home-models-20270118/sd/steering/099.webp?v=2f546e530074",
+        "assets/exploded/home-models-20270118/sd/steering/100.webp?v=f39031f1afd0",
+        "assets/exploded/home-models-20270118/sd/steering/101.webp?v=1c7d72471fb9",
+        "assets/exploded/home-models-20270118/sd/steering/102.webp?v=4b8a9957812b",
+        "assets/exploded/home-models-20270118/sd/steering/103.webp?v=2a666ba3672e",
+        "assets/exploded/home-models-20270118/sd/steering/104.webp?v=f3e5a7467271",
+        "assets/exploded/home-models-20270118/sd/steering/105.webp?v=c570b642da2b",
+        "assets/exploded/home-models-20270118/sd/steering/106.webp?v=16cdbd70d5b6",
+        "assets/exploded/home-models-20270118/sd/steering/107.webp?v=edd9f6bc5bf4",
+        "assets/exploded/home-models-20270118/sd/steering/108.webp?v=410f3a7c590b",
+        "assets/exploded/home-models-20270118/sd/steering/109.webp?v=2eedfc9e4210",
+        "assets/exploded/home-models-20270118/sd/steering/110.webp?v=cc4a62a418fc",
+        "assets/exploded/home-models-20270118/sd/steering/111.webp?v=3bfcca8511e4",
+        "assets/exploded/home-models-20270118/sd/steering/112.webp?v=483de62352ea",
+        "assets/exploded/home-models-20270118/sd/steering/113.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/114.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/115.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/116.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/117.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/118.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/119.webp?v=52ba553d65d6",
+        "assets/exploded/home-models-20270118/sd/steering/120.webp?v=52ba553d65d6"
+      ],
+      "provenance": "assets/exploded/home-models-20270118/sd/steering/provenance.json",
+      "bytes": 695298,
+      "chunks": [
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/steering/000.bin?v=b263bf17158c",
+          "bytes": 22896,
+          "frames": [
+            {
+              "index": 0,
+              "offset": 0,
+              "length": 5724
+            },
+            {
+              "index": 1,
+              "offset": 5724,
+              "length": 5724
+            },
+            {
+              "index": 2,
+              "offset": 11448,
+              "length": 5724
+            },
+            {
+              "index": 3,
+              "offset": 17172,
+              "length": 5724
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/steering/001.bin?v=1f6dbbb82bf3",
+          "bytes": 91104,
+          "frames": [
+            {
+              "index": 4,
+              "offset": 0,
+              "length": 5724
+            },
+            {
+              "index": 5,
+              "offset": 5724,
+              "length": 5724
+            },
+            {
+              "index": 6,
+              "offset": 11448,
+              "length": 5724
+            },
+            {
+              "index": 7,
+              "offset": 17172,
+              "length": 5724
+            },
+            {
+              "index": 8,
+              "offset": 22896,
+              "length": 5724
+            },
+            {
+              "index": 9,
+              "offset": 28620,
+              "length": 5724
+            },
+            {
+              "index": 10,
+              "offset": 34344,
+              "length": 5724
+            },
+            {
+              "index": 11,
+              "offset": 40068,
+              "length": 5654
+            },
+            {
+              "index": 12,
+              "offset": 45722,
+              "length": 5618
+            },
+            {
+              "index": 13,
+              "offset": 51340,
+              "length": 5598
+            },
+            {
+              "index": 14,
+              "offset": 56938,
+              "length": 5582
+            },
+            {
+              "index": 15,
+              "offset": 62520,
+              "length": 5668
+            },
+            {
+              "index": 16,
+              "offset": 68188,
+              "length": 5738
+            },
+            {
+              "index": 17,
+              "offset": 73926,
+              "length": 5750
+            },
+            {
+              "index": 18,
+              "offset": 79676,
+              "length": 5714
+            },
+            {
+              "index": 19,
+              "offset": 85390,
+              "length": 5714
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/steering/002.bin?v=7e8a926035a2",
+          "bytes": 92092,
+          "frames": [
+            {
+              "index": 20,
+              "offset": 0,
+              "length": 5712
+            },
+            {
+              "index": 21,
+              "offset": 5712,
+              "length": 5742
+            },
+            {
+              "index": 22,
+              "offset": 11454,
+              "length": 5684
+            },
+            {
+              "index": 23,
+              "offset": 17138,
+              "length": 5562
+            },
+            {
+              "index": 24,
+              "offset": 22700,
+              "length": 5704
+            },
+            {
+              "index": 25,
+              "offset": 28404,
+              "length": 5770
+            },
+            {
+              "index": 26,
+              "offset": 34174,
+              "length": 5826
+            },
+            {
+              "index": 27,
+              "offset": 40000,
+              "length": 5788
+            },
+            {
+              "index": 28,
+              "offset": 45788,
+              "length": 5788
+            },
+            {
+              "index": 29,
+              "offset": 51576,
+              "length": 5788
+            },
+            {
+              "index": 30,
+              "offset": 57364,
+              "length": 5788
+            },
+            {
+              "index": 31,
+              "offset": 63152,
+              "length": 5788
+            },
+            {
+              "index": 32,
+              "offset": 68940,
+              "length": 5788
+            },
+            {
+              "index": 33,
+              "offset": 74728,
+              "length": 5788
+            },
+            {
+              "index": 34,
+              "offset": 80516,
+              "length": 5788
+            },
+            {
+              "index": 35,
+              "offset": 86304,
+              "length": 5788
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/steering/003.bin?v=599aa6765684",
+          "bytes": 91398,
+          "frames": [
+            {
+              "index": 36,
+              "offset": 0,
+              "length": 5788
+            },
+            {
+              "index": 37,
+              "offset": 5788,
+              "length": 5788
+            },
+            {
+              "index": 38,
+              "offset": 11576,
+              "length": 5788
+            },
+            {
+              "index": 39,
+              "offset": 17364,
+              "length": 5810
+            },
+            {
+              "index": 40,
+              "offset": 23174,
+              "length": 5760
+            },
+            {
+              "index": 41,
+              "offset": 28934,
+              "length": 5642
+            },
+            {
+              "index": 42,
+              "offset": 34576,
+              "length": 5562
+            },
+            {
+              "index": 43,
+              "offset": 40138,
+              "length": 5680
+            },
+            {
+              "index": 44,
+              "offset": 45818,
+              "length": 5702
+            },
+            {
+              "index": 45,
+              "offset": 51520,
+              "length": 5692
+            },
+            {
+              "index": 46,
+              "offset": 57212,
+              "length": 5742
+            },
+            {
+              "index": 47,
+              "offset": 62954,
+              "length": 5742
+            },
+            {
+              "index": 48,
+              "offset": 68696,
+              "length": 5778
+            },
+            {
+              "index": 49,
+              "offset": 74474,
+              "length": 5740
+            },
+            {
+              "index": 50,
+              "offset": 80214,
+              "length": 5646
+            },
+            {
+              "index": 51,
+              "offset": 85860,
+              "length": 5538
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/steering/004.bin?v=50f8ea8b3fbc",
+          "bytes": 91454,
+          "frames": [
+            {
+              "index": 52,
+              "offset": 0,
+              "length": 5604
+            },
+            {
+              "index": 53,
+              "offset": 5604,
+              "length": 5652
+            },
+            {
+              "index": 54,
+              "offset": 11256,
+              "length": 5686
+            },
+            {
+              "index": 55,
+              "offset": 16942,
+              "length": 5734
+            },
+            {
+              "index": 56,
+              "offset": 22676,
+              "length": 5724
+            },
+            {
+              "index": 57,
+              "offset": 28400,
+              "length": 5724
+            },
+            {
+              "index": 58,
+              "offset": 34124,
+              "length": 5724
+            },
+            {
+              "index": 59,
+              "offset": 39848,
+              "length": 5724
+            },
+            {
+              "index": 60,
+              "offset": 45572,
+              "length": 5724
+            },
+            {
+              "index": 61,
+              "offset": 51296,
+              "length": 5724
+            },
+            {
+              "index": 62,
+              "offset": 57020,
+              "length": 5724
+            },
+            {
+              "index": 63,
+              "offset": 62744,
+              "length": 5724
+            },
+            {
+              "index": 64,
+              "offset": 68468,
+              "length": 5724
+            },
+            {
+              "index": 65,
+              "offset": 74192,
+              "length": 5730
+            },
+            {
+              "index": 66,
+              "offset": 79922,
+              "length": 5758
+            },
+            {
+              "index": 67,
+              "offset": 85680,
+              "length": 5774
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/steering/005.bin?v=309a2da74369",
+          "bytes": 93008,
+          "frames": [
+            {
+              "index": 68,
+              "offset": 0,
+              "length": 5748
+            },
+            {
+              "index": 69,
+              "offset": 5748,
+              "length": 5780
+            },
+            {
+              "index": 70,
+              "offset": 11528,
+              "length": 5834
+            },
+            {
+              "index": 71,
+              "offset": 17362,
+              "length": 5972
+            },
+            {
+              "index": 72,
+              "offset": 23334,
+              "length": 5890
+            },
+            {
+              "index": 73,
+              "offset": 29224,
+              "length": 5842
+            },
+            {
+              "index": 74,
+              "offset": 35066,
+              "length": 5908
+            },
+            {
+              "index": 75,
+              "offset": 40974,
+              "length": 5920
+            },
+            {
+              "index": 76,
+              "offset": 46894,
+              "length": 5882
+            },
+            {
+              "index": 77,
+              "offset": 52776,
+              "length": 5838
+            },
+            {
+              "index": 78,
+              "offset": 58614,
+              "length": 5786
+            },
+            {
+              "index": 79,
+              "offset": 64400,
+              "length": 5746
+            },
+            {
+              "index": 80,
+              "offset": 70146,
+              "length": 5752
+            },
+            {
+              "index": 81,
+              "offset": 75898,
+              "length": 5718
+            },
+            {
+              "index": 82,
+              "offset": 81616,
+              "length": 5696
+            },
+            {
+              "index": 83,
+              "offset": 87312,
+              "length": 5696
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/steering/006.bin?v=5fb727009f36",
+          "bytes": 91592,
+          "frames": [
+            {
+              "index": 84,
+              "offset": 0,
+              "length": 5696
+            },
+            {
+              "index": 85,
+              "offset": 5696,
+              "length": 5696
+            },
+            {
+              "index": 86,
+              "offset": 11392,
+              "length": 5696
+            },
+            {
+              "index": 87,
+              "offset": 17088,
+              "length": 5696
+            },
+            {
+              "index": 88,
+              "offset": 22784,
+              "length": 5696
+            },
+            {
+              "index": 89,
+              "offset": 28480,
+              "length": 5696
+            },
+            {
+              "index": 90,
+              "offset": 34176,
+              "length": 5696
+            },
+            {
+              "index": 91,
+              "offset": 39872,
+              "length": 5696
+            },
+            {
+              "index": 92,
+              "offset": 45568,
+              "length": 5696
+            },
+            {
+              "index": 93,
+              "offset": 51264,
+              "length": 5696
+            },
+            {
+              "index": 94,
+              "offset": 56960,
+              "length": 5710
+            },
+            {
+              "index": 95,
+              "offset": 62670,
+              "length": 5766
+            },
+            {
+              "index": 96,
+              "offset": 68436,
+              "length": 5720
+            },
+            {
+              "index": 97,
+              "offset": 74156,
+              "length": 5764
+            },
+            {
+              "index": 98,
+              "offset": 79920,
+              "length": 5830
+            },
+            {
+              "index": 99,
+              "offset": 85750,
+              "length": 5842
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/steering/007.bin?v=738bdddcfe41",
+          "bytes": 93134,
+          "frames": [
+            {
+              "index": 100,
+              "offset": 0,
+              "length": 5882
+            },
+            {
+              "index": 101,
+              "offset": 5882,
+              "length": 5894
+            },
+            {
+              "index": 102,
+              "offset": 11776,
+              "length": 5914
+            },
+            {
+              "index": 103,
+              "offset": 17690,
+              "length": 5850
+            },
+            {
+              "index": 104,
+              "offset": 23540,
+              "length": 5856
+            },
+            {
+              "index": 105,
+              "offset": 29396,
+              "length": 5940
+            },
+            {
+              "index": 106,
+              "offset": 35336,
+              "length": 5952
+            },
+            {
+              "index": 107,
+              "offset": 41288,
+              "length": 5824
+            },
+            {
+              "index": 108,
+              "offset": 47112,
+              "length": 5780
+            },
+            {
+              "index": 109,
+              "offset": 52892,
+              "length": 5810
+            },
+            {
+              "index": 110,
+              "offset": 58702,
+              "length": 5758
+            },
+            {
+              "index": 111,
+              "offset": 64460,
+              "length": 5784
+            },
+            {
+              "index": 112,
+              "offset": 70244,
+              "length": 5718
+            },
+            {
+              "index": 113,
+              "offset": 75962,
+              "length": 5724
+            },
+            {
+              "index": 114,
+              "offset": 81686,
+              "length": 5724
+            },
+            {
+              "index": 115,
+              "offset": 87410,
+              "length": 5724
+            }
+          ]
+        },
+        {
+          "url": "assets/exploded/home-models-20270118/sd/chunks/steering/008.bin?v=e9e0f3a84f8a",
+          "bytes": 28620,
+          "frames": [
+            {
+              "index": 116,
+              "offset": 0,
+              "length": 5724
+            },
+            {
+              "index": 117,
+              "offset": 5724,
+              "length": 5724
+            },
+            {
+              "index": 118,
+              "offset": 11448,
+              "length": 5724
+            },
+            {
+              "index": 119,
+              "offset": 17172,
+              "length": 5724
+            },
+            {
+              "index": 120,
+              "offset": 22896,
+              "length": 5724
+            }
+          ]
+        }
+      ],
+      "chunkVersion": 1,
+      "chunkBytes": 695298,
+      "fps": 40
+    },
+    "what": "The wheel turns to one side and the other, and the shafts, joints and rack follow.",
+    "motionSha256": "ff764e3ad7c88b5d7c072340e1cde5f4b68b10e602e3724cdc043104743eb79c",
+    "union": [
+      0.2875,
+      0.103,
+      0.7063,
+      0.8431
+    ],
+    "zero": "the cover, byte for byte",
+    "motion": {
+      "largestChange": 1.234,
+      "atFrame": 72,
+      "first": 0,
+      "last": 0,
+      "jumps": []
+    },
+    "windows": {
+      "wide": {
+        "published": {
+          "zoom": 1.21,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 1.08,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "gapWithPublished": 0.0131,
+        "gap": 0.0131,
+        "size": {
+          "publishedCover": 0.518,
+          "newCover": 0.516,
+          "newWholePass": 0.55
+        }
+      },
+      "phone": {
+        "published": {
+          "zoom": 1.85,
+          "cx": 0.495,
+          "cy": 0.473
+        },
+        "chosen": null,
+        "largestThatFits": {
+          "zoom": 1.84,
+          "cx": 0.497,
+          "cy": 0.473
+        },
+        "gapWithPublished": 0.0432,
+        "gap": 0.0432,
+        "size": {
+          "publishedCover": 0.792,
+          "newCover": 0.789,
+          "newWholePass": 0.841
+        }
+      }
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        5.688638687133791,
+        6.244581222534176,
+        9.365671157836916
+      ],
+      "target": [
+        -0.16391944885253906,
+        1.2281055450439453,
+        0.16879463195800803
+      ],
+      "up": [
+        -0.22443523578674512,
+        0.9084287710088637,
+        -0.3526839845253447
+      ],
+      "zoom": 1,
+      "frameWidth": 8.000280263699034,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/steering-realism-20270118/geometry.3f8f67f72db39daa.bin.gz": "222cc4fdd2a6",
+      "assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json": "c6d8fcfda38b",
+      "assets/studio-motion/steering/initial-motion.c0592ed4ddf75a8f.bin.gz": "e1d12b640b5f",
+      "assets/studio-motion/steering/motion.d71f45413616affc.bin.gz": "e42c283bb190",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-finishes-carbon-20261223.js": "86a5ff4f3aa7",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297",
+    "placed": [
+      "assets/exploded/home-models-20270118/sd/steering/",
+      "assets/exploded/home-models-20270118/sd/chunks/steering/"
+    ]
+  },
+  "lines": {
+    "row": [
+      "5d0899f26a45",
+      "9c75b3e0b560",
+      0.298,
+      0.702,
+      0.386,
+      0.63,
+      "assets/editorial/lines-20270118/"
+    ],
+    "fit": {
+      "linePixels": 8696,
+      "meanDistanceToCoverEdgePx": 0.332,
+      "medianDistanceToCoverEdgePx": 0,
+      "p90DistanceToCoverEdgePx": 0,
+      "shareWithin1PxOfCoverEdge": 0.9573,
+      "shareWithin2PxOfCoverEdge": 0.969,
+      "silhouetteLinePixels": 5342,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.514,
+      "maskIoUWithCoverNonWhite": 0.9674,
+      "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
+    },
+    "bytes": [
+      14208,
+      6026
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        5.688638687133791,
+        6.244581222534176,
+        9.365671157836916
+      ],
+      "target": [
+        -0.16391944885253906,
+        1.2281055450439453,
+        0.16879463195800803
+      ],
+      "up": [
+        -0.22443523578674512,
+        0.9084287710088637,
+        -0.3526839845253447
+      ],
+      "zoom": 1,
+      "frameWidth": 8.000280263699034,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/steering-realism-20270118/geometry.3f8f67f72db39daa.bin.gz": "222cc4fdd2a6",
+      "assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json": "c6d8fcfda38b",
+      "assets/studio-motion/steering/initial-motion.c0592ed4ddf75a8f.bin.gz": "e1d12b640b5f",
+      "assets/studio-motion/steering/motion.d71f45413616affc.bin.gz": "e42c283bb190",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-finishes-carbon-20261223.js": "86a5ff4f3aa7",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297",
+    "placed": [
+      "assets/editorial/lines-20270118/steering.webp",
+      "assets/editorial/lines-20270118/steering-600.webp"
+    ]
+  },
+  "arrival": {
+    "row": [
+      "9e471e0b2e",
+      6,
+      "home-20270118"
+    ],
+    "why": "Torque path: wheel, upper shaft, U-joints, bearing cage, lower shaft, rack.",
+    "loose": [],
+    "bytes": {
+      "900": 14938,
+      "1800": 24002
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "chrome": "159.0.8154.58",
+    "camera": {
+      "position": [
+        5.688638687133791,
+        6.244581222534176,
+        9.365671157836916
+      ],
+      "target": [
+        -0.16391944885253906,
+        1.2281055450439453,
+        0.16879463195800803
+      ],
+      "up": [
+        -0.22443523578674512,
+        0.9084287710088637,
+        -0.3526839845253447
+      ],
+      "zoom": 1,
+      "frameWidth": 8.000280263699034,
+      "frameAspect": 1.4988290398126465
+    },
+    "drew": {
+      "assets/studio-motion/steering-realism-20270118/geometry.3f8f67f72db39daa.bin.gz": "222cc4fdd2a6",
+      "assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json": "c6d8fcfda38b",
+      "assets/studio-motion/steering/initial-motion.c0592ed4ddf75a8f.bin.gz": "e1d12b640b5f",
+      "assets/studio-motion/steering/motion.d71f45413616affc.bin.gz": "e42c283bb190",
+      "studio-finishes-20261223.js": "69f8456e8955",
+      "studio-finishes-carbon-20261223.js": "86a5ff4f3aa7",
+      "studio-inspector-camera.js": "06ae28d8d1b3",
+      "studio-inspector-loader.js": "73cde63f461e",
+      "studio-inspector-materials.js": "36d2fee09dbb",
+      "studio-inspector.js": "4fcb6a0da936",
+      "studio-motion-runtime.js": "b7b56bffdbf1",
+      "studio-photo-materials.js": "7b42d903e0d9",
+      "studio-steering-motion.js": "1aaa65fe7ba0"
+    },
+    "manifestSha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297",
+    "placed": [
+      "assets/detail-drawing-home-20270118/steering.9e471e0b2e/"
+    ]
+  }
+}

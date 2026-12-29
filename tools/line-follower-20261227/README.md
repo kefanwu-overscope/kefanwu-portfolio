@@ -1,6 +1,6 @@
 # The line follower: model, tour, card (2026-12-27)
 
-`parts.mjs` (shapes), `slots.mjs` (colours), `package.mjs`, `build.mjs` (the package `assets/studio-motion/line-follower-20261227/`), `data.mjs`
+`parts.mjs` (shapes), `slots.mjs` (colours), `package.mjs`, `build.mjs` (the package `assets/studio-motion/line-follower-20270118/`; the homepage card, the cover and the studio still use `line-follower-20261227/`), `data.mjs`
 (`project-model-tour-line-data-20261227.js`), `course.mjs` (course, control law), `field.py` (the chassis study), `cover.cjs`, `check.mjs` (part
 against part, tour and card). The team's CAD, log and result file are private: `LINE_FOLLOWER_CAD`, `LINE_FOLLOWER_LOG`; nothing here needs them once built.
 
@@ -24,7 +24,13 @@ right wheel goes further) shows the law's sense, no numbers.
 **Illustrated**: the sharp corner (the final code's law, run on the taped line, slowed down); the lap (the car follows the line; its clock runs to the
 measured 18 s, in under 6); how much the wheels slip and then grip (nobody measured it: the wheels turn faster than the floor goes by); the reading's
 marker, which goes between the middles of the two measured ranges.
-**Schematic**: where each wire runs and how many; the first car's lower plate and wires; the scale; the 4 mm boards' place.
+**The board's face (2026-12-28)**: white print, the chip's legs, the crystal's bright can, the USB socket's mouth and the kind of tracks are read from the photographs; where
+each track runs is drawn. The board's name and the maker's mark are left out: the long label is blank. The battery's three foil cells carry no label text.
+The added tracks, small holes, short print strokes beside the sockets (not letters) and small capacitors, and the pads round the driver boards' holes, are drawn: a crowd like
+the photograph's, not its own. Colours of board, foil, hubs and tyres follow the photographs in even light.
+**The scale (2026-12-28)**: read from the two photographs against the controller board lying on it (101.6 mm long): about 155 by 203 mm, a dark plate on a light body, a
+display between two round buttons, the car across it with its left wheel towards the display. Its height (18 mm) is not in a photograph; its maker's name is left out.
+**Schematic**: where each wire runs and how many; the first car's lower plate and wires; the scale's height; the 4 mm boards' place.
 
 The scale shows 428 g for the first car and 284 g for the second without its wing. The car with the wing was never weighed and has no number here.
 The wing: 18.7 cm3 and 7.2 cm3 for its arms at 1.27 g/cm3 make 33 g, screws not counted; the owner says about 35 g.

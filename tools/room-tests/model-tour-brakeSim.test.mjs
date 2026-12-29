@@ -200,9 +200,9 @@ test('Strength and fatigue: the test-day result and the worst case on one still 
   }
 });
 
-test('The disc is a neutral grey: ground iron light, its cut rim and hole walls dark, and the page\'s model says the same', () => {
+test('The disc is a neutral grey: a darker ground face, its cut rim and hole walls matt, and the page\'s model says the same', () => {
   const spread = (hex) => { const [r, g, b] = [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)); return Math.max(r, g, b) - Math.min(r, g, b); };
   const source = read('tools/brake-front-20261223/parts.mjs'), tones = [...source.matchAll(/#[0-9a-f]{6}/gi)].map(([hex]) => hex);
-  assert(tones.includes('#c6c7c8') && tones.includes('#6f7071') && tones.includes('#6c6d6e'));
-  for (const hex of ['#c6c7c8', '#c1c2c3', '#cbcccd', '#6f7071', '#6c6d6e']) assert(spread(hex) <= 2, hex);
+  assert(tones.includes('#a6a6a6') && tones.includes('#727272') && tones.includes('#6b6b6b'));
+  for (const hex of ['#a6a6a6', '#a1a1a1', '#ababab', '#727272', '#6b6b6b']) assert(spread(hex) <= 2, hex);
 });

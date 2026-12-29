@@ -5,29 +5,29 @@
   "sample": 0,
   "projects": {
     "steering": {
-      "url": "models/room-current/steering.f96a09aaf3c75d73.glb.gz",
-      "sha256": "f96a09aaf3c75d7396906d5f35278eff597e9da94fe50d1df84074b28242db56",
-      "bytes": 444600,
-      "glbBytes": 827480,
+      "url": "models/room-current/steering.c18e59f203e23fd5.glb.gz",
+      "sha256": "c18e59f203e23fd5189d9ffcb1f18f81b181f10075a1a913db32ef6f04e97cb8",
+      "bytes": 365961,
+      "glbBytes": 906968,
       "compression": "gzip",
-      "triangles": 25552,
+      "triangles": 28117,
       "bounds": {
         "min": [
-          -1.3999998569488525,
+          -1.4000244140625,
           0,
-          -1.387578010559082
+          -1.40264892578125
         ],
         "max": [
-          1.3999998569488525,
-          2.6226468086242676,
-          1.387578010559082
+          1.4000244140625,
+          2.62255859375,
+          1.40264892578125
         ]
       },
       "frontYaw": -0.5667292443623301,
       "source": {
-        "manifest": "assets/studio-motion/steering-assembly-20261223/manifest.c362f11984811a5b.json",
-        "manifestSha256": "c362f11984811a5b7d19aa815d2183df68d1989758658ccf95e7b76efa02123d",
-        "geometrySha256": "da4472279b545558e6d3f6ad4c14a584069c6c3d6a47cc2a06104b9294bb32d8",
+        "manifest": "assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json",
+        "manifestSha256": "f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297",
+        "geometrySha256": "3f8f67f72db39daa282df0f7a38a4b35b0ab5e7d1254de1659dddb264bf2edf1",
         "initialMotionSha256": "c0592ed4ddf75a8fd122df9e79afc82adb57ee467d73104e8446f5c4ca9b2700"
       }
     },
@@ -113,10 +113,10 @@
       }
     },
     "brakeSim": {
-      "url": "models/room-current/brakeSim.53bc59225fa81851.glb.gz",
-      "sha256": "53bc59225fa818518308fba3b3ee90ba6328b161278dda2ffaebf5ddc8528e14",
-      "bytes": 118607,
-      "glbBytes": 284120,
+      "url": "models/room-current/brakeSim.54dbcdbeae75b290.glb.gz",
+      "sha256": "54dbcdbeae75b2906333fc3d90741b904a690f3af87171bb39e00c25cf29a9b0",
+      "bytes": 118502,
+      "glbBytes": 284144,
       "compression": "gzip",
       "triangles": 7301,
       "bounds": {
@@ -133,8 +133,8 @@
       },
       "frontYaw": -1.2924967077927758,
       "source": {
-        "manifest": "assets/studio-motion/brake-front-20270107/manifest.1078f1f7d99ae099.json",
-        "manifestSha256": "1078f1f7d99ae0996670b1275f886cca2c0aba1f7807d7eea809b750fc50cb40",
+        "manifest": "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json",
+        "manifestSha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4",
         "geometrySha256": "62edd0cc51e145d520e2459cad9b05907cd35577e1915af79aa4bbbfaceb2ca5",
         "initialMotionSha256": "d317a97606628f568af6c472359e353b5189a758ca455ec4cd826db875e185f0"
       }
@@ -194,9 +194,9 @@
       }
     },
     "seat": {
-      "url": "models/room-current/seat.ad2622552b67c021.glb.gz",
-      "sha256": "ad2622552b67c0211a2bd90549dd16cda5b1cf298748555b3d1640e0451563ed",
-      "bytes": 122501,
+      "url": "models/room-current/seat.d7bfdcd35cadccd4.glb.gz",
+      "sha256": "d7bfdcd35cadccd4967affd932b7d0befcebd0ce5d3f2f1adf7bb9863487df54",
+      "bytes": 122506,
       "glbBytes": 289172,
       "compression": "gzip",
       "triangles": 9328,
@@ -214,19 +214,19 @@
       },
       "frontYaw": 0.9453114442836704,
       "source": {
-        "manifest": "assets/studio-motion/seat-mk7-20261224/manifest.98db483f6a4ce76d.json",
-        "manifestSha256": "98db483f6a4ce76dac7cea74f650ff97a300f031ece6a5eea28a1810e2d4ceeb",
-        "geometrySha256": "1133c02b88627ef28e745f805e65084b9748d47e197a30cf0c11ade82fe34325",
+        "manifest": "assets/studio-motion/seat-mk7-20270118/manifest.df7c2bd215572ca9.json",
+        "manifestSha256": "df7c2bd215572ca936aa8710198ad735d042d18f5e2543e8014780e07c345635",
+        "geometrySha256": "4a32d769b9a6930aaec1a473f8f6d389462a92bda892db54cd6cfb5ea4346895",
         "initialMotionSha256": "04f8c20e12f2fe89165b2c12b44b533a0a3ed1a15cd055b7be1650a3cf8f7c40"
       }
     },
     "materialTest": {
-      "url": "models/room-current/materialTest.3e99db4731e2c3a9.glb.gz",
-      "sha256": "3e99db4731e2c3a9cc6e71dd780b684204ff8c82114d02f598d1e31b878bfc70",
-      "bytes": 145027,
-      "glbBytes": 534988,
+      "url": "models/room-current/materialTest.988db29a9757a7a5.glb.gz",
+      "sha256": "988db29a9757a7a5844ec3a31b382203eb40691a0ed349e3e691bbda9b25e37c",
+      "bytes": 153807,
+      "glbBytes": 557120,
       "compression": "gzip",
-      "triangles": 14532,
+      "triangles": 15746,
       "bounds": {
         "min": [
           -0.3819580078125,
@@ -241,9 +241,9 @@
       },
       "frontYaw": -0.8028514559173915,
       "source": {
-        "manifest": "assets/studio-motion/material-test-20261227/manifest.ef00e12ac5ffb1d0.json",
-        "manifestSha256": "ef00e12ac5ffb1d0165b0d4476fc80db7c897d32b351d218c436d9456b72343d",
-        "geometrySha256": "79b2515fbf6a8bd0dcab02c939f229feea6c1efbb218327e77e033af49b9c227",
+        "manifest": "assets/studio-motion/material-test-20270118/manifest.e15b825e71b24c2e.json",
+        "manifestSha256": "e15b825e71b24c2ed9fdc1bece6217adc00589b3be376e5aeeb9ea81e490d04d",
+        "geometrySha256": "4dc3954fb85206868251bfbd9047cff61d09109f0b9b332f7ebfb757a8f8bf91",
         "initialMotionSha256": "9691b51291ad870d87de2ddd0f70be0653127635d1d18cfb4ebc8c41aa69931a"
       }
     },
@@ -275,12 +275,12 @@
       }
     },
     "pool": {
-      "url": "models/room-current/pool.8c500da3ffe0e1c1.glb.gz",
-      "sha256": "8c500da3ffe0e1c1f7acd561c710d8d6a7f785dc6f2eaac51cceb962e064d242",
-      "bytes": 181437,
-      "glbBytes": 577072,
+      "url": "models/room-current/pool.a238cfb78a17fdbe.glb.gz",
+      "sha256": "a238cfb78a17fdbee88f3259ea6b6f6fdc488c65025673d0fb1611a3f268f71f",
+      "bytes": 185554,
+      "glbBytes": 606784,
       "compression": "gzip",
-      "triangles": 17005,
+      "triangles": 17403,
       "bounds": {
         "min": [
           -1.5284423828125,
@@ -295,19 +295,19 @@
       },
       "frontYaw": 0.8028514559173914,
       "source": {
-        "manifest": "assets/studio-motion/pool-20261229/manifest.1219c67db0452c4b.json",
-        "manifestSha256": "1219c67db0452c4bc4fafc1a8cc88bef83765754d4856edf223a1ab093e295e5",
-        "geometrySha256": "ddee7a278a531f4ace32245e4ec1e738b8a299b4e603ed53b91605fb020e451f",
+        "manifest": "assets/studio-motion/pool-20270118/manifest.5b1802d361f8ca66.json",
+        "manifestSha256": "5b1802d361f8ca66f3c176dab4c939fe2df1933e5f688bbf3f900ed1780e73e2",
+        "geometrySha256": "b38c658ab067b7f54d2da75866045ae66a8b95511a1dbdd7d93b44f2dded87de",
         "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
       }
     },
     "lineFollower": {
-      "url": "models/room-current/lineFollower.e2491e393d9cb7cb.glb.gz",
-      "sha256": "e2491e393d9cb7cbd5e996a9df4077bb790bd40d6f658f761656b08fa38309f3",
-      "bytes": 427002,
-      "glbBytes": 1234372,
+      "url": "models/room-current/lineFollower.58a72fdf296b2c39.glb.gz",
+      "sha256": "58a72fdf296b2c390a335ef15ef96630a8a960106e81781e91c1fad698beb371",
+      "bytes": 424922,
+      "glbBytes": 1239792,
       "compression": "gzip",
-      "triangles": 37074,
+      "triangles": 36318,
       "bounds": {
         "min": [
           -1.2225341796875,
@@ -322,9 +322,9 @@
       },
       "frontYaw": 0.6283185307179586,
       "source": {
-        "manifest": "assets/studio-motion/line-follower-20261227/manifest.a0a1078a662976d4.json",
-        "manifestSha256": "a0a1078a662976d417498d9ead152ff81abce83d0331df0142579ac9313e6d17",
-        "geometrySha256": "a05e71b0f4387f01b6203800d1bc7567dc2e9747759d127521c7769c52fc3dee",
+        "manifest": "assets/studio-motion/line-follower-20270118/manifest.545fdff8dc612203.json",
+        "manifestSha256": "545fdff8dc612203271ba115fc88cf2b9696d4dd97dd4f4e6c968b62c12ab7ec",
+        "geometrySha256": "e639287ca77b8d31ba8771d9cfc146d80f620e06b2669b0e8c81e5ea3aee4715",
         "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
       }
     },
@@ -356,12 +356,12 @@
       }
     },
     "telecaster": {
-      "url": "models/room-current/telecaster.4a8519306e676ab6.glb.gz",
-      "sha256": "4a8519306e676ab692d74123e36c375bcfee6c334dc6f1fde2d59fac3d328291",
-      "bytes": 170768,
-      "glbBytes": 526060,
+      "url": "models/room-current/telecaster.62d6feedfdffe454.glb.gz",
+      "sha256": "62d6feedfdffe454ed49e9af9d9a1039cf2f8ffb83294b055a0a8301ad29b068",
+      "bytes": 168284,
+      "glbBytes": 519352,
       "compression": "gzip",
-      "triangles": 16448,
+      "triangles": 16103,
       "bounds": {
         "min": [
           -1.40069580078125,
@@ -376,19 +376,19 @@
       },
       "frontYaw": 0.48869219055841207,
       "source": {
-        "manifest": "assets/studio-motion/telecaster-20261229/manifest.51a6227f054c5ad8.json",
-        "manifestSha256": "51a6227f054c5ad84fc8e3a9254a9cd2c56190151f8dd3c90d4a4676b486215a",
-        "geometrySha256": "5f1ff0e3c87505708568e27219e10d183ec31351d249eec46c7fcd13fbc7c9b8",
+        "manifest": "assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json",
+        "manifestSha256": "459e9e074678c6c38772ce39c9bd847a75d787bc9d1bc0cbec68515194eca76d",
+        "geometrySha256": "5b331068fc27ec93896cb275b5d9d07fb1eae433d1293c809ac3c4b5bcc787d2",
         "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
       }
     },
     "education": {
-      "url": "models/room-current/education.73369d95069a827c.glb.gz",
-      "sha256": "73369d95069a827c3c0dd3e49d94129dfab0743496296882cf4479b10c47c247",
-      "bytes": 241274,
-      "glbBytes": 781940,
+      "url": "models/room-current/education.9d2bcde0702ad525.glb.gz",
+      "sha256": "9d2bcde0702ad52500792d88a652f17f2741641fa9db7e6d2198e0a2abf1332b",
+      "bytes": 238207,
+      "glbBytes": 772908,
       "compression": "gzip",
-      "triangles": 22662,
+      "triangles": 22362,
       "bounds": {
         "min": [
           -1.21728515625,
@@ -403,19 +403,19 @@
       },
       "frontYaw": 0.5410520681182422,
       "source": {
-        "manifest": "assets/studio-motion/education-20270103/manifest.a2656ef32412ef26.json",
-        "manifestSha256": "a2656ef32412ef26297db93658155f8d14589b1b01ab4974b1a3a27110f3323d",
-        "geometrySha256": "d6985cc2e8ae27ee92e93c5ade765280fa8375c907e7399ddaa851a3ec7503ad",
+        "manifest": "assets/studio-motion/education-20270118/manifest.be55236462f6a567.json",
+        "manifestSha256": "be55236462f6a567a002f2151b8d1f7436d00858455fcd720b64d9bc0e950c9f",
+        "geometrySha256": "66511f33470885a603a405c48dd424bd42efc3af391a77ce611fd219227a87ec",
         "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
       }
     },
     "ftc": {
-      "url": "models/room-current/ftc.ebb7c2170353d991.glb.gz",
-      "sha256": "ebb7c2170353d9914aca12f597bc678dbfb6bbfdbe7973f11d4cebdf9c47144d",
-      "bytes": 376088,
-      "glbBytes": 1327152,
+      "url": "models/room-current/ftc.416f0419ff0d6ed3.glb.gz",
+      "sha256": "416f0419ff0d6ed3e7ed4558ea309f0b89fc28150e1ebbe84d2377db3423a9c3",
+      "bytes": 418308,
+      "glbBytes": 1372180,
       "compression": "gzip",
-      "triangles": 39178,
+      "triangles": 41263,
       "bounds": {
         "min": [
           -1.35113525390625,
@@ -430,9 +430,9 @@
       },
       "frontYaw": -0.87,
       "source": {
-        "manifest": "assets/studio-motion/ftc-20270103/manifest.6ecae8e2f606416f.json",
-        "manifestSha256": "6ecae8e2f606416f6e3c479fa49f3f0003b14f66b30e61e195edd9d1b0442a8c",
-        "geometrySha256": "9be8d0aba96a61f097f53941c8e3f869708690a432f355464bd28f1de65d6fb4",
+        "manifest": "assets/studio-motion/ftc-20270118/manifest.2220b71e4cebb036.json",
+        "manifestSha256": "2220b71e4cebb036f0eb78148ea545372643cd3836ad65021de13489a13ef255",
+        "geometrySha256": "522ede0c1cfadce794b79c8ef50fee25b30e2781c314ecbcd7304a0e251b92c3",
         "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
       }
     }

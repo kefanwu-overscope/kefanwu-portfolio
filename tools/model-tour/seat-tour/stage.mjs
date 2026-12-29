@@ -10,10 +10,10 @@ import { plasmaNodes } from '../../seat-mk7-20261224/plasma.mjs';
 import { benderNodes } from '../../seat-mk7-20261224/bender.mjs';
 export { ASSETS, MM, RIG, TOUR };
 
-const FOLDER = new URL('../../../assets/studio-motion/seat-mk7-20261224/', import.meta.url);
+const FOLDER = new URL('../../../assets/studio-motion/seat-mk7-20270118/', import.meta.url);
 const read = (name) => { const raw = readFileSync(new URL(name, FOLDER)), plain = raw[0] === 0x1f ? gunzipSync(raw) : raw; return plain.buffer.slice(plain.byteOffset, plain.byteOffset + plain.byteLength); };
 // (the model the page's tour asks for: TOUR_MODELS in project-case-3d.js)
-export const manifest = JSON.parse(readFileSync(new URL(/seat: 'assets\/studio-motion\/seat-mk7-20261224\/(manifest\.[0-9a-f]+\.json)'/.exec(readFileSync(new URL('../../../project-case-3d.js', import.meta.url), 'utf8'))[1], FOLDER), 'utf8'));
+export const manifest = JSON.parse(readFileSync(new URL(/seat: 'assets\/studio-motion\/seat-mk7-20270118\/(manifest\.[0-9a-f]+\.json)'/.exec(readFileSync(new URL('../../../project-case-3d.js', import.meta.url), 'utf8'))[1], FOLDER), 'utf8'));
 export const timeline = buildTimeline(TOUR), state = RIG.prepare(manifest);
 export const channelsAt = (t) => Object.fromEntries(RIG.channels.map((name) => [name, channelAt(timeline, t, name)]));
 export const poseAt = (t) => RIG.pose(state, { channels: channelsAt(t), t, channelsAt });

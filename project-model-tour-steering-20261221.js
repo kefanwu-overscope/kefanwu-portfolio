@@ -3095,8 +3095,9 @@ const STEEL = Object.freeze({ like: 'mat_steel_part_11' });
 // a copy of the model's material, not scaled from its values, so the look is the same whether the loaded model already
 // carries that steel or the earlier satin one; the model's own material is not touched (the tour's copy is dropped
 // when the tour lets the model go).
-// (the colour is linear, per channel: sRGB #888d93; clearcoat, sheen and glow are cleared on the copy)
-export const TOUR_STEEL = Object.freeze({ color: Object.freeze([0.24620132670783548, 0.26635560480286247, 0.29177064981753587]), roughness: 0.55, metalness: 0.85, envMapIntensity: 1 });
+// (realism-20270118: neutral, sRGB #8c8c8c, as light as before; it was #888d93, a little blue, which no photograph of the parts shows)
+// (the colour is linear, per channel; clearcoat, sheen and glow are cleared on the copy)
+export const TOUR_STEEL = Object.freeze({ color: Object.freeze([0.264, 0.264, 0.264]), roughness: 0.55, metalness: 0.85, envMapIntensity: 1 });
 // (its colour as a linear triple: the heat tint's, the chips' and the beads' colours are multiples of it)
 const STEEL_RGB = Object.freeze(Array.isArray(TOUR_STEEL.color) ? [...TOUR_STEEL.color] : [TOUR_STEEL.color, TOUR_STEEL.color, TOUR_STEEL.color]);
 // A colour (CSS hex, sRGB) as a multiple of the steel's: one factor, or one per channel (linear).
@@ -3108,8 +3109,9 @@ const steelHex = (k) => `#${STEEL_RGB.map((v, c) => {
 // and faced surfaces a little lighter and smoother with the marks of a fine feed (0.18 mm a turn; the fix round: they were even rings 1 mm
 // apart, which read as corrugations in close): each groove as deep as chance has it, and the slow unevenness over them, at most 7 % darker;
 // whatever would come closer than about 3 pixels fades out, so they never shimmer: offsets on TOUR_STEEL.
-export const TOUR_STOCK = Object.freeze({ bar: Object.freeze({ tone: 0.5, roughness: 0.2 }), cut: Object.freeze({ tone: 1.27, roughness: -0.05 }),
-  marks: Object.freeze({ pitch: 0.18, depth: 0.07 }),
+export const TOUR_STOCK = Object.freeze({ bar: Object.freeze({ tone: 0.33, roughness: 0.2 }), cut: Object.freeze({ tone: 0.8, roughness: -0.05 }),
+  // (realism-20270118: both darker, the machines' lights had washed them to near white, and the feed's marks 24 % deep, so the turned face reads as turned)
+  marks: Object.freeze({ pitch: 0.22, depth: 0.24 }),
   // (steering-process-20261222: how far the look has gone back to the plain steel: the cage's, while the chuck leaves it, so that the
   // model's own part takes its place in the same tone and with the same shadows on it; its walls darkened by about 11 levels of 255, and
   // by 33 where they lie in shadow, from one frame to the next)
@@ -3652,8 +3654,8 @@ export const MADE_PROCEDURAL = Object.freeze([
     // (steering-process-20261222: and turned end for end in the picture, shaftChange)
     place: (c) => {
       const v = c.lathe || 0, change = c.latheSet === undefined ? null : shaftChange(c);
-      if (!(v > 0)) return { visible: false };
-      if (!change) return { visible: true, opacity: v < 1 ? stageIn(Math.min(v, 1)) : 1, position: vScale(SHAFT_TURN.frame.u, (c.latheBar || 0) * MM) };
+      if (!(v > 0 && nextBar(c) > 0)) return { visible: false };
+      if (!change) return { visible: true, opacity: (v < 1 ? stageIn(Math.min(v, 1)) : 1) * nextBar(c), position: vScale(SHAFT_TURN.frame.u, (c.latheBar || 0) * MM) };
       const by = shaftTurnedBy(change.turn, SHAFT_CHANGE.out * change.out);
       return { visible: true, opacity: 1, position: by.point([0, 0, 0]), quaternion: by.q };
     } }),
@@ -4131,8 +4133,8 @@ const cageRides = (name, place) => (c, pose) => {
   if (stage === undefined) return place(c, pose);
   if (name === 'made-cage-stock') {
     const at = place(c, pose), v = c.cage || 0, change = cageOff(c);
-    if (!(v > 0)) return { visible: false };
-    if (!change) return { ...at, opacity: 1 };
+    if (!(v > 0 && nextBar(c) > 0)) return { visible: false };
+    if (!change) return { ...at, opacity: nextBar(c) };
     const u = CAGE_TURN.frame.u, centre = CAGE_TURN.frame.point(CAGE_MIDDLE), half = -Math.PI * change.turn / 2, e = CAGE_UP, sine = Math.sin(half); // (about the upright: a round part is the same either way)
     const turn = [e[0] * sine, e[1] * sine, e[2] * sine, Math.cos(half)], position = at.position || [0, 0, 0];
     return { ...at, opacity: 1, position: vAdd(vAdd(rotateByQuaternion(vSub(position, centre), turn), centre), vScale(u, change.off * MM)), quaternion: multiplyQuaternions(turn, at.quaternion || [0, 0, 0, 1]) };
@@ -4285,7 +4287,9 @@ const APART_RACK = new Set([...[16, 17, 20, 21, 22, 23, 24, 25, 26, 27, 31, 32, 
 // off its two ends it was cut by the stage's top edge, under the page's words)
 // (steering-assembly-20261223: that first move is over at 0.33 of the way, it was 0.4: the cage takes its bearing along, and the bearing's
 // bore must be off the shaft's end before they go left. The cross screws and nuts are out of the shaft by then, below, and go with the rack)
-const APART = Object.freeze({ clear: 90, left: 1750, on: Object.freeze({ lathe: Object.freeze([-60, -1400]), cage: Object.freeze([-40, -345]) }) });
+const APART = Object.freeze({ clear: 90, left: 1750, on: Object.freeze({ lathe: Object.freeze([-60, -520]), cage: Object.freeze([-30, -185]) }) });
+// (realism-20270118: the next raw bar shows in its chuck only once the finished shaft has left the stage, on a tall one too: one workpiece at a time)
+const nextBar = ({ aside = 0 }) => { const gone = aside % 1; return aside >= 1 ? smoothM(between(gone, 0.77, 0.95)) : 1; };
 // (guides-assembly-20261223: one workpiece in the picture. The finished shaft had come down with the view and lain over the raw bar it is cut from, and the finished cage had stood
 // before its slug; the owner asked for the two shafts in one shot, and the two cages, to be put right. How is an agent decision: the finished shaft goes out by the stage's top
 // as the view goes down to the lathe, before the bar comes into the picture; the milled one likewise over the cage's lathe; the finished cage is not drawn before the turned one
@@ -4308,10 +4312,10 @@ function handedOver(pose, part) {
 // 1.0 m to its left, and the view ran past the headstock's charts, rows of white strokes on black, which flickered over most of the
 // picture. High enough that no layout has the machine in the picture at the cut; no higher, or the stage stands empty on the way.)
 const SHAFT_LEFT = Object.freeze({ dir: [0.4028, -0.9047, 0.1392], up: [-0.0566, 0.1272, 0.9903] }), LATHE_FIRST = latheView(30, 18);
-const SHAFT_BY_LATHE = handOverPlace(SHAFT_LEFT, LATHE_FIRST, shaftPoint(65), beside(LATHE_FIRST, shaftPoint(70, -10, 78), 250, 540));
+const SHAFT_BY_LATHE = handOverPlace(SHAFT_LEFT, LATHE_FIRST, shaftPoint(65), beside(LATHE_FIRST, shaftPoint(70, -10, 78), 210, 510));
 // The milled shaft as its beat leaves it, and the cage's lathe as the view comes to it from there.
 const MILL_FIRST = millView(-16, 18), MILLED_LEFT = millView(-28, 30), CAGE_FIRST = cageView(32, 22);
-const SHAFT_BY_CAGE = handOverPlace(MILLED_LEFT, CAGE_FIRST, shaftPoint(65), beside(CAGE_FIRST, cagePoint(14), 250, 540));
+const SHAFT_BY_CAGE = handOverPlace(MILLED_LEFT, CAGE_FIRST, shaftPoint(65), beside(CAGE_FIRST, cagePoint(14), 150, 440));
 // (for tools/room-tests/model-tour-shop.test.mjs: each hand-over's two views, and the place between them)
 export const HAND_OVERS = Object.freeze([{ beat: 'made-lathe-shaft', from: SHAFT_LEFT, to: LATHE_FIRST, place: SHAFT_BY_LATHE }, { beat: 'made-lathe-cage', from: MILLED_LEFT, to: CAGE_FIRST, place: SHAFT_BY_CAGE }].map(Object.freeze));
 export { SHAFT_TURN, CAGE_TURN };
@@ -4642,7 +4646,9 @@ const JOINTS = Object.freeze({ upper: vNorm(vAdd(AXES.upper, AXES.middle)), lowe
 const BEARING = (k) => [`bearing_${k}_outer_ring`, `bearing_${k}_shields`, `bearing_${k}_inner_ring`];
 const NUT = (end) => [`lock_nut_${end}`, `lock_nut_${end}_insert`], FASTENERS = ['cross_screw_upper', 'cross_screw_lower', ...NUT('upper'), ...NUT('lower')];
 // The column's parts from the wheel to the middle shaft, and from the middle shaft to the rack, as they come apart.
-const COLUMN_UP = [P(10), S(1), S(0), S(2), [...S(15), ...BEARING(1)], [...BEARING(2), ...S(13)], S(9), S(6), S(3), S(10)];
+// (realism-20270118: the wheel is its plate, the two grips and their screws; the middle shaft is one welded piece with its two finished welds: WELDS)
+const WHEEL = [...P(10), 'wheel_grips', 'wheel_grip_screws'], WELDS = ['middle_shaft_welds'], WELDED = [...S(7, 12, 10), ...WELDS];
+const COLUMN_UP = [WHEEL, S(1), S(0), S(2), [...S(15), ...BEARING(1)], [...BEARING(2), ...S(13)], S(9), S(6), S(3), S(10)];
 const RACK_PARTS = [...S(16, 17, 22, 23, 24, 25, 26, 27, 31, 32, 33, 34), ...P(0, 1)];
 const COLLAR = [...S(18, 28, 29, 39, 40), ...P(2)], SENSOR = [...S(36, 37, 38), ...P(3, 4, 5, 6, 7, 8, 9)], CAGE = S(14, 19, 30, 35);
 const COLUMN_DOWN = [S(7), S(4), S(5), S(8), COLLAR, SENSOR, CAGE, [...BEARING(3), ...S(11), ...FASTENERS], S(21), S(20), RACK_PARTS];
@@ -4660,10 +4666,10 @@ const OPENING_APART = Object.freeze([
 // (steering-opening-20270116) The opening: the same gaps, wider, and all of them above the rack, which stays where it is: whatever is above a gap
 // rises along the shaft the gap is in. It opens nearly at once (`open`) and goes together one part after another from the rack to the wheel (`rise`);
 // both stand at the same offsets while it is open, so the one takes over from the other in an instant that does not show.
-const RISE_ORDER = [RACK_PARTS, S(20), S(21), [...BEARING(3), ...S(11), ...FASTENERS], CAGE, SENSOR, COLLAR, S(8), S(5), S(4), S(7), S(12), ...[...COLUMN_UP].reverse()];
-const RISE_GAPS = [[AXES.lower, 46], [AXES.lower, 40], [AXES.lower, 18], [AXES.lower, 88], [AXES.lower, 18], [AXES.lower, 16], [AXES.lower, 24], [AXES.lower, 34], [JOINTS.lower, 34], [AXES.middle, 34], [AXES.middle, 22],
-  [AXES.middle, 22], [AXES.middle, 34], [JOINTS.upper, 34], [AXES.upper, 34], [AXES.upper, 22], [AXES.upper, 55], [AXES.upper, 14], [AXES.upper, 62], [AXES.upper, 46], [AXES.upper, 34]];
-const RISE_WIDER = 1.4, OPENING_RISE = Object.freeze(RISE_GAPS.map(([axis, mm], k) => ({ parts: RISE_ORDER.slice(k + 1).flat(), axis, distance: mm * RISE_WIDER * MM })).reverse());
+const RISE_ORDER = [RACK_PARTS, S(20), S(21), [...BEARING(3), ...S(11), ...FASTENERS], CAGE, SENSOR, COLLAR, S(8), S(5), S(4), WELDED, ...COLUMN_UP.slice(0, -1).reverse()];
+const RISE_GAPS = [[AXES.lower, 46], [AXES.lower, 40], [AXES.lower, 18], [AXES.lower, 88], [AXES.lower, 18], [AXES.lower, 16], [AXES.lower, 24], [AXES.lower, 34], [JOINTS.lower, 34], [AXES.middle, 34],
+  [AXES.middle, 34], [JOINTS.upper, 34], [AXES.upper, 34], [AXES.upper, 22], [AXES.upper, 55], [AXES.upper, 14], [AXES.upper, 62], [AXES.upper, 46], [AXES.upper, 34]];
+const RISE_WIDER = 1.15, OPENING_RISE = Object.freeze(RISE_GAPS.map(([axis, mm], k) => ({ parts: RISE_ORDER.slice(k + 1).flat(), axis, distance: mm * RISE_WIDER * MM })).reverse());
 const OPENING_SIDES = Object.freeze(OPENING_APART.slice(-3));
 // A view by where the eye stands: round the car from its right side (0: +x; 90: the driver's; -90: the front), how far above
 // level, and how far the picture leans clockwise (degrees).
@@ -4687,8 +4693,8 @@ const APART_STAGGER = 0.08;
 // the wheel's end and the rack's end slide off either way (ASIDE) and leave the two joints; for the ripple the wheel's end
 // and the lower shaft come back, its cross screws still in it; for the FEA those come out and go off its pinion end, and
 // everything above the shaft slides off the other way along it (BARE).
-const ABOVE_SHAFT = [...COLUMN_UP.flat(), ...S(12, 7, 4, 5, 8)], ON_SHAFT = [...COLLAR, ...SENSOR, ...CAGE, ...BEARING(3)], RACK_END = [...S(21, 20), ...RACK_PARTS];
-const WHEEL_END = [...P(10), ...S(1, 0, 2, 15, 13), ...BEARING(1), ...BEARING(2)];
+const ABOVE_SHAFT = [...COLUMN_UP.flat(), ...S(12, 7, 4, 5, 8), ...WELDS], ON_SHAFT = [...COLLAR, ...SENSOR, ...CAGE, ...BEARING(3)], RACK_END = [...S(21, 20), ...RACK_PARTS];
+const WHEEL_END = [...WHEEL, ...S(1, 0, 2, 15, 13), ...BEARING(1), ...BEARING(2)];
 const ASIDE = Object.freeze({ wheel: { parts: WHEEL_END, axis: AXES.upper, distance: 900 * MM }, rack: { parts: [...S(11), ...FASTENERS, ...ON_SHAFT, ...RACK_END], axis: vScale(AXES.lower, -1), distance: 620 * MM } });
 const BARE = Object.freeze([{ parts: ABOVE_SHAFT, axis: AXES.lower, distance: 480 * MM }, { parts: FASTENERS, axis: vScale(AXES.lower, -1), distance: 480 * MM }]);
 // Off the stage from there to the rack's own beat.
@@ -4713,10 +4719,10 @@ const ARRIVALS = Object.freeze({
   shaft: { parts: S(11), axis: AXES.lower, far: 640, at: [0.9, 2.15] },
   bearing: { parts: [...CAGE, ...SENSOR, ...COLLAR, ...BEARING(3)], axis: AXES.lower, far: 700, at: [1.4, 2.55] },
   joint: { parts: S(8, 5, 4), axis: AXES.lower, far: 760, at: [1.8, 2.9] },
-  welded: { parts: S(7, 12, 10), axis: AXES.middle, far: 900, at: [2.15, 3.25] },
+  welded: { parts: WELDED, axis: AXES.middle, far: 900, at: [2.15, 3.25] },
   column: { parts: S(3, 6, 9, 13), axis: AXES.middle, far: 1000, at: [2.5, 3.55] },
   cage: { parts: [...S(15), ...BEARING(1), ...BEARING(2)], axis: AXES.upper, far: 1100, at: [2.8, 3.85] },
-  wheel: { parts: [...S(2, 0, 1), ...P(10)], axis: AXES.upper, far: 1100, at: [3.15, 4.25] },
+  wheel: { parts: [...S(2, 0, 1), ...WHEEL], axis: AXES.upper, far: 1100, at: [3.15, 4.25] },
 });
 // The rack's beat closes the same steering up round the lower shaft, which has been on the stage since the FEA, in three
 // whole pieces along the shaft's axis: the rack onto its pinion end, and onto the other end the bearing cage with its bearing, then all
@@ -4743,7 +4749,7 @@ function fineAt(t, timeline) {
   return null;
 }
 const FINE = Object.freeze({ url: 'assets/model-tour/steering-machines-20261221/steering-parts.glb.gz', module: './project-model-tour-steering-parts-20261221.js', at: fineAt,
-  names: Object.freeze([...S(11, 12, 13, 14, 15, 7, 8, 9, 10, 3, 4, 5, 6, 27, 25, 26, 22, 28, 29, 30, 35, 31, 32, 33, 34, 36, 37, 38, 39, 40, 18, 19), ...P(10)]) });
+  names: Object.freeze([...S(11, 12, 13, 14, 15, 7, 8, 9, 10, 3, 4, 5, 6, 27, 25, 26, 22, 28, 29, 30, 35, 31, 32, 33, 34, 36, 37, 38, 39, 40, 18, 19)]) }); // (realism-20270118: the plate keeps the package's mesh, whose faces carry the weave's coordinates)
 const FINALE = 'validation', FIRST_MADE = 'made-lathe-shaft';
 // ---- The Mk.7 steering (steering-mk7-20270110; the owner: the free-play beat's Mk.7 readings, and the sheared screws, on the Mk.7 model) ----
 // Two loaded files made from the Mk.7 car's own CAD (assets/model-tour/steering-mk7-20270110/provenance.json; tools/model-tour/README.md, "The two
@@ -4772,7 +4778,7 @@ export const MK7_KIT = Object.freeze({
     mk7Part('mk7Joint', 'pinion', mk7Slipped(-1), { dissolve: true }), mk7Part('mk7Joint', 'screws', mk7Slipped(1), { dissolve: true }), mk7Part('mk7Joint', 'shaft', mk7Slipped(1, 0.3))]),
 });
 // The Mk.8 steering, every part, which leaves the stage to it once it is there.
-const MK8_PARTS = Object.freeze([...new Set([...COLUMN_UP, ...COLUMN_DOWN].flat().concat(S(12)))]);
+const MK8_PARTS = Object.freeze([...new Set([...COLUMN_UP, ...COLUMN_DOWN].flat().concat(S(12), WELDS))]);
 // The tour's loaded models (steering-wow-20261221): one set of finishes, each kit its own files and parts, all in one folder but the close mill (steering-process-20261222).
 const TOUR_ASSETS = Object.freeze({ base: './assets/model-tour/steering-machines-20261221/', wait: 4000, finish: shopFinish,
   // (the files each picture shows together: the lathe's, the mill's, the welding's)
@@ -4906,9 +4912,11 @@ export const STEERING_TOUR = Object.freeze({
       camera: { early: true, ...orbit(60, 24), fit: WHOLE, points: OVER_DIAL, margin: 1.06, lens: 14,
         path: [
           { t: 0.3, full: true, ...orbit(-57.5, 24.7, 6), points: [], margin: 1.02, at: [0], lens: 6, phone: orbit(-57.5, 24.7) },
-          { t: 1.4, full: true, ...orbit(-58, 20, 50), aim: OPEN_AT.low, span: [900 * MM, 350 * MM], lens: 26, phone: { ...orbit(-66, 16), aim: OPEN_AT.pinion, span: [420 * MM, 240 * MM] } },
-          { t: 2.4, full: true, ...orbit(-54, 19, 52), aim: OPEN_AT.shaft, span: [1000 * MM, 420 * MM], lens: 26, phone: { ...orbit(-60, 12), aim: OPEN_AT.shaft, span: [480 * MM, 300 * MM] } },
-          { t: 3.2, full: true, ...orbit(-51, 17, 34), aim: OPEN_AT.middle, span: [1050 * MM, 570 * MM], lens: 24, phone: { ...orbit(-54, 11), aim: OPEN_AT.middle, span: [680 * MM, 460 * MM] } },
+          // (realism-20270118: the whole of it, taken apart, stays in the picture, the wheel too, and the view comes in as it goes together)
+          { t: 0.6, full: true, ...orbit(-57.7, 22.4, 26), fit: WHOLE, at: [0.3, 0.45, 0.6], margin: 1.12, lens: 10, phone: { ...orbit(-59.7, 21, 7), fit: WHOLE, margin: 1.05 } },
+          { t: 1.1, full: true, ...orbit(-58, 20, 46), fit: WHOLE, at: [0.95, 1.2], margin: 1.05, lens: 14, phone: { ...orbit(-62, 17, 14), fit: WHOLE, margin: 1.05 } },
+          { t: 2.2, full: true, ...orbit(-54, 19, 44), fit: WHOLE, at: [1.7, 2.2], margin: 1.05, lens: 18, phone: { ...orbit(-58, 14, 10), fit: WHOLE, margin: 1.05 } },
+          { t: 3.2, full: true, ...orbit(-51, 17, 28), fit: WHOLE, at: [2.7, 3.2], margin: 1.05, lens: 20, phone: { ...orbit(-54, 12, 5), fit: WHOLE, margin: 1.05 } },
           { t: 4.1, ...orbit(-50, 14), fit: WHOLE, margin: 1.06, lens: 20, phone: { ...orbit(-50, 14), fit: WHOLE, margin: 1.08 } },
           { t: 4.8, ...orbit(-24, 16), fit: WHOLE, margin: 1.06, lens: 20, phone: { ...orbit(-24, 16), fit: WHOLE, margin: 1.08 } },
           { t: 5.8, hold: 0.15, ...orbit(44, 20), fit: WHOLE, margin: 1.04, lens: 16, phoneMargin: 1.06 },
@@ -5002,7 +5010,7 @@ export const STEERING_TOUR = Object.freeze({
       camera: { glide: true, dir: BORE_VIEW, up: lean(BORE_VIEW, 6), fit: [], points: boxAlong(-72, 16, 20), margin: 1.03,
         path: [
           { t: 1.0, hold: 2.4, dir: FLAT_VIEW, up: lean(FLAT_VIEW, 6), points: boxAlong(-2, 40, 13), margin: 1.05, phone: { up: FATIGUE_VIEW.up } },
-          { t: 4.7, hold: 2.75, ...orbit(-30, 12), fit: [...ABOVE_SHAFT, ...S(11)], points: [], margin: 1.05, phone: { ...orbit(-40, 8), margin: 1.08 } },
+          { t: 4.7, hold: 2.75, ...orbit(-30, 12), fit: [...ABOVE_SHAFT, ...S(11)], points: [], margin: 1.12, phone: { ...orbit(-40, 8), margin: 1.08 } },
           { t: 8.7, hold: 2.6, points: boxAlong(-20, 26, 13), margin: 1.05 },
           { t: 12.4 },
         ] },
@@ -5017,6 +5025,7 @@ export const STEERING_TOUR = Object.freeze({
         ...CAGE_RINGS.map((points) => ({ kind: 'mark', type: 'path', points, tone: 'blue', weight: 2, label: joint('Bearing cage', 'cage'), side: 'left', draw: [4.7, 5.1], out: [7.3, 7.5] })),
         { kind: 'mark', type: 'path', points: BORE_RING, tone: 'blue', weight: 2, draw: [8.75, 9.15], out: [11.4, 11.65] },
         { ...jointName(BORE_VIEW, 0, 14), phone: { side: 'above' }, label: joint('Bore, ±0.003 in', 'bore'), draw: [8.75, 9.15], out: [11.4, 11.65] },
+        { kind: 'edge', foot: true, draw: [7.35, 7.85] }, // (the cage's housing and its post behind the shaft; into the next beat, till they have gone)
       ],
     },
     {
@@ -5026,7 +5035,7 @@ export const STEERING_TOUR = Object.freeze({
       // legend clipped at 1,100 MPa). The load case and the shaft's own estimate are the page's Fatigue estimate section. No leader: it would rank the two.
       id: 'fatigue', eyebrow: 'Screw life',
       title: text('M4 screws on machined flats', 'caseStudyData.steering.engineering.checks[4][2]'),
-      line: estimate('About 5 endurance events for the two M4 class 12.9 cross screws', 1),
+      line: estimate('About 5 endurance events if every corner reaches 100 N·m', 1),
       evidence: estimate('Estimate', 4),
       leader: null,
       // (steering-jig-20270115: its finished picture stands 1.8 s less, still longer than its words need)
@@ -5047,6 +5056,7 @@ export const STEERING_TOUR = Object.freeze({
       channels: { fatigue: [[0.95, 0], [2.1, 1], [9.6, 1], [10.5, 0]] },
       screwField: { sweep: [3.4, 4.3], out: [9.3, 9.6] },
       overlays: [
+        { kind: 'edge', foot: true, out: [1.2, 1.55] },
         { kind: 'legend', key: 'fatigue', label: fatigue('Von Mises stress (MPa)', 'legend'), ticks: [fatigue('0', 'legendMin'), fatigue('1,100+', 'legendMax')], draw: [4.0, 4.5], out: [9.1, 9.4] },
       ],
     },
@@ -5157,7 +5167,7 @@ export const STEERING_TOUR = Object.freeze({
           { t: 0.6, ...SHAFT_LEFT, aim: vAdd(shaftPoint(65), vScale(SHAFT_LEFT.up, 190 * MM)), span: [860 * MM, 900 * MM], phoneSpan: [700 * MM, 640 * MM], margin: 1 },
           { t: 1.0, ...SHAFT_LEFT, aim: shaftPoint(65), span: [300 * MM, 184 * MM], phoneSpan: 236 * MM, margin: 1, stop: true },
           { t: 1.001, ...LATHE_FIRST, aim: SHAFT_BY_LATHE.point(shaftPoint(65)), span: [300 * MM, 184 * MM], phoneSpan: 236 * MM, margin: 1, stop: true },
-          { t: 1.75, ...latheView(42, 18), aim: shaftPoint(40, -60, 60), span: [1000 * MM, 480 * MM], phoneSpan: [620 * MM, 600 * MM], lens: 30, phone: { aim: shaftPoint(100, -60, 60) } },
+          { t: 1.85, ...latheView(42, 18), aim: shaftPoint(40, -60, 60), span: [1000 * MM, 480 * MM], phoneSpan: [620 * MM, 600 * MM], lens: 30, phone: { aim: shaftPoint(100, -60, 60) } },
           { t: 2.65, ...latheView(38, 18), aim: shaftPoint(42, -52, 60), span: [930 * MM, 446 * MM], phoneSpan: [580 * MM, 560 * MM], lens: 30, phone: { aim: shaftPoint(98, -54, 60) } },
           // (from high enough that the tool's post, on the operator's side, stands below the bar. A wide stage aims nearer the chuck than the cut, here and in the
           // cage's beat, so that the whole chuck, which hangs out of the span toward the words, stands clear of them at every size; `slim` adds to it under 1280 px)
@@ -5185,12 +5195,13 @@ export const STEERING_TOUR = Object.freeze({
       // (every other part has slid out of the picture by then, and so has the finished shaft: aside. The cross screws
       // are out of the shaft as the beat begins, so the rack can go; they go with it)
       explode: { cross: [[0, 1], [1, 1], [1, 0]] },
-      clear: [{ except: ['mat_steel_part_11'], out: [0.995, 0.9955] }, { parts: ['mat_steel_part_11'], out: [1.45, 1.451] }],
+      clear: [{ except: ['mat_steel_part_11'], out: [0.995, 0.9955] }, { parts: ['mat_steel_part_11'], out: [1.7, 1.701] }],
       // The bar comes faced and centred (operations 0 and 1 are not shown); the two outside passes; the top end's bore; the change of
       // ends (latheChange, 7.8 to 9.3 s); the collar; the pinion end's bore; and the shaft out of the jaws and into its own place.
       channels: {
-        apart: [[0.0, 0], [0.98, 1, 'steady'], [1.45, 1], [1.451, 0], [13.5, 0]],
-        aside: [[1.0, 0], [1.001, 1], [1.05, 1], [1.45, 1.98, 'start'], [1.451, 0], [13.5, 0]],
+        // (realism-20270118: the finished shaft goes no faster than the view, so the machine is in at the stage's foot before it is out at the top: the stage is never empty)
+        apart: [[0.0, 0], [0.98, 1, 'steady'], [1.7, 1], [1.701, 0], [13.5, 0]],
+        aside: [[1.0, 0], [1.001, 1], [1.05, 1], [1.7, 1.98, 'start'], [1.701, 0], [13.5, 0]],
         lathe: [[1.0, 0], [1.001, 3], [2.95, 3], [3.45, 3.2], [4.95, 3.8], [5.35, 4.2, 'steady'], [6.55, 4.8], [6.8, 5.0], [7, 5.2], [7.6, 5.8], [7.8, 6.0], [9.3, 7], [9.45, 7.2], [10.2, 7.8], [10.35, 8], [10.55, 8.2], [11.2, 8.8], [11.4, 9], [13.5, 9], [13.5, 0]],
         latheSet: [[1.0, 0], [1.001, 3], [13.5, 3], [13.5, 0]],
         // (the turning tool leaves the second pass, turns the collar and leaves it; the live centre leaves, the top end's drill comes and goes, and the pinion end's)
@@ -5265,8 +5276,8 @@ export const STEERING_TOUR = Object.freeze({
       camera: { ...cageView(60, 27), lens: 20, fit: [], aim: cagePoint(24, -14, 60), span: 770 * MM, margin: 1.04,
         path: [
           { t: 0.001, ...CAGE_FIRST, points: SHAFT_ALONE.map(SHAFT_BY_CAGE.point), margin: 0.96, lens: 16, stop: true },
-          { t: 0.6, ...cageView(50, 22), aim: cagePoint(-8, -50, 60), span: [720 * MM, 420 * MM], phoneSpan: [500 * MM, 480 * MM], lens: 34, phone: { aim: cagePoint(36, -60, 60) } },
-          { t: 1.25, ...cageView(47, 21), aim: cagePoint(-4, -42, 50), span: [650 * MM, 380 * MM], phoneSpan: [450 * MM, 420 * MM], lens: 33, phone: { aim: cagePoint(34, -52, 50) } },
+          { t: 0.8, ...cageView(50, 22), aim: cagePoint(-8, -50, 60), span: [720 * MM, 420 * MM], phoneSpan: [500 * MM, 480 * MM], lens: 34, phone: { aim: cagePoint(36, -60, 60) } },
+          { t: 1.35, ...cageView(47, 21), aim: cagePoint(-4, -42, 50), span: [650 * MM, 380 * MM], phoneSpan: [450 * MM, 420 * MM], lens: 33, phone: { aim: cagePoint(34, -52, 50) } },
           { t: 2.3, ...cageView(33, 31), aim: cagePoint(27, 0), span: [192 * MM, 126 * MM], phoneSpan: 184 * MM, lens: 26, phone: { aim: cagePoint(42, 0) } },
           { t: 3.1, ...cageView(34, 34), aim: cagePoint(2, 0), span: [150 * MM, 112 * MM], phoneSpan: 146 * MM, lens: 26, slim: 36, phone: { aim: cagePoint(14, 0) } },
           { t: 4.9, ...cageView(38, 35), aim: cagePoint(0, 0), span: [140 * MM, 104 * MM], phoneSpan: 136 * MM, lens: 26, slim: 36, phone: { aim: cagePoint(14, 0) } },
@@ -5292,7 +5303,7 @@ export const STEERING_TOUR = Object.freeze({
       // (the finished cage from 12.75 s, in the turned one's place; until then there is only the slug)
       clear: [{ except: ['mat_steel_part_15'], out: [-1, 0] }, { parts: ['mat_steel_part_15'], out: [-1, 0], in: [12.75, 12.7501] }],
       channels: {
-        aside: [[0, 0], [0.001, 2], [0.18, 2], [0.36, 3, 'start'], [0.361, 0], [14.1, 0]],
+        aside: [[0, 0], [0.001, 2], [0.1, 2], [0.62, 3, 'start'], [0.621, 0], [14.1, 0]],
         // (the raw blank faced; the two outside passes; the drill; the first seat; the change of ends; that end faced; the collar's two passes, the second with
         // its chamfer; the second seat)
         cage: [[0, 0], [0.001, 0.6], [1.2, 0.6], [2.4, 1, 'steady'], [2.68, 1.2], [3, 1.8], [3.1, 2, 'steady'], [3.2, 2.2, 'steady'], [3.95, 2.8], [4.05, 3, 'steady'], [4.15, 3.2, 'steady'], [4.9, 3.8], [5.02, 4], [5.2, 4.2], [5.8, 4.8], [5.95, 5], [6.2, 5.2], [6.92, 5.8], [7.08, 5.999], [7.92, 5.999], [7.921, 7], [8.78, 7], [9.1, 7.2], [9.4732, 7.8], [9.5727, 8, 'steady'], [9.6722, 8.2, 'steady'], [10.2444, 8.8], [10.3439, 9, 'steady'], [10.4434, 9.2, 'steady'], [11.0156, 9.8], [11.14, 10], [11.37, 10.2], [11.89, 10.8], [12.02, 10.999], [12.75, 10.999], [12.7501, 0], [14.1, 0]],
@@ -5324,8 +5335,8 @@ export const STEERING_TOUR = Object.freeze({
           { t: 2.4, ...jigView(18, 28), aim: jigPoint(0, -10, 40), span: [600 * MM, 320 * MM], phoneSpan: [560 * MM, 400 * MM], margin: 1 },
           { t: 3.9, ...jigView(8, 34), aim: jigPoint(0, -10, 24), span: [190 * MM, 104 * MM], phoneSpan: [150 * MM, 130 * MM], margin: 1 },
           { t: 5.6, ...jigView(-6, 36), aim: jigPoint(0, -10, 24), span: [180 * MM, 98 * MM], phoneSpan: [144 * MM, 124 * MM], margin: 1 },
-          { t: 6.4, ...jigView(-4, 22), aim: jigPoint(-14, -90, 110), span: [410 * MM, 225 * MM], phoneSpan: [330 * MM, 250 * MM], margin: 1 },
-          { t: 7.3, ...jigView(4, 22), aim: jigPoint(0, -70, 90), span: [440 * MM, 250 * MM], phoneSpan: [370 * MM, 280 * MM], margin: 1 },
+          { t: 6.4, ...jigView(-4, 22), aim: jigPoint(-14, -90, 98), span: [560 * MM, 300 * MM], phoneSpan: [330 * MM, 250 * MM], margin: 1 },
+          { t: 7.3, ...jigView(4, 22), aim: jigPoint(0, -70, 86), span: [560 * MM, 300 * MM], phoneSpan: [370 * MM, 280 * MM], margin: 1 },
           { t: 9 },
         ] },
       light: { roll: [[0, 60]], softbox: [[0.2, 0], [1.2, 0.8], [8, 0.8], [9, 0]], environment: [[0.2, 1], [9, 1]], key: [[0.2, 1], [1.2, 0.5], [8, 0.5], [9, 1]], fill: [[0.2, 1], [1.2, 0.7], [8, 0.7], [9, 1]], sky: [[0.2, 1], [1.2, 0.8], [8, 0.8], [9, 1]] },

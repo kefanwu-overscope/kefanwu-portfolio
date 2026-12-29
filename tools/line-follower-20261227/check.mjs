@@ -9,7 +9,7 @@ import { prepareTimeline, channelAt } from './times.mjs';
 import { TOUR } from '../../project-model-tour-lineFollower-20261227.js';
 import { liftAt } from '../home-models-20261224/projects/lineFollower/card.mjs';
 import { RESTING, RIG, unitOf } from '../../project-model-tour-line-rig-20261227.js';
-const root = new URL('../../', import.meta.url), folder = 'assets/studio-motion/line-follower-20261227/', file = readdirSync(new URL(folder, root)).find((name) => name.startsWith('manifest.'));
+const root = new URL('../../', import.meta.url), folder = 'assets/studio-motion/line-follower-20270118/', file = readdirSync(new URL(folder, root)).find((name) => name.startsWith('manifest.'));
 const { manifest, parts } = readPackage(fileURLToPath(new URL(folder + file, root))), fps = Number(process.argv[process.argv.indexOf('--fps') + 1]) || 30, state = RIG.prepare(manifest);
 const unit = (part) => unitOf(part.group) || part.group, bodies = parts, byName = new Map(manifest.nodes.map((node) => [node.name, node]));
 const placeAt = (c) => { const pose = RIG.pose(state, { channels: c }); return bodies.map((part) => { const own = byName.get(part.name).transform, next = RIG.transform(state, pose, { name: part.name, position: own.position, quaternion: own.quaternion }); return { ...next, name: part.name }; }); };

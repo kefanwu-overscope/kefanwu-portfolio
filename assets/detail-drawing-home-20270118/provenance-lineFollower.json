@@ -1,0 +1,29 @@
+{
+ "date": "2027-01-18",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project pages (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage cards (tools/home-models-20261224/): transparent layers registered on each project's own cover.",
+ "projects": {
+  "lineFollower": {
+   "dir": "assets/detail-drawing-home-20270118/lineFollower.c93f709aa7/",
+   "steps": 5,
+   "model": "assets/studio-motion/line-follower-20270118/manifest.545fdff8dc612203.json",
+   "cover": "assets/editorial/home-models-20270118/lineFollower-wide-1800.webp",
+   "why": "From the frame up: chassis with its motors, wheels and caster, then boards and battery, then breadboard and wires, the ballast wing last.",
+   "bytes": {
+    "900": 66406,
+    "1800": 94430
+   },
+   "files": {
+    "0-1800.webp": "f5ebebf781adfd037f56de4e308eb54f5584a5bbd1507c0e3b25a2399508db6f",
+    "0-900.webp": "e7ecb5a06cbba8ba33cba51acc512f799cd70b65df82021e9725aba6450030d2",
+    "1-1800.webp": "0959edf024c820d8de15223eb40f76841e97cc1f1cc8f3d131e4a2706aaaeabe",
+    "1-900.webp": "af15ff23963ff82a571b43289a05ab03cd2cad63e8e6ca94132b928482c7b8fe",
+    "2-1800.webp": "819fcda85799c66719b67e304cdfb68d0717ea774844877aa9494413cf5529d0",
+    "2-900.webp": "b1f60815bceb9182115dcfab012b4a37dd1b7865476f4c82ec77c6c785567967",
+    "3-1800.webp": "7b18906a19cb283406145a4d84e4a31d914f9fb12f618e36ddabcac626c93879",
+    "3-900.webp": "c693651a03f3f2cd6c345536644d69a0d923022345709db55da8188595a71a0c",
+    "4-1800.webp": "dca730bf847bebf422c82a81107531a395d066001c9cfad5a69327d8ce38a1f2",
+    "4-900.webp": "6151542908068ac2cb00371cbe237bcde87ad894104ec75f50e11b7b86e961b7"
+   }
+  }
+ }
+}

@@ -11,7 +11,7 @@ export const by = ([u, v, w]) => [u * MM, -w * MM, v * MM];
 export const COOLING = ['fixed', 'radiatorFans', 'divider', 'heatsink', 'outlet', 'coldFan', 'peltier', 'base', 'ring', 'cover', 'loop', 'strapScrews'].map((name) => `group:${name}`);
 const names = (list) => list.map((name) => `name:${name}`);
 export const PACK = names(WHOLE.bag), DOOR = names(WHOLE.bag.map((name) => `${name}: door`));
-export const WORN = [...names([...WHOLE.shell, ...WHOLE.strips, ...WHOLE.straps]), ...PACK];
+export const WORN = [...names([...WHOLE.shell, ...WHOLE.hood, ...WHOLE.strips, ...WHOLE.straps]), ...PACK];
 export const HEATER = names(WHOLE.heater), BATTERY = names(WHOLE.battery);
 export const CUT = 3;                              // where the pack parts: w, the height of its outlets' middles
 export const HINGE = [184, 0, CUT], SWING = 112;

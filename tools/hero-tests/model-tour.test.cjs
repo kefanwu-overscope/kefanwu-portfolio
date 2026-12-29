@@ -294,7 +294,7 @@ test("steering model tour", { skip: chromium ? false : "Playwright is not availa
         }
         const caption = await page.evaluate(() => ({ beat: document.querySelector(".tour-caption").dataset.beat, text: document.querySelector(".tour-caption").textContent.replace(/\s+/g, " ").trim() }));
         assert.equal(caption.beat, "fatigue");
-        assert.match(caption.text, size === 1440 ? /M4 screws on machined flats.*About 5 endurance events for the two M4 class 12\.9 cross screws/ : /About 5 endurance events for the two M4 class 12\.9 cross screws/);
+        assert.match(caption.text, size === 1440 ? /M4 screws on machined flats.*About 5 endurance events if every corner reaches 100 N·m/ : /About 5 endurance events if every corner reaches 100 N·m/);
         assert.equal(requests.filter((u) => /steering-fatigue-20261215\/cross-screws-field\.bin\.gz/.test(u)).length, 1, `${size}: the field is requested once`);
         // The beats round it: no screw field, and no screws: at the hold before it the bore, its screws out, and after it the shaft's own FEA; two before, the Mk.7 joint, sheared (steering-mk7-20270110), and none of Mk.8's with it.
         for (const other of [index - 2, index - 1, index + 1]) {
