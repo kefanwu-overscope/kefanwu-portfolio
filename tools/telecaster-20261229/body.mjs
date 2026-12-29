@@ -1,12 +1,11 @@
 // The body: one closed skin with its pockets, slot, drilled ways and string holes. Each piece is { position, normal, uv, index }; uv.x is 1 on
 // what the masks kept bare (pockets and holes), 0 where the coats lie. Normals are exact (flat faces, the edge's own round).
-import { ShapeUtils, Vector2 } from '../../vendor/three/0.185.0/build/three.module.js';
 import { BACK, BORES, BRIDGE_SCREWS, EDGE, NECK_SCREWS, POCKETS, POCKET_END, POCKET_FLOOR, ROUND, STRING_HOLES, TONGUE, TOP, pocketHalf as half } from '../../telecaster-frame-20261229.js';
-import { circle } from '../scanner-20261223/mesh.mjs';
+import { circle, triangulate as faces } from '../scanner-20261223/mesh.mjs';
 
 const area = (loop) => loop.reduce((s, p, i) => { const q = loop[(i + 1) % loop.length]; return s + (p[0] * q[1] - q[0] * p[1]) / 2; }, 0);
 const wound = (loop, sense) => (Math.sign(area(loop)) === sense ? loop : loop.slice().reverse());
-const triangulate = (outline, holes) => { const v = (l) => l.map(([x, y]) => new Vector2(x, y)); return { points: [outline, ...holes].flat(), triangles: ShapeUtils.triangulateShape(v(outline), holes.map(v)) }; };
+const triangulate = (outline, holes) => { const { points, triangles } = faces(outline, holes); return { points, triangles: triangles.flatMap((v, i) => (i % 3 ? [] : [triangles.slice(i, i + 3)])) }; }; // (it refuses a hole that touches its outline)
 export class Skin {
   constructor() { this.position = []; this.normal = []; this.uv = []; this.index = []; }
   point(p, n, bare) { this.position.push(...p); this.normal.push(...n); this.uv.push(bare, 0); return this.position.length / 3 - 1; }

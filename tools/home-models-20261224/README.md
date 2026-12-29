@@ -130,6 +130,8 @@ own clearance tool.
 | aura: cover in four widths, four times; arrival, 10 files | its tour, `8489243f` | 15 of 16 covers byte for byte, the other at most 2 of 255 levels off (0.00001 on average); arrival byte for byte |
 | scanner, look only, see-through parts: cover in four widths, with `cover.derivativeFrames`; card frame 0 | its tour, `8d324d72` | not the same bytes: a few edge pixels up to 20 levels off as drawn, no block of 16 x 16 pixels by more than 1.8 |
 
+2026-12-29, the same machine: the Telecaster of `3d68f8b5` (cover, card frames 0 and 60, line sheet, arrival, exhibit) came out byte for byte as published, before its new pickguard was drawn.
+
 So an opaque model comes out the same byte for byte, a see-through one nearly. `make.cjs` compares blocks of 16 x 16 pixels, lets 2.5 levels pass and says so (a spot of 12 pixels
 painted over is 3.4); where frame 0 differs from the cover by that noise only, the cover's own file is taken as frame 0. Anything more stops it.
 

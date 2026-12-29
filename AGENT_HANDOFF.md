@@ -2,6 +2,17 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The Telecaster's pickguard follows the body's waist · 2026-12-29
+
+Commit: this release. Parent `3d68f8b5` (same tree as `a9ab647f`), label `guard-20270120`.
+
+- **Owner.** The body has a hollow at the waist below the red pickguard; the pickguard ran straight across it.
+- **Cause.** The outline was right, the mesh was not: two screw holes did not lie in the sheet, so its faces closed over the waist (up to 8 mm outside the body) and over the cutaway beside the neck. `tools/scanner-20261223/mesh.mjs` now stops a build when a hole touches its outline or a face is not its outline less its holes.
+- **Shape.** Outline, corners and eight screws read again from the owner's photograph; the sheet stays 4 to 8 mm inside the body's edge. How it was read, and what differs from the photograph: `tools/telecaster-20261229/README.md`.
+- **Everywhere.** Package `telecaster-20270120`; from it the covers, card frames, line drawings and arrival of `home-models-20270120`, homepage manifest `manifest-white-20270120.json`, studio exhibit `telecaster.833c1369549f6282.glb.gz` (167,856 bytes, 16,081 triangles; it was 168,284 and 16,103). The room is 4,493,837 bytes and 346,670 triangles.
+- **Unchanged.** Every other part, colours, light, movement, captions, lengths, order, the switch, page text and `detailParagraphs`. `?story=classic` keeps its older model of the guitar.
+- **Tests.** `model-tour-telecaster.test.mjs` measures the published triangles: the pickguard inside the body's edge, the package before this one as a control.
+
 ## The Telecaster's switch the common way round · 2026-12-28
 
 Commit: this release. Parent `a4456824` (same tree as `aad58076`), label `switch-20270119`.

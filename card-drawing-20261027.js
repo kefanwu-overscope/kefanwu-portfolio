@@ -119,7 +119,7 @@
     pool: ["dab31bc5d542", "a77431cc8fac", 0.075, 0.925, 0.308, 0.791, "assets/editorial/lines-20270118/"],
     lineFollower: ["4865d8500e3c", "d36bc543cb4e", 0.127, 0.873, 0.239, 0.735, "assets/editorial/lines-20270118/"],
     formlabs: ["6c3b232ab44b", "9b08a092188e", 0.182, 0.818, 0.331, 0.701],
-    telecaster: ["fb6c67d3461f", "bca7ac72f5a6", 0.13, 0.87, 0.281, 0.72, "assets/editorial/lines-20270118/"],
+    telecaster: ["fea2d60d4704", "3695047964c4", 0.13, 0.87, 0.281, 0.72, "assets/editorial/lines-20270120/"],
     education: ["bca9a1cddcec", "cc31d5b1ab9a", 0.15, 0.85, 0.221, 0.687, "assets/editorial/lines-20270118/"],
     ftc: ["c1506f437068", "5d7bb68de73f", 0.255, 0.745, 0.397, 0.649, "assets/editorial/lines-20270118/"],
   };

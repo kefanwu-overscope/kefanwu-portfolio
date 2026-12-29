@@ -76,9 +76,31 @@ export function inset(loop, d) {
     return [p[0] + d * m[0] / k, p[1] + d * m[1] / k];
   });
 }
+// Three.js fills whatever it is given and says nothing: a hole over the outline's edge, or outside it, closes hollows of the outline or drops a corner.
+// So every hole has to lie clear inside its outline and clear of the others, and the faces have to cover the outline less its holes, no more and no
+// less. Anything else is an error in the shape and stops the build (the Telecaster's pickguard, 2026-12-29).
+const inLoop = ([x, y], loop) => { let inside = false; for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) { const [ax, ay] = loop[i], [bx, by] = loop[j]; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside; } return inside; };
+export function loopGap(one, other) { // the smallest distance between two closed loops' lines; 0 when they cross
+  let gap = Infinity; const off = ([x, y], [ax, ay], [bx, by]) => { const dx = bx - ax, dy = by - ay, t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - ax - t * dx, y - ay - t * dy); }, side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  one.forEach((a, i) => { const b = one[(i + 1) % one.length]; other.forEach((c, j) => { const d = other[(j + 1) % other.length]; if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0) gap = 0; else gap = Math.min(gap, off(a, c, d), off(b, c, d), off(c, a, b), off(d, a, b)); }); });
+  return gap;
+}
+// (a face that is already published with a small fault of this kind, and is made again byte for byte until its package gets a new one: the fault is named there)
+let known = null; export function asPublished(fault, make) { known = fault; try { return make(); } finally { known = null; } }
+export function sound({ points, triangles }, outline, holes) { // (triangles: a flat list of corners); gives the same back, or throws
+  if (known) return { points, triangles };
+  const say = (loop) => `(${loop[0].map((v) => +v.toFixed(3)).join(', ')})`, clear = 1e-6;
+  holes.forEach((hole, i) => {
+    if (!inLoop(hole[0], outline) || loopGap(hole, outline) < clear) throw new Error(`the hole at ${say(hole)} touches its outline or lies outside it`);
+    holes.slice(0, i).forEach((other) => { if (loopGap(hole, other) < clear || inLoop(hole[0], other) || inLoop(other[0], hole)) throw new Error(`the holes at ${say(other)} and ${say(hole)} meet`); });
+  });
+  const want = Math.abs(area(outline)) - holes.reduce((s, h) => s + Math.abs(area(h)), 0); let is = 0; for (let i = 0; i < triangles.length; i += 3) is += Math.abs(area([points[triangles[i]], points[triangles[i + 1]], points[triangles[i + 2]]]));
+  if (Math.abs(is - want) > 1e-6 * Math.abs(area(outline)) + 1e-9) throw new Error(`the face at ${say(outline)} covers ${is.toFixed(3)}, its outline less its holes ${want.toFixed(3)}`);
+  return { points, triangles };
+}
 export function triangulate(outline, holes = []) {
   const v = (loop) => loop.map(([x, y]) => new Vector2(x, y));
-  return { points: [outline, ...holes].flat(), triangles: ShapeUtils.triangulateShape(v(outline), holes.map(v)).flat() };
+  return sound({ points: [outline, ...holes].flat(), triangles: ShapeUtils.triangulateShape(v(outline), holes.map(v)).flat() }, outline, holes);
 }
 // A plate: the outline and its holes in XY, from z0 to z1, with an optional small chamfer on both faces.
 export function extrude(outline, holes, z0, z1, bevel = 0) {

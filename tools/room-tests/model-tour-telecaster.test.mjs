@@ -4,14 +4,19 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { buildTimeline, channelAt, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
 import { BORES, HOLD_SCREWS, POCKETS, PREDRILLED, SCALE, STRIP, STRIPS, STRIP_FROM, UNIT, fretAt, wayAt } from '../../telecaster-frame-20261229.js';
 import { GROUP } from '../../project-model-tour-tele-data-20261229.js';
 import { FAR, JOBS, PRE, RIG, WAY_ROUND, boredAt, cutterAt } from '../../project-model-tour-tele-rig-20270119.js';
 import { TOUR } from '../../project-model-tour-telecaster-20270119.js';
+import { readPackage } from '../brake-front-20261223/check.mjs';
+import { CENTRE, UNITS_PER_MM } from '../brake-front-20261223/parts.mjs';
+import { circle, extrude } from '../scanner-20261223/mesh.mjs';
+import { guardFaults } from '../telecaster-20261229/guard.mjs';
 
-const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/telecaster-20270118/';
+const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/telecaster-20270120/';
 const file = readdirSync(new URL(PACKAGE, root)).find((f) => f.startsWith('manifest.')), manifest = JSON.parse(read(PACKAGE + file)), state = RIG.prepare(manifest), timeline = buildTimeline(TOUR);
 const channels = (t) => Object.fromEntries(RIG.channels.map((name) => [name, channelAt(timeline, t, name)])), poseAt = (t) => RIG.pose(state, { channels: channels(t), t });
 const placed = (pose, node) => RIG.transform(state, pose, { name: node.name, group: node.group, position: node.transform.position, quaternion: node.transform.quaternion });
@@ -83,4 +88,14 @@ test('The first picture is the cover and the last one too, and the pose is the t
   const keys = []; for (let t = 0; t < timeline.duration; t += 0.37) keys.push([t, poseAt(t).key]); for (const [t, key] of keys.reverse()) assert.equal(poseAt(t).key, key);
   assert.deepEqual(tourConflicts(timeline), []);
   assert.match(read('project-case-3d.js'), new RegExp(`telecaster: '${PACKAGE}${file.replaceAll('.', '\\.')}'`));
+});
+
+test('The pickguard follows the body\'s waist: its own triangles lie inside the body\'s edge and cover the drawn sheet, no more; the package of 2027-01-18, whose waist was filled, is caught; and a hole on a sheet\'s edge stops a build', () => {
+  const partsOf = (path) => readPackage(fileURLToPath(new URL(path, root))).parts.map((part) => ({ ...part, position: part.position.map((v, i) => (v * UNITS_PER_MM + CENTRE[i % 3]) / UNIT) }));
+  assert.ok(read('project-case-3d.js').includes(`telecaster: '${PACKAGE}${file}'`)); assert.equal(readdirSync(new URL(PACKAGE, root)).filter((f) => f.startsWith('manifest.')).length, 1);
+  const { wrong, figures } = guardFaults(partsOf(PACKAGE + file)); assert.deepEqual(wrong, []); assert.ok(figures.guard_white.inside > 3.5, `${figures.guard_white.inside}`);
+  const before = guardFaults(partsOf('assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json')).wrong.join('; '); assert.match(before, /guard: 8\.\d mm out over the body's edge/); assert.match(before, /guard: its faces cover 26202 and 26202 mm2/);
+  const sheet = [[0, 0], [60, 0], [60, 40], [30, 25], [0, 40]]; assert.ok(extrude(sheet, [circle(10, 10, 2, 12)], 0, 1).index.length);
+  for (const [x, y] of [[30, 24], [30, 34], [59.5, 10]]) assert.throws(() => extrude(sheet, [circle(x, y, 2, 12)], 0, 1), /touches its outline or lies outside it/, `${x}, ${y}`);
+  assert.throws(() => extrude([[0, 0], [10, 0], [0, 10], [10, 10], [12, 5]], [], 0, 1), /covers/);
 });

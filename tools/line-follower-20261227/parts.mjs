@@ -3,7 +3,7 @@
 import { MeshoptSimplifier as simplify } from '../lod/vendor/meshopt_simplifier.mjs';
 import { CASTER, SCALE_TOP, SENSORS, SWITCH, WIRE, WING } from '../../line-follower-frame-20261227.js';
 import { bodiesOf, byLook, stl } from './cad.mjs';
-import { add, block, circle, crease, cylinder, extrude, frame, join, lathe, map, move, panScrew, place, ring, roundedRect, scale, sub, through, tidy, tube, unit } from '../scanner-20261223/mesh.mjs';
+import { add, asPublished, block, circle, crease, cylinder, extrude, frame, join, lathe, map, move, panScrew, place, ring, roundedRect, scale, sub, through, tidy, tube, unit } from '../scanner-20261223/mesh.mjs';
 import { tone } from './slots.mjs';
 await simplify.ready;
 
@@ -146,7 +146,7 @@ put('battery_tape', 'battery', 'black', join(block([-13, -34.7, -4.4], [-7.5, -1
 // The barrel plug in the controller's jack, with its green terminal; the yellow battery connector; the white balance plug; the small switch.
 put('plug', 'plug', 'black', join(place(lathe([[0, 0], [4.6, 0], [4.9, 1], [4.9, 11], [5.6, 12], [5.6, 24], [5.2, 25], [0, 25]], 24), [-52.5, -86.9, 7.2], frame([-1, 0, 0]))), {});
 put('plug_tip', 'plug', 'steel', place(cylinder(2.7, -6, 0.1, 20), [-52.5, -86.9, 7.2], frame([-1, 0, 0])));
-put('plug_terminal', 'plug', 'terminal', block([-87.4, -92.4, 1.6], [-77.4, -81.4, 12.8], 0.4, 0.5));
+put('plug_terminal', 'plug', 'terminal', asPublished('chamfer larger than the corner', () => block([-87.4, -92.4, 1.6], [-77.4, -81.4, 12.8], 0.4, 0.5)));
 put('plug_screws', 'plug', 'steel', join([-89.6, -84.2].map((y) => place(panScrew({ head: 3.4, high: 0.7, shank: 2, long: 2 }), [-82.4, y, 12.7]))));
 put('battery_plug', 'battery_leads', 'yellow', join(extrude(roundedRect(32, -84.6, 47.5, -76.6, 2), [], 14.2, 22.2, 0.6))); put('battery_pins', 'battery_leads', 'brass', join([-83, -78.4].map((y) => place(cylinder(1.5, 0, 4, 14), [47.4, y, 18.2], frame([1, 0, 0])))));
 put('balance_plug', 'battery_leads', 'white', block([50, -27, 4], [58.5, -16.5, 9.6], 0.5, 0.4));
@@ -154,7 +154,7 @@ put('balance_plug', 'battery_leads', 'white', block([50, -27, 4], [58.5, -16.5, 
 // with its steel strap behind the arch, bushing through the hole, nut in front of it, lever forwards. The lever turns up and down about SWITCH.pivot; up is on.
 {
   const { hole: [x, y, z], pivot, tilt } = SWITCH, ahead = frame([0, -1, 0]), thread = [[0, 0], [2.8, 0], [2.8, 5.3]]; for (let k = 0; k < 5; k++) thread.push([2.45, 5.65 + 0.75 * k], [2.8, 6.0 + 0.75 * k]); thread.push([2.6, 9.4], [1.7, 9.4], [1.7, 7.4], [0, 7.4]);
-  put('switch_body', 'switch', 'switchRed', join(block([x - 3.9, y + 0.8, z - 6.4], [x + 3.9, y + 9, z + 6.4], 0.4, 0.4), block([x - 3.4, y + 9, z - 5.2], [x + 3.4, y + 9.9, z + 5.2])));
+  put('switch_body', 'switch', 'switchRed', join(asPublished('chamfer as large as the corner', () => block([x - 3.9, y + 0.8, z - 6.4], [x + 3.9, y + 9, z + 6.4], 0.4, 0.4)), block([x - 3.4, y + 9, z - 5.2], [x + 3.4, y + 9.9, z + 5.2])));
   put('switch_metal', 'switch', 'steel', join(block([x - 4, y + 0.05, z - 6.5], [x + 4, y + 0.85, z + 6.9]), block([x - 3.4, y + 0.8, z + 6.38], [x + 3.4, y + 6.4, z + 6.9]), place(lathe(thread, 20), [x, y, z], ahead),
     ...[-4.4, 0, 4.4].map((d) => block([x - 1, y + 9.8, z + d - 0.4], [x + 1, y + 13.2, z + d + 0.4]))));
   put('switch_nut', 'switch', 'steel', place(extrude(Array.from({ length: 6 }, (unused, i) => [4.6 * Math.cos(i * Math.PI / 3), 4.6 * Math.sin(i * Math.PI / 3)]), [circle(0, 0, 3, 20)], 3.1, 5.2, 0.25), [x, y, z], ahead));

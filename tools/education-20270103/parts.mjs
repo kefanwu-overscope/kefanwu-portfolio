@@ -19,7 +19,7 @@ export const SLOTS = {
   label:{name:'Paper label',srgb:'#f2eee5'}, cut:{name:'Cutting point',srgb:'#f28931'}
 };
 import * as F from '../../telecaster-frame-20261229.js';
-import { add, block, circle, crease, cross, cylinder, extrude, frame, inset, join, lathe, map, move, panScrew, place, ring, roundedRect, scale, sub, through, tidy, tube, unit } from '../scanner-20261223/mesh.mjs';
+import { add, asPublished, block, circle, crease, cross, cylinder, extrude, frame, inset, join, lathe, map, move, panScrew, place, ring, roundedRect, scale, sub, through, tidy, tube, unit } from '../scanner-20261223/mesh.mjs';
 
 const { TOP, BACK, SCALE } = F, list = [];
 let shown = true;
@@ -117,7 +117,8 @@ for(const [i,loop] of copperLoops.entries()){
 const neckSlot=F.stadium([150,-26],[150,26],8.35);
 const panelSlot=F.stadium([30,-88],[142,-88],12.6);
 const guardHoles=[neckSlot,panelSlot,...drill(holes.D,5.3),...drill([...holes.primary,...holes.A,...holes.C,...holes.E])];
-const sheet=extrude(guard,guardHoles,TOP+.05,TOP+3,.38);
+// (the hole of screw A3 at (169, 46) lies 0.08 mm from the sheet's edge and crosses its chamfer: 5.5 mm2 of 17,504 too much on each face)
+const sheet=asPublished('screw A3 on the chamfer',()=>extrude(guard,guardHoles,TOP+.05,TOP+3,.38));
 const slices=[[],[]];
 for(let i=0;i<sheet.index.length;i+=3){
   const tri=sheet.index.slice(i,i+3);

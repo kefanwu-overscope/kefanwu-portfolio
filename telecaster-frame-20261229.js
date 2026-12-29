@@ -64,18 +64,25 @@ export const NECK_SCREWS = [[190, 19], [190, -19], [228, 19], [228, -19]];
 export const STRIP = 19.5, STRIP_FROM = 165, STRIPS = 17; // strip n lies between y = 165 - 19.5 n and the next
 export const STRIP_COLOURS = [[67, 54, 46], [75, 62, 52], [89, 75, 63], [134, 117, 94], [101, 86, 73], [143, 126, 102], [88, 74, 62], [99, 85, 72], [99, 84, 71], [88, 74, 62], [83, 70, 58], [81, 67, 57], [143, 126, 102], [84, 70, 59], [86, 72, 61], [86, 73, 62], [102, 87, 74]];
 export const BLANK = [-172, 268]; // the blank's two ends
-// ---- the pickguard, from the photograph of the finished guitar ----
+// ---- the pickguard, read again from the photograph of the finished guitar on 2026-12-29 (its camera fitted to the frets and to the body's own
+// outline; the eight screws agree with the pilot holes in the photograph of the bare white body within 0.6 mm; README.md has the figures) ----
+// The high side follows the body's own edge: how far inside it the sheet ends, every 15 mm from the waist round the horn and the cutaway to the neck.
+export const GUARD_INSIDE = [5.8, 5.8, 6.1, 6.2, 6.8, 7.7, 8.1, 8.4, 8.5, 8.4, 7.9, 7.4, 7.1, 6.4, 4.9, 3.8, 4.4, 4.7, 4.3, 3.8, 3.8, 5, 5.3];
 export const GUARD = (() => {
-  const s = (v) => 0.551 + (640 - v) / 280 * 0.093, X = (v) => { let x = 0; for (let k = 0; k < 40; k++) x += s(653 + (v - 653) * (k + 0.5) / 40) * (653 - v) / 40; return x; }, at = ([u, v]) => [X(v), (463 - u) * s(v)];
-  const left = smooth([[330, 555], [325, 520], [323, 480], [326, 440], [335, 398], [350, 358], [372, 320], [395, 295], [416, 280]].map(at), 3);
-  const high = EDGE.slice(EDGE.findIndex(([x, y]) => x > 50 && y < 0)), n = high.length; // the high side follows the body's own edge, 7 mm inside it
-  const right = high.map((p, i) => { const a = high[Math.max(0, i - 1)], b = high[Math.min(n - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [p[0] - (b[1] - a[1]) / d * 7, p[1] + (b[0] - a[0]) / d * 7]; }).filter(([, y]) => y < -30).reverse();
-  const notch = Array.from({ length: 19 }, (unused, k) => { const t = (-104 + 208 * k / 18) * Math.PI / 180; return [58 + 16.8 * Math.cos(t), -92.5 + 16.8 * Math.sin(t)]; }); // round the control plate
-  const [bx, by] = [66, 39.5]; // and round the bridge
+  const low = 51.5, front = 65, sides = [40.5, -42.3]; // the straight edge toward the bridge, and the notch round the bridge's plate
   const beside = (x) => boardHalf(x) + 0.9; // along the neck
-  return [...left, [left.at(-1)[0], beside(left.at(-1)[0])], [170.6, beside(170.6)], [170.6, -beside(170.6)], [right[0][0] - 2, -beside(right[0][0] - 2)], ...right, ...notch, [51.5, -by], [bx, -by], [bx, by], [51.5, by], [51.5, left[0][1] - 3]];
+  const left = smooth([[62.6, 82.7], [75.3, 84.5], [88, 85.3], [100.8, 85.3], [113.5, 84.2], [126.2, 82.6], [138.7, 80.3], [151.1, 77.2], [163.4, 73.5], [175.3, 69], [186.9, 63.6], [198, 57.3], [208.5, 50.1], [216.8, 40.5], [222, beside(222)]], 3);
+  const start = EDGE.findIndex(([x, y]) => x > 50 && y < 0), edge = smooth(TRACE, 6).slice(2 * start), inside = smooth(GUARD_INSIDE.map((v, i) => [15 * i, v]), 5); let way = 0;
+  const right = edge.map((p, i) => { const a = edge[Math.max(0, i - 1)], b = edge[Math.min(edge.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (i) way += Math.hypot(p[0] - a[0], p[1] - a[1]); const k = inside.findIndex(([s]) => s >= way), [s1, d1] = inside.at(k), [s0, d0] = inside[Math.max(0, k - 1)], d = k > 0 ? lerp(d0, d1, (way - s0) / (s1 - s0)) : d1; return { way, at: [p[0] - (b[1] - a[1]) / l * d, p[1] + (b[0] - a[0]) / l * d] }; });
+  // (it runs straight into the lower corner, and to the neck at the other end)
+  const curve = right.filter((p) => p.way > 15 && p.at[1] < -beside(p.at[0])).map((p) => p.at), to = (a, b, axis, v) => { const t = (v - a[axis]) / (b[axis] - a[axis]); return a.map((c, k) => lerp(c, b[k], t)); };
+  const corner = to(curve[2], curve[0], 0, low), tip = to(curve.at(-3), curve.at(-1), 1, -beside(curve.at(-1)[0]));
+  const plate = [58, -92.5], r = 16.8, notch = Array.from({ length: 19 }, (unused, k) => { const t = Math.PI * (k / 18 - 0.5); return [plate[0] + r * Math.cos(t), plate[1] + r * Math.sin(t)]; }); // round the control plate
+  const line = [[[low, 80.3], 5], ...left.map((p, i) => [p, i === left.length - 1 ? 1.3 : 0]), [[170.6, beside(170.6)], 0], [[170.6, -beside(170.6)], 0], [tip, 1.3], ...curve.filter((p) => Math.hypot(p[0] - tip[0], p[1] - tip[1]) > 6.8).reverse().map((p) => [p, 0]), [corner, 4.6],
+    [[low, notch[0][1]], 0], ...notch.map((p) => [p, 0]), [[low, notch.at(-1)[1]], 0], [[low, sides[1]], 0], [[front, sides[1]], 3], [[front, sides[0]], 3], [[low, sides[0]], 0]];
+  return round(line.map(([p]) => p), line.map(([, own]) => own), 6);
 })();
-export const GUARD_SCREWS = [[56.5, -47], [57, 66], [58, -113.5], [121, 82], [218, 36], [180, -40], [152, -120], [226, -118]];
+export const GUARD_SCREWS = [[58.1, 74.6], [139.5, 74.4], [213.5, 35.3], [173.8, -36.3], [229.2, -112.3], [164.4, -116.8], [58.1, -116.8], [58.1, -61.6]];
 
 // ---- the making: numbers the package and the rig share ----
 export const CUTTER = 4.76; // the drawn cutter's radius

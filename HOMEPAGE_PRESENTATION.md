@@ -1,5 +1,9 @@
 # Homepage presentation
 
+## The Telecaster card's pickguard follows the waist · 2026-12-29
+
+Label `guard-20270120`, parent `3d68f8b5`. Cover, card frames and line drawing are drawn again (`home-models-20270120`, manifest `assets/exploded/manifest-white-20270120.json`) from the model whose red pickguard is hollow where the body is. View, movement, crops, alt text and the other fourteen cards are unchanged.
+
 ## Phones: one card a project, on white · 2026-12-28
 
 Label `real-20270118`, parent `9cafc3b1`. The owner saw two drafts and answered: "用白底的b，继续" (draft B, on a white ground). Draft A, the grey tile and the `?cards=` switch are gone. The sizes, the 480 px limit, the hairline and the hidden dot are agent decisions.

@@ -3,6 +3,7 @@
 import * as F from '../../telecaster-frame-20261229.js';
 import { add, block, circle, crease, cross, cylinder, extrude, frame, inset, join, lathe, map, move, panScrew, place, ring, roundedRect, scale, sub, through, tidy, tube, unit } from '../scanner-20261223/mesh.mjs';
 import { body } from './body.mjs';
+import { PLIES, holes, outline } from './guard.mjs';
 import { tone } from './slots.mjs';
 
 const { TOP, BACK, SCALE } = F, list = [];
@@ -62,9 +63,8 @@ put('neck_plate', 'neckScrews', 'mirror', place(extrude(roundedRect(178.5, -25.5
 F.NECK_SCREWS.forEach(([x, y], k) => put(`neck_screw_${k + 1}`, 'neckScrews', 'steel', place(panScrew({ head: 8, high: 2.6, shank: 4, long: 44, segments: 20 }), [x, y, BACK - 1.6], DOWN)));
 // ---- the pickguard: white, black, white and the pearl on top (the sheet's edge is cut at a slant, so its layers show) ----
 {
-  const edge = F.GUARD, holes = [F.stadium([154.4, -26], [154.4, 26], 8.4, 8), ...F.GUARD_SCREWS.map(([x, y]) => circle(x, y, 1.6, 10))], low = edge.reduce((s, p, i) => { const q = edge[(i + 1) % edge.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) < 0 ? edge.slice().reverse() : edge;
-  const layer = (from, to, a, b) => { const outer = inset(low, a), sheet = extrude(outer, holes, from, to); void b; return sheet; };
-  put('guard_white', 'guard', 'ply', layer(TOP + 0.02, TOP + 1.1, 0)); put('guard_black', 'guard', 'plyDark', layer(TOP + 1.1, TOP + 1.55, 0.65)); put('guard', 'guard', 'pearl', layer(TOP + 1.55, TOP + 2.3, 1.05), { angle: 20 });
+  const layer = (from, to, drawn) => extrude(inset(outline, drawn), holes, from, to); // (a hole that touches the outline stops the build: mesh.mjs, sound)
+  put('guard_white', 'guard', 'ply', layer(TOP + 0.02, TOP + 1.1, PLIES.guard_white)); put('guard_black', 'guard', 'plyDark', layer(TOP + 1.1, TOP + 1.55, PLIES.guard_black)); put('guard', 'guard', 'pearl', layer(TOP + 1.55, TOP + 2.3, PLIES.guard), { angle: 20 });
   put('guard_screws', 'guard', 'steel', join(F.GUARD_SCREWS.map(([x, y]) => screw([x, y, TOP + 2.3]))));
 }
 // ---- the neck pickup: a bright cover on its base, two small screws ----

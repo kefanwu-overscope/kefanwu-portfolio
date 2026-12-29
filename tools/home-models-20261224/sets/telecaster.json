@@ -1,28 +1,28 @@
 {
   "key": "telecaster",
   "package": {
-    "branch": "real-guitars",
-    "manifest": "assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json",
-    "commit": "fbbf4788fea1de1aaea41d4d1085774a778a3f40",
-    "sha256": "459e9e074678c6c38772ce39c9bd847a75d787bc9d1bc0cbec68515194eca76d"
+    "branch": "tele-guard-package",
+    "manifest": "assets/studio-motion/telecaster-20270120/manifest.b77631b863c62651.json",
+    "commit": "2dc7549288db7f8a7036453d49a53989cdff9e62",
+    "sha256": "b77631b863c626518d73a0fbd89474c5da5e4de2e08057a16abcc448fa20d6b8"
   },
   "cover": {
     "srcset": [
       {
         "width": 480,
-        "url": "assets/editorial/home-models-20270118/telecaster-wide-480.webp?v=f32dcdb199cc"
+        "url": "assets/editorial/home-models-20270120/telecaster-wide-480.webp?v=c9323bcb2e0a"
       },
       {
         "width": 960,
-        "url": "assets/editorial/home-models-20270118/telecaster-wide-960.webp?v=ba20cc1dc7bc"
+        "url": "assets/editorial/home-models-20270120/telecaster-wide-960.webp?v=c33767f6aed2"
       },
       {
         "width": 1200,
-        "url": "assets/editorial/home-models-20270118/telecaster-wide-1200.webp?v=c5d1b92eef4f"
+        "url": "assets/editorial/home-models-20270120/telecaster-wide-1200.webp?v=b9d511557c6c"
       },
       {
         "width": 1800,
-        "url": "assets/editorial/home-models-20270118/telecaster-wide-1800.webp?v=14cb0b91131a"
+        "url": "assets/editorial/home-models-20270120/telecaster-wide-1800.webp?v=1966507da623"
       }
     ],
     "of": "made here",
@@ -55,27 +55,27 @@
       "frameAspect": 1.5
     },
     "drew": {
-      "assets/studio-motion/telecaster-20270118/geometry.5b331068fc27ec93.bin.gz": "f74b21455175",
-      "assets/studio-motion/telecaster-20270118/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
-      "assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json": "d9e22e96820b",
-      "assets/studio-motion/telecaster-20270118/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
-      "studio-finishes-20261223.js": "69f8456e8955",
-      "studio-finishes-guitar-20261229.js": "d50a354038f9",
+      "assets/studio-motion/telecaster-20270120/geometry.bf3bd1dfb44fa19c.bin.gz": "d607ff5ebe27",
+      "assets/studio-motion/telecaster-20270120/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/telecaster-20270120/manifest.b77631b863c62651.json": "edb08ecc58b9",
+      "assets/studio-motion/telecaster-20270120/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "studio-finishes-20261223.js": "f25ae93963f0",
+      "studio-finishes-guitar-20261229.js": "a466ade2ddf4",
       "studio-inspector-camera.js": "06ae28d8d1b3",
       "studio-inspector-loader.js": "73cde63f461e",
       "studio-inspector-materials.js": "36d2fee09dbb",
-      "studio-inspector.js": "4fcb6a0da936",
+      "studio-inspector.js": "052d0f340d44",
       "studio-motion-runtime.js": "b7b56bffdbf1",
       "studio-photo-materials.js": "7b42d903e0d9",
       "studio-steering-motion.js": "1aaa65fe7ba0",
-      "telecaster-frame-20261229.js": "24a38bfdf615"
+      "telecaster-frame-20261229.js": "8b53942f1fe2"
     },
-    "manifestSha256": "459e9e074678c6c38772ce39c9bd847a75d787bc9d1bc0cbec68515194eca76d",
+    "manifestSha256": "b77631b863c626518d73a0fbd89474c5da5e4de2e08057a16abcc448fa20d6b8",
     "placed": [
-      "assets/editorial/home-models-20270118/telecaster-wide-480.webp",
-      "assets/editorial/home-models-20270118/telecaster-wide-960.webp",
-      "assets/editorial/home-models-20270118/telecaster-wide-1200.webp",
-      "assets/editorial/home-models-20270118/telecaster-wide-1800.webp"
+      "assets/editorial/home-models-20270120/telecaster-wide-480.webp",
+      "assets/editorial/home-models-20270120/telecaster-wide-960.webp",
+      "assets/editorial/home-models-20270120/telecaster-wide-1200.webp",
+      "assets/editorial/home-models-20270120/telecaster-wide-1800.webp"
     ]
   },
   "frames": {
@@ -84,981 +84,981 @@
       "label": "Assembly view",
       "width": 640,
       "height": 427,
-      "poster": "assets/exploded/home-models-20270118/sd/telecaster/000.webp?v=40a5f87bdfc7",
+      "poster": "assets/exploded/home-models-20270120/sd/telecaster/000.webp?v=f93a9e974a36",
       "frames": [
-        "assets/exploded/home-models-20270118/sd/telecaster/000.webp?v=40a5f87bdfc7",
-        "assets/exploded/home-models-20270118/sd/telecaster/001.webp?v=40a5f87bdfc7",
-        "assets/exploded/home-models-20270118/sd/telecaster/002.webp?v=6978787c543f",
-        "assets/exploded/home-models-20270118/sd/telecaster/003.webp?v=e91d16fe347d",
-        "assets/exploded/home-models-20270118/sd/telecaster/004.webp?v=516c777824c0",
-        "assets/exploded/home-models-20270118/sd/telecaster/005.webp?v=a986dc9f1858",
-        "assets/exploded/home-models-20270118/sd/telecaster/006.webp?v=6b98d5606474",
-        "assets/exploded/home-models-20270118/sd/telecaster/007.webp?v=696988e2e233",
-        "assets/exploded/home-models-20270118/sd/telecaster/008.webp?v=e2f2700c369d",
-        "assets/exploded/home-models-20270118/sd/telecaster/009.webp?v=b0c7951847d2",
-        "assets/exploded/home-models-20270118/sd/telecaster/010.webp?v=b12f93783df1",
-        "assets/exploded/home-models-20270118/sd/telecaster/011.webp?v=37e94449399b",
-        "assets/exploded/home-models-20270118/sd/telecaster/012.webp?v=bcb429f790e9",
-        "assets/exploded/home-models-20270118/sd/telecaster/013.webp?v=5e7a3aaf7628",
-        "assets/exploded/home-models-20270118/sd/telecaster/014.webp?v=c26fad2d1ca1",
-        "assets/exploded/home-models-20270118/sd/telecaster/015.webp?v=fedb5bc25966",
-        "assets/exploded/home-models-20270118/sd/telecaster/016.webp?v=a249ad75f4dd",
-        "assets/exploded/home-models-20270118/sd/telecaster/017.webp?v=34bfc06347fc",
-        "assets/exploded/home-models-20270118/sd/telecaster/018.webp?v=d9cc02681884",
-        "assets/exploded/home-models-20270118/sd/telecaster/019.webp?v=670ae54820d0",
-        "assets/exploded/home-models-20270118/sd/telecaster/020.webp?v=3b339d94bcf5",
-        "assets/exploded/home-models-20270118/sd/telecaster/021.webp?v=50e9007f748b",
-        "assets/exploded/home-models-20270118/sd/telecaster/022.webp?v=803b45cfb454",
-        "assets/exploded/home-models-20270118/sd/telecaster/023.webp?v=53504d9aa1fb",
-        "assets/exploded/home-models-20270118/sd/telecaster/024.webp?v=0c91c3e0c549",
-        "assets/exploded/home-models-20270118/sd/telecaster/025.webp?v=44cc3d099866",
-        "assets/exploded/home-models-20270118/sd/telecaster/026.webp?v=59ce9f38acdf",
-        "assets/exploded/home-models-20270118/sd/telecaster/027.webp?v=07af87008e2d",
-        "assets/exploded/home-models-20270118/sd/telecaster/028.webp?v=d11b49d35259",
-        "assets/exploded/home-models-20270118/sd/telecaster/029.webp?v=5bbf8bcf33b9",
-        "assets/exploded/home-models-20270118/sd/telecaster/030.webp?v=41758773ecf9",
-        "assets/exploded/home-models-20270118/sd/telecaster/031.webp?v=29101fb2fd5c",
-        "assets/exploded/home-models-20270118/sd/telecaster/032.webp?v=abc32abaf1be",
-        "assets/exploded/home-models-20270118/sd/telecaster/033.webp?v=951446d76fa2",
-        "assets/exploded/home-models-20270118/sd/telecaster/034.webp?v=5b78cb9adb77",
-        "assets/exploded/home-models-20270118/sd/telecaster/035.webp?v=49efd7a8f54f",
-        "assets/exploded/home-models-20270118/sd/telecaster/036.webp?v=ae1e129cce80",
-        "assets/exploded/home-models-20270118/sd/telecaster/037.webp?v=391403757fb0",
-        "assets/exploded/home-models-20270118/sd/telecaster/038.webp?v=5a9a130fa2bc",
-        "assets/exploded/home-models-20270118/sd/telecaster/039.webp?v=ac3be05cd817",
-        "assets/exploded/home-models-20270118/sd/telecaster/040.webp?v=c5959cb1d0b9",
-        "assets/exploded/home-models-20270118/sd/telecaster/041.webp?v=c6dd4c9034eb",
-        "assets/exploded/home-models-20270118/sd/telecaster/042.webp?v=3585b747e1a3",
-        "assets/exploded/home-models-20270118/sd/telecaster/043.webp?v=648fc27cda31",
-        "assets/exploded/home-models-20270118/sd/telecaster/044.webp?v=9cfb133147f8",
-        "assets/exploded/home-models-20270118/sd/telecaster/045.webp?v=be8ad196d0ed",
-        "assets/exploded/home-models-20270118/sd/telecaster/046.webp?v=1ccc6d986a29",
-        "assets/exploded/home-models-20270118/sd/telecaster/047.webp?v=59a8093fe8ca",
-        "assets/exploded/home-models-20270118/sd/telecaster/048.webp?v=4fe771a2d092",
-        "assets/exploded/home-models-20270118/sd/telecaster/049.webp?v=232d7b6a20bc",
-        "assets/exploded/home-models-20270118/sd/telecaster/050.webp?v=33faefa39fd6",
-        "assets/exploded/home-models-20270118/sd/telecaster/051.webp?v=342a80d570ea",
-        "assets/exploded/home-models-20270118/sd/telecaster/052.webp?v=abacdcdef967",
-        "assets/exploded/home-models-20270118/sd/telecaster/053.webp?v=5e62e2ec6ec0",
-        "assets/exploded/home-models-20270118/sd/telecaster/054.webp?v=7456895acdd2",
-        "assets/exploded/home-models-20270118/sd/telecaster/055.webp?v=1933d0e346bc",
-        "assets/exploded/home-models-20270118/sd/telecaster/056.webp?v=e4ecc7c5decf",
-        "assets/exploded/home-models-20270118/sd/telecaster/057.webp?v=aa9996cfd8cf",
-        "assets/exploded/home-models-20270118/sd/telecaster/058.webp?v=1a6ab7f582b3",
-        "assets/exploded/home-models-20270118/sd/telecaster/059.webp?v=a2f36acff8d2",
-        "assets/exploded/home-models-20270118/sd/telecaster/060.webp?v=d115b17633a5",
-        "assets/exploded/home-models-20270118/sd/telecaster/061.webp?v=69cc3d86601e",
-        "assets/exploded/home-models-20270118/sd/telecaster/062.webp?v=9d36ec5578f0",
-        "assets/exploded/home-models-20270118/sd/telecaster/063.webp?v=e39e58f1df1d",
-        "assets/exploded/home-models-20270118/sd/telecaster/064.webp?v=746f21323e54",
-        "assets/exploded/home-models-20270118/sd/telecaster/065.webp?v=762525b9b774",
-        "assets/exploded/home-models-20270118/sd/telecaster/066.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/067.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/068.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/069.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/070.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/071.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/072.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/073.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/074.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/075.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/076.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/077.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/078.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/079.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/080.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/081.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/082.webp?v=6eb382708eab",
-        "assets/exploded/home-models-20270118/sd/telecaster/083.webp?v=a8973dcbb3fe",
-        "assets/exploded/home-models-20270118/sd/telecaster/084.webp?v=ae9bdc0c3498",
-        "assets/exploded/home-models-20270118/sd/telecaster/085.webp?v=1aeff3883653",
-        "assets/exploded/home-models-20270118/sd/telecaster/086.webp?v=abc0f7ff1acb",
-        "assets/exploded/home-models-20270118/sd/telecaster/087.webp?v=9b969bdeb9a8",
-        "assets/exploded/home-models-20270118/sd/telecaster/088.webp?v=c75527c35c26",
-        "assets/exploded/home-models-20270118/sd/telecaster/089.webp?v=371e92ae7e09",
-        "assets/exploded/home-models-20270118/sd/telecaster/090.webp?v=b4d18e8e9831",
-        "assets/exploded/home-models-20270118/sd/telecaster/091.webp?v=b11491b7837f",
-        "assets/exploded/home-models-20270118/sd/telecaster/092.webp?v=ed2c4cda2993",
-        "assets/exploded/home-models-20270118/sd/telecaster/093.webp?v=95f974ba1a61",
-        "assets/exploded/home-models-20270118/sd/telecaster/094.webp?v=3ea0b4be6af1",
-        "assets/exploded/home-models-20270118/sd/telecaster/095.webp?v=92edadbd9d36",
-        "assets/exploded/home-models-20270118/sd/telecaster/096.webp?v=e8ef98a83174",
-        "assets/exploded/home-models-20270118/sd/telecaster/097.webp?v=7b0193c4ee9c",
-        "assets/exploded/home-models-20270118/sd/telecaster/098.webp?v=bae913992ae2",
-        "assets/exploded/home-models-20270118/sd/telecaster/099.webp?v=f3b062efb0f8",
-        "assets/exploded/home-models-20270118/sd/telecaster/100.webp?v=68138b69fe97",
-        "assets/exploded/home-models-20270118/sd/telecaster/101.webp?v=16e21089da21",
-        "assets/exploded/home-models-20270118/sd/telecaster/102.webp?v=87488858e263",
-        "assets/exploded/home-models-20270118/sd/telecaster/103.webp?v=3baa96ccdd78",
-        "assets/exploded/home-models-20270118/sd/telecaster/104.webp?v=e4f6a964ae70",
-        "assets/exploded/home-models-20270118/sd/telecaster/105.webp?v=8249febc3d75",
-        "assets/exploded/home-models-20270118/sd/telecaster/106.webp?v=d43cd3b133eb",
-        "assets/exploded/home-models-20270118/sd/telecaster/107.webp?v=ed62067fd53e",
-        "assets/exploded/home-models-20270118/sd/telecaster/108.webp?v=70b62b04c7fc",
-        "assets/exploded/home-models-20270118/sd/telecaster/109.webp?v=3df7cb9b8cef",
-        "assets/exploded/home-models-20270118/sd/telecaster/110.webp?v=3dd31b63cfbb",
-        "assets/exploded/home-models-20270118/sd/telecaster/111.webp?v=b0cf465f47ad",
-        "assets/exploded/home-models-20270118/sd/telecaster/112.webp?v=520cc9f57605",
-        "assets/exploded/home-models-20270118/sd/telecaster/113.webp?v=5acd6beca860",
-        "assets/exploded/home-models-20270118/sd/telecaster/114.webp?v=db472613fbe3",
-        "assets/exploded/home-models-20270118/sd/telecaster/115.webp?v=ae142a956b3c",
-        "assets/exploded/home-models-20270118/sd/telecaster/116.webp?v=e377e097133a",
-        "assets/exploded/home-models-20270118/sd/telecaster/117.webp?v=59df83c92e29",
-        "assets/exploded/home-models-20270118/sd/telecaster/118.webp?v=ecf4a80681f8",
-        "assets/exploded/home-models-20270118/sd/telecaster/119.webp?v=93c6dcf54600",
-        "assets/exploded/home-models-20270118/sd/telecaster/120.webp?v=3f7ded256390",
-        "assets/exploded/home-models-20270118/sd/telecaster/121.webp?v=eb10bda1c9ef",
-        "assets/exploded/home-models-20270118/sd/telecaster/122.webp?v=322aca43a1ab",
-        "assets/exploded/home-models-20270118/sd/telecaster/123.webp?v=4d9dea2728d5",
-        "assets/exploded/home-models-20270118/sd/telecaster/124.webp?v=5e396036a64d",
-        "assets/exploded/home-models-20270118/sd/telecaster/125.webp?v=f129c361555a",
-        "assets/exploded/home-models-20270118/sd/telecaster/126.webp?v=5d1e7a6ef339",
-        "assets/exploded/home-models-20270118/sd/telecaster/127.webp?v=c47ff1c66142",
-        "assets/exploded/home-models-20270118/sd/telecaster/128.webp?v=197d0f4bab58",
-        "assets/exploded/home-models-20270118/sd/telecaster/129.webp?v=828ed0c2c30b",
-        "assets/exploded/home-models-20270118/sd/telecaster/130.webp?v=e1eefd6483ba",
-        "assets/exploded/home-models-20270118/sd/telecaster/131.webp?v=47b3e7f64ff5",
-        "assets/exploded/home-models-20270118/sd/telecaster/132.webp?v=defef29315c3",
-        "assets/exploded/home-models-20270118/sd/telecaster/133.webp?v=ce674aec73bc",
-        "assets/exploded/home-models-20270118/sd/telecaster/134.webp?v=0ac8a74c572b",
-        "assets/exploded/home-models-20270118/sd/telecaster/135.webp?v=62d48f3afcad",
-        "assets/exploded/home-models-20270118/sd/telecaster/136.webp?v=51aeb1d7c9fc",
-        "assets/exploded/home-models-20270118/sd/telecaster/137.webp?v=1e300aa84ca1",
-        "assets/exploded/home-models-20270118/sd/telecaster/138.webp?v=c3aba265f993",
-        "assets/exploded/home-models-20270118/sd/telecaster/139.webp?v=d27c0859e55e",
-        "assets/exploded/home-models-20270118/sd/telecaster/140.webp?v=f02ce7457f68",
-        "assets/exploded/home-models-20270118/sd/telecaster/141.webp?v=3f24bc0a3448",
-        "assets/exploded/home-models-20270118/sd/telecaster/142.webp?v=5736e5ab13d3",
-        "assets/exploded/home-models-20270118/sd/telecaster/143.webp?v=1256bf703a99",
-        "assets/exploded/home-models-20270118/sd/telecaster/144.webp?v=d8a482bd10ad",
-        "assets/exploded/home-models-20270118/sd/telecaster/145.webp?v=1a9c541945fb",
-        "assets/exploded/home-models-20270118/sd/telecaster/146.webp?v=bdb01a57dabd",
-        "assets/exploded/home-models-20270118/sd/telecaster/147.webp?v=6978787c543f",
-        "assets/exploded/home-models-20270118/sd/telecaster/148.webp?v=40a5f87bdfc7",
-        "assets/exploded/home-models-20270118/sd/telecaster/149.webp?v=40a5f87bdfc7"
+        "assets/exploded/home-models-20270120/sd/telecaster/000.webp?v=f93a9e974a36",
+        "assets/exploded/home-models-20270120/sd/telecaster/001.webp?v=f93a9e974a36",
+        "assets/exploded/home-models-20270120/sd/telecaster/002.webp?v=cc8c16f6a6bb",
+        "assets/exploded/home-models-20270120/sd/telecaster/003.webp?v=be43123a6097",
+        "assets/exploded/home-models-20270120/sd/telecaster/004.webp?v=f1b182f393de",
+        "assets/exploded/home-models-20270120/sd/telecaster/005.webp?v=a7ccf8ec4922",
+        "assets/exploded/home-models-20270120/sd/telecaster/006.webp?v=32ca7c60c341",
+        "assets/exploded/home-models-20270120/sd/telecaster/007.webp?v=eaa60e536d1e",
+        "assets/exploded/home-models-20270120/sd/telecaster/008.webp?v=7fa81c74ed0f",
+        "assets/exploded/home-models-20270120/sd/telecaster/009.webp?v=b9ec0a3052af",
+        "assets/exploded/home-models-20270120/sd/telecaster/010.webp?v=e15032eb2204",
+        "assets/exploded/home-models-20270120/sd/telecaster/011.webp?v=2fcb0b0b8934",
+        "assets/exploded/home-models-20270120/sd/telecaster/012.webp?v=133457620894",
+        "assets/exploded/home-models-20270120/sd/telecaster/013.webp?v=bea035c2fc35",
+        "assets/exploded/home-models-20270120/sd/telecaster/014.webp?v=4c0f81bcc6bf",
+        "assets/exploded/home-models-20270120/sd/telecaster/015.webp?v=77504532b297",
+        "assets/exploded/home-models-20270120/sd/telecaster/016.webp?v=656bc63d61b3",
+        "assets/exploded/home-models-20270120/sd/telecaster/017.webp?v=a58dcad26ef0",
+        "assets/exploded/home-models-20270120/sd/telecaster/018.webp?v=e487d7ae4c25",
+        "assets/exploded/home-models-20270120/sd/telecaster/019.webp?v=53f9fd2e36d0",
+        "assets/exploded/home-models-20270120/sd/telecaster/020.webp?v=6bdb7aaf2df7",
+        "assets/exploded/home-models-20270120/sd/telecaster/021.webp?v=85a8fc557fd8",
+        "assets/exploded/home-models-20270120/sd/telecaster/022.webp?v=3c48fdd9b546",
+        "assets/exploded/home-models-20270120/sd/telecaster/023.webp?v=380488631f38",
+        "assets/exploded/home-models-20270120/sd/telecaster/024.webp?v=7c9e1d513f5c",
+        "assets/exploded/home-models-20270120/sd/telecaster/025.webp?v=dfeb8aaa9710",
+        "assets/exploded/home-models-20270120/sd/telecaster/026.webp?v=dc0e9cbb4945",
+        "assets/exploded/home-models-20270120/sd/telecaster/027.webp?v=d8d57593072f",
+        "assets/exploded/home-models-20270120/sd/telecaster/028.webp?v=c70478b28b62",
+        "assets/exploded/home-models-20270120/sd/telecaster/029.webp?v=3f6d19027ed9",
+        "assets/exploded/home-models-20270120/sd/telecaster/030.webp?v=fe7a294b2659",
+        "assets/exploded/home-models-20270120/sd/telecaster/031.webp?v=3fed38f1a56c",
+        "assets/exploded/home-models-20270120/sd/telecaster/032.webp?v=18b045789bad",
+        "assets/exploded/home-models-20270120/sd/telecaster/033.webp?v=4dd0f04e9c1f",
+        "assets/exploded/home-models-20270120/sd/telecaster/034.webp?v=d158bf39173d",
+        "assets/exploded/home-models-20270120/sd/telecaster/035.webp?v=2a6169f4fa46",
+        "assets/exploded/home-models-20270120/sd/telecaster/036.webp?v=fe367f32a479",
+        "assets/exploded/home-models-20270120/sd/telecaster/037.webp?v=ba7ced07390f",
+        "assets/exploded/home-models-20270120/sd/telecaster/038.webp?v=269fa0d8614c",
+        "assets/exploded/home-models-20270120/sd/telecaster/039.webp?v=daabcbd4f8ca",
+        "assets/exploded/home-models-20270120/sd/telecaster/040.webp?v=e2310a7b7e3f",
+        "assets/exploded/home-models-20270120/sd/telecaster/041.webp?v=fec2719d6488",
+        "assets/exploded/home-models-20270120/sd/telecaster/042.webp?v=36c5b5e6178d",
+        "assets/exploded/home-models-20270120/sd/telecaster/043.webp?v=9452aa645c23",
+        "assets/exploded/home-models-20270120/sd/telecaster/044.webp?v=71cbbd7009c0",
+        "assets/exploded/home-models-20270120/sd/telecaster/045.webp?v=1d2e3ccd78db",
+        "assets/exploded/home-models-20270120/sd/telecaster/046.webp?v=7f55afc6b6ca",
+        "assets/exploded/home-models-20270120/sd/telecaster/047.webp?v=acf2e0ad4c0a",
+        "assets/exploded/home-models-20270120/sd/telecaster/048.webp?v=fc3077f8c0c2",
+        "assets/exploded/home-models-20270120/sd/telecaster/049.webp?v=b0babc02efba",
+        "assets/exploded/home-models-20270120/sd/telecaster/050.webp?v=f8a6cf5eab27",
+        "assets/exploded/home-models-20270120/sd/telecaster/051.webp?v=97decc8be0bb",
+        "assets/exploded/home-models-20270120/sd/telecaster/052.webp?v=80e4c0276ae3",
+        "assets/exploded/home-models-20270120/sd/telecaster/053.webp?v=872b805f3cf2",
+        "assets/exploded/home-models-20270120/sd/telecaster/054.webp?v=d58cac1ae254",
+        "assets/exploded/home-models-20270120/sd/telecaster/055.webp?v=160d0b680afe",
+        "assets/exploded/home-models-20270120/sd/telecaster/056.webp?v=d7115b5a93c6",
+        "assets/exploded/home-models-20270120/sd/telecaster/057.webp?v=dba9adca4caa",
+        "assets/exploded/home-models-20270120/sd/telecaster/058.webp?v=73ff5b36e290",
+        "assets/exploded/home-models-20270120/sd/telecaster/059.webp?v=06ec5b621661",
+        "assets/exploded/home-models-20270120/sd/telecaster/060.webp?v=b818f4653a24",
+        "assets/exploded/home-models-20270120/sd/telecaster/061.webp?v=c60d44f32cdb",
+        "assets/exploded/home-models-20270120/sd/telecaster/062.webp?v=5188497cd15a",
+        "assets/exploded/home-models-20270120/sd/telecaster/063.webp?v=5dcc516dd35b",
+        "assets/exploded/home-models-20270120/sd/telecaster/064.webp?v=92b106ba4ece",
+        "assets/exploded/home-models-20270120/sd/telecaster/065.webp?v=f65b6d06d7b3",
+        "assets/exploded/home-models-20270120/sd/telecaster/066.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/067.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/068.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/069.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/070.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/071.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/072.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/073.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/074.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/075.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/076.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/077.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/078.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/079.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/080.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/081.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/082.webp?v=5bf2d6ed5c10",
+        "assets/exploded/home-models-20270120/sd/telecaster/083.webp?v=43932148ca22",
+        "assets/exploded/home-models-20270120/sd/telecaster/084.webp?v=5ae10cee9c2b",
+        "assets/exploded/home-models-20270120/sd/telecaster/085.webp?v=64721d05df6a",
+        "assets/exploded/home-models-20270120/sd/telecaster/086.webp?v=17ac33ea06a8",
+        "assets/exploded/home-models-20270120/sd/telecaster/087.webp?v=2f03cd234c14",
+        "assets/exploded/home-models-20270120/sd/telecaster/088.webp?v=145c8db30476",
+        "assets/exploded/home-models-20270120/sd/telecaster/089.webp?v=0e0543160315",
+        "assets/exploded/home-models-20270120/sd/telecaster/090.webp?v=c84d5afecf7f",
+        "assets/exploded/home-models-20270120/sd/telecaster/091.webp?v=92c801c2a56b",
+        "assets/exploded/home-models-20270120/sd/telecaster/092.webp?v=b989f98c926a",
+        "assets/exploded/home-models-20270120/sd/telecaster/093.webp?v=6c1616197029",
+        "assets/exploded/home-models-20270120/sd/telecaster/094.webp?v=d739e5449ec4",
+        "assets/exploded/home-models-20270120/sd/telecaster/095.webp?v=795dbda27ee5",
+        "assets/exploded/home-models-20270120/sd/telecaster/096.webp?v=16edf0d8e72d",
+        "assets/exploded/home-models-20270120/sd/telecaster/097.webp?v=0308f7b47705",
+        "assets/exploded/home-models-20270120/sd/telecaster/098.webp?v=8c17c03fdb78",
+        "assets/exploded/home-models-20270120/sd/telecaster/099.webp?v=6f898c0449f1",
+        "assets/exploded/home-models-20270120/sd/telecaster/100.webp?v=3857efc1d289",
+        "assets/exploded/home-models-20270120/sd/telecaster/101.webp?v=f4d483e90c7e",
+        "assets/exploded/home-models-20270120/sd/telecaster/102.webp?v=a31a85717455",
+        "assets/exploded/home-models-20270120/sd/telecaster/103.webp?v=331a5b19bce7",
+        "assets/exploded/home-models-20270120/sd/telecaster/104.webp?v=b375b2ccac2d",
+        "assets/exploded/home-models-20270120/sd/telecaster/105.webp?v=59b2dd012751",
+        "assets/exploded/home-models-20270120/sd/telecaster/106.webp?v=0393acd739f7",
+        "assets/exploded/home-models-20270120/sd/telecaster/107.webp?v=c54b3abf85a6",
+        "assets/exploded/home-models-20270120/sd/telecaster/108.webp?v=9efa6ac8a3c1",
+        "assets/exploded/home-models-20270120/sd/telecaster/109.webp?v=2863a4eb0bae",
+        "assets/exploded/home-models-20270120/sd/telecaster/110.webp?v=94aa622bb02b",
+        "assets/exploded/home-models-20270120/sd/telecaster/111.webp?v=225d67c146a6",
+        "assets/exploded/home-models-20270120/sd/telecaster/112.webp?v=6462fd662cca",
+        "assets/exploded/home-models-20270120/sd/telecaster/113.webp?v=3d44dd4ba6c6",
+        "assets/exploded/home-models-20270120/sd/telecaster/114.webp?v=6b0ca7f8e9ac",
+        "assets/exploded/home-models-20270120/sd/telecaster/115.webp?v=eaea29d2525f",
+        "assets/exploded/home-models-20270120/sd/telecaster/116.webp?v=f46dc4c2c05f",
+        "assets/exploded/home-models-20270120/sd/telecaster/117.webp?v=e2828335d647",
+        "assets/exploded/home-models-20270120/sd/telecaster/118.webp?v=ed68b07cadd2",
+        "assets/exploded/home-models-20270120/sd/telecaster/119.webp?v=3977137d0ca6",
+        "assets/exploded/home-models-20270120/sd/telecaster/120.webp?v=bf707d3d39f4",
+        "assets/exploded/home-models-20270120/sd/telecaster/121.webp?v=c6c9c648c9a4",
+        "assets/exploded/home-models-20270120/sd/telecaster/122.webp?v=128fdd03d5c1",
+        "assets/exploded/home-models-20270120/sd/telecaster/123.webp?v=ad878e80b48d",
+        "assets/exploded/home-models-20270120/sd/telecaster/124.webp?v=392656e4a72a",
+        "assets/exploded/home-models-20270120/sd/telecaster/125.webp?v=6d8da4e28cba",
+        "assets/exploded/home-models-20270120/sd/telecaster/126.webp?v=b4790b05c7c0",
+        "assets/exploded/home-models-20270120/sd/telecaster/127.webp?v=5cc7f495f923",
+        "assets/exploded/home-models-20270120/sd/telecaster/128.webp?v=cb7b42ecb3f1",
+        "assets/exploded/home-models-20270120/sd/telecaster/129.webp?v=c75a20b7f100",
+        "assets/exploded/home-models-20270120/sd/telecaster/130.webp?v=426cf2a6108f",
+        "assets/exploded/home-models-20270120/sd/telecaster/131.webp?v=9a1374b98761",
+        "assets/exploded/home-models-20270120/sd/telecaster/132.webp?v=b7a2932c9a23",
+        "assets/exploded/home-models-20270120/sd/telecaster/133.webp?v=b5af88f570a4",
+        "assets/exploded/home-models-20270120/sd/telecaster/134.webp?v=3abf2d21ced8",
+        "assets/exploded/home-models-20270120/sd/telecaster/135.webp?v=eac107b7d056",
+        "assets/exploded/home-models-20270120/sd/telecaster/136.webp?v=889153c6322c",
+        "assets/exploded/home-models-20270120/sd/telecaster/137.webp?v=ff53c3cf7c43",
+        "assets/exploded/home-models-20270120/sd/telecaster/138.webp?v=4ad7e4c72122",
+        "assets/exploded/home-models-20270120/sd/telecaster/139.webp?v=31f3a2c14a18",
+        "assets/exploded/home-models-20270120/sd/telecaster/140.webp?v=0e185442cffc",
+        "assets/exploded/home-models-20270120/sd/telecaster/141.webp?v=ee02f8b1a947",
+        "assets/exploded/home-models-20270120/sd/telecaster/142.webp?v=c87d600620c0",
+        "assets/exploded/home-models-20270120/sd/telecaster/143.webp?v=9ab5e5d78fd2",
+        "assets/exploded/home-models-20270120/sd/telecaster/144.webp?v=abfb36efd15f",
+        "assets/exploded/home-models-20270120/sd/telecaster/145.webp?v=ce449baee86e",
+        "assets/exploded/home-models-20270120/sd/telecaster/146.webp?v=291a281f3b53",
+        "assets/exploded/home-models-20270120/sd/telecaster/147.webp?v=cc8c16f6a6bb",
+        "assets/exploded/home-models-20270120/sd/telecaster/148.webp?v=f93a9e974a36",
+        "assets/exploded/home-models-20270120/sd/telecaster/149.webp?v=f93a9e974a36"
       ],
-      "provenance": "assets/exploded/home-models-20270118/sd/telecaster/provenance.json",
-      "bytes": 1471530,
+      "provenance": "assets/exploded/home-models-20270120/sd/telecaster/provenance.json",
+      "bytes": 1475116,
       "chunks": [
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/000.bin?v=33b07c255625",
-          "bytes": 41450,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/000.bin?v=b597b8a00072",
+          "bytes": 41366,
           "frames": [
             {
               "index": 0,
               "offset": 0,
-              "length": 10382
+              "length": 10350
             },
             {
               "index": 1,
-              "offset": 10382,
-              "length": 10382
+              "offset": 10350,
+              "length": 10350
             },
             {
               "index": 2,
-              "offset": 20764,
-              "length": 10364
+              "offset": 20700,
+              "length": 10354
             },
             {
               "index": 3,
-              "offset": 31128,
-              "length": 10322
+              "offset": 31054,
+              "length": 10312
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/001.bin?v=364c6ed9f4cf",
-          "bytes": 148728,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/001.bin?v=f44eaf2fe51f",
+          "bytes": 148920,
           "frames": [
             {
               "index": 4,
               "offset": 0,
-              "length": 10306
+              "length": 10268
             },
             {
               "index": 5,
-              "offset": 10306,
-              "length": 10172
+              "offset": 10268,
+              "length": 10130
             },
             {
               "index": 6,
-              "offset": 20478,
-              "length": 10010
+              "offset": 20398,
+              "length": 10014
             },
             {
               "index": 7,
-              "offset": 30488,
-              "length": 9832
+              "offset": 30412,
+              "length": 9822
             },
             {
               "index": 8,
-              "offset": 40320,
-              "length": 9588
+              "offset": 40234,
+              "length": 9642
             },
             {
               "index": 9,
-              "offset": 49908,
-              "length": 9376
+              "offset": 49876,
+              "length": 9400
             },
             {
               "index": 10,
-              "offset": 59284,
-              "length": 9114
+              "offset": 59276,
+              "length": 9166
             },
             {
               "index": 11,
-              "offset": 68398,
-              "length": 8898
+              "offset": 68442,
+              "length": 8952
             },
             {
               "index": 12,
-              "offset": 77296,
-              "length": 8858
+              "offset": 77394,
+              "length": 8876
             },
             {
               "index": 13,
-              "offset": 86154,
-              "length": 8888
+              "offset": 86270,
+              "length": 8908
             },
             {
               "index": 14,
-              "offset": 95042,
-              "length": 8886
+              "offset": 95178,
+              "length": 8898
             },
             {
               "index": 15,
-              "offset": 103928,
-              "length": 8916
+              "offset": 104076,
+              "length": 8914
             },
             {
               "index": 16,
-              "offset": 112844,
-              "length": 8922
+              "offset": 112990,
+              "length": 8944
             },
             {
               "index": 17,
-              "offset": 121766,
-              "length": 8932
+              "offset": 121934,
+              "length": 8926
             },
             {
               "index": 18,
-              "offset": 130698,
-              "length": 9016
+              "offset": 130860,
+              "length": 8998
             },
             {
               "index": 19,
-              "offset": 139714,
-              "length": 9014
+              "offset": 139858,
+              "length": 9062
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/002.bin?v=fe75729c62dc",
-          "bytes": 149274,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/002.bin?v=3e28f42abb68",
+          "bytes": 149668,
           "frames": [
             {
               "index": 20,
               "offset": 0,
-              "length": 9006
+              "length": 9004
             },
             {
               "index": 21,
-              "offset": 9006,
-              "length": 9128
+              "offset": 9004,
+              "length": 9106
             },
             {
               "index": 22,
-              "offset": 18134,
-              "length": 9124
+              "offset": 18110,
+              "length": 9134
             },
             {
               "index": 23,
-              "offset": 27258,
-              "length": 9122
+              "offset": 27244,
+              "length": 9216
             },
             {
               "index": 24,
-              "offset": 36380,
-              "length": 9206
+              "offset": 36460,
+              "length": 9226
             },
             {
               "index": 25,
-              "offset": 45586,
-              "length": 9170
+              "offset": 45686,
+              "length": 9180
             },
             {
               "index": 26,
-              "offset": 54756,
-              "length": 9158
+              "offset": 54866,
+              "length": 9268
             },
             {
               "index": 27,
-              "offset": 63914,
-              "length": 9192
+              "offset": 64134,
+              "length": 9230
             },
             {
               "index": 28,
-              "offset": 73106,
-              "length": 9354
+              "offset": 73364,
+              "length": 9370
             },
             {
               "index": 29,
-              "offset": 82460,
-              "length": 9384
+              "offset": 82734,
+              "length": 9350
             },
             {
               "index": 30,
-              "offset": 91844,
-              "length": 9448
+              "offset": 92084,
+              "length": 9490
             },
             {
               "index": 31,
-              "offset": 101292,
-              "length": 9488
+              "offset": 101574,
+              "length": 9500
             },
             {
               "index": 32,
-              "offset": 110780,
-              "length": 9508
+              "offset": 111074,
+              "length": 9520
             },
             {
               "index": 33,
-              "offset": 120288,
-              "length": 9544
+              "offset": 120594,
+              "length": 9606
             },
             {
               "index": 34,
-              "offset": 129832,
+              "offset": 130200,
               "length": 9702
             },
             {
               "index": 35,
-              "offset": 139534,
-              "length": 9740
+              "offset": 139902,
+              "length": 9766
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/003.bin?v=330fa45ff1eb",
-          "bytes": 161384,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/003.bin?v=1962533c451e",
+          "bytes": 161400,
           "frames": [
             {
               "index": 36,
               "offset": 0,
-              "length": 9746
+              "length": 9708
             },
             {
               "index": 37,
-              "offset": 9746,
-              "length": 9932
+              "offset": 9708,
+              "length": 9924
             },
             {
               "index": 38,
-              "offset": 19678,
-              "length": 9898
+              "offset": 19632,
+              "length": 9866
             },
             {
               "index": 39,
-              "offset": 29576,
-              "length": 9926
+              "offset": 29498,
+              "length": 9918
             },
             {
               "index": 40,
-              "offset": 39502,
-              "length": 9994
+              "offset": 39416,
+              "length": 9904
             },
             {
               "index": 41,
-              "offset": 49496,
-              "length": 10026
+              "offset": 49320,
+              "length": 10020
             },
             {
               "index": 42,
-              "offset": 59522,
-              "length": 9956
+              "offset": 59340,
+              "length": 9992
             },
             {
               "index": 43,
-              "offset": 69478,
-              "length": 10022
+              "offset": 69332,
+              "length": 9982
             },
             {
               "index": 44,
-              "offset": 79500,
-              "length": 10132
+              "offset": 79314,
+              "length": 10154
             },
             {
               "index": 45,
-              "offset": 89632,
-              "length": 10156
+              "offset": 89468,
+              "length": 10198
             },
             {
               "index": 46,
-              "offset": 99788,
-              "length": 10168
+              "offset": 99666,
+              "length": 10172
             },
             {
               "index": 47,
-              "offset": 109956,
-              "length": 10206
+              "offset": 109838,
+              "length": 10230
             },
             {
               "index": 48,
-              "offset": 120162,
-              "length": 10288
+              "offset": 120068,
+              "length": 10278
             },
             {
               "index": 49,
-              "offset": 130450,
-              "length": 10306
+              "offset": 130346,
+              "length": 10284
             },
             {
               "index": 50,
-              "offset": 140756,
-              "length": 10294
+              "offset": 140630,
+              "length": 10344
             },
             {
               "index": 51,
-              "offset": 151050,
-              "length": 10334
+              "offset": 150974,
+              "length": 10426
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/004.bin?v=cb346ae61ab6",
-          "bytes": 165328,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/004.bin?v=c55f9dc8f445",
+          "bytes": 166048,
           "frames": [
             {
               "index": 52,
               "offset": 0,
-              "length": 10404
+              "length": 10402
             },
             {
               "index": 53,
-              "offset": 10404,
-              "length": 10458
+              "offset": 10402,
+              "length": 10420
             },
             {
               "index": 54,
-              "offset": 20862,
-              "length": 10396
+              "offset": 20822,
+              "length": 10370
             },
             {
               "index": 55,
-              "offset": 31258,
-              "length": 10338
+              "offset": 31192,
+              "length": 10400
             },
             {
               "index": 56,
-              "offset": 41596,
-              "length": 10312
+              "offset": 41592,
+              "length": 10400
             },
             {
               "index": 57,
-              "offset": 51908,
-              "length": 10320
+              "offset": 51992,
+              "length": 10378
             },
             {
               "index": 58,
-              "offset": 62228,
-              "length": 10356
+              "offset": 62370,
+              "length": 10420
             },
             {
               "index": 59,
-              "offset": 72584,
-              "length": 10346
+              "offset": 72790,
+              "length": 10390
             },
             {
               "index": 60,
-              "offset": 82930,
-              "length": 10346
+              "offset": 83180,
+              "length": 10390
             },
             {
               "index": 61,
-              "offset": 93276,
-              "length": 10276
+              "offset": 93570,
+              "length": 10350
             },
             {
               "index": 62,
-              "offset": 103552,
-              "length": 10272
+              "offset": 103920,
+              "length": 10330
             },
             {
               "index": 63,
-              "offset": 113824,
-              "length": 10298
+              "offset": 114250,
+              "length": 10362
             },
             {
               "index": 64,
-              "offset": 124122,
-              "length": 10298
+              "offset": 124612,
+              "length": 10364
             },
             {
               "index": 65,
-              "offset": 134420,
-              "length": 10304
+              "offset": 134976,
+              "length": 10348
             },
             {
               "index": 66,
-              "offset": 144724,
-              "length": 10302
+              "offset": 145324,
+              "length": 10362
             },
             {
               "index": 67,
-              "offset": 155026,
-              "length": 10302
+              "offset": 155686,
+              "length": 10362
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/005.bin?v=b1ed14b5bbbc",
-          "bytes": 164836,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/005.bin?v=7a7ea48128c8",
+          "bytes": 165804,
           "frames": [
             {
               "index": 68,
               "offset": 0,
-              "length": 10302
+              "length": 10362
             },
             {
               "index": 69,
-              "offset": 10302,
-              "length": 10302
+              "offset": 10362,
+              "length": 10362
             },
             {
               "index": 70,
-              "offset": 20604,
-              "length": 10302
+              "offset": 20724,
+              "length": 10362
             },
             {
               "index": 71,
-              "offset": 30906,
-              "length": 10302
+              "offset": 31086,
+              "length": 10362
             },
             {
               "index": 72,
-              "offset": 41208,
-              "length": 10302
+              "offset": 41448,
+              "length": 10362
             },
             {
               "index": 73,
-              "offset": 51510,
-              "length": 10302
+              "offset": 51810,
+              "length": 10362
             },
             {
               "index": 74,
-              "offset": 61812,
-              "length": 10302
+              "offset": 62172,
+              "length": 10362
             },
             {
               "index": 75,
-              "offset": 72114,
-              "length": 10302
+              "offset": 72534,
+              "length": 10362
             },
             {
               "index": 76,
-              "offset": 82416,
-              "length": 10302
+              "offset": 82896,
+              "length": 10362
             },
             {
               "index": 77,
-              "offset": 92718,
-              "length": 10302
+              "offset": 93258,
+              "length": 10362
             },
             {
               "index": 78,
-              "offset": 103020,
-              "length": 10302
+              "offset": 103620,
+              "length": 10362
             },
             {
               "index": 79,
-              "offset": 113322,
-              "length": 10302
+              "offset": 113982,
+              "length": 10362
             },
             {
               "index": 80,
-              "offset": 123624,
-              "length": 10302
+              "offset": 124344,
+              "length": 10362
             },
             {
               "index": 81,
-              "offset": 133926,
-              "length": 10302
+              "offset": 134706,
+              "length": 10362
             },
             {
               "index": 82,
-              "offset": 144228,
-              "length": 10302
+              "offset": 145068,
+              "length": 10362
             },
             {
               "index": 83,
-              "offset": 154530,
-              "length": 10306
+              "offset": 155430,
+              "length": 10374
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/006.bin?v=40f24f94cea2",
-          "bytes": 165144,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/006.bin?v=47f8da6258e5",
+          "bytes": 165876,
           "frames": [
             {
               "index": 84,
               "offset": 0,
-              "length": 10270
+              "length": 10384
             },
             {
               "index": 85,
-              "offset": 10270,
-              "length": 10262
-            },
-            {
-              "index": 86,
-              "offset": 20532,
-              "length": 10294
-            },
-            {
-              "index": 87,
-              "offset": 30826,
-              "length": 10320
-            },
-            {
-              "index": 88,
-              "offset": 41146,
-              "length": 10300
-            },
-            {
-              "index": 89,
-              "offset": 51446,
+              "offset": 10384,
               "length": 10342
             },
             {
+              "index": 86,
+              "offset": 20726,
+              "length": 10356
+            },
+            {
+              "index": 87,
+              "offset": 31082,
+              "length": 10394
+            },
+            {
+              "index": 88,
+              "offset": 41476,
+              "length": 10368
+            },
+            {
+              "index": 89,
+              "offset": 51844,
+              "length": 10366
+            },
+            {
               "index": 90,
-              "offset": 61788,
-              "length": 10310
+              "offset": 62210,
+              "length": 10386
             },
             {
               "index": 91,
-              "offset": 72098,
-              "length": 10330
+              "offset": 72596,
+              "length": 10370
             },
             {
               "index": 92,
-              "offset": 82428,
-              "length": 10416
+              "offset": 82966,
+              "length": 10388
             },
             {
               "index": 93,
-              "offset": 92844,
-              "length": 10446
+              "offset": 93354,
+              "length": 10380
             },
             {
               "index": 94,
-              "offset": 103290,
-              "length": 10352
+              "offset": 103734,
+              "length": 10398
             },
             {
               "index": 95,
-              "offset": 113642,
-              "length": 10324
+              "offset": 114132,
+              "length": 10414
             },
             {
               "index": 96,
-              "offset": 123966,
-              "length": 10332
+              "offset": 124546,
+              "length": 10412
             },
             {
               "index": 97,
-              "offset": 134298,
-              "length": 10294
+              "offset": 134958,
+              "length": 10326
             },
             {
               "index": 98,
-              "offset": 144592,
-              "length": 10292
+              "offset": 145284,
+              "length": 10302
             },
             {
               "index": 99,
-              "offset": 154884,
-              "length": 10260
+              "offset": 155586,
+              "length": 10290
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/007.bin?v=fbd87da3b878",
-          "bytes": 158714,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/007.bin?v=d5de3355dd0e",
+          "bytes": 158644,
           "frames": [
             {
               "index": 100,
               "offset": 0,
-              "length": 10206
+              "length": 10220
             },
             {
               "index": 101,
-              "offset": 10206,
+              "offset": 10220,
               "length": 10200
             },
             {
               "index": 102,
-              "offset": 20406,
-              "length": 10158
+              "offset": 20420,
+              "length": 10198
             },
             {
               "index": 103,
-              "offset": 30564,
-              "length": 10092
+              "offset": 30618,
+              "length": 10036
             },
             {
               "index": 104,
-              "offset": 40656,
-              "length": 9946
+              "offset": 40654,
+              "length": 9978
             },
             {
               "index": 105,
-              "offset": 50602,
-              "length": 10080
+              "offset": 50632,
+              "length": 10052
             },
             {
               "index": 106,
-              "offset": 60682,
-              "length": 10070
+              "offset": 60684,
+              "length": 10022
             },
             {
               "index": 107,
-              "offset": 70752,
-              "length": 10018
+              "offset": 70706,
+              "length": 9934
             },
             {
               "index": 108,
-              "offset": 80770,
-              "length": 9948
+              "offset": 80640,
+              "length": 9900
             },
             {
               "index": 109,
-              "offset": 90718,
-              "length": 9906
+              "offset": 90540,
+              "length": 9878
             },
             {
               "index": 110,
-              "offset": 100624,
-              "length": 9732
+              "offset": 100418,
+              "length": 9746
             },
             {
               "index": 111,
-              "offset": 110356,
-              "length": 9854
+              "offset": 110164,
+              "length": 9860
             },
             {
               "index": 112,
-              "offset": 120210,
-              "length": 9674
+              "offset": 120024,
+              "length": 9676
             },
             {
               "index": 113,
-              "offset": 129884,
-              "length": 9690
+              "offset": 129700,
+              "length": 9714
             },
             {
               "index": 114,
-              "offset": 139574,
-              "length": 9644
+              "offset": 139414,
+              "length": 9654
             },
             {
               "index": 115,
-              "offset": 149218,
-              "length": 9496
+              "offset": 149068,
+              "length": 9576
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/008.bin?v=d677012f9cf6",
-          "bytes": 146190,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/008.bin?v=a00daa06ed48",
+          "bytes": 146488,
           "frames": [
             {
               "index": 116,
               "offset": 0,
-              "length": 9464
+              "length": 9476
             },
             {
               "index": 117,
-              "offset": 9464,
-              "length": 9380
+              "offset": 9476,
+              "length": 9396
             },
             {
               "index": 118,
-              "offset": 18844,
-              "length": 9356
+              "offset": 18872,
+              "length": 9368
             },
             {
               "index": 119,
-              "offset": 28200,
-              "length": 9284
+              "offset": 28240,
+              "length": 9248
             },
             {
               "index": 120,
-              "offset": 37484,
-              "length": 9194
+              "offset": 37488,
+              "length": 9244
             },
             {
               "index": 121,
-              "offset": 46678,
-              "length": 9176
+              "offset": 46732,
+              "length": 9168
             },
             {
               "index": 122,
-              "offset": 55854,
-              "length": 9160
+              "offset": 55900,
+              "length": 9162
             },
             {
               "index": 123,
-              "offset": 65014,
-              "length": 9120
+              "offset": 65062,
+              "length": 9210
             },
             {
               "index": 124,
-              "offset": 74134,
-              "length": 9152
+              "offset": 74272,
+              "length": 9182
             },
             {
               "index": 125,
-              "offset": 83286,
-              "length": 9080
+              "offset": 83454,
+              "length": 9088
             },
             {
               "index": 126,
-              "offset": 92366,
-              "length": 9058
+              "offset": 92542,
+              "length": 9092
             },
             {
               "index": 127,
-              "offset": 101424,
-              "length": 9004
+              "offset": 101634,
+              "length": 9008
             },
             {
               "index": 128,
-              "offset": 110428,
-              "length": 8962
+              "offset": 110642,
+              "length": 8954
             },
             {
               "index": 129,
-              "offset": 119390,
-              "length": 8946
+              "offset": 119596,
+              "length": 8930
             },
             {
               "index": 130,
-              "offset": 128336,
-              "length": 8922
+              "offset": 128526,
+              "length": 9008
             },
             {
               "index": 131,
-              "offset": 137258,
-              "length": 8932
+              "offset": 137534,
+              "length": 8954
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/009.bin?v=5438297f6808",
-          "bytes": 149718,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/009.bin?v=503cc36b9745",
+          "bytes": 150202,
           "frames": [
             {
               "index": 132,
               "offset": 0,
-              "length": 8872
+              "length": 8894
             },
             {
               "index": 133,
-              "offset": 8872,
-              "length": 8888
+              "offset": 8894,
+              "length": 8904
             },
             {
               "index": 134,
-              "offset": 17760,
-              "length": 8848
+              "offset": 17798,
+              "length": 8874
             },
             {
               "index": 135,
-              "offset": 26608,
-              "length": 8876
+              "offset": 26672,
+              "length": 8890
             },
             {
               "index": 136,
-              "offset": 35484,
-              "length": 8824
+              "offset": 35562,
+              "length": 8854
             },
             {
               "index": 137,
-              "offset": 44308,
-              "length": 8818
+              "offset": 44416,
+              "length": 8840
             },
             {
               "index": 138,
-              "offset": 53126,
-              "length": 8812
+              "offset": 53256,
+              "length": 8904
             },
             {
               "index": 139,
-              "offset": 61938,
-              "length": 8834
+              "offset": 62160,
+              "length": 8850
             },
             {
               "index": 140,
-              "offset": 70772,
-              "length": 9086
+              "offset": 71010,
+              "length": 9148
             },
             {
               "index": 141,
-              "offset": 79858,
-              "length": 9318
+              "offset": 80158,
+              "length": 9476
             },
             {
               "index": 142,
-              "offset": 89176,
-              "length": 9632
+              "offset": 89634,
+              "length": 9670
             },
             {
               "index": 143,
-              "offset": 98808,
-              "length": 9908
+              "offset": 99304,
+              "length": 9904
             },
             {
               "index": 144,
-              "offset": 108716,
-              "length": 10086
+              "offset": 109208,
+              "length": 10072
             },
             {
               "index": 145,
-              "offset": 118802,
-              "length": 10240
+              "offset": 119280,
+              "length": 10238
             },
             {
               "index": 146,
-              "offset": 129042,
-              "length": 10312
+              "offset": 129518,
+              "length": 10330
             },
             {
               "index": 147,
-              "offset": 139354,
-              "length": 10364
+              "offset": 139848,
+              "length": 10354
             }
           ]
         },
         {
-          "url": "assets/exploded/home-models-20270118/sd/chunks/telecaster/010.bin?v=a539a3b82d94",
-          "bytes": 20764,
+          "url": "assets/exploded/home-models-20270120/sd/chunks/telecaster/010.bin?v=afcc82c1ad46",
+          "bytes": 20700,
           "frames": [
             {
               "index": 148,
               "offset": 0,
-              "length": 10382
+              "length": 10350
             },
             {
               "index": 149,
-              "offset": 10382,
-              "length": 10382
+              "offset": 10350,
+              "length": 10350
             }
           ]
         }
       ],
       "chunkVersion": 1,
-      "chunkBytes": 1471530,
+      "chunkBytes": 1475116,
       "fps": 60
     },
     "what": "The guitar opens: neck, pickguard, pickups, bridge and controls lift off the body and go back.",
@@ -1071,7 +1071,7 @@
     ],
     "zero": "the cover, byte for byte",
     "motion": {
-      "largestChange": 1.645,
+      "largestChange": 1.652,
       "atFrame": 111,
       "first": 0,
       "last": 0,
@@ -1093,16 +1093,16 @@
         "gapWithPublished": 0.0625,
         "gap": 0.0625,
         "size": {
-          "publishedCover": 0.552,
+          "publishedCover": 0.551,
           "newCover": 0.551,
           "newWholePass": 0.627
         }
       },
       "phone": {
         "published": {
-          "zoom": 1.12,
-          "cx": 0.534,
-          "cy": 0.487
+          "zoom": 1.09,
+          "cx": 0.499,
+          "cy": 0.495
         },
         "chosen": {
           "zoom": 1.12,
@@ -1114,10 +1114,10 @@
           "cx": 0.534,
           "cy": 0.487
         },
-        "gapWithPublished": 0.0481,
+        "gapWithPublished": 0.022,
         "gap": 0.0481,
         "size": {
-          "publishedCover": 0.618,
+          "publishedCover": 0.601,
           "newCover": 0.617,
           "newWholePass": 0.702
         }
@@ -1146,51 +1146,51 @@
       "frameAspect": 1.5
     },
     "drew": {
-      "assets/studio-motion/telecaster-20270118/geometry.5b331068fc27ec93.bin.gz": "f74b21455175",
-      "assets/studio-motion/telecaster-20270118/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
-      "assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json": "d9e22e96820b",
-      "studio-finishes-20261223.js": "69f8456e8955",
-      "studio-finishes-guitar-20261229.js": "d50a354038f9",
+      "assets/studio-motion/telecaster-20270120/geometry.bf3bd1dfb44fa19c.bin.gz": "d607ff5ebe27",
+      "assets/studio-motion/telecaster-20270120/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/telecaster-20270120/manifest.b77631b863c62651.json": "edb08ecc58b9",
+      "studio-finishes-20261223.js": "f25ae93963f0",
+      "studio-finishes-guitar-20261229.js": "a466ade2ddf4",
       "studio-inspector-camera.js": "06ae28d8d1b3",
       "studio-inspector-loader.js": "73cde63f461e",
       "studio-inspector-materials.js": "36d2fee09dbb",
-      "studio-inspector.js": "4fcb6a0da936",
+      "studio-inspector.js": "052d0f340d44",
       "studio-motion-runtime.js": "b7b56bffdbf1",
       "studio-photo-materials.js": "7b42d903e0d9",
       "studio-steering-motion.js": "1aaa65fe7ba0",
-      "telecaster-frame-20261229.js": "24a38bfdf615"
+      "telecaster-frame-20261229.js": "8b53942f1fe2"
     },
-    "manifestSha256": "459e9e074678c6c38772ce39c9bd847a75d787bc9d1bc0cbec68515194eca76d",
+    "manifestSha256": "b77631b863c626518d73a0fbd89474c5da5e4de2e08057a16abcc448fa20d6b8",
     "placed": [
-      "assets/exploded/home-models-20270118/sd/telecaster/",
-      "assets/exploded/home-models-20270118/sd/chunks/telecaster/"
+      "assets/exploded/home-models-20270120/sd/telecaster/",
+      "assets/exploded/home-models-20270120/sd/chunks/telecaster/"
     ]
   },
   "lines": {
     "row": [
-      "fb6c67d3461f",
-      "bca7ac72f5a6",
+      "fea2d60d4704",
+      "3695047964c4",
       0.13,
       0.87,
       0.281,
       0.72,
-      "assets/editorial/lines-20270118/"
+      "assets/editorial/lines-20270120/"
     ],
     "fit": {
-      "linePixels": 20231,
-      "meanDistanceToCoverEdgePx": 0.364,
+      "linePixels": 20402,
+      "meanDistanceToCoverEdgePx": 0.359,
       "medianDistanceToCoverEdgePx": 0,
       "p90DistanceToCoverEdgePx": 1,
-      "shareWithin1PxOfCoverEdge": 0.9338,
-      "shareWithin2PxOfCoverEdge": 0.9466,
-      "silhouetteLinePixels": 4881,
-      "meanSilhouetteDistanceToCoverOutlinePx": 0.605,
+      "shareWithin1PxOfCoverEdge": 0.9346,
+      "shareWithin2PxOfCoverEdge": 0.9473,
+      "silhouetteLinePixels": 4953,
+      "meanSilhouetteDistanceToCoverOutlinePx": 0.618,
       "maskIoUWithCoverNonWhite": 0.9919,
       "coverEdgeThreshold": "gaussian 0.6 px, Sobel magnitude > 6 levels/px; cover silhouette = luminance < 250"
     },
     "bytes": [
-      18206,
-      7556
+      18320,
+      7496
     ],
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "chrome": "159.0.8154.58",
@@ -1215,38 +1215,38 @@
       "frameAspect": 1.5
     },
     "drew": {
-      "assets/studio-motion/telecaster-20270118/geometry.5b331068fc27ec93.bin.gz": "f74b21455175",
-      "assets/studio-motion/telecaster-20270118/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
-      "assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json": "d9e22e96820b",
-      "assets/studio-motion/telecaster-20270118/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
-      "studio-finishes-20261223.js": "69f8456e8955",
-      "studio-finishes-guitar-20261229.js": "d50a354038f9",
+      "assets/studio-motion/telecaster-20270120/geometry.bf3bd1dfb44fa19c.bin.gz": "d607ff5ebe27",
+      "assets/studio-motion/telecaster-20270120/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/telecaster-20270120/manifest.b77631b863c62651.json": "edb08ecc58b9",
+      "assets/studio-motion/telecaster-20270120/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "studio-finishes-20261223.js": "f25ae93963f0",
+      "studio-finishes-guitar-20261229.js": "a466ade2ddf4",
       "studio-inspector-camera.js": "06ae28d8d1b3",
       "studio-inspector-loader.js": "73cde63f461e",
       "studio-inspector-materials.js": "36d2fee09dbb",
-      "studio-inspector.js": "4fcb6a0da936",
+      "studio-inspector.js": "052d0f340d44",
       "studio-motion-runtime.js": "b7b56bffdbf1",
       "studio-photo-materials.js": "7b42d903e0d9",
       "studio-steering-motion.js": "1aaa65fe7ba0",
-      "telecaster-frame-20261229.js": "24a38bfdf615"
+      "telecaster-frame-20261229.js": "8b53942f1fe2"
     },
-    "manifestSha256": "459e9e074678c6c38772ce39c9bd847a75d787bc9d1bc0cbec68515194eca76d",
+    "manifestSha256": "b77631b863c626518d73a0fbd89474c5da5e4de2e08057a16abcc448fa20d6b8",
     "placed": [
-      "assets/editorial/lines-20270118/telecaster.webp",
-      "assets/editorial/lines-20270118/telecaster-600.webp"
+      "assets/editorial/lines-20270120/telecaster.webp",
+      "assets/editorial/lines-20270120/telecaster-600.webp"
     ]
   },
   "arrival": {
     "row": [
-      "1dd3e9d1f5",
+      "7bc981af16",
       5,
-      "home-20270118"
+      "home-20270120"
     ],
     "why": "In the order it was built: the body, then the neck with its plate, the pickups and bridge, the pickguard and controls, the strings last.",
     "loose": [],
     "bytes": {
-      "900": 28010,
-      "1800": 40626
+      "900": 28278,
+      "1800": 40930
     },
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "chrome": "159.0.8154.58",
@@ -1271,34 +1271,34 @@
       "frameAspect": 1.5
     },
     "drew": {
-      "assets/studio-motion/telecaster-20270118/geometry.5b331068fc27ec93.bin.gz": "f74b21455175",
-      "assets/studio-motion/telecaster-20270118/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
-      "assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json": "d9e22e96820b",
-      "assets/studio-motion/telecaster-20270118/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
-      "studio-finishes-20261223.js": "69f8456e8955",
-      "studio-finishes-guitar-20261229.js": "d50a354038f9",
+      "assets/studio-motion/telecaster-20270120/geometry.bf3bd1dfb44fa19c.bin.gz": "d607ff5ebe27",
+      "assets/studio-motion/telecaster-20270120/initial-motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "assets/studio-motion/telecaster-20270120/manifest.b77631b863c62651.json": "edb08ecc58b9",
+      "assets/studio-motion/telecaster-20270120/motion.4bad885385aa76cf.bin.gz": "cd88f164b7de",
+      "studio-finishes-20261223.js": "f25ae93963f0",
+      "studio-finishes-guitar-20261229.js": "a466ade2ddf4",
       "studio-inspector-camera.js": "06ae28d8d1b3",
       "studio-inspector-loader.js": "73cde63f461e",
       "studio-inspector-materials.js": "36d2fee09dbb",
-      "studio-inspector.js": "4fcb6a0da936",
+      "studio-inspector.js": "052d0f340d44",
       "studio-motion-runtime.js": "b7b56bffdbf1",
       "studio-photo-materials.js": "7b42d903e0d9",
       "studio-steering-motion.js": "1aaa65fe7ba0",
-      "telecaster-frame-20261229.js": "24a38bfdf615"
+      "telecaster-frame-20261229.js": "8b53942f1fe2"
     },
-    "manifestSha256": "459e9e074678c6c38772ce39c9bd847a75d787bc9d1bc0cbec68515194eca76d",
+    "manifestSha256": "b77631b863c626518d73a0fbd89474c5da5e4de2e08057a16abcc448fa20d6b8",
     "placed": [
-      "assets/detail-drawing-home-20270118/telecaster.1dd3e9d1f5/"
+      "assets/detail-drawing-home-20270120/telecaster.7bc981af16/"
     ]
   },
   "exhibit": {
     "entry": {
-      "url": "models/room-current/telecaster.62d6feedfdffe454.glb.gz",
-      "sha256": "62d6feedfdffe454ed49e9af9d9a1039cf2f8ffb83294b055a0a8301ad29b068",
-      "bytes": 168284,
-      "glbBytes": 519352,
+      "url": "models/room-current/telecaster.833c1369549f6282.glb.gz",
+      "sha256": "833c1369549f628218845631d91a5bc2a4d06a48dcb8c0359c30913e9d37156f",
+      "bytes": 167856,
+      "glbBytes": 516248,
       "compression": "gzip",
-      "triangles": 16103,
+      "triangles": 16081,
       "bounds": {
         "min": [
           -1.40069580078125,
@@ -1313,18 +1313,18 @@
       },
       "frontYaw": 0.48869219055841207,
       "source": {
-        "manifest": "assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json",
-        "manifestSha256": "459e9e074678c6c38772ce39c9bd847a75d787bc9d1bc0cbec68515194eca76d",
-        "geometrySha256": "5b331068fc27ec93896cb275b5d9d07fb1eae433d1293c809ac3c4b5bcc787d2",
+        "manifest": "assets/studio-motion/telecaster-20270120/manifest.b77631b863c62651.json",
+        "manifestSha256": "b77631b863c626518d73a0fbd89474c5da5e4de2e08057a16abcc448fa20d6b8",
+        "geometrySha256": "bf3bd1dfb44fa19c233a748f2ef1458a11833f33f74ef37011df69bb8a687348",
         "initialMotionSha256": "4bad885385aa76cf2824cadcef580f73ba7bb755704453429a4d5c591f619b4f"
       }
     },
     "published": {
-      "bytes": 170768,
-      "triangles": 16448
+      "bytes": 168284,
+      "triangles": 16103
     },
     "meshes": 19,
-    "sourceTriangles": 54597,
+    "sourceTriangles": 56071,
     "plainFinishes": [
       "Body, white over walnut",
       "Walnut strips",
@@ -1349,10 +1349,6 @@
         860
       ],
       [
-        "guard_screws",
-        858
-      ],
-      [
         "saddle_springs",
         792
       ],
@@ -1363,6 +1359,10 @@
       [
         "keys",
         552
+      ],
+      [
+        "guard_screws",
+        440
       ],
       [
         "bridge_screws",
@@ -1385,9 +1385,9 @@
         420
       ]
     ],
-    "manifestSha256": "459e9e074678c6c38772ce39c9bd847a75d787bc9d1bc0cbec68515194eca76d",
+    "manifestSha256": "b77631b863c626518d73a0fbd89474c5da5e4de2e08057a16abcc448fa20d6b8",
     "placed": [
-      "models/room-current/telecaster.62d6feedfdffe454.glb.gz"
+      "models/room-current/telecaster.833c1369549f6282.glb.gz"
     ]
   }
 }

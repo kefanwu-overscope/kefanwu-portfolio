@@ -241,9 +241,9 @@ export const ROOM_EXHIBITS = Object.freeze({
     "frontYaw": -0.5317239837032438
   },
   "telecaster": {
-    "url": "models/room-current/telecaster.62d6feedfdffe454.glb.gz",
-    "bytes": 168284,
-    "triangles": 16103,
+    "url": "models/room-current/telecaster.833c1369549f6282.glb.gz",
+    "bytes": 167856,
+    "triangles": 16081,
     "bounds": {
       "min": [
         -1.40069580078125,

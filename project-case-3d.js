@@ -38,7 +38,7 @@ function mount() {
     vineRobot: 'assets/studio-motion/vine-robot-20261223/manifest.39bbfaf204eaa17b.json',
     aura: 'assets/studio-motion/aura-20261223/sets-manifest.6d119418da212eaa.json',
     education: 'assets/studio-motion/education-20270118/manifest.be55236462f6a567.json',
-    telecaster: 'assets/studio-motion/telecaster-20270118/manifest.459e9e074678c6c3.json',
+    telecaster: 'assets/studio-motion/telecaster-20270120/manifest.b77631b863c62651.json',
     lineFollower: 'assets/studio-motion/line-follower-20270118/manifest.545fdff8dc612203.json',
     pool: 'assets/studio-motion/pool-20270118/manifest.5b1802d361f8ca66.json',
     ftc: 'assets/studio-motion/ftc-20270118/manifest.2220b71e4cebb036.json',

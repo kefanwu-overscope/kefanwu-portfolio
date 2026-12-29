@@ -1,7 +1,7 @@
 // What the tour alone shows of the making: the seventeen strips with their layout, glue, clamps, the router and what it leaves, the template and
 // its laser, hand tools, masks, the spray can. The tools are plain shapes after the photographs' tools, with no maker's name; README.md says what is schematic.
 import * as F from '../../telecaster-frame-20261229.js';
-import { area, block, circle, cylinder, extrude, join, lathe, map, move, panScrew, place, ring, triangulate, tube } from '../scanner-20261223/mesh.mjs';
+import { asPublished, area, block, circle, cylinder, extrude, join, lathe, map, move, panScrew, place, ring, triangulate, tube } from '../scanner-20261223/mesh.mjs';
 import { Skin, meets } from './body.mjs';
 const { TOP, BACK } = F, ALONG_Y = [[1, 0, 0], [0, 0, -1], [0, 1, 0]];
 const meshOf = (skin) => ({ position: skin.position, normal: skin.normal, uv: skin.uv, index: skin.index }), bare = ({ position, normal, index }) => ({ position, normal, index });
@@ -77,7 +77,8 @@ export function making(put) {
       if (!inside(s) || inside(s - 1)) continue;
       const run = []; for (let i = s; inside(i); i++) run.push(at(i));
       const from = cross(run[0], at(s - 1)), to = cross(run.at(-1), at(s + run.length)), x = run.reduce((t, p) => t + p[0], 0) / run.length > 0 ? F.BLANK[1] : F.BLANK[0], name = x > 0 ? 'head' : 'tail', outline = wound([from, ...run, to, [x, to[1]], [x, from[1]]], 1), holes = F.HOLD_SCREWS.filter((p) => (p[0] > 0) === (x > 0)).map(([a, b]) => circle(a, b, 2.4, 16)), skin = new Skin();
-      skin.flat(outline, holes, TOP, 1); skin.flat(outline, holes, BACK, -1);
+      // (in the corner beside the neck's low side the cutter's way folds over itself, four points long, and the faces close over it: 104 mm2 too much. Left as published: without them light shows through the pocket's corner)
+      asPublished('fold beside the neck', () => { skin.flat(outline, holes, TOP, 1); skin.flat(outline, holes, BACK, -1); });
       outline.forEach((a, i) => { const b = outline[(i + 1) % outline.length], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d > 1e-6) { const N = [(b[1] - a[1]) / d, -(b[0] - a[0]) / d, 0]; skin.wall([a, b], BACK, TOP, { normals: [N, N] }); } });
       put(`offcut_${name}`, `offcut_${name}`, 'walnut', bare(skin), { done: true });
     } }
