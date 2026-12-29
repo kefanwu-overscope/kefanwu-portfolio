@@ -10,8 +10,8 @@ import { pairsOf, readPackage, watcher } from '../brake-front-20261223/check.mjs
 import { CENTRE, UNITS_PER_MM } from '../brake-front-20261223/parts.mjs';
 import { prepareTimeline } from './times.mjs';
 import { UNIT } from '../../telecaster-frame-20261229.js';
-import { TOUR } from '../../project-model-tour-telecaster-20261229.js';
-import { PRE_END, RESTING, RIG } from '../../project-model-tour-tele-rig-20261229.js';
+import { TOUR } from '../../project-model-tour-telecaster-20270119.js';
+import { PRE_END, RESTING, RIG } from '../../project-model-tour-tele-rig-20270119.js';
 import { partsAt } from '../home-models-20261224/projects/telecaster/card.mjs';
 const root = new URL('../../', import.meta.url), folder = 'assets/studio-motion/telecaster-20270118/', file = readdirSync(new URL(folder, root)).find((name) => name.startsWith('manifest.'));
 const { manifest, parts } = readPackage(fileURLToPath(new URL(folder + file, root))), at = process.argv.indexOf('--fps'), fps = at > 0 ? Number(process.argv[at + 1]) : 15, state = RIG.prepare(manifest), nodes = new Map(manifest.nodes.map((n) => [n.name, n]));

@@ -111,7 +111,7 @@ for (const key of Object.keys(TOUR_MODULES)) {
   });
 }
 test('telecaster: the section and the coats cross the body\'s face, they do not take it whole', async () => {
-  const { TOUR } = await import('../../project-model-tour-telecaster-20261229.js'), { FAR, parted } = await import('../../project-model-tour-tele-rig-20261229.js'), { SPRAY, TOP } = await import('../../telecaster-frame-20261229.js');
+  const { TOUR } = await import('../../project-model-tour-telecaster-20270119.js'), { FAR, parted } = await import('../../project-model-tour-tele-rig-20270119.js'), { SPRAY, TOP } = await import('../../telecaster-frame-20261229.js');
   const timeline = buildTimeline({ ...TOUR, clock: CLOCKS[TOUR.id] }), points = Array.from({ length: 20 * 12 }, (unused, i) => [-150 + 400 * (i % 20) / 19, -150 + 300 * Math.floor(i / 20) / 11, TOP - 0.01]);
   const stroke = ([x, y]) => { const k = Math.min(SPRAY.strokes - 1, Math.max(0, Math.round((x - SPRAY.from) / (SPRAY.to - SPRAY.from) * (SPRAY.strokes - 1)))); return k + SPRAY.cross * (0.5 + (k % 2 ? -1 : 1) * y / (2 * SPRAY.half)); }; // when the can is over a point, in strokes
   let was = null, most = { section: 0, brown: 0, primer: 0, white: 0 };

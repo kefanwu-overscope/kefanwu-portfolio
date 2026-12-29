@@ -3,7 +3,7 @@
 The guitar education kit's tour and its two assembly trials are documented in `../education-20270103/README.md`.
 The LiDAR scanner's tour (files dated 20261223) has its own notes: `scanner-tour/README.md`.
 The line follower's tour (files dated 20261227): `../line-follower-20261227/README.md`.
-The Telecaster's tour (files dated 20261229; 15 steps since 2026-12-30, "Wire holes first" is Fabrication 02): `../telecaster-20261229/README.md`.
+The Telecaster's tour (files dated 20270119, its frame and data 20261229; 15 steps since 2026-12-30, "Wire holes first" is Fabrication 02): `../telecaster-20261229/README.md`.
 Pool Sniper's tour (files dated 20261229; 14 steps since 2026-12-30, no test-fit prototypes): `../pool-20261229/README.md`.
 The FTC robot's tour, mechanism assumptions and autonomous run (20270102) are in `ftc-tour/README.md`.
 

@@ -1,4 +1,4 @@
-// The guitar's tour (project-model-tour-telecaster-20261229.js) in Chrome: words large enough, on the stage and clear of the caption; the live drawings the same in
+// The guitar's tour (project-model-tour-telecaster-20270119.js) in Chrome: words large enough, on the stage and clear of the caption; the live drawings the same in
 // any order of seeks; the same pixels again; the end is the first picture; less motion and ?story=classic; the 3D page runs it too;
 // no error on the console; how much is loaded before it starts. The numbers and the words are tools/room-tests/model-tour-telecaster.test.mjs.
 //

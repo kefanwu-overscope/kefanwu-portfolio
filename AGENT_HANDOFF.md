@@ -2,6 +2,16 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## The Telecaster's switch the common way round · 2026-12-28
+
+Commit: this release. Parent `a4456824` (same tree as `aad58076`), label `switch-20270119`.
+
+- **Owner.** The switch is as on a common Telecaster: the lever toward the neck selects the neck pickup, toward the bridge the bridge pickup. The tour had it the other way round.
+- **Tour.** Only step "Two pickup positions" changes: the lever goes to the neck before the string swings and back to the bridge when the bridge pickup is explained. Bars, arrows and the words "Warm" and "Bright" follow it. Same length, captions and order. The lean is the same both ways (it went further toward the neck before); times and lean are ours.
+- **Files.** The tour, its rig and its live pictures are `project-model-tour-{telecaster,tele-rig,tele-live}-20270119.js`, the tour's id `telecaster-20270119` (also its key in `project-model-tour-clock-20270112.js`). The three files of 20261229 stay published and are no longer asked for.
+- **Unchanged.** Package, cover, card, drawings and studio exhibit (the lever stands toward the bridge there, a real position). No text on the site named a direction; `detailParagraphs` untouched.
+- **Check.** `tools/room-tests/model-tour-telecaster.test.mjs` holds both sides and the rest position.
+
 ## Models, light and motion closer to the photographs; phone cards on white; shorter copy · 2026-12-28
 
 Commit: this release. Parent `9cafc3b1` (same tree as `6c2c4ad7`), label `real-20270118`.

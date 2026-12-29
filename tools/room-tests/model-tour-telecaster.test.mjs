@@ -1,4 +1,4 @@
-// The guitar's model tour (project-model-tour-telecaster-20261229.js, its rig and its live drawing): the timeline, its words against the page's
+// The guitar's model tour (project-model-tour-telecaster-20270119.js, its rig and its live drawing): the timeline, its words against the page's
 // own data, what the owner said about the build, the order of the making, the first and last picture. In Node without a browser; the Chrome side is
 // tools/hero-tests/model-tour-telecaster.test.cjs, part against part tools/telecaster-20261229/check.mjs.
 import assert from 'node:assert/strict';
@@ -8,8 +8,8 @@ import vm from 'node:vm';
 import { buildTimeline, channelAt, stageStrings, tourConflicts, TOUR_MODULES } from '../../project-model-tour-20261221.js';
 import { BORES, HOLD_SCREWS, POCKETS, PREDRILLED, SCALE, STRIP, STRIPS, STRIP_FROM, UNIT, fretAt, wayAt } from '../../telecaster-frame-20261229.js';
 import { GROUP } from '../../project-model-tour-tele-data-20261229.js';
-import { FAR, JOBS, PRE, RIG, WAY_ROUND, boredAt, cutterAt } from '../../project-model-tour-tele-rig-20261229.js';
-import { TOUR } from '../../project-model-tour-telecaster-20261229.js';
+import { FAR, JOBS, PRE, RIG, WAY_ROUND, boredAt, cutterAt } from '../../project-model-tour-tele-rig-20270119.js';
+import { TOUR } from '../../project-model-tour-telecaster-20270119.js';
 
 const root = new URL('../../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n'), PACKAGE = 'assets/studio-motion/telecaster-20270118/';
 const file = readdirSync(new URL(PACKAGE, root)).find((f) => f.startsWith('manifest.')), manifest = JSON.parse(read(PACKAGE + file)), state = RIG.prepare(manifest), timeline = buildTimeline(TOUR);
@@ -20,10 +20,10 @@ const roots = data.window, field = (path) => path.replace(/\[(\d+)\]/g, '.$1').s
 const strings = stageStrings(TOUR).filter(({ text }) => typeof text === 'string'), words = (s) => s.split(/\s+/).length, span = (id) => timeline.beats.find((b) => b.id === id);
 
 test('Two chapters, fifteen steps, every caption long enough to read', () => {
-  assert.equal(TOUR_MODULES.telecaster, './project-model-tour-telecaster-20261229.js');
+  assert.equal(TOUR_MODULES.telecaster, './project-model-tour-telecaster-20270119.js');
   assert.deepEqual(timeline.beats.map((b) => b.id), ['result', 'layout', 'frets', 'pickups', 'joint', 'wiring', 'strips', 'predrill', 'glue', 'router', 'template', 'sanding', 'finish', 'fitting', 'strung']);
   assert.deepEqual(timeline.chapters.map((c) => c.label), ['Design', 'Fabrication']); assert.equal(TOUR.chapters[1].from, 6); assert.ok(timeline.duration >= 90 && timeline.duration <= 116, `${timeline.duration}`);
-  const row = /telecaster: \{ id: 'telecaster-20261229', module: '20261229', steps: (\d+), chapters: (\[\[.*?\]\])/.exec(read('case-study.js')); assert.equal(+row[1], 15); assert.match(row[2], /'Design', 6.*'Fabrication', 9/);
+  const row = /telecaster: \{ id: 'telecaster-20270119', module: '20270119', steps: (\d+), chapters: (\[\[.*?\]\])/.exec(read('case-study.js')); assert.equal(+row[1], 15); assert.match(row[2], /'Design', 6.*'Fabrication', 9/);
   for (const beat of TOUR.beats) { const n = words(beat.line.text) + words(beat.title.text), [a, b] = beat.caption; assert.ok(b - a >= 0.17 * n, `${beat.id}: ${(b - a).toFixed(1)} s for ${n} words`); assert.ok(b <= beat.duration && beat.hold > a && beat.hold < b, beat.id); }
 });
 
@@ -60,6 +60,21 @@ test('The inner ways lie in the strips the drill goes through, open one after th
 
 test('Frets by the rule: the 12th halves the string, each leaves the same share', () => {
   assert.ok(Math.abs(fretAt(12) - SCALE / 2) < 1e-9); for (let n = 1; n < 22; n++) assert.ok(Math.abs(fretAt(n + 1) / fretAt(n) - 2 ** (-1 / 12)) < 1e-12);
+});
+
+test('The switch as on a common Telecaster: toward the neck while the neck pickup is explained, toward the bridge for the bridge pickup and in every other step, the same lean both ways', () => {
+  const lever = manifest.nodes.find((n) => n.name === 'lever'), beat = span('pickups'), at = (s) => (s * 0.93) + beat.start, value = (t) => channelAt(timeline, t, 'lever');
+  // (the lever's lean in degrees, plus toward the neck: as drawn, and turned about the strings' cross axis)
+  const drawn = -Math.atan2(9.5, 26) * 180 / Math.PI, lean = (t) => { const [, y, , w] = placed(poseAt(t), lever).quaternion || [0, 0, 0, 1]; return drawn + 2 * Math.atan2(y, w) * 180 / Math.PI; };
+  for (let t = 0; t <= timeline.duration; t += 1 / 30) if (t < beat.start || t > beat.start + beat.duration) assert.ok(Math.abs(lean(t) - drawn) < 1e-6, `${t}`);
+  const { draw, out } = beat.overlays.find((own) => own.kind === 'guitar'), first = at(1.2), back = at(5.0), done = at(5.4);
+  assert.ok(first <= draw[0] && first < beat.start + beat.duration * 0.15, 'over at the neck before the swing is drawn');
+  for (let t = first; t <= back; t += 0.05) assert.ok(Math.abs(lean(t) + drawn) < 0.05, `neck ${t}: ${lean(t)}`);
+  for (let t = done; t <= out[1]; t += 0.05) assert.ok(Math.abs(lean(t) - drawn) < 0.05, `bridge ${t}: ${lean(t)}`);
+  for (let t = beat.start; t < beat.start + beat.duration; t += 1 / 60) assert.ok(Math.abs(value(t + 1 / 60) - value(t)) < 0.13, `no jump at ${t}`);
+  assert.match(read('project-model-tour-tele-live-20270119.js'), /chosen = 1 - smooth\(c\.lever\)/);
+  // its foot turns about one place: it stays inside the slot of the control plate
+  for (const a of [0, 0.35, 0.7]) { const across = 7.4 * Math.tan(drawn * Math.PI / 180 + a); assert.ok(Math.abs(across) < 7); }
 });
 
 test('The first picture is the cover and the last one too, and the pose is the time\'s alone', () => {

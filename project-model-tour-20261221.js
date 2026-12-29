@@ -45,7 +45,7 @@ export const TOUR_MODULES = Object.freeze({
   lineFollower: './project-model-tour-lineFollower-20261227.js',
   pool: './project-model-tour-pool-20261229.js',
   education: './project-model-tour-education-20270103.js',
-  telecaster: './project-model-tour-telecaster-20261229.js',
+  telecaster: './project-model-tour-telecaster-20270119.js',
   ftc: './project-model-tour-ftc-20270102.js',
 });
 

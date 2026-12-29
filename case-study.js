@@ -108,7 +108,7 @@
     pool: { id: 'pool-20261229', module: '20261229', steps: 14, chapters: [['Design', 7], ['Fabrication', 7]], subject: 'pool-cue launcher', footprint: { x0: 0.1, x1: 0.9, y0: 0.1, y1: 0.9 } },
     // Two chapters: Design (six steps) and Fabrication (nine).
     education: { id: 'education-20270103', module: '20270103', steps: 11, chapters: [['Design', 8], ['Fabrication', 3]], subject: 'guitar kit', footprint: { x0: 0.152, x1: 0.848, y0: 0.182, y1: 0.818 } },
-    telecaster: { id: 'telecaster-20261229', module: '20261229', steps: 15, chapters: [['Design', 6], ['Fabrication', 9]], subject: 'electric guitar', footprint: { x0: 0.131, x1: 0.869, y0: 0.192, y1: 0.808 } },
+    telecaster: { id: 'telecaster-20270119', module: '20270119', steps: 15, chapters: [['Design', 6], ['Fabrication', 9]], subject: 'electric guitar', footprint: { x0: 0.131, x1: 0.869, y0: 0.192, y1: 0.808 } },
     ftc: { id: 'ftc-20270102', module: '20270102', steps: 11, chapters: [['Design', 8], ['Fabrication', 3]], subject: 'robot', footprint: { x0: .13, x1: .87, y0: .09, y1: .91 } },
   };
   const tourKey = has(TOUR_PROJECTS, key) && new URLSearchParams(location.search).get('story') !== 'classic' ? key : null;
