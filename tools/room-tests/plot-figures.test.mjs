@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const text = (file) => fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-const css = text('case-study.css'), script = text('case-study.js'), studio = text('experience.css');
+const css = text('case-study.css'), script = text('case-study.js'), studio = text('arcade-resume-20270122.css');
 const block = (source, start) => { const at = source.indexOf(start); assert(at >= 0 && source.indexOf(start, at + 1) < 0, start); return source.slice(at, source.indexOf('\n}', at)); };
 const beside = block(css, '@media (min-width: 1280px) {'), slide = block(css, '@media screen and (max-width: 700px) and (orientation: portrait) {');
 

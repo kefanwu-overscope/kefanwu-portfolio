@@ -1,0 +1,112 @@
+@import url("./look-a.css");
+/* What a race adds to version A (look-a.css): speed in the dial, the chain of skills, the pads for two thumbs. Written in tools/studio-play-20270119/look/src/race-hud.u.css. */
+/* ---- lower right: the dial. One ring for all five games; what stands in it is the game's own */
+
+.rh .dial .foot { position: absolute; right: 0; bottom: 0; height: 70u; display: flex; align-items: flex-end; gap: 16u; transform: skewX(var(--slant)); transform-origin: 100% 100%; white-space: nowrap; }
+.rh .dial .speed { display: flex; align-items: baseline; gap: 8u; }
+.rh .dial .speed b { font-size: 88u; line-height: .80; letter-spacing: -.05em; font-weight: 800; }
+.rh .dial .speed span { font-size: max(15px, 23u); letter-spacing: -.01em; }
+
+.rh[data-game="steering"] .dial .word, .rh[data-game="javelin"] .dial .word, .rh[data-game="jacket"] .dial .word { right: auto; left: 185u; transform: translateX(-50%) skewX(var(--slant)); }
+.rh .dial .label { position: absolute; right: 0; top: -38u; height: 38u; padding: 0 12u; display: flex; align-items: center; transform: skewX(var(--slant)); background: var(--glass-deep); font-size: max(13px, 20u); letter-spacing: -.005em; }
+
+/* ---- upper middle: the words one earns */
+.rh .chain { position: absolute; left: 50%; top: 30u; width: 0; pointer-events: none; }
+.rh .chain .in::before { content: ""; position: absolute; inset: -80u -130u -40u; z-index: -1; background: radial-gradient(ellipse closest-side at 50% 42%, rgba(9, 15, 24, .62), rgba(9, 15, 24, .34) 52%, transparent); }
+.rh .chain .in { position: absolute; left: 0; top: 0; transform: translateX(-50%) skewX(var(--slant)); display: grid; justify-items: center; }
+.rh .chain .sum { display: flex; align-items: center; gap: 14u; height: 74u; }
+.rh .chain .sum b { font-size: 82u; line-height: .9; letter-spacing: -.045em; font-weight: 800; }
+.rh .chain .sum em { font-style: normal; height: 46u; padding: 0 12u; display: flex; align-items: center; background: var(--earned); color: var(--ink); text-shadow: none; font-size: 34u; letter-spacing: -.02em; }
+.rh .chain .fuse { width: 300u; height: 6u; background: rgba(11, 17, 24, .55); margin-top: 8u; }
+.rh .chain .fuse i { display: block; height: 100%; background: var(--earned); transform-origin: 0 50%; }
+.rh .chain .words { display: grid; justify-items: center; margin-top: 12u; gap: 5u; }
+.rh .chain .words div { display: flex; align-items: center; gap: 12u; white-space: nowrap; }
+.rh .chain .words div:first-child { font-size: 34u; height: 48u; gap: 0; text-shadow: none; margin-bottom: 3u; }
+.rh .chain .words div:first-child b { height: 100%; display: flex; align-items: center; padding: 0 16u; background: var(--ink); }
+.rh .chain .words div:first-child span { height: 100%; display: flex; align-items: center; padding: 0 14u; background: var(--earned); color: var(--ink); }
+.rh .chain .words b { font-weight: 800; }
+.rh .chain .words div:nth-child(2) { font-size: 22u; height: 26u; }
+.rh .chain .words div:nth-child(3) { font-size: max(14px, 18u); height: 22u; } .rh .chain .words div:nth-child(n+2) { padding: 0 9u; background: rgba(9, 15, 24, .5); text-shadow: 0 0 .7em rgba(9, 15, 24, .95), 0 0 .4em rgba(9, 15, 24, .8), 0 0 .12em rgba(9, 15, 24, .9); }
+.rh .chain .words div:nth-child(n+4) { display: none; }
+.rh .chain .words div span { color: var(--earned); }
+.rh .chain .bank { position: absolute; left: 0; top: 6u; transform: translateX(-50%) skewX(var(--slant)); display: flex; align-items: center; gap: 18u; height: 92u; padding: 0 34u; background: var(--earned); color: var(--ink); white-space: nowrap; }
+.rh .chain .bank b { font-size: 78u; letter-spacing: -.045em; font-weight: 800; } .rh .chain .bank span { font-size: 26u; }
+
+/* ---- thumbs */
+.rh .thumbs { display: none; position: absolute; inset: 0; } /* (a box: while it slides in, its pads hang on it) */
+.rh .pad, .rh .pedal { position: absolute; transform: skewX(var(--slant)); touch-action: none; }
+.rh .pad { background: rgba(255, 255, 255, .13); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .42); overflow: hidden; }
+.rh .pad .rib { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 2px), rgba(255, 255, 255, .20) calc(12.5% - 2px) 12.5%); }
+.rh .pad .fill { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: 0 50%; background: var(--accent); opacity: .92; }
+.rh .pad .knob { position: absolute; top: 0; bottom: 0; left: 50%; width: 58px; margin-left: -29px; background: var(--white); color: var(--ink); display: grid; place-items: center; }
+.rh .pad .knob svg { width: 38px; height: 24px; }
+.rh .pad .tag, .rh .pedal .tag { position: absolute; left: 12px; bottom: 10px; font-size: 15px; letter-spacing: 0; }
+.rh .pad .tag { left: 0; right: 0; bottom: 11px; text-align: center; } /* (on the handle: beside it the handle covers the word) */
+.rh .pedal { overflow: hidden; background: var(--glass-deep); box-shadow: inset 0 0 0 3px var(--p); }
+.rh .pedal .fill { position: absolute; inset: 0; background: var(--p); transform-origin: 50% 100%; transform: scaleY(var(--v, 0)); }
+.rh .pedal .rib { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 15px, rgba(11, 17, 24, .20) 15px 20px); }
+.rh .pedal.go { --p: var(--accent); } .rh .pedal.stop { --p: var(--red); }
+.rh .pedal .tag { color: var(--t, var(--white)); }
+.rh .lever { position: absolute; display: grid; grid-template-rows: 1fr 1fr; gap: 5px; transform: skewX(var(--slant)); }
+.rh .lever button { font-size: 17px; letter-spacing: 0; text-transform: uppercase; padding: 0 14px; background: var(--glass-deep); box-shadow: inset 0 0 0 3px var(--p); }
+.rh .lever button[aria-pressed="true"] { background: var(--p); color: var(--ink); }
+.rh .lever button { --p: var(--white); } .rh .lever button + button { --p: var(--accent); }
+.rh[data-game="jacket"] .lever button { --p: var(--orange); } .rh[data-game="jacket"] .lever button + button { --p: var(--cyan); }
+
+/* the words take the small map's place while they count: they never stand on the road */
+.rh[data-layout="tall"] .chain { top: calc(69px + var(--drop)); left: auto; right: 98px; } .rh[data-layout="tall"][data-chain] .map { opacity: 0; }
+.rh[data-layout="tall"] .chain .in::before { inset: -20px -30px -14px; }
+.rh[data-layout="tall"] .chain .sum { height: 42px; gap: 9px; } .rh[data-layout="tall"] .chain .sum b { font-size: 50px; } .rh[data-layout="tall"] .chain .sum em { height: 30px; font-size: 22px; padding: 0 8px; }
+.rh[data-layout="tall"] .chain .fuse { width: 180px; height: 5px; margin-top: 5px; } .rh[data-layout="tall"] .chain .words { margin-top: 7px; gap: 3px; } .rh[data-layout="tall"] .chain .words div:first-child { font-size: 16px; height: 28px; } .rh[data-layout="tall"] .chain .words div:first-child :is(b, span) { padding: 0 8px; } .rh[data-layout="tall"] .chain .words div:nth-child(2) { font-size: 14px; height: 18px; gap: 7px; } .rh[data-layout="tall"] .chain .words div:nth-child(n+3) { display: none; }
+.rh[data-layout="tall"] .chain .bank { height: 44px; padding: 0 12px; gap: 7px; } .rh[data-layout="tall"] .chain .bank b { font-size: 32px; } .rh[data-layout="tall"] .chain .bank span { font-size: 14px; } .rh[data-layout="tall"] .chain .bank .bars3 { display: none; }
+.rh[data-layout="tall"][data-game="drive"] .dial { right: 0; left: 0; bottom: 206px; width: auto; height: 74px; }
+.rh[data-layout="tall"] .dial::before, .rh[data-layout="tall"][data-game="drive"] .dial svg.ring { display: none; }
+
+.rh[data-layout="tall"][data-game="drive"] .dial .foot { right: 22px; bottom: 10px; height: auto; } .rh[data-layout="tall"][data-game="drive"] .dial .speed { gap: 6px; } .rh[data-layout="tall"][data-game="drive"] .dial .speed b { font-size: 60px; } .rh[data-layout="tall"][data-game="drive"] .dial .speed span { font-size: 15px; }
+
+/* the games with a real part in the ring keep the whole dial, smaller, on the apron */
+.rh[data-layout="tall"]:not([data-game="drive"]) .dial { --u: calc(var(--base) * .71); left: 0; right: auto; bottom: 18px; }
+.rh[data-layout="tall"] .thumbs, .rh[data-layout="low"] .thumbs { display: block; }
+.rh[data-layout="tall"] .pad { left: 30px; bottom: 22px; width: min(166px, calc(100% - 224px)); height: 172px; }
+.rh[data-layout="tall"] .pedal { bottom: 22px; height: 172px; }
+.rh[data-layout="tall"] .pedal.stop { right: 111px; width: 72px; } .rh[data-layout="tall"] .pedal.go { right: 24px; width: 80px; }
+.rh[data-layout="tall"] .pedal.lone { right: 26px; width: 92px; height: 226px; }
+
+/* three tiles stay inside the screen; a mode without the dial has no apron either */
+.rh[data-layout="tall"] .start[data-three] .tile { margin: 0 10px 0 -10px; }
+.rh.bare :is(.apron, .thumbs) { display: none !important; }
+
+/* one hand steers the whole width below; the dial and the second control stand above it */
+.rh[data-layout="tall"]:is([data-game="steering"], [data-game="javelin"], [data-game="jacket"]) .apron { --apron: 330px; }
+.rh[data-layout="tall"]:is([data-game="steering"], [data-game="javelin"], [data-game="jacket"]) .dial { --u: calc(var(--base) * .54); left: 6px; bottom: 124px; }
+.rh[data-layout="tall"][data-game="steering"] .dial { left: 84px; }
+.rh[data-layout="tall"]:is([data-game="steering"], [data-game="javelin"], [data-game="jacket"]) .dial .word { height: 24px; top: -26px; padding: 0 9px; font-size: 14px; }
+.rh[data-layout="tall"]:is([data-game="steering"], [data-game="javelin"], [data-game="jacket"]) .pad { left: 34px; right: 34px; width: auto; height: 92px; }
+.rh[data-layout="tall"] .lever { right: 34px; bottom: 130px; width: 134px; height: 144px; }
+
+/* ================= a phone on its side */
+.rh[data-layout="low"] .chain { top: 14px; } .rh[data-layout="low"] .chain .sum { height: 44px; gap: 8px; } .rh[data-layout="low"] .chain .sum b { font-size: 46px; } .rh[data-layout="low"] .chain .sum em { height: 28px; font-size: 20px; padding: 0 8px; } .rh[data-layout="low"] .chain .fuse { width: 170px; height: 4px; margin-top: 3px; } .rh[data-layout="low"] .chain .words { margin-top: 5px; gap: 2px; } .rh[data-layout="low"] .chain .words div:first-child { font-size: 21px; height: 24px; } .rh[data-layout="low"] .chain .words div:nth-child(n+2) { display: none; }
+.rh[data-layout="low"] .chain .bank { height: 54px; padding: 0 18px; gap: 10px; } .rh[data-layout="low"] .chain .bank b { font-size: 42px; } .rh[data-layout="low"] .chain .bank span { font-size: 16px; }
+.rh[data-layout="low"][data-game="drive"] .dial { right: 30px; bottom: 160px; width: 196px; height: 72px; padding: 0; } .rh[data-layout="low"][data-game="drive"] .dial svg.ring { display: none; }
+.rh[data-layout="low"][data-game="drive"] .dial::before { inset: 0 -10px 0 -10px; background: var(--glass-deep); transform: skewX(var(--slant)); backdrop-filter: blur(10px); }
+.rh[data-layout="wide"] .dial .foot::before { content: ""; position: absolute; z-index: -1; inset: -40u -60u -46u -70u; background: radial-gradient(closest-side, rgba(9, 15, 24, .56), rgba(9, 15, 24, .40) 55%, transparent); }
+.rh[data-layout="low"]:not([data-game="drive"]) .dial .foot::before { content: ""; position: absolute; z-index: -1; inset: -16px -30px -16px -34px; background: radial-gradient(closest-side, rgba(9, 15, 24, .62), rgba(9, 15, 24, .46) 60%, transparent); }
+.rh[data-layout="low"][data-game="drive"] .dial .foot { right: 2px; bottom: 24px; height: auto; } .rh[data-layout="low"] .dial .speed { gap: 5px; } .rh[data-layout="low"][data-game="drive"] .dial .speed b { font-size: 46px; } .rh[data-layout="low"] .dial .speed span { font-size: 14px; }
+
+.rh[data-layout="low"] .pad { left: 26px; bottom: 16px; width: 188px; height: 104px; background: rgba(11, 17, 24, .40); } .rh[data-layout="low"] .pedal { bottom: 16px; height: 134px; } .rh[data-layout="low"] .pedal.stop { right: 118px; width: 78px; } .rh[data-layout="low"] .pedal.go { right: 28px; width: 84px; }
+.rh[data-layout="low"]:not([data-game="drive"]) .dial { --u: calc(var(--base) * .47); right: 28px; bottom: 148px; }
+.rh[data-layout="low"][data-game="steering"] .dial { --u: calc(var(--base) * .62); bottom: 14px; }
+.rh[data-layout="low"][data-game="brakeSim"] .dial { --u: calc(var(--base) * .62); left: 6px; right: auto; bottom: 14px; }
+.rh[data-layout="low"]:not([data-game="drive"]) .dial .word { height: 26px; top: -28px; padding: 0 9px; font-size: 15px; } .rh[data-layout="low"]:is([data-game="javelin"], [data-game="jacket"]) .dial .word { left: auto; right: calc(100% - 26px); top: 40px; transform: skewX(var(--slant)); } .rh[data-layout="low"] .dial .label { height: 26px; top: -28px; padding: 0 9px; }
+.rh[data-layout="low"][data-game="brakeSim"] .dial .word { right: 100px; }
+.rh[data-layout="low"][data-game="brakeSim"] .dial::before { display: none; } .rh.tight[data-layout="low"][data-game="brakeSim"] .dial { left: 32px; }
+.rh[data-layout="low"] .pedal.lone { right: 32px; width: 118px; height: 150px; }
+.rh[data-layout="low"] .lever { right: 30px; bottom: 16px; width: 150px; height: 124px; }
+.rh.tight[data-layout="low"] .pad { width: 148px; } .rh.tight[data-layout="low"] .pedal.stop { right: 104px; width: 68px; } .rh.tight[data-layout="low"] .pedal.go { right: 26px; width: 72px; } /* (a narrow window: more road between the thumbs) */
+.rh.tight[data-layout="tall"] .lever { width: 116px; right: 28px; } .rh.tight[data-layout="tall"] .lever button { font-size: 15px; padding: 0 10px; } .rh.tight[data-layout="low"] .chain { left: 37%; } @media (max-width: 600px) { .rh.tight[data-layout="low"] .chain { left: 66%; top: 62px; } }
+.rh.tight[data-layout="tall"] :is(.pad, .pedal) { height: 126px; } .rh.tight[data-layout="tall"] .pedal.lone { height: 180px; } .rh.tight[data-layout="tall"][data-game="drive"] .dial { bottom: 160px; } .rh.tight[data-layout="tall"] .dial .word { height: 24px; padding: 0 9px; font-size: 14px; } .rh.tight[data-layout="tall"][data-game="brakeSim"] .dial .word { margin-right: 9px; }
+.rh.tight[data-layout="tall"]:is([data-game="steering"], [data-game="javelin"], [data-game="jacket"]) .apron { --apron: 288px; } .rh.tight[data-layout="tall"]:is([data-game="steering"], [data-game="javelin"], [data-game="jacket"]) .pad { height: 72px; } .rh.tight[data-layout="tall"]:is([data-game="steering"], [data-game="javelin"], [data-game="jacket"]) .knob svg { transform: translateY(-11px); } .rh.tight[data-layout="tall"]:is([data-game="steering"], [data-game="javelin"], [data-game="jacket"]) .dial { --u: calc(var(--base) * .5); bottom: 96px; } .rh.tight[data-layout="tall"] .lever { bottom: 104px; height: 126px; }
+.rh.tight[data-layout="tall"][data-game="brakeSim"] .dial .foot { transform: translateX(-20px); }
+.rh.tight[data-layout="tall"] .chain .words div:nth-child(n+2) { display: none; }
+/* the same low window: HOT LAP's hint stands beside the time, the words of the gauge have its place */
+@media (max-height: 350px) { .rh[data-layout="low"][data-game="brakeSim"] .race .tell { left: 252px; top: 71px; max-width: 290px; } }

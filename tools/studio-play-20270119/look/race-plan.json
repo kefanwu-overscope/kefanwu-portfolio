@@ -1,0 +1,14 @@
+[
+{"name":"race-start","size":[1440,900,2],"shot":{"view":"front","t":0.2},"eye":{"out":4.4,"side":2.5,"up":0.72,"at":[0,0.15,0.5],"fov":37,"shift":[-0.13,0.03]}},
+{"name":"race-start-mid","size":[1440,900,2],"shot":{"view":"front","t":0.2},"eye":{"out":4.9,"side":2.6,"up":0.72,"at":[0,0.05,0.5],"fov":32,"shift":[0.02,0.04]}},
+{"name":"race-grid","size":[1440,900,2],"shot":{"view":"chase","t":0.05},"eye":{"out":-5.6,"side":0.2,"up":2.05,"at":[7,0,0.2],"fov":46,"shift":[-0.03,0.05]}},
+{"name":"race-play","size":[1440,900,2],"shot":{"view":"chase","t":5.1,"hit":0.1},"eye":{"out":-5.6,"side":0.2,"up":2.05,"at":[7,0,0.2],"fov":46,"shift":[-0.03,0.05]}},
+{"name":"race-end","size":[1440,900,2],"shot":{"view":"rear","t":13},"eye":{"out":-4.6,"side":-2.4,"up":1.05,"at":[0.4,-0.2,0.45],"fov":38,"shift":[-0.13,0.0]}},
+{"name":"race-end-mid","size":[1440,900,2],"shot":{"view":"rear","t":13},"eye":{"out":-5.2,"side":-2.6,"up":1.05,"at":[0.4,-0.1,0.45],"fov":34,"shift":[0.0,0.02]}},
+{"name":"race-start-phone","size":[390,844,2],"shot":{"view":"front","t":0.2},"eye":{"out":7.6,"side":3.8,"up":1.0,"at":[0,0.05,0.5],"fov":38,"shift":[0.04,0.0]}},
+{"name":"race-grid-phone","size":[390,844,2],"shot":{"view":"chase","t":0.05},"eye":{"out":-6.4,"side":0.1,"up":2.6,"at":[5.5,-0.25,0.1],"fov":54}},
+{"name":"race-play-phone","size":[390,844,2],"shot":{"view":"chase","t":5.1,"hit":0.1},"eye":{"out":-6.4,"side":0.1,"up":2.6,"at":[5.5,-0.25,0.1],"fov":54}},
+{"name":"race-end-phone","size":[390,844,2],"shot":{"view":"rear","t":13},"eye":{"out":-7.4,"side":3.4,"up":1.6,"at":[0,0,0.4],"fov":38}},
+{"name":"race-auto","size":[1440,900,2],"shot":{"view":"chase","t":3.7},"eye":{"out":-5.6,"side":0.2,"up":2.05,"at":[7,0,0.2],"fov":46,"shift":[-0.03,0.05]}},
+{"name":"race-auto-phone","size":[390,844,2],"shot":{"view":"chase","t":3.7},"eye":{"out":-6.4,"side":0.1,"up":2.6,"at":[5.5,-0.25,0.1],"fov":54}}
+]

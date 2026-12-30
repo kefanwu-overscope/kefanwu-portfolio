@@ -4,7 +4,8 @@
   'use strict';
 
   const initialURL = new URL(location.href);
-  if (window.parent === window || initialURL.searchParams.get('studioFrame') !== '1') return;
+  if (window.parent === window) { ownPage(); return; }
+  if (initialURL.searchParams.get('studioFrame') !== '1') return;
 
   const protocol = 'kw-studio-project-v1';
   const origin = location.origin;
@@ -16,6 +17,22 @@
   let scrollTimer = null;
   // A restored position awaiting the motion story's final layout (see below).
   let settleRestore = null;
+
+  // Opened in the hall and then reloaded, the project is a page of its own, but the browser still counts the steps before
+  // it as this page's: Back would change the address and nothing else. So the page the address names is fetched, and the
+  // way to the hall leads to where the visitor stood.
+  function ownPage() {
+    if (history.state?.studioNavigation?.kind !== 'project') return;
+    const shown = initialURL.pathname + initialURL.search, room = new URL('experience.html', initialURL).pathname, hall = `${room}?return=project`;
+    window.addEventListener('popstate', () => {
+      if (location.pathname === room) location.replace(hall); else if (location.pathname + location.search !== shown) location.reload();
+    });
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const link = event.target?.closest?.('a[href]'); if (!link || new URL(link.href, initialURL).pathname !== room) return;
+      event.preventDefault(); location.assign(hall);
+    });
+  }
 
   function canonicalURL(value) {
     const url = new URL(value, location.href);

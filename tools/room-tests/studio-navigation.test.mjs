@@ -248,7 +248,7 @@ test('A failed frame keeps a keyboard-accessible return button and can recover o
   const timer = [...h.timers.values()][0];
   assert.equal(timer.delay, 15000); timer.callback();
   assert(h.panel().classList.contains('has-error'));
-  assert.match(h.panel().querySelector('[role="status"]').textContent, /return to the studio/);
+  assert.match(h.panel().querySelector('[role="status"]').textContent, /go back to the arcade/);
   assert.equal(h.document.activeElement.tagName, 'button');
   h.receive('ready');
   assert.equal(h.panel().classList.contains('has-error'), false);

@@ -1,0 +1,8 @@
+"""blender -b --factory-startup -t 10 -P screens_gc.py -- <art folder> [height] [samples]   the pictures on the two big screens, taken inside the machines themselves: the race behind the project's car, the duct from behind the vine's tip"""
+import bpy, sys, os, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kit, hall_gc as mod, hall_layout as LY; from mathutils import Vector, Matrix
+a = sys.argv[sys.argv.index('--') + 1:]; out = a[0]; h = int(a[1]) if len(a) > 1 else 360; spp = int(a[2]) if len(a) > 2 else 48
+bpy.ops.wm.read_factory_settings(use_empty=True); mod.build('screens', ['lineFollower', 'vineRobot']); sc = bpy.context.scene; r = sc.render; sc.cycles.samples = spp; pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'OPTIX'; pr.get_devices(); [setattr(d, 'use', d.type == 'OPTIX') for d in pr.devices]; sc.cycles.device = 'GPU'; r.threads_mode = 'FIXED'; r.threads = 10; r.image_settings.file_format = 'PNG'
+def shoot(eye, to, fov, w, name): kit.camera(eye, to, fov, w / h); sc.camera.data.clip_start = .004; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100; r.filepath = os.path.join(out, name); bpy.ops.render.render(write_still=True)
+p, t = mod.T['lead']; shoot(p - t * .34 + Vector((0, 0, .19)), p + t * .30 + Vector((0, 0, .02)), 46, round(h * 1.92 / .86), 'screen-hold.png')
+i = next(i for i in LY.ITEMS if i['key'] == 'vineRobot'); M = Matrix.Translation((*i['at'], 0)) @ Matrix.Rotation(math.radians(i['turn']), 4, 'Z'); shoot(M @ Vector((-.03, .225, 1.235)), M @ Vector((1.42, .05, 1.10)), 36, round(h * 2.30 / .66), 'screen-duct.png')

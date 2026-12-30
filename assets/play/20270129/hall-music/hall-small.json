@@ -1,0 +1,27 @@
+{
+ "set": "hall-small",
+ "rate": 48000,
+ "start": 25250,
+ "length": 7458240,
+ "bpm": 105.032823,
+ "beats": 4,
+ "layers": {
+  "base": {
+   "file": "hall-small-base.mp3",
+   "bytes": 625632,
+   "frame": 96,
+   "channels": 1
+  },
+  "open": {
+   "file": "hall-small-open.mp3",
+   "bytes": 469224,
+   "frame": 72,
+   "channels": 1,
+   "heat": [
+    0,
+    1
+   ]
+  }
+ },
+ "endings": {}
+}

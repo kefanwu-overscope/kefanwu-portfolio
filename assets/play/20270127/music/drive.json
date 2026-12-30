@@ -1,0 +1,88 @@
+{
+ "key": "drive",
+ "name": "FULL THROTTLE",
+ "keyOf": "E minor",
+ "bpm": 160,
+ "beat": 0.375,
+ "beatsInBar": 4,
+ "bars": 64,
+ "first": 0.02,
+ "loop": {
+  "from": 2.995,
+  "to": 98.995
+ },
+ "sections": [
+  {
+   "name": "riff",
+   "at": 0.02,
+   "bars": 4
+  },
+  {
+   "name": "verse",
+   "at": 6.02,
+   "bars": 8
+  },
+  {
+   "name": "chorus",
+   "at": 18.02,
+   "bars": 8
+  },
+  {
+   "name": "calm",
+   "at": 30.02,
+   "bars": 4
+  },
+  {
+   "name": "build",
+   "at": 36.02,
+   "bars": 4
+  },
+  {
+   "name": "lift",
+   "at": 42.02,
+   "bars": 12
+  },
+  {
+   "name": "half",
+   "at": 60.02,
+   "bars": 8
+  },
+  {
+   "name": "duel",
+   "at": 72.02,
+   "bars": 12
+  },
+  {
+   "name": "home",
+   "at": 90.02,
+   "bars": 4
+  }
+ ],
+ "layers": {
+  "base": "drive-base.m4a",
+  "drive": "drive-drive.m4a"
+ },
+ "ends": {
+  "won": {
+   "file": "drive-won.m4a",
+   "first": 0.02,
+   "seconds": 4.4
+  },
+  "lost": {
+   "file": "drive-lost.m4a",
+   "first": 0.02,
+   "seconds": 3.9
+  }
+ },
+ "loudness": {
+  "base": -19,
+  "full": -16
+ },
+ "bytes": {
+  "base": 1212740,
+  "drive": 1212688,
+  "won": 54616,
+  "lost": 48376
+ },
+ "rule": "Start both layers at the same moment, looping from loop.from to loop.to. The drive layer opens over one beat, closes over two. An ending starts on the next beat while the round fades within a tenth of a second."
+}

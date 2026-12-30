@@ -1,0 +1,15 @@
+// Takes pictures of the snooker place's bench. node tools/studio-play-20270119/snooker-shoot.cjs <out folder> <plan.json>
+// plan: [{ "name": "wide", "size": "1920x1080", "query": "low=1", "shot": { "view": "wide", "t": 3 } }, ...]     size: width x height x pixels for each point; an entry with "call" prints that bench function's answer
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const [out, planFile] = process.argv.slice(2), root = path.resolve(__dirname, '../..'), plan = JSON.parse(fs.readFileSync(planFile, 'utf8')), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.wasm': 'application/wasm' };
+fs.mkdirSync(out, { recursive: true });
+const server = http.createServer((req, res) => { const file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)); if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': TYPE[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); fs.createReadStream(file).pipe(res); });
+server.listen(0, '127.0.0.1', async () => {
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--use-angle=d3d11'] }), errors = []; let page = null, now = '';
+  try { for (const p of plan) { const [width, height, scale = 1] = (p.size || '1920x1080').split('x').map(Number), key = `${width}x${height}x${scale}?${p.query || ''}`;
+    if (key !== now) { if (page) await page.context().close(); page = await (await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale })).newPage(); page.setDefaultTimeout(60000); page.on('pageerror', (e) => errors.push(String(e.stack || e).slice(0, 900))); page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|Program Info Log(?!.*error)/i.test(m.text())) errors.push(m.text().slice(0, 1500)); });
+      await page.goto(`http://127.0.0.1:${server.address().port}/tools/studio-play-20270119/snooker-bench.html?still=1&${p.query || ''}`); await page.waitForFunction(() => window.__bench?.ready || window.__failed); now = key; }
+    if (p.call) { console.log(p.name, JSON.stringify(await page.evaluate(([n, a]) => window.__bench[n](a), [p.call, p.with]))); continue; } const info = await page.evaluate((s) => window.__bench.shot(s), p.shot); await page.screenshot({ path: path.join(out, `${p.name}.${p.type || 'png'}`), ...(p.type === 'jpg' ? { type: 'jpeg', quality: 93 } : {}) }); console.log(p.name, JSON.stringify(info)); if (errors.length > 3) break; }
+  } catch (e) { errors.push(String(e.message || e).slice(0, 700)); }
+  await browser.close(); server.close(); if (errors.length) { console.log([...new Set(errors)].join('\n')); process.exitCode = 1; }
+});

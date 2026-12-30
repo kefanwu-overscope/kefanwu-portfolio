@@ -1,0 +1,14 @@
+// node planes-check.mjs [zone,...] [--near] [--phone] [--gap .0006]: are there two faces of different colour in one plane in the packed files (apart.mjs)?
+// Prints for every machine the square centimetres and where they are (x across, y into the hall, z up). The floor is left out: the page draws its inlays in their order.
+import fs from 'node:fs'; import path from 'node:path'; import { OUT } from './lib.mjs'; import { read } from './phone.mjs'; import { overlaps, faces } from './apart.mjs';
+const FULL = { 5120: 127, 5121: 255, 5123: 65535 };
+export function planes(file, { gap = .0006, palette = [], skip = /:(floor|glass|beam|film)$/ } = {}) {
+  const T = [], names = []; for (const { node, name, index, attributes: A } of read(file).meshes) { if (skip.test(name) || name.startsWith('room-floor')) continue; const mesh = names.push(name) - 1, [s] = node.scale, t = node.translation, p = A.POSITION, val = (a, i, k) => a.array[i * a.width + k] / (a.accessor.normalized ? FULL[a.accessor.componentType] : 1);
+    for (let i = 0; i < index.length; i += 3) { const c = A.COLOR_0 ? [0, 1, 2].map((k) => val(A.COLOR_0, index[i], k)) : A._MAT ? (palette[A._MAT.array[index[i] * A._MAT.width]]?.color || [0, 0, 0]).map((x) => Math.sqrt(Math.max(0, x) / 4)) : [2 + mesh, 0, 0]; faces([0, 1, 2].flatMap((q) => [0, 1, 2].map((k) => val(p, index[i + q], k) * s + t[k])), T.length, T, { mesh, c }); } }
+  const found = new Map(); overlaps(T, gap, (t, o, d, m2, p) => { const k = [names[t.mesh], names[o.mesh]].sort().join(' | ') + ' ' + [t.c, o.c].map((c) => c.map((x) => (4 * x * x).toFixed(2)).join('/')).sort().join(' on '), f = found.get(k) || found.set(k, { cm2: 0, at: [p[0], -p[2], p[1]].map((x) => x.toFixed(2)).join() }).get(k); f.cm2 += 1e4 * m2; }, (t, o) => t.id < o.id && Math.hypot(...o.c.map((x, k) => x - t.c[k])) > .06);
+  return [...found].map(([what, f]) => ({ what, ...f })).sort((a, b) => b.cm2 - a.cm2);
+}
+if (process.argv[1]?.endsWith('planes-check.mjs')) {
+  const args = process.argv.slice(2), manifest = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')), want = args[0] && !args[0].startsWith('--') && args[0] !== 'all' ? args[0].split(',') : null, near = args.includes('--near'), gap = args.includes('--gap') ? +args[args.indexOf('--gap') + 1] : .0006;
+  for (const z of manifest.zones) if (!want || want.includes(z.id)) for (const e of [near ? z : z.far, ...(z.loose || []).filter((l) => (l.side === 'near') === near)]) if (e) { const by = {}; for (const f of planes(path.join(OUT, args.includes('--phone') && e.phone ? e.phone.file : e.file), { gap, palette: manifest.palette })) (by[f.what.split(' ')[0].split(':')[0]] ||= []).push(f); for (const [k, l] of Object.entries(by)) { const sum = l.reduce((s, f) => s + f.cm2, 0); if (sum > 4) console.log(z.id, k, sum.toFixed(0) + ' cm2;', l.slice(0, 4).map((f) => `${f.cm2.toFixed(0)} at ${f.at}: ${f.what}`).join('; ')); } }
+}

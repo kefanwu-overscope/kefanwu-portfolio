@@ -1,0 +1,12 @@
+"""blender -b hall-v6.blend -t 8 -P lightmap.py -- <out folder> <collection,...> [size] [samples]
+A trial of the way from the scene to baked light: the meshes of a collection get a second UV set "light" (smart projection, islands apart by a margin), and the light that falls on them (direct and bounced, without the paint) is baked into one picture. The project's own models are left out: they are lit live."""
+import bpy, sys, os, time, math
+a = sys.argv[sys.argv.index('--') + 1:]; out, names = a[0], a[1].split(','); size = int(a[2]) if len(a) > 2 else 512; spp = int(a[3]) if len(a) > 3 else 64; sc = bpy.context.scene; r = sc.render; r.engine = 'CYCLES'
+pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'OPTIX'; pr.get_devices(); [setattr(d, 'use', d.type == 'OPTIX') for d in pr.devices]; sc.cycles.device = 'GPU'; sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.use_nodes = False
+for name in names:
+    t0 = time.time(); obs = [o for o in bpy.data.collections[name].objects if o.type == 'MESH' and not o.name.startswith('ex_')]; tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in obs); im = bpy.data.images.new('light-' + name, size, size, float_buffer=True); bpy.ops.object.select_all(action='DESELECT')
+    for o in obs:
+        o.data = o.data.copy(); uv = o.data.uv_layers.new(name='light'); o.data.uv_layers.active = uv; o.select_set(True)
+        for i, s in enumerate(o.material_slots): m = s.material.copy(); s.material = m; m.use_nodes = True; n = m.node_tree.nodes.new('ShaderNodeTexImage'); n.image = im; m.node_tree.nodes.active = n
+    bpy.context.view_layer.objects.active = obs[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.004, area_weight=0., scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT'); t1 = time.time()
+    bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, margin=4, use_clear=True); im.filepath_raw = os.path.join(out, 'light-%s.exr' % name); im.file_format = 'OPEN_EXR'; im.save(); v = list(im.pixels); used = sum(1 for i in range(0, len(v), 4) if v[i] + v[i + 1] + v[i + 2] > 0) / (size * size); print('LIGHT', name, 'objects', len(obs), 'triangles', tris, 'uv %.0f s bake %.0f s' % (t1 - t0, time.time() - t1), 'filled %.0f %%' % (100 * used), 'brightest %.2f' % max(v[i] for i in range(0, len(v), 4)), flush=True)

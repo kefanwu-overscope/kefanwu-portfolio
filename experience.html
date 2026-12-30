@@ -3,295 +3,120 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Explore Kefan Wu’s engineering projects in an interactive 3D studio. Browse exhibits, inspect models, and read the case studies."
-    />
+    <title>Project Arcade | Kefan Wu</title>
+    <meta name="description" content="Walk through a game hall built from Kefan Wu’s engineering projects. Each machine is a playable game, and each opens the project behind it." />
     <link rel="canonical" href="https://www.kefanwu.com/experience.html" />
-    <meta property="og:title" content="Kefan Wu — Interactive 3D Studio" />
-    <meta
-      property="og:description"
-      content="An interactive 3D engineering studio: click the resume on the desk, click project models for case studies."
-    />
+    <meta property="og:title" content="Project Arcade | Kefan Wu" />
+    <meta property="og:description" content="Walk through a game hall built from Kefan Wu’s engineering projects. Each machine is a playable game, and each opens the project behind it." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.kefanwu.com/experience.html" />
     <meta property="og:site_name" content="Kefan Wu" />
-    <!-- Captured from the live renderer (both cabinets and the desk, night lighting, HUD hidden). -->
-    <meta property="og:image" content="https://www.kefanwu.com/assets/og/studio-20261022.jpg" />
+    <meta property="og:image" content="https://www.kefanwu.com/assets/play/20270202/home/arcade-og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kefan Wu’s interactive 3D studio: two lit display cabinets holding his engineering projects behind a desk with his résumé." />
+    <meta property="og:image:alt" content="Project Arcade: a bright hall with game machines built round engineering project models." />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Kefan Wu | Interactive 3D Studio</title>
     <link rel="icon" href="icon-kw-20261230.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="icon-kw-20261230.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon-20261230.png" />
-    <!-- 2026-10-27 ("Drawn, then built", #5): a startup screen that draws the
-         room. 2026-10-28 (F29 gate): it was opt-in for a day, because its
-         canvas frames during the shader compile caused more main-thread stalls
-         than the classic card. 2026-11-03 (F32/RS1): the drawing is finished at
-         the assets boundary and then holds (no canvas frame, and the room's
-         render loop parked, until the room is prepared), the gate passes
-         again, and the drawing is the default.
-         ?loader=classic, ?draw=off or no WebGL 2 keep the classic card; the
-         choice is made before the first paint. F33: the drawing may start only
-         before the room passes its assets boundary (experience.js) and within
-         20 s of this script running (counted from here, so a previous page's
-         teardown on a reload does not count; 4 s until refresh-20261107, which
-         a Fast 3G link missed: its first geometry arrives at about 11-12 s);
-         otherwise the classic card (data-draw="off"). -->
+    <!-- Who has not said yet whether the arcade is to be heard is asked at the entrance (arcade-20270122.js, "sound"). A game, a project or a way back opened by its address asks nothing: it is muted. -->
     <script>
-      (function () {
-        try {
-          var q = new URLSearchParams(location.search);
-          if (q.get("loader") === "classic" || q.get("draw") === "off" || !window.WebGL2RenderingContext) return;
-          document.documentElement.setAttribute("data-loader", "drawing");
-          setTimeout(function () {
-            var el = document.getElementById("exp-loader");
-            if (el && el.getAttribute("data-draw") !== "live" && !document.documentElement.classList.contains("exp-ready")) el.setAttribute("data-draw", "off");
-          }, 20000);
-        } catch (e) {}
-      })();
+      (function (html) {
+        var asked = new URLSearchParams(location.search), kept = null; try { kept = localStorage.getItem('kw_snd'); } catch (error) {}
+        if (kept !== null || location.hash || asked.has('play') || asked.has('project') || asked.has('return')) return; html.dataset.enter = '';
+        document.addEventListener('keydown', function () { html.dataset.keyed = ''; }, true);
+        document.addEventListener('click', function (event) {
+          var one = event.target.closest('[data-enter-as]'); if (!one) return; html.dataset.enter = one.dataset.enterAs;
+          if (one.dataset.enterAs === 'sound' && !window.arcadeClock) try { window.arcadeClock = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); window.arcadeClock.resume(); } catch (error) {}
+          document.dispatchEvent(new Event('arcade-enter'));
+        });
+      })(document.documentElement);
     </script>
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Inter-400.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/InterTight-700.woff2" crossorigin />
-    <link rel="stylesheet" href="fonts.css?v=studio-polish-20260907" />
-    <link rel="stylesheet" href="experience.css?v=real-20270118" />
+    <link rel="stylesheet" href="arcade-20270122.css" />
+    <link rel="stylesheet" href="play/20270119/walk/walk.css" />
     <link rel="stylesheet" href="studio-navigation.css?v=dtb-20261027" />
-    <noscript><style>.exp-loader, .exp-stage { display: none; }</style></noscript>
-
-    <!-- Pinned, byte-identical Three.js runtime served with the website. -->
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "./vendor/three/0.185.0/build/three.module.js",
-          "three/addons/": "./vendor/three/0.185.0/examples/jsm/"
-        }
-      }
-    </script>
-    <link rel="modulepreload" href="vendor/three/0.185.0/build/three.core.js" />
+    <noscript><style>.arcade-loader, .arcade-stage, .arcade-bar { display: none; } .arcade-plain { display: block; }</style></noscript>
+    <!-- three.js 0.185.0, served with the site, byte for byte. -->
+    <script type="importmap">{ "imports": { "three": "./vendor/three/0.185.0/build/three.module.js", "three/addons/": "./vendor/three/0.185.0/examples/jsm/" } }</script>
+    <!-- What the first picture needs, all at once and not one import after the other (tools/play-tests/arcade-page.test.mjs holds this list to the imports). -->
     <link rel="modulepreload" href="vendor/three/0.185.0/build/three.module.js" />
-    <!-- The room's whole static module graph (experience.js and every module it
-         imports), so it loads in parallel instead of one import level at a time. Each href
-         must equal its import specifier, ?v label included, or the module is
-         fetched twice; tools/room-tests/experience-modulepreload-20261022.test.mjs
-         checks the list against the imports. -->
-    <link rel="modulepreload" href="experience.js?v=guard-20270120" />
-    <link rel="modulepreload" href="studio-navigation.js?v=dtb-20261027" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/controls/OrbitControls.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/loaders/HDRLoader.js" />
-    <link rel="modulepreload" href="experience-lod.js?v=game-performance-20261009" />
-    <link rel="modulepreload" href="experience-timing.js?v=game-performance-20261009" />
-    <link rel="modulepreload" href="experience-ambient.js?v=workbench-live-20260930" />
-    <link rel="modulepreload" href="experience-light-grade.js?v=workbench-live-20260930" />
-    <link rel="modulepreload" href="experience-batching.js?v=room-performance-20260919" />
-    <link rel="modulepreload" href="experience-warmup.js?v=dtb-20261027" />
-    <link rel="modulepreload" href="experience-baked-material.js?v=realism-20260925" />
-    <link rel="modulepreload" href="experience-baked-assets.js?v=room-detail-20260926" />
-    <link rel="modulepreload" href="experience-loader.js?v=dtb-20261027" />
-    <link rel="modulepreload" href="experience-hdr.js?v=exp-adaptive-20260907" />
-    <link rel="modulepreload" href="experience-quality.js?v=game-performance-20261022" />
-    <link rel="modulepreload" href="experience-advanced.js?v=game-performance-20261009" />
-    <link rel="modulepreload" href="experience-shadow-budget.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="experience-workbench-details.js?v=room-detail-20260926" />
-    <link rel="modulepreload" href="experience-exhibits.js?v=guard-20270120" />
-    <link rel="modulepreload" href="experience-realism.js?v=studio-realism-20260907" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/geometries/RoundedBoxGeometry.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/postprocessing/EffectComposer.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/postprocessing/RenderPass.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/postprocessing/UnrealBloomPass.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/lights/RectAreaLightUniformsLib.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/postprocessing/GTAOPass.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/postprocessing/BokehPass.js" />
-    <link rel="modulepreload" href="experience-data.js?v=resume-20270114" />
-    <link rel="modulepreload" href="experience-resume.js?v=resume-20270114" />
+    <link rel="modulepreload" href="vendor/three/0.185.0/build/three.core.js" />
     <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/loaders/GLTFLoader.js" />
     <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/utils/BufferGeometryUtils.js" />
-    <link rel="modulepreload" href="experience-gpu-device.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="experience-temporal.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="experience-raytrace.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="experience-raytrace-capture.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="experience-ray-material.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="experience-clusters.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="experience-frame-budget.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="studio-photo-materials.js?v=steel-20261216" />
-    <link rel="modulepreload" href="studio-inspector-materials.js?v=refined-20260930" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/shaders/CopyShader.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/postprocessing/ShaderPass.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/postprocessing/MaskPass.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/postprocessing/Pass.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/shaders/LuminosityHighPassShader.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/lights/RectAreaLightTexturesLib.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/shaders/GTAOShader.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/shaders/PoissonDenoiseShader.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/math/SimplexNoise.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/shaders/BokehShader.js" />
-    <link rel="modulepreload" href="experience-resume-assets.js?v=resume-20270114" />
-    <link rel="modulepreload" href="experience-resume-content.js?v=resume-20270114" />
     <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/utils/SkeletonUtils.js" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/postprocessing/OutputPass.js" />
-    <link rel="modulepreload" href="experience-clusters-core.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="experience-clusters-gpu.js?v=advanced-render-20260930" />
-    <link rel="modulepreload" href="vendor/three/0.185.0/examples/jsm/shaders/OutputShader.js" />
+    <link rel="modulepreload" href="arcade-20270122.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-scene.js" />
+    <link rel="modulepreload" href="play/20270119/walk/walk.js" />
+    <link rel="modulepreload" href="play/20270119/walk/walk-hall.js" />
+    <link rel="modulepreload" href="play/20270119/walk/walk-places.js" />
+    <link rel="modulepreload" href="play/20270119/shell.js?v=play-20270119" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-tone.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-lamps.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-manifest.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-materials.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-glow.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-files.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-mirror.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-panes.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-sky.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-models.js" />
+    <link rel="modulepreload" href="play/20270119/hall/hall-quality.js" />
+    <link rel="modulepreload" href="play/20270119/walk/walk-core.js" />
+    <link rel="modulepreload" href="play/20270119/walk/walk-input.js" />
+    <link rel="modulepreload" href="play/20270119/walk/walk-map.js" />
+    <link rel="modulepreload" href="studio-inspector-loader.js" />
+    <link rel="preload" as="fetch" href="tools/studio-play-20270119/hall/layout.json" crossorigin />
+    <link rel="preload" as="fetch" href="assets/play/20270122/hall/manifest.json" crossorigin />
   </head>
   <body>
-    <!-- Always-visible, keyboard-focusable escape hatch to the classic site -->
-    <div class="exp-topbar">
-      <a class="exp-brand" href="index.html#top" aria-label="Kefan Wu — home">
-        <svg class="brand-hex" style="flex:none;color-scheme:dark" width="28" height="32" viewBox="4 0 56 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M32 0 59.713 16V48L32 64 4.287 48V16Z"/><path fill="Canvas" d="M16 18.475 24 13.856V27.381L51.713 11.381 59.713 16 32 32 59.713 48 51.713 52.619 24 36.619V50.144L16 45.525Z"/></svg>
-        <span class="brand-name">Kefan Wu<small>Interactive studio</small></span>
-      </a>
-      <div class="exp-topbar__right">
-        <button class="exp-light-toggle" id="exp-light-toggle" type="button" aria-label="Turn room lights on" aria-pressed="false" disabled>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/></svg>
-          <span data-light-label>Lights</span>
-        </button>
-        <label class="exp-quality" for="exp-light-quality">
-          <span class="sr-only">Lighting quality</span>
-          <select id="exp-light-quality" aria-describedby="exp-quality-status" title="Lighting quality">
-            <option value="2k" selected>2K</option>
-            <option value="4k">4K</option>
-          </select>
-        </label>
-        <span class="sr-only" id="exp-quality-status" role="status" aria-live="polite"></span>
-        <button class="exp-sound" id="exp-sound" type="button" aria-label="Enable sound">
-          <svg class="snd-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="7.3 3.3 4 6 1.3 6 1.3 10 4 10 7.3 12.7 7.3 3.3"></polygon>
-            <line x1="15.3" y1="6" x2="11.3" y2="10"></line>
-            <line x1="11.3" y1="6" x2="15.3" y2="10"></line>
-          </svg>
-          <svg class="snd-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="7.3 3.3 4 6 1.3 6 1.3 10 4 10 7.3 12.7 7.3 3.3"></polygon>
-            <path d="M10.4 5.6a3.3 3.3 0 0 1 0 4.8"></path>
-            <path d="M12.7 3.3a6.7 6.7 0 0 1 0 9.4"></path>
-          </svg>
-        </button>
-
-        <a class="exp-classic-link" href="index.html">
-          <span>Portfolio</span>
-          <span class="arrow" aria-hidden="true">&rarr;</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- hover label + case-study / resume panel -->
-    <div class="exp-label" id="exp-label" aria-live="polite" hidden></div>
-    <div class="exp-backdrop" id="exp-backdrop"></div>
-    <aside class="exp-panel" id="exp-panel" role="dialog" aria-modal="true" aria-label="Details" inert></aside>
-    <div class="exp-sheet" id="exp-paper" role="dialog" aria-modal="true" aria-label="Resume" inert></div>
-    <div class="exp-lightbox" id="exp-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" inert></div>
-
-    <!-- one-time hint: the scene can be dragged to look around -->
-    <div class="exp-draghint" id="exp-draghint" hidden aria-hidden="true">
-      <span class="exp-draghint__demo" aria-hidden="true">
-        <span class="exp-draghint__glow"></span>
-        <span class="exp-draghint__chev exp-draghint__chev--l">&#8249;</span>
-        <span class="exp-draghint__chev exp-draghint__chev--r">&#8250;</span>
-        <span class="exp-draghint__glide">
-          <span class="exp-draghint__ring"><span class="exp-draghint__dot"></span></span>
-        </span>
-      </span>
-      <span class="exp-draghint__text">Drag to look around</span>
-    </div>
-    <!-- follow-up hint: exhibits open case studies -->
-    <div class="exp-draghint exp-draghint--click" id="exp-clickhint" hidden aria-hidden="true">
-      <span class="exp-draghint__demo" aria-hidden="true">
-        <span class="exp-draghint__glow"></span>
-        <span class="exp-draghint__ring"><span class="exp-draghint__dot"></span></span>
-      </span>
-      <span class="exp-draghint__text">Select an exhibit to explore</span>
-    </div>
-
-    <!-- The 3D scene (the page's main landmark) -->
-    <main class="exp-main">
-      <div class="exp-stage">
-        <canvas id="exp-canvas" tabindex="0" role="application" aria-label="Interactive 3D studio. Use arrow keys to browse exhibits, Enter to open, Escape to close."></canvas>
-      </div>
+    <h1 class="arcade-heard">Project Arcade: Kefan Wu’s engineering projects as games in a hall to walk through</h1>
+    <main class="arcade-stage">
+      <canvas id="exp-canvas" tabindex="0" role="application" aria-label="The hall of Project Arcade. Walk with W, A, S and D or the arrow keys. Press M for the list of all machines, E to open the one in front of you."></canvas>
     </main>
-
-    <nav class="exp-dock" id="exp-dock" aria-label="Studio navigation" hidden>
-      <div class="exp-dock__intro"><span class="exp-dock__dot" aria-hidden="true"></span>Explore the work</div>
-      <label class="sr-only" for="exp-project-select">Choose an exhibit</label>
-      <select id="exp-project-select"><option value="">Choose an exhibit</option></select>
-      <button id="exp-reset-view" type="button" aria-label="Reset studio view" title="Reset view">Reset view <span aria-hidden="true">↺</span></button>
-      <button id="exp-skip-intro" type="button" hidden>Skip intro</button>
-      <p class="exp-dock__hint">
-        <span class="exp-dock__hint-fine">Drag to orbit · Scroll to zoom</span>
-        <span class="exp-dock__hint-touch">Drag to look · Tap an exhibit</span>
-      </p>
-    </nav>
-
-    <!-- Offered after reveal only when this device renders the room very slowly. -->
-    <div class="exp-slowbar" id="exp-slowbar" role="status" hidden>
-      <p class="exp-slowbar__text" data-slowbar-text></p>
-      <a class="exp-slowbar__link" href="index.html#work">View the portfolio</a>
-      <button class="exp-slowbar__close" type="button" aria-label="Dismiss this notice"><span aria-hidden="true">&times;</span></button>
+    <div class="arcade-bar" hidden>
+      <a class="arcade-plate" href="index.html#top"><span><span aria-hidden="true">← </span>Portfolio</span></a>
+      <button class="arcade-plate" id="arcade-sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="is-box" d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="is-on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="is-off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
+      <button class="arcade-plate" id="arcade-resume" type="button"><span>Résumé</span></button>
+    </div>
+    <div class="arcade-note" role="status" hidden></div>
+    <div class="arcade-loader">
+      <svg width="56" height="64" viewBox="4 0 56 64" aria-hidden="true" focusable="false"><path fill="#0b1118" d="M32 0 59.713 16V48L32 64 4.287 48V16Z"/><path fill="#fff" d="M16 18.475 24 13.856V27.381L51.713 11.381 59.713 16 32 32 59.713 48 51.713 52.619 24 36.619V50.144L16 45.525Z"/></svg>
+      <p class="arcade-name">Project Arcade</p>
+      <p class="arcade-bar-line" aria-hidden="true"><i></i></p>
+      <p class="arcade-enter"><button type="button" data-enter-as="sound">Enter with sound</button><button type="button" data-enter-as="muted">Enter muted</button></p>
+      <script>if (document.documentElement.dataset.enter === '') document.querySelector('[data-enter-as]').focus({ preventScroll: true });</script>
+      <p class="arcade-word" role="status">Opening the hall</p>
+      <a href="index.html#work">Portfolio</a>
     </div>
 
-    <!-- Accessible heading (visually hidden; the experience is the canvas) -->
-    <h1 class="sr-only">Kefan Wu — interactive 3D engineering studio</h1>
+    <!-- The same without 3D: for a browser that cannot draw the hall. The hall reads the exhibits' titles from here (arcade-20270122.js). -->
+    <section class="arcade-plain" aria-labelledby="arcade-plain-title">
+      <a class="arcade-plain-home" href="index.html"><span aria-hidden="true">← </span>Portfolio</a>
+      <h2 id="arcade-plain-title" tabindex="-1">Project Arcade</h2>
+      <p>The hall with its 14 games needs WebGL 2, and this browser could not start it. These are the projects behind the machines.</p>
+      <ul>
+        <li><a href="case-study.html?project=steering">Mk.8 steering system</a> <small>Formula SAE / steering / fabrication</small> <span>Games: Cone Rush, TIG Master, Full Throttle</span></li>
+        <li><a href="case-study.html?project=vineRobot">Vine everting robot</a> <small>Olin Vine Robotics Lab / pressure vessel / 2026</small> <span>Game: Growth Spurt</span></li>
+        <li><a href="case-study.html?project=brakeSim">FSAE Racecar Brake</a> <small>Formula SAE / Brake design / Thermal &amp; structural analysis</small> <span>Game: Hot Lap</span></li>
+        <li><a href="case-study.html?project=jacket">jA/Cket cooling module</a> <small>Olin Mechanical Design / Wearable cooling</small> <span>Game: Keep Your Cool</span></li>
+        <li><a href="case-study.html?project=scanner">LiDAR scanner</a> <small>LiDAR / motion control / data capture</small> <span>Game: Point Cloud Nine</span></li>
+        <li><a href="case-study.html?project=javelin">Javelin VTOL drone</a> <small>Aerospace / VTOL / differential thrust</small> <span>Game: Straight Up</span></li>
+        <li><a href="case-study.html?project=materialTest">Material property testing</a> <small>Olin Vine Robotics Lab / Instron / 2026</small> <span>Game: Stretch Goal</span></li>
+        <li><a href="case-study.html?project=aura">AURA swerve drive</a> <small>Autonomous luggage robot / swerve drive / 2025</small></li>
+        <li><a href="case-study.html?project=carbonSeat">Carbon fiber seat</a> <small>Formula SAE / composites / support</small> <span>Game: Beat the Cure</span></li>
+        <li><a href="case-study.html?project=seat">Mk.7 driver seat</a> <small>Formula SAE / Mk.7 / seat design &amp; fabrication</small></li>
+        <li><a href="case-study.html?project=lineFollower">LineFollower robot</a> <small>Robotics / compact embedded build</small> <span>Game: Hold the Line</span></li>
+        <li><a href="case-study.html?project=pool">Pool Sniper</a> <small>Assistive mechanism / powertrain</small> <span>Game: Pool Sniper</span></li>
+        <li><a href="case-study.html?project=telecaster">Telecaster guitar</a> <small>CNC / finishing / electronics integration</small> <span>Game: Fret Not</span></li>
+        <li><a href="case-study.html?project=education">Guitar education kit</a> <small>Product design / education / user testing</small> <span>Game: String Theory</span></li>
+        <li><a href="case-study.html?project=ftc">FTC robot</a> <small>Competition robotics / mechanism design</small></li>
+        <li><a href="case-study.html?project=ansysCfd">Agent-based CFD</a> <small>Ansys Fluent / PyFluent / CFD automation</small></li>
+        <li><a href="case-study.html?project=formlabs">Smelly</a> <small>2.5-day hardware sprint</small></li>
+      </ul>
+      <p><a href="assets/kefan-wu-resume.pdf?v=c11b1c3b3de1">Résumé (PDF)</a></p>
+    </section>
 
-    <!-- Progress is supplied by the scene; only a rendered first frame can complete it. -->
-    <div class="exp-loader" id="exp-loader" role="region" aria-label="Studio startup" data-phase="loading" data-state="waiting">
-      <div class="exp-loader__inner">
-        <div class="exp-loader__heading" aria-hidden="true">
-          <span>KW <span class="exp-loader__slash">/</span> Interactive studio</span>
-          <span class="exp-loader__identifier">System startup</span>
-        </div>
-        <div class="exp-loader__body">
-          <div class="exp-loader__reactor" aria-hidden="true">
-            <span class="exp-loader__crosshair"></span>
-            <span class="exp-loader__orbit exp-loader__orbit--outer"><span class="exp-loader__rotor"></span></span>
-            <span class="exp-loader__orbit exp-loader__orbit--inner"><span class="exp-loader__rotor"></span></span>
-            <span class="exp-loader__reticle"></span>
-            <svg class="exp-loader__mark" width="30" height="34" viewBox="4 0 56 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M32 0 59.713 16V48L32 64 4.287 48V16Z"/><path fill="#111214" d="M16 18.475 24 13.856V27.381L51.713 11.381 59.713 16 32 32 59.713 48 51.713 52.619 24 36.619V50.144L16 45.525Z"/></svg>
-            <span class="exp-loader__axis exp-loader__axis--x">X</span>
-            <span class="exp-loader__axis exp-loader__axis--y">Y</span>
-          </div>
-          <div class="exp-loader__intro">
-            <p class="exp-loader__eyebrow">Design · Build · Test</p>
-            <h2 class="exp-loader__title">
-              <span class="exp-loader__title-default">Entering<br /> the studio.</span>
-              <span class="exp-loader__title-failed">Studio<br /> unavailable.</span>
-            </h2>
-            <p class="exp-loader__text" id="exp-loader-text" role="status" aria-live="polite" aria-atomic="true">Loading studio resources</p>
-            <!-- Shown only when the studio cannot run (CSS: failed / no-WebGL state). -->
-            <div class="exp-loader__actions">
-              <a class="exp-loader__action exp-loader__action--primary" href="index.html#work">View all 15 projects</a>
-              <a class="exp-loader__action" href="assets/kefan-wu-resume.pdf?v=c11b1c3b3de1" target="_blank" rel="noopener">Read résumé (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
-          </div>
-        </div>
-        <div class="exp-loader__progress">
-          <div class="exp-loader__readout">
-            <span class="exp-loader__legend" id="exp-loader-progress-label">Startup progress</span>
-            <span class="exp-loader__number" aria-hidden="true"><span data-loader-value>—</span><span class="exp-loader__unit" data-loader-unit hidden>%</span></span>
-          </div>
-          <span class="exp-loader__bar" role="progressbar" aria-labelledby="exp-loader-progress-label" aria-describedby="exp-loader-text" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Loading studio resources; progress not yet available"><i aria-hidden="true"></i></span>
-          <p class="exp-loader__detail" data-loader-detail>Waiting for scene resources</p>
-        </div>
-        <ol class="exp-loader__sequence" aria-label="Startup sequence">
-          <li class="is-active" data-loader-stage="loading" aria-current="step"><span class="exp-loader__step-index" aria-hidden="true">01</span><span>Assets</span><span class="exp-loader__step-state" data-loader-step-state>Loading</span></li>
-          <li data-loader-stage="preparing"><span class="exp-loader__step-index" aria-hidden="true">02</span><span>Scene</span><span class="exp-loader__step-state" data-loader-step-state>Waiting</span></li>
-          <li data-loader-stage="first-frame"><span class="exp-loader__step-index" aria-hidden="true">03</span><span>First frame</span><span class="exp-loader__step-state" data-loader-step-state>Waiting</span></li>
-        </ol>
-        <div class="exp-loader__footer">
-          <span>16 exhibits. Built to explore.</span>
-          <a class="exp-loader__exit" href="index.html">Portfolio</a>
-        </div>
-      </div>
-    </div>
-
-    <noscript>
-      <div style="text-align:center;color:#ece9e2;padding:3rem 1.5rem;font-family:Inter,sans-serif">
-        <h2 style="font-weight:700">Kefan Wu — Interactive 3D Studio</h2>
-        <p>This interactive 3D view needs JavaScript.</p>
-        <p><a href="index.html" style="color:#ece9e2;text-decoration:underline;text-underline-offset:4px">View the classic portfolio &rarr;</a></p>
-      </div>
-    </noscript>
-
-    <script src="project-data.js?v=real-20270118"></script>
-    <script type="module" src="experience-entry.js?v=guard-20270120"></script>
+    <script type="module" src="arcade-20270122.js" onerror="document.documentElement.dataset.state = 'failed'"></script>
   </body>
 </html>

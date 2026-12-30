@@ -83,10 +83,12 @@ test('All five pages carry the same tab icon, the hexagon with the K, and the sa
   assert.match(svg, /viewBox="0 0 64 64"/); const shapes = (s) => [...s.matchAll(/<path fill="([^"]+)" d="([^"]+)"/g)].map((m) => m.slice(1)), [[ink, hexagon], [paper, letter]] = shapes(svg); assert.deepEqual([ink, paper], ['#111316', '#fff']);
   assert.doesNotMatch(svg, /<text|font-|stroke=|rx=|<rect/, 'two outlines and no square: a tab icon cannot load the site\'s font');
   // In the header: the link's own colour, and the letter in the page's ground (Canvas: white, near-black in the studio's dark scheme, the reader's own ground in forced colours).
-  for (const page of ['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html']) {
+  for (const page of ['index.html', '404.html', 'case-study.html', 'project-3d.html']) {
     const html = text(page), marks = [...html.matchAll(/<svg class="brand-hex"[\s\S]*?<\/svg>/g)].map(([m]) => m); assert.equal(marks.length, 1, page); assert.doesNotMatch(html, /class="brand-mark"/, page);
-    assert.deepEqual(shapes(marks[0]), [['currentColor', hexagon], ['Canvas', letter]], page); assert.match(marks[0], /width="28" height="32" viewBox="4 0 56 64" aria-hidden="true"/, page); assert.equal(/color-scheme:dark/.test(marks[0]), page === 'experience.html', page);
+    assert.deepEqual(shapes(marks[0]), [['currentColor', hexagon], ['Canvas', letter]], page); assert.match(marks[0], /width="28" height="32" viewBox="4 0 56 64" aria-hidden="true"/, page); assert.doesNotMatch(marks[0], /color-scheme:dark/, page);
   }
+  // Project Arcade has no header: the same two outlines stand in its white loading picture.
+  assert.deepEqual(shapes(/<div class="arcade-loader">[\s\S]*?<\/svg>/.exec(text('experience.html'))[0]), [['#0b1118', hexagon], ['#fff', letter]]);
   const ico = bytes('icon-kw-20261230.ico');
   assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 3]);
   const png = (data) => { assert.equal(data.toString('latin1', 1, 4), 'PNG'); return [data.readUInt32BE(16), data.readUInt32BE(20)]; };

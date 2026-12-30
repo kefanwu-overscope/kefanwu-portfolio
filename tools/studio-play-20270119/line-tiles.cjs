@@ -1,0 +1,10 @@
+// The three pictures on the tiles of HOLD THE LINE's start screen: every course on its table, photographed in the game itself.
+//   node tools/studio-play-20270119/line-tiles.cjs <folder>      then: python -X utf8 tools/studio-play-20270119/line-tiles.py <folder>
+const path = require('node:path'), fs = require('node:fs'), { bench } = require('../play-tests/browser.cjs'), OUT = path.resolve(process.argv[2]); fs.mkdirSync(OUT, { recursive: true });
+(async () => { const lab = await bench(); try { for (const mode of ['loop', 'ribbon', 'switchback']) {
+  const page = await lab.open(`play=lineFollower&project=none&seed=4&room=0&mode=${mode}`, { width: 960, height: 600, scale: 2 }, (page) => page.route('**/line-stage.js*', async (route) => { const answer = await route.fetch(), text = (await answer.text()).replace('view.update({', '(globalThis.lineTile ? globalThis.lineTile(camera, way, bounds(way)) : view.update)({'); await route.fulfill({ response: answer, body: text }); })); await page.phase('start');
+  await page.evaluate(() => { document.head.append(Object.assign(document.createElement('style'), { textContent: '.ph, .play-hud { opacity: 0 !important; }' }));
+    // the course fills the upper part of the tile; under it stands the name
+    globalThis.lineTile = (camera, way, box) => () => { const w = box.max[0] - box.min[0], x = (box.max[0] + box.min[0]) / 2, y = -(box.max[1] + box.min[1]) / 2, far = 3.05 * Math.max(w, 1.55 * (box.max[1] - box.min[1])), down = 0.80; camera.clearViewOffset?.(); camera.fov = 17; camera.aspect = 1.6; camera.near = 0.05; camera.far = 80; camera.up.set(0, 1, 0); camera.position.set(x + 0.04 * far, far * Math.sin(down) * 0.80, y + far * Math.cos(down) * 0.80); camera.lookAt(x, 0, y); camera.updateMatrixWorld(); camera.rotateX(-0.040); camera.updateProjectionMatrix(); }; });
+  await page.hooks((p) => { p.manual(true); p.step(0.1); p.step(0.1); }); await page.settled(); await page.screenshot({ path: path.join(OUT, `${mode}.png`) }); console.log(mode, page.errors); await page.context().close();
+} } finally { await lab.close(); } })().catch((error) => { console.error(error); process.exit(1); });

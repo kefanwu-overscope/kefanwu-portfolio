@@ -7,7 +7,7 @@ import vm from 'node:vm';
 
 const root = new URL('../../', import.meta.url);
 const moduleSource = await readFile(new URL('experience-resume.js', root), 'utf8');
-const stylesheet = await readFile(new URL('experience.css', root), 'utf8');
+const stylesheet = await readFile(new URL('arcade-resume-20270122.css', root), 'utf8');
 const loadStandalone = async (path) => import(`data:text/javascript;base64,${Buffer.from(await readFile(new URL(path, root))).toString('base64')}`);
 const { RESUME_ASSET } = await loadStandalone('experience-resume-assets.js');
 const { resumeAccessibleHTML } = await loadStandalone('experience-resume-content.js');

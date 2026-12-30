@@ -1,0 +1,134 @@
+/* Project Arcade, version A: the parts of the games that are not races (look-a-play.js) and the controls (hud-controls.js). Stands on look-a.css, whose colours and units it uses.
+   Written in tools/studio-play-20270119/look/src/look-a-play.u.css (12u for 12 units); node tools/studio-play-20270119/look/units.cjs makes this file. */
+.ph .chords { position: absolute; left: 62u; bottom: 54u; height: 104u; display: flex; gap: 7u; transform: skewX(var(--slant)); }
+.ph .chords button { width: 88u; height: 100%; background: var(--glass-deep); display: grid; place-items: center; touch-action: none; }
+.ph .chords button.long { width: 118u; }
+.ph .chords b { font-size: 46u; letter-spacing: -.03em; }
+.ph .chords .long b { font-size: 30u; letter-spacing: -.015em; }
+.ph .chords button:hover { background: rgba(38, 48, 60, .92); }
+.ph .chords button[aria-checked="true"] { background: var(--white); color: var(--ink); box-shadow: inset 0 -9u 0 var(--accent); }
+.ph .dots { position: absolute; left: calc(-1 * var(--safe-l, 0px)); top: calc(-1 * var(--safe-t, 0px)); pointer-events: none; }
+.ph .dots b { position: absolute; transform: translate(-50%, -47%) skewX(var(--slant)); font-size: 16px; line-height: 16px; height: 16px; padding-top: 1px; letter-spacing: -.02em; color: var(--white); }
+.ph .dots b.dark { color: var(--ink); }
+.ph .row16 { position: absolute; left: 66u; right: 58u; bottom: 54u; height: 108u; display: flex; align-items: flex-end; gap: 7u; transform: skewX(var(--slant)); }
+.ph .row16 i { position: relative; flex: 1; height: 66u; display: grid; place-items: center; font-style: normal; background: rgba(11, 17, 24, .66); overflow: hidden; }
+.ph .row16 b { position: relative; font-size: 34u; letter-spacing: -.02em; color: var(--white); }
+.ph .row16 .soon { background: var(--glass-deep); }
+.ph .row16 .soon b { color: var(--white); }
+.ph .row16 .done { background: var(--white); }
+.ph .row16 .done b { color: var(--ink); }
+.ph .row16 .now { flex: 1.5; height: 108u; background: var(--accent); overflow: visible; }
+.ph .row16 .now b { font-size: 78u; color: var(--on-accent); -webkit-text-stroke: .02em currentColor; }
+.ph .row16 .now::after { content: ""; position: absolute; left: 0; right: 0; top: -13u; height: 7u; background: var(--white); transform-origin: 0 50%; transform: scaleX(var(--left, 1)); }
+.ph .neck { display: none; }
+.ph .want { position: absolute; left: 62u; bottom: 54u; height: 150u; display: flex; background: var(--glass-deep); transform: skewX(var(--slant)); }
+.ph .want .pic { width: 178u; overflow: hidden; background: var(--white); } .ph .want .pic i { display: block; height: 100%; background: 50% 50% / contain no-repeat; transform: skewX(calc(-1 * var(--slant))); } /* (the card leans, the thing on it does not) */
+.ph .want > div { padding: 17u 26u 0 22u; min-width: 250u; }
+.ph .want small { display: flex; justify-content: space-between; gap: 10px; font-size: max(14px, 20u); color: var(--accent); letter-spacing: 0; }
+.ph .want small em { font-style: normal; color: var(--soft); font-size: max(14px, 18u); margin-top: 1u; }
+.ph .want b { display: block; font-size: 44u; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+.ph .want .cell { display: block; height: 18u; margin-top: 14u; background: rgba(255, 255, 255, .20); }
+.ph .want .cell i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; }
+.ph .want.low .cell i { background: var(--limit); }
+.ph .dial .seg.in:not(.on) { fill: rgba(255, 255, 255, .55); }
+.ph .dial .under1 { position: absolute; left: 185u; top: 250u; transform: translateX(-50%) skewX(var(--slant)); font-size: max(14px, 19u); letter-spacing: 0; text-shadow: 0 0 8px rgba(9, 15, 24, .8); }
+.ph .dial .word { right: auto; left: 185u; top: -52u; transform: translateX(-50%) skewX(var(--slant)); }
+.ph .dial .mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 9u; transform: skewX(var(--slant)); font-size: 22u; }
+.ph .dial .mid kbd, .ph .fader kbd { font: inherit; font-size: max(14px, 19u); min-width: 36u; height: 36u; display: grid; place-items: center; background: var(--glass-deep); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+.ph .dial .mid b { font-size: 60u; letter-spacing: -.035em; line-height: .9; }
+.ph .bead { position: absolute; left: 66u; bottom: 54u; transform: skewX(var(--slant)); }
+.ph .bead > div { display: flex; align-items: flex-end; gap: 4u; height: 44u; padding: 10u 14u; box-sizing: content-box; background: var(--glass); }
+.ph .bead i { width: 9u; height: 40%; background: rgba(255, 255, 255, .30); }
+.ph .bead i.good { height: 100%; background: var(--white); }
+.ph .bead i.thin { height: 66%; background: var(--accent); }
+.ph .bead i.bad { height: 66%; background: var(--limit); }
+.ph[data-kind="guitar"] .shade::before { background: radial-gradient(ellipse at 0 0, rgba(6, 34, 66, .62), rgba(6, 34, 66, .30) 46%, transparent 72%); }
+.ph[data-kind="guitar"] .shade::after { background: radial-gradient(ellipse at 100% 0, rgba(6, 34, 66, .40), transparent 72%); }
+
+/* ---- the ring on a computer; on a phone the same value is a plate among the others */
+.ph .dial { bottom: 158u; pointer-events: auto; touch-action: none; } .ph .dial::before { bottom: 0; background: radial-gradient(closest-side at 50% 50%, rgba(9, 15, 24, .54), rgba(9, 15, 24, .42) 58%, transparent); } /* (its shade ends above the button that stands under it) */ .ph .dial[role="slider"] { cursor: grab; } .ph .dial .word { pointer-events: none; }
+.ph:not([data-layout="wide"]) .dial, .ph[data-layout="wide"] .has-ring { display: none; }
+
+/* (on a computer the mouse is the torch: the rod's button goes to the corner) */ .ph[data-kind="weld"][data-layout="wide"] .hands .center { margin-left: auto; } .ph[data-kind="weld"][data-layout="wide"] .hands .right { display: none; }
+
+/* ---- plates that hold a value: a fader fills upward, a rail to the right */
+.rh :is(.fader, .rail) { --p: var(--white); --t: var(--ink); position: relative; flex: none; overflow: hidden; background: var(--glass-deep); box-shadow: inset 0 0 0 4px var(--p); touch-action: none; }
+/* (a fader has a foot, its padding: letter and word stand on the colour there, and the scale begins above it, so its edge never cuts the letter) */ .rh .fader { width: 104u; height: 304u; padding: var(--cap) 0 var(--foot); --cap: 0px; --foot: 122u; --way: calc(100% - var(--foot) - var(--cap)); cursor: ns-resize; } .rh .fader.word { --foot: 78u; } .rh .rail { width: 316u; height: 104u; cursor: ew-resize; } .rh .meter { cursor: default; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .42); }
+.rh .fader .fill { position: absolute; inset: 0; background: var(--p); clip-path: inset(calc(var(--cap) + var(--way) * (1 - var(--v, 0))) 0 0 0); } .rh .rail .fill { position: absolute; inset: 0; background: var(--p); clip-path: inset(0 calc(100% - 100% * var(--v, 0)) 0 0); } .rh .fill.fill :is(b, small) { color: var(--t); }
+.rh .fader .rib { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 15px, rgba(11, 17, 24, .20) 15px 20px); } .rh .rail .rib { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 15px, rgba(11, 17, 24, .16) 15px 20px); }
+.rh .fader .mark { position: absolute; left: 0; right: 0; bottom: calc(var(--foot) + var(--way) * var(--a)); height: calc(var(--way) * (var(--b) - var(--a))); border: solid var(--white); border-width: 5u 0; background: rgba(255, 255, 255, .22); } .rh .rail .mark { position: absolute; top: 0; bottom: 0; left: calc(100% * var(--a)); width: calc(100% * (var(--b) - var(--a))); border: solid var(--white); border-width: 0 5u; background: rgba(255, 255, 255, .22); }
+.rh :is(.fader, .rail) .mark { border-color: var(--green); box-shadow: 0 0 0 1px rgba(11, 17, 24, .55); } .rh .is-inside .mark { background: rgba(114, 201, 43, .4); } /* (white on a white filling cannot be seen, just when the value is too high) */
+.rh .fader[data-tone="bad"] small { left: 4px; right: 4px; background: var(--white); color: var(--ink); }
+.rh .fader b { position: absolute; left: 0; right: 0; bottom: 52u; text-align: center; font-size: 78u; line-height: .8; letter-spacing: -.03em; color: var(--white); font-weight: 800; } .rh .fader.word b { font-size: 25u; letter-spacing: -.01em; bottom: 48u; }
+.rh .fader small { position: absolute; left: 0; right: 0; bottom: 20u; text-align: center; font-size: max(14px, 17u); letter-spacing: -.01em; color: var(--white); }
+.rh .fader:has(.ends) { --foot: 144u; } .rh .fader:has(.ends) b { bottom: 74u; } .rh .fader:has(.ends) small { bottom: 44u; } .rh .ends { position: absolute; left: 0; right: 0; bottom: 14u; display: flex; justify-content: space-between; font-size: max(14px, 15u); color: var(--soft); } .rh .ends i { font-style: normal; } .rh .fader .ends { flex-direction: column-reverse; align-items: center; } .rh .fader .ends i { padding: 1px 6px; background: rgba(11, 17, 24, .72); } .rh .fader .ends i:empty { display: none; }
+.rh .rail b { position: absolute; left: 24u; top: 20u; font-size: 32u; line-height: 1; letter-spacing: -.02em; font-weight: 800; color: var(--white); white-space: nowrap; } .rh .rail small { position: absolute; left: 24u; bottom: 18u; font-size: max(14px, 20u); color: var(--white); white-space: nowrap; } .rh .rail .ends { left: 24u; right: 24u; }
+.rh .keys2 { position: absolute; left: 0; right: 0; top: 14u; display: flex; justify-content: center; gap: 5u; } .rh .rail .keys2 { left: auto; right: 18u; top: 16u; } .rh .keys2 kbd { font: 700 max(14px, 19u)/1 var(--display); min-width: 36u; height: 36u; padding: 0 6u; display: grid; place-items: center; color: var(--white); background: var(--glass-deep); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+/* (the keys stand over the way, not on it) */ .rh[data-layout="wide"] .fader:has(.keys2) { --cap: 54u; height: 344u; } [data-by="touch"] .rh[data-layout="wide"] .fader:has(.keys2) { --cap: 0px; height: 304u; }
+/* which way would be better: an amber arrow on a dark strip, or it is lost on the yellow */
+.rh .fader[data-advice]:not([data-advice=""])::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: var(--cap); height: 30u; background: var(--ink); }
+.rh .fader[data-advice]:not([data-advice=""])::after { content: ""; position: absolute; z-index: 2; left: 50%; margin-left: -15u; border: solid transparent; border-width: 0 15u 18u; border-bottom-color: var(--earned); top: calc(var(--cap) + 6u); } .rh .fader[data-advice="less"]::after { rotate: 180deg; }
+.rh .carry { display: none; }
+.ph[data-kind="line"][data-layout="wide"] .hands { right: 96u; } .ph[data-kind="line"]:not([data-layout="tall"]) .hands { justify-content: flex-end; } .ph[data-kind="line"] .hands .g { margin: 0; }
+
+/* ================= an upright phone: the controls stand on an apron, the picture is free above it */
+.ph[data-layout="tall"] .apron { display: none; } .ph[data-layout="tall"] .race:has(.hands .g > :not([hidden]), .chords) .apron { display: block; }
+.ph[data-layout="tall"][data-kind="guitar"] { --apron: 336px; }
+.ph[data-layout="tall"][data-kind="guitar"] .hands { left: auto; right: 26px; bottom: 206px; width: 108px; height: 84px; } .ph[data-layout="tall"][data-kind="guitar"] .strip .lapword { word-spacing: -.22em; } .ph[data-layout="tall"][data-kind="guitar"] .act.main b { font-size: 25px; }
+.rh[data-layout="tall"] :is(.fader, .rail) { width: auto; height: auto; } .rh[data-layout="tall"] :is(.fader, .rail) b, .rh[data-layout="tall"] .fader.word b { left: 0; right: 0; top: auto; bottom: 14px; text-align: center; font-size: 16px; line-height: 1; letter-spacing: 0; } .rh[data-layout="tall"] .fader { --foot: 82px; } .rh[data-layout="tall"] .fader.word { --foot: 58px; } .rh[data-layout="tall"] .fader:not(.word) b { font-size: 40px; bottom: 44px; } .rh[data-layout="tall"] .rail:not(.meter) b { left: 14px; right: auto; } .rh[data-layout="tall"] :is(.fader, .rail) small { left: 0; right: 0; bottom: 36px; text-align: center; font-size: 13px; white-space: normal; } .rh[data-layout="tall"] .fader:not(.word) small { bottom: 18px; } .rh[data-layout="tall"] :is(.keys2, .rail .ends) { display: none; } .rh[data-layout="tall"] .fader:has(.ends):not(.word) { --foot: 104px; } .rh[data-layout="tall"] .fader:has(.ends):not(.word) b { bottom: 62px; } .rh[data-layout="tall"] .fader:has(.ends):not(.word) small { bottom: 38px; } .rh:not([data-layout="wide"]) .fader.word .ends { display: none; } .rh:not([data-layout="wide"]) .fader .ends { bottom: 9px; font-size: 13px; } .rh:not([data-layout="wide"]) .fader:has(.ends) small { white-space: nowrap; } .rh[data-layout="tall"] .act:not(.main) { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28); } .rh[data-layout="tall"] .hands .g:has(> :nth-child(2):not(.meter)) { flex-grow: 2; } .rh[data-layout="tall"] .hands .g:not(:has(> :not(.meter):not([hidden]))) { display: contents; }
+.rh[data-layout="tall"] .hands .meter { position: absolute; left: 6px; right: -2px; bottom: calc(100% + 8px); height: 46px; } .rh[data-layout="tall"] .hands .meter b { left: 16px; right: auto; bottom: 14px; font-size: 18px; } .rh[data-layout="tall"] .hands .meter small { left: auto; right: 14px; bottom: 16px; font-size: 15px; } .rh[data-layout="tall"] .meter .fill { right: 112px; } .rh[data-layout="tall"] .meter .mark { left: calc((100% - 112px) * var(--a)); width: calc((100% - 112px) * (var(--b) - var(--a))); } .rh[data-layout="tall"] .fader .mark { border-width: 4px 0; } .rh[data-layout="tall"] .rail .mark { border-width: 0 4px; }
+.rh:not([data-layout="wide"]) .fader[data-advice]:not([data-advice=""])::after { margin-left: -11px; border-width: 0 11px 14px; top: 12px; } .rh:not([data-layout="wide"]) .fader[data-advice]:not([data-advice=""])::before { top: 6px; height: 26px; }
+.rh:not([data-layout="wide"]) .carry { display: block; position: relative; flex: none; width: 150px; height: 130px; overflow: hidden; background: rgba(38, 46, 56, .74); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .42); touch-action: none; } .rh[data-layout="tall"] .carry { width: auto; height: auto; } .rh .carry .rib { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 26px, rgba(255, 255, 255, .20) 26px 28px), repeating-linear-gradient(180deg, transparent 0 26px, rgba(255, 255, 255, .20) 26px 28px); } .rh .carry span { position: absolute; left: 12px; bottom: 11px; font-size: 16px; letter-spacing: 0; } .rh .carry i { position: absolute; left: calc(100% * var(--x, .5)); top: calc(100% * var(--y, .4)); width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 5px var(--accent); }
+.ph[data-layout="tall"] .bead { left: 20px; right: auto; bottom: auto; top: calc(198px + var(--drop)); } .ph[data-layout="tall"][data-kind="weld"] .tell { top: calc(240px + var(--drop)); }
+.ph[data-layout="tall"] .want { left: 30px; right: 26px; bottom: 226px; height: 58px; } .ph[data-layout="tall"] .want .pic { width: 74px; } .ph[data-layout="tall"] .want > div { flex: 1; min-width: 0; padding: 8px 14px 0; } .ph[data-layout="tall"] .want :is(small, small em) { font-size: 13px; } .ph[data-layout="tall"] .want b { font-size: 19px; } .ph[data-layout="tall"] .want .cell { height: 6px; margin-top: 4px; }
+.ph[data-layout="tall"][data-kind="guitar"] .first { left: 28px; top: auto; bottom: 216px; display: flex; align-items: flex-end; gap: 16px; z-index: 1; }
+.ph[data-layout="tall"][data-kind="guitar"] .place { height: 72px; }
+.ph[data-layout="tall"][data-kind="guitar"] .under { margin: 0 0 1px; min-width: 0; display: grid; }
+.ph[data-layout="tall"][data-kind="guitar"] .strip { flex-direction: column; height: auto; gap: 4px; align-items: flex-start; }
+.ph[data-layout="tall"][data-kind="guitar"] .strip > * { height: 28px; font-size: 16px; min-width: 0; padding: 0 9px; } .ph[data-layout="tall"][data-kind="guitar"] .strip b { font-size: 16px; letter-spacing: -.04em; }
+.ph[data-layout="tall"][data-kind="guitar"] .strip em { display: none; }
+.ph[data-layout="tall"][data-kind="guitar"] :is(.word1 .n, .wide1 .n) { font-size: 56px; } /* (the plates beside a long name end before the button) */
+/* the notes to come, on a phone: the next one and five more */
+.ph:not([data-layout="wide"]) .row16 :is(.done, .far) { display: none; } .ph[data-layout="tall"] .row16 { left: 28px; right: 22px; bottom: 24px; height: 76px; gap: 6px; } .ph[data-layout="tall"] .row16 i { height: 54px; } .ph[data-layout="tall"] .row16 .now { height: 76px; } .ph[data-layout="tall"] .row16 b { font-size: 26px; } .ph[data-layout="tall"] .row16 .now b { font-size: 46px; } .ph:not([data-layout="wide"]) .row16 .now::after { top: -9px; height: 5px; }
+.ph[data-layout="tall"] .race:has(.row16:not([hidden])) { --apron: 236px; } .ph[data-layout="tall"] .race:has(.row16:not([hidden])) .apron { display: block; } .ph[data-layout="tall"][data-kind="guitar"] .race:has(.row16:not([hidden])) .first { bottom: 128px; }
+.ph[data-layout="tall"] .chords { left: 32px; right: 20px; bottom: 22px; height: 110px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 6px; }
+.ph[data-layout="tall"] .chords button { width: auto; }
+.ph[data-layout="tall"] .chords b { font-size: 29px; }
+.ph[data-layout="tall"] .chords .long b { font-size: 21px; }
+.ph[data-layout="tall"] .chords button[aria-checked="true"] { box-shadow: inset 0 -5px 0 var(--accent); }
+.ph[data-layout="tall"] .neck { display: block; position: absolute; left: 30px; right: 26px; bottom: 142px; height: 50px; touch-action: none; transform: skewX(var(--slant)); }
+.ph .neck .wood { position: absolute; left: 0; right: 0; top: 13px; bottom: 13px; background: rgba(255, 255, 255, .16); }
+.ph .neck i { position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(255, 255, 255, .45); }
+.ph .neck u { position: absolute; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: var(--white); }
+.ph .neck u.two { box-shadow: 0 -7px 0 var(--white), 0 7px 0 var(--white); }
+.ph .neck .view { position: absolute; top: 6px; bottom: 6px; box-shadow: inset 0 0 0 3px var(--white); background: rgba(255, 255, 255, .24); }
+.ph[data-layout="tall"][data-kind="guitar"] .shade::before { height: 90px; background: linear-gradient(180deg, rgba(6, 34, 66, .34), transparent); }
+.ph[data-layout="tall"] .bead > div { height: 20px; padding: 6px 9px; gap: 2px; }
+.ph[data-layout="tall"] .bead i { width: 5px; }
+.ph[data-layout="tall"][data-kind="guitar"] .start::before { background: linear-gradient(180deg, rgba(6, 34, 66, .60), rgba(6, 34, 66, .42) 20%, transparent 36%, transparent 54%, rgba(6, 34, 66, .62) 68%); }
+
+/* ================= a phone on its side, a page at 200 % */
+.rh[data-layout="low"] .fader { width: 66px; height: 150px; --foot: 66px; } .rh[data-layout="low"] .fader.word { --foot: 50px; } .rh[data-layout="low"] .rail { width: 150px; height: 58px; } .rh[data-layout="low"] .fader b { font-size: 36px; bottom: 34px; } .rh[data-layout="low"] .fader.word b { font-size: 14px; bottom: 12px; } .rh[data-layout="low"] .fader small { font-size: 13px; bottom: 12px; } .rh[data-layout="low"] .fader.word small { bottom: 32px; } .rh[data-layout="low"] .rail b { left: 14px; top: 11px; font-size: 17px; } .rh[data-layout="low"] .rail small { left: 14px; bottom: 9px; font-size: 13px; } .rh[data-layout="low"] .meter { width: min(244px, 36vw); } .rh[data-layout="low"] .meter b { font-size: 14px; top: 13px; } .rh[data-layout="low"] .meter small { left: auto; right: 12px; bottom: 34px; } .rh[data-layout="low"] .meter :is(.fill, .mark) { top: 36px; } .rh[data-layout="low"] .meter .fill b, .rh:not([data-layout="wide"]) .meter .fill small { display: none; } .rh[data-layout="low"] :is(.keys2, .rail .ends) { display: none; } .rh[data-layout="low"] .fader:has(.ends):not(.word) { height: 186px; width: 72px; --foot: 88px; } .rh[data-layout="low"] .fader:has(.ends):not(.word) b { bottom: 54px; } .rh[data-layout="low"] .fader:has(.ends):not(.word) small { bottom: 34px; letter-spacing: -.03em; } .rh[data-layout="low"] .fader .mark { border-width: 4px 0; } .rh[data-layout="low"] .rail .mark { border-width: 0 4px; }
+.ph[data-layout="low"] .bead { left: 210px; bottom: auto; top: 16px; } .ph[data-layout="low"] .bead > div { height: 20px; padding: 6px 9px; gap: 1.500px; } .ph[data-layout="low"] .bead i { width: 3px; }
+.ph[data-layout="low"] .want { left: 26px; bottom: 14px; height: 58px; } .ph[data-layout="low"] .want .pic { width: 72px; } .ph[data-layout="low"] .want > div { min-width: 150px; padding: 8px 14px 0; } .ph[data-layout="low"] .want :is(small, small em) { font-size: 13px; } .ph[data-layout="low"] .want b { font-size: 19px; } .ph[data-layout="low"] .want .cell { height: 6px; margin-top: 4px; }
+.ph[data-layout="low"] .chords { left: 26px; bottom: 14px; height: 58px; gap: 5px; }
+.ph[data-layout="low"] .chords button { width: 58px; }
+.ph[data-layout="low"] .chords button.long { width: 74px; }
+.ph[data-layout="low"] .chords b { font-size: 27px; }
+.ph[data-layout="low"] .chords .long b { font-size: 19px; }
+.ph[data-layout="low"] .chords button[aria-checked="true"] { box-shadow: inset 0 -5px 0 var(--accent); }
+.ph[data-layout="low"][data-kind="guitar"] .first { display: flex; align-items: flex-start; gap: 16px; top: 12px; }
+.ph[data-layout="low"][data-kind="guitar"] .place { height: 60px; }
+.ph[data-layout="low"][data-kind="guitar"] .place .n { font-size: 76px; }
+.ph[data-layout="low"][data-kind="guitar"] .under { margin-top: 2px; min-width: 0; }
+.ph[data-layout="low"][data-kind="guitar"] .strip { flex-direction: column; height: auto; gap: 3px; align-items: flex-start; }
+.ph[data-layout="low"][data-kind="guitar"] .strip > * { height: 25px; font-size: 14px; min-width: 0; }
+.ph[data-layout="low"][data-kind="guitar"] .shade::before { width: 340px; height: 150px; }
+.ph[data-layout="low"] .neck { display: none; }
+.ph[data-layout="low"] .row16 { left: 28px; right: 28px; bottom: 14px; height: 58px; gap: 5px; } .ph[data-layout="low"] .row16 i { height: 48px; } .ph[data-layout="low"] .row16 .now { height: 58px; } .ph[data-layout="low"] .row16 b { font-size: 24px; } .ph[data-layout="low"] .row16 .now b { font-size: 38px; }
+.ph.tight[data-layout="low"] .chords { gap: 4px; } .ph.tight[data-layout="low"] .chords button { width: 48px; } .ph.tight[data-layout="low"] .chords button.long { width: 60px; } .ph.tight[data-layout="low"] .chords b { font-size: 22px; } .ph.tight[data-layout="low"] .chords .long b { font-size: 16px; } .ph.tight[data-layout="low"][data-kind="guitar"] .act.main { width: 126px; } .ph.tight[data-layout="low"][data-kind="guitar"] .act.main b { font-size: 27px; } .ph.tight[data-layout="low"][data-kind="guitar"] .act.main .bars3 { display: none; } @media (max-width: 600px) { .ph.tight[data-layout="low"] .chords { left: 18px; gap: 2px; } .ph.tight[data-layout="low"] .chords button.long { width: 48px; } .ph.tight[data-layout="low"] .chords .long b { font-size: 14px; } .ph[data-kind="guitar"] .hands { right: 12px; } .ph.tight[data-layout="low"][data-kind="guitar"] .act.main { width: 76px; min-width: 76px; padding: 0; } .ph.tight[data-layout="low"][data-kind="guitar"] .act.main b { font-size: 18px; } .ph[data-layout="low"] .want .pic { display: none; } }
+.ph.tight[data-layout="tall"] .want { bottom: 180px; } .ph.tight[data-layout="tall"][data-kind="guitar"] { --apron: 336px; } .ph.tight[data-layout="tall"][data-kind="guitar"] .hands { height: 84px; } .ph.tight[data-layout="tall"] .race:has(.row16:not([hidden])) { --apron: 236px; }
+.ph.tight[data-layout="tall"][data-kind="guitar"] .start::before { background: linear-gradient(180deg, #06224299, #0622426b 20%, transparent 34%, transparent 40%, #0622429e 53%); } .ph.tight[data-layout="tall"][data-kind="guitar"] .hands { width: 92px; } .ph.tight[data-layout="tall"][data-kind="guitar"] .act.main b { font-size: 22px; } .ph.tight[data-layout="tall"][data-kind="guitar"] .first { gap: 8px; } .ph.tight[data-layout="tall"][data-kind="guitar"] .place .n { font-size: 54px; } .ph.tight[data-layout="tall"][data-kind="guitar"] .strip > * { padding: 0 6px; font-size: 13px; } .ph.tight[data-layout="tall"][data-kind="guitar"] .strip .lapword { letter-spacing: 0; word-spacing: -.3em; }
+/* a guitar's few words instead of a note stay on one line */
+.ph[data-layout="tall"][data-kind="guitar"] .word1.wide1 .n { font-size: 38px; } .ph[data-layout="tall"][data-kind="guitar"] .word1.wide2 .n { font-size: 40px; } .ph[data-layout="tall"][data-kind="guitar"] .word1.wide3 .n { font-size: 27px; line-height: 60px; white-space: nowrap; } .ph.tight[data-layout="tall"][data-kind="guitar"] .word1.wide3 .n { font-size: 22px; }
+.ph[data-layout="low"][data-kind="guitar"] .word1.wide2 .n { font-size: 46px; } .ph[data-layout="low"][data-kind="guitar"] .word1.wide3 .n { font-size: 32px; line-height: 60px; white-space: nowrap; }

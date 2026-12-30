@@ -1,0 +1,30 @@
+{
+  "note": "Real hits on pool and billiard tables, cut and cleaned. at and long in ms, speed in m/s, source: freesound.org/s/<number>. All CC0 1.0 but 851090: \"SPRTIndor-BILLIARDS_Dropping Ball In Pocket 01\" by KVV Audio, CC BY 4.0 (creativecommons.org/licenses/by/4.0), changed: cut, cleaned and faded.",
+  "file": "pool-hits.mp3", "rate": 48000,
+  "takes": [
+    {"kind": "ball", "at": 121.5, "long": 46, "speed": 5.0, "source": 245397},
+    {"kind": "ball", "at": 239.5, "long": 46, "speed": 6.0, "source": 245397},
+    {"kind": "ball", "at": 357.5, "long": 46, "speed": 5.0, "source": 763603},
+    {"kind": "ball", "at": 475.5, "long": 46, "speed": 5.5, "source": 763603},
+    {"kind": "ball", "at": 593.5, "long": 46, "speed": 4.0, "source": 675330},
+    {"kind": "ball", "at": 711.5, "long": 46, "speed": 1.8, "source": 245397},
+    {"kind": "ball", "at": 829.5, "long": 46, "speed": 2.0, "source": 886454},
+    {"kind": "ball", "at": 947.5, "long": 46, "speed": 1.7, "source": 886454},
+    {"kind": "ball", "at": 1065.5, "long": 46, "speed": 1.6, "source": 443067},
+    {"kind": "ball", "at": 1183.5, "long": 46, "speed": 0.6, "source": 675330},
+    {"kind": "ball", "at": 1301.5, "long": 46, "speed": 0.6, "source": 675330},
+    {"kind": "ball", "at": 1419.5, "long": 46, "speed": 0.5, "source": 886454},
+    {"kind": "ball", "at": 1537.5, "long": 46, "speed": 0.4, "source": 886454},
+    {"kind": "tip", "at": 1655.5, "long": 165, "speed": 4.5, "source": 886454},
+    {"kind": "tip", "at": 1892.5, "long": 165, "speed": 5.0, "source": 886454},
+    {"kind": "tip", "at": 2129.5, "long": 165, "speed": 2.6, "source": 886454},
+    {"kind": "tip", "at": 2366.5, "long": 165, "speed": 3.4, "source": 675330},
+    {"kind": "tip", "at": 2603.5, "long": 165, "speed": 3.0, "source": 675330},
+    {"kind": "tip", "at": 2840.5, "long": 165, "speed": 0.9, "source": 763603},
+    {"kind": "pocket", "at": 3077.5, "long": 470, "speed": 3.0, "source": 851090},
+    {"kind": "pocket", "at": 3619.5, "long": 470, "speed": 3.4, "source": 851090},
+    {"kind": "pocket", "at": 4161.5, "long": 470, "speed": 2.6, "source": 851090},
+    {"kind": "pocket", "at": 4703.5, "long": 470, "speed": 1.4, "source": 851090},
+    {"kind": "pocket", "at": 5245.5, "long": 470, "speed": 2.0, "source": 851090}
+  ]
+}

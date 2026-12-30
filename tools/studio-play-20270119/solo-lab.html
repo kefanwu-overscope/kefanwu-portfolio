@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo mode, bare test page</title>
+<link rel="icon" href="data:,">
+<!-- Not part of the site. The rules (solo-core.js), the songs (solo-songs.js) and the band (solo-band.js) wired up as solo.md says, with plain shapes, to play and to hear.
+     Serve the repository's folder and open /tools/studio-play-20270119/solo-lab.html. solo-lab-browser.cjs in tools/play-tests plays it by script and measures it (window.__lab). -->
+<style>
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: #f4f4f4; color: #111; }
+  form { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px; }
+  select, button, input { font: inherit; padding: 4px 8px; }
+  canvas { display: block; margin: 0 auto; background: #fff; touch-action: none; }
+  p { margin: 8px 10px; }
+</style>
+<form id="bar">
+  <label>Song <select id="song"></select></label>
+  <label>Level <select id="level"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard" selected>Hard</option></select></label>
+  <label>Sound delay, ms <input id="delay" type="number" value="0" min="-250" max="250" step="10" style="width: 5em"></label>
+  <label><input id="listen" type="checkbox"> only listen</label>
+  <button id="start" type="button">Start</button>
+  <button id="pause" type="button">Pause (P)</button>
+</form>
+<canvas id="view"></canvas>
+<p id="say">D F J K, the arrows or 1 2 3 4. A finger counts in the quarter of the picture it touches. P pauses.</p>
+<script type="module">
+  import * as core from '/play/20270119/solo-core.js';
+  import { SONGS, song } from '/play/20270119/solo-songs.js';
+  import { createBand } from '/play/20270119/solo-band.js';
+  import { createAudio } from '/play/20270119/audio.js';
+  import { GUITARS } from '/play/20270119/guitar-map.js';
+
+  const $ = (id) => document.getElementById(id), view = $('view'), pen = view.getContext('2d'), say = $('say'), NAMES = ['E', 'A', 'D', 'G', 'B', 'E'];
+  for (const s of SONGS) $('song').add(new Option(`${s.name}, ${s.composer} (${Math.round(s.seconds)} s)`, s.key)); $('song').add(new Option('Endless', 'endless'));
+  const audio = createAudio({ on: true }), band = createBand({ audio, pickups: GUITARS.telecaster.pickups });
+  let state = null, phase = 'idle', own = 0, over = null, wide = 0, high = 0, then = 0, rest = 0; const down = [0, 0, 0, 0], frames = [], presses = [];
+
+  function size() { const dense = Math.min(2, devicePixelRatio || 1); wide = Math.min(innerWidth, 560); high = Math.max(260, innerHeight - view.offsetTop - 60); view.width = wide * dense; view.height = high * dense; view.style.width = `${wide}px`; view.style.height = `${high}px`; pen.setTransform(dense, 0, 0, dense, 0, 0); }
+  addEventListener('resize', size); size();
+
+  async function start() {
+    audio.set(true); audio.wake(); band.stop(); phase = 'loading'; over = null; const key = $('song').value, level = $('level').value, touch = matchMedia('(pointer: coarse)').matches, delay = (+$('delay').value || 0) / 1000; band.auto = $('listen').checked; say.textContent = 'Working the band out.';
+    if (key === 'endless') { await band.load(song(SONGS[0].key)); state = core.create({ seed: Date.now() % 1000, options: { mode: 'endless', songs: SONGS.map((s) => song(s.key)) } }); }
+    else { await band.load(song(key)); while (!band.ready) await new Promise((go) => setTimeout(go, 10)); state = core.create({ options: { song: song(key), level, touch, delay, own } }); band.start(); }
+    phase = 'running'; rest = 0; frames.length = presses.length = 0; say.textContent = key === 'endless' ? 'Play the lowest tile. One wrong key ends it.' : song(key).words;
+  }
+  function pause() {
+    if (phase === 'running') { phase = 'paused'; core.act(state, { t: 'pause' }); band.pause(); say.textContent = 'Paused. P goes on, from the start of the bar.'; }
+    else if (phase === 'paused') { phase = 'running'; band.heard(core.act(state, { t: 'resume' })); if (state.mode === 'song') band.start(state.from, { click: true }); say.textContent = ''; }
+  }
+  // A press goes to the rules in the event itself, with the song time that was heard when the key went down: event.timeStamp, not the moment the page got round to it.
+  function press(t, lane, event) {
+    if (phase !== 'running' || lane < 0) return; const song = state.mode === 'song', at = song ? band.time(event.timeStamp) : 0, lag = state.delay.set + state.delay.own, zero = band.zero, sound = audio.context?.currentTime ?? 0, list = core.act(state, { t, lane, at }); band.heard(list);
+    const hit = list.find((one) => one.t === 'hit'); presses.push({ t, lane, at, lag, zero, delay: band.delay, stamp: event.timeStamp, read: performance.now(), sound, hit: hit ? hit.i : -1, off: hit ? state.tiles[state.notes[hit.i].k].off : null });
+  }
+  addEventListener('keydown', (e) => { if (e.repeat || e.ctrlKey || e.metaKey) return; if (e.code === 'KeyP') { pause(); return; } const lane = core.laneOf(e.code); if (lane < 0 || (phase !== 'running' && /select|input/i.test(e.target.tagName))) return; e.preventDefault(); down[lane]++; press('down', lane, e); });
+  addEventListener('keyup', (e) => { const lane = core.laneOf(e.code); if (lane < 0) return; down[lane] = Math.max(0, down[lane] - 1); press('up', lane, e); });
+  const fingers = new Map(); view.addEventListener('pointerdown', (e) => { e.preventDefault(); view.setPointerCapture(e.pointerId); const lane = Math.max(0, Math.min(3, Math.floor(4 * e.offsetX / wide))); fingers.set(e.pointerId, lane); down[lane]++; press('down', lane, e); });
+  for (const type of ['pointerup', 'pointercancel']) view.addEventListener(type, (e) => { const lane = fingers.get(e.pointerId); if (lane === undefined) return; fingers.delete(e.pointerId); down[lane] = Math.max(0, down[lane] - 1); press('up', lane, e); });
+  $('start').onclick = (e) => { e.target.blur(); start(); }; $('pause').onclick = (e) => { e.target.blur(); pause(); }; document.addEventListener('visibilitychange', () => { if (document.hidden && phase === 'running') pause(); });
+
+  function draw() {
+    const lane = wide / 4, line = high - 70, way = line - 6; pen.clearRect(0, 0, wide, high); pen.font = '16px system-ui, sans-serif'; pen.textAlign = 'center';
+    for (let k = 0; k < 4; k++) { pen.fillStyle = down[k] ? '#d9e8ff' : k % 2 ? '#f7f7f7' : '#eee'; pen.fillRect(k * lane, 0, lane, high); pen.fillStyle = '#111'; pen.font = '600 24px system-ui, sans-serif'; pen.fillText('DFJK'[k], (k + 0.5) * lane, high - 28); }
+    pen.fillStyle = '#111'; pen.fillRect(0, line, wide, 3); if (!state) return; const now = state.mode === 'song' ? band.now() : 0;
+    for (const t of core.drawn(state, state.mode === 'song' ? now : undefined)) {
+      const y = t.y * way, tall = 26, left = Math.min(t.lane, t.twin < 0 ? t.lane : t.twin), both = t.twin >= 0; if (t.state === 1 && !t.holding) continue;
+      pen.fillStyle = t.state === 2 ? '#fff' : t.state === 3 ? '#caa' : both ? '#0a58ca' : '#333'; pen.strokeStyle = '#a00'; pen.lineWidth = 2;
+      if (t.end !== null) { pen.globalAlpha = 0.45; pen.fillRect(t.lane * lane + lane * 0.3, t.end * way, lane * 0.4, Math.max(0, Math.min(y, t.holding ? way : y) - t.end * way)); pen.globalAlpha = 1; }
+      for (const k of both ? [t.lane, t.twin] : [t.lane]) { pen.fillRect(k * lane + 6, y - tall, lane - 12, tall); if (t.state === 2) pen.strokeRect(k * lane + 6, y - tall, lane - 12, tall); } if (both) pen.fillRect(left * lane + 6, y - tall / 2 - 3, Math.abs(t.lane - t.twin) * lane, 6);
+    }
+    pen.fillStyle = '#111'; pen.textAlign = 'left'; pen.font = '18px system-ui, sans-serif'; const n = core.current(state), last = state.last, fresh = last && (state.mode === 'song' ? state.at - last.at < 0.5 : true);
+    pen.fillText(`${state.score}   x${state.times}   chain ${state.chain}${state.crowd === null ? '' : `   crowd ${Math.round(100 * state.crowd)} %`}   ${Math.round(100 * core.progress(state))} %`, 8, 22); if (n) pen.fillText(`string ${NAMES[n.string]}${n.string === 5 ? ' (thin)' : ''}, fret ${n.fret}${n.also ? `, ${n.also.length} more` : ''}`, 8, 44);
+    if (fresh) pen.fillText(`${last.word}${last.off ? ` ${last.off > 0 ? '+' : ''}${Math.round(1000 * last.off)} ms` : ''}`, 8, 66); if (state.mode === 'song') { const part = song(state.key).sections.findLast((s) => s.at <= now); if (part) pen.fillText(part.name, 8, 88); else pen.fillText(`${Math.ceil(-now)}`, 8, 88); }
+  }
+  // the rules run in steps of their own, all of them with the song time read once a picture
+  function look(t) {
+    requestAnimationFrame(look); const real = t - then, gone = Math.min(0.25, real / 1000); then = t;
+    if (phase === 'running') { frames.push(real); rest += gone; const clock = state.mode === 'song' ? band.now() : undefined; while (rest >= core.STEP) { rest -= core.STEP; core.step(state, { clock }); } band.heard(core.take(state));
+      if (state.done) { phase = 'over'; over = core.result(state); own = over.own ?? own; const w = core.verdict(over); say.textContent = `${w.word}. ${w.text} ${over.score} points. Start plays again.`; } }
+    draw();
+  }
+  requestAnimationFrame((t) => { then = t; look(t); });
+  window.__lab = { core, band, audio, song, start, pause, frames, presses, get state() { return state; }, get phase() { return phase; }, get over() { return over; } };
+</script>
+</html>

@@ -1,5 +1,7 @@
 # Studio exhibit and workshop revision · 2026-09-26
 
+> 2026-12-29: the studio room this describes was replaced by the hall of Project Arcade (`tools/studio-play-20270119/arcade.md`); its files left the repository with it.
+
 The room now presents all 16 projects using the current main-site animation
 sources at progress zero. Its established cabinet layout, navigation, project
 pages and return buttons remain in use. Guitar Education Kit occupies the

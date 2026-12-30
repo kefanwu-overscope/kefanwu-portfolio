@@ -1,0 +1,296 @@
+diff --git a/play/20270119/steering.js b/play/20270119/steering.js
+index 4a9b73e8..ce40f9ea 100644
+--- a/play/20270119/steering.js
++++ b/play/20270119/steering.js
+@@ -1,6 +1,6 @@
+-// The steering project's two games. Autocross: a timed run through cones, seen from behind the car, with the project's own steering system at the lower
+-// edge; the visitor turns its hand wheel (or drags on the road, or uses the arrow keys), throttle and brake work by themselves. By hand: the same steering
+-// system large, to feel the free play at every reversal. One switch in both: 5 degrees or about 1 degree of free play, on the same model.
++// The steering project's two games. Autocross: a timed run through cones, seen from behind the car, with the project's own steering system in the
++// dial; the visitor turns its hand wheel (or drags on the road, puts a thumb on the pad, or uses the arrow keys), throttle and brake work by themselves. By hand: the same steering
++// system large, to feel the free play at every reversal. With 5 degrees or about 1 degree of free play, on the same model.
+ // Rules: steering-core.js, steering-course.js. Pictures: steering-look.js, steering-rig.js and the race pair's modules. Notes: tools/studio-play-20270119/steering.md.
+ import * as THREE from 'three';
+ import * as core from './steering-core.js';
+@@ -26,11 +26,9 @@ export async function create(ctx) {
+   const world = ctx.own(createRaceWorld({ renderer, textures, course: raceCourse(), simple })), car = ctx.own(createRaceCar({ textures, shade, simple, fine: false })), eye = createRaceCamera(camera, { calm: ctx.reducedMotion }), lights = ctx.own(createGateLights()), rig = ctx.own(createSteeringRig({ model }));
+   // (the car's close-up is never asked for: 1.1 MB more on the wire, and no camera here comes near enough to need it)
+   car.fitBrakes(brake); world.scene.add(car.root, lights.root); eye.flight = 1.5; ctx.progress(0.8);
+-  // the steering system over the lower edge of the race picture: its own small scene, drawn on top
+-  const over = new THREE.Scene(), overEye = new THREE.PerspectiveCamera(20, 2, 1, 40); over.environment = world.environment.texture; over.environmentIntensity = 1.5;
++  // the steering system in the dial: its own small scene, copied into the round window of the interface (hud.parts.port)
++  const over = new THREE.Scene(), overEye = new THREE.PerspectiveCamera(20, 2, 1, 40); over.environment = world.environment.texture; over.environmentIntensity = 1.5; over.background = new THREE.Color(0x0b1118);
+   { const key = new THREE.DirectionalLight(0xfff4e6, 3.0), rim = new THREE.DirectionalLight(0xc9dcff, 2.6), low = new THREE.DirectionalLight(0xffc896, 0.5); key.position.set(2.5, 5, -5); rim.position.set(-3, 4, 4); low.position.set(0, -2, -5); over.add(key, rim, low); }
+-  // a soft dark behind it, so that steel and carbon stand off the road
+-  const dark = new THREE.Mesh(ctx.own(new THREE.PlaneGeometry(2, 2)), ctx.own(new THREE.ShaderMaterial({ blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, depthTest: false, depthWrite: false, uniforms: { uSide: { value: 0 } }, vertexShader: 'varying vec2 vQ; void main() { vQ = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'varying vec2 vQ; uniform float uSide; void main() { float across = mix(1.0, 1.0 - smoothstep(0.40, 1.0, vQ.x), uSide), down = 1.0 - smoothstep(0.30, 1.0, vQ.y); gl_FragColor = vec4(0.030, 0.028, 0.026, 0.86 * across * down); }' }))); dark.frustumCulled = false; dark.renderOrder = -5; over.add(dark);
+   // by hand: the light of the project pages, on a dark plate
+   const lit = stage.light({ environment: world.environment.texture, environmentIntensity: 1.5, radius: 2.6, from: [2.4, 6, -3.4], center: [0, 1.4, 0], key: 2.6, fill: 0.25, hemisphere: 0.25 }); lit.key.shadow.normalBias *= 3; stage.scene.background = new THREE.Color(0x0f0d0b);
+   { const rim = new THREE.DirectionalLight(0xc9dcff, 2.4), warm = new THREE.DirectionalLight(0xffc27a, 1.1); rim.position.set(-3.5, 3.5, 4); warm.position.set(5, 1.6, 1.5); stage.scene.add(rim, warm);
+@@ -39,20 +37,13 @@ export async function create(ctx) {
+   const floor = new THREE.Mesh(plate, ctx.own(new THREE.MeshStandardMaterial({ color: 0x1b1814, roughness: 0.86, metalness: 0, vertexColors: true, transparent: true }))); floor.receiveShadow = true; stage.scene.add(floor);
+ 
+   // ---- the controls ----
+-  let setting = 'now', grab = null; const runs = {}; // runs: the last run with each setting, in this visit
+-  const freeplay = hud.switch({ label: 'Free play', slot: 'right', value: setting, options: [{ value: 'mk7', label: '5°', note: 'Mk.7' }, { value: 'now', label: 'About 1°', note: 'Now' }], keys: ['Space'], onChange: (value) => { setting = value; } });
+-  const lamps = hud.lamps({ label: 'The course' });
+-  // by hand: which needle is which
+-  const words = document.createElement('p'); words.style.cssText = 'margin:0;display:grid;gap:10px;font:700 min(calc(20 * var(--u)),5vw)/1.2 var(--arcade-face);color:var(--arcade-text)';
+-  for (const [word, tint] of [['Wheel', '#fffaf0'], ['Rack', '#ff9a26']]) { const row = document.createElement('span'), mark = document.createElement('i'); row.style.cssText = 'display:flex;align-items:center;gap:min(12px,2.5vw)'; mark.style.cssText = `flex:none;width:min(30px,6vw);height:7px;background:${tint};clip-path:polygon(0 35%,100% 0,100% 100%,0 65%)`; row.append(mark, word); words.append(row); }
+-  const legend = hud.custom(words, { slot: 'left', name: 'Needles' }); legend.hide(true);
+-  // at a keyboard: the two keys that steer, on the deck until the visitor has steered
+-  const caps = document.createElement('p'); caps.style.cssText = 'margin:0;display:flex;align-items:center;gap:8px;font:700 calc(20 * var(--u))/1.2 var(--arcade-face);color:var(--arcade-text);transition:opacity var(--arcade-cool)';
+-  for (const arrow of ['\u2190', '\u2192']) { const cap = document.createElement('kbd'); cap.style.cssText = 'display:grid;place-items:center;width:calc(50 * var(--u));height:calc(48 * var(--u));border-radius:7px;font:inherit;background:var(--arcade-sheet);box-shadow:inset 0 1px 0 var(--arcade-fold),0 4px 0 #0c0b0a,0 5px 12px rgba(0,0,0,.5)'; cap.textContent = arrow; caps.append(cap); } { const word = document.createElement('span'); word.textContent = 'Steer'; word.style.marginLeft = '8px'; caps.append(word); }
+-  const keyHint = hud.custom(caps, { slot: 'center', name: 'Steering keys' }), fine = matchMedia('(hover: hover) and (pointer: fine)').matches; let steered = 0; const hinted = () => keyHint.hide(!fine || ctx.mode === 'hand' || ctx.width < 1000 || ctx.height < 560);
++  let play = 'now', grab = null, thumb = 0; const runs = {}; // play: the free play one drives with; runs: the last run with each, in this visit
++  const WORDS = { now: 'Free play about 1°', mk7: 'Free play 5°' }, GAP = { now: 0.05, mk7: 0.25 }; // (the gap in the dial's ring, half of it, as a share of its side: five times as wide for five degrees)
++  hud.keys([[['←', '→'], 'Steer']]); hud.onThumbs = ({ steer }) => { thumb = steer; };
++  const port = hud.parts.port(), picture = document.createElement('canvas'), pen = picture.getContext('2d'); picture.style.borderRadius = '50%'; port.append(picture);
+   // A finger or the mouse: at the wheel's rim it turns it as a hand would, round its middle; on its middle or at its bottom, and anywhere else, it steers by how
+   // far it goes to the side (a pull to the right at the bottom of a real wheel turns it left: nobody means that here). Decided where it touches down.
+-  const strip = { x: 0, y: 0, width: 1, height: 1, up: 0 }, hand = { wheel: 0, column: 0, gap: 0 };
++  const strip = { x: 0, y: 0, width: 1, height: 1 }, hand = { wheel: 0, column: 0, gap: 0 };
+   const most = () => (ctx.mode === 'hand' ? HAND_MOST : WHEEL_MOST), wheelAt = () => { if (ctx.mode === 'hand') { const at = rig.seen(camera); return { x: at.x * ctx.width, y: at.y * ctx.height, r: at.radius * ctx.height }; } const at = rig.seen(overEye); return { x: strip.x + at.x * strip.width, y: strip.y + at.y * strip.height, r: at.radius * strip.height }; };
+   input.on('down', (pointer) => {
+     if (grab) return; pointer.claim('play'); const at = wheelAt(), x = pointer.x - at.x, y = pointer.y - at.y, far = Math.hypot(x, y) / at.r, on = far < 1.3;
+@@ -85,19 +76,12 @@ export async function create(ctx) {
+   });
+ 
+   // ---- where things stand in the picture ----
+-  const free = { x: 0, y: 0, width: 1, height: 1 }; let offset = null, shown = 0, upright = false; // shown: how far the steering system has come up
+-  const aim = () => {
+-    // a computer: in the lower left corner, over the display, clear of the car and of the road ahead; a phone held upright: below the car, where the thumbs are
+-    const { x, y, width, height } = hud.free(), end = Math.max(y + height, hud.floor()); upright = ctx.width < ctx.height * 0.85; Object.assign(free, { x, y, width, height });
+-    const tall = upright ? clamp(height * 0.48, 150, 340) : clamp((end - y) * 0.66, 110, 540), wide = upright ? ctx.width : Math.min(tall * 1.3, ctx.width * 0.42); Object.assign(strip, { width: wide, height: tall, x: 0, y: end - tall }); dark.material.uniforms.uSide.value = upright ? 0 : 1;
+-    overEye.aspect = wide / tall; const e = 15 * DEG, a = (upright ? 10 : 16) * DEG, far = 7.6, half = 1.46, up = 1.66; overEye.fov = 2 * Math.atan(half / far) / DEG; overEye.position.set(-Math.sin(a) * Math.cos(e) * far, up + Math.sin(e) * far, -Math.cos(a) * Math.cos(e) * far); overEye.lookAt(0, up, 0); overEye.updateProjectionMatrix(); overEye.updateMatrixWorld();
+-  };
+-  // the car's place in the picture: over the steering system while that shows
+-  function centre(dt, cut) {
+-    const cover = upright ? strip.height * 1.16 * shown : 84 * shown, aside = upright ? 0 : strip.width * 0.16 * shown, to = [ctx.width / 2 - free.x - free.width / 2 - aside, ctx.height / 2 - free.y - (free.height - cover) / 2], k = cut || !offset ? 1 : 1 - Math.exp(-8 * dt); offset = offset ? offset.map((at, i) => at + (to[i] - at) * k) : to; camera.setViewOffset(ctx.width, ctx.height, ...offset, ctx.width, ctx.height);
+-  }
++  const free = { x: 0, y: 0, width: 1, height: 1 }; let upright = false;
++  { overEye.aspect = 1; const e = 15 * DEG, a = 16 * DEG, far = 7.6, up = 1.66; overEye.fov = 2 * Math.atan(1.78 / far) / DEG; overEye.position.set(-Math.sin(a) * Math.cos(e) * far, up + Math.sin(e) * far, -Math.cos(a) * Math.cos(e) * far); overEye.lookAt(0, up, 0); overEye.updateProjectionMatrix(); overEye.updateMatrixWorld(); }
++  const aim = () => { const { x, y, width, height } = hud.free(), at = port.getBoundingClientRect(); Object.assign(free, { x, y, width, height }); upright = ctx.width < ctx.height * 0.85; Object.assign(strip, { x: at.x, y: at.y, width: at.width || 1, height: at.height || 1 }); };
+ 
+-  const { gates, route, routeOf, finish } = course(), last = gates.at(-1), lastGate = { x: last.y, z: last.x, heading: last.heading, width: 2 * last.half }, look = {}, spot = {}; let rolled = 0, rested = 0, swing = 0, seen = null;
++  const { gates, route, routeOf, finish } = course(), last = gates.at(-1), lastGate = { x: last.y, z: last.x, heading: last.heading, width: 2 * last.half }, look = {}, spot = {}; let rolled = 0, rested = 0, swing = 0, seen = null, racing = false, costs = 0;
++  const STEP = 2, road = Array.from({ length: Math.floor(route.length / STEP) }, (_, k) => { route.at(k * STEP, 0, spot); return [spot.y, spot.x]; }); hud.parts.map.set(road, { step: STEP, closed: false, scale: 2.2 });
+   const ahead = (s) => (d) => { route.at(routeOf(s) + d, 0, spot); return { x: spot.y, z: spot.x }; };
+   // At the end the camera walks round the car from behind it to the picture of the result, at a car's length or more all the way (straight there it would brush the wing).
+   const WALK = 2.4, walk = { left: 0, round: 0, out: 0, up: 0, fov: 0, aim: new THREE.Vector3() }, target = new THREE.Vector3(); let walked = false;
+@@ -111,83 +95,86 @@ export async function create(ctx) {
+     const round = look.heading + from + (to - from) * k, out = walk.out + (Math.hypot(x, z) - walk.out) * k; target.copy(eye.aim).sub(car.root.position); target.lerpVectors(walk.aim, target, ease(Math.min(1, 2 * (1 - walk.left / WALK)))).add(car.root.position); // (it looks at the car early, or the car would leave the picture)
+     camera.position.set(look.x + Math.sin(round) * out, walk.up + (camera.position.y - walk.up) * k, look.z + Math.cos(round) * out); camera.fov = walk.fov + (camera.fov - walk.fov) * k; camera.lookAt(target); camera.updateProjectionMatrix();
+   }
+-  // The strip is first seen when the red button has been pressed. Drawn once before that, into one pixel, it is ready then (left out, the picture stood still for a second).
++  // The dial is first seen when the start button has been pressed. Drawn once before that, into one pixel, it is ready then (left out, the picture stood still for a second).
+   function warm() {
+     const { autoClear, shadowMap } = renderer, shadows = shadowMap.autoUpdate; renderer.autoClear = false; shadowMap.autoUpdate = false; renderer.setScissorTest(true); renderer.setScissor(0, 0, 1, 1); renderer.setViewport(0, 0, 1, 1);
+     renderer.render(over, overEye); renderer.setScissorTest(false); renderer.setViewport(0, 0, ctx.width, ctx.height); renderer.autoClear = autoClear; shadowMap.autoUpdate = shadows;
+   }
++  // The dial's picture: into the lower left corner of the same canvas first, copied out; the race is then drawn over it.
++  function dial() {
++    const side = Math.round(strip.width), ratio = renderer.getPixelRatio(), n = Math.floor(side * ratio), { shadowMap, domElement } = renderer, shadows = shadowMap.autoUpdate; if (n < 8) return; if (picture.width !== n) picture.width = picture.height = n;
++    shadowMap.autoUpdate = false; renderer.setScissorTest(true); renderer.setScissor(0, 0, side, side); renderer.setViewport(0, 0, side, side); renderer.render(over, overEye); pen.drawImage(domElement, 0, domElement.height - n, n, n, 0, 0, n, n);
++    renderer.setScissorTest(false); renderer.setViewport(0, 0, ctx.width, ctx.height); shadowMap.autoUpdate = shadows;
++  }
+   let showing = '';
+   const autocross = {
+-    value: 'autocross', ...games.autocross, core, options: () => ({ play: setting }), view: viewOf, angles: ANGLES, runOn: true, linger: 1.1,
++    core, options: (value) => ({ play: value }), view: viewOf, angles: ANGLES, runOn: true, linger: 1.1,
+     figure: seconds, demo: { skill: 0.9 },
+-    input: () => (grab ? { steer: grab.angle / WHEEL_MOST, play: setting } : { key: keys(), play: setting }),
++    input: () => ({ play, ...(grab ? { steer: grab.angle / WHEEL_MOST } : thumb ? { steer: thumb } : { key: keys() }) }),
+     draw({ view, state, events, dt, phase, time }) {
+-      if (showing !== 'autocross' || !view) return;
++      if (showing !== 'run' || !view) return;
+       carOf(view, look); rolled += look.speed * dt; look.distance = rolled; car.update(look, dt); look.contacts = car.contacts(look.contacts);
+       for (const one of events) {
+         if (one.type === 'cone') world.hitCone(one.cone, one.vy, one.vx); else if (one.type === 'gate') lights.went(one.gate, true); else if (one.type === 'miss') lights.went(one.gate, false);
+         else if (one.type === 'back') { ctx.runner.cut(); eye.cut(); }
+       }
+-      const standing = phase === 'start', resting = state.done && phase === 'done', racing = !standing && !resting, calm = ctx.reducedMotion, low = upright ? 1 : clamp(0.52 * ctx.height / free.height, 1, 1.6); if (!resting) rested = time; // (low: the picture is a low strip there, so further away)
++      const standing = phase === 'start', resting = state.done && phase === 'done', calm = ctx.reducedMotion, low = upright ? 1 : clamp(0.52 * ctx.height / free.height, 1, 1.6); racing = !standing && !resting; if (!resting) rested = time; // (low: the picture is a low strip there, so further away)
+       if (!resting) walked = false; else if (!calm) goRound(dt); if (resting && !calm) eye.cut();
+       if (resting) { eye.near(look, { round: 0.66 + (calm ? 0 : 0.10 * Math.sin((time - rested) * 0.2)), out: 6.4 * low, up: 0.85, on: upright ? 0.42 : 0.44, along: upright ? 0.1 : 0.2, fov: 36, name: 'rest', tallOut: 1.95, tallFov: 1.4 }, dt); between(); }
+-      else if (standing) { eye.near(look, { round: (upright ? 2.80 : 2.62) + (calm ? 0 : 0.05 * Math.sin(time * 0.25)), out: 4.5 * low, up: 1.05, on: upright ? 0.34 : 0.45, along: upright ? 1.5 : 2.6, fov: 44, name: 'start', tallOut: 2.3, tallFov: 1.36 }, dt); } else eye.chase(look, ahead(view[10]), dt, { close: upright ? 1.32 : 1.1 });
+-      if (seen !== phase) { seen = phase; aim(); } shown = calm ? +racing : clamp(shown + (racing ? 1 : -1) * dt / 0.5);
++      else if (standing) { eye.near(look, { round: (upright ? 2.80 : 2.62) + (calm ? 0 : 0.05 * Math.sin(time * 0.25)), out: 4.9 * low, up: 1.05, on: upright ? 0.34 : 0.45, along: upright ? 1.5 : 0.9, fov: 44, name: 'start', tallOut: 2.3, tallFov: 1.36 }, dt); } else eye.chase(look, ahead(view[10]), dt, { close: upright ? 1.32 : 1.1 });
++      if (seen !== phase) { seen = phase; aim(); if (phase === 'paused') hud.parts.plan(road, routeOf(view[10]), [], { step: STEP, closed: false }); }
+       camera.updateMatrixWorld(); lights.update(state.done ? gates.length : state.at, time, dt, calm); world.update(look, camera, dt);
+       // before the start the wheel swings once by itself, so that one sees what it is and that the rack waits
+-      let { 8: wheel, 9: column } = view; if (phase === 'countdown') { swing += dt; wheel = grab ? grab.angle : keys() ? keys() * 20 : calm ? 0 : 16 * Math.sin(Math.min(1, swing / 2) * 2 * Math.PI); hand.column = lash(hand.column, wheel, core.degrees(setting)); column = hand.column; } else { swing = 0; hand.column = column; }
+-      if (state.running && steered < 1.2 && (steered += state.wheel ? dt : 0) >= 1.2) caps.style.opacity = '0';
++      let { 8: wheel, 9: column } = view; if (phase === 'countdown') { swing += dt; wheel = grab ? grab.angle : thumb ? thumb * WHEEL_MOST : keys() ? keys() * 20 : calm ? 0 : 16 * Math.sin(Math.min(1, swing / 2) * 2 * Math.PI); hand.column = lash(hand.column, wheel, core.degrees(play)); column = hand.column; } else { swing = 0; hand.column = column; }
+       rig.set(wheel, column); motor.set({ speed: look.speed, drive: phase === 'countdown' ? 0 : view[12], slip: Math.max(...look.scrub) });
+-      if (state.running || state.done) lamps.set(state.share); if (!dt || phase === 'start') centre(0, true); else centre(dt, calm);
++      if (!racing) return; const { parts } = hud, added = core.CONE_COSTS * state.hits + core.MISS_COSTS * state.missed;
++      parts.clock(state.time + added); parts.lap(Math.min(state.at, gates.length), gates.length, state.share, 'Gate'); parts.speed(3.6 * look.speed); parts.gauge({ value: wheel / WHEEL_MOST, play: GAP[play], word: WORDS[play] }); parts.steer(wheel / WHEEL_MOST); parts.map.at(routeOf(view[10]), look.heading);
++      if (added !== costs) { costs = added; parts.chips([state.hits && { text: `${state.hits} cone${state.hits > 1 ? 's' : ''}  +${core.CONE_COSTS * state.hits} s` }, state.missed && { text: `${state.missed} missed  +${core.MISS_COSTS * state.missed} s` }].filter(Boolean)); }
+     },
+     render({ renderer }) {
+-      if (showing !== 'autocross') { renderer.render(stage.scene, camera); return; }
+-      const { toneMappingExposure: kept, autoClear } = renderer; renderer.toneMappingExposure = 1.3; renderer.render(world.scene, camera);
+-      if (shown > 0) {
+-        const away = (1 - ease(shown)) * strip.height, floorAt = ctx.height - strip.y - strip.height; renderer.autoClear = false; renderer.clearDepth(); renderer.setScissorTest(true); renderer.setScissor(strip.x, Math.max(0, floorAt), strip.width, strip.height + 40); renderer.setViewport(strip.x, floorAt - away, strip.width, strip.height);
+-        const { shadowMap } = renderer, shadows = shadowMap.autoUpdate; shadowMap.autoUpdate = false; renderer.render(over, overEye); shadowMap.autoUpdate = shadows; renderer.setScissorTest(false); renderer.setViewport(0, 0, ctx.width, ctx.height); renderer.autoClear = autoClear;
+-      }
+-      renderer.toneMappingExposure = kept;
++      if (showing !== 'run') { renderer.render(stage.scene, camera); return; }
++      if (racing) dial(); const { toneMappingExposure: kept } = renderer; renderer.toneMappingExposure = 1.3; renderer.render(world.scene, camera); renderer.toneMappingExposure = kept;
+     },
+-    display: ({ time, hits, missed }) => { const added = core.CONE_COSTS * hits + core.MISS_COSTS * missed; return { big: (time + added).toFixed(1), ...(added ? { up: `+${added} S`, down: 'ADDED' } : { up: 'CLEAN', down: 'RUN' }) }; },
++    facts: ({ at, time, hits, missed }) => [[`${Math.min(at, gates.length)}/${gates.length}`, 'Gates'], [(time + core.CONE_COSTS * hits + core.MISS_COSTS * missed).toFixed(1), 'Seconds']],
+     react: {
+       gate: ({ clean, streak }) => (clean ? { sound: 'gate', rate: NOTES[Math.min(NOTES.length - 1, Math.floor((streak - 1) / 2))] } : null),
+-      cone: ({ counts }) => (counts ? { sound: 'cone', flash: '+2 s', tone: 'miss', hit: true } : 'cone'),
+-      miss: ({ counts }) => ({ sound: 'miss', flash: counts ? 'Missed gate +20 s' : 'Missed gate', tone: 'miss', hit: true }),
++      cone: ({ counts }) => (counts ? { sound: 'cone' } : 'cone'),
++      miss: ({ counts }) => ({ sound: 'miss', flash: 'Missed gate', kind: 'miss' }),
+       knock: ({ size, speed }) => ({ sound: 'knock', gain: 0.25 + 0.75 * size * (0.5 + 0.5 * speed), rate: 1.25 - 0.25 * size }),
+     },
+-    outcome(result, { best, fresh }) {
+-      const { total, cones, missed, play } = result, other = play === core.FREE_PLAY.mk7 ? 'now' : 'mk7', name = { now: 'about 1°', mk7: '5°' }, before = play === null ? null : runs[other]; if (play !== null) runs[other === 'now' ? 'mk7' : 'now'] = total;
++    outcome({ total, cones, missed }) {
++      const own = ctx.mode, other = own === 'now' ? 'mk7' : 'now', name = { now: 'about 1°', mk7: '5°' }, before = runs[other]; runs[own] = total;
+       const what = [cones && `${cones} cone${cones > 1 ? 's' : ''}`, missed && `${missed} missed gate${missed > 1 ? 's' : ''}`].filter(Boolean).join(' and '), text = what ? `${what[0].toUpperCase()}${what.slice(1)}: +${core.CONE_COSTS * cones + core.MISS_COSTS * missed} s.` : 'Clean run.';
+       // (against the last run with the other steering, when the two can be compared at all)
+-      const apart = before === null || before === undefined ? NaN : total - before, detail = Math.abs(apart) < 15 ? `${Math.abs(apart).toFixed(1)} s ${apart > 0 ? 'slower' : 'faster'} than with ${name[other]}.` : '';
+-      return { text, detail, ...(fresh && best === null ? { up: 'FIRST', down: 'TIME' } : {}), offer: { label: play === null || other === 'mk7' ? 'Same run, 5°' : 'Same run, about\u00a01°', run: () => { setting = other; freeplay.set(other); } } };
++      const apart = before === undefined ? NaN : total - before, close = Math.abs(apart) < 15, rows = close && ['now', 'mk7'].map((one) => ({ name: games[one].note, value: runs[one].toFixed(2), me: one === own }));
++      return { text, detail: close ? `${Math.abs(apart).toFixed(1)} s ${apart > 0 ? 'slower' : 'faster'} than with ${name[other]}.` : '', ...(rows ? { rows } : {}), offer: { label: `Same run, ${name[other].replace(' ', '\u00a0')}`, run: () => { ctx.act.mode(other).then(() => ctx.act.start()); } } };
+     },
+   };
+ 
+   const byHand = {
+-    value: 'hand', ...games.hand, free: true, state: hand,
++    value: 'hand', ...games.hand, free: true, state: hand, setting: { name: 'play', label: 'Free play', value: 'mk7', options: [{ value: 'mk7', label: '5°' }, { value: 'now', label: 'About 1°' }] },
+     update(dt) {
+       const way = keys(), before = hand.wheel; hand.wheel = grab ? clamp(grab.angle, -HAND_MOST, HAND_MOST) : way ? clamp(hand.wheel + way * 70 * dt, -HAND_MOST, HAND_MOST) : hand.wheel;
+-      const play = core.degrees(setting), was = hand.gap; hand.column = lash(hand.column, hand.wheel, play); hand.gap = clamp((hand.wheel - hand.column) / (play / 2), -1, 1);
+-      if (Math.abs(hand.gap) === 1 && was !== hand.gap && hand.wheel !== before) ctx.event({ type: 'knock', size: play / 5, speed: clamp(Math.abs(hand.wheel - before) / Math.max(dt, 1e-3) / 300) });
++      const wide = core.degrees(play), was = hand.gap; hand.column = lash(hand.column, hand.wheel, wide); hand.gap = clamp((hand.wheel - hand.column) / (wide / 2), -1, 1);
++      if (Math.abs(hand.gap) === 1 && was !== hand.gap && hand.wheel !== before) ctx.event({ type: 'knock', size: wide / 5, speed: clamp(Math.abs(hand.wheel - before) / Math.max(dt, 1e-3) / 300) });
+     },
+     // before it is touched it turns by itself, slowly, and the rack can be seen to wait
+-    draw({ phase, time }) { if (phase === 'start') { hand.wheel = ctx.reducedMotion ? 0 : 34 * Math.sin(time * 0.75); hand.column = lash(hand.column, hand.wheel, core.degrees(setting)); } rig.set(hand.wheel, hand.column); }, react: autocross.react,
++    draw({ phase, time }) { if (phase === 'start') { hand.wheel = ctx.reducedMotion ? 0 : 34 * Math.sin(time * 0.75); hand.column = lash(hand.column, hand.wheel, core.degrees(play)); } rig.set(hand.wheel, hand.column); if (phase === 'running') { const { parts } = hud, side = (v) => `${Math.abs(v).toFixed(0)}°`; parts.figure(side(hand.wheel), 'Wheel'); parts.plates('Rack', side(hand.column), WORDS[play]); } }, react: autocross.react,
+   };
+-  const front = () => { if (ctx.mode === 'hand') ctx.place(ctx.fit({ box: new THREE.Box3(new THREE.Vector3(-1.5, 0.1, -0.9), new THREE.Vector3(1.5, 3.3, 1.2)), yaw: 180 - 18, pitch: 12, fill: 1.1 })); };
++  input.on('key', (code) => { if (code === 'Space' && ctx.mode === 'hand') { play = play === 'mk7' ? 'now' : 'mk7'; hud.flash(WORDS[play]); } });
++  const front = () => { if (ctx.mode === 'hand') ctx.place(ctx.fit({ box: new THREE.Box3(new THREE.Vector3(-1.5, 0.1, -0.9), new THREE.Vector3(1.5, 3.3, 1.2)), yaw: 180 - 18, pitch: 12, fill: 1.0 })); };
+ 
+   return {
+-    modes: [autocross, byHand], state: hand, // (what a test reads while the wheel is turned by hand)
++    modes: [{ value: 'now', ...games.now, ...autocross }, { value: 'mk7', ...games.mk7, ...autocross }, byHand], state: hand, // (what a test reads while the wheel is turned by hand)
+     async mode(value) {
+       // (while the other game's picture is still being prepared, the one that was there stays)
+       const large = value === 'hand'; grab = null; if (!large) { await renderer.compileAsync(world.scene, camera); await renderer.compileAsync(over, overEye); await renderer.compileAsync(rig.root, overEye, over); if (ctx.signal.aborted) return; }
+-      showing = value; Object.assign(hand, { wheel: 0, column: 0, gap: 0 }); (large ? stage.scene : over).add(rig.root); legend.hide(!large); hinted(); rig.scale(large ? 90 : 45); rig.set(0, 0); eye.cut(); lamps.clear();
+-      if (large) { camera.clearViewOffset(); offset = null; camera.fov = 30; camera.near = 1; camera.far = 60; camera.updateProjectionMatrix(); front(); await renderer.compileAsync(stage.scene, camera); }
++      showing = large ? 'hand' : 'run'; stage.centered = !large; hud.parts.dial(!large); hud.parts.map.el.hidden = large; Object.assign(hand, { wheel: 0, column: 0, gap: 0 }); (large ? stage.scene : over).add(rig.root); rig.scale(large ? 90 : 45); rig.set(0, 0); eye.cut();
++      if (large) { camera.fov = 30; camera.near = 1; camera.far = 60; camera.updateProjectionMatrix(); front(); await renderer.compileAsync(stage.scene, camera); }
+       else { camera.near = 0.08; camera.far = 1200; aim(); eye.start({ x: 0, z: 0, heading: 0 }); warm(); }
+     },
+     enter() { aim(); front(); },
+-    resize(width, height, { cut } = {}) { hinted(); aim(); if (ctx.mode === 'hand') front(); else if (cut) offset = null; },
+-    again() { grab = null; rolled = 0; swing = 0; Object.assign(hand, { wheel: 0, column: 0, gap: 0 }); world.reset(); lights.reset(); car.reset(); eye.cut(); lamps.clear(); if (ctx.phase === 'countdown' || ctx.phase === 'start') seen = null; },
++    resize() { aim(); if (ctx.mode === 'hand') front(); },
++    again() { play = ctx.mode === 'hand' ? ctx.setting : ctx.mode; grab = null; thumb = 0; rolled = 0; swing = 0; costs = -1; Object.assign(hand, { wheel: 0, column: 0, gap: 0 }); world.reset(); lights.reset(); car.reset(); eye.cut(); if (ctx.phase === 'countdown' || ctx.phase === 'start') seen = null; },
+   };
+ }
+diff --git a/play/20270119/shell.js b/play/20270119/shell.js
+index 80ff3895..c2fd61e5 100644
+--- a/play/20270119/shell.js
++++ b/play/20270119/shell.js
+@@ -17,7 +17,7 @@ export const RELEASE = '20270119';
+ // ready    true only when finished: the room offers those alone. (The bench opens any.)
+ export const PLAYS = Object.freeze([
+   { key: 'steering', exhibit: 'steering', project: 'steering', kind: 'stage', ready: true, title: 'Cone Rush', sign: 'CONE RUSH', line: 'Autocross. You only steer. Aim for the amber lights.',
+-    games: { autocross: { label: 'Autocross' }, hand: { label: 'By hand', sign: 'BY HAND', line: 'Turn the wheel. The rack answers once the free play is taken up.' } } },
++    games: { now: { label: 'About 1°', note: 'Free play now' }, mk7: { label: '5°', note: 'Free play on Mk.7' }, hand: { label: 'By hand', note: 'Feel the gap', sign: 'BY HAND', line: 'Turn the wheel. The rack answers once the free play is taken up.' } } },
+   { key: 'brakeSim', exhibit: 'brakeSim', project: 'brakeSim', kind: 'stage', title: 'Hot Lap', sign: 'HOT LAP', line: 'One lap. You only brake. Keep the disc warm, not too hot.', ready: true },
+   { key: 'pool', exhibit: 'pool', project: 'pool', kind: 'stage', title: 'Pool Sniper', sign: 'POOL SNIPER', line: '8-Ball or 9-Ball.', ready: true },
+   { key: 'weld', prop: 'weldingCart', project: 'steering', kind: 'stage', title: 'TIG Master', sign: 'TIG MASTER', line: 'Move the torch, feed the rod and hold the current, all at once.' },
+diff --git a/play/20270119/names.js b/play/20270119/names.js
+index ec842b43..d2907937 100644
+--- a/play/20270119/names.js
++++ b/play/20270119/names.js
+@@ -10,7 +10,7 @@
+ const INK = '#0b1118', WHITE = '#ffffff';
+ export const COLORS = Object.freeze({ red: { color: '#e2200f', on: WHITE }, orange: { color: '#ff6a1f', on: INK }, yellow: { color: '#ffc51f', on: INK }, green: { color: '#72c92b', on: INK }, cyan: { color: '#35b8f0', on: INK } });
+ export const NAMES = {
+-  steering: { lines: ['CONE', 'RUSH'], about: 'Autocross against the clock. You only steer.', accent: 'orange', needs: 'race', hands: true, first: 'time', dial: 'steer', thumbs: ['steer'] },
++  steering: { lines: ['CONE', 'RUSH'], about: 'Autocross against the clock. You only steer.', accent: 'orange', needs: 'race', first: 'time', dial: 'steer', thumbs: ['steer'] },
+   brakeSim: { lines: ['HOT', 'LAP'], about: 'One lap. You only brake. Keep the disc warm.', accent: 'red', needs: 'race', hands: true, first: 'score', dial: 'heat', thumbs: ['brake'] },
+   drive: { lines: ['FULL', 'THROTTLE'], size: [1.2, 0.53], about: 'Three laps, five rivals. Steering, throttle and brake are yours.', accent: 'yellow', needs: 'race', first: 'place', dial: 'revs', thumbs: ['steer', 'brake', 'throttle'] },
+   javelin: { lines: ['STRAIGHT', 'UP'], size: [0.60, 1.25], about: 'Take off, tip over, race. Stand up to brake.', accent: 'green', needs: 'race', first: 'place', dial: 'tilt', thumbs: ['steer', 'lever'], lever: { up: 'Stand up', down: 'Tip over', back: true } },
+diff --git a/tools/play-tests/steering-browser.cjs b/tools/play-tests/steering-browser.cjs
+index 36d7fb5b..f16b921e 100644
+--- a/tools/play-tests/steering-browser.cjs
++++ b/tools/play-tests/steering-browser.cjs
+@@ -12,7 +12,7 @@ async function main() {
+   const open = async (more, options) => { if (page) await page.context().close(); page = await lab.open(`play=steering&seed=7&project=none${more}`, options); hooks = page.hooks; await page.phase(['start', 'running', 'failed']); assert.equal(await phase(), 'start', await hooks((p) => p.error)); await page.settled(); };
+   const words = async () => ({ ...await page.evaluate(() => { const text = (one) => document.querySelector(one)?.textContent.replace(/\s+/g, ' ').trim(); return { line: text('.start .about, .end .said'), offer: text('.end [data-do="offer"]'), figure: text('.end .title .n > span') }; }), focus: await page.focused() });
+   // a run with a bot, time by hand: to its end
+-  const drive = (skill, play) => hooks((p, [how, which]) => { p.manual(true); if (which) p.control('Free play').set(which); p.start({ countdown: false }); p.bot(how); for (let i = 0; i < 60 * 130 && p.phase !== 'done'; i++) p.step(1 / 60, { draw: i % 6 === 0 }); for (let i = 0; i < 150; i++) p.step(1 / 60, { draw: i % 6 === 0 }); const { result } = p; p.manual(false); return result; }, [skill, play]);
++  const drive = async (skill, play) => { if (play && await hooks((p) => p.context.mode) !== play) await hooks((p, which) => p.mode(which), play); return hooks((p, how) => { p.manual(true); p.start({ countdown: false }); p.bot(how); for (let i = 0; i < 60 * 130 && p.phase !== 'done'; i++) p.step(1 / 60, { draw: i % 6 === 0 }); for (let i = 0; i < 150; i++) p.step(1 / 60, { draw: i % 6 === 0 }); const { result } = p; p.manual(false); return result; }, skill); };
+   // where the hand wheel is in the picture, by the light needle's own dial: its middle and radius in pixels
+   const wheel = () => hooks((p) => { const c = p.context, free = c.hud.free(); return { free, width: c.width, height: c.height }; });
+   try {
+@@ -22,16 +22,16 @@ async function main() {
+       const all = await page.evaluate(() => document.body.innerText); assert.doesNotMatch(all, /slalom|per side|total|±/i); assert.doesNotMatch(all, /[\u4e00-\u9fff]/); return table.title;
+     });
+     await check('desktop: with the arrow keys alone', async () => {
+-      await page.keyboard.press('Enter'); await page.phase('countdown'); await page.settled(); await shot('d2-countdown'); await page.phase('running'); await page.keyboard.down('ArrowRight'); await page.waitForTimeout(260); const right = await hooks((p) => p.state.wheel); await page.keyboard.up('ArrowRight'); await page.keyboard.down('ArrowLeft'); await page.waitForTimeout(500); const left = await hooks((p) => p.state.wheel); await page.keyboard.up('ArrowLeft'); await page.waitForTimeout(700); const rest = await hooks((p) => p.state.wheel);
++      await page.keyboard.press('Enter'); await page.phase('countdown'); await page.waitForTimeout(500); await shot('d2-countdown'); await page.phase('running'); await page.keyboard.down('ArrowRight'); await page.waitForTimeout(260); const right = await hooks((p) => p.state.wheel); await page.keyboard.up('ArrowRight'); await page.keyboard.down('ArrowLeft'); await page.waitForTimeout(500); const left = await hooks((p) => p.state.wheel); await page.keyboard.up('ArrowLeft'); await page.waitForTimeout(700); const rest = await hooks((p) => p.state.wheel);
+       assert.ok(right > 4 && left < 0 && Math.abs(rest) < 6, `${right} ${left} ${rest}`); let wrong = await page.layout(); for (let k = 0; wrong.length && k < 6; k++) { await page.waitForTimeout(300); wrong = await page.layout(); } none(wrong); await shot('d3-run'); // (the clock comes in large and lands)
+     });
+-    await check('desktop: Space throws the switch in the middle of the run, and the gap in the parts grows', async () => { const at = () => hooks((p) => p.state.play); const before = await at(); await page.keyboard.press('Space'); await page.waitForTimeout(120); const after = await at(); await page.keyboard.press('Space'); await page.waitForTimeout(120); assert.deepEqual([before, after, await at()], [1, 5, 1]); });
++    await check('desktop: the interface says where one is: clock, gate, speed, free play', async () => { const said = await page.evaluate(() => ['.first', '.dial .word', '.dial .speed'].map((one) => document.querySelector(`.race ${one}`).innerText.replace(/\s+/g, ' ').trim())); assert.match(said[0], /^0:\d\d\.\d Gate \d+\/35/i); assert.match(said[1], /^Free play about 1°$/i); assert.match(said[2], /^\d+ km\/h$/); assert.equal(await hooks((p) => p.state.play), 1); return said.join(' | '); });
+     await check('desktop: a drag on the road steers, and letting go lets it come back', async () => {
+       const { free } = await wheel(), x = free.x + free.width * 0.7, y = free.y + free.height * 0.3; await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 90, y, { steps: 6 }); await page.waitForTimeout(220); const held = await hooks((p) => p.state.wheel); await page.mouse.up(); await page.waitForTimeout(700); const rest = await hooks((p) => p.state.wheel); assert.ok(held > 8 && Math.abs(rest) < held / 2, `${held} ${rest}`);
+     });
+     await check('desktop: turning the drawn wheel by its rim turns it with the hand', async () => {
+-      // the wheel stands in the lower left corner; at its right side a pull downwards is a turn to the right
+-      const { width, height } = await wheel(), at = { x: width * 0.164, y: height * 0.689 }, r = 100; await page.mouse.move(at.x + r, at.y); await page.mouse.down(); for (let k = 1; k <= 8; k++) { const a = k * 4 * Math.PI / 180; await page.mouse.move(at.x + r * Math.cos(a), at.y + r * Math.sin(a)); await page.waitForTimeout(16); } await page.waitForTimeout(200); const held = await hooks((p) => p.state.wheel); await page.mouse.up(); assert.ok(held > 10 && held < 60, `${held}`);
++      // the wheel stands in the dial; at its right side a pull downwards is a turn to the right
++      const box = await hooks((p) => { const b = p.context.hud.parts.port().getBoundingClientRect(); return [b.x, b.y, b.width]; }), at = { x: box[0] + box[2] * 0.42, y: box[1] + box[2] * 0.4 }, r = box[2] * 0.26; await page.mouse.move(at.x + r, at.y); await page.mouse.down(); for (let k = 1; k <= 8; k++) { const a = k * 4 * Math.PI / 180; await page.mouse.move(at.x + r * Math.cos(a), at.y + r * Math.sin(a)); await page.waitForTimeout(16); } await page.waitForTimeout(200); const held = await hooks((p) => p.state.wheel); await page.mouse.up(); assert.ok(held > 10 && held < 60, `${held}`);
+     });
+     await check('desktop: a pause holds it, and it goes on from there', async () => { await page.keyboard.press('p'); await page.phase('paused'); const a = await hooks((p) => p.state.time); await page.settled(); none(await page.layout()); await shot('d4-pause'); await page.waitForTimeout(200); assert.equal(await hooks((p) => p.state.time), a); await page.keyboard.press('Enter'); await page.phase('countdown'); await page.phase('running'); });
+ 
+@@ -51,7 +51,7 @@ async function main() {
+       return `${times.at(-1)} s, nearest ${Math.min(...far).toFixed(1)} m`;
+     });
+     await check('desktop: the key beside it starts the same run with the other steering, and the result compares them', async () => {
+-      await page.click(AT.offer); await page.phase(['countdown', 'running']); await page.phase('running'); assert.equal(await hooks((p) => p.state.play), 5); assert.equal(await hooks((p) => p.control('Free play').value), 'mk7');
++      await page.click(AT.offer); await page.phase(['countdown', 'running']); await page.phase('running'); assert.equal(await hooks((p) => p.state.play), 5); assert.equal(await hooks((p) => p.context.mode), 'mk7');
+       const result = await hooks((p) => { p.manual(true); p.bot(0.8); for (let i = 0; i < 60 * 130 && p.phase !== 'done'; i++) p.step(1 / 60, { draw: i % 6 === 0 }); for (let i = 0; i < 150; i++) p.step(1 / 60, { draw: i % 6 === 0 }); const r = p.result; p.manual(false); return r; }); await page.waitForTimeout(1600);
+       const said = await words(); assert.equal(result.play, 5); assert.match(said.line, /(slower|faster) than with about 1\u00b0/); assert.equal(said.offer, 'Same run, about 1\u00b0'); none(await page.layout()); await shot('d6-other'); return said.line;
+     });
+@@ -66,21 +66,22 @@ async function main() {
+ 
+     await open('&mode=hand');
+     await check('by hand: before it is touched it turns by itself; then the hand has it, and the rack waits at each reversal', async () => {
+-      await shot('h1-start'); await page.keyboard.press('Enter'); await page.phase('running'); const switches = await page.$$('.play-hud .pick button'); await switches[0].click(); const { width, height } = await wheel(), x = width / 2, y = height * 0.32; /* (above the wheel's middle) */ await page.mouse.move(x, y); await page.mouse.down();
++      await shot('h1-start'); await page.keyboard.press('Enter'); await page.phase('running'); const { width, height } = await wheel(), x = width / 2, y = height * 0.32; /* (above the wheel's middle) */ await page.mouse.move(x, y); await page.mouse.down();
+       for (let k = 1; k <= 20; k++) { await page.mouse.move(x + 4 * k, y); await page.waitForTimeout(12); } await page.waitForTimeout(120); const far = await hooks((p) => ({ ...p.state })); await page.mouse.move(x + 75, y); await page.waitForTimeout(120); const back = await hooks((p) => ({ ...p.state })); await shot('h2-gap');
+       assert.ok(Math.abs(far.wheel - far.column - 2.5) < 0.01, JSON.stringify(far)); assert.ok(back.wheel < far.wheel - 0.5); assert.ok(Math.abs(back.column - far.column) < 1e-6, 'the rack stood still'); for (let k = 0; k <= 20; k++) { await page.mouse.move(x + 75 - 6 * k, y); await page.waitForTimeout(12); } await page.waitForTimeout(120); const other = await hooks((p) => ({ ...p.state })); assert.ok(Math.abs(other.wheel - other.column + 2.5) < 0.01, JSON.stringify(other)); await page.mouse.up(); none(await page.layout());
+     });
+     await check('by hand: the arrow keys turn it too', async () => { const a = await hooks((p) => p.state.wheel); await page.keyboard.down('ArrowRight'); await page.waitForTimeout(300); await page.keyboard.up('ArrowRight'); assert.ok(await hooks((p) => p.state.wheel) > a + 8); });
+     await check('by hand: and back to the run, whose picture is whole again', async () => {
+-      await page.keyboard.press('p'); await page.phase('paused'); await page.settled(); await page.click(AT.modes); await page.phase('start'); await page.settled(); await page.click('.start .tile:first-child'); await page.settled(); await page.waitForTimeout(400); assert.deepEqual(await hooks((p) => [p.context.mode, p.context.camera.near, p.context.camera.far]), ['autocross', 0.08, 1200]); none(await page.layout()); await shot('h3-back');
+-      await page.click('.start .tile:last-child'); await page.waitForTimeout(500); assert.equal(await hooks((p) => p.context.mode), 'hand'); await page.settled(); none(await page.layout()); await shot('h4-again');
++      await page.keyboard.press('p'); await page.phase('paused'); await page.settled(); await page.click(AT.modes); await page.phase('start'); await page.settled(); await page.click('.start .tile:first-child'); await page.settled(); await page.waitForTimeout(400); assert.deepEqual(await hooks((p) => [p.context.mode, p.context.camera.near, p.context.camera.far]), ['now', 0.08, 1200]); none(await page.layout()); await shot('h3-back');
++      await page.click('.start .tile:last-child'); await page.waitForTimeout(500); assert.equal(await hooks((p) => p.context.mode), 'hand'); await page.settled(); none(await page.layout()); await shot('h4-again'); await page.click('.start .duo button:last-child'); await page.phase('start'); await page.keyboard.press('Enter'); await page.phase('running'); const gap = async () => hooks((p) => p.context.setting); assert.equal(await gap(), 'now'); const text = () => page.evaluate(() => document.querySelector('.race .first').innerText); assert.match(await text(), /about 1°/i); await page.keyboard.press('Space'); await page.waitForTimeout(200); assert.match(await text(), /free play 5°/i);
+     });
+     none(page.errors);
+ 
+     await open('', { width: 390, height: 844, touch: true, scale: 2 });
+     await check('phone: a tap starts it, a thumb on the wheel steers', async () => {
+       none(await page.layout()); await shot('p1-start'); await page.tap(AT.main); await page.phase('running'); const { free } = await wheel(), x = free.x + free.width / 2, y = free.y + free.height * 0.68, cdp = await page.context().newCDPSession(page), touch = (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+-      await touch('touchStart', [{ x, y }]); for (let k = 1; k <= 8; k++) { await touch('touchMove', [{ x: x + 6 * k, y }]); await page.waitForTimeout(16); } await page.waitForTimeout(150); const held = await hooks((p) => p.state.wheel); await shot('p2-held'); await touch('touchEnd', []); assert.ok(held > 8, `${held}`); none(await page.layout()); assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
++      await touch('touchStart', [{ x, y }]); for (let k = 1; k <= 8; k++) { await touch('touchMove', [{ x: x + 6 * k, y }]); await page.waitForTimeout(16); } await page.waitForTimeout(150); const held = await hooks((p) => p.state.wheel); await shot('p2-held'); await touch('touchEnd', []); assert.ok(held > 8, `${held}`); none(await page.layout()); await page.waitForTimeout(500);
++      const pad = await page.locator('.pad').boundingBox(), px = pad.x + pad.width * 0.8, py = pad.y + pad.height / 2; await touch('touchStart', [{ x: px, y: py }]); await page.waitForTimeout(300); const right = await hooks((p) => p.state.wheel); await shot('p2-pad'); await touch('touchEnd', []); await page.waitForTimeout(700); assert.ok(right > 20 && Math.abs(await hooks((p) => p.state.wheel)) < right / 2, `the pad: ${right}`); assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
+     });
+     await check('phone: to the end, and the same run with the other steering by a tap', async () => { await hooks((p) => { p.manual(true); p.bot(0.3); for (let i = 0; i < 60 * 130 && p.phase !== 'done'; i++) p.step(1 / 60, { draw: i % 6 === 0 }); for (let i = 0; i < 150; i++) p.step(1 / 60, { draw: i % 6 === 0 }); p.manual(false); }); await page.waitForTimeout(1500); none(await page.layout()); await shot('p3-result'); await page.tap(AT.offer); await page.phase(['countdown', 'running']); });
+     none(page.errors);

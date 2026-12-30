@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pool Sniper: the interface, every state</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #081a44; }
+#plate { position: fixed; inset: 0; background: radial-gradient(120% 90% at 60% 110%, #1d5fe0, #1246b4 46%, #20262c 74%, #14181c) center / cover; }
+.play-hud { position: fixed; inset: 0; } .play-surface { position: absolute; inset: 0; outline: none; touch-action: none; }
+#list { position: fixed; z-index: 9; left: 50%; bottom: 0; translate: -50% 0; font: 500 15px/1.4 system-ui, sans-serif; color: #fff; background: #11161b; border-radius: 8px 8px 0 0; } #list summary { padding: 6px 16px; cursor: pointer; } #list div { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 12px 12px; width: min(720px, 94vw); } #list a { color: #fff; padding: 5px 9px; background: #2a323a; border-radius: 5px; text-decoration: none; } #list a[aria-current] { background: #1f7a49; }
+</style>
+</head>
+<body>
+<div id="plate"></div>
+<div class="play-hud"><div class="play-surface" tabindex="-1" aria-label="The table"></div></div>
+<details id="list"><summary>States</summary><div></div></details>
+<script type="module" src="./pool-interface.js"></script>
+</body>
+</html>

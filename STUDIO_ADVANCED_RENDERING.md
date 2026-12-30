@@ -1,5 +1,7 @@
 # Engineering stories and adaptive studio rendering · 2026-09-30
 
+> 2026-12-29: the studio room this describes was replaced by the hall of Project Arcade (`tools/studio-play-20270119/arcade.md`); its files left the repository with it.
+
 ## Subsequent instrument-motion update
 
 The later studio polish keeps visible printer/scope motion running on independent

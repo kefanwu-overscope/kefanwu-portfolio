@@ -104,10 +104,8 @@ test('The page stands at place 04 in every list, with one name', () => {
     assert.match(html, /k==="jacket"\?"jacket-20261223\/"/, file); assert.match(html, /fifteen engineering projects/); assert.doesNotMatch(html, /[Ss]ixteen engineering|[Ss]eventeen/);
   }
   assert.deepEqual([...text('sitemap.xml').matchAll(/case-study\.html\?project=(\w+)</g)].map((m) => m[1]), pages);
-  // The studio: the list of projects knows the case numbers, and no exhibit stands in the room yet.
-  const studio = text('experience.js'), list = (name) => Function(`return ${new RegExp(`const ${name} = (\\[[^\\]]*\\]);`).exec(studio)[1]}`)();
-  assert.deepEqual(list('CASE_ORDER'), order); assert.deepEqual(list('UNNUMBERED'), ['formlabs', 'ansysCfd']); assert.deepEqual([...list('PROJECT_ORDER')].sort(), pages.filter((k) => k !== 'jacket').sort());
-  assert.match(text('experience.html'), />16 exhibits\. Built to explore\.</); assert.match(text('experience.html'), />View all 15 projects</);
+  // Project Arcade: its list without 3D has every project in the order of the homepage, and then the two that are not on it.
+  assert.deepEqual([...text('experience.html').matchAll(/<li><a href="case-study\.html\?project=(\w+)">/g)].map((m) => m[1]), [...order, 'ansysCfd', 'formlabs']);
   for (const w of [480, 960, 1200, 1800]) { const file = `assets/editorial/${/home-models-\d{8}/.exec(card)[0]}/jacket-wide-${w}.webp`, hash = createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex').slice(0, 12); assert.ok(card.includes(`${file}?v=${hash} ${w}w`), file); }
 });
 

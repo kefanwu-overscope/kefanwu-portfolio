@@ -1,5 +1,9 @@
 # Homepage presentation
 
+## 2026-12-29: Project Arcade in place of the 3D Studio
+
+The navigation, the second button of the first screen, the tile after project 15 and the section below the projects say "Project Arcade" and lead to `experience.html`, whose address stays. Heading: "Step inside my arcade." Text: "Walk the hall. Play fourteen games built from these projects. Every machine leads to the engineering behind it." The picture is the hall from its door (`assets/play/20270202/home/`: 1600 and 800 wide, and 1200x630 for link previews), taken from the running page with `tools/studio-play-20270119/hall/web/hall-shoot.cjs`.
+
 ## The Telecaster card's pickguard follows the waist · 2026-12-29
 
 Label `guard-20270120`, parent `3d68f8b5`. Cover, card frames and line drawing are drawn again (`home-models-20270120`, manifest `assets/exploded/manifest-white-20270120.json`) from the model whose red pickguard is hollow where the body is. View, movement, crops, alt text and the other fourteen cards are unchanged.

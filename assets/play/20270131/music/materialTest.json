@@ -1,0 +1,44 @@
+{
+ "set": "materialTest",
+ "rate": 48000,
+ "start": 24145,
+ "length": 4096000,
+ "bpm": 90,
+ "beats": 4,
+ "layers": {
+  "base": {
+   "file": "materialTest-base.mp3",
+   "bytes": 863280,
+   "frame": 240,
+   "channels": 2
+  },
+  "drive": {
+   "file": "materialTest-drive.mp3",
+   "bytes": 690624,
+   "frame": 192,
+   "channels": 2,
+   "heat": [
+    0.1,
+    0.9
+   ]
+  }
+ },
+ "endings": {
+  "won": {
+   "file": "materialTest-won.mp3",
+   "bytes": 136320,
+   "frame": 384,
+   "channels": 2,
+   "length": 361600,
+   "lead": 960
+  },
+  "lost": {
+   "file": "materialTest-lost.mp3",
+   "bytes": 117120,
+   "frame": 384,
+   "channels": 2,
+   "length": 304000,
+   "lead": 960
+  }
+ }
+}

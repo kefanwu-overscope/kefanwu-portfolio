@@ -1,0 +1,44 @@
+{
+ "set": "lineFollower",
+ "rate": 48000,
+ "start": 24145,
+ "length": 4055040,
+ "bpm": 125,
+ "beats": 4,
+ "layers": {
+  "base": {
+   "file": "lineFollower-base.mp3",
+   "bytes": 854640,
+   "frame": 240,
+   "channels": 2
+  },
+  "drive": {
+   "file": "lineFollower-drive.mp3",
+   "bytes": 683712,
+   "frame": 192,
+   "channels": 2,
+   "heat": [
+    0.05,
+    0.85
+   ]
+  }
+ },
+ "endings": {
+  "won": {
+   "file": "lineFollower-won.mp3",
+   "bytes": 105984,
+   "frame": 384,
+   "channels": 2,
+   "length": 270720,
+   "lead": 960
+  },
+  "lost": {
+   "file": "lineFollower-lost.mp3",
+   "bytes": 102912,
+   "frame": 384,
+   "channels": 2,
+   "length": 261120,
+   "lead": 960
+  }
+ }
+}

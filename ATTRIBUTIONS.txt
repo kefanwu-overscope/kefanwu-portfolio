@@ -25,3 +25,14 @@ was converted from a model supplied in a download-snapshot folder
 ("instron-machine-1.snapshot.3"). Its source platform and licence are not
 yet identified, so the "Kefan Wu's own SolidWorks CAD" claim above does not
 cover that one file. A proper credit line is pending source identification.
+
+Sound: POOL SNIPER in Project Arcade (assets/play/20270202/pool-sound/pool-hits.mp3)
+CC BY 4.0 (attribution required):
+- the balls falling into a pocket — "SPRTIndor-BILLIARDS_Dropping Ball In Pocket 01"
+  by KVV Audio (https://freesound.org/s/851090/), licensed CC Attribution 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Changed: five hits cut out,
+  cleaned, shortened and faded.
+CC0 1.0 (no attribution required), from freesound.org, cut and cleaned:
+- balls meeting: 245397, 443067, 675330, 763603, 886454
+- the cue on the ball: 675330, 763603, 886454
+All other sounds of that game are made in code.

@@ -1,0 +1,63 @@
+{
+ "key": "pool",
+ "name": "POOL SNIPER",
+ "keyOf": "G major",
+ "bpm": 92.426,
+ "beat": 0.649167,
+ "beatsInBar": 4,
+ "bars": 24,
+ "first": 0.02,
+ "loop": {
+  "from": 2.591667,
+  "to": 64.911667
+ },
+ "sections": [
+  {
+   "name": "door",
+   "at": 0.02,
+   "bars": 4
+  },
+  {
+   "name": "theme",
+   "at": 10.406667,
+   "bars": 8
+  },
+  {
+   "name": "bridge",
+   "at": 31.18,
+   "bars": 8
+  },
+  {
+   "name": "turn",
+   "at": 51.953333,
+   "bars": 4
+  }
+ ],
+ "layers": {
+  "base": "pool-base.m4a",
+  "drive": "pool-drive.m4a"
+ },
+ "ends": {
+  "won": {
+   "file": "pool-won.m4a",
+   "first": 0.02,
+   "seconds": 5.693
+  },
+  "lost": {
+   "file": "pool-lost.m4a",
+   "first": 0.02,
+   "seconds": 5.693
+  }
+ },
+ "loudness": {
+  "base": -19,
+  "full": -16
+ },
+ "bytes": {
+  "base": 797119,
+  "drive": 797205,
+  "won": 70216,
+  "lost": 70216
+ },
+ "rule": "Start both layers at the same moment, looping from loop.from to loop.to. The drive layer opens over two beats, closes over four. An ending starts on the next beat while the round fades within a tenth of a second."
+}

@@ -1,0 +1,7 @@
+/* Only for the mock-ups: the picture behind the look, and how the stand-in pictures sit in it. */
+* { box-sizing: border-box; } html, body { height: 100%; margin: 0; overflow: hidden; background: #0b0a0a; -webkit-font-smoothing: antialiased; } .clear, .clear body { background: transparent; }
+#picture, #layer { position: fixed; inset: 0; } #picture { background: #0b0a0a center / cover no-repeat; }
+.desk:is(.screen-start, .screen-loading, .screen-result) #picture { background-position: 0 -10px; background-size: 100% auto; }
+.desk:is(.screen-waiting, .screen-paused) #picture { background-position: 0 -30px; background-size: 100% auto; }
+.phone:is(.screen-start, .screen-loading, .screen-result) #picture { background-position: 0 -34px; background-size: 100% auto; }
+.phone:is(.screen-play, .screen-brake, .screen-countdown, .screen-paused, .screen-waiting) #picture { background-position: 0 -92px; background-size: 100% auto; }

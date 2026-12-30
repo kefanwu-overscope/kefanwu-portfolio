@@ -1,0 +1,4 @@
+{
+ "stretch-near": { "at": [7.45, 21.55, 1.25], "hide": ["stretch-goal"], "blur": 1.1, "width": 2048, "env": true },
+ "stretch-wide": { "at": [8.2, 17.0, 1.85], "hide": ["stretch-goal", "growth-spurt"], "blur": 0.6, "width": 2048, "env": false }
+}

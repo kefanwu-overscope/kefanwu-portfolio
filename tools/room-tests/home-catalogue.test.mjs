@@ -77,8 +77,8 @@ test('The studio closes the grid after project 15 without being a project (polis
   assert.equal(html.match(/class="studio-tile"/g).length, 1);
   const tile = html.slice(at, html.indexOf('</a>', at));
   assert.doesNotMatch(tile, /project-card|data-project|data-category|card-no|project-body|<p[ >]/, 'no number, no count, no search text, no note');
-  assert.match(tile, /<h2 id="studio-tile-title">Step inside my workshop\.<\/h2>\s*<span class="studio-entry-cta">Enter the 3D Studio<\/span>/);
-  assert.match(tile, /<img src="assets\/studio-teaser-20261022\/studio-1600\.webp"[^>]* loading="lazy"/, 'the picture already on the site, not loaded early');
+  assert.match(tile, /<h2 id="studio-tile-title">Step inside my arcade\.<\/h2>\s*<span class="studio-entry-cta">Enter Project Arcade<\/span>/);
+  assert.match(tile, /<img src="assets\/play\/20270202\/home\/arcade-1600\.webp"[^>]* loading="lazy"/, 'the arcade from its door, not loaded early');
   // The studio section takes over outside the two-column grid.
   assert.match(html, /<section id="studio" class="studio-entry section-shell" aria-labelledby="studio-entry-title">/);
   const css = readFileSync(new URL('../../home-20261120.css', import.meta.url), 'utf8');
@@ -209,7 +209,7 @@ test('First screen: imprint under the name, projects first, no bottom row', () =
   assert.ok(hero.indexOf('id="hero-title"') < hero.indexOf('class="hero-imprint"'), 'imprint after the name');
   assert.match(hero, /<strong>Leading 30<br class="imprint-turn"> mechanical engineers<\/strong><span><span class="nowrap">Mechanical Lead<\/span>&nbsp;· <span class="nowrap">Olin Electric Motorsports<\/span><\/span>/);
   assert.match(hero, /<a class="button primary hero-projects" href="#project-directory">See the 15 projects/);
-  assert.match(hero, /<a class="button secondary studio-secondary" href="experience\.html">Enter the 3D Studio/);
+  assert.match(hero, /<a class="button secondary studio-secondary" href="experience\.html">Enter Project Arcade/);
   assert.doesNotMatch(hero, /hero-baseline|hero-scroll|hero-location|FROM THE WORKSHOP|Explore the work/);
   assert.doesNotMatch(html, /↗|class="kw-arrow[ "]|M3\.5 8\.5 8\.5 3\.5/, 'no north-east arrow mark, glyph or drawn (owner, 2026-11-25)');
   // the scrolling skills strip above the name is gone (the owner asked to remove the scrolling bar on the homepage),
@@ -239,7 +239,7 @@ test('Cache labels: the homepage requests each changed file with its release lab
 });
 
 // A file changed again by a later release asks by that release's label.
-test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224; notes-20261225; tours-20261227; years-20261228; tours-20261229; tours-20261230; and on, to guard-20270120)', () => {
+test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224; notes-20261225; tours-20261227; years-20261228; tours-20261229; tours-20261230; and on, to arcade-20270202)', () => {
   const pair = ['case-study.html', 'project-3d.html'], guides = {
     'home-20261120.css': ['index.html'], 'site-tokens-20261120.css': ['index.html', '404.html'], 'experience.css': ['experience.html'],
     'page-transitions-20261027.js': ['index.html', 'case-study.html', 'project-3d.html'],
@@ -317,9 +317,16 @@ test('Every page asks for each file a release changed by one label, the newest (
   for (const old of ['telecaster', 'tele-rig', 'tele-live']) for (const list of [everyPace, real]) delete list[`project-model-tour-${old}-20261229.js`];
   // The guitar's pickguard follows the body's waist (guard-20270120): its numbers, the page's list of packages, and the files that name the new cover, line drawing and studio exhibit.
   const guard = { ...Object.fromEntries(['telecaster-frame-20261229.js', 'project-case-3d.js', 'case-study.js'].map((f) => [f, pair])), 'card-drawing-20261027.js': ['index.html'], ...Object.fromEntries(['experience-entry.js', 'experience.js', 'experience-exhibits.js'].map((f) => [f, ['experience.html']])) };
-  const newest = (file, label) => (file in guard ? 'guard-20270120' : file in switched ? 'switch-20270119' : file in real ? 'real-20270118' : file in side ? 'seat-20270117' : file in last ? 'fixes-20270116' : file in order ? 'order-20270115' : file in jacketCard ? 'jacket-card-20270115' : file in resume ? 'resume-20270114' : file in together ? 'whole-20270113' : file in aura ? 'aura-20270113' : file in whole ? 'jacket-20270113' : file in everyPace ? 'pace-20270112' : file in pace ? 'pace-20270111' : file in mk7 ? 'mk7-20270110' : file in copy ? 'copy-20270109' : file in oneFatigue ? 'rotor-v3-20270108' : file in rotorV3 ? 'rotor-v3-20270107' : file in lines ? 'tours-20270106' : file in trials ? 'tours-20270105' : file in robot ? 'tours-20270103' : file in ftc ? 'tours-20270102' : file in poolTests ? 'pool-20270101' : file in design ? 'design-20261231' : file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
-  const pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html'].map((f) => [f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')]));
-  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes], ['design-20261231', design], ['pool-20270101', poolTests], ['tours-20270102',ftc], ['tours-20270103', robot], ['tours-20270105', trials], ['tours-20270106', lines], ['rotor-v3-20270107', rotorV3], ['rotor-v3-20270108', oneFatigue], ['copy-20270109', copy], ['mk7-20270110', mk7], ['pace-20270111', pace], ['pace-20270112', everyPace], ['jacket-20270113', whole], ['aura-20270113', aura], ['whole-20270113', together], ['resume-20270114', resume], ['jacket-card-20270115', jacketCard], ['order-20270115', order], ['fixes-20270116', last], ['seat-20270117', side], ['real-20270118', real], ['switch-20270119', switched], ['guard-20270120', guard]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+  // The studio's exhibits open plays (play-20270119).
+  const play = Object.fromEntries(['experience.js', 'experience-entry.js', 'experience.css'].map((f) => [f, ['experience.html']]));
+  // The room has become Project Arcade: its name in the case pages (arcade-20270202).
+  const arcade = { 'case-study.js': pair };
+  const newest = (file, label) => (file in arcade ? 'arcade-20270202' : file in play ? 'play-20270119' : file in guard ? 'guard-20270120' : file in switched ? 'switch-20270119' : file in real ? 'real-20270118' : file in side ? 'seat-20270117' : file in last ? 'fixes-20270116' : file in order ? 'order-20270115' : file in jacketCard ? 'jacket-card-20270115' : file in resume ? 'resume-20270114' : file in together ? 'whole-20270113' : file in aura ? 'aura-20270113' : file in whole ? 'jacket-20270113' : file in everyPace ? 'pace-20270112' : file in pace ? 'pace-20270111' : file in mk7 ? 'mk7-20270110' : file in copy ? 'copy-20270109' : file in oneFatigue ? 'rotor-v3-20270108' : file in rotorV3 ? 'rotor-v3-20270107' : file in lines ? 'tours-20270106' : file in trials ? 'tours-20270105' : file in robot ? 'tours-20270103' : file in ftc ? 'tours-20270102' : file in poolTests ? 'pool-20270101' : file in design ? 'design-20261231' : file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
+  const text = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8'), pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html'].map((f) => [f, text(f)]));
+  // Project Arcade (2026-12-29) asks for the site's files from its own script and from the modules that script brings; the old room's own files are gone, and with them their labels.
+  pages['experience.html'] = ['experience.html', 'arcade-20270122.js', 'arcade-resume-20270122.js', 'experience-resume.js', 'play/20270119/models.js'].map(text).join('\n');
+  for (const list of [guides, tours, home, notes, tests, years, both, design, ftc, robot, rotorV3, resume, real, guard, play, arcade]) for (const f of ['experience.js', 'experience.css', 'experience-entry.js', 'experience-data.js']) delete list[f];
+  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes], ['design-20261231', design], ['pool-20270101', poolTests], ['tours-20270102',ftc], ['tours-20270103', robot], ['tours-20270105', trials], ['tours-20270106', lines], ['rotor-v3-20270107', rotorV3], ['rotor-v3-20270108', oneFatigue], ['copy-20270109', copy], ['mk7-20270110', mk7], ['pace-20270111', pace], ['pace-20270112', everyPace], ['jacket-20270113', whole], ['aura-20270113', aura], ['whole-20270113', together], ['resume-20270114', resume], ['jacket-card-20270115', jacketCard], ['order-20270115', order], ['fixes-20270116', last], ['seat-20270117', side], ['real-20270118', real], ['switch-20270119', switched], ['guard-20270120', guard], ['play-20270119', play]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
     const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
     assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=${newest(file, label)}`] : [], `${page}: ${file}`);
   }
@@ -342,14 +349,14 @@ test('No north-east arrow marks anywhere on the site (owner, 2026-11-25)', () =>
   const read = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
   const NE = /[↖-↙⇖-⇙⬈-⬋]|&#8599;|&#x2197;|&nearr;|\2197|\u2197|class="kw-arrow[ "]|M3\.5 8\.5 8\.5 3\.5/i;
   for (const f of ['index.html', '404.html', 'case-study.html', 'project-3d.html', 'experience.html', 'case-study.js', 'project-case-3d.js',
-    'project-motion-story.js', 'project-motion-arrival.js', 'script.js', 'experience.js', 'experience-resume.js', 'studio-navigation.js',
-    'case-study-data.js', 'case-study-supplements.js', 'project-data.js', 'experience-data.js', 'site-tokens-20261120.css', 'home-20261120.css',
-    'case-study.css', 'white-case-20261011.css', 'experience.css']) {
+    'project-motion-story.js', 'project-motion-arrival.js', 'script.js', 'arcade-20270122.js', 'arcade-resume-20270122.js', 'experience-resume.js', 'studio-navigation.js',
+    'case-study-data.js', 'case-study-supplements.js', 'project-data.js', 'site-tokens-20261120.css', 'home-20261120.css',
+    'case-study.css', 'white-case-20261011.css', 'arcade-20270122.css', 'arcade-resume-20270122.css']) {
     assert.doesNotMatch(read(f), NE, f);
   }
   assert.doesNotMatch(read('case-study.js'), /next-arrow/, 'the next-case link has no arrow');
   // the same-tab studio invitation keeps its plain right arrow (case-study.css draws it)
-  assert.match(read('case-study.js'), /3D Studio`\)\} <span aria-hidden="true">→<\/span><\/a>/);
+  assert.match(read('case-study.js'), /Project Arcade`\)\} <span aria-hidden="true">→<\/span><\/a>/);
   // the new-tab hints stay for screen readers
   for (const f of ['case-study.html', 'project-3d.html']) assert.match(read(f), /Resume<span class="sr-only"> \(PDF, opens in a new tab\)<\/span>/, f);
   assert.match(read('experience-resume.js'), /aria-label="Open résumé PDF in a new tab"/);

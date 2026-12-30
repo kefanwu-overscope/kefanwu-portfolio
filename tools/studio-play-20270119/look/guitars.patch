@@ -1,0 +1,87 @@
+--- a/play/20270119/guitar-play.js
++++ b/play/20270119/guitar-play.js
+@@ -105,28 +105,13 @@
+   input.on('keyup', (code) => { if (repeat.code === code) repeat.code = null; const event = core.key(code, { up: true }); if (event) act(event); });
+ 
+   // ---- the deck: chords, Strum, and on a small screen the strip along the neck ----
+-  const make = (tag, name, extra = {}) => { const el = document.createElement(tag); el.className = name; for (const [k, v] of Object.entries(extra)) if (k === 'text') el.textContent = v; else el.setAttribute(k, v); return el; };
+-  const chords = make('div', 'play-chords', { role: 'radiogroup', 'aria-label': 'Chord' }), keysOf = new Map();
+-  for (const name of CHORD_KEYS) { const el = make('button', `play-button${name === 'Open' ? ' is-word' : ''}`, { type: 'button', role: 'radio', 'aria-checked': 'false', 'aria-label': name === 'Open' ? 'Open strings' : `${name.replace('m', '')} ${name.endsWith('m') ? 'minor' : 'major'}`, text: name }); el.tabIndex = name === 'Open' ? 0 : -1; chords.append(el); keysOf.set(name, el); input.drag(el, { down: () => { el.classList.add('is-held'); chord(name); }, up: () => el.classList.remove('is-held') }); el.addEventListener('click', (event) => { if (event.detail === 0) chord(name); }); }
+-  chords.addEventListener('keydown', (event) => { const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.code]; if (!step) return; event.preventDefault(); event.stopPropagation(); const list = [...keysOf.values()], next = list[(list.indexOf(document.activeElement) + step + list.length) % list.length]; next.focus(); chord([...keysOf.keys()][list.indexOf(next)]); });
+-  let lit = '';
+-  function paintChords(name) { if (name === lit) return; lit = name; for (const [one, el] of keysOf) { const on = one === name; el.setAttribute('aria-checked', String(on)); el.tabIndex = on ? 0 : -1; } }
+   function chord(name) { act({ t: 'chord', name: name === 'Open' ? null : name }); if (name === 'Open') act({ t: 'strum' }); showing = null; }
+-  const chordBox = hud.custom(chords, { slot: 'left', name: 'chords' });
+-  const strum = hud.button({ label: 'Strum', slot: 'right', primary: true, keys: ['Space'], hint: 'Space', silent: true, onPress: () => { const v = core.TAP + 0.1; act({ t: 'strum', v, up: input.down('ShiftLeft') || input.down('ShiftRight') }); showing = null; } }); strum.off = false;
+-  const strip = makeStrip(); const stripBox = hud.custom(strip.el, { slot: 'center', name: 'along' });
+-  // the row of the lights by its letters: what has been played, what comes now
+-  const row = make('div', 'play-row', { role: 'img', 'aria-label': 'The sixteen notes of the row' }), cells = core.ROW.map(([k, f]) => { const el = make('i', '', { text: core.noteName(k, f).replace(/\d/, '') }); row.append(el); return el; }); let written = -1;
+-  const rowBox = hud.custom(row, { slot: 'left', name: 'row' }); function paintRow(next) { if (next === written) return; written = next; cells.forEach((el, i) => { el.className = i < next ? 'is-on' : i === next ? 'is-now' : ''; }); }
+-  hud.style(CSS);
+-  function makeStrip() {
+-    const el = make('div', 'play-neck', { role: 'slider', 'aria-label': 'Along the neck', 'aria-valuemin': '0', 'aria-valuemax': '100', tabindex: '0' }), board = make('div', 'play-neck__board'), view = make('div', 'play-neck__view'); el.append(board, view);
+-    const long = 0.8, at = (fret) => (1 - share(fret)) / (1 - share(FRETS)) * long * 100; for (let f = 1; f <= FRETS; f++) board.append(make('i', '', { style: `left:${at(f).toFixed(2)}%` })); for (const f of [3, 5, 7, 9, 12, 15, 17, 19, 21]) board.append(make('b', f === 12 ? 'is-twelve' : '', { style: `left:${((at(f) + at(f - 1)) / 2).toFixed(2)}%` })); for (const x of [86, 93]) board.append(make('u', '', { style: `left:${x}%` }));
+-    let value = 0; const paint = () => { const a = value <= 1 ? value * long * 0.78 : lerp(long * 0.78, 0.8, value - 1); el.style.setProperty('--at', a.toFixed(4)); el.setAttribute('aria-valuenow', String(Math.round(value * 50))); el.setAttribute('aria-valuetext', value > 1.5 ? 'Switch and knobs' : `from fret ${path ? Math.max(0, Math.round(-12 * Math.log2(clamp((path.at(Math.min(1, value)).target[0] + screen.rect.height / 2 / path.perUnit) / g.span, 0.2, 1)))) : 0}`); };
+-    const from = (x) => { const r = el.getBoundingClientRect(), a = clamp((x - r.left) / r.width - 0.1, 0, 0.8); lookAt(a < long * 0.78 ? a / (long * 0.78) : 1 + (a - long * 0.78) / (0.8 - long * 0.78)); };
+-    input.drag(el, { down: (p) => from(p.x), move: (p) => from(p.x) }); el.addEventListener('keydown', (event) => { const by = { ArrowRight: 0.1, ArrowDown: 0.1, ArrowLeft: -0.1, ArrowUp: -0.1, PageDown: 0.4, PageUp: -0.4, Home: -9, End: 9 }[event.code]; if (!by) return; event.preventDefault(); event.stopPropagation(); lookAt(wish + by); });
+-    return { el, set(v) { value = v; paint(); }, show(on) { stripBox?.hide(!on); }, get value() { return value; } };
+-  }
++  const chords = hud.parts.chords(CHORD_KEYS, { onPick: chord }), paintChords = chords;
++  const strum = hud.button({ label: 'Strum', slot: 'right', main: true, keys: ['Space'], hint: 'Space', silent: true, onPress: () => { const v = core.TAP + 0.1; act({ t: 'strum', v, up: input.down('ShiftLeft') || input.down('ShiftRight') }); showing = null; } }); strum.off = false;
++  const long = 1 - 2 ** (-FRETS / 12), fretAt = (x) => clamp(-12 * Math.log2(clamp(x / g.span, 0.2, 1)), 0, FRETS), shareAt = (v) => (1 - path.at(v).target[0] / g.span) / long; // (a place along the neck: metres from the bridge, frets, share of the strip)
++  const along = hud.parts.neck({ frets: FRETS, onMove(x) { const last = shareAt(1); if (x >= last) { lookAt(1 + (x - last) / Math.max(0.01, 1 - last)); return; } let a = 0, b = 1; for (let k = 0; k < 12; k++) { const m = (a + b) / 2; if (shareAt(m) < x) a = m; else b = m; } lookAt(a); } });
++  const strip = { show(on) { along.el.hidden = !on; }, set(v) { if (!path) return; const mid = path.at(Math.min(1, v)).target[0], half = screen.rect.height / 2 / path.perUnit; along(fretAt(mid + half), v > 1 ? FRETS : fretAt(mid - half)); } };
++  const row = hud.parts.notes(core.ROW.map(([k, f]) => core.noteName(k, f).replace(/\d/, '')), { label: 'The sixteen notes of the row' });
+ 
+   // ---- light ----
+   const colors = {}; function readColors() { const style = getComputedStyle(hud.root), probe = new THREE.Color(); for (const [name, wish2] of [['lamp', '--arcade-lamp'], ['hot', '--arcade-lamp-hot'], ['hit', '--arcade-hit']]) { probe.setStyle(style.getPropertyValue(wish2).trim() || '#ffffff'); colors[name] = probe.getRGB({}, THREE.SRGBColorSpace); } } readColors();
+@@ -178,7 +163,7 @@
+     ],
+     // (no words over the picture: on a phone they would cover the very place that is lit)
+     react: { wrong: { sound: 'miss', gain: 0.55, hit: true } }, linger: 1.9,
+-    mode(value) { const lights = value === 'lights'; chordBox.hide(lights); strum.hide(lights); rowBox.hide(!lights); strum.off = lights; if (lights) lamps ||= hud.lamps({ label: 'Notes played', count: core.ROW.length }); else { lamps?.remove(); lamps = null; } measure(); },
++    mode(value) { const lights = value === 'lights'; chords.el.hidden = lights; strum.hide(lights); row.el.hidden = !lights; strum.off = lights; if (lights) lamps ||= hud.lamps({ label: 'Notes played', count: core.ROW.length }); else { lamps?.remove(); lamps = null; } measure(); },
+     display: show,
+     enter() { measure(); near = goal = 0; place(); },
+     again() { closing = 0; glow.clear(); bursts.length = 0; hands.clear(); showing = null; over = null; onKeys = false; waited = 0; wish = 0; if (ctx.reducedMotion) look = 0; strip.set(0); const s = state(); send([{ t: 'damp', s: -1, q: 0.05 }, { t: 'control', ...(s?.controls || { pickup: 0, volume: 1, tone: 1 }) }]); },
+@@ -192,7 +177,7 @@
+       for (const m of core.moments(s)) { if (m.t === 'right' || m.t === 'wrong') { bursts.push({ kind: m.t, string: m.string, fret: m.fret, age: 0, lasts: m.t === 'right' ? 0.45 : 0.8 }); if (m.t === 'right') waited = 0; else { const [next] = core.lights(s); if (next) bursts.push({ kind: 'ping', string: next.string, fret: next.fret, age: -0.12, lasts: 0.95 }); } }
+         if (m.t === 'end') closing = 0.42; if (phase === 'running' && m.t !== 'end') ctx.event({ ...m, type: m.t }); }
+       if (closing > 0 && (closing -= dt) <= 0) { const out = [...core.act(s, { t: 'chord', name: 'G', v: 0.62 })]; if (phase === 'running') send(out); } // the row's own key, once through, to end with
+-      if (s.exercise) paintRow(s.exercise.next); if (lamps && s.exercise) lamps.set(s.exercise.next / core.ROW.length); paintChords(s.chord || 'Open');
++      if (s.exercise) row(s.exercise.next, s.exercise.begun < 0 ? 1 : clamp(1 - (s.time - s.exercise.last - core.QUICK) / (core.SLOW - core.QUICK), 0, 1)); if (lamps && s.exercise) lamps.set(s.exercise.next / core.ROW.length); paintChords(s.chord || 'Open');
+       strings.update(s, held(s), dt, { quiet: ctx.reducedMotion, near: !roomyNow }); set.controls(s.controls, dt || 1); light(s, dt);
+     },
+     leave() { sound.dispose(); },
+@@ -205,31 +190,3 @@
+   return play;
+ }
+ 
+-const CSS = `
+-.play-chords { display: flex; gap: calc(10 * var(--u)); }
+-.play-chords button { width: calc(62 * var(--u)); height: calc(72 * var(--u)); min-width: 0; padding: 0; font: 700 calc(22 * var(--u))/1 var(--arcade-face); }
+-.play-chords button.is-word { font-size: calc(17 * var(--u)); }
+-.play-chords button:focus-visible, .play-neck:focus-visible { outline: 3px solid var(--arcade-text); outline-offset: 3px; }
+-.play-chords [aria-checked="true"]:not(.is-word) { color: var(--arcade-sign); background: radial-gradient(circle at 50% 55%, var(--arcade-lamp-hot), var(--arcade-lamp) 80%); box-shadow: inset 0 1px 0 var(--arcade-lamp-hot), 0 1px 0 color-mix(in srgb, var(--arcade-lamp) 45%, #000), 0 0 26px color-mix(in srgb, var(--arcade-lamp) 45%, transparent); transform: translateY(1px); }
+-.play-neck { position: relative; width: min(calc(420 * var(--u)), 100%); height: calc(50 * var(--u)); touch-action: none; cursor: grab; border-radius: 9px; background: color-mix(in srgb, var(--arcade-deck-low) 45%, #000); --neck-wood: #4b2f1f; --neck-pale: #efe8da; --neck-fret: #b9b2a6; --neck-body: #d9d2c4; box-shadow: inset 0 2px 5px #000, 0 1px 0 var(--arcade-fold); }
+-.play-neck__board { position: absolute; inset: calc(13 * var(--u)) calc(10 * var(--u)); border-radius: 3px; background: linear-gradient(90deg, var(--neck-wood) 0 79%, var(--neck-body) 81%); }
+-.play-neck__board i { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -1px; background: var(--neck-fret); }
+-.play-neck__board b { position: absolute; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: var(--neck-pale); } .play-neck__board .is-twelve { box-shadow: 0 -5px 0 var(--neck-pale), 0 5px 0 var(--neck-pale); background: none; }
+-.play-neck__board u { position: absolute; top: 50%; width: calc(14 * var(--u)); height: calc(14 * var(--u)); margin: calc(-7 * var(--u)); border-radius: 50%; background: radial-gradient(circle at 40% 30%, #fff, #8d9194 60%, #4b4e50); }
+-.play-neck__view { position: absolute; top: calc(4 * var(--u)); bottom: calc(4 * var(--u)); left: calc(var(--at, 0) * 100%); width: 20%; border-radius: 7px; border: 3px solid var(--arcade-lamp); box-shadow: 0 0 14px color-mix(in srgb, var(--arcade-lamp) 35%, transparent), inset 0 0 10px color-mix(in srgb, var(--arcade-lamp) 25%, transparent); }
+-.play-hud .play-slot:has(.play-neck) { min-width: 0; }
+-.play-hud .play-slot--left:has(.play-row:not([hidden])) { justify-content: center; }
+-.play-row { display: grid; grid-template-columns: repeat(16, calc(44 * var(--u))); gap: calc(6 * var(--u)); }
+-.play-row i { height: calc(60 * var(--u)); display: grid; place-items: center; font: 700 calc(21 * var(--u))/1 var(--arcade-face); color: var(--arcade-quiet); background: var(--arcade-lamp-off); border-radius: 7px; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55); transition: background-color var(--arcade-warm), color var(--arcade-warm); }
+-.play-row .is-on { color: var(--arcade-sign); background: var(--arcade-lamp); } .play-row .is-now { color: var(--arcade-lamp-hot); box-shadow: inset 0 0 0 3px var(--arcade-lamp-hot), 0 0 16px color-mix(in srgb, var(--arcade-lamp-hot) 35%, transparent); }
+-@media (max-width: 89em) { .play-row { grid-template-columns: repeat(16, calc(34 * var(--u))); gap: 4px; } .play-row i { height: calc(52 * var(--u)); font-size: calc(18 * var(--u)); } }
+-.play-lamps.is-few { gap: min(46px, calc((100vw - 240px) / 15)); } /* (sixteen lamps with the frame's 46 px between them are wider than a phone lying down) */
+-@media (max-width: 84em) { .play-chords { gap: calc(6 * var(--u)); } .play-chords button { width: calc(57 * var(--u)); } }
+-@media (max-width: 78em) { .play-chords { display: grid; grid-template-columns: repeat(4, calc(57 * var(--u))); gap: calc(12 * var(--u)) calc(8 * var(--u)); } .play-chords button { height: calc(52 * var(--u)); } .play-row { grid-template-columns: repeat(8, calc(40 * var(--u))); gap: 6px; } .play-row i { height: calc(42 * var(--u)); } }
+-@media (max-width: 56em) { .play-hud .play-slot--left:has(.play-row:not([hidden])) { grid-column: 1 / -1; margin-right: var(--play-side); } .play-row { grid-template-columns: repeat(8, calc(38 * var(--u))); gap: 6px; } .play-row i { height: calc(40 * var(--u)); font-size: calc(19 * var(--u)); } }
+-@media (max-width: 56em) and (min-height: 35em) { .play-chords { display: grid; grid-template-columns: repeat(4, calc(54 * var(--u))); gap: calc(13 * var(--u)) calc(8 * var(--u)); } .play-chords button { width: calc(54 * var(--u)); height: calc(56 * var(--u)); font-size: calc(21 * var(--u)); } .play-chords button.is-word { font-size: calc(16 * var(--u)); } }
+-@media (max-width: 345px) { .play-row { grid-template-columns: repeat(8, calc(31 * var(--u))); } .play-chords { grid-template-columns: repeat(4, calc(48 * var(--u))) !important; gap: calc(11 * var(--u)) calc(5 * var(--u)) !important; } .play-chords button { width: calc(48 * var(--u)) !important; } .play-slot--right .play-button--primary { --play-round: calc(76 * var(--u)) !important; } .play-slot--right .play-button--primary .cap b { font-size: calc(15.5 * var(--u)) !important; } }
+-@media (max-height: 34.99em) { .play-row { grid-template-columns: repeat(16, calc(31 * var(--u))); gap: 4px; } .play-chords { display: flex; gap: 6px; } .play-chords button { width: calc(48 * var(--u)); height: calc(52 * var(--u)); } .play-hud:not([data-standing]) .play-marquee { font-size: calc(16 * var(--u)); } .play-hud:not([data-standing]) .play-marquee__face { padding: 0 8px; } }
+-@media (max-height: 34.99em) and (min-width: 40em) and (orientation: landscape) { .play-hud[data-standing] { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } } /* (a small phone lying down: the red button stays between display and card) */
+-@media (forced-colors: active) { .play-chords button { border: 2px solid ButtonText; } .play-chords [aria-checked="true"] { background: Highlight; color: HighlightText; } }
+-`;

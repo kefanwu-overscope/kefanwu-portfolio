@@ -207,7 +207,7 @@ export function createStudioNavigation({ onActiveChange = () => {}, onOpen = () 
     panel = document.createElement('section');
     panel.className = 'studio-project-page'; panel.setAttribute('aria-label', 'Project details');
     const loading = document.createElement('div'); loading.className = 'studio-project-loading';
-    const back = document.createElement('button'); back.type = 'button'; back.textContent = '← Back to studio';
+    const back = document.createElement('button'); back.type = 'button'; back.textContent = '← Back to the arcade';
     back.addEventListener('click', returnToRoom);
     const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Opening project…';
     loading.append(back, status); panel.append(loading); document.body.append(panel);
@@ -230,7 +230,7 @@ export function createStudioNavigation({ onActiveChange = () => {}, onOpen = () 
     if (!url) { returnToRoom(); return; }
     createPanel();
     const key = url.searchParams.get('project');
-    const title = `${window.projectData[key].title} — 3D Studio — Kefan Wu`;
+    const title = `${window.projectData[key].title} — Project Arcade — Kefan Wu`;
     document.title = title;
     if (frame && frameKey === key) {
       if (pendingReady) revealFrame(state);
@@ -252,7 +252,7 @@ export function createStudioNavigation({ onActiveChange = () => {}, onOpen = () 
     timer = setTimeout(() => {
       if (frame !== expected || ready || !panel) return;
       panel.classList.add('has-error');
-      panel.querySelector('[role="status"]').textContent = 'The project is taking longer to load. You can return to the studio.';
+      panel.querySelector('[role="status"]').textContent = 'The project is taking longer to load. You can go back to the arcade.';
     }, 15000);
     panel.append(frame);
   }

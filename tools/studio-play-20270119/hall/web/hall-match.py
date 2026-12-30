@@ -1,0 +1,14 @@
+"""python match.py web.png ref.png [heat.jpg]   fields of the picture: mean, spread, distance of the colour histograms; and the whole"""
+import sys, numpy as np
+from PIL import Image
+im = [Image.open(p).convert('RGB') for p in sys.argv[1:3]]; wide = im[0].width > im[0].height; full = (2400, 1500) if wide else (1170, 2532)
+im = [i.resize(full, Image.LANCZOS) if i.size != full else i for i in im]; a, b = (np.asarray(i).astype(np.float32) for i in im); lum = lambda x: x @ np.array([.2126, .7152, .0722], np.float32)
+F = dict(ceilL=(0,0,560,150), ceilM=(960,0,1500,150), ceilR=(1650,0,2400,150), ceilFar=(300,440,1100,600), ceilFarR=(1330,430,2000,540), sign=(560,200,1930,370), wallL=(150,560,540,700), signsL=(0,680,970,840), sideRed=(950,860,962,1300), cone=(0,1100,390,1480), lap=(395,960,870,1400), deck=(300,1370,860,1430), throttle=(985,650,1515,740), base=(980,990,1080,1080), car=(1090,850,1430,1130), stage=(1065,1090,1450,1190), floorBlue=(970,1090,1060,1200), floorMid=(970,1210,1500,1500), jacket=(1610,810,1900,1080), stand=(1575,1180,1940,1360), floorR=(1500,1370,2150,1500), floorBack=(1540,1040,1660,1180), cool=(1880,600,2290,740), cabinet=(1915,1000,2110,1180), bike=(2110,930,2400,1370), javelin=(1140,420,1320,600), hold=(1540,680,1900,1000), wallR=(2200,530,2400,620)) if wide else \
+    dict(ceilTop=(0,0,800,240), ceilMid=(60,390,760,560), ceilR=(880,380,1170,660), beam=(0,262,800,330), sign=(110,610,970,940), javelin=(340,955,505,1105), ceilFar=(520,990,1170,1090), wallG=(0,1150,220,1190), throttle=(200,1160,690,1240), car=(290,1350,590,1610), stage=(255,1580,625,1655), floorBlue=(170,1580,255,1680), floorMid=(170,1690,650,2060), jacket=(760,1310,1020,1570), stand=(725,1640,1055,1820), floorCyan=(660,1830,1170,1980), floorFront=(0,2070,1170,2532), hold=(730,1180,1030,1500), cool=(1020,1120,1170,1650), lap=(0,1190,150,1950))
+def hist(x): q = (x // 32).astype(int); return np.bincount((q[..., 0] * 64 + q[..., 1] * 8 + q[..., 2]).ravel(), minlength=512) / q[..., 0].size
+print('%-10s %-16s %-16s %-14s %-15s %6s %6s' % ('field', 'web', 'drawn', 'web - drawn', 'spread w / d', 'hist', 'diff')); tot = 0
+for k, (x0, y0, x1, y1) in F.items():
+    u, v = a[y0:y1, x0:x1], b[y0:y1, x0:x1]; mu, mv = u.mean((0, 1)), v.mean((0, 1)); h = np.abs(hist(u) - hist(v)).sum() / 2; print('%-10s %-16s %-16s %-14s %5.1f / %5.1f %6.2f %6.1f' % (k, mu.round().astype(int), mv.round().astype(int), (mu - mv).round().astype(int), lum(u).std(), lum(v).std(), h, np.abs(u - v).mean()))
+print('ALL  mean %s / %s  spread %.1f / %.1f  hist %.3f  difference %.2f' % (a.mean((0, 1)).round(1), b.mean((0, 1)).round(1), lum(a).std(), lum(b).std(), np.abs(hist(a) - hist(b)).sum() / 2, np.abs(a - b).mean()))
+if len(sys.argv) > 3:
+    d = (a - b); s = d.reshape(full[1] // 6, 6, full[0] // 6, 6, 3).mean((1, 3)); Image.fromarray(np.clip(128 + 1.5 * s, 0, 255).astype('uint8')).resize((full[0] // 2, full[1] // 2), Image.NEAREST).save(sys.argv[3], quality=88)

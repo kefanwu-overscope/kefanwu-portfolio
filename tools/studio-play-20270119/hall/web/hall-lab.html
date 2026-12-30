@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>Project Arcade: hall bench</title>
+<!-- The hall's picture by itself, with walking. Not linked from the site. See hall-web.md beside it.
+     ?camera=wide|phone|racing|cone|hot|...   one of the approved cameras (layout.json); without it one stands at the door
+     ?at=x,y,turn,height   anywhere else: metres across and into the hall, degrees to the right, height looked at
+     &level=0..3        hold a level (without it the page measures and chooses)     &mirror=0  the floor's stand-in instead of the reflection
+     &models=0          only the light copies of the projects' models               &boxes=1   the plain boxes of the layout, no export
+     &over=beside|on|split|diff   the approved picture beside, over, half and half, or as difference; &mix=0..1 how strong
+     &walk=0  no walking (for pictures)   &numbers=1  frames, triangles, drawings   &still=0  draw every frame (for measuring) -->
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../../../../fonts.css?v=studio-polish-20260907" />
+<link rel="stylesheet" href="../../../../play/20270119/walk/walk.css" />
+<script type="importmap">
+{ "imports": { "three": "../../../../vendor/three/0.185.0/build/three.module.js", "three/addons/": "../../../../vendor/three/0.185.0/examples/jsm/" } }
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1014; overflow: hidden; }
+  #hall-canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  #approved { position: fixed; object-fit: fill; pointer-events: none; } #approved[hidden] { display: none; }
+  #numbers { position: fixed; left: 10px; bottom: 10px; z-index: 8; margin: 0; padding: 8px 12px; font: 500 14px/1.45 Inter, sans-serif; white-space: pre; color: #fff; background: rgba(12, 15, 19, 0.78); border-radius: 8px; } #numbers[hidden] { display: none; }
+  #wait { position: fixed; inset: 0; z-index: 9; display: grid; place-content: center; font: 600 20px/1 Inter, sans-serif; color: #fff; background: #0d1014; transition: opacity 0.35s; } #wait.is-done { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="hall-canvas" class="walk-surface" tabindex="0" role="application" aria-label="The hall. W, A, S, D or arrow keys walk, drag to look round."></canvas>
+<img id="approved" alt="The approved picture" hidden />
+<pre id="numbers" hidden></pre>
+<div id="wait" role="status">Opening the hall</div>
+<script type="module" src="./hall-lab.js"></script>
+</body>
+</html>

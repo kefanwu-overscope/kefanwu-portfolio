@@ -1,0 +1,88 @@
+{
+ "key": "steering",
+ "name": "CONE RUSH",
+ "keyOf": "A minor",
+ "bpm": 170.012,
+ "beat": 0.352917,
+ "beatsInBar": 4,
+ "bars": 64,
+ "first": 0.02,
+ "loop": {
+  "from": 2.818333,
+  "to": 93.165
+ },
+ "sections": [
+  {
+   "name": "intro",
+   "at": 0.02,
+   "bars": 4
+  },
+  {
+   "name": "ride",
+   "at": 5.666667,
+   "bars": 8
+  },
+  {
+   "name": "turn",
+   "at": 16.96,
+   "bars": 8
+  },
+  {
+   "name": "calm",
+   "at": 28.253333,
+   "bars": 8
+  },
+  {
+   "name": "build",
+   "at": 39.546667,
+   "bars": 4
+  },
+  {
+   "name": "lift",
+   "at": 45.193333,
+   "bars": 12
+  },
+  {
+   "name": "half",
+   "at": 62.133333,
+   "bars": 8
+  },
+  {
+   "name": "drop",
+   "at": 73.426667,
+   "bars": 8
+  },
+  {
+   "name": "out",
+   "at": 84.72,
+   "bars": 4
+  }
+ ],
+ "layers": {
+  "base": "steering-base.m4a",
+  "drive": "steering-drive.m4a"
+ },
+ "ends": {
+  "won": {
+   "file": "steering-won.m4a",
+   "first": 0.02,
+   "seconds": 4.323
+  },
+  "lost": {
+   "file": "steering-lost.m4a",
+   "first": 0.02,
+   "seconds": 4.023
+  }
+ },
+ "loudness": {
+  "base": -19,
+  "full": -16
+ },
+ "bytes": {
+  "base": 1141630,
+  "drive": 1141521,
+  "won": 53576,
+  "lost": 49936
+ },
+ "rule": "Start both layers at the same moment, looping from loop.from to loop.to. The drive layer opens over one beat, closes over two. An ending starts on the next beat while the round fades within a tenth of a second."
+}

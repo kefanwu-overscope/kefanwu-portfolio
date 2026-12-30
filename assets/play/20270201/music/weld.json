@@ -1,0 +1,44 @@
+{
+ "set": "weld",
+ "rate": 48000,
+ "start": 24145,
+ "length": 4032000,
+ "bpm": 80,
+ "beats": 4,
+ "layers": {
+  "base": {
+   "file": "weld-base.mp3",
+   "bytes": 849840,
+   "frame": 240,
+   "channels": 2
+  },
+  "drive": {
+   "file": "weld-drive.mp3",
+   "bytes": 849840,
+   "frame": 240,
+   "channels": 2,
+   "heat": [
+    0.05,
+    0.85
+   ]
+  }
+ },
+ "endings": {
+  "won": {
+   "file": "weld-won.mp3",
+   "bytes": 118272,
+   "frame": 384,
+   "channels": 2,
+   "length": 307200,
+   "lead": 960
+  },
+  "lost": {
+   "file": "weld-lost.mp3",
+   "bytes": 118272,
+   "frame": 384,
+   "channels": 2,
+   "length": 307200,
+   "lead": 960
+  }
+ }
+}

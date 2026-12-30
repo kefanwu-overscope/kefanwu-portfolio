@@ -2,6 +2,19 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Project Arcade takes the place of the 3D Studio · 2026-12-30
+
+Commit: this release. Parent `a91e11a5`. Labels: `arcade-20270202` (`case-study.js`), `arcade-20270122` (`studio-navigation.js`, `studio-project-bridge.js`), `play-20270119` (`shell.js`).
+
+- **What it is.** `experience.html` keeps its address and is now a hall one walks through in the first person, with fourteen games built on the projects: CONE RUSH, TIG MASTER and FULL THROTTLE (steering), HOT LAP (brake), KEEP YOUR COOL (jA/Cket), GROWTH SPURT (vine robot), POINT CLOUD NINE (scanner), STRAIGHT UP (Javelin), STRETCH GOAL (material testing), BEAT THE CURE (carbon seat), HOLD THE LINE (LineFollower), POOL SNIPER with 8-ball, 9-ball, snooker and practice, FRET NOT (Telecaster), STRING THEORY (education kit). Every machine also opens its project page; AURA, the Mk.7 seat, FTC, CFD and Smelly stand there as exhibits. A list and a map (M) lead anywhere. Without WebGL 2 the page is a plain list of all projects.
+- **Owner.** Asked for the hall, the games and the name; chose the layout and the interfaces; accepted the car's sound, the jazz, the hall's theme, the pedals, CONE RUSH, and the picture, view and physics of the pool and snooker table; said it goes live as soon as the joined version has passed its checks. Rules, numbers and scenes of the games are ours: they are play values, never measured results.
+- **Sound.** Chosen at the entrance ("Enter with sound", "Enter muted"), kept, one switch for hall and games. Muted, no sound or music file is fetched. The cars are electric: one fixed ratio, no gears, the dial never above 110 km/h. Rights: `ATTRIBUTIONS.txt` (one pool recording is CC BY 4.0), `tools/studio-play-20270119/music/JAZZ-RIGHTS.md`, `solo-music.md`.
+- **Files.** Page `arcade-20270122.js/.css`; hall, walking and games `play/20270119/`; assets `assets/play/20270119/` to `20270202/`. **All of these are immutable once live: a repair gets a new dated folder or file name.** Fifteen new cache rules in `vercel.json`, none changed.
+- **Gone.** The old room: `experience*.js` (except `experience-exhibits.js` and `experience-resume.js`, still used), `experience.css`, their tests and `tools/hdr`, `cluster-export`, `advanced-render-tests`, `room-props`. Its published assets stay.
+- **Site pages.** The words "3D Studio" became "Project Arcade" on the homepage, the 404 page and the detail pages; the homepage's tile and section have a new picture. No project text, tour, card or cover changed.
+- **Weights.** First picture 2.83 MB on a computer, 1.55 MB on an upright phone, 1.97 MB on a sideways one (limits 3.0 and 2.0); 349,361 of 350,000 triangles and 148 of 150 drawings. Almost nothing can be added without taking something away. Measured on one computer; no real phone was used.
+- **Read next.** `tools/studio-play-20270119/arcade.md` (the page), `README.md` (the frame of the games), one `.md` for each game. Tests: `node --test tools/play-tests/*.test.mjs`, browser suites `tools/play-tests/*-browser.cjs` (they need `PLAYWRIGHT_MODULE`).
+
 ## The Telecaster's pickguard follows the body's waist · 2026-12-29
 
 Commit: this release. Parent `3d68f8b5` (same tree as `a9ab647f`), label `guard-20270120`.

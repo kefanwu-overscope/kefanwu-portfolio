@@ -17,7 +17,7 @@ try { ({ chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright")); }
 const phone = (width, height = 844) => ({ viewport: { width, height }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
 const desktop = (width, height) => ({ viewport: { width, height }, deviceScaleFactor: 1 });
 // The reader as the studio builds it, without the room behind it.
-const READER = `<!doctype html><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><link rel="stylesheet" href="/experience.css"><body><div class="exp-sheet is-expanded" id="exp-paper"></div>
+const READER = `<!doctype html><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><link rel="stylesheet" href="/arcade-resume-20270122.css"><body><div class="exp-sheet is-expanded is-here" id="exp-paper"></div>
 <script type="module">import { resumeHTML } from "/experience-resume.js"; document.documentElement.classList.add("exp-paper-active", "exp-paper-open"); document.getElementById("exp-paper").innerHTML = resumeHTML(); await document.fonts.ready; window.ready = true;</script>`;
 
 function startServer() {

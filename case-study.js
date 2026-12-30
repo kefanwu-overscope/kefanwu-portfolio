@@ -42,7 +42,7 @@
     if (inStudioFrame) {
       if (back) {
         back.setAttribute('href', 'experience.html?return=project');
-        back.innerHTML = '<span aria-hidden="true">←</span> <span class="nav-label"><span class="nav-label-prefix">Back to </span>studio</span>';
+        back.innerHTML = '<span aria-hidden="true">←</span> <span class="nav-label"><span class="nav-label-prefix">Back to the </span>arcade</span>';
       }
       document.querySelectorAll('.site-header .nav-studio').forEach((link) => { link.hidden = true; });
       document.querySelectorAll('.site-header [data-studio-frame-only]').forEach((link) => { link.hidden = false; });
@@ -194,10 +194,10 @@
   const pageTitle = name => projects[name].title.replace(/\.?$/, '.');
   const studioURL = inStudioFrame ? 'experience.html?return=project'
     : studioMode || project.noStudio ? 'experience.html' : `project-3d.html?project=${encodeURIComponent(key)}`;
-  const studioLabel = inStudioFrame ? 'Return to' : studioMode ? 'Enter the' : project.noStudio ? 'Explore the' : 'View in';
+  const studioLabel = inStudioFrame ? 'Return to' : studioMode ? 'Enter' : project.noStudio ? 'Explore' : 'View in';
   const previewInstructions = 'Scroll down to explore the mechanism; scroll back to reverse. The notes follow each stage. You can also choose a numbered step or use the progress slider.';
   const resumeHref = document.querySelector('.site-header a[href*="kefan-wu-resume"]')?.getAttribute('href') || 'assets/kefan-wu-resume.pdf';
-  document.title = `${project.title}${studioMode ? ' — 3D Studio' : ''} — Kefan Wu`;
+  document.title = `${project.title}${studioMode ? ' — Project Arcade' : ''} — Kefan Wu`;
   document.querySelector('meta[name="description"]').content =
     `${editorial.deck} ${editorial.summary.map((item) => item[1]).join(' ')}`;
   document.body.dataset.project = key;
@@ -647,7 +647,7 @@
         <span class="next-cover"${nextStyle}><img src="${escape(nextCover.src)}" srcset="${escape(nextCover.srcset)}" sizes="(max-width: 700px) calc(${nextZoom} * (100vw - 40px)), calc(${nextZoom} * min(44vw, 620px))" width="1800" height="1200" alt="" loading="lazy" decoding="async"></span>
       </a>
       <p class="case-contact"><a href="mailto:kwu@olin.edu">${linkText('kwu@olin.edu')}</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/kefan-wu-olin/" target="_blank" rel="noreferrer">${linkText('LinkedIn')}<span class="sr-only"> (opens in a new tab)</span></a><span aria-hidden="true">·</span><a href="${escape(resumeHref)}" target="_blank" rel="noopener">${linkText('Resume (PDF)')}<span class="sr-only"> (opens in a new tab)</span></a></p>
-      <div class="studio-invitation"><h3>${studioMode ? 'Explore the studio.' : 'Explore the hardware.'}</h3><p>${inStudioFrame ? 'Return to the room to explore more engineering projects.' : studioMode || project.noStudio ? 'Browse more projects in the interactive engineering studio.' : 'Rotate the model and control its motion in the interactive studio.'}</p><a class="text-link" href="${studioURL}">${linkText(`${studioLabel} 3D Studio`)} <span aria-hidden="true">→</span></a></div>
+      <div class="studio-invitation"><h3>${studioMode ? 'Walk the hall.' : 'Explore the hardware.'}</h3><p>${inStudioFrame ? 'Return to the hall to explore more engineering projects.' : studioMode || project.noStudio ? 'Play the games built from these projects.' : 'Rotate the model and control its motion in 3D.'}</p><a class="text-link" href="${studioURL}">${linkText(`${studioLabel} Project Arcade`)} <span aria-hidden="true">→</span></a></div>
     </div></section>
   </article>`;
   if (!tourCover(key)) resolveCover().then(refineCover);

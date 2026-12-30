@@ -1,0 +1,2199 @@
+{
+ "name": "Project Arcade, game center",
+ "version": 6,
+ "date": "2026-12-28",
+ "note": "against 5: fourteen games. New: FULL THROTTLE (the real car on a motion platform, on the axis of the entrance), STRAIGHT UP, KEEP YOUR COOL with the jA/Cket turntable beside it. CONE RUSH and HOT LAP stand side by side as open cockpits. The room is 1.6 m longer; everything from the pool on has moved back by 1.6 m. Version 6 is frozen",
+ "units": "m",
+ "axes": "x across, y into the hall, z up; turn in degrees counterclockwise from above, turn 0 = front looks to -y; for three.js use (x, z, -y)",
+ "room": {
+  "x": [
+   -8.5,
+   8.5
+  ],
+  "y": [
+   0.0,
+   22.1
+  ],
+  "height": 4.5
+ },
+ "floor": {
+  "outline": [
+   [
+    -8.5,
+    0.0
+   ],
+   [
+    8.5,
+    0.0
+   ],
+   [
+    8.5,
+    22.1
+   ],
+   [
+    -8.5,
+    22.1
+   ]
+  ],
+  "note": "walkable = outline minus the footprints of all items with solid: true, each kept at a body radius of 0.30"
+ },
+ "entrance": {
+  "door": {
+   "x0": -1.6,
+   "x1": 1.6,
+   "y": 0.0,
+   "height": 2.6
+  },
+  "spot": [
+   0.0,
+   0.8
+  ],
+  "direction": [
+   -0.02,
+   1.0
+  ],
+  "eye": 1.65,
+  "fovAcross": 68
+ },
+ "sign": {
+  "position": [
+   0,
+   7.35,
+   3.62
+  ],
+  "size": [
+   5.6,
+   0.78
+  ]
+ },
+ "phone": {
+  "sign": {
+   "position": [
+    0.45,
+    6.6,
+    3.5
+   ],
+   "size": [
+    3.0,
+    1.2
+   ],
+   "turn": -4,
+   "lines": [
+    "PROJECT",
+    "ARCADE"
+   ]
+  },
+  "first": {
+   "spot": [
+    0.2,
+    1.1
+   ],
+   "target": [
+    0.8,
+    9,
+    1.9
+   ],
+   "eye": 1.65,
+   "fovDown": 76
+  }
+ },
+ "zones": [
+  {
+   "id": "entrance",
+   "name": "Entrance and resume",
+   "box": [
+    -8.5,
+    0,
+    8.5,
+    4.2
+   ]
+  },
+  {
+   "id": "racing",
+   "name": "Racing pair",
+   "box": [
+    -4.6,
+    4.2,
+    0.6,
+    9.4
+   ]
+  },
+  {
+   "id": "center",
+   "name": "jA/Cket",
+   "box": [
+    0.6,
+    4.2,
+    4.6,
+    9.4
+   ]
+  },
+  {
+   "id": "showpiece",
+   "name": "FULL THROTTLE",
+   "box": [
+    -4.6,
+    9.4,
+    4.6,
+    14.3
+   ]
+  },
+  {
+   "id": "music",
+   "name": "Music and flight",
+   "box": [
+    -8.5,
+    4.2,
+    -4.6,
+    14.3
+   ]
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop corner",
+   "box": [
+    4.6,
+    4.2,
+    8.5,
+    14.3
+   ]
+  },
+  {
+   "id": "pool",
+   "name": "Pool lounge",
+   "box": [
+    -8.5,
+    14.3,
+    -2.0,
+    22.1
+   ]
+  },
+  {
+   "id": "robots",
+   "name": "Robots and test",
+   "box": [
+    -2.0,
+    14.3,
+    8.5,
+    22.1
+   ]
+  }
+ ],
+ "loop": [
+  [
+   0,
+   1.4
+  ],
+  [
+   -3.5,
+   3.45
+  ],
+  [
+   -5.16,
+   4.34
+  ],
+  [
+   -5.65,
+   5.38
+  ],
+  [
+   -5.62,
+   9.8
+  ],
+  [
+   -5.2,
+   12.2
+  ],
+  [
+   -3.9,
+   14.0
+  ],
+  [
+   -1.6,
+   14.9
+  ],
+  [
+   -0.65,
+   16.4
+  ],
+  [
+   0,
+   18.8
+  ],
+  [
+   5.3,
+   19.3
+  ],
+  [
+   6.22,
+   17.2
+  ],
+  [
+   6.18,
+   15.6
+  ],
+  [
+   5.6,
+   13.0
+  ],
+  [
+   5.66,
+   9.9
+  ],
+  [
+   5.65,
+   6.27
+  ],
+  [
+   4.61,
+   3.96
+  ],
+  [
+   0,
+   1.4
+  ]
+ ],
+ "cameras": {
+  "wide": {
+   "position": [
+    0,
+    0.8,
+    1.65
+   ],
+   "target": [
+    -0.16,
+    9,
+    2.0
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-wide.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "phone": {
+   "position": [
+    0.2,
+    1.1,
+    1.65
+   ],
+   "target": [
+    0.8,
+    9,
+    1.9
+   ],
+   "across": 39.7,
+   "down": 76.0,
+   "picture": "v2-B-phone.jpg",
+   "size": [
+    1170,
+    2532
+   ]
+  },
+  "racing": {
+   "position": [
+    0.5,
+    3.65,
+    1.65
+   ],
+   "target": [
+    -1.62,
+    9.2,
+    1.35
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-racing.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "cone": {
+   "position": [
+    -5.75,
+    5.05,
+    1.65
+   ],
+   "target": [
+    -3.6,
+    6.6,
+    1.03
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-cone.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "hot": {
+   "position": [
+    0.42,
+    4.85,
+    1.65
+   ],
+   "target": [
+    -1.82,
+    6.75,
+    0.92
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-hot.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "send": {
+   "position": [
+    -3.05,
+    9.32,
+    1.65
+   ],
+   "target": [
+    0.46,
+    11.35,
+    1.32
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-send.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "ride": {
+   "position": [
+    0.55,
+    3.25,
+    1.65
+   ],
+   "target": [
+    2.75,
+    7.3,
+    1.2
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-ride.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "jet": {
+   "position": [
+    -3.15,
+    10.15,
+    1.65
+   ],
+   "target": [
+    -7.7,
+    12.5,
+    2.08
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-jet.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "music": {
+   "position": [
+    -4.75,
+    4.5,
+    1.65
+   ],
+   "target": [
+    -7.75,
+    9.6,
+    1.5
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-music.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "back": {
+   "position": [
+    -2.3,
+    17.0,
+    1.65
+   ],
+   "target": [
+    -0.6,
+    8.5,
+    1.8
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-back.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "robots": {
+   "position": [
+    -0.4,
+    14.1,
+    1.65
+   ],
+   "target": [
+    4.6,
+    17.2,
+    1.22
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-robots.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "pool": {
+   "position": [
+    -1.35,
+    13.8,
+    1.65
+   ],
+   "target": [
+    -5.6,
+    18.0,
+    1.15
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-pool.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "lay": {
+   "position": [
+    5.95,
+    8.35,
+    1.65
+   ],
+   "target": [
+    7.5,
+    9.2,
+    0.9
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-lay.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "vine": {
+   "position": [
+    6.1,
+    15.2,
+    1.65
+   ],
+   "target": [
+    7.9,
+    16.9,
+    1.15
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-vine.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "hold": {
+   "position": [
+    1.9,
+    14.25,
+    1.65
+   ],
+   "target": [
+    3.45,
+    16.45,
+    1.2
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-hold.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "stretch": {
+   "position": [
+    5.2,
+    18.2,
+    1.65
+   ],
+   "target": [
+    6.9,
+    21.3,
+    1.95
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-stretch.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "cloud": {
+   "position": [
+    0.95,
+    17.3,
+    1.65
+   ],
+   "target": [
+    -0.1,
+    21.2,
+    1.8
+   ],
+   "across": 68.0,
+   "down": 45.72,
+   "picture": "v2-B-cloud.jpg",
+   "size": [
+    2400,
+    1500
+   ]
+  },
+  "plan": {
+   "orthographic": true,
+   "position": [
+    0,
+    11.05,
+    40
+   ],
+   "target": [
+    0,
+    11.05,
+    0
+   ],
+   "metresDown": 23.3,
+   "picture": "v2-B-plan.jpg"
+  }
+ },
+ "items": [
+  {
+   "id": "cone-rush",
+   "project": "steering",
+   "kind": "game",
+   "form": "racer",
+   "sign": "CONE RUSH",
+   "zone": "racing",
+   "position": [
+    -3.68,
+    7.44
+   ],
+   "turn": 4,
+   "footprint": [
+    [
+     -4.367,
+     5.086
+    ],
+    [
+     -2.672,
+     5.205
+    ],
+    [
+     -2.864,
+     7.958
+    ],
+    [
+     -4.56,
+     7.84
+    ]
+   ],
+   "box": {
+    "center": [
+     -3.616,
+     6.522
+    ],
+    "width": 1.7,
+    "depth": 2.76,
+    "turn": 4
+   },
+   "height": 2.16,
+   "solid": true,
+   "game": "steering",
+   "play": {
+    "stand": [
+     -3.547,
+     5.545
+    ],
+    "look": [
+     -3.68,
+     7.44,
+     1.08
+    ],
+    "eye": 1.0,
+    "seated": true,
+    "board": [
+     -4.762,
+     5.71
+    ],
+    "hands": [
+     -3.591,
+     6.163,
+     0.81
+    ],
+    "screen": {
+     "center": [
+      -3.676,
+      7.38,
+      1.1
+     ],
+     "width": 1.5,
+     "height": 0.8
+    }
+   },
+   "walk": 7.2
+  },
+  {
+   "id": "hot-lap",
+   "project": "brakeSim",
+   "kind": "game",
+   "form": "racer",
+   "sign": "HOT LAP",
+   "zone": "racing",
+   "position": [
+    -1.94,
+    7.56
+   ],
+   "turn": 4,
+   "footprint": [
+    [
+     -2.627,
+     5.206
+    ],
+    [
+     -0.932,
+     5.325
+    ],
+    [
+     -1.124,
+     8.078
+    ],
+    [
+     -2.82,
+     7.96
+    ]
+   ],
+   "box": {
+    "center": [
+     -1.876,
+     6.642
+    ],
+    "width": 1.7,
+    "depth": 2.76,
+    "turn": 4
+   },
+   "height": 2.16,
+   "solid": true,
+   "game": "brakeSim",
+   "play": {
+    "stand": [
+     -1.807,
+     5.665
+    ],
+    "look": [
+     -1.94,
+     7.56,
+     1.08
+    ],
+    "eye": 1.0,
+    "seated": true,
+    "board": [
+     -0.628,
+     5.998
+    ],
+    "hands": [
+     -1.856,
+     6.363,
+     0.8
+    ],
+    "feet": [
+     -1.898,
+     6.961,
+     0.45
+    ],
+    "screen": {
+     "center": [
+      -1.936,
+      7.5,
+      1.1
+     ],
+     "width": 1.5,
+     "height": 0.8
+    }
+   },
+   "walk": 5.4
+  },
+  {
+   "id": "full-throttle",
+   "project": "drive",
+   "kind": "game",
+   "form": "drive",
+   "sign": "FULL THROTTLE",
+   "zone": "showpiece",
+   "position": [
+    0.1,
+    10.95
+   ],
+   "turn": 0,
+   "footprint": [
+    [
+     -0.85,
+     8.89
+    ],
+    [
+     1.05,
+     8.89
+    ],
+    [
+     1.05,
+     11.93
+    ],
+    [
+     -0.85,
+     11.93
+    ]
+   ],
+   "box": {
+    "center": [
+     0.1,
+     10.41
+    ],
+    "width": 1.9,
+    "depth": 3.04,
+    "turn": 0
+   },
+   "height": 1.62,
+   "solid": true,
+   "game": "drive",
+   "prop": "raceCar",
+   "play": {
+    "stand": [
+     0.1,
+     10.09
+    ],
+    "look": [
+     0.1,
+     12.67,
+     1.1
+    ],
+    "eye": 0.98,
+    "seated": true,
+    "board": [
+     -1.3,
+     10.25
+    ],
+    "hands": [
+     0.1,
+     10.64,
+     0.78
+    ],
+    "screen": {
+     "center": [
+      0.1,
+      12.67,
+      1.36
+     ],
+     "width": 3.65,
+     "height": 1.36
+    }
+   },
+   "walk": 14.6
+  },
+  {
+   "id": "full-throttle-screen",
+   "project": null,
+   "kind": "furniture",
+   "form": "part",
+   "sign": "",
+   "zone": "showpiece",
+   "position": [
+    0.1,
+    12.6
+   ],
+   "turn": 0,
+   "footprint": [
+    [
+     -1.7,
+     11.95
+    ],
+    [
+     1.9,
+     11.95
+    ],
+    [
+     1.9,
+     12.94
+    ],
+    [
+     -1.7,
+     12.94
+    ]
+   ],
+   "box": {
+    "center": [
+     0.1,
+     12.445
+    ],
+    "width": 3.6,
+    "depth": 0.99,
+    "turn": 0
+   },
+   "height": 2.8,
+   "solid": true,
+   "of": "full-throttle"
+  },
+  {
+   "id": "keep-your-cool",
+   "project": "ride",
+   "kind": "game",
+   "form": "ride",
+   "sign": "KEEP YOUR COOL",
+   "zone": "center",
+   "position": [
+    3.55,
+    7.2
+   ],
+   "turn": -6,
+   "footprint": [
+    [
+     2.673,
+     6.126
+    ],
+    [
+     4.185,
+     5.967
+    ],
+    [
+     4.479,
+     8.771
+    ],
+    [
+     2.968,
+     8.93
+    ]
+   ],
+   "box": {
+    "center": [
+     3.576,
+     7.449
+    ],
+    "width": 1.52,
+    "depth": 2.82,
+    "turn": -6
+   },
+   "height": 2.62,
+   "solid": true,
+   "game": "jacket",
+   "play": {
+    "stand": [
+     3.527,
+     6.981
+    ],
+    "look": [
+     3.692,
+     8.553,
+     1.5
+    ],
+    "eye": 1.6,
+    "seated": true,
+    "board": [
+     4.662,
+     6.781
+    ],
+    "hands": [
+     3.251,
+     7.513,
+     1.12
+    ],
+    "screen": {
+     "center": [
+      3.692,
+      8.553,
+      1.5
+     ],
+     "width": 1.4,
+     "height": 0.9
+    }
+   },
+   "walk": 7.9
+  },
+  {
+   "id": "fret-not",
+   "project": "telecaster",
+   "kind": "game",
+   "form": "guitar",
+   "sign": "FRET NOT",
+   "zone": "music",
+   "position": [
+    -7.55,
+    6.55
+   ],
+   "turn": 78,
+   "footprint": [
+    [
+     -6.988,
+     5.633
+    ],
+    [
+     -6.664,
+     7.159
+    ],
+    [
+     -7.955,
+     7.434
+    ],
+    [
+     -8.279,
+     5.908
+    ]
+   ],
+   "box": {
+    "center": [
+     -7.472,
+     6.533
+    ],
+    "width": 1.56,
+    "depth": 1.32,
+    "turn": 78
+   },
+   "height": 2.86,
+   "solid": true,
+   "game": "telecaster",
+   "play": {
+    "stand": [
+     -7.019,
+     6.642
+    ],
+    "look": [
+     -7.905,
+     6.421,
+     1.52
+    ],
+    "eye": 1.99,
+    "stepUp": true,
+    "board": [
+     -6.316,
+     6.39
+    ],
+    "hands": [
+     -7.454,
+     6.908,
+     1.2
+    ],
+    "screen": {
+     "center": [
+      -7.937,
+      6.269,
+      1.52
+     ],
+     "width": 0.66,
+     "height": 1.18
+    }
+   },
+   "walk": 8.6
+  },
+  {
+   "id": "string-theory",
+   "project": "education",
+   "kind": "game",
+   "form": "guitar",
+   "sign": "STRING THEORY",
+   "zone": "music",
+   "position": [
+    -7.55,
+    9.05
+   ],
+   "turn": 90,
+   "footprint": [
+    [
+     -6.81,
+     8.27
+    ],
+    [
+     -6.81,
+     9.83
+    ],
+    [
+     -8.13,
+     9.83
+    ],
+    [
+     -8.13,
+     8.27
+    ]
+   ],
+   "box": {
+    "center": [
+     -7.47,
+     9.05
+    ],
+    "width": 1.56,
+    "depth": 1.32,
+    "turn": 90
+   },
+   "height": 2.92,
+   "solid": true,
+   "game": "education",
+   "play": {
+    "stand": [
+     -7.05,
+     9.25
+    ],
+    "look": [
+     -7.87,
+     8.85,
+     1.52
+    ],
+    "eye": 1.99,
+    "stepUp": true,
+    "board": [
+     -6.31,
+     9.15
+    ],
+    "hands": [
+     -7.53,
+     9.42,
+     1.2
+    ],
+    "screen": {
+     "center": [
+      -7.87,
+      8.695,
+      1.52
+     ],
+     "width": 0.66,
+     "height": 1.18
+    }
+   },
+   "walk": 11.3
+  },
+  {
+   "id": "straight-up",
+   "project": "javelin",
+   "kind": "game",
+   "form": "jet",
+   "sign": "STRAIGHT UP",
+   "zone": "music",
+   "position": [
+    -7.86,
+    12.55
+   ],
+   "turn": 90,
+   "footprint": [
+    [
+     -7.0,
+     11.69
+    ],
+    [
+     -7.0,
+     13.41
+    ],
+    [
+     -8.48,
+     13.41
+    ],
+    [
+     -8.48,
+     11.69
+    ]
+   ],
+   "box": {
+    "center": [
+     -7.74,
+     12.55
+    ],
+    "width": 1.72,
+    "depth": 1.48,
+    "turn": 90
+   },
+   "height": 4.05,
+   "solid": true,
+   "game": "javelin",
+   "play": {
+    "stand": [
+     -6.64,
+     12.55
+    ],
+    "look": [
+     -8.02,
+     12.55,
+     1.62
+    ],
+    "eye": 1.65,
+    "hands": [
+     -7.26,
+     12.55,
+     1.06
+    ],
+    "screen": {
+     "center": [
+      -8.02,
+      12.55,
+      1.7
+     ],
+     "width": 1.16,
+     "height": 1.02
+    }
+   },
+   "walk": 14.9
+  },
+  {
+   "id": "tig-master",
+   "project": "weld",
+   "kind": "game",
+   "form": "booth",
+   "sign": "TIG MASTER",
+   "zone": "workshop",
+   "position": [
+    7.62,
+    6.45
+   ],
+   "turn": -78,
+   "footprint": [
+    [
+     6.835,
+     7.162
+    ],
+    [
+     7.192,
+     5.48
+    ],
+    [
+     8.366,
+     5.729
+    ],
+    [
+     8.009,
+     7.412
+    ]
+   ],
+   "box": {
+    "center": [
+     7.6,
+     6.446
+    ],
+    "width": 1.72,
+    "depth": 1.2,
+    "turn": -78
+   },
+   "height": 3.0,
+   "solid": true,
+   "game": "weld",
+   "prop": "weldingCart",
+   "play": {
+    "stand": [
+     6.622,
+     6.238
+    ],
+    "look": [
+     7.62,
+     6.45,
+     1.2
+    ],
+    "eye": 1.65,
+    "hands": [
+     7.375,
+     6.398,
+     1.0
+    ],
+    "screen": {
+     "center": [
+      7.944,
+      6.079,
+      1.45
+     ],
+     "width": 0.62,
+     "height": 0.4
+    }
+   },
+   "walk": 8.8
+  },
+  {
+   "id": "beat-the-cure",
+   "project": "carbonSeat",
+   "kind": "game",
+   "form": "layup",
+   "sign": "BEAT THE CURE",
+   "zone": "workshop",
+   "position": [
+    7.52,
+    9.15
+   ],
+   "turn": -90,
+   "footprint": [
+    [
+     6.86,
+     10.08
+    ],
+    [
+     6.86,
+     8.22
+    ],
+    [
+     8.26,
+     8.22
+    ],
+    [
+     8.26,
+     10.08
+    ]
+   ],
+   "box": {
+    "center": [
+     7.56,
+     9.15
+    ],
+    "width": 1.86,
+    "depth": 1.4,
+    "turn": -90
+   },
+   "height": 2.5,
+   "solid": true,
+   "game": "carbonSeat",
+   "play": {
+    "stand": [
+     6.5,
+     9.15
+    ],
+    "look": [
+     7.52,
+     9.15,
+     0.85
+    ],
+    "eye": 1.65,
+    "hands": [
+     7.22,
+     9.05,
+     0.9
+    ]
+   },
+   "walk": 11.0
+  },
+  {
+   "id": "pool-sniper",
+   "project": "pool",
+   "kind": "game",
+   "form": "pool",
+   "sign": "POOL SNIPER",
+   "zone": "pool",
+   "position": [
+    -4.0,
+    16.95
+   ],
+   "turn": 0,
+   "footprint": [
+    [
+     -5.155,
+     16.27
+    ],
+    [
+     -2.845,
+     16.27
+    ],
+    [
+     -2.845,
+     17.63
+    ],
+    [
+     -5.155,
+     17.63
+    ]
+   ],
+   "box": {
+    "center": [
+     -4.0,
+     16.95
+    ],
+    "width": 2.31,
+    "depth": 1.36,
+    "turn": 0
+   },
+   "height": 2.32,
+   "solid": true,
+   "game": "pool",
+   "play": {
+    "stand": [
+     -5.62,
+     16.95
+    ],
+    "look": [
+     -3.8,
+     16.95,
+     0.8
+    ],
+    "eye": 1.65,
+    "hands": [
+     -5.02,
+     16.95,
+     0.88
+    ],
+    "walkAround": true,
+    "fields": [
+     "8-BALL",
+     "9-BALL"
+    ]
+   },
+   "walk": 18.8
+  },
+  {
+   "id": "hold-the-line",
+   "project": "lineFollower",
+   "kind": "game",
+   "form": "race",
+   "sign": "HOLD THE LINE",
+   "zone": "robots",
+   "position": [
+    3.4,
+    16.35
+   ],
+   "turn": -38,
+   "footprint": [
+    [
+     1.617,
+     16.195
+    ],
+    [
+     3.681,
+     14.582
+    ],
+    [
+     4.986,
+     16.253
+    ],
+    [
+     2.922,
+     17.866
+    ]
+   ],
+   "box": {
+    "center": [
+     3.301,
+     16.224
+    ],
+    "width": 2.62,
+    "depth": 2.12,
+    "turn": -38
+   },
+   "height": 2.98,
+   "solid": true,
+   "game": "lineFollower",
+   "play": {
+    "stand": [
+     2.575,
+     14.888
+    ],
+    "look": [
+     3.585,
+     16.586,
+     1.3
+    ],
+    "eye": 1.65,
+    "hands": [
+     2.851,
+     15.485,
+     0.98
+    ],
+    "screen": {
+     "center": [
+      3.862,
+      16.941,
+      1.97
+     ],
+     "width": 1.92,
+     "height": 0.86
+    }
+   },
+   "field": {
+    "size": [
+     2.5,
+     1.5
+    ],
+    "top": 0.86
+   },
+   "walk": 15.1
+  },
+  {
+   "id": "growth-spurt",
+   "project": "vineRobot",
+   "kind": "game",
+   "form": "duct",
+   "sign": "GROWTH SPURT",
+   "zone": "robots",
+   "position": [
+    8.02,
+    16.75
+   ],
+   "turn": -90,
+   "footprint": [
+    [
+     7.46,
+     18.5
+    ],
+    [
+     7.46,
+     15.0
+    ],
+    [
+     8.46,
+     15.0
+    ],
+    [
+     8.46,
+     18.5
+    ]
+   ],
+   "box": {
+    "center": [
+     7.96,
+     16.75
+    ],
+    "width": 3.5,
+    "depth": 1.0,
+    "turn": -90
+   },
+   "height": 2.72,
+   "solid": true,
+   "game": "vineRobot",
+   "play": {
+    "stand": [
+     7.0,
+     17.95
+    ],
+    "look": [
+     8.02,
+     17.2,
+     1.4
+    ],
+    "eye": 1.65,
+    "hands": [
+     7.58,
+     18.13,
+     0.91
+    ],
+    "screen": {
+     "center": [
+      8.34,
+      17.25,
+      1.87
+     ],
+     "width": 2.3,
+     "height": 0.66
+    }
+   },
+   "walk": 20.0
+  },
+  {
+   "id": "stretch-goal",
+   "project": "materialTest",
+   "kind": "game",
+   "form": "striker",
+   "sign": "STRETCH GOAL",
+   "zone": "robots",
+   "position": [
+    7.15,
+    21.4
+   ],
+   "turn": 0,
+   "footprint": [
+    [
+     6.2,
+     20.62
+    ],
+    [
+     8.1,
+     20.62
+    ],
+    [
+     8.1,
+     22.02
+    ],
+    [
+     6.2,
+     22.02
+    ]
+   ],
+   "box": {
+    "center": [
+     7.15,
+     21.32
+    ],
+    "width": 1.9,
+    "depth": 1.4,
+    "turn": 0
+   },
+   "height": 3.95,
+   "solid": true,
+   "game": "materialTest",
+   "play": {
+    "stand": [
+     6.6,
+     20.24
+    ],
+    "look": [
+     7.15,
+     21.4,
+     1.4
+    ],
+    "eye": 1.65,
+    "hands": [
+     6.41,
+     20.76,
+     0.93
+    ]
+   },
+   "walk": 22.1
+  },
+  {
+   "id": "point-cloud-nine",
+   "project": "scanner",
+   "kind": "game",
+   "form": "scan",
+   "sign": "POINT CLOUD NINE",
+   "zone": "robots",
+   "position": [
+    0,
+    21.2
+   ],
+   "turn": 0,
+   "footprint": [
+    [
+     -1.5,
+     20.25
+    ],
+    [
+     1.5,
+     20.25
+    ],
+    [
+     1.5,
+     21.9
+    ],
+    [
+     -1.5,
+     21.9
+    ]
+   ],
+   "box": {
+    "center": [
+     0.0,
+     21.075
+    ],
+    "width": 3.0,
+    "depth": 1.65,
+    "turn": 0
+   },
+   "height": 3.6,
+   "solid": true,
+   "game": "scanner",
+   "play": {
+    "stand": [
+     0.25,
+     19.78
+    ],
+    "look": [
+     0.0,
+     21.6,
+     1.6
+    ],
+    "eye": 1.65,
+    "hands": [
+     0.38,
+     20.45,
+     1.0
+    ],
+    "screen": {
+     "center": [
+      0.0,
+      21.78,
+      1.78
+     ],
+     "width": 2.7,
+     "height": 1.7
+    }
+   },
+   "walk": 20.7
+  },
+  {
+   "id": "jacket",
+   "project": "jacket",
+   "kind": "display",
+   "form": "turntable",
+   "sign": "jA/Cket",
+   "zone": "center",
+   "position": [
+    1.72,
+    6.85
+   ],
+   "turn": 0,
+   "footprint": [
+    [
+     1.14,
+     6.27
+    ],
+    [
+     2.3,
+     6.27
+    ],
+    [
+     2.3,
+     7.43
+    ],
+    [
+     1.14,
+     7.43
+    ]
+   ],
+   "box": {
+    "center": [
+     1.72,
+     6.85
+    ],
+    "width": 1.16,
+    "depth": 1.16,
+    "turn": 0
+   },
+   "height": 1.72,
+   "solid": true,
+   "radius": 0.58,
+   "look": {
+    "stand": [
+     1.72,
+     5.72
+    ],
+    "look": [
+     1.72,
+     6.85,
+     1.25
+    ],
+    "eye": 1.65
+   },
+   "walk": 5.6
+  },
+  {
+   "id": "mk7-seat",
+   "project": "seat",
+   "kind": "display",
+   "form": "display",
+   "sign": "MK.7 SEAT",
+   "zone": "racing",
+   "position": [
+    -3.66,
+    8.42
+   ],
+   "turn": 184,
+   "footprint": [
+    [
+     -2.947,
+     8.971
+    ],
+    [
+     -4.443,
+     8.866
+    ],
+    [
+     -4.379,
+     7.949
+    ],
+    [
+     -2.883,
+     8.053
+    ]
+   ],
+   "box": {
+    "center": [
+     -3.663,
+     8.46
+    ],
+    "width": 1.5,
+    "depth": 0.92,
+    "turn": 184
+   },
+   "height": 2.2,
+   "solid": true,
+   "look": {
+    "stand": [
+     -3.733,
+     9.467
+    ],
+    "look": [
+     -3.66,
+     8.42,
+     1.3
+    ],
+    "eye": 1.65
+   },
+   "walk": 11.8
+  },
+  {
+   "id": "ftc",
+   "project": "ftc",
+   "kind": "display",
+   "form": "display",
+   "sign": "FTC",
+   "zone": "racing",
+   "position": [
+    -2.06,
+    8.53
+   ],
+   "turn": 184,
+   "footprint": [
+    [
+     -1.347,
+     9.081
+    ],
+    [
+     -2.843,
+     8.976
+    ],
+    [
+     -2.779,
+     8.059
+    ],
+    [
+     -1.283,
+     8.163
+    ]
+   ],
+   "box": {
+    "center": [
+     -2.063,
+     8.57
+    ],
+    "width": 1.5,
+    "depth": 0.92,
+    "turn": 184
+   },
+   "height": 2.2,
+   "solid": true,
+   "look": {
+    "stand": [
+     -2.133,
+     9.577
+    ],
+    "look": [
+     -2.06,
+     8.53,
+     1.3
+    ],
+    "eye": 1.65
+   },
+   "walk": 13.5
+  },
+  {
+   "id": "aura",
+   "project": "aura",
+   "kind": "display",
+   "form": "display",
+   "sign": "AURA",
+   "zone": "entrance",
+   "position": [
+    6.35,
+    2.75
+   ],
+   "turn": -48,
+   "footprint": [
+    [
+     5.477,
+     2.973
+    ],
+    [
+     6.48,
+     1.858
+    ],
+    [
+     7.164,
+     2.474
+    ],
+    [
+     6.16,
+     3.588
+    ]
+   ],
+   "box": {
+    "center": [
+     6.32,
+     2.723
+    ],
+    "width": 1.5,
+    "depth": 0.92,
+    "turn": -48
+   },
+   "height": 2.5,
+   "solid": true,
+   "look": {
+    "stand": [
+     5.57,
+     2.047
+    ],
+    "look": [
+     6.35,
+     2.75,
+     1.3
+    ],
+    "eye": 1.65
+   },
+   "walk": 6.0
+  },
+  {
+   "id": "cfd",
+   "project": "ansysCfd",
+   "kind": "display",
+   "form": "display",
+   "sign": "CFD",
+   "zone": "workshop",
+   "position": [
+    8.0,
+    12.55
+   ],
+   "turn": -90,
+   "footprint": [
+    [
+     7.5,
+     13.3
+    ],
+    [
+     7.5,
+     11.8
+    ],
+    [
+     8.42,
+     11.8
+    ],
+    [
+     8.42,
+     13.3
+    ]
+   ],
+   "box": {
+    "center": [
+     7.96,
+     12.55
+    ],
+    "width": 1.5,
+    "depth": 0.92,
+    "turn": -90
+   },
+   "height": 2.5,
+   "solid": true,
+   "look": {
+    "stand": [
+     6.95,
+     12.55
+    ],
+    "look": [
+     8.0,
+     12.55,
+     1.3
+    ],
+    "eye": 1.65
+   },
+   "walk": 14.6
+  },
+  {
+   "id": "smelly",
+   "project": "formlabs",
+   "kind": "display",
+   "form": "display",
+   "sign": "SMELLY",
+   "zone": "pool",
+   "position": [
+    -3.0,
+    21.6
+   ],
+   "turn": 0,
+   "footprint": [
+    [
+     -3.75,
+     21.1
+    ],
+    [
+     -2.25,
+     21.1
+    ],
+    [
+     -2.25,
+     22.02
+    ],
+    [
+     -3.75,
+     22.02
+    ]
+   ],
+   "box": {
+    "center": [
+     -3.0,
+     21.56
+    ],
+    "width": 1.5,
+    "depth": 0.92,
+    "turn": 0
+   },
+   "height": 2.5,
+   "solid": true,
+   "look": {
+    "stand": [
+     -3.0,
+     20.55
+    ],
+    "look": [
+     -3.0,
+     21.6,
+     1.3
+    ],
+    "eye": 1.65
+   },
+   "walk": 22.8
+  },
+  {
+   "id": "resume",
+   "project": "resume",
+   "kind": "resume",
+   "form": "counter",
+   "sign": "RESUME",
+   "zone": "entrance",
+   "position": [
+    -6.45,
+    2.36
+   ],
+   "turn": 52,
+   "footprint": [
+    [
+     -6.919,
+     1.077
+    ],
+    [
+     -5.319,
+     3.126
+    ],
+    [
+     -5.981,
+     3.643
+    ],
+    [
+     -7.581,
+     1.594
+    ]
+   ],
+   "box": {
+    "center": [
+     -6.45,
+     2.36
+    ],
+    "width": 2.6,
+    "depth": 0.84,
+    "turn": 52
+   },
+   "height": 2.6,
+   "solid": true,
+   "look": {
+    "stand": [
+     -5.686,
+     1.763
+    ],
+    "look": [
+     -6.45,
+     2.36,
+     1.1
+    ],
+    "eye": 1.65
+   },
+   "walk": 6.1
+  },
+  {
+   "id": "javelin-air",
+   "project": "javelin",
+   "kind": "display",
+   "form": "air",
+   "sign": "",
+   "zone": "showpiece",
+   "position": [
+    0,
+    10.6
+   ],
+   "turn": 0,
+   "footprint": [
+    [
+     -1.1,
+     10.05
+    ],
+    [
+     1.1,
+     10.05
+    ],
+    [
+     1.1,
+     11.15
+    ],
+    [
+     -1.1,
+     11.15
+    ]
+   ],
+   "box": {
+    "center": [
+     0.0,
+     10.6
+    ],
+    "width": 2.2,
+    "depth": 1.1,
+    "turn": 0
+   },
+   "height": 3.95,
+   "solid": false,
+   "clearBelow": 2.9
+  },
+  {
+   "id": "stage",
+   "project": null,
+   "kind": "furniture",
+   "form": "platform",
+   "sign": "",
+   "zone": "music",
+   "position": [
+    -7.55,
+    7.8
+   ],
+   "turn": 90,
+   "footprint": [
+    [
+     -6.63,
+     5.3
+    ],
+    [
+     -6.63,
+     10.3
+    ],
+    [
+     -8.47,
+     10.3
+    ],
+    [
+     -8.47,
+     5.3
+    ]
+   ],
+   "box": {
+    "center": [
+     -7.55,
+     7.8
+    ],
+    "width": 5.0,
+    "depth": 1.84,
+    "turn": 90
+   },
+   "height": 0.1,
+   "solid": false,
+   "step": 0.1
+  },
+  {
+   "id": "bench-left",
+   "project": null,
+   "kind": "furniture",
+   "form": "bench",
+   "sign": "",
+   "zone": "pool",
+   "position": [
+    -8.18,
+    16.95
+   ],
+   "turn": 90,
+   "footprint": [
+    [
+     -7.88,
+     15.15
+    ],
+    [
+     -7.88,
+     18.75
+    ],
+    [
+     -8.48,
+     18.75
+    ],
+    [
+     -8.48,
+     15.15
+    ]
+   ],
+   "box": {
+    "center": [
+     -8.18,
+     16.95
+    ],
+    "width": 3.6,
+    "depth": 0.6,
+    "turn": 90
+   },
+   "height": 0.8,
+   "solid": true
+  },
+  {
+   "id": "cue-rack",
+   "project": null,
+   "kind": "furniture",
+   "form": "rack",
+   "sign": "",
+   "zone": "pool",
+   "position": [
+    -5.6,
+    21.92
+   ],
+   "turn": 0,
+   "footprint": [
+    [
+     -6.2,
+     21.8
+    ],
+    [
+     -5.0,
+     21.8
+    ],
+    [
+     -5.0,
+     22.08
+    ],
+    [
+     -6.2,
+     22.08
+    ]
+   ],
+   "box": {
+    "center": [
+     -5.6,
+     21.94
+    ],
+    "width": 1.2,
+    "depth": 0.28,
+    "turn": 0
+   },
+   "height": 2.1,
+   "solid": true
+  }
+ ]
+}

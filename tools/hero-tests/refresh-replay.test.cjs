@@ -504,23 +504,6 @@ test("every refresh plays", { skip: !chromium && "Playwright not found (set PLAY
         assert.equal(shown.state.reason, "");
       }
     });
-
-    await sub(t, "the studio's line drawing has 20 s to start before the classic card", async () => {
-      const { ctx, page } = await open();
-      // The room's modules never arrive (as on a link too slow for them): the drawing cannot go live,
-      // so only the inline deadline in experience.html decides.
-      await page.route(/\/experience(-entry|-loader-drawing)?\.js/, () => {});
-      await page.goto(`${base}/experience.html`, { waitUntil: "commit" });
-      const draw = () => page.evaluate(() => ({ loader: document.documentElement.getAttribute("data-loader"), draw: (document.getElementById("exp-loader") || {}).dataset?.draw || null, t: Math.round(performance.now()) }));
-      await sleep(6000);
-      const early = await draw();
-      assert.equal(early.loader, "drawing");
-      assert.notEqual(early.draw, "off", `still waiting at ${early.t} ms (the deadline was 4 s)`);
-      await page.waitForFunction(() => (document.getElementById("exp-loader") || {}).dataset?.draw === "off", null, { timeout: 25000 });
-      const late = await draw();
-      assert.ok(late.t >= 19900 && late.t < 22000, `the classic card at ${late.t} ms`);
-      await ctx.close();
-    });
   } finally {
     await browser.close();
     await server.close();

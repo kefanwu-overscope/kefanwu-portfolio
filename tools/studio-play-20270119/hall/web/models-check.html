@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>One model file, looked at by itself</title>
+<script type="importmap">{ "imports": { "three": "/vendor/three/0.185.0/build/three.module.js", "three/addons/": "/vendor/three/0.185.0/examples/jsm/" } }</script>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block}</style></head><body><canvas id="stage"></canvas><script type="module">
+// ?file=<path from the site's root>: window.__shot({ position, target, fov }) in the hall's axes, as in files-check.js
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'; import { unpack, unzip } from './files-read.js';
+const q = new URLSearchParams(location.search), renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('stage'), antialias: true, preserveDrawingBuffer: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .05, 60); renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.7; scene.background = new THREE.Color(.10, .11, .125);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .03).texture; const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 4, 3); scene.add(sun);
+const gltf = await new GLTFLoader().parseAsync(await unpack(await unzip(await (await fetch('/' + q.get('file'))).arrayBuffer())), ''); scene.add(gltf.scene); let triangles = 0; gltf.scene.traverse((o) => { if (o.isMesh) { triangles += o.geometry.index.count / 3; if (q.has('tri')) o.material = new THREE.MeshNormalMaterial({ flatShading: true }); } });
+window.__shot = async ({ position, target, fov = 40 }) => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.fov = fov; camera.updateProjectionMatrix(); camera.position.set(position[0], position[2], -position[1]); camera.lookAt(target[0], target[2], -target[1]); renderer.render(scene, camera); return { triangles, calls: renderer.info.render.calls }; };
+window.__ready = true;
+</script></body></html>

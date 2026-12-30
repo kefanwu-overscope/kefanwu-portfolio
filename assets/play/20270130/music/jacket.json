@@ -1,0 +1,89 @@
+{
+ "set": "jacket",
+ "rate": 48000,
+ "start": 24145,
+ "length": 4147200,
+ "bpm": 100,
+ "beats": 4,
+ "layers": {
+  "base": {
+   "file": "jacket-base.mp3",
+   "bytes": 436920,
+   "frame": 120,
+   "channels": 1
+  },
+  "desert": {
+   "file": "jacket-desert.mp3",
+   "bytes": 699072,
+   "frame": 192,
+   "channels": 2,
+   "mood": "desert",
+   "start": true
+  },
+  "desert-drive": {
+   "file": "jacket-desert-drive.mp3",
+   "bytes": 524304,
+   "frame": 144,
+   "channels": 1,
+   "mood": "desert",
+   "heat": [
+    0.05,
+    0.85
+   ]
+  },
+  "blizzard": {
+   "file": "jacket-blizzard.mp3",
+   "bytes": 699072,
+   "frame": 192,
+   "channels": 2,
+   "mood": "blizzard"
+  },
+  "blizzard-drive": {
+   "file": "jacket-blizzard-drive.mp3",
+   "bytes": 524304,
+   "frame": 144,
+   "channels": 1,
+   "mood": "blizzard",
+   "heat": [
+    0.05,
+    0.85
+   ]
+  },
+  "volcano": {
+   "file": "jacket-volcano.mp3",
+   "bytes": 699072,
+   "frame": 192,
+   "channels": 2,
+   "mood": "volcano"
+  },
+  "volcano-drive": {
+   "file": "jacket-volcano-drive.mp3",
+   "bytes": 524304,
+   "frame": 144,
+   "channels": 1,
+   "mood": "volcano",
+   "heat": [
+    0.05,
+    0.85
+   ]
+  }
+ },
+ "endings": {
+  "won": {
+   "file": "jacket-won.mp3",
+   "bytes": 115200,
+   "frame": 384,
+   "channels": 2,
+   "length": 297600,
+   "lead": 960
+  },
+  "lost": {
+   "file": "jacket-lost.mp3",
+   "bytes": 111744,
+   "frame": 384,
+   "channels": 2,
+   "length": 288000,
+   "lead": 960
+  }
+ }
+}

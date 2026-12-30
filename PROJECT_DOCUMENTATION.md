@@ -1,5 +1,9 @@
 # Portfolio Website Project Documentation
 
+## Project Arcade in place of the 3D Studio · 2026-12-30
+
+`experience.html` is a hall to walk through with fourteen games built on the projects; every machine leads to its project page. Page: `arcade-20270122.js/.css`; the hall, the walking and the games: `play/20270119/`; assets: `assets/play/`; how it works, what it may weigh and how it is tested: `tools/studio-play-20270119/arcade.md` and the `README.md` beside it. The list of games is `PLAYS` in `play/20270119/shell.js`. The old studio room and its `experience*.js` are gone, except `experience-exhibits.js` (the table of exhibits, used by the hall and the games) and `experience-resume.js` (the résumé reader). Where older entries below speak of the 3D Studio, its room, its loading or its frame budgets, they describe what stood there before.
+
 ## The tours' stage; models closer to the photographs · 2026-12-28
 
 Every tour but AURA's takes its light, finishes, contact shade and soft edge from `project-tour-stage-20270118.js` (with `project-tour-occlusion-20270118.js`); the Javelin's has the soft edge only, and a tour without an entry is drawn as before. Ten projects have models rebuilt or refinished after photographs, used alike by tour, cover, card, line drawing and studio exhibit: `assets/*/*-20270118/`, sources in each model's `tools/` folder. Tools: `tools/tour-stage-20270118/` (views and edges), `tools/phone-cards-20270118/crops.py` (the phone cards' crops), `tools/release-20270118/labels.py` (every `?v=` label). Release notes: `AGENT_HANDOFF.md`, 2026-12-28.
@@ -484,8 +488,8 @@ pending. The planned backup is
 `C:/Users/oc/Desktop/kefanwu-portfolio-backup-2026-09-13-media-polish`;
 its release metadata and deployment verification establish the final commit and online status.
 
-The homepage order is hero → all projects (17 since 2026-12-24) → 3D Studio portal → approach →
-contact. The first hero action and highlighted navigation still open the studio.
+The homepage order is hero → all projects (15 since 2026-12-25) → Project Arcade section (the 3D Studio until 2026-12-30) → approach →
+contact. The first hero action and highlighted navigation opened the studio then; now the first action leads to the projects and the second to Project Arcade.
 “Make & integrate” uses the fabricated steering assembly as its example.
 
 Animation startup keeps the original poster opaque behind the decoded stage's
@@ -592,7 +596,7 @@ The intended feel is closer to a professional engineering product page than a pe
 
 ## Site Structure
 
-- `index.html` contains homepage navigation, studio entry, the linked project grid and leadership sections.
+- `index.html` contains homepage navigation, the entry to Project Arcade, the linked project grid and leadership sections.
 - `editorial.css` and `styles.css` provide the homepage layout, responsive styling, filters and motion states.
 - `script.js` handles homepage interactions; source records remain in `project-data.js`.
 - `case-study-data.js` contains the 16 editorial stories; `case-study.html`, `case-study.js` and `case-study.css` render the pages, chapters, downloads and gallery lightbox.
@@ -602,7 +606,8 @@ The intended feel is closer to a professional engineering product page than a pe
 - `assets/` contains optimized image assets used by the deployable site.
 - `README.md` contains local preview and deployment instructions.
 - `AGENT_HANDOFF.md` contains implementation notes for future agents.
-- white-home-20261011.css and white-case-20261011.css provide the white theme; skills-card-20261012.js (the skill cards) is unreferenced since 2026-12-04; project-3d.html shows the same case content in studio mode.
+- white-home-20261011.css and white-case-20261011.css provide the white theme; skills-card-20261012.js (the skill cards) is unreferenced since 2026-12-04; project-3d.html shows the same case content in studio mode, the one Project Arcade opens over its hall.
+- `experience.html`, `arcade-20270122.js/.css` and `play/20270119/` are Project Arcade.
 
 ## Key Sections
 

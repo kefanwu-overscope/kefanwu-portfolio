@@ -1,0 +1,44 @@
+{
+ "set": "brakeSim",
+ "rate": 48000,
+ "start": 24145,
+ "length": 4320000,
+ "bpm": 128,
+ "beats": 4,
+ "layers": {
+  "base": {
+   "file": "brakeSim-base.mp3",
+   "bytes": 909840,
+   "frame": 240,
+   "channels": 2
+  },
+  "drive": {
+   "file": "brakeSim-drive.mp3",
+   "bytes": 727872,
+   "frame": 192,
+   "channels": 2,
+   "heat": [
+    0.05,
+    0.85
+   ]
+  }
+ },
+ "endings": {
+  "won": {
+   "file": "brakeSim-won.mp3",
+   "bytes": 99840,
+   "frame": 384,
+   "channels": 2,
+   "length": 252000,
+   "lead": 960
+  },
+  "lost": {
+   "file": "brakeSim-lost.mp3",
+   "bytes": 91776,
+   "frame": 384,
+   "channels": 2,
+   "length": 228000,
+   "lead": 960
+  }
+ }
+}

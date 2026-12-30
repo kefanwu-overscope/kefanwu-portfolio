@@ -1,0 +1,191 @@
+--- a/play/20270119/pool.js
++++ b/play/20270119/pool.js
+@@ -5,9 +5,8 @@
+ import { makeBalls } from './pool-balls.js';
+ import { makeLauncher } from './pool-launcher.js';
+ import { makeLines } from './pool-lines.js';
+-import { blend, makeView, stand, turnOf } from './pool-view.js';
++import { blend, makeView, stand, turnOf, pose } from './pool-view.js';
+ import { makeSounds } from './pool-sound.js';
+-import { CSS, fineWheel, tipFace } from './pool-controls.js';
+ 
+ const { BALL, CUE, LESSONS, POCKETS, TABLE, TIMES } = core, R = BALL.radius, HX = TABLE.halfLength, HY = TABLE.halfWidth, RAD = Math.PI / 180;
+ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, u) => a + (b - a) * u, near = (a) => Math.atan2(Math.sin(a), Math.cos(a)), ease = (u) => { const t = clamp(u, 0, 1); return t * t * (3 - 2 * t); };
+@@ -15,10 +14,13 @@
+ const OUTSIDE = Object.freeze([[-1, -1], [-1, 1], [1, 1], [1, -1]].map(([x, y]) => Object.freeze([x * (HX + 0.135), y * (HY + 0.135), 0.04])));
+ const CORNERS = Object.freeze([[-1, -1], [-1, 1], [1, 1], [1, -1]].map(([x, y]) => Object.freeze([x * (HX + 0.09), y * (HY + 0.09), 0.04])));
+ 
++// from: where the camera stands, to: what is in the middle of the picture (metres, three's axes), fov: how wide
++const LENS = 44, COVERS = Object.freeze({ start: { wide: { from: [0, 0.19, -0.54], to: [-0.72, 0.065, -0.375], fov: 29 }, tall: { from: [0.0, 0.19, -0.54], to: [-0.753, 0.095, -0.519], fov: 50 } }, end: { wide: { from: [1.92, 0.36, 0.10], to: [0.6, -0.07, 0.30], fov: 31 }, tall: { from: [2.05, 0.75, 0.10], to: [0.3, -0.12, 0.05], fov: 44 } } });
++
+ export async function create(ctx) {
+   const { THREE, hud, input, stage, audio } = ctx, { scene, camera } = stage, own = ctx.own;
+-  const style = getComputedStyle(hud.root), css = (name, fallback) => style.getPropertyValue(name).trim() || fallback;
+-  camera.fov = 44; camera.near = 0.04; camera.far = 30; camera.updateProjectionMatrix();
++  const skin = ctx.skin.parts, css = (name, fallback) => fallback; // (the lines on the cloth keep their colours)
++  camera.fov = LENS; camera.near = 0.04; camera.far = 30; camera.updateProjectionMatrix();
+   ctx.progress(0.1); const table = makeTable({ scene, renderer: ctx.renderer, own, lowTier: ctx.lowTier, sign: ctx.play.sign, games: ['8-Ball', '9-Ball'] }), balls = makeBalls({ scene, own, uniforms: table.uniforms, picture: table.picture, light: table.lights[0].intensity }), lines = makeLines({ scene, own, css }), view = makeView({ camera }), sounds = makeSounds(audio);
+   ctx.progress(0.35); const launcher = await makeLauncher({ ctx, scene, own }); ctx.progress(0.9);
+ 
+@@ -26,16 +28,12 @@
+   const dial = { aim: 0, tip: [0, 0], power: 0.45, place: null, shoot: false }; let state = null, mineNow = false, shot = -1, foe = core.rival(), aiming = null, setting = null, pinch = null, zoom = 0, placing = false, asked = 0, later = [], played = null, close = null; const pulses = [];
+   const practice = () => state?.mode === 'practice', human = () => !!state && !state.over && (practice() || state.rival === 'two' || state.turn === 0), live = () => human() && ctx.phase === 'running' && (state.phase === 'set' || state.phase === 'aim');
+   const fixed = () => practice() && LESSONS[state.lesson].fixed, gain = () => (state ? core.aimGain(state) : 0.001);
+-  const turn = (pixels) => { if (!live() || fixed()) return; const g = gain(); dial.aim = near(dial.aim - pixels * g); fine.roll(pixels); };
+-  const take = () => { dial.aim = state.aim; dial.tip = state.tip.slice(); dial.power = state.power; dial.place = null; power.set(state.power, true); };
++  const turn = (pixels) => { if (!live() || fixed()) return; const g = gain(); dial.aim = near(dial.aim - pixels * g); skin.roll(pixels); };
++  const take = () => { dial.aim = state.aim; dial.tip = state.tip.slice(); dial.power = state.power; dial.place = null; };
+ 
+-  hud.style(CSS); hud.root.dataset.play = 'pool';
+-  const face = tipFace({ input, get: () => dial.tip, set: (tip) => { dial.tip = tip; }, live }); hud.custom(face.el, { slot: 'left', name: 'Tip' }); own(face);
+-  const power = hud.slider({ label: 'Power', slot: 'center', min: 0, max: 1, step: 0.01, value: 0.45, ends: ['Soft', 'Hard'], keys: { less: ['ArrowDown'], more: ['ArrowUp'] }, sweep: 1.8, onInput: (v) => { dial.power = v; } });
+-  const fine = fineWheel({ input, turn, live: () => live() && !fixed() }); hud.custom(fine.el, { slot: 'center', name: 'Fine aim' }); own(fine);
+-  const shoot = hud.button({ label: 'Shoot', name: 'Shoot', slot: 'right', primary: true, keys: ['Space'], hint: 'Space', onPress: () => { if (placing && live()) { placed(); return; } asked = 0.45; } }); // (a quick tap counts, also one made just before the launcher is there)
++  const shoot = () => { if (ctx.phase !== 'running') return; if (placing && live()) { audio.cue('tick'); placed(); return; } asked = 0.45; }; // (a quick tap counts, also one made just before the launcher is there)
++  Object.assign(skin.hands, { tip(tip) { if (live()) dial.tip = tip; }, power(v) { if (live()) dial.power = v; }, turn, shoot }); own({ dispose: input.bind('Space', { down: shoot }) });
+   const placed = () => { placing = false; const aim = core.towards(state); if (aim !== null) dial.aim = aim; frameUp({ speed: 4.2 }); }; // the ball lies: the launcher turns to a ball that may be hit
+-  let lamps = null, lampKind = '';
+ 
+   /* ---------- pointing at the table ---------- */
+   const flat = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), high = new THREE.Plane(new THREE.Vector3(0, 1, 0), -R), onTable = (pointer, plane = flat) => { const p = ctx.plane(pointer, plane); return p ? [p.x, -p.z] : null; };
+@@ -65,10 +63,10 @@
+   own({ dispose: input.on('key', (code) => { if (code === 'KeyV') { zoom = zoom > 0.5 ? 0 : 1; frameUp({ speed: 4.6 }); } }) });
+ 
+   /* ---------- the camera ---------- */
+-  let watch = null, framed = ''; const upright = () => { const r = free(); return r.height > r.width * 0.95; }, free = () => { const r = { ...hud.free() }, rows = ctx.phase === 'start' && hud.root.querySelector('.play-modes')?.getBoundingClientRect(); if (rows?.height && rows.top > r.y + 60) r.height = Math.min(r.height, rows.top - 6 - r.y); const x = Math.min(26, r.width * 0.05), y = Math.min(16, r.height * 0.05), top = ctx.phase === 'running' ? Math.min(66, r.height * (r.height > r.width * 0.7 ? 0.24 : 0.1)) : y; return { x: r.x + x, y: r.y + top, width: r.width - 2 * x, height: r.height - top - y }; }; /* (words that flash stand at the top) */
++  let watch = null, framed = ''; const upright = () => { const r = free(); return r.height > r.width * 0.95; }, free = () => { const r = hud.free(), aim = ctx.phase === 'running' && skin.view?.low === 'aim', x = Math.min(26, r.width * 0.05), y = Math.min(16, r.height * 0.05), top = aim ? Math.min(66, r.height * (r.height > r.width * 0.7 ? 0.24 : 0.1)) : y; return { x: r.x + x, y: r.y + top, width: r.width - 2 * x, height: r.height - top - y }; };
+   // the way over the table that shows it best on this screen, the one nearest to how one looks now
+   const across = (now) => (upright() ? (Math.cos(now) >= 0 ? 0 : Math.PI) : (Math.sin(now) >= 0 ? Math.PI / 2 : -Math.PI / 2));
+-  const lens = () => ({ fov: camera.fov, width: ctx.width, height: ctx.height, rect: free() });
++  const lens = () => ({ fov: LENS, width: ctx.width, height: ctx.height, rect: free() });
+   const narrow = () => { const r = free(); return r.width < 600 || r.height < 200; };
+   const whole = (now, lean = 78 * RAD) => stand({ turn: across(now), lean, points: OUTSIDE }, lens());
+   const facing = () => (view.now ? turnOf(view.now) : 0);
+@@ -96,9 +94,11 @@
+   };
+   // the end: the whole table under its sign
+   const endView = () => { const now = facing(), tall = upright(), points = CORNERS.map(([x, y, z]) => [x * 0.93, y, z]); for (const s of [-1, 1]) points.push([s, 0, tall ? 0.6 : 1.42]); return stand({ turn: tall ? across(now) + 0.5 : across(now) + near(now - across(now)) * 0.4, lean: (tall ? 34 : 15) * RAD, points }, lens()); };
++  // the two pictures of version B: a place, what it looks at, how wide (degrees); a phone sees the same from further away, with what counts in the free band
++  function coverView(which) { const c = COVERS[which][ctx.width / ctx.height < 0.8 ? 'tall' : 'wide']; return pose(c); }
+   function frameUp({ cut = false, speed = 4 } = {}) {
+     if (!state) return; let next;
+-    if (ctx.phase === 'start') next = heroView(); else if (state.over) next = endView(); else if (placing) next = whole(facing(), 66 * RAD); else if (watch) next = watch; else next = aimView();
++    if (ctx.phase === 'start') next = coverView('start'); else if (state.over) next = coverView('end'); else if (placing) next = whole(facing(), 66 * RAD); else if (watch) next = watch; else next = aimView();
+     view.set(next, { cut: cut || ctx.reducedMotion, speed });
+   }
+   // The shot from higher up, from the side the visitor already stands on: all that will move, and the whole table where the screen has room for it. ways: where the balls go.
+@@ -116,12 +116,6 @@
+     let up = ''; if (y < -0.04) up = spin < -0.12 ? 'Back spin' : spin < 0.14 ? 'Stun' : ''; else if (y > 0.06) up = 'Top spin'; if (up && side) return `${up.split(' ')[0]}, ${side.toLowerCase()}`; return up || side || 'Middle';
+   }
+ 
+-  /* ---------- lamps under the picture ---------- */
+-  function light() {
+-    const kind = practice() ? 'six' : state.mode; if (kind !== lampKind) { lamps?.remove(); lamps = hud.lamps({ count: kind === 'six' ? 6 : kind === 'eight' ? 8 : 9, label: kind === 'six' ? 'Shots made' : 'Balls down' }); lampKind = kind; }
+-    if (kind === 'six') { lamps.set(state.made.length / 6); return; } const gone = (id) => !inPlay(state.balls.find((b) => b.id === id));
+-    if (kind === 'nine') lamps.set(state.balls.filter((b) => b.id && gone(b.id)).length / 9); else { const own = state.groups[state.rival === 'two' ? state.turn : 0]; lamps.set(own ? (7 - core.left(state.balls, own) + (gone(8) ? 1 : 0)) / 8 : 0); }
+-  }
+   const tryOf = (now) => clamp(now.phase === 'next' || now.over ? now.tries : now.tries + 1, 1, 3);
+   const who = (turn, short = false) => (state.rival === 'two' ? (short ? `P${turn + 1}` : `Player ${turn + 1}`) : turn === 0 ? (short ? 'YOU' : 'You') : short ? 'CPU' : 'Computer');
+   
+@@ -136,7 +130,7 @@
+     if (e.type === 'hook') return { sound: 'hook' }; if (e.type === 'spot') return { sound: 'lay' };
+     if (e.type === 'groups') return { flash: `${who(state.turn)}: ${e.own}`, seconds: 1.8 };
+     if (e.type === 'note') { if (practice()) return e.good ? { sound: 'good', flash: state.note.text, tone: 'good' } : { sound: 'miss', flash: state.note.text, tone: 'miss', seconds: 2.6 }; return core.WORDS[e.code] ? { sound: 'miss', flash: core.WORDS[e.code], tone: 'miss', seconds: 1.9 } : e.good ? { sound: 'good', rate: 1 + 0.12 * Math.min(4, state.run) } : null; }
+-    if (e.type === 'turn') { const mine = state.rival === 'two' || e.turn === 0; if (e.keep) return null; const warn = state.mode === 'nine' && e.fouls === 2 ? 'Two fouls. Third loses' : ''; return { sound: 'lay', flash: warn || (e.hand && mine ? (state.rival === 'two' ? `${who(e.turn)}: place ball` : 'Place the cue ball') : state.rival === 'two' ? who(e.turn) : mine ? 'Your turn' : 'Computer plays'), seconds: 1.5 }; }
++    if (e.type === 'turn') { const mine = state.rival === 'two' || e.turn === 0; if (e.keep) return null; const warn = state.mode === 'nine' && e.fouls === 2 ? 'Two fouls. Third loses' : ''; const flash = warn || (e.hand && mine ? (state.rival === 'two' ? `${who(e.turn)}: place ball` : 'Place the cue ball') : ''); return { sound: 'lay', ...(flash && { flash }), seconds: 1.5 }; }
+     if (e.type === 'over' && !practice()) { const good = state.rival === 'two' || e.winner === 0; return { sound: good ? 'good' : 'miss', flash: state.rival === 'two' ? `${who(e.winner)} wins` : good ? 'You win' : 'Computer wins', tone: good ? 'good' : 'miss' }; }
+     if (e.type === 'lay') return { sound: 'lay', flash: GOALS[LESSONS[e.lesson].key], seconds: 3 };
+     return null;
+@@ -147,7 +141,7 @@
+   /* ---------- once a frame ---------- */
+   const shown = new Map(); let time = 0, rolled = 0, calm = 0, steps = -1, lampOn = 1, phaseWas = ''; const handleFar = (px) => clamp(preview?.ghost ? Math.hypot(preview.ghost[0] - cueAt().x, preview.ghost[1] - cueAt().y) * 0.5 : 0.4, Math.max(0.12, 62 * px), Math.max(0.3, 150 * px));
+   function begin(next) { // a new shot is laid out: whoever's it is
+-    state = next; shot = state.shot; previewKey = ''; close = null; asked = 0; take(); aiming = setting = null; placing = human() && state.inHand && !state.breaking; watch = human() ? null : watchView(view.now ? facing() : state.aim); look(); light();
++    state = next; shot = state.shot; previewKey = ''; close = null; asked = 0; take(); aiming = setting = null; placing = human() && state.inHand && !state.breaking; watch = human() ? null : watchView(view.now ? facing() : state.aim); look();
+   }
+   // where the balls that are down lie in their bag: the first at the bottom, the next against it
+   const NEST = [[0.018, 0, -0.118], [-0.024, 0.02, -0.104], [-0.002, -0.026, -0.072]];
+@@ -158,7 +152,7 @@
+     balls.done();
+   }
+ 
+-  const game = (value, label, line) => ({ value, label, sign: undefined, line });
++  const LINE = 'Aim, pick where the tip meets the ball, shoot.', game = (value, label, line = LINE) => ({ value, label, sign: undefined, line });
+   return {
+     core,
+     modes: [game('eight', '8-Ball'), game('nine', '9-Ball'), { value: 'practice', label: 'Practice', line: 'Six set shots: stop it, roll it on, draw it back.', setting: null }].map((m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined))),
+@@ -180,6 +174,7 @@
+     update(dt) {
+       if (!state || !live()) return; const axis = input.axis('ArrowLeft', 'ArrowRight');
+       if (axis && !placing) { rolled += dt; turn(axis * dt * (26 + 420 * ease((rolled - 0.35) / 1.4))); } else rolled = 0;
++      const more = input.axis('ArrowDown', 'ArrowUp'); if (more && !placing) dial.power = clamp(dial.power + more * dt / 1.8, 0, 1);
+       const x = input.axis('KeyA', 'KeyD'), y = input.axis('KeyS', 'KeyW'); if ((x || y) && !placing) { const t = dial.tip, k = 0.65 * dt, n = [t[0] + x * k, t[1] + y * k], r = Math.hypot(...n), s = r > CUE.widest ? CUE.widest / r : 1; dial.tip = [n[0] * s, n[1] * s]; }
+       if (placing) { const p = input.axis('ArrowLeft', 'ArrowRight'), q = input.axis('ArrowDown', 'ArrowUp'); if (p || q) { const c = cueAt(), a = facing(), k = 0.55 * dt, from = dial.place || [c.x, c.y]; dial.place = [clamp(from[0] + (q * Math.cos(a) + p * Math.sin(a)) * k, -HX, HX), clamp(from[1] + (q * Math.sin(a) - p * Math.cos(a)) * k, -HY, HY)]; } }
+     },
+@@ -188,11 +183,11 @@
+       const mine = live(), l = now.launcher, b = 3 * MOST, ready = now.phase === 'set' || now.phase === 'aim';
+       if (ready && !mineNow && phase !== 'paused' && (Math.abs(near(now.aim - dial.aim)) > 1e-6 || Math.abs(now.power - dial.power) > 1e-6 || now.tip[0] !== dial.tip[0] || now.tip[1] !== dial.tip[1]) && !(live() && ctx.runner.steps === steps)) take(); // the autopilot or the computer turns the dials
+       if (ctx.runner.steps !== steps) { if (!mineNow && live() && !driven) placing = false; steps = ctx.runner.steps; mineNow = false; } if (!ready) placing = false; look();
++      skin.show(skin.tell(now, { tip: ready ? dial.tip : now.tip, power: ready ? dial.power : now.power, aim: dial.aim, word: word(), placing, live: mine, fixed: fixed() }));
+       for (const e of events) {
+         if (e.type === 'release') { const far = [], box = [HX, -HX, HY, -HY]; playOut(now.balls, { aim: now.aim, tip: now.tip, power: now.power }, { slice: 1 / 15, watch: (all) => { for (const o of all) if (moving(o) && o.mode < 5) { if (o.x < box[0]) { box[0] = o.x; far[0] = [o.x, o.y, 0.05]; } if (o.x > box[1]) { box[1] = o.x; far[1] = [o.x, o.y, 0.05]; } if (o.y < box[2]) { box[2] = o.y; far[2] = [o.x, o.y, 0.05]; } if (o.y > box[3]) { box[3] = o.y; far[3] = [o.x, o.y, 0.05]; } } return false; } }); calm = now.breaking ? 1.62 : narrow() ? 0.12 : 0.42; watch = null; later = far.filter(Boolean); if (now.breaking) { watch = heroView(upright() ? 0.55 : 0.85, 24); frameUp({ speed: 3.4 }); } }
+         if (e.type === 'strike' && !ctx.reducedMotion) pulses.push({ x: now.balls[0].x, y: now.balls[0].y, t: 0, long: 0.3, from: 0.6 * R, to: 2.2 * R, wide: 0.004, c: lines.IVORY, a: 0.3 });
+         if (e.type === 'pot') { const p = POCKETS[now.balls.find((o) => o.id === e.ball).pocket]; if (p) pulses.push({ x: p.x, y: p.y, t: 0, long: 0.55, from: p.hole, to: p.hole * 2.3, wide: 0.006, c: e.ball ? lines.AMBER : lines.RED, a: 0.95 }); }
+-        if (e.type === 'note' || e.type === 'groups' || e.type === 'turn' || e.type === 'lay' || e.type === 'pot') light();
+         if (e.type === 'turn' || e.type === 'lay') frameUp({ speed: placing ? 3.4 : 3 });
+       }
+       if (calm > 0 && now.phase === 'roll') { calm -= dt; if (calm <= 0) { played = later; watch = watchView(facing(), later); frameUp({ speed: narrow() ? 3.2 : 2.3 }); } } // (a small picture shows less round the launcher: the camera goes up sooner)
+@@ -222,7 +217,6 @@
+       if (placing || (setting && now.inHand)) lines.grip(c.x, c.y, !!setting);
+       for (let i = pulses.length - 1; i >= 0; i--) { const q = pulses[i]; q.t += dt; const u = q.t / q.long, e = 1 - (1 - u) ** 2; if (u >= 1) pulses.splice(i, 1); else lines.ring(q.x, q.y, q.from + (q.to - q.from) * e, q.wide * (1 - u) + 0.0008, q.c, q.a * (1 - u)); } lines.done();
+ 
+-      face.show(dial.tip, word(), mine || !human()); fine.show(dial.aim / RAD, mine && !fixed()); const busy = !(mine || phase !== 'running'); shoot.disable(busy); shoot.label(placing ? 'Place' : 'Shoot');
+     },
+     display(now) {
+       if (now.mode === 'practice') return { big: now.score, up: `SHOT ${now.lesson + 1}`, down: `TRY ${tryOf(now)}`, label: `Shot ${now.lesson + 1} of 6, try ${tryOf(now)}, ${now.score} points` };
+@@ -231,6 +225,6 @@
+     },
+     react,
+     outcome(result) { if (result.mode === 'practice') return { text: result.line }; const name = result.winner === 0 ? (state.rival === 'two' ? 'Player 1 wins.' : 'You win.') : state.rival === 'two' ? 'Player 2 wins.' : 'The computer wins.'; return { text: `${name} ${result.line}`, word: state.rival === 'two' ? `PLAYER ${result.winner + 1}` : 'CPU WINS' }; },
+-    dispose() { delete hud.root.dataset.play; },
++    dispose() { },
+   };
+ }
+--- a/play/20270119/pool-view.js
++++ b/play/20270119/pool-view.js
+@@ -8,20 +8,22 @@
+ const near = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+ // What a view is made of: the point in the middle of the free picture, the logarithm of the distance, turn, lean, and where on the screen the middle of the free picture is.
+ const SWING = 2; // radians a second, at most
+-const X = 0, Y = 1, Z = 2, FAR = 3, TURN = 4, LEAN = 5, U = 6, V = 7;
++const X = 0, Y = 1, Z = 2, FAR = 3, TURN = 4, LEAN = 5, U = 6, V = 7, FOV = 8; // (and how wide the lens is, in degrees)
+ 
+ // turn: the way one looks over the table (radians, as the core's angles), lean: how far down (radians). points: [x, y, height] on the table. rect: the free part, pixels.
+ export function stand({ turn, lean, points, least = 0.5, most = 9 }, { fov, width, height, rect }) {
+   axes(turn, lean); const t = Math.tan(fov * RAD / 2), a = t * width / height, xl = (rect.x / width * 2 - 1) * a, xr = ((rect.x + rect.width) / width * 2 - 1) * a, yt = (1 - rect.y / height * 2) * t, yb = (1 - (rect.y + rect.height) / height * 2) * t;
+   let A = -Infinity, B = Infinity, C = -Infinity, D = Infinity, close = -Infinity, mean = 0; for (const [x, y, h = 0] of points) { const p = x * right.x + h * right.y - y * right.z, q = x * up.x + h * up.y - y * up.z, r = x * way.x + h * way.y - y * way.z; A = Math.max(A, p + xr * r); B = Math.min(B, p + xl * r); C = Math.max(C, q + yt * r); D = Math.min(D, q + yb * r); close = Math.max(close, r); mean += r / points.length; }
+   const z = Math.min(close + most, Math.max(close + least, (A - B) / (xr - xl), (C - D) / (yt - yb))), x = ((A - xr * z) + (B - xl * z)) / 2, y = ((C - yt * z) + (D - yb * z)) / 2, u = (xl + xr) / 2, v = (yt + yb) / 2, far = z - mean;
+-  const p = new THREE.Vector3().addScaledVector(right, x + u * far).addScaledVector(up, y + v * far).addScaledVector(way, mean); return [p.x, p.y, p.z, Math.log(far), turn, lean, u, v];
++  const p = new THREE.Vector3().addScaledVector(right, x + u * far).addScaledVector(up, y + v * far).addScaledVector(way, mean); return [p.x, p.y, p.z, Math.log(far), turn, lean, u, v, fov];
+ }
++// a view given as a place, what is in the middle of the picture, and the lens
++export function pose({ from, to, fov }) { const dx = from[0] - to[0], dy = from[1] - to[1], dz = from[2] - to[2], far = Math.hypot(dx, dy, dz); return [...to, Math.log(far), Math.atan2(dz, -dx), Math.asin(dy / far), 0, 0, fov]; }
+ export const blend = (a, b, u) => a.map((v, i) => v + (i === TURN ? near(b[i] - v) : b[i] - v) * u);
+ export const turnOf = (view) => view[TURN];
+ export function makeView({ camera }) {
+-  let now = null, wanted = null, pace = 4, begun = 1, fresh = false, moved = false; const speed = new Float64Array(8);
+-  const put = () => { axes(now[TURN], now[LEAN]); const far = Math.exp(now[FAR]); camera.position.set(now[X], now[Y], now[Z]).addScaledVector(way, far).addScaledVector(right, -now[U] * far).addScaledVector(up, -now[V] * far); camera.up.copy(up); aim.copy(camera.position).sub(way); camera.lookAt(aim); camera.updateMatrixWorld(); };
++  let now = null, wanted = null, pace = 4, begun = 1, fresh = false, moved = false; const speed = new Float64Array(9);
++  const put = () => { if (Math.abs(camera.fov - now[FOV]) > 1e-4) { camera.fov = now[FOV]; camera.updateProjectionMatrix(); } axes(now[TURN], now[LEAN]); const far = Math.exp(now[FAR]); camera.position.set(now[X], now[Y], now[Z]).addScaledVector(way, far).addScaledVector(right, -now[U] * far).addScaledVector(up, -now[V] * far); camera.up.copy(up); aim.copy(camera.position).sub(way); camera.lookAt(aim); camera.updateMatrixWorld(); };
+   return {
+     get now() { return now; }, get wanted() { return wanted; }, get moved() { return moved; }, // moved: it travelled here (false on the very frame of a cut)
+     set(view, { cut = false, speed: quick = 4 } = {}) {
+@@ -30,7 +32,7 @@
+       if (cut || !now) { now = view.slice(); speed.fill(0); fresh = true; put(); } },
+     update(dt) { // each number on a spring that never swings over
+       moved = !fresh; fresh = false; if (!now || !wanted || !(dt > 0)) return; begun = Math.min(1, begun + dt / 0.35); const w = pace * begun * begun * (3 - 2 * begun), e = Math.exp(-w * dt);
+-      for (let i = 0; i < 8; i++) { const off = i === TURN ? near(now[i] - wanted[i]) : now[i] - wanted[i], c = speed[i] + w * off; speed[i] = (speed[i] - w * c * dt) * e; now[i] = wanted[i] + (off + c * dt) * e; if (i === TURN && Math.abs(speed[i]) > SWING) { speed[i] = Math.sign(speed[i]) * SWING; now[i] = wanted[i] + off + speed[i] * dt; } }
++      for (let i = 0; i < 9; i++) { const off = i === TURN ? near(now[i] - wanted[i]) : now[i] - wanted[i], c = speed[i] + w * off; speed[i] = (speed[i] - w * c * dt) * e; now[i] = wanted[i] + (off + c * dt) * e; if (i === TURN && Math.abs(speed[i]) > SWING) { speed[i] = Math.sign(speed[i]) * SWING; now[i] = wanted[i] + off + speed[i] * dt; } }
+       put();
+     },
+   };

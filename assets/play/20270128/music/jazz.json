@@ -1,0 +1,44 @@
+{
+ "set": "jazz",
+ "rate": 48000,
+ "start": 24145,
+ "length": 4684800,
+ "bpm": 118.0328,
+ "beats": 4,
+ "layers": {
+  "base": {
+   "file": "jazz-base.mp3",
+   "bytes": 1577472,
+   "frame": 384,
+   "channels": 2
+  },
+  "drive": {
+   "file": "jazz-drive.mp3",
+   "bytes": 1577472,
+   "frame": 384,
+   "channels": 2,
+   "heat": [
+    0.25,
+    0.95
+   ]
+  }
+ },
+ "endings": {
+  "won": {
+   "file": "jazz-won.mp3",
+   "bytes": 101760,
+   "frame": 384,
+   "channels": 2,
+   "length": 257600,
+   "lead": 960
+  },
+  "lost": {
+   "file": "jazz-lost.mp3",
+   "bytes": 95232,
+   "frame": 384,
+   "channels": 2,
+   "length": 238400,
+   "lead": 960
+  }
+ }
+}

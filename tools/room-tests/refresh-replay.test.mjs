@@ -468,24 +468,3 @@ test('The arrival\'s hold clock runs only while held; a hidden tab neither loses
   assert.match(arrival, /if \(phase !== 'held' \|\| document\.hidden\) return;\s*if \(coverAt === null\) giveBack\('cover late', 0\);\s*else if \(!openedHidden\) giveBack\('late'\);/, 'a model ready behind a hidden tab does not take the stage');
   assert.match(arrival, /const openedHidden = document\.hidden \|\| .*'visibility-state'/, 'nor one in a page opened hidden: its ready event lands just after the tab is shown');
 });
-
-// ---- studio ----
-test('The studio loader drawing has 20 s to start before the classic card takes over', () => {
-  const html = text('experience.html');
-  const code = inline(html, (c) => c.includes('data-loader') && c.includes('setTimeout'));
-  const run = (live) => {
-    const timers = [], attrs = new Map();
-    const loader = { getAttribute: (n) => attrs.get(n) ?? null, setAttribute: (n, v) => attrs.set(n, v) };
-    if (live) attrs.set('data-draw', 'live');
-    vm.runInNewContext(code, {
-      URLSearchParams, location: { search: '' }, window: { WebGL2RenderingContext: function () {} },
-      document: { documentElement: { setAttribute() {}, classList: { contains: () => false } }, getElementById: () => loader },
-      setTimeout: (fn, ms) => timers.push({ fn, ms }),
-    });
-    assert.deepEqual(timers.map((t) => t.ms), [20000]);
-    timers[0].fn();
-    return attrs.get('data-draw');
-  };
-  assert.equal(run(false), 'off', 'not live by 20 s: the classic card');
-  assert.equal(run(true), 'live', 'a live drawing is left alone');
-});
