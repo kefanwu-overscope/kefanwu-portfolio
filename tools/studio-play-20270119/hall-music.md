@@ -45,7 +45,7 @@ Two layers, each a true sound of its own; they are simply added:
 | `hall` (computer) | `base` 56 kbit/s, `open` 40 kbit/s, stereo | 1,876,896 | MP3 of 24000 samples a second |
 | `hall-small` (phone) | `base` 32 kbit/s, `open` 24 kbit/s, mono | 1,094,856 | the same |
 
-`play/20270203/music.js` plays them as it is: a frame of this kind lasts 24 ms and has kbit/s times 3 bytes, just as those of the games. Only the start lies elsewhere, and `hall.json` says where.
+`play/20270204/music.js` plays them as it is: a frame of this kind lasts 24 ms and has kbit/s times 3 bytes, just as those of the games. Only the start lies elsewhere, and `hall.json` says where.
 
     const music = createMusic({ audio, folder: new URL('../../assets/play/20270129/hall-music/', import.meta.url) });
     music.use({ set: phone ? 'hall-small' : 'hall' }); music.turn('start');      // base alone, at 0.55
@@ -59,7 +59,7 @@ Built into the page since: the next part. Tried in Chrome only; files of 24000 s
 
 ## In the hall
 
-`play/20270203/hall/hall-sound.js` has everything one hears in the hall: the music, the hum, one's steps, the machines' calls. `arcade-20270122.js` fetches it after the first picture, only when the visitor wants sound, and says `enter()` and `leave(why)`; `tune()` there decides from what is on the screen, so it may be called as often as one likes.
+`play/20270204/hall/hall-sound.js` has everything one hears in the hall: the music, the hum, one's steps, the machines' calls. `arcade-20270122.js` fetches it after the first picture, only when the visitor wants sound, and says `enter()` and `leave(why)`; `tune()` there decides from what is on the screen, so it may be called as often as one likes.
 
 - **The entrance.** Who has not chosen yet finds two buttons on the loading picture, "Enter with sound" and "Enter muted". They stand in `experience.html`; the small script in its head shows them (`data-enter`), keeps a press that comes before the hall stands, and makes the sound's clock within that press (Safari wants that). The choice is `kw_snd` (`on`, `off`), one for the hall and all games. The next visit asks nothing; with `on` it sounds from the first press, as browsers demand. A game, a project or a way back by its address asks nothing and is muted until somebody chooses; the two guitar games keep their own rule until then.
 - **Muted means muted**, in FRET NOT and STRING THEORY too: `host.sound.chosen()` tells `shell.js` that somebody has chosen. Their Sound button then says "Unmute", in the game's colour.

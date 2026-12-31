@@ -2,10 +2,10 @@
 // note of the solo by pitch detection that does not know which note to expect.   node solo-measure.mjs <folder> <folder with RAW=1> [song ...]
 import fs from 'node:fs';
 import path from 'node:path';
-import { song, KEYS } from '../../play/20270203/solo-songs.js';
-import { GuitarVoice } from '../../play/20270203/guitar-dsp.js';
-import { GUITARS } from '../../play/20270203/guitar-map.js';
-import { soloEvents, bendAt } from '../../play/20270203/solo-band.js';
+import { song, KEYS } from '../../play/20270204/solo-songs.js';
+import { GuitarVoice } from '../../play/20270204/guitar-dsp.js';
+import { GUITARS } from '../../play/20270204/guitar-map.js';
+import { soloEvents, bendAt } from '../../play/20270204/solo-band.js';
 
 // (the frame's limiter delays by 6 ms: 288 samples below)
 export function readWav(file) { const b = fs.readFileSync(file), n = (b.length - 44) / 4, l = new Float32Array(n), r = new Float32Array(n); for (let i = 0; i < n; i++) { l[i] = b.readInt16LE(44 + 4 * i) / 32767; r[i] = b.readInt16LE(46 + 4 * i) / 32767; } return { l, r, rate: b.readUInt32LE(24), n }; }

@@ -21,6 +21,9 @@ const LIST = {
   lineFollower: { picture: 'screen-hold-9', branch: 'play-line', at: 6, size: [1440, 645] },
   vineRobot: { picture: 'screen-duct-9', branch: 'play-vine', at: 12, size: [1440, 413] },
   scanner: { picture: 'screen-scan-10', branch: 'a-main', at: 8, size: [1440, 907] },
+  aura: { picture: 'screen-duty-11', branch: 'b-main', at: 52, size: [1440, 806] },
+  seat: { picture: 'screen-seat-11', branch: 'b-main', at: 60, size: [1440, 806] },
+  ftc: { picture: 'screen-cones-11', branch: 'b-main', at: 100, size: [1440, 806] },
 };
 const NONE = { pool: 'the table itself is the game', carbonSeat: 'a clock, no screen', materialTest: 'a tower of lamps, no screen' };
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };

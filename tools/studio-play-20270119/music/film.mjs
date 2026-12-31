@@ -1,4 +1,4 @@
-// The game's film with its own sound and the music under it, by the rules of the player (play/20270203/music.js): the loop's first beat on GO, the drive layer by the game's heat, a step back at every
+// The game's film with its own sound and the music under it, by the rules of the player (play/20270204/music.js): the loop's first beat on GO, the drive layer by the game's heat, a step back at every
 // word of the machine, the ending with the half beat after the result, then the base again, quietly, at a bar line. The music comes out of the shipped files, so the codec is in it.
 //   node film.mjs [drive steering]      node film.mjs --only   (both pieces one after another: a whole round of both layers, the ending of a game that is won, a pause, the other one)
 // at the film's second `at` the picture is cut and time goes on elsewhere: with `jump` the music goes on elsewhere too, at a bar line

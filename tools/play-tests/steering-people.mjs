@@ -1,7 +1,7 @@
 // The table of simulated drivers in tools/studio-play-20270119/steering.md, worked out again: how CONE RUSH treats a newcomer, a middling, a good and the best player.
 //   node tools/play-tests/steering-people.mjs [runs=100] [hands=mouse,keys,thumb] [plays=game,1,5,10] [skills=0,0.4,0.75,1] [tune={"wander":0}]
 // play: game (the free play changes, as in the game) or degrees that stay for the whole run. total: seconds with what cones (2 s) and missed parts (10 s) cost. The same numbers come out on every computer.
-import * as S from '../../play/20270203/steering-core.js';
+import * as S from '../../play/20270204/steering-core.js';
 const given = Object.fromEntries(process.argv.slice(2).map((one) => [one.slice(0, one.indexOf('=')), one.slice(one.indexOf('=') + 1)])), list = (name, usual) => (given[name] || usual).split(',');
 const COUNT = Number(given.runs || 100), NAMES = { 0: 'newcomer', 0.4: 'middling', 0.75: 'good', 1: 'best' }, tune = given.tune ? JSON.parse(given.tune) : {};
 const share = (all, p) => { const sorted = [...all].sort((a, b) => a - b); return sorted[Math.round(p * (sorted.length - 1))]; };

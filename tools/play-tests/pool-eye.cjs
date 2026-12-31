@@ -3,7 +3,7 @@
 // [figures, what is wrong]; stop: 'shot 1, full at 1' ends there, for a picture. Used by pool-browser.cjs (group: eye).
 const SIZES = [[1440, 900], [1280, 720], [1024, 768], [390, 844, { touch: true, scale: 2 }], [360, 640, { touch: true, scale: 2 }], [844, 390, { touch: true, scale: 2 }]];
 const EYE = async ({ mode, turns = 3, stop = null }) => {
-  const p = window.__exp.play, c = p.context, snooker = mode === 'snooker', core = await import(`/play/20270203/${snooker ? 'snooker' : 'pool'}-core.js`), wrong = [], R = core.BALL.radius, V3 = c.THREE.Vector3; p.manual(true); p.start({ countdown: false });
+  const p = window.__exp.play, c = p.context, snooker = mode === 'snooker', core = await import(`/play/20270204/${snooker ? 'snooker' : 'pool'}-core.js`), wrong = [], R = core.BALL.radius, V3 = c.THREE.Vector3; p.manual(true); p.start({ countdown: false });
   const house = snooker ? c.skin.parts.games.snooker.house : null, scene = house ? house.scene : c.stage.scene, cam = c.stage.camera, car = house ? house.launcher.carrier : scene.getObjectByName('launcher'), gl = c.renderer.getContext(), at = (x, y, z) => { const v = new V3(x, z, -y).project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, v.z]; };
   const far = { ball: 0, line: 0, launcher: 0, spun: 0, lowest: 9, highest: 0, sight: 9999, hidden: 0, looks: 0 };
   const set = (aim, tip = [0, 0]) => { p.bot(() => ({ aim, tip, power: 0.45, shoot: false })); for (let i = 0; i < 100; i++) { const { x, y, z } = cam.position; p.step(1 / 30); if (i > 20 && Math.hypot(cam.position.x - x, cam.position.y - y, cam.position.z - z) < 1e-5) break; } p.step(0.4); }; // (a new aim given all at once: the player has walked there)

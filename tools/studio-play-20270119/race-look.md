@@ -3,7 +3,7 @@
 Scene modules for the two driving plays (`steering`: autocross, `brakeSim`: braking). They show things; they hold no rules, no score, no
 text, no sound and no input. A play owns the renderer, the loop and the rules, and hands the car's state over every frame.
 
-Files: `play/20270203/race-*.js`, one asset `assets/play/20270119/race/car-shade.bin.gz` (85 KB). About 62 KB of gzipped code. The
+Files: `play/20270204/race-*.js`, one asset `assets/play/20270119/race/car-shade.bin.gz` (85 KB). About 62 KB of gzipped code. The
 insets and the car's discs come from two published room models (`brakeSim` 119 KB, `steering` 366 KB).
 
 ## Setting up

@@ -1,0 +1,10 @@
+// The table of simulated players in tools/studio-play-20270119/aura.md: how HEAVY DUTY treats a newcomer, a middling, a good and the best player on a keyboard, and those who never let go of a key.
+//   node tools/play-tests/aura-people.mjs [runs=40] [who=0,0.4,0.75,1,go,all,bot]
+import * as A from '../../play/20270204/aura-core.js';
+const given = Object.fromEntries(process.argv.slice(2).map((one) => one.split('='))), COUNT = +(given.runs || 40), who = (given.who || '0,0.4,0.75,1,go,all,bot').split(',');
+console.log('player | home | loads brought | left on the clock | spilt | bumps | seconds | score, middle | tricks | each load, s | lost at');
+for (const name of who) {
+  const all = Array.from({ length: COUNT }, (unused, k) => { const seed = k + 1, state = A.create({ seed, options: given.clock ? { clock: +given.clock } : {} }), think = name.startsWith('bot') ? A.bot(+(name.slice(3) || 1)) : A.person(name === 'go' ? { skill: 0.6, seed, hold: 'go' } : name === 'all' ? { skill: 0.6, seed, hold: 'all' } : { skill: +name, seed }); const at = [0, 0, 0, 0, 0, 0]; while (!A.result(state) && state.time < 600) { A.step(state, think(state)); for (const e of state.events) if (e.type === 'spill') at[state.leg]++; } return { ...A.result(state), tricks: state.tricks, legs: state.legs, at }; });
+  const mean = (f) => all.reduce((a, r) => a + f(r), 0) / all.length, scores = all.map((r) => r.score).sort((a, b) => a - b), done = all.filter((r) => r.ok);
+  console.log([name.padEnd(5), `${done.length}/${COUNT}`, mean((r) => r.made).toFixed(1), done.length ? (done.reduce((a, r) => a + r.left, 0) / done.length).toFixed(1) : '-', mean((r) => r.lost).toFixed(1), mean((r) => r.bumps).toFixed(1), mean((r) => r.time).toFixed(0), scores[COUNT >> 1], mean((r) => r.tricks).toFixed(1), [0, 1, 2, 3, 4, 5].map((i) => { const t = all.filter((r) => r.legs[i]).map((r) => r.legs[i].time); return t.length ? (t.reduce((a, b) => a + b, 0) / t.length).toFixed(1) : '-'; }).join(' '), [0, 1, 2, 3, 4, 5].map((i) => (all.reduce((a, r) => a + r.at[i], 0) / COUNT).toFixed(1)).join(' ')].join(' | '));
+}

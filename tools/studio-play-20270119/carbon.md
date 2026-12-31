@@ -1,6 +1,6 @@
 # Beat the Cure (carbonSeat): lay up the shell before the resin sets
 
-`play/20270203/carbon-core.js`, tests `tools/play-tests/carbon-core.test.mjs`, outline table from `tools/studio-play-20270119/carbon-outline.py`. The scene is described below, from "The picture" on.
+`play/20270204/carbon-core.js`, tests `tools/play-tests/carbon-core.test.mjs`, outline table from `tools/studio-play-20270119/carbon-outline.py`. The scene is described below, from "The picture" on.
 An arcade model. Nothing in it is measured, and none of its times or amounts belongs to the resin, the seat or the project. No layer count, mass, pot life or temperature is claimed.
 
 ## The run

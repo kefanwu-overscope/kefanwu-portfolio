@@ -1,15 +1,15 @@
-// Project Arcade, the page (experience.html): the hall one walks through (play/20270203/hall), the walking (play/20270203/walk), the games (play/20270203/shell.js),
+// Project Arcade, the page (experience.html): the hall one walks through (play/20270204/hall), the walking (play/20270204/walk), the games (play/20270204/shell.js),
 // the project pages (studio-navigation.js), the résumé, the sound switch and the way back. How it works: tools/studio-play-20270119/arcade.md.
 //
 // First comes only what the first picture needs. Everything else is fetched while the visitor looks at it (`rest`).
 import * as THREE from 'three';
-import { createHall } from './play/20270203/hall/hall-scene.js';
-import { createWalk } from './play/20270203/walk/walk.js';
-import { readHall } from './play/20270203/walk/walk-hall.js';
-import { namesOf, offersOf, placeOfGame, placeOfProject } from './play/20270203/walk/walk-places.js';
-import { createPlayGate, findPlay, readyPlays } from './play/20270203/shell.js?v=play-20270203';
+import { createHall } from './play/20270204/hall/hall-scene.js';
+import { createWalk } from './play/20270204/walk/walk.js';
+import { readHall } from './play/20270204/walk/walk-hall.js';
+import { namesOf, offersOf, placeOfGame, placeOfProject } from './play/20270204/walk/walk-places.js';
+import { createPlayGate, findPlay, readyPlays } from './play/20270204/shell.js?v=play-20270204';
 
-const LAYOUT = 'tools/studio-play-20270119/hall/layout.json', HALL = 'assets/play/20270203/hall/'; // (experience.html fetches both files ahead under these names)
+const LAYOUT = 'tools/studio-play-20270119/hall/layout.json', HALL = 'assets/play/20270204/hall/'; // (experience.html fetches both files ahead under these names)
 const RETURN = 'kw-studio-project-return', SOUND = 'kw_snd', LOST = 'kw-arcade-lost';
 const $ = (selector) => document.querySelector(selector), html = document.documentElement, canvas = $('#exp-canvas'), loader = $('.arcade-loader'), bar = $('.arcade-bar'), note = $('.arcade-note');
 const stillness = matchMedia('(prefers-reduced-motion: reduce)'), reduced = () => stillness.matches, coarse = matchMedia('(pointer: coarse)').matches;
@@ -159,7 +159,7 @@ const inHall = () => heard && !gone && !document.hidden && html.dataset.state ==
 const ASKED = () => navigator.userActivation?.hasBeenActive ?? true; // (a browser lets sound begin with a press only)
 function tune() {
   if (!inHall()) { if (gate?.active || wished) played = true; ground?.leave(!heard ? 'off' : document.hidden ? 'hidden' : 'game'); return; } if (ground) { ground.enter(); return; } if (!ASKED()) return;
-  asking ||= import('./play/20270203/hall/hall-sound.js').then(({ createHallSound }) => { ground = createHallSound({ context: window.arcadeClock || null, places: walk.hall.places.filter((place) => place.kind === 'game'), phone: coarse, after: played ? 'game' : 'first' }); if (inHall()) ground.enter(); }, (error) => { asking = null; console.warn('[arcade] the hall\'s sound', error); });
+  asking ||= import('./play/20270204/hall/hall-sound.js').then(({ createHallSound }) => { ground = createHallSound({ context: window.arcadeClock || null, places: walk.hall.places.filter((place) => place.kind === 'game'), phone: coarse, after: played ? 'game' : 'first' }); if (inHall()) ground.enter(); }, (error) => { asking = null; console.warn('[arcade] the hall\'s sound', error); });
 }
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (heard) tune(); }, { capture: true, passive: true });
 addEventListener('pagehide', () => { gone = true; ground?.cut(); }); addEventListener('pageshow', () => { if (gone) { gone = false; tune(); } });

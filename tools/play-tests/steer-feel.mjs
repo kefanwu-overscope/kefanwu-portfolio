@@ -1,10 +1,10 @@
 // How the steering of CONE RUSH and FULL THROTTLE answers, in numbers: a car on a flat straight at a held speed, a true key pressed somewhere between two pictures. The table in tools/studio-play-20270119/race-hand.md.
 //   node tools/play-tests/steer-feel.mjs [soft | normal | quick]
 import { pathToFileURL } from 'node:url';
-import * as S from '../../play/20270203/steering-core.js';
-import { STEP } from '../../play/20270203/race-core.js';
-import { moveCar, newCar } from '../../play/20270203/drive-car.js';
-import { createKeys } from '../../play/20270203/race-hand.js';
+import * as S from '../../play/20270204/steering-core.js';
+import { STEP } from '../../play/20270204/race-core.js';
+import { moveCar, newCar } from '../../play/20270204/drive-car.js';
+import { createKeys } from '../../play/20270204/race-hand.js';
 
 const DEG = Math.PI / 180, n = 2000, zero = new Float64Array(n + 1), FLAT = { n, step: 1, length: n, x: Float64Array.from(zero, (_, i) => i), y: zero, z: zero, heading: zero, bend: zero, slope: zero, arch: zero, bank: zero, room: [zero, zero], kerbs: [], beds: [], line: zero, lineBend: zero };
 const mean = (l) => l.reduce((a, b) => a + b, 0) / l.length, last = (l) => l.at(-1);

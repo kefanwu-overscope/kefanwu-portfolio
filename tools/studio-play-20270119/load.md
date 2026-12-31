@@ -27,7 +27,7 @@ How a game comes from the press on Play to its start screen, what it waits for, 
 
 ## The made list
 
-`play/20270203/load-list.js` is written by `node tools/studio-play-20270119/load-lists.mjs [games]`: it opens each game in headless Chrome as a computer and as a phone and writes down what is asked for
+`play/20270204/load-list.js` is written by `node tools/studio-play-20270119/load-lists.mjs [games]`: it opens each game in headless Chrome as a computer and as a phone and writes down what is asked for
 before the start screen, together with every module the game imports. Run it after any change to a game's imports or files. (`--order` writes it anew without a browser: `face`, the modules that go first, comes from names.js.) `node tools/studio-play-20270119/load-lists.mjs --check` and
 `node --test tools/play-tests/load.test.mjs` say without a browser which games are stale: an import that is not in the list, a file that is gone or has another size, other file names in the code.
 
@@ -63,7 +63,12 @@ A browser of its own for every game, nothing kept from before; the line is a sma
 | materialTest | 1352 | 916 | 671 | 1599 | 1264 | 4622 | 3715 |
 | lineFollower | 1275 | 1055 | 674 | 1695 | 1659 | 6377 | 6473 |
 | scanner | 1192 | 1150 | 592 | 1832 | 1814 | 7746 | 7955 |
+| aura | | 1556 | 959 | | 2500 | | 6985 |
+| seat | | 882 | 510 | | 1382 | | 5108 |
+| ftc | | 892 | 542 | | 1317 | | 4606 |
 | the hall | 1994 | 1988 | | 3349 | 3260 | 9060 | 8678 |
+
+`aura`, `seat` and `ftc` came on 2026-12-31. All seventeen again that day at 25 Mbit/s: 0.8 to 2.7 s, the hall 2.0 s.
 
 (The last change, softening shaders for 512 too, came after the other columns of telecaster and education: about 0.3 s less there. Stood there, best of three: steering 1422, javelin 1392, brakeSim 1303.)
 

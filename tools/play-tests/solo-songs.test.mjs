@@ -3,10 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SONGS, KEYS, song, REACH, PATTERNS } from '../../play/20270203/solo-songs.js';
-import { bandEvents, soloEvents, noteEvents, bendAt, barre, drum, DRUMS, bassNote } from '../../play/20270203/solo-band.js';
+import { SONGS, KEYS, song, REACH, PATTERNS } from '../../play/20270204/solo-songs.js';
+import { bandEvents, soloEvents, noteEvents, bendAt, barre, drum, DRUMS, bassNote } from '../../play/20270204/solo-band.js';
 import { SCORES } from './solo-scores.mjs';
-import { MIDI, GUITARS } from '../../play/20270203/guitar-map.js';
+import { MIDI, GUITARS } from '../../play/20270204/guitar-map.js';
 import { dry, mono, readNotes } from '../studio-play-20270119/solo-measure.mjs';
 
 const near = (a, b, by = 1e-6) => Math.abs(a - b) < by, all = KEYS.map((key) => song(key)), pc = (m) => ((m % 12) + 12) % 12;
@@ -19,7 +19,7 @@ const PUBLISHED = { stlouis: ['W. C. Handy', 1914], elise: ['Ludwig van Beethove
 test('twelve songs, easy to hard, real ones only, each published before 1931', () => {
   assert.deepEqual(KEYS, Object.keys(PUBLISHED)); assert.deepEqual(SONGS.map((s) => s.level), KEYS.map((key, i) => i + 1)); assert.deepEqual(SONGS.map((s) => s.composer), Object.values(PUBLISHED).map(([who]) => who)); assert.ok(Object.values(PUBLISHED).every(([, year]) => year < 1931));
   for (const s of SONGS) { const full = song(s.key); for (const k of ['name', 'composer', 'words', 'level', 'bpm', 'seconds']) assert.equal(s[k], full[k]); assert.ok(s.words.length < 75); }
-  for (const name of ['solo-songs.js', 'solo-pieces.js']) { const text = fs.readFileSync(new URL(`../../play/20270203/${name}`, import.meta.url), 'utf8'); assert.ok(text.length < 40 * 1024, `${text.length} bytes`); assert.ok(!/[\u3000-\u9fff\uff00-\uffef]/.test(text)); assert.ok(!/pachelbel|canon in|our own'|late shift/i.test(text)); }
+  for (const name of ['solo-songs.js', 'solo-pieces.js']) { const text = fs.readFileSync(new URL(`../../play/20270204/${name}`, import.meta.url), 'utf8'); assert.ok(text.length < 40 * 1024, `${text.length} bytes`); assert.ok(!/[\u3000-\u9fff\uff00-\uffef]/.test(text)); assert.ok(!/pachelbel|canon in|our own'|late shift/i.test(text)); }
 });
 test('each lasts 60 to 100 seconds, leaves two seconds to look, and is plain data', () => {
   for (const s of all) {

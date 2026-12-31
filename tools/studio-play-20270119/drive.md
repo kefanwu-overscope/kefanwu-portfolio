@@ -2,25 +2,25 @@
 
 | file | |
 | --- | --- |
-| `play/20270203/drive-core.js` | the game: `STEP`, `create`, `step`, `result`, `bot`, `view`, `pose`, `ghostAt`, `guide`, events, points |
-| `play/20270203/drive-car.js` | the car: hands and feet, springs, four wheels, motor, differential, brakes, wings; and what it can do (`paceOf`, `pullAt`, `stopAt`, `goAt`) |
-| `play/20270203/race-hand.js` | the hand on the wheel, shared with CONE RUSH: keys, mouse, thumb, stick, three settings (race-hand.md) |
-| `play/20270203/drive-tyre.js` | the tyre and the ground |
-| `play/20270203/drive-touch.js` | what a car runs into: the barrier, another car |
-| `play/20270203/drive-track.js` | the circuit as data, and the sums that turn it into a road with hills |
-| `play/20270203/drive-rivals.js` | five rivals, and the driver every car without a person has |
-| `play/20270203/drive-skills.js` | the chain of skills |
-| `play/20270203/drive.js` | the scene: joins everything below, tells the frame what it needs |
-| `play/20270203/drive-world.js`, `drive-warm.js` | the landscape of `race-scenery.js` round this circuit, made in steps; shaders built in the background |
-| `play/20270203/drive-field.js` | rivals and ghost from the real car's own triangles; the visitor's car dressed for this light. While the camera flies behind the visitor's car, what of a rival is nearer to it than 1.7 m opens like a screen (`OPEN`), else his wing fills a third of the picture; from the seat and the roadside he is always whole |
-| `play/20270203/drive-boards.js` | three, two, one before the hard corners, and how they fly when a car meets one; tall arrows round the outside of the great corners |
-| `play/20270203/drive-eyes.js` | cameras; how far, how high and how wide the one behind the car stands is in `race-rush.js`, `RUSH.drive` |
-| `play/20270203/drive-dial.js` | the dial: the speed, the ring of push and brake, the circle of grip |
-| `play/20270203/drive-dust.js` | tyre marks, smoke, dust, clods, sparks, streaks, the driving line |
-| `play/20270203/drive-sound.js` | tells the shared voice of the electric drive (`race-motor.js`) what this car's wheels, pedal and tyres do; the race's own short words |
-| `play/20270203/drive-hands.js` | keys, gamepad, thumbs, and the mouse alone: held down it goes, moved aside it steers (full at 13 % of the window's width), pulled down it eases the throttle from 14 px on, is off it at 44 and brakes from 50 to 140; the other button brakes at once |
-| `play/20270203/drive-screens.js`, `drive.css` | everything that speaks to the race interface, and what that lacks |
-| `play/20270203/race-hud.js`, `race-hud.css` | the race interface, version A (chosen by the owner). Other racing games take these two files from here, not from the first study: added are the standing fuse of the chain (`freeze`), moves that the game steps (`tick`), a softer shade behind the map, no rival dots off the drawn road, the word STEER on the handle, and a start screen that hears only what was pressed 0.35 s after the attract picture (the touch that ends that picture is also a click on whatever slides under the finger: it used to choose TIME ATTACK) |
+| `play/20270204/drive-core.js` | the game: `STEP`, `create`, `step`, `result`, `bot`, `view`, `pose`, `ghostAt`, `guide`, events, points |
+| `play/20270204/drive-car.js` | the car: hands and feet, springs, four wheels, motor, differential, brakes, wings; and what it can do (`paceOf`, `pullAt`, `stopAt`, `goAt`) |
+| `play/20270204/race-hand.js` | the hand on the wheel, shared with CONE RUSH: keys, mouse, thumb, stick, three settings (race-hand.md) |
+| `play/20270204/drive-tyre.js` | the tyre and the ground |
+| `play/20270204/drive-touch.js` | what a car runs into: the barrier, another car |
+| `play/20270204/drive-track.js` | the circuit as data, and the sums that turn it into a road with hills |
+| `play/20270204/drive-rivals.js` | five rivals, and the driver every car without a person has |
+| `play/20270204/drive-skills.js` | the chain of skills |
+| `play/20270204/drive.js` | the scene: joins everything below, tells the frame what it needs |
+| `play/20270204/drive-world.js`, `drive-warm.js` | the landscape of `race-scenery.js` round this circuit, made in steps; shaders built in the background |
+| `play/20270204/drive-field.js` | rivals and ghost from the real car's own triangles; the visitor's car dressed for this light. While the camera flies behind the visitor's car, what of a rival is nearer to it than 1.7 m opens like a screen (`OPEN`), else his wing fills a third of the picture; from the seat and the roadside he is always whole |
+| `play/20270204/drive-boards.js` | three, two, one before the hard corners, and how they fly when a car meets one; tall arrows round the outside of the great corners |
+| `play/20270204/drive-eyes.js` | cameras; how far, how high and how wide the one behind the car stands is in `race-rush.js`, `RUSH.drive` |
+| `play/20270204/drive-dial.js` | the dial: the speed, the ring of push and brake, the circle of grip |
+| `play/20270204/drive-dust.js` | tyre marks, smoke, dust, clods, sparks, streaks, the driving line |
+| `play/20270204/drive-sound.js` | tells the shared voice of the electric drive (`race-motor.js`) what this car's wheels, pedal and tyres do; the race's own short words |
+| `play/20270204/drive-hands.js` | keys, gamepad, thumbs, and the mouse alone: held down it goes, moved aside it steers (full at 13 % of the window's width), pulled down it eases the throttle from 14 px on, is off it at 44 and brakes from 50 to 140; the other button brakes at once |
+| `play/20270204/drive-screens.js`, `drive.css` | everything that speaks to the race interface, and what that lacks |
+| `play/20270204/race-hud.js`, `race-hud.css` | the race interface, version A (chosen by the owner). Other racing games take these two files from here, not from the first study: added are the standing fuse of the chain (`freeze`), moves that the game steps (`tick`), a softer shade behind the map, no rival dots off the drawn road, the word STEER on the handle, and a start screen that hears only what was pressed 0.35 s after the attract picture (the touch that ends that picture is also a click on whatever slides under the finger: it used to choose TIME ATTACK) |
 | `assets/play/20270122/drive/` | shorter lists of triangles for the cars (`drive-lists.mjs` makes them), three pictures |
 | `tools/play-tests/drive-core.test.mjs` | 39 tests of the rules, three to four minutes |
 | `tools/play-tests/drive-search.mjs` | the car against sums by hand: prints the table "The proof" below; with `hands`, the search for how a key turns the wheel |

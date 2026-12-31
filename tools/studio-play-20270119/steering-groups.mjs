@@ -1,6 +1,6 @@
 // Which triangles of the room's steering model belong to which moving part. The room's model is merged by material, but its parts
 // still follow one another; this finds where each one starts by comparing sizes with the full package, and writes the table
-// play/20270203/race-steering-groups.js. Run from the repository's root: node tools/studio-play-20270119/steering-groups.mjs
+// play/20270204/race-steering-groups.js. Run from the repository's root: node tools/studio-play-20270119/steering-groups.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 const MODEL = 'models/room-current/steering.c18e59f203e23fd5.glb.gz', PACKAGE = 'assets/studio-motion/steering-realism-20270118/manifest.f74fe26697f0b007.json';
@@ -22,7 +22,7 @@ glb.nodes.forEach((node, m) => glb.meshes[node.mesh].primitives.forEach((prim, p
   const row = []; for (const [a, b, name] of ranges) { const g = NAMES.indexOf(groups.get(name) || 'fixed_frame'), l = row.at(-1); if (l && l[2] === g) l[1] = b; else row.push([a, b, g]); } table.push([m, p, row]);
 }));
 const T = (r) => `[${r.map(([a, b, g]) => `[${a}, ${b}, ${g}]`).join(', ')}]`;
-writeFileSync('play/20270203/race-steering-groups.js', `// Written by tools/studio-play-20270119/steering-groups.mjs. The room's steering model (${MODEL.split('/').pop()}): for every
+writeFileSync('play/20270204/race-steering-groups.js', `// Written by tools/studio-play-20270119/steering-groups.mjs. The room's steering model (${MODEL.split('/').pop()}): for every
 // mesh and its primitive, the triangles [from, to) and the moving part they belong to (its place in PARTS).
 export const MODEL = '${MODEL}';
 export const PARTS = Object.freeze(${JSON.stringify(NAMES).replaceAll('"', "'").replaceAll(',', ', ')});

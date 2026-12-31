@@ -1,5 +1,5 @@
 // A scene of lines for STRAIGHT UP, to try its rules, camera and wiring in the real frame before there is a real one. Never shipped: tools/studio-play-20270119/jet-lines.cjs
-// gives it to the page in place of play/20270203/javelin.js, so its imports are read from there. Steering here is by the arrow keys and Space only; the round pad does nothing yet.
+// gives it to the page in place of play/20270204/javelin.js, so its imports are read from there. Steering here is by the arrow keys and Space only; the round pad does nothing yet.
 import * as core from './jet-core.js';
 import { gateAt, placeAt, road } from './jet-course.js';
 import { createCamera, wholeFov } from './jet-camera.js';

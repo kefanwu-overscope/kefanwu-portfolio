@@ -2,8 +2,8 @@
 // endless game, and that no habit gets round playing.   node --test tools/play-tests/solo-core.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as core from '../../play/20270203/solo-core.js';
-import { createRunner } from '../../play/20270203/runner.js';
+import * as core from '../../play/20270204/solo-core.js';
+import { createRunner } from '../../play/20270204/runner.js';
 import { STANDINS } from './solo-standins.mjs';
 import { HABITS, PEOPLE, WALKERS, mean, person, play, realSongs, seeds } from './solo-people.mjs';
 

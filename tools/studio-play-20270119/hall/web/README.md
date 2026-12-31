@@ -1,10 +1,12 @@
 # The hall for the web
 
-The drawn hall (`hall-vN.blend`, opened read-only) becomes the packed files in `assets/play/20270203/hall/`. Only what changed on 2026-12-30 lies there; its manifest names the rest by the way to `../../20270122/hall/`, which is live and never changes. This page: how they are made, what a zone still needs, what it may weigh, traps. What the browser does with them is in `hall-web.md`.
+The drawn hall (`hall-vN.blend`, opened read-only) becomes the packed files in `assets/play/20270204/hall/`. Only what changed on 2026-12-31 lies there; its manifest names the rest by the way to `../../20270203/hall/` and `../../20270122/hall/`, which are live and never change. This page: how they are made, what a zone still needs, what it may weigh, traps. What the browser does with them is in `hall-web.md`.
 
 ## A new dated folder with only some zones made again
 
 Begin it with a copy of the live `manifest.json` (and the folders `models`, `loose`, `pic`), then `HALL_OUT=<new folder> HALL_ROWS=<live manifest.json> node make.mjs <zones>` and `node share.mjs <live folder> <new folder> --pictures`. `HALL_ROWS` keeps every row of the palette at its number, so zones that were not made again keep their colours; `share.mjs` drops what is the same and points at it.
+
+`--ceiling` keeps the two pictures of the ceiling (they need the scene with the upright sign too).
 
 ## The whole way, command by command
 
@@ -44,8 +46,8 @@ Zones: `room sign sign-phone entrance racing showpiece center music workshop poo
 | encode | `encode.mjs` | see below |
 | ceiling | `sheen.py`, `lamps.py` | what the floor sees of the ceiling, and the lamps; only after a change of the lamps or the ceiling |
 | compare | `hall-ref.py` | the drawn hall with the games' own screens and its light in parts (`<view> <out> <height> <samples>`), which `hall-match.py` compares with |
-| models | `reduce.mjs` | far copies: published models (`FARMODEL` triangles each), and `coarse()` thins kerbs, cushions, buttons and strokes of letters by item and finish; bike, jA/Cket and the Javelin over the hall as rows of the palette. `INSIDE`: the backs of jA/Cket's pack, black, because one looks into it through its opening. `blocks()` (`PIECES` in `make.mjs`: FTC robot, scanner) is for machines of hundreds of small parts, of which one measure for all leaves slivers and floating scraps: every part keeps its own form, a block, a ten-sided disc or thinned by its own thickness |
-| places | `SEAT` in `lib.mjs` | three published models reach through their display case in the scene: the FTC robot is turned by 38 degrees, the Mk.7 seat by 34, AURA is 6 % smaller. All three hung 2 to 6 cm over the plate of their stand and are set down on it. The bake moves the scene's own models by the same. `hang()`: stems for the three lamps under the ceiling that light the Javelin; in the scene they float |
+| models | `reduce.mjs` | far copies: published models (`FARMODEL` triangles each), and `coarse()` thins kerbs, cushions, buttons and strokes of letters by item and finish; bike, jA/Cket, the Javelin over the hall and HEAVY DUTY's robot as rows of the palette. `INSIDE`: the backs of jA/Cket's pack, black, because one looks into it through its opening. `blocks()` (`PIECES` in `make.mjs`: FTC robot, scanner) is for machines of hundreds of small parts, of which one measure for all leaves slivers and floating scraps: every part keeps its own form, a block, a ten-sided disc or thinned by its own thickness |
+| places | `SEAT` in `lib.mjs` | for a published model that stands wrong in the scene (until 2026-12-31 three of them, which reached through their display cases); the bake moves the scene's own model by the same. Empty now. `hang()`: stems for the three lamps under the ceiling that light the Javelin; in the scene they float |
 | pack | `lib.mjs` | GLB, 16-bit places, 8-bit normals, gzip |
 | published models | `slim.mjs` | Smelly, the FTC robot, the CFD body and the race car in the site's own files weigh 380 to 830 KB. From the same file, same finishes and parts, with fewer triangles and numbers on a net: 63 to 175 KB. The race car goes through without its driver and with an inside of its own (`finish: 'race-car'`). `error` = metres a face may move in the hall; every piece that hangs together is thinned by itself and must keep its box. `SLIM` names them; the others are fetched as the site has them |
 | phones | `phone.mjs` | from the packed files, by the repository's meshoptimizer: `<zone>.p.glb.gz`, `<zone>.far.p.glb.gz`, `loose/<item>.*.p.glb.gz`. `ERROR` = by how many metres a face may move (2 to 7 mm). Where a drawing would lose its outline, the measure is halved until it does not; machines' names in light copies stay as they are |
@@ -86,10 +88,10 @@ What still differs from the drawn hall, and why:
 | Where | What |
 |---|---|
 | all eleven screens | they show the games with the chosen interface, on purpose; the drawn hall has older pictures. A still picture until the game is joined |
-| display cases, lamps of the Javelin | three models moved, three stems added (`SEAT`, `hang` in `lib.mjs`): in the drawn scene they reach through the glass and float |
+| lamps of the Javelin | three stems added (`hang` in `lib.mjs`): in the drawn scene they float |
 | floor | the reflections are a little softer than in the drawing |
 | GROWTH SPURT | the small red and green reflections in its panes are missing |
-| very full views (from the door, beside AURA and the Mk.7 seat, left of POOL SNIPER) | at the limit of 150 drawings the farthest machines stand there as light copies |
+| very full views (from the door, beside HEAVY DUTY, left of POOL SNIPER) | at the limit of 150 drawings the farthest machines stand there as light copies |
 | POINT CLOUD NINE | the little display on the stand shows its digits; in the drawing a green reflection happens to lie over them |
 | lacquer and desks inside a cabinet | they mirror the machine's own screen and sign, but not its own side panels and shelves (STRAIGHT UP's desk, the white guitar's chrome): that needs rays, or a cube for every machine |
 | phones between 2.5 and 7.5 m | the rims of the race car on FULL THROTTLE lose their spokes in the light form; nearer than that the full car stands there |
@@ -100,20 +102,20 @@ KB (thousand bytes) as they go over the wire. Own files = shapes, light, picture
 
 | Zone | Computer: own now / at most | Published | Phone: own now / at most | Published |
 |---|---|---|---|---|
-| room | 271 / 285 | | 181 / 185 | |
+| room | 250 / 285 | | 171 / 185 | |
 | sign, sign-phone | 71 / 80 | | 66 / 75 | |
-| entrance | 148 / 160 | 141 | 85 / 95 | 141 |
-| racing | 777 / 790 | 374 | 438 / 460 | 374 |
+| entrance | 451 / 460 | | 256 / 265 | |
+| racing | 646 / 660 | 248 | 367 / 375 | 248 |
 | showpiece | 460 / 480 | 405 | 310 / 320 | 405 |
 | center | 580 / 590 | | 336 / 355 | |
 | music | 722 / 725 | 406 | 389 / 390 | 406 |
-| workshop | 576 / 580 | 63 | 288 / 290 | 63 |
-| pool | 337 / 340 | 360 | 218 / 225 | 360 |
+| workshop | 669 / 680 | 63 | 341 / 350 | 63 |
+| pool | 480 / 490 | 486 | 286 / 295 | 486 |
 | robots | 1104 / 1110 | 618 | 617 / 620 | 618 |
 | page, three.js, walk, letters | 620 | | 620 | |
-| **whole hall** | **8.0 MB, at most 9** | | **5.9 MB, at most 6** | |
+| **whole hall** | **8.0 MB, at most 9** | | **5.7 MB, at most 6** | |
 
-The second numbers are in `MAY` in `hall-export.test.mjs`. A zone that needs more takes it from another one there, not from the total: 0.97 MB is free on a computer, 0.08 on a phone. The Javelin that hangs over the hall (265 KB) counts once, with the showpiece. To gain more: three.js lies in the repository with all its comments (354 KB zipped; a minified build of the same version would be clearly smaller, not measured). A published model above 600 KB on a computer, 280 KB or 50,000 triangles on a phone is never fetched (`limitsOf`); its light copy stays, and from two metres a light copy looks like scraps. So give a heavy one a line in `SLIM` instead. Today that rule holds back none; the race car is the closest (49,829 triangles). The export test says so. Games, sounds and the projects' pages are not in these sums.
+The second numbers are in `MAY` in `hall-export.test.mjs`. A zone that needs more takes it from another one there, not from the total: 0.97 MB is free on a computer, 0.26 on a phone. (2026-12-31: racing gave up the two glass cases; entrance, workshop and pool have a machine more each. AURA's robot counts as the entrance's own, its published module is no longer fetched. The Mk.7 seat is one file for HOT SEAT and the two cockpits and counts with racing.) The Javelin that hangs over the hall (265 KB) counts once, with the showpiece. To gain more: three.js lies in the repository with all its comments (354 KB zipped; a minified build of the same version would be clearly smaller, not measured). A published model above 600 KB on a computer, 280 KB or 50,000 triangles on a phone is never fetched (`limitsOf`); its light copy stays, and from two metres a light copy looks like scraps. So give a heavy one a line in `SLIM` instead. Today that rule holds back none; the race car is the closest (49,829 triangles). The export test says so. Games, sounds and the projects' pages are not in these sums.
 
 ## Traps
 
@@ -128,4 +130,5 @@ The second numbers are in `MAY` in `hall-export.test.mjs`. A zone that needs mor
 - **A signed byte ends at 127.** A normal of exactly 1 written as 128 becomes -128 and the face goes dark: `slim.mjs` stops at 126, and the export test compares normals with their faces.
 - **The simplifier lets small parts vanish** when a whole mesh is thinned at once (fittings of the robot, 112 mm of its outline): thin each piece by itself and compare boxes.
 - **Other programs use this computer's graphics card**, often above 90 %. Repeat a bad run before believing it.
+- **`--raw` with a model the hall did not have before**: `reduce.mjs` has read the old list of models by then and stops. Run the same line again without `--raw`.
 - `make.mjs` for more than one zone takes longer than two minutes: start it in the background, and do not test while it writes.

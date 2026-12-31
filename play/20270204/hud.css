@@ -1,0 +1,22 @@
+/* Project Arcade: the ground a play stands on (hud.js): the surface that takes the fingers, the curtain, the spoken words. What one sees is look-a.css (version A), a skin, or the play's own. */
+.play-hud {
+  --safe-t: env(safe-area-inset-top, 0px); --safe-r: env(safe-area-inset-right, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); /* (the bench sets them by hand) */ animation: play-in .2s;
+  /* the colours that controls of a play's own may use */
+  --play-ink: #fff; --play-muted: #dfe6ee; --arcade-lamp: var(--accent); --arcade-lamp-hot: #fff; --arcade-lamp-off: rgba(255, 255, 255, .3); --arcade-hit: #e2200f; --arcade-text: #fff; --arcade-quiet: #dfe6ee; --arcade-sign: #0b1118; --arcade-shade: rgba(11, 17, 24, .8); --arcade-fold: rgba(255, 255, 255, .35);
+  --arcade-deck: #16202b; --arcade-deck-low: #0b1118; --arcade-sheet: rgba(11, 17, 24, .8); --arcade-face: "Inter", system-ui, sans-serif; --arcade-warm: 180ms ease-out; --arcade-cool: 260ms ease-in;
+  position: fixed; z-index: 80; inset: 0 0 auto 0; height: 100vh; height: 100dvh; overflow: hidden; overflow: clip; /* (clip never scrolls, also when a part that still slides in gets the focus) */ isolation: isolate; color: #fff; font: 500 17px/1.4 var(--arcade-face);
+  pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; overscroll-behavior: contain;
+}
+.play-hud [hidden] { display: none !important; }
+.play-hud, .play-hud *, .play-hud *::before, .play-hud *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+.play-surface { position: absolute; inset: 0; pointer-events: auto; touch-action: none; outline: none; cursor: default; }
+.play-hud[data-tabbed] .play-surface:focus-visible { outline: 3px solid #fff; outline-offset: -3px; } /* (it is given the keys by the play, not by Tab) */
+.play-curtain { position: absolute; inset: 0; background: #0b1118; opacity: 0; transition: opacity .22s linear; }
+.play-curtain.is-on { opacity: 1; }
+@keyframes play-in { from { opacity: 0; } }
+/* while it is fetched: held bands of the start's sweep */
+.play-hud[data-state="loading"] .play-curtain { background: linear-gradient(102deg, #0b1118 57%, #121d29 57% 66%, #0b1118 66% 67.500%, #17242f 67.500% 76.500%, #0b1118 76.500% 78%, var(--accent, #fff) 78% 79.200%, #0b1118 79.200%); }
+.play-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.play-hud[data-leaving] > :not(.play-surface, .play-curtain) { opacity: 0 !important; visibility: hidden; transition: opacity .24s, visibility 0s .24s !important; }
+/* the studio's own controls wait (they are inert behind a play) */
+.studio-playing :is(.exp-topbar, .exp-dock, .exp-label, .exp-draghint, .exp-slowbar, .exp-cursor) { visibility: hidden !important; }

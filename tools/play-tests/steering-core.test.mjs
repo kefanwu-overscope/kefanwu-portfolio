@@ -1,13 +1,13 @@
-// The rules of the steering project's game: play/20270203/steering-core.js, its course in steering-course.js, and what the picture is told (steering-look.js).
+// The rules of the steering project's game: play/20270204/steering-core.js, its course in steering-course.js, and what the picture is told (steering-look.js).
 //   node --import ./tools/studio-play-20270119/three-in-node.mjs --test tools/play-tests/steering-core.test.mjs   (without the loader the last tests are left out)
 // The players are the simulated ones of bot(); every run is worked out from its seed, so the same numbers come out every time and on every computer.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../../play/20270203/steering-core.js';
-import { CAR, FREE_PLAY, STEER_ARM, roadAngle } from '../../play/20270203/race-core.js';
-import { FEEL, reaching } from '../../play/20270203/race-hand.js';
-import { GATES, LAPS, ROAD, lay } from '../../play/20270203/steering-course.js';
-import { findPlay } from '../../play/20270203/shell.js';
+import * as S from '../../play/20270204/steering-core.js';
+import { CAR, FREE_PLAY, STEER_ARM, roadAngle } from '../../play/20270204/race-core.js';
+import { FEEL, reaching } from '../../play/20270204/race-hand.js';
+import { GATES, LAPS, ROAD, lay } from '../../play/20270204/steering-course.js';
+import { findPlay } from '../../play/20270204/shell.js';
 
 const near = (a, b, most, text = '') => assert.ok(Math.abs(a - b) <= most, `${text} ${a} is not within ${most} of ${b}`), G = 9.81;
 const { road, gates, cones, route, routeOf, length, start, finish, parts } = S.course(), WAY = LAPS * length;
@@ -231,7 +231,7 @@ test('its words stand in the one table of the plays', () => {
 });
 
 // ---- what the picture is told ----
-let look = null; try { look = await import('../../play/20270203/steering-look.js'); } catch {}
+let look = null; try { look = await import('../../play/20270204/steering-look.js'); } catch {}
 test('the picture: x and y change places, headings stay, right is minus', { skip: !look && 'needs three-in-node.mjs' }, () => {
   const state = S.create({ seed: 1 }), good = S.bot(BEST); while (state.time < 9) S.step(state, good(state)); const view = look.viewOf(state), car = look.carOf(view); assert.equal(view.length, look.VIEW.length); assert.ok(view.every(Number.isFinite));
   near(car.x, state.car.y, 1e-12); near(car.z, state.car.x, 1e-12); near(car.heading, state.car.heading, 1e-12); near(car.handWheel, -state.wheel * Math.PI / 180, 1e-12); near(car.steer, -state.road, 1e-12);

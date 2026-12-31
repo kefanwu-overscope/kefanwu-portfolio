@@ -12,7 +12,8 @@ C = dict(k=(250, 228, 186), cy=(16, 138, 134), re=(204, 40, 24), ye=(246, 176, 3
 # machine -> three colours: main, second, third
 SCHEME = dict(steering=('or_', 'cy', 'ye'), brakeSim=('re', 'ye', 'or_'), weld=('bl', 'cy', 'ye'), carbonSeat=('ye', 're', 'or_'), telecaster=('re', 'cy', 'ye'), education=('cy', 'ye', 're'), scanner=('gr', 'cy', 'ye'),
               lineFollower=('ye', 're', 'cy'), vineRobot=('gr', 'ye', 'or_'), materialTest=('re', 'ye', 'cy'), pool=('gr', 'ye', 're'), prize=('cy', 'ye', 're'),
-              drive=('bl', 'or_', 'cy'), ride=('cy', 're', 'ye'), javelin=('or_', 'cy', 'ye'))
+              drive=('bl', 'or_', 'cy'), ride=('cy', 're', 'ye'), javelin=('or_', 'cy', 'ye'),
+              aura=('cy', 'ye', 're'), seat=('or_', 'cy', 'ye'), ftc=('re', 'ye', 'cy'))
 
 
 def icon(d, key, cx, cy, s, a, b, c, ink):
@@ -59,6 +60,18 @@ def icon(d, key, cx, cy, s, a, b, c, ink):
         r = lambda x0, x1: [(.98 * math.cos(t * math.pi / 60), -.10 + .30 * math.sin(t * math.pi / 60)) for t in range(x0, x1 + 1)]; L(r(60, 120), a, .11)
         d.polygon(P((0, -1.12), (.13, -.78), (.13, .24), (.32, .58), (.10, .50), (0, .62), (-.10, .50), (-.32, .58), (-.13, .24), (-.13, -.78)), fill=a); [d.polygon(P((s * .10, -.44), (s * .56, -.24), (s * .56, -.10), (s * .10, -.10)), fill=a) for s in (-1, 1)]; [L([(s * .56 - .17, -.30), (s * .56 + .17, -.30)], b, .05) for s in (-1, 1)]
         L(r(-2, 62), ink, .19); L(r(0, 60), b, .11); [L([(-.34 + k * .06, .98 + k * .20), (0, .80 + k * .20), (.34 - k * .06, .98 + k * .20)], (b, c, a)[k], .08) for k in range(2)]
+    elif key == 'aura':       # a load on a low robot, and it may drive off to either side
+        d.polygon(P((-.52, -.92), (.52, -.92), (.52, .06), (-.52, .06)), fill=b); L([(-.52, -.43), (.52, -.43)], ink, .07); L([(0, -.92), (0, .06)], ink, .07); d.polygon(P((-.92, .16), (.92, .16), (.92, .44), (-.92, .44)), fill=a)
+        for u in (-.58, .58): E(u, .60, .27, a); E(u, .60, .12, ink)
+        for s in (-1, 1): d.polygon(P((s * 1.30, -.10), (s * .98, -.32), (s * .98, .12)), fill=c)
+    elif key == 'seat':       # a sheet and the line it bends along
+        d.polygon(P((-1.05, .62), (.10, .62), (.10, .82), (-1.05, .82)), fill=a); d.polygon(P((.02, .72), (.62, -.86), (.82, -.78), (.20, .84)), fill=a); [L([(.10 + i * .20, .72), (.20 + i * .20, .72)], a, .06) for i in range(1, 5)]
+        L([(.10 + .78 * math.cos(-i * .11), .66 + .78 * math.sin(-i * .11)) for i in range(1, 10)], b, .10); t = -9.6 * .11; u, v = .10 + .78 * math.cos(t), .66 + .78 * math.sin(t); d.polygon(P((u + .20, v + .05), (u - .12, v + .13), (u - .04, v - .20)), fill=b); E(-.62, .72, .06, ink); E(-.24, .72, .06, ink)
+    elif key == 'ftc':        # three poles, cones on them, the top one counts
+        for u, h, n, col in ((-.72, .55, 1, b), (0, 1.55, 3, a), (.72, 1.05, 2, b)):
+            L([(u, .86), (u, .86 - h)], c, .07)
+            for i in range(n): z = .86 - i * .30; d.polygon(P((u - .31, z), (u + .31, z), (u + .07, z - .50), (u - .07, z - .50)), fill=col); L([(u - .31, z - .02), (u + .31, z - .02)], ink, .05)
+        L([(-1.12, .93), (1.12, .93)], a, .10)
 
 
 def side(theme, key, out, W=768, H=1536):

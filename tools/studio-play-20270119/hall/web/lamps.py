@@ -1,7 +1,7 @@
 # The lamps of the hall's scene that something smooth can mirror. Their light is in the maps; this says where they hang and how bright they look.
 # LAMPS: the small white ones over the exhibits, for the glints on lacquer, film and steel (GLINT in hall-materials.js).
 # PANES: the wide ones and the strips, bright rectangles in the floor's picture and in the cube (hall-panes.js). Run again when the scene has other lamps:
-#   blender -b <hall.blend> --python-exit-code 1 -P tools/studio-play-20270119/hall/web/lamps.py -- play/20270203/hall/hall-lamps.js
+#   blender -b <hall.blend> --python-exit-code 1 -P tools/studio-play-20270119/hall/web/lamps.py -- play/20270204/hall/hall-lamps.js
 import json, math, os, sys
 
 import bpy

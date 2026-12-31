@@ -1,10 +1,10 @@
 // How much of the sky reaches every point of the race car's body, worked out once with rays and kept as one byte a point:
 // assets/play/20270119/race/car-shade.bin.gz (two counts, then the fine body's bytes, then the plain one's).
-// Run it again whenever play/20270203/race-car-shapes.js changes the body:
+// Run it again whenever play/20270204/race-car-shapes.js changes the body:
 // node --import ./tools/studio-play-20270119/three-in-node.mjs tools/studio-play-20270119/race-shade-bake.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-const S = await import('../../play/20270203/race-car-shapes.js'), OUT = 'assets/play/20270119/race/car-shade.bin.gz', REACH = 0.85, RAYS = 128;
+const S = await import('../../play/20270204/race-car-shapes.js'), OUT = 'assets/play/20270119/race/car-shade.bin.gz', REACH = 0.85, RAYS = 128;
 const tris = [], put = (b, move = (x, y, z) => [x, y, z]) => { for (const k of b.i) tris.push(...move(b.p[3 * k], b.p[3 * k + 1], b.p[3 * k + 2])); }, fine = S.buildBody(true), plain = S.buildBody(false);
 put(fine); put(S.buildHead(false), (x, y, z) => [x + S.HEAD[0], y + S.HEAD[1], z + S.HEAD[2]]); { const c = Math.cos(S.HAND_WHEEL.tilt), s = Math.sin(S.HAND_WHEEL.tilt), [hx, hy, hz] = S.HAND_WHEEL.at; put(S.buildHandWheel(false), (x, y, z) => [x + hx, y * c - z * s + hy, y * s + z * c + hz]); }
 for (const p of [S.POINTS.front, S.POINTS.rear]) for (const h of [1, -1]) put(S.buildTyre(0), (x, y, z) => [h * (p.wheel[0] + x), p.wheel[1] + y, p.wheel[2] + z]);

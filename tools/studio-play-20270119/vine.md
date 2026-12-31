@@ -1,11 +1,11 @@
 # GROWTH SPURT (`vineRobot`): rules and scene
 
 A long green table with a clear duct on it. At its far end stands a small robot of polished metal. Grow the vine in to it, fold the tip in round it, reel it out before the ceiling is down.
-Rules `play/20270203/vine-core.js` with `tools/play-tests/vine-core.test.mjs`; the scene stands since 2026-12-28. **Where this sheet's later parts speak of a dark duct, rubble, dust, slabs, coated cloth, four rods in sleeves or the strip, the part "As built" holds.**
+Rules `play/20270204/vine-core.js` with `tools/play-tests/vine-core.test.mjs`; the scene stands since 2026-12-28. **Where this sheet's later parts speak of a dark duct, rubble, dust, slabs, coated cloth, four rods in sleeves or the strip, the part "As built" holds.**
 
 ## As built
 
-| file (`play/20270203/`) | what |
+| file (`play/20270204/`) | what |
 |---|---|
 | `vineRobot.js` | the play: poses, second view, controls, words, events, the finale; `globalThis.__vine` (`spot`, `free`, `eye`) for the checks |
 | `vine-body.js` | the everting body, bent on the graphics card from 214 rows of `bodyAt`: outer film, the tail running back inside, black strap, partitions or crosswise bamboo, its shade |
@@ -13,7 +13,7 @@ Rules `play/20270203/vine-core.js` with `tools/play-tests/vine-core.test.mjs`; t
 | `vine-stand.js` | the project's own vessel: the published room model at .42, with a drum of our own in it that turns with `spool()` |
 | `vine-toy.js` | the robot of polished steel and brass, and the round stand it is shown on at the end |
 | `vine-hall.js`, `vine-kit.js`, `vine-sound.js` | the real hall and what metal mirrors; paints and shapes; words and voices |
-| `assets/play/20270129/vine/` | `three/plain/bamboo.webp` (the tiles). The hall is the shared one, `assets/play/20270203/round/vine-*.webp` (see `light.md`). `assets/play/20270126/vine/` is no longer asked for |
+| `assets/play/20270129/vine/` | `three/plain/bamboo.webp` (the tiles). The hall is the shared one, `assets/play/20270204/round/vine-*.webp` (see `light.md`). `assets/play/20270126/vine/` is no longer asked for |
 
 ### The interface of 2026-12-29 (version A)
 

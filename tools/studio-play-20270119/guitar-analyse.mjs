@@ -1,11 +1,11 @@
-// Proof without ears: plays the guitar's own sound code (play/20270203/guitar-dsp.js) in node and measures what comes out.
+// Proof without ears: plays the guitar's own sound code (play/20270204/guitar-dsp.js) in node and measures what comes out.
 // `node guitar-analyse.mjs` prints the whole table (tuning of every fret, dying times, partials, levels, processor time);
 // `node guitar-analyse.mjs --wav <folder>` writes the listening files. The tests use the functions.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GuitarVoice, OPEN_HZ, share, pickEdge, dying, SIDE, STRING } from '../../play/20270203/guitar-dsp.js';
-import { GUITARS } from '../../play/20270203/guitar-map.js';
+import { GuitarVoice, OPEN_HZ, share, pickEdge, dying, SIDE, STRING } from '../../play/20270204/guitar-dsp.js';
+import { GUITARS } from '../../play/20270204/guitar-map.js';
 
 export const kind = (key) => ({ pickups: GUITARS[key].pickups, body: key === 'education' ? 'printed' : 'solid' });
 // Plays events ({ at: seconds, ...event }) and returns the two channels. Blocks of 128, as the browser does it.
@@ -75,7 +75,7 @@ export function wav(file, left, right, rate) {
 }
 // ---- the listening files: every one played by the rules and the sound together ----
 export async function listening(folder) {
-  const { ROW, CHORDS } = await import('../../play/20270203/guitar-core.js'); fs.mkdirSync(folder, { recursive: true });
+  const { ROW, CHORDS } = await import('../../play/20270204/guitar-core.js'); fs.mkdirSync(folder, { recursive: true });
   const pluck = (s, f, at, more = {}) => ({ t: 'pluck', s, f, v: 0.7, at, ...more }), strum = (shape, at, { v = 0.72, up = false, gap = 0.016 } = {}) => { const k = shape.map((f, s) => [s, f]).filter(([, f]) => f >= 0); if (up) k.reverse(); return k.map(([s, f], i) => pluck(s, f, at + i * gap, { v: v * (up ? 0.9 - 0.04 * i : 1) })); };
   const open = [0, 0, 0, 0, 0, 0], save = (name, events, seconds, options) => { const { left, right, rate } = play(events, seconds, options); wav(path.join(folder, `${name}.wav`), left, right, rate); return `${name}.wav ${seconds} s, peak ${dB(peak(left)).toFixed(1)} dBFS, ${dB(rms(left)).toFixed(1)} dBFS on average`; };
   const row = (at0, beat, more = {}) => ROW.flatMap(([s, f], i) => [pluck(s, f, at0 + i * beat, { v: i % 4 ? 0.62 : 0.76, ...more }), ...(f ? [{ t: 'damp', s, q: 0.3, at: at0 + (i + 0.94) * beat }] : [{ t: 'damp', s, q: 0.3, at: at0 + (i + 1.05) * beat }])]);

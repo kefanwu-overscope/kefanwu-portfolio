@@ -1,4 +1,4 @@
-"""The arcade hall all round, seen from the place of each machine, for the backgrounds and the mirrors of the games (play/20270203/light-hall.js; light.md tells how it is used). Two steps:
+"""The arcade hall all round, seen from the place of each machine, for the backgrounds and the mirrors of the games (play/20270204/light-hall.js; light.md tells how it is used). Two steps:
   blender -b --factory-startup -t 8 -P light-hall.py -- <hall.blend> <raw folder> [width 4096] [samples 64] [name,name]     the light itself, from the points in light-hall.json; the hall's file is only read
   python -X utf8 light-hall.py <raw folder> <assets folder> [name,name]                                                     out of focus, shown as the hall is shown, packed
 The lens blur is made with the light, not with the finished picture: every point is the mean over a round lens, so a lamp becomes a clear disc and does not go grey, as in a photograph.
@@ -42,7 +42,7 @@ def lens(src, blur, w, lats=90, n=112):
 
 
 def shown(c):
-    """the light as the hall shows it: the numbers of play/20270203/hall/hall-tone.js"""
+    """the light as the hall shows it: the numbers of play/20270204/hall/hall-tone.js"""
     into = np.array([[0.594436, 0.306253, 0.099312], [0.09251, 0.83174, 0.075749], [0.085518, 0.190807, 0.723676]]); curve = [0.01799, -2.34144, 36.50172, -199.92555, 541.8132, -745.88505, 504.70281, -133.87531]
     out = np.array([[0.990721, 0.033103, -0.023824], [-0.030583, 1.044415, -0.013832], [-0.070521, 0.114966, 0.955556]]); back = np.array([[1.632562, -0.479268, -0.153294], [-0.084073, 1.040268, 0.043805], [-0.070801, -0.374159, 1.44496]])
     c = c.astype('f8') + .006; high = c.max(-1, keepdims=True); v = np.maximum(0, high - (high - c) * 1.16) * 2 ** .08; v = np.clip((np.log2(np.maximum(v @ into.T, 1e-6) / .18) + 7) / 13, 0, 1); s = np.zeros_like(v)

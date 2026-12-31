@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, measure, room } from '../studio-play-20270119/guitar-measure.mjs';
-import * as M from '../../play/20270203/guitar-map.js';
+import * as M from '../../play/20270204/guitar-map.js';
 
 const near = (a, b, by, what) => assert.ok(Math.abs(a - b) <= by, `${what}: ${a} is not within ${by} of ${b}`);
 const measured = Object.fromEntries(Object.keys(M.GUITARS).map((key) => [key, measure(key)]));
@@ -82,7 +82,7 @@ test('the phone view: a hand\'s four frets, strings 36 px apart, and the last fr
   const high = M.neckView(g, { height: 392, first: 12 }); assert.ok(high.shortest >= 40, `fret ${high.shortest} px`);
 });
 test('nothing in this play\'s files states a length of the string', () => {
-  for (const dir of ['play/20270203', 'tools/studio-play-20270119', 'tools/play-tests']) for (const f of fs.readdirSync(path.join(ROOT, dir)).filter((n) => n.startsWith('guitar'))) {
+  for (const dir of ['play/20270204', 'tools/studio-play-20270119', 'tools/play-tests']) for (const f of fs.readdirSync(path.join(ROOT, dir)).filter((n) => n.startsWith('guitar'))) {
     const text = fs.readFileSync(path.join(ROOT, dir, f), 'utf8'), a = [6, 4, 7].join(''), b = [25, 5].join('.'); assert.ok(!text.includes(a) && !text.includes(b), f);
     assert.ok(!/[\u3000-\u9fff\uff00-\uffef]/.test(text), `${f}: only English`);
   }

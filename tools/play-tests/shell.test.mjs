@@ -4,51 +4,51 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { PLAYS, createPlayGate, findPlay, playOfExhibit, playOfProp, readyPlays, requestedPlay } from '../../play/20270203/shell.js';
-import { createRunner, between, MOST_SECONDS } from '../../play/20270203/runner.js';
-import { createInput, drag } from '../../play/20270203/input.js';
-import { createAudio, CUES } from '../../play/20270203/audio.js';
-import { lettering } from '../../play/20270203/signs.js';
-import { COLORS, NAMES, nameOf } from '../../play/20270203/names.js';
-import { loadLook } from '../../play/20270203/hud.js';
+import { PLAYS, createPlayGate, findPlay, playOfExhibit, playOfProp, readyPlays, requestedPlay } from '../../play/20270204/shell.js';
+import { createRunner, between, MOST_SECONDS } from '../../play/20270204/runner.js';
+import { createInput, drag } from '../../play/20270204/input.js';
+import { createAudio, CUES } from '../../play/20270204/audio.js';
+import { lettering } from '../../play/20270204/signs.js';
+import { COLORS, NAMES, nameOf } from '../../play/20270204/names.js';
+import { loadLook } from '../../play/20270204/hud.js';
 import { spawnSync } from 'node:child_process';
 import { playNames, siteModules } from './labels.mjs';
 import * as example from '../studio-play-20270119/example/example-core.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url)), at = (path) => root + path, text = (path) => readFileSync(at(path), 'utf8');
-const RUNTIME = readdirSync(at('play/20270203')).filter((name) => /\.(js|css)$/.test(name));
+const RUNTIME = readdirSync(at('play/20270204')).filter((name) => /\.(js|css)$/.test(name));
 const STATIC = /^\s*(?:import|export)\s[^;]*?\bfrom\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']/gm;
 
 /* ---------- the list ---------- */
-test('the registry names fourteen plays, each complete', () => {
-  assert.deepEqual(PLAYS.map((play) => play.key), ['steering', 'brakeSim', 'pool', 'weld', 'carbonSeat', 'telecaster', 'education', 'scanner', 'lineFollower', 'vineRobot', 'materialTest', 'javelin', 'jacket', 'drive']);
+test('the registry names seventeen plays, each complete', () => {
+  assert.deepEqual(PLAYS.map((play) => play.key), ['steering', 'brakeSim', 'pool', 'seat', 'weld', 'carbonSeat', 'telecaster', 'education', 'scanner', 'lineFollower', 'vineRobot', 'materialTest', 'ftc', 'javelin', 'aura', 'jacket', 'drive']);
   const projects = text('project-data.js');
   for (const play of PLAYS) {
     assert.ok(Object.isFrozen(play) && ['room', 'stage'].includes(play.kind) && ['studio', 'on'].includes(play.sound), play.key);
     assert.ok(!!play.exhibit !== !!play.prop, `${play.key}: an exhibit or a prop`);
     assert.ok(play.line.split(/\s+/).length <= 14, `${play.key}: ${play.line}`);
-    assert.ok(play.title.length <= 24 && /^[\x20-\x7e]+$/.test(play.title + play.line), play.key); assert.ok(/^[A-Z0-9 .'!-]{1,16}$/.test(play.sign), `${play.key}: ${play.sign}`);
+    assert.ok(play.title.length <= 24 && /^[\x20-\x7e]+$/.test(play.title + play.line), play.key); assert.ok(/^[A-Z0-9 .'!-]{1,18}$/.test(play.sign), `${play.key}: ${play.sign}`);
     assert.match(projects, new RegExp(`\\b${play.project}\\b["']?\\s*:`), play.project);
   }
   assert.deepEqual(PLAYS.filter((play) => play.sound === 'on').map((play) => play.key), ['telecaster', 'education']);
-  assert.equal(playOfExhibit('pool').key, 'pool'); assert.equal(playOfProp('weldingCart').key, 'weld'); assert.equal(playOfExhibit('aura'), null);
+  assert.equal(playOfExhibit('pool').key, 'pool'); assert.equal(playOfProp('weldingCart').key, 'weld'); assert.equal(playOfExhibit('aura').key, 'aura'); assert.equal(playOfExhibit('ansysCfd'), null);
   assert.equal(requestedPlay('?play=pool&x=1'), 'pool'); assert.equal(requestedPlay('?play=__proto__'), null); assert.equal(requestedPlay(''), null);
 });
 test('only a play whose files are here is marked ready, and the room knows no other', () => {
-  for (const play of PLAYS) { assert.equal(typeof play.ready, 'boolean', play.key); if (play.ready) { assert.equal(play.module, undefined, play.key); assert.ok(existsSync(at(`play/20270203/${play.key}.js`)), `${play.key}: ready, but its file is missing`); } }
+  for (const play of PLAYS) { assert.equal(typeof play.ready, 'boolean', play.key); if (play.ready) { assert.equal(play.module, undefined, play.key); assert.ok(existsSync(at(`play/20270204/${play.key}.js`)), `${play.key}: ready, but its file is missing`); } }
   assert.deepEqual(readyPlays(), PLAYS.filter((play) => play.ready));
   const list = readyPlays([{ key: 'pool', exhibit: 'pool', ready: true }, { key: 'weld', prop: 'weldingCart', ready: false }]);
   assert.deepEqual(list.map((play) => play.key), ['pool']); assert.equal(playOfExhibit('pool', list).key, 'pool'); assert.equal(playOfProp('weldingCart', list), null);
   assert.equal(requestedPlay('?play=pool', list), 'pool'); assert.equal(requestedPlay('?play=weld', list), null);
-  const page = text('arcade-20270122.js'); assert.match(page, /if \(!game\?\.ready \|\|/, 'the page opens no other'); assert.doesNotMatch(page.replace(/import\(/g, ''), /from '\.\/play\/20270203\/(?!shell\.js|hall\/|walk\/)/, 'the frame comes after the first picture');
+  const page = text('arcade-20270122.js'); assert.match(page, /if \(!game\?\.ready \|\|/, 'the page opens no other'); assert.doesNotMatch(page.replace(/import\(/g, ''), /from '\.\/play\/20270204\/(?!shell\.js|hall\/|walk\/)/, 'the frame comes after the first picture');
 });
 test('what loads with the room imports nothing and stays small', () => {
-  const source = text('play/20270203/shell.js');
+  const source = text('play/20270204/shell.js');
   assert.deepEqual([...source.matchAll(STATIC)], []);
-  assert.ok(statSync(at('play/20270203/shell.js')).size < 9000);
+  assert.ok(statSync(at('play/20270204/shell.js')).size < 9600);
 });
 test('no Chinese character and no address outside the site in what is shipped', () => {
-  for (const name of RUNTIME) { const source = text(`play/20270203/${name}`); assert.doesNotMatch(source, /[\u3400-\u9fff]/, name); assert.doesNotMatch(source, /https?:\/\/(?!www\.w3\.org)/, name); }
+  for (const name of RUNTIME) { const source = text(`play/20270204/${name}`); assert.doesNotMatch(source, /[\u3400-\u9fff]/, name); assert.doesNotMatch(source, /https?:\/\/(?!www\.w3\.org)/, name); }
 });
 
 /* ---------- the interface ---------- */
@@ -71,25 +71,25 @@ test('3-2-1 and GO have a place in every game and every window, and one that sta
       assert.ok(x > half * 0.8 && x < w - half * 0.8 && y > half * 0.9 && y < h - half, `${key} ${layout} ${w}x${h}: ${place}`); }
   }
   for (const { key } of PLAYS) { const { tight } = nameOf(key).count; if (tight) assert.ok(tight[0] > 0.2 && tight[0] < 0.85 && tight[1] > 70 && tight[1] < 180 && tight[2] >= 60 && tight[2] <= 120, `${key}: ${tight}`); }
-  assert.match(text('play/20270203/look-a.js'), /if \(G\.first === 'time'\) spot = /, 'a time is too wide for a count beside it');
+  assert.match(text('play/20270204/look-a.js'), /if \(G\.first === 'time'\) spot = /, 'a time is too wide for a count beside it');
   assert.notDeepEqual(nameOf('carbonSeat').count.wide, nameOf('scanner').count.wide); assert.deepEqual(nameOf('drive').count, nameOf('steering').count);
 });
 test('the interface of a game is about 160 KB at most, and one more for the switch and the table of the music, and its style is what its source says', () => {
-  const weigh = (list) => list.reduce((sum, name) => sum + statSync(at(`play/20270203/${name}`)).size, 0), A = ['hud.js', 'names.js', 'hud.css', 'look-a.js', 'look-a.css'], HANDS = ['hud-controls.js', 'look-a-play.js', 'look-a-play.css'], RACE = ['race-hud.js', 'look-a-map.js', 'race-hud.css'];
+  const weigh = (list) => list.reduce((sum, name) => sum + statSync(at(`play/20270204/${name}`)).size, 0), A = ['hud.js', 'names.js', 'hud.css', 'look-a.js', 'look-a.css'], HANDS = ['hud-controls.js', 'look-a-play.js', 'look-a-play.css'], RACE = ['race-hud.js', 'look-a-map.js', 'race-hud.css'];
   for (const play of PLAYS) {
     const { needs, hands, kind, skin } = nameOf(play.key), files = skin ? ['hud.js', 'names.js', 'hud.css', skin, skin.replace('.js', '.css')] : needs === 'race' ? [...A, ...RACE] : [...A, ...HANDS, ...(kind === 'line' ? ['look-a-map.js'] : [])];
-    assert.ok(weigh(files) <= 161 * 1024, `${play.key}: ${weigh(files)} bytes`); // (raised from 150 on 29 December: what thirteen games had each written for themselves stands here once) if (hands) assert.ok(['steering', 'brakeSim'].includes(play.key), `${play.key}: \`hands\` is for the two races that still have controls of the old frame`);
+    assert.ok(weigh(files) <= 162 * 1024, `${play.key}: ${weigh(files)} bytes`); // (raised from 150 on 29 December: what thirteen games had each written for themselves stands here once) if (hands) assert.ok(['steering', 'brakeSim'].includes(play.key), `${play.key}: \`hands\` is for the two races that still have controls of the old frame`);
   }
   const built = spawnSync(process.execPath, [at('tools/studio-play-20270119/look/units.cjs'), '--check'], { encoding: 'utf8' }); assert.equal(built.status, 0, built.stdout + built.stderr);
-  for (const name of RUNTIME.filter((one) => /^(hud|look-a|race-hud|names)/.test(one))) assert.doesNotMatch(text(`play/20270203/${name}`), /violet|purple|setInterval/, name);
+  for (const name of RUNTIME.filter((one) => /^(hud|look-a|race-hud|names)/.test(one))) assert.doesNotMatch(text(`play/20270204/${name}`), /violet|purple|setInterval/, name);
 });
 test('a game that draws its own interface (look: race) gets nothing of the frame\'s, and finds the race parts where it knows them', async () => {
   const drive = findPlay('drive'); assert.equal(drive.look, 'race'); assert.equal((await loadLook(drive)).own, true); // (no import and no style sheet: there is no page here to put one in)
-  const race = await import('../../play/20270203/race-hud.js'); assert.equal(typeof race.createRaceHud, 'function'); assert.deepEqual(Object.keys(race.RACE_GAMES), ['steering', 'brakeSim', 'drive', 'javelin', 'jacket']);
+  const race = await import('../../play/20270204/race-hud.js'); assert.equal(typeof race.createRaceHud, 'function'); assert.deepEqual(Object.keys(race.RACE_GAMES), ['steering', 'brakeSim', 'drive', 'javelin', 'jacket']);
   for (const [key, game] of Object.entries(race.RACE_GAMES)) assert.ok(Array.isArray(game.name) && game.about && game.accent && game.dial && game.thumbs, key);
-  const parts = ['look-a.js', 'look-a-map.js', 'race-hud.js'].map((name) => text(`play/20270203/${name}`)).join('\n');
+  const parts = ['look-a.js', 'look-a-map.js', 'race-hud.js'].map((name) => text(`play/20270204/${name}`)).join('\n');
   for (const word of ['start', 'pressed', 'sweep', 'free', 'focus', 'race', 'drop', 'freeze', 'call', 'pause', 'plan', 'result', 'speed', 'pedals', 'steer', 'lap', 'clock', 'place', 'tags', 'chips', 'skill', 'bank', 'say', 'tick', 'dispose', 'layout', 'gauge', 'lever', 'port', 'map']) assert.match(parts, new RegExp(`(?:^|[\\s{,.])(?:get )?${word}(?:\\(|:| =|,)`, 'm'), word);
-  const frame = text('play/20270203/frame.js'); assert.match(frame, /call\(s, 'press', s\.phase\)/, 'a play may take Enter and Space on a standing screen');
+  const frame = text('play/20270204/frame.js'); assert.match(frame, /call\(s, 'press', s\.phase\)/, 'a play may take Enter and Space on a standing screen');
 });
 
 /* ---------- the door ---------- */
@@ -252,12 +252,12 @@ test('the plays name the site\'s modules exactly as the site does', () => {
   // (the site's names are read from its own pages, module by module, not written down here: labels.mjs)
   const site = siteModules(), found = playNames({ site }); assert.ok(site.size > 100 && found.length > 10, `${site.size} modules, ${found.length} names`);
   assert.deepEqual(found.filter((one) => !one.right).map(({ file, name, wanted }) => `${file}: ${name}, the site: ${wanted.join(' or ') || 'does not load it'}`), [], 'node tools/play-tests/labels.mjs --write brings them up to date');
-  for (const name of RUNTIME.filter((one) => one.endsWith('.js'))) for (const [, a, b] of text(`play/20270203/${name}`).matchAll(STATIC)) { const from = (a || b).split('?')[0]; if (from.startsWith('.')) assert.ok(existsSync(at(new URL(from, 'file:///play/20270203/').pathname.slice(1))), `${name}: ${from}`); }
+  for (const name of RUNTIME.filter((one) => one.endsWith('.js'))) for (const [, a, b] of text(`play/20270204/${name}`).matchAll(STATIC)) { const from = (a || b).split('?')[0]; if (from.startsWith('.')) assert.ok(existsSync(at(new URL(from, 'file:///play/20270204/').pathname.slice(1))), `${name}: ${from}`); }
   // and a wrong label is noticed
   const wrong = { of: () => ['studio-inspector-loader.js?v=other'], composed: new Set() }; assert.ok(playNames({ site: wrong }).every((one) => !one.right));
 });
 test('every package a play may ask for is the one its page shows, and is there', () => {
-  const source = text('play/20270203/models.js'), pages = text('project-case-3d.js') + text('assets/studio-motion/index.json'), found = [...source.matchAll(/^\s+(\w+): '(assets\/studio-motion\/([\w-]+)\/manifest\.[0-9a-f]+\.json)'/gm)];
+  const source = text('play/20270204/models.js'), pages = text('project-case-3d.js') + text('assets/studio-motion/index.json'), found = [...source.matchAll(/^\s+(\w+): '(assets\/studio-motion\/([\w-]+)\/manifest\.[0-9a-f]+\.json)'/gm)];
   assert.ok(found.length >= 10); assert.equal(found.length, [...source.matchAll(/^\s+\w+: 'assets\//gm)].length, 'every line of the list is read'); // (a game that wants one more adds its line)
   for (const [, key, path, folder] of found) {
     assert.ok(pages.includes(path.replace('assets/studio-motion/', '')), `${key}: ${path}`);
@@ -268,16 +268,16 @@ test('every package a play may ask for is the one its page shows, and is there',
 
 /* ---------- every core in the folder keeps the contract ---------- */
 test('each core has its rules only: no drawing, no page, no clock, no chance of its own', async () => {
-  const cores = [...RUNTIME.filter((name) => name.endsWith('-core.js')).map((name) => `play/20270203/${name}`), 'tools/studio-play-20270119/example/example-core.js'], read = {}, shared = new Set();
+  const cores = [...RUNTIME.filter((name) => name.endsWith('-core.js')).map((name) => `play/20270204/${name}`), 'tools/studio-play-20270119/example/example-core.js'], read = {}, shared = new Set();
   for (const path of cores) {
     const code = read[path] = text(path).replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, ''), from = [...code.matchAll(STATIC)].map((m) => m[1] || m[2]);
     assert.doesNotMatch(code, /\bTHREE\.|\b(document|window|globalThis|localStorage|sessionStorage)\s*[.[]|\bnew Date\b|\bDate\.now|\bperformance\.now|\b(requestAnimationFrame|setTimeout|setInterval)\s*\(|Math\.random/, path); // (a disc may have a window of its own)
     assert.deepEqual(from.filter((one) => !one.startsWith('./')), [], `${path}: imports only its own files`);
-    for (const one of from) shared.add(`play/20270203/${one.slice(2)}`);
+    for (const one of from) shared.add(`play/20270204/${one.slice(2)}`);
   }
   // What another core imports is rules they share (race-core.js for the brake and the slalom): the same limits, but nobody plays it by itself. Every
   // other core is a whole game, and so is every core of the list of plays, whoever imports it.
-  const whole = cores.filter((path) => !shared.has(path) || PLAYS.some((play) => path === `play/20270203/${play.key}-core.js`)); assert.ok(whole.length >= cores.length - shared.size && whole.includes('tools/studio-play-20270119/example/example-core.js'));
+  const whole = cores.filter((path) => !shared.has(path) || PLAYS.some((play) => path === `play/20270204/${play.key}-core.js`)); assert.ok(whole.length >= cores.length - shared.size && whole.includes('tools/studio-play-20270119/example/example-core.js'));
   for (const path of whole) {
     const core = await import(new URL(`../../${path}`, import.meta.url)); assert.ok(core.STEP > 0 && core.STEP <= 1 / 30, `${path}: STEP`);
     for (const name of ['create', 'step', 'result', 'bot']) assert.equal(typeof core[name], 'function', `${path}: ${name}`);

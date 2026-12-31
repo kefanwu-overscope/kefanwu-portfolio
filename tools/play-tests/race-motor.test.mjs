@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CUES, DRIVE, SURFACES, hearRivals, motor, turnsAt } from '../../play/20270203/race-motor.js';
+import { CUES, DRIVE, SURFACES, hearRivals, motor, turnsAt } from '../../play/20270204/race-motor.js';
 
 const here = new URL('./', import.meta.url), text = (path) => readFileSync(new URL(path, here), 'utf8');
 
@@ -42,13 +42,13 @@ test('the cars beside: the nearest two, left and right, higher as they come and 
 });
 
 test('the words: every cue asks for finite numbers, and none takes a name of the frame', () => {
-  const taken = [...text('../../play/20270203/audio.js').matchAll(/^\s{2,}(\w+)\(s[,)]/gm)].map((m) => m[1]); assert.deepEqual(Object.keys(CUES).sort(), ['cone', 'contactor', 'knock', 'pass', 'scrape', 'stone']); for (const name of Object.keys(CUES)) assert.ok(!taken.includes(name), name);
+  const taken = [...text('../../play/20270204/audio.js').matchAll(/^\s{2,}(\w+)\(s[,)]/gm)].map((m) => m[1]); assert.deepEqual(Object.keys(CUES).sort(), ['cone', 'contactor', 'knock', 'pass', 'scrape', 'stone']); for (const name of Object.keys(CUES)) assert.ok(!taken.includes(name), name);
   for (const make of Object.values(CUES)) { const parts = [], s = { tone: (o) => parts.push(o), noise: (o) => parts.push(o) }; make(s, { gain: 1, rate: 1, delay: 0 }); assert.ok(parts.length); for (const p of parts) for (const v of Object.values(p)) assert.ok(typeof v !== 'number' || Number.isFinite(v)); }
   assert.deepEqual(Object.keys(SURFACES), ['tarmac', 'concrete', 'grass', 'gravel']);
 });
 
 test('an electric car: no word of another kind of car in the file, its tools or its chapter', () => {
   const chapter = text('../studio-play-20270119/README.md').split(/^## The electric drive$/m)[1]?.split(/^## /m)[0]; assert.ok(chapter, 'the README has its chapter');
-  for (const [name, words] of [['race-motor.js', text('../../play/20270203/race-motor.js')], ['motor-render.cjs', text('../studio-play-20270119/motor-render.cjs')], ['motor-look.py', text('../studio-play-20270119/motor-look.py')], ['the chapter', chapter]]) { const found = words.match(/\b(engines?|gears?|gearbox|revs?|rpm|shift(s|ed|ing)?|regen\w*|recuperat\w*|recovers? (braking )?energy)\b/i); assert.equal(found, null, `${name}: ${found?.[0]}`); }
-  assert.ok(!/Math\.random/.test(text('../../play/20270203/race-motor.js')));
+  for (const [name, words] of [['race-motor.js', text('../../play/20270204/race-motor.js')], ['motor-render.cjs', text('../studio-play-20270119/motor-render.cjs')], ['motor-look.py', text('../studio-play-20270119/motor-look.py')], ['the chapter', chapter]]) { const found = words.match(/\b(engines?|gears?|gearbox|revs?|rpm|shift(s|ed|ing)?|regen\w*|recuperat\w*|recovers? (braking )?energy)\b/i); assert.equal(found, null, `${name}: ${found?.[0]}`); }
+  assert.ok(!/Math\.random/.test(text('../../play/20270204/race-motor.js')));
 });

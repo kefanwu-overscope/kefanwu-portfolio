@@ -15,12 +15,12 @@ published target band.
 
 | file | what |
 |---|---|
-| `play/20270203/brake-core.js` | the rules: pedal, disc, car, corners, cones, points, events, result, the bot. The model and its sources: `race.md` |
-| `play/20270203/brake-course.js` | the road's furniture, worked out from the rules' own road: kerbs, cones, braking boards, chevrons, yellow zones, how far it is to the barrier on either side, gravel, tyres. No THREE: the rules use it for the cones |
-| `play/20270203/brake-road.js` | the game's own paint on the races' road (yellow bars, white edges, start line); boards and chevrons that can be knocked over |
-| `play/20270203/brake-eye.js` | the cameras: behind the car (looks into the corner; its place and lens from `createLens` in race-rush.js), close by (start, result), beside the road (replay) |
-| `play/20270203/brake-sound.js` | tells the voice the three races share (`race-motor.js`: electric drive, tyres, wind, pads, kerb, ground) what this lap does; what the wheels stand on (`ground`); one word of its own: a disc that sizzles |
-| `play/20270203/brakeSim.js` | puts them together for the frame; hands points, clock, corners, speed, heat, pedal and map to the races' interface (`hud.parts`) |
+| `play/20270204/brake-core.js` | the rules: pedal, disc, car, corners, cones, points, events, result, the bot. The model and its sources: `race.md` |
+| `play/20270204/brake-course.js` | the road's furniture, worked out from the rules' own road: kerbs, cones, braking boards, chevrons, yellow zones, how far it is to the barrier on either side, gravel, tyres. No THREE: the rules use it for the cones |
+| `play/20270204/brake-road.js` | the game's own paint on the races' road (yellow bars, white edges, start line); boards and chevrons that can be knocked over |
+| `play/20270204/brake-eye.js` | the cameras: behind the car (looks into the corner; its place and lens from `createLens` in race-rush.js), close by (start, result), beside the road (replay) |
+| `play/20270204/brake-sound.js` | tells the voice the three races share (`race-motor.js`: electric drive, tyres, wind, pads, kerb, ground) what this lap does; what the wheels stand on (`ground`); one word of its own: a disc that sizzles |
+| `play/20270204/brakeSim.js` | puts them together for the frame; hands points, clock, corners, speed, heat, pedal and map to the races' interface (`hud.parts`) |
 
 Shared with the other two races: the landscape (`race-scenery*.js`, built in steps by `buildWorld()` of race-scenery-steps.js), `race-car-real.js`, `race-car-light.js`,
 `race-insets.js` (the disc), `race-rush.js` (the feeling of speed), `drive-warm.js`. Of `race-world.js` only cones, smoke and tyre marks are used (`borrow`).

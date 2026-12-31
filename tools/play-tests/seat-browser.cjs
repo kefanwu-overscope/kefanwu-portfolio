@@ -1,0 +1,64 @@
+// HOT SEAT in headless Chrome: real keys, a real mouse and two real fingers go from the start screen through all four parts to the measured seat, led by a player who sees only the state; it fits every size,
+// a wrong order is shown and undone, and nothing is left behind.
+//   node tools/play-tests/seat-browser.cjs [keys|mouse|thumbs|clash|sizes|speed]      (PLAYWRIGHT_MODULE set; `speed` only on a quiet computer)
+const { bench } = require('./browser.cjs'), assert = require('node:assert/strict'), only = process.argv[2], say = (...words) => console.log(...words), URL_ = 'play=seat&seed=7&room=0&project=none';
+const run = (page, seconds) => page.evaluate((t) => { const p = window.__exp.play; for (let i = 0; i < Math.round(t * 60); i++) p.step(1 / 60); return p.phase; }, seconds);
+const begin = async (page, skill = 1) => { await page.phase('start'); await page.settled(); await page.playing(); await page.hooks((p) => p.manual(true)); await page.evaluate(async (skill) => { window.__mind = (await import('/play/20270204/seat-core.js')).bot(skill); }, skill); };
+// what the player wants next: the page is stepped until that changes (at most `most` frames), so that a real key or finger is only sent when something has to move
+const wants = (page, was, most = 90) => page.evaluate(([was, most]) => {
+  const p = window.__exp.play; for (let i = 0; ; i++) {
+    if (p.phase !== 'running' || p.result) return { over: true }; const s = p.state, a = window.__mind(s) || {}, cut = s.stage === 'cut' || s.stage === 'weld', out = { stage: s.stage, level: s.level, hold: Boolean(a.go || a.press), side: cut ? (a.steer > 0.3 ? 1 : a.steer < -0.3 ? -1 : 0) : 0, steer: a.steer || 0, flip: Boolean(a.flip), pick: a.pick ?? null, at: s.pick, d: s.run.d, torch: cut ? p.context.stage.scene.userData.torch() : null };
+    if (out.flip || out.pick !== null || i >= most || !was || out.hold !== was.hold || out.side !== was.side || out.stage !== was.stage) return out; p.step(1 / 60);
+  }
+}, [was, most]);
+const done = async (page, how) => { await run(page, 4); const r = await page.hooks((p) => p.result && { ok: p.result.ok, score: p.result.score, clock: +p.result.clock.toFixed(1), parts: p.result.parts }); say(how, JSON.stringify(r)); assert.ok(r?.ok, 'the seat is done'); assert.equal(r.parts, 4); assert.deepEqual(page.errors, []); };
+const middle = (page, selector) => page.locator(selector).first().evaluate((el) => { const r = el.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height }; });
+const lineAt = (page, i) => page.evaluate((i) => { const part = window.__exp.play.state.part, b = part.lines[i].bends[0], svg = document.querySelector('.draft svg'), u = b.at[0] + b.along[0] * b.long * 0.5, v = b.at[1] + b.along[1] * b.long * 0.5, at = new DOMPoint(u, -v).matrixTransform(svg.getScreenCTM()); return { x: at.x, y: at.y }; }, i);
+const indexOf = (page, kind) => page.evaluate((kind) => window.__exp.play.state.part.lines.findIndex((l) => l.kind === kind), kind);
+const parts = {
+  async keys(lab) {
+    const page = await lab.open(URL_, {}); await begin(page); let was = null, held = {}; const put = async (code, on) => { if (!!held[code] === on) return; held[code] = on; await page.keyboard[on ? 'down' : 'up'](code); };
+    for (let n = 0; n < 5000; n++) { const w = await wants(page, was); if (w.over) break; was = w; if (w.flip) { await page.keyboard.press('KeyF'); await run(page, 0.1); was = null; continue; } if (w.pick !== null) { await page.keyboard.press('ArrowRight'); await run(page, 0.05); was = null; continue; } await put('ArrowLeft', w.side < 0); await put('ArrowRight', w.side > 0); await put('Space', w.hold); await run(page, 1 / 60); }
+    for (const code of Object.keys(held)) await put(code, false); await done(page, 'keys'); await page.hooks((p) => p.manual(false)); await page.out(); assert.deepEqual(page.errors, []); await page.context().close();
+  },
+  // the button of the mouse is the torch and the press; wherever the mouse lies when the arc strikes is the middle, from there it carries the torch. A tap on the drawing takes a line
+  async mouse(lab) {
+    // pressed anywhere and held still: never off the line at once, and the first part is cut through by the button alone
+    for (const [x, y] of [[820, 594], [400, 400], [250, 700]]) { const page = await lab.open(URL_, {}); await begin(page); await page.mouse.move(x, y); let down = false, off = 0, early = 0, t = 0; for (; t < 15; t += 1 / 60) { const s = await page.evaluate(() => { const s = window.__exp.play.state; return { v: s.run.v / s.run.pace, on: s.run.on, stage: s.stage, off: s.events.some((e) => e.type === 'off') }; }); if (s.stage !== 'cut') break; if (s.off) { off++; if (t < 2) early++; } const want = !s.on || s.v < (down ? 1.18 : 0.85); if (want !== down) { down = want; await page.mouse[down ? 'down' : 'up'](); } await run(page, 1 / 60); } say('mouse held still at', x, y, 'cut after', t.toFixed(1), 's, off the line', off); assert.ok(t < 14 && off <= 3 && !early); await page.context().close(); }
+    const page = await lab.open(URL_, {}); await begin(page); let was = null, down = false; const hold = async (on) => { if (on === down) return; down = on; await page.mouse[on ? 'down' : 'up'](); }; let x = 720; await page.mouse.move(x, 470); await run(page, 0.1);
+    for (let n = 0; n < 12000; n++) { const w = await wants(page, was, 1); if (w.over) break; was = w; if (w.torch) { x = w.torch.on ? Math.max(5, Math.min(1400, x + Math.sign(w.steer) * w.torch.way * w.torch.mm * 0.7)) : 720; await page.mouse.move(x, 470); } if (w.flip) { await hold(false); const b = await middle(page, '.rh button:has-text("Flip"):visible'); await page.mouse.click(b.x, b.y); await page.mouse.move(720, 470); await run(page, 0.1); was = null; continue; } if (w.pick !== null) { await hold(false); const at = await lineAt(page, await indexOf(page, w.pick)); await page.mouse.click(at.x, at.y); await page.mouse.move(720, 470); await run(page, 0.05); was = null; continue; } await hold(w.hold); await run(page, 1 / 60); }
+    await hold(false); await done(page, 'mouse'); await page.context().close();
+  },
+  async thumbs(lab) {
+    for (const size of [{ width: 390, height: 844, touch: true, scale: 1 }, { width: 844, height: 390, touch: true, scale: 1 }]) {
+      const page = await lab.open(URL_, size), cdp = await page.context().newCDPSession(page), on = new Map(); await begin(page); await run(page, 0.1); const send = (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points }), put = async (id, x, y) => { if (on.has(id)) { on.set(id, { id, x, y }); await send('touchMove', [...on.values()]); } else { on.set(id, { id, x, y }); await send('touchStart', [...on.values()]); } }, lift = async (id) => { const one = on.get(id); if (one) { on.delete(id); await send('touchEnd', [one]); } };
+      let was = null, most = 0; for (let n = 0; n < 6000; n++) { const w = await wants(page, was, 6); if (w.over) break; if (was && was.stage !== w.stage) { await lift(1); await lift(2); } was = w; if (w.flip) { await lift(2); const b = await middle(page, '.rh button:has-text("Flip"):visible'); await page.touchscreen.tap(b.x, b.y); await run(page, 0.1); was = null; continue; } if (w.pick !== null) { await lift(2); const at = await lineAt(page, await indexOf(page, w.pick)); await page.touchscreen.tap(at.x, at.y); await run(page, 0.05); was = null; continue; }
+        const main = ['cut', 'weld', 'bend'].includes(w.stage) ? await middle(page, '.rh .act.main:visible, .rh button.main:visible') : null; if (main && w.hold) { if (!on.has(1)) await put(1, main.x, main.y); } else await lift(1); if (w.torch) { const pad = await middle(page, '.carry:visible'); await put(2, pad.x + Math.max(-1, Math.min(1, w.steer)) * pad.w * 0.32, pad.y); } else await lift(2); most = Math.max(most, on.size); await run(page, 1 / 60); }
+      await lift(1); await lift(2); assert.equal(most, 2); await done(page, `thumbs ${size.width}x${size.height}`); await page.context().close();
+    }
+  },
+  // the channel's sides before its lips: the sides meet the punch, one sees where, they are opened again, and time is gone
+  async clash(lab) {
+    const page = await lab.open(URL_, {}); await begin(page); const out = await page.evaluate(async () => {
+      const p = window.__exp.play, core = await import('/play/20270204/seat-core.js'), mind = core.bot(1), seen = []; let wrong = false; const line = (s, kind, more) => (core.lineOf(s).kind !== kind ? { pick: kind } : s.face !== core.lineOf(s).way ? { flip: true } : { press: s.press.load < more }); p.bot((s) => (s.level !== 1 || s.stage !== 'bend' || wrong ? mind(s) : !s.made.side ? line(s, 'side', 90 / (1 - s.spring)) : line(s, 'lip', 200)));
+      let clock = 0; for (let i = 0; i < 60 * 90 && p.phase === 'running'; i++) { p.step(1 / 60); const s = p.state; if (s.press.phase === 'bang' && !seen.includes('bang')) { seen.push('bang', p.context.hud.root.textContent.includes('hit the')); clock = s.clock; } if (seen.includes('bang') && s.press.phase === 'undo') wrong = true; if (wrong && s.press.phase === 'open') { seen.push('undo', !s.made.side, Math.round(clock - s.clock)); break; } } return seen; });
+    say('clash', JSON.stringify(out)); assert.deepEqual(out.slice(0, 4), ['bang', true, 'undo', true]); assert.ok(out[4] >= 5); assert.deepEqual(page.errors, []); await page.context().close();
+  },
+  // every size: nothing over anything else, in each of the stages
+  async sizes(lab) {
+    for (const [width, height, touch] of [[1440, 900], [1280, 720], [1024, 768], [390, 844, true], [320, 568, true], [844, 390, true], [667, 375, true]]) {
+      const page = await lab.open(URL_, { width, height, touch, scale: 1 }); await page.phase('start'); await page.settled(); const bad = {}, look = async (name) => { await page.waitForTimeout(150); const l = await page.layout(); if (l.length) bad[name] = l; }; await look('start'); await page.playing(); await page.hooks((p) => { p.manual(true); p.bot(1); });
+      for (const [name, test] of [['cut', 's.stage==="cut"&&s.run.s>60'], ['told', 's.stage==="bend"&&s.press.phase==="open"&&s.t>0.4'], ['bend', 's.stage==="bend"&&s.press.load>48'], ['check', 's.stage==="check"&&s.t>1'], ['seat', 's.level===3&&s.stage==="bend"&&s.press.load>20'], ['weld', 's.stage==="weld"&&s.run.s>15'], ['measured', 's.level===3&&s.stage==="check"&&s.t>1.5']]) { await page.evaluate((test) => { const p = window.__exp.play, f = new Function('s', `return ${test}`); for (let i = 0; i < 9000 && p.phase === 'running' && !f(p.state); i++) p.step(1 / 60); }, test); await look(name); }
+      await run(page, 5); await page.waitForTimeout(900); await look('result'); say(`${width}x${height}`, Object.keys(bad).length ? JSON.stringify(bad) : 'clear'); assert.deepEqual(bad, {}); assert.deepEqual(page.errors, []); await page.context().close();
+    }
+  },
+  async speed(lab, which = process.argv[3]) {
+    for (const [name, size, slow] of [['desk', {}, 1], ['phone', { width: 390, height: 844, touch: true, scale: 2 }, 4]]) { if (which && which !== name) continue;
+      const page = await lab.open(URL_, size), cdp = await page.context().newCDPSession(page); if (slow > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: slow }); await page.phase('start'); await page.settled(); await page.evaluate(() => { window.__exp.play.bot(0.9); window.__exp.play.start({ countdown: false }); }); await page.phase('running');
+      await page.evaluate(() => { const by = window.__by = {}, worst = window.__worst = []; let last = performance.now(), was = ''; const tick = (now) => { const p = window.__exp.play; if (p.phase !== 'running') { window.__over = true; return; } const s = p.state, w = s.stage, gap = now - last; (by[w] ||= []).push(gap); worst.push([Math.round(gap), w === was ? w : `${was} to ${w}`, s.level]); was = w; last = now; requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+      await page.waitForFunction(() => window.__over, null, { timeout: 240000 }); const out = await page.evaluate(() => { const at = (a, q) => +[...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * q))].toFixed(1); return { steps: Object.fromEntries(Object.entries(window.__by).map(([k, a]) => [k, { frames: a.length, middle: at(a, 0.5), most95: at(a, 0.95), over34: a.filter((g) => g > 34).length }])), longest: window.__worst.sort((a, b) => b[0] - a[0]).slice(0, 8) }; });
+      say(name, slow > 1 ? `processor ${slow} times slower` : '', JSON.stringify(out)); assert.deepEqual(page.errors, []); await page.context().close();
+    }
+  },
+};
+(async () => { const lab = await bench(); try { for (const [name, part] of Object.entries(parts)) if (only ? only === name : name !== 'speed') await part(lab); } finally { await lab.close(); } })().catch((e) => { console.error(String(e.stack || e).slice(0, 1500)); process.exit(1); });

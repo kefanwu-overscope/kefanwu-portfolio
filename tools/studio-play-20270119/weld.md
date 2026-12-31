@@ -1,6 +1,6 @@
 # weld: TIG MASTER
 
-Rules `play/20270203/weld-core.js`, places `weld-place.js`, scene `weld.js`, puddle and bead `weld-shade.js` and `weld-work.js`, torch and arc `weld-tools.js`, bench `weld-booth.js`, hands, list
+Rules `play/20270204/weld-core.js`, places `weld-place.js`, scene `weld.js`, puddle and bead `weld-shade.js` and `weld-work.js`, torch and arc `weld-tools.js`, bench `weld-booth.js`, hands, list
 and section cut `weld-controls.js`, sound `weld-sound.js`. Tests: `weld-core.test.mjs`, `weld-place.test.mjs`, `weld-browser.cjs` (real keys, mouse, three fingers), `weld-keys.mjs` (a player at a keyboard).
 
 It is a game. The pieces are practice pieces of our own; no number is a setting, a size, a material or a result of the project.

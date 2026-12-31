@@ -1,8 +1,8 @@
 // TIG Master: the picture and the rules speak of the same places. node --test tools/play-tests/weld-place.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SEAM, STATIONS, STATION_STRIDE, PIECES, create, step, fillStations, fillPlate, NX, NY, bot } from '../../play/20270203/weld-core.js';
-import { UNIT, MM, ROUND, JOINTS, alongX, atX, placeOf } from '../../play/20270203/weld-place.js';
+import { SEAM, STATIONS, STATION_STRIDE, PIECES, create, step, fillStations, fillPlate, NX, NY, bot } from '../../play/20270204/weld-core.js';
+import { UNIT, MM, ROUND, JOINTS, alongX, atX, placeOf } from '../../play/20270204/weld-place.js';
 
 const near = (a, b, off = 1e-9, what = '') => assert.ok(Math.abs(a - b) <= off, `${what} ${a}, not ${b}`), dot = (a, b) => a[0] * b[0] + a[1] * b[1];
 test('The seam runs from right to left and back again without a loss', () => { for (let x = -4; x <= SEAM + 4; x += 1.7) near(atX(alongX(x)), x); assert.ok(alongX(0) > alongX(SEAM)); });

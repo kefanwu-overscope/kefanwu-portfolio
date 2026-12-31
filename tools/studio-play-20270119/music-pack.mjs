@@ -1,4 +1,4 @@
-// Packs the music of one game for the player (play/20270203/music.js; README.md, "Music"): loops and endings as WAV in, MP3 files and their list out.
+// Packs the music of one game for the player (play/20270204/music.js; README.md, "Music"): loops and endings as WAV in, MP3 files and their list out.
 //   node tools/studio-play-20270119/music-pack.mjs <folder with score.json and the .wav files> [folder to write to]
 // score.json: { "set": "drive", "bpm": 128, "beats": 4, "kbps": 128,
 //               "layers": { "base": {}, "beat": {}, "drive": { "heat": [0.1, 0.9] }, "desert": { "mood": "desert" } },   each from <name>.wav: exactly ONE loop, all of one length, 48 kHz

@@ -2,9 +2,24 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Three new games in Project Arcade: HEAVY DUTY, HOT SEAT, LAST CONE STANDING · 2026-12-31
+
+Commit: this release. Parent `2a9ced82`. Label `arcade-20270204` (`arcade-20270122.js/.css`); `case-study.js` keeps `arcade-20270203`. Code now `play/20270204/`, new assets `assets/play/20270204/`.
+
+- **Nobody has played them yet.** No person, no real phone; nobody has heard their music. They were played by programs: rules made of numbers, and real key, mouse and touch events in a headless Chrome at 1440x900 and 390x844. How they feel in the hand is unknown.
+- **Owner.** Asked for games for AURA, the Mk.7 seat and the FTC robot. Rules, numbers, scenes, names and places in the hall are ours. Values in the games are play values, never results of the projects.
+- **HEAVY DUTY** (AURA, `aura.md`). Six loads, one robot, one clock. A leaning load falls unless one steers under it. The robot is the project's published model. Simulated players who know the way: a skilled one brings all six home in 72 % of 240 runs, a middling one in 37 %, a beginner never.
+- **HOT SEAT** (Mk.7 seat, `seat.md`). Cut the blank, find an order of bends that goes, weld the hip, measure; four parts, the last one the seat. The order of bends is worked out by us from the published shape and our own press brake; it is not the shop's order, and the game does not say so. Simulated, 40 runs each: practised 38 done, middling 4, first time 0.
+- **LAST CONE STANDING** (FTC robot, `ftc.md`). Two robots against two: plan the first thirty seconds, then drive for two minutes; three matches. No league, season, team or sponsor is named. Simulated wins of an average player in the three matches: 75, 45 and 32 %. After a match won the large button is "Next".
+- **The hall.** Three new machines, 17 in all. LAST CONE STANDING stands at the back wall, HOT SEAT at the right wall and in the first picture, which is why the homepage's picture, the link preview and the loading picture were taken again. An upright phone loads the back wall for its first picture. A click under the pool table's lamp opens the machine one sees there.
+- **Older games.** Same rules; the code moved to the new folder with the hall. The backdrops that show the hall were made again (POINT CLOUD NINE and others); in POINT CLOUD NINE the rounds "Mirrors lie" and "It took one" have less charge (26 s, before 31 and 28), because the hall with three more machines had made the later rounds a little easier (`scan.md`).
+- **Known weak points.** Coming up the left aisle, POOL SNIPER's lamp covers the sign of LAST CONE STANDING. In the browser the Final of LAST CONE STANDING was won only by the built-in player. LAST CONE STANDING's card says "FTC robot", the site's own project title.
+- **Files that stay.** `play/20270119/` and `play/20270203/` are no longer asked for but stay, unchanged, for pages left open. Two new cache rules in `vercel.json`, none changed. **A repair gets a new dated folder.**
+- **Weights.** First picture 2.77 MB on a computer, 1.62 MB on an upright phone, 1.97 MB on a sideways one (limits 3.0 and 2.0: a sideways phone has almost no room left); at most 347,372 of 350,000 triangles and 138 of 150 drawings. Loading at 25 Mbit/s with nothing kept: every game 0.8 to 2.7 s, the hall 2.0 s. Measured on one computer.
+
 ## Project Arcade after the owner played it: steering, loading, TIG MASTER, POINT CLOUD NINE, more songs; Smelly and CFD leave · 2026-12-31
 
-Commit: this release. Parent `083a081d`. Label `arcade-20270203` (`case-study.js`, `arcade-20270122.js/.css`). Code now `play/20270203/`, new assets `assets/play/20270203/`.
+Commit `2a9ced82`. Parent `083a081d`. Label `arcade-20270203` (`case-study.js`, `arcade-20270122.js/.css`). Code now `play/20270203/`, new assets `assets/play/20270203/`.
 
 - **Owner, after playing on a computer keyboard.** The races' steering is basically unplayable (learn from Assetto Corsa's feel); TIG MASTER: no hint about the current, one basically steady best current, more pieces, found from the thickness and the puddle; the scanner game is too easy; many games load slowly; FRET NOT needs more real music; Smelly and the CFD project are cancelled. New games for AURA, FTC and the Mk.7 seat come in a later release. How each thing is done is ours.
 - **Steering.** One hand for CONE RUSH and FULL THROTTLE, `race-hand.js`: a tap counts at once, equal taps are equal, a held key goes to what the front tyres can use; the camera follows closely. The pause list has "Steering": Soft, Normal, Quick. No driving help in FULL THROTTLE. Why the old one failed and what was measured: `tools/studio-play-20270119/race-hand.md`.

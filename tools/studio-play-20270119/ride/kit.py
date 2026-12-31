@@ -6,7 +6,7 @@ from mathutils import Vector as V, Matrix, Euler
 from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../..'))
 WORK = os.environ.get('RIDE_WORK', '../tmp/ride/work')
-text = open(os.path.join(ROOT, 'play/20270203/ride-stuff.js'), encoding='utf8').read()
+text = open(os.path.join(ROOT, 'play/20270204/ride-stuff.js'), encoding='utf8').read()
 STUFF = json.loads(re.search(r'/\*json\*/(.*?)/\*end\*/', text, re.S).group(1)); NAMES = list(STUFF)
 
 def fresh():

@@ -2,9 +2,9 @@
 
 | file | |
 | --- | --- |
-| `play/20270203/line-core.js` | the race: `STEP`, `create`, `step`, `result`, `bot`, `pose`, points, rivals, coach |
-| `play/20270203/line-car.js` | the car, its fourteen sensors, the PID loop, the tyres, the walls |
-| `play/20270203/line-course.js` | three courses as data, and the sums that turn them into a road |
+| `play/20270204/line-core.js` | the race: `STEP`, `create`, `step`, `result`, `bot`, `pose`, points, rivals, coach |
+| `play/20270204/line-car.js` | the car, its fourteen sensors, the PID loop, the tyres, the walls |
+| `play/20270204/line-course.js` | three courses as data, and the sums that turn them into a road |
 | `tools/play-tests/line-core.test.mjs` | the tests, about 25 s |
 | `tools/play-tests/line-search.mjs` | the simulated visitors, and the searches behind the numbers below |
 
@@ -141,7 +141,7 @@ bends behind it without a knock is one in a row, worth 60, the next 120, up to 4
 
 | file | |
 | --- | --- |
-| `play/20270203/lineFollower.js` | the door: `create` is `playLine` |
+| `play/20270204/lineFollower.js` | the door: `create` is `playLine` |
 | `line-stage.js` | what the frame asks for: faders, words, result, events, and one course at a time (`lay` takes the old one down) |
 | `line-view.js` | the camera: whole table, grid, chase, under gate and bridge, round the car at the end |
 | `line-track.js` | road, walls, bridge, gate with its lamps, signs, light at the wall's foot, arrows on the road |
@@ -150,7 +150,7 @@ bends behind it without a knock is one in a row, worth 60, the next 120, up to 4
 | `line-marks.js` | tyre marks, scuffs on the walls, sparks, dust, the shade under each car |
 | `line-sound.js` | motors left and right, joints, knocks, rasp, air, hum; all from the frame's synthesiser |
 | `assets/play/20270119/line/cars.*.bin.gz` | the car in three sizes (near, beside, far), 614 KB; made by `line-car-bake.mjs` |
-| `assets/play/20270203/round/line*.webp` | the approved hall seen from this table, all round, and what glossy things mirror; the shared set of `light-hall.js`, place `line` (`light.md`) |
+| `assets/play/20270204/round/line*.webp` | the approved hall seen from this table, all round, and what glossy things mirror; the shared set of `light-hall.js`, place `line` (`light.md`) |
 | `assets/play/20270119/line/tile-*.webp` | the three courses for the tiles of the start screen, 25 KB each; made by `line-tiles.cjs` in the game itself |
 
 **Place.** The hall's machine, seen from close by: a waist-high table with a blue top, the road on it between red and white walls, P red, I yellow, D cyan, and a red button on its front edge. The faders on the machine move

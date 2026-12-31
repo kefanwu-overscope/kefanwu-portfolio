@@ -4,8 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { problems } from '../studio-play-20270119/load-lists.mjs';
-import { LISTS } from '../../play/20270203/load-list.js';
-import { noise } from '../../play/20270203/race-scenery-course.js';
+import { LISTS } from '../../play/20270204/load-list.js';
+import { noise } from '../../play/20270204/race-scenery-course.js';
 
 const text = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
@@ -20,7 +20,7 @@ async function page({ connection = {}, lowTier = false, refuse = null, ready = t
   const asked = [], links = [], begun = [], waiting = []; globalThis.document = { baseURI: 'https://site.test/experience.html', createElement: () => ({ setAttribute(name, value) { this[name] = value; }, remove() {} }), head: { append(link) { links.push(link); queueMicrotask(() => link.onload()); } } };
   Object.defineProperty(globalThis, 'navigator', { value: { connection }, configurable: true, writable: true });
   globalThis.fetch = async (url, { signal } = {}) => { const at = String(url); asked.push(at); if (!ready) await new Promise((yes, no) => { waiting.push(yes); signal?.addEventListener('abort', () => no(signal.reason)); }); if (refuse && at.includes(refuse)) return new Response('', { status: 503 }); return new Response(new TextEncoder().encode(`file ${at.split('/').pop()}`), { headers: { 'Content-Type': 'image/webp' } }); };
-  const { createAhead } = await import(`../../play/20270203/ahead.js?${Math.random()}`), plays = Object.keys(LISTS).map((key) => ({ key })), ahead = createAhead({ host: () => ({ lowTier }), plays, frame: async () => ({ early: (play) => begun.push(play?.key ?? null) }) });
+  const { createAhead } = await import(`../../play/20270204/ahead.js?${Math.random()}`), plays = Object.keys(LISTS).map((key) => ({ key })), ahead = createAhead({ host: () => ({ lowTier }), plays, frame: async () => ({ early: (play) => begun.push(play?.key ?? null) }) });
   return { ahead, asked, links, begun, waiting, base: new URL('../../', import.meta.url).href };
 }
 const soon = (ms = 40) => new Promise((yes) => setTimeout(yes, ms)), HEAVY = 'brakeSim';
@@ -52,4 +52,4 @@ test('the quicker noise of the land is the old one, to the last digit', () => {
   const plain = (x, y, seed) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * u * (u * (u * 6 - 15) + 10), b = v * v * v * (v * (v * 6 - 15) + 10), g = (di, dj) => { const q = chance(i + di, j + dj, seed) * 6.283185307; return Math.cos(q) * (u - di) + Math.sin(q) * (v - dj); }; return 1.42 * mix(mix(g(0, 0), g(1, 0), a), mix(g(0, 1), g(1, 1), a), b); };
   for (let k = 0; k < 60000; k++) { const x = Math.sin(k * 1.7) * 800, y = Math.cos(k * 0.9) * 800, seed = k % 53; assert.equal(noise(x, y, seed), plain(x, y, seed)); }
 });
-test('shaders are built for the way the stage is drawn: with shadows', () => { const code = text('play/20270203/stage.js'), body = code.slice(code.indexOf('export function compileUntil'), code.indexOf('const RAD')); assert.match(body, /shadowMap\.enabled = true; shadowMap\.type = THREE\.PCFShadowMap;[\s\S]*compileAsync[\s\S]*finally[\s\S]*shadowMap\.enabled = enabled/); });
+test('shaders are built for the way the stage is drawn: with shadows', () => { const code = text('play/20270204/stage.js'), body = code.slice(code.indexOf('export function compileUntil'), code.indexOf('const RAD')); assert.match(body, /shadowMap\.enabled = true; shadowMap\.type = THREE\.PCFShadowMap;[\s\S]*compileAsync[\s\S]*finally[\s\S]*shadowMap\.enabled = enabled/); });

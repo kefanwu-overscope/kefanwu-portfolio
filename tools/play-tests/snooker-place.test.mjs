@@ -4,9 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import * as shape from '../../play/20270203/snooker-table-data.js';
+import * as shape from '../../play/20270204/snooker-table-data.js';
 const HERE = new URL('../../', import.meta.url), at = (name) => new URL(name, HERE);
-const { LAMP, hidden, lampOver, shareOf, lampCorners } = await import(at('play/20270203/snooker-light.js')), { BUILD, COLORS, noseLine } = await import(at('play/20270203/snooker-table.js')), { TINTS, tintOf } = await import(at('play/20270203/snooker-balls.js')), arena = await import(at('play/20270203/snooker-arena.js'));
+const { LAMP, hidden, lampOver, shareOf, lampCorners } = await import(at('play/20270204/snooker-light.js')), { BUILD, COLORS, noseLine } = await import(at('play/20270204/snooker-table.js')), { TINTS, tintOf } = await import(at('play/20270204/snooker-balls.js')), arena = await import(at('play/20270204/snooker-arena.js'));
 const R = shape.BALL.radius, near = (a, b, most, text) => assert.ok(Math.abs(a - b) <= most, `${text ?? ''} ${a} is not ${b} within ${most}`);
 
 // the lamp cut into small pieces: what one point of a surface sees of it, all of it and what no ball hides
@@ -63,7 +63,7 @@ test('the four views stay inside the house, above the floor and off the seats', 
 });
 
 // what must never stand in these files
-const FILES = ['play/20270203/snooker-light.js', 'play/20270203/snooker-table.js', 'play/20270203/snooker-balls.js', 'play/20270203/snooker-arena.js', 'play/20270203/snooker-hall-sound.js', 'tools/studio-play-20270119/snooker-bench.js', 'tools/studio-play-20270119/snooker-bench.html', 'tools/studio-play-20270119/snooker-people.py', 'tools/studio-play-20270119/snooker-people-pack.py'];
+const FILES = ['play/20270204/snooker-light.js', 'play/20270204/snooker-table.js', 'play/20270204/snooker-balls.js', 'play/20270204/snooker-arena.js', 'play/20270204/snooker-hall-sound.js', 'tools/studio-play-20270119/snooker-bench.js', 'tools/studio-play-20270119/snooker-bench.html', 'tools/studio-play-20270119/snooker-people.py', 'tools/studio-play-20270119/snooker-people-pack.py'];
 test('no name of a player, a hall, a sponsor or a broadcaster; no address from outside', () => {
   const never = new Set(['0611e5b49dde', '22b689ab7c6a', '269e27c9292e', '2bc5ec0ae141', '340d6bb972c2', '3a37cfb7b8a3', '4cbde75222a1', '545f5aaa374f', '5c97b89159ff', '647308d90300', '77e6f78af45f', '7b7ee40c1d80', 'a60a52382d70', 'ab8f43da5c51', 'c17b3eb1958e', 'c39b1c7a7d02', 'c58dd0a37600', 'c67b5d1b573c', 'e5c7c23397fb', 'fba6fcd681dc']), sum = (w) => createHash('sha256').update(w).digest('hex').slice(0, 12); // checksums, so that the names do not stand here either
   for (const name of FILES) { const text = fs.readFileSync(at(name), 'utf8').toLowerCase(), words = text.match(/[a-z]+/g); words.forEach((w, i) => { for (const said of [w, `${w} ${words[i + 1]}`]) assert.ok(!never.has(sum(said)), `"${said}" stands in ${name}`); }); assert.ok(!/https?:\/\/(?!127\.0\.0\.1|x')/.test(text), `an address in ${name}`); }

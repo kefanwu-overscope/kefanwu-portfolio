@@ -1,4 +1,4 @@
-// The hall's files as a visitor gets them: the real player (play/20270203/music.js) in Chrome, worked out and not heard, at 48000 and at 44100.   node browser.cjs [folder of the files]
+// The hall's files as a visitor gets them: the real player (play/20270204/music.js) in Chrome, worked out and not heard, at 48000 and at 44100.   node browser.cjs [folder of the files]
 //   where    the first beat of each decoded file lies where hall.json says (against the piece as it was before it was packed; 48000)
 //   seam     two and a quarter rounds: every sample is the one of the file, and the seam is no further from the original than the rest
 //            (`clicks`: single samples of double height where the player joins two of its pieces. A fault of the player as it is on 2026-12-29, not of the files: the gain of a new piece stands at 1 until its
@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '../../../..'), FILES = process.argv[2] ? p
 const PAGE = async () => {
   window.whole = async (file, rate) => new OfflineAudioContext(1, 1, rate).decodeAudioData(await (await fetch(`/files/${file}`)).arrayBuffer());
   window.offline = async ({ set, rate, seconds, todo }) => {
-    const { createMusic } = await import('/play/20270203/music.js'), context = new OfflineAudioContext(2, Math.round(seconds * rate), rate), audio = { on: true, running: true, context, ready: (f) => f(audio), join() {}, listen() {} }, music = createMusic({ audio, folder: new URL('/files/', location.href), awake: () => true, may: () => true, saves: () => false, clockwork: false }); music.use({ set });
+    const { createMusic } = await import('/play/20270204/music.js'), context = new OfflineAudioContext(2, Math.round(seconds * rate), rate), audio = { on: true, running: true, context, ready: (f) => f(audio), join() {}, listen() {} }, music = createMusic({ audio, folder: new URL('/files/', location.href), awake: () => true, may: () => true, saves: () => false, clockwork: false }); music.use({ set });
     const calm = async () => { for (let i = 0; i < 6; i++) { await music.idle(); await new Promise((r) => setTimeout(r)); } }, act = async (t) => { for (const [name, ...given] of todo[t] || []) music[name](...given); music.pump(); await calm(); }; await act(0); await calm(); music.nodes.level.connect(context.destination);
     for (let t = 0.5; t < seconds; t += 0.5) { const at = t; context.suspend(at).then(async () => { await act(at); void context.resume(); }); } const sound = await context.startRendering(); return { sound, clock: music.clock, most: music.memory.most };
   };

@@ -4,19 +4,19 @@ The owner asked: press whichever fret and hear that note, just like the real thi
 
 | file | what |
 |---|---|
-| `play/20270203/guitar-map.js` | strings, frets, pickups, switch and knobs of both guitars in the model's own coordinates; point on the neck to string and fret; the drawn shape of a string; how much neck fits a screen |
-| `play/20270203/guitar-dsp.js` | the sound, sample by sample. One file without imports (`guitar-pedals.js` takes three small functions from it): it is the audio thread's worklet, the fallback's code and what the tests run |
-| `play/20270203/guitar-pedals.js` | eight effect pedals and six boards behind the voice, and the rack the page talks to: see "The pedals" |
-| `play/20270203/pedal-board.js` | the pedals before the player: the row of ready sounds, the open pedalboard, the number keys: see "The pedals in the picture" |
-| `play/20270203/pedal-boxes.js` | the eight pedals as objects: steel, knobs, foot switch, lamp, leads |
-| `play/20270203/guitar-voice.js` | starts and stops the sound in the browser, passes events on |
-| `play/20270203/guitar-core.js` | the rules: fingers, keys, chords, strum, bend, the exercise. Also the bot |
-| `play/20270203/telecaster.js`, `education.js` | the two plays: three lines each, which guitar and which body |
-| `play/20270203/solo-*.js` | the third game of FRET NOT, Solo: see `solo.md` and `solo-music.md` |
-| `play/20270203/guitar-play.js` | the play itself: camera, fingers, knobs, keys, strip, row of notes, what the display says |
-| `play/20270203/guitar-view.js` | where the camera stands. Numbers only, tested |
-| `play/20270203/guitar-stage.js` | lamps, the wall behind the guitar, the published model made ready, knobs and lever that turn, the marks of light |
-| `play/20270203/guitar-strings.js` | six strings drawn anew: pressed, bent, swinging |
+| `play/20270204/guitar-map.js` | strings, frets, pickups, switch and knobs of both guitars in the model's own coordinates; point on the neck to string and fret; the drawn shape of a string; how much neck fits a screen |
+| `play/20270204/guitar-dsp.js` | the sound, sample by sample. One file without imports (`guitar-pedals.js` takes three small functions from it): it is the audio thread's worklet, the fallback's code and what the tests run |
+| `play/20270204/guitar-pedals.js` | eight effect pedals and six boards behind the voice, and the rack the page talks to: see "The pedals" |
+| `play/20270204/pedal-board.js` | the pedals before the player: the row of ready sounds, the open pedalboard, the number keys: see "The pedals in the picture" |
+| `play/20270204/pedal-boxes.js` | the eight pedals as objects: steel, knobs, foot switch, lamp, leads |
+| `play/20270204/guitar-voice.js` | starts and stops the sound in the browser, passes events on |
+| `play/20270204/guitar-core.js` | the rules: fingers, keys, chords, strum, bend, the exercise. Also the bot |
+| `play/20270204/telecaster.js`, `education.js` | the two plays: three lines each, which guitar and which body |
+| `play/20270204/solo-*.js` | the third game of FRET NOT, Solo: see `solo.md` and `solo-music.md` |
+| `play/20270204/guitar-play.js` | the play itself: camera, fingers, knobs, keys, strip, row of notes, what the display says |
+| `play/20270204/guitar-view.js` | where the camera stands. Numbers only, tested |
+| `play/20270204/guitar-stage.js` | lamps, the wall behind the guitar, the published model made ready, knobs and lever that turn, the marks of light |
+| `play/20270204/guitar-strings.js` | six strings drawn anew: pressed, bent, swinging |
 | `tools/studio-play-20270119/guitar-measure.mjs` | measures the published models (found through `models/room-current/index.json`) |
 | `tools/studio-play-20270119/guitar-analyse.mjs` | measures the sound; `--wav <folder>` writes listening files |
 | `tools/studio-play-20270119/pedals-measure.mjs`, `pedals-pictures.cjs`, `pedals-film.cjs` | measure the pedals, draw what was measured, make the listening film |
@@ -110,7 +110,7 @@ Described at the top of `guitar-dsp.js`. In short: two travelling-wave loops per
 
 ## The pedals
 
-The owner asked that the player can choose effects: overdrive, distortion and several more sounds. `play/20270203/guitar-pedals.js` (one file, about 15 KB on the wire) holds eight pedals and six boards, for both guitars and all their modes. This is the sound and the calls; the pedals to see and to step on belong to the scene.
+The owner asked that the player can choose effects: overdrive, distortion and several more sounds. `play/20270204/guitar-pedals.js` (one file, about 15 KB on the wire) holds eight pedals and six boards, for both guitars and all their modes. This is the sound and the calls; the pedals to see and to step on belong to the scene.
 
 **Where they stand.** The voice has a second way out, the lead: what leaves the pickups and knobs, before amplifier, loudspeaker and room. Auto-wah, fuzz, overdrive and distortion take the lead and go through their own copy of the amplifier and the small room, as on a real board. Chorus, tremolo, echo and reverb work on the finished sound. With everything off the board copies its input: the same samples as without it.
 

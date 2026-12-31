@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as W from '../../play/20270203/weld-core.js';
+import * as W from '../../play/20270204/weld-core.js';
 import { onKeys } from './weld-keys.mjs';
 
 const { STEP, PIECES, SEAM, STATIONS, STATION, FAULT } = W, piece = (key) => W.pieceOf(key), between = (v, lo, hi, what = '') => assert(v >= lo && v <= hi, `${what} ${v} is not in ${lo} to ${hi}`);
@@ -84,5 +84,5 @@ test('Junk does no harm and every piece ends', () => {
 });
 test('Heat colours run in their order out from the bead, and wider with more heat', () => { const band = (o) => { const row = Math.round(36 + W.MARGIN) * W.NY; let far = 0; for (let j = 0; j < W.NS; j++) if (o.s.plate.peak[row + W.NS - 1 - j] > 380) far = -W.PLATE_Y[W.NS - 1 - j]; return far; }, I = best('butt').mid; assert(band(weld('butt', 1.2 * I)) > band(weld('butt', 0.8 * I))); for (let i = 1; i < W.TINT.length; i++) assert(W.TINT[i][0] > W.TINT[i - 1][0]); });
 test('Every moment is told once and only moments that have a name', () => { const seen = {}; for (const [key, amps] of [['butt', 60], ['thin', 90], ['thick', 300]]) weld(key, amps, { each: (s) => { for (const e of s.events) { assert(W.EVENTS[e.type], e.type); assert(Number.isFinite(e.x)); seen[e.type] = (seen[e.type] ?? 0) + 1; } } }); assert.equal(seen.done, 3); assert(seen.strike >= 3 && seen.lump && seen.hole); });
-test('The rules stand alone: no three.js, no page, no clock, no chance', () => { const text = readFileSync(new URL('../../play/20270203/weld-core.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''); assert(!/\bimport\b|document|window|Date|performance|Math\.random/.test(text)); });
+test('The rules stand alone: no three.js, no page, no clock, no chance', () => { const text = readFileSync(new URL('../../play/20270204/weld-core.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''); assert(!/\bimport\b|document|window|Date|performance|Math\.random/.test(text)); });
 test('A step is cheap', (t) => { const s = W.create({ seed: 1, options: { piece: 'thick', scrap: false } }), play = W.bot(1); for (let i = 0; i < 600; i++) W.step(s, play(s)); const from = process.cpuUsage().user; for (let i = 0; i < 600; i++) W.step(s, play(s)); const ms = (process.cpuUsage().user - from) / 1000 / 600; t.diagnostic(`${ms.toFixed(3)} ms`); assert(ms < 1.2); });

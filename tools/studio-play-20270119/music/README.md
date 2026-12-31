@@ -23,7 +23,7 @@ No samples, no libraries, no downloads, no music service. Nobody who built this 
 | `desks.mjs` | strings, wood and reed for the pieces that answer to the hand: `plucked` (one or several, before a wooden box of some forty modes), `bowed` (every player his own error, vibrato and scratch; `>` goes on in the bow, `/` slides, `m` leaves the string), `reed`; drums `kickDry`, `tick`, `tock`, `frame`, `tek`, `thump`, `slats` |
 | `weave.mjs` | one voice after another: the same line so many beats later, in another place, every tone fitted to the chord that sounds by then (the canon of HOLD THE LINE) |
 | `listen.mjs` | a round to listen to without the game: the shipped files, the drive layer opened by the game's own rules and its simulated visitor, both endings; `--tell`: how often it opens for poor and good players |
-| `strings.mjs` | electric guitars and the bass, out of the guitar's own string model (`play/20270203/guitar-dsp.js`; the bass an octave down), through our own amplifier and loudspeaker curves |
+| `strings.mjs` | electric guitars and the bass, out of the guitar's own string model (`play/20270204/guitar-dsp.js`; the bass an octave down), through our own amplifier and loudspeaker curves |
 | `craft.mjs` | players for the quiet ones: `fingers` (a small steel-string guitar), `bottle` (a slide on a low string), `upright` (double bass), `bars` (wooden bars, `~` rolls), `reed`, `jug`, `bellows`, `bowls` (glass, struck or rubbed), `air`; strokes `boot`, `hands`, `triangle`, `knock`, `sweep` |
 | `synth.mjs` | electric piano, organ, vibraphone, saws (pads, stabs, leads), plucks, glass, strings, sub, grinding bass |
 | `kits.mjs`, `mix.mjs` | where each drum stands; strips, ducking under the kick, rooms, buses, master |
@@ -186,7 +186,7 @@ The tune is the chorus of a song of 1926, in the public domain in the United Sta
 - The drive layer may open at any bar. Opens over a quarter of a second to a beat, closes over two beats or more.
 - `<key>-won`, `<key>-lost`: start on the next beat or half beat while the loops fall within a tenth of a second.
 - `<key>.json`: beat, bars, sections with their seconds, loop, layers, endings, bytes, the rule in words. A player that can may jump at a bar line to `build` or `lift` when the last lap begins; the films do that at a cut of the picture.
-- Decoded, a layer is about 25 MB. Do not hold more than one game's; the player in `play/20270203/music.js` reads in pieces instead and never holds a whole one.
+- Decoded, a layer is about 25 MB. Do not hold more than one game's; the player in `play/20270204/music.js` reads in pieces instead and never holds a whole one.
 
 ## In the films
 

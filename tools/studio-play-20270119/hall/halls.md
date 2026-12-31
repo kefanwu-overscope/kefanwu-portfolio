@@ -8,11 +8,35 @@
 
 New against version 5: fourteen games. FULL THROTTLE (the real car), STRAIGHT UP (Javelin) and KEEP YOUR COOL (motorbike) are new. CONE RUSH and HOT LAP are open cockpits. The welding game is called TIG MASTER. No violet in the hall. The room is 1.6 m longer.
 
+## 2026-12-31: seventeen games, three machines in place of three glass cases
+
+The cases of AURA, the FTC robot and the Mk.7 seat are gone; their projects have machines (`hall_seven.py`). Nothing else moved, version 6 stays. Drawn hall: `hall-v10.blend` = v9 without the three cases plus the three machines.
+
+| machine | id | game | at | turn | w x d x h | stands on its deck |
+|---|---|---|---|---|---|---|
+| HEAVY DUTY | `heavy-duty` | aura | 6.85, 3.15 | -48 | 2.2 x 1.62 x 2.94 | AURA's robot at its true size, a crate and a motor on it, crates and pipes waiting |
+| HOT SEAT | `hot-seat` | seat | 7.75, 12.55 | -90 | 2.2 x 1.6 x 2.94 | the Mk.7 seat and a small press brake with a sheet in it |
+| LAST CONE STANDING | `last-cone-standing` | ftc | -4.45, 21.3 | 0 | 2.3 x 1.66 x 3.02 | the FTC robot on a piece of the field, poles of four heights, cones |
+
+- One body for the three: deck, back with the screen (1.50 x .84), sides, roof, sign, a small desk before it. Signs: pointed to both sides, a sheet with one corner cut, a cone cut flat.
+- A case's own stand (1.5 m) was too small: a cabinet of the hall's height there rises behind the signs of the two cockpits in the first picture, and the model has no room beside the screen. HEAVY DUTY took AURA's corner by the entrance and grew into the wall side of it; the loop keeps its narrowest half width (1.01 m).
+- LAST CONE STANDING stands so far left that HOT LAP hides nearly all of it from the door, and the cue rack went 1.6 m to the left for it (now -7.2). What shows beside and over HOT LAP's sign is 0.07 to 0.23 % of the picture and comes a moment after the first one: its zone's files (57 KB) are not in that (`BEHIND` in `web/make.mjs`). Only a phone held upright, which shows the most of it, gets them (50 KB) with the first picture (`slit` in `hall-scene.js`).
+- The backs of CONE RUSH and HOT LAP stand free now and carry the print of their sides.
+- AURA's robot is whole for the first time (the case had one module): `robot_seven.mjs` unpacks the game's own file, which is cut from the project's published model.
+- Prints: `art2.py <folder> aura,seat,ftc`. Pictures of the games on the screens: `web/screens.cjs` (`-11`).
+- Made again with the three, all under `assets/play/20270204/`: light and shapes of the zones room, entrance, racing, workshop and pool (`web/README.md`), the eleven surroundings of the games (`light.md`), the pool lounge (`pool-hall.md`), the dark hall of POINT CLOUD NINE (`scan-again.cjs <hall-v10.blend>`), the blurred hall behind FRET NOT (`guitar/hall.webp`), and the homepage's, the social and the loading picture (`home/`), each the way the section below says.
+- Free now: where the Mk.7 seat (-3.66, 8.42) and the FTC robot (-2.06, 8.53) stood, 1.5 m wide each, low things only.
+
+```sh
+node robot_seven.mjs <folder>/aurabot.json
+HALL_ART=<folder of the prints and screens> HALL_ASSETS=<assets.blend> HALL_ROBOT=<folder>/aurabot.json "<blender>" -b --factory-startup -P hall_seven.py -- hall-v9.blend hall-v10.blend
+```
+
 ## 2026-12-30: CFD and SMELLY have left
 
 The two projects were taken off the site. Their stands, signs, lamps and places are gone; nothing else moved, version 6 stays. Drawn hall: `hall-v9.blend` = v8 through `leave.py`. Where this page still names the two, it tells how the hall was built.
 
-Two walls are free, bare and lit. A stand of a machine's size fits at:
+Two walls were free, bare and lit (HOT SEAT and LAST CONE STANDING stand there since 2026-12-31). A stand of a machine's size fits at:
 
 - right wall, x 8.5, from y 10.1 (BEAT THE CURE ends) to y 15.0 (GROWTH SPURT begins): 4.9 m wide
 - back wall, y 22, from x -5.0 (cue rack ends) to x -1.5 (POINT CLOUD NINE begins): 3.5 m wide
@@ -53,9 +77,9 @@ Made again without the two: light and shapes of the zones room, workshop, pool a
 | STRETCH GOAL | `stretch-goal` | materialTest | 7.15, 21.4 | 0 | 1.9 x 1.4 x 3.95 | 22.1 |
 | POINT CLOUD NINE | `point-cloud-nine` | scanner | 0, 21.2 | 0 | 3.0 x 1.65 x 3.6 | 20.7 |
 | jA/Cket | `jacket` | jacket | 1.72, 6.85 | 0 | 1.16 x 1.16 x 1.72 | 5.6 |
-| MK.7 SEAT | `mk7-seat` | seat | -3.66, 8.42 | 184 | 1.5 x 0.92 x 2.2 | 11.8 |
-| FTC | `ftc` | ftc | -2.06, 8.53 | 184 | 1.5 x 0.92 x 2.2 | 13.5 |
-| AURA | `aura` | aura | 6.35, 2.75 | -48 | 1.5 x 0.92 x 2.5 | 6.0 |
+| HEAVY DUTY | `heavy-duty` | aura | 6.85, 3.15 | -48 | 2.2 x 1.62 x 2.94 | 6.5 |
+| HOT SEAT | `hot-seat` | seat | 7.75, 12.55 | -90 | 2.2 x 1.6 x 2.94 | 14.4 |
+| LAST CONE STANDING | `last-cone-standing` | ftc | -4.45, 21.3 | 0 | 2.3 x 1.66 x 3.02 | 20.4 |
 | RESUME | `resume` | resume | -6.45, 2.36 | 52 | 2.6 x 0.84 x 2.6 | 6.1 |
 
 The jA/Cket stand is round: collide with `radius`, not with its square. FULL THROTTLE has two bodies, the platform and the screen wall (`full-throttle-screen`).
@@ -113,7 +137,7 @@ Collections of `hall-v6.blend`:
 | `room` | `room-floor`, `room-walls`, `room-ceiling` (beams, lines of light, 20 lamps) | 1,978 / 9,456 / 16,176 |
 | `sign` | `sign-wide` (one line). The phone's two lines are `sign-phone`, built only by the phone view, not in the saved scene | 37,596 |
 | `zone-entrance` | `aura`, `resume` | 8,712 / 13,208 |
-| `zone-racing` | `cone-rush`, `hot-lap`, `mk7-seat`, `ftc` (the two cases stand back to back with the cockpits) | 56,950 / 38,042 / 13,196 / 7,284 |
+| `zone-racing` | `cone-rush`, `hot-lap` (until v9 also two cases, back to back with the cockpits) | 56,950 / 38,042 / 13,196 / 7,284 |
 | `zone-showpiece` | `full-throttle` (car, platform **and** screen wall), `javelin-air` | 41,596 / 1,040 |
 | `zone-center` | `keep-your-cool`, `jacket` | 60,050 / 18,744 |
 | `zone-music` | `fret-not`, `string-theory`, `straight-up`, `stage` (the low step under the two guitars) | 23,996 / 32,008 / 39,170 / 692 |

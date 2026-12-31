@@ -1,7 +1,7 @@
-// Players for POINT CLOUD NINE (play/20270203/scan-core.js): people who know a thing by the points on it, with a slow or a quick hand, a good or a bad
+// Players for POINT CLOUD NINE (play/20270204/scan-core.js): people who know a thing by the points on it, with a slow or a quick hand, a good or a bad
 // memory, and habits that do not look at all. The tests use them; by itself this file prints the table:   node tools/play-tests/scan-people.mjs [rounds]
 // A player is given what the picture shows: how much of each thing has points on it. Where an unseen thing stands is never asked.
-import * as core from '../../play/20270203/scan-core.js';
+import * as core from '../../play/20270204/scan-core.js';
 
 export const PEOPLE = {
   newcomer: { quick: 42, share: 0.85, think: 1.9, shake: 1.4, remembers: 0.25, muddle: 0.4, lost: 0.55, pause: 1.1, react: 1.7, near: 5 },

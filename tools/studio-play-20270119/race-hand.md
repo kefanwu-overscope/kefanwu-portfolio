@@ -4,7 +4,7 @@ One module between an arrow key, a mouse, a thumb or a stick and the front wheel
 
 | file | what |
 |---|---|
-| `play/20270203/race-hand.js` | rules only: `FEEL` (three settings), `keyed` (one step of a hand that has a key), `reached` (mouse, thumb, stick), `createKeys` (how long a key was really down), `REACH`, `landed` |
+| `play/20270204/race-hand.js` | rules only: `FEEL` (three settings), `keyed` (one step of a hand that has a key), `reached` (mouse, thumb, stick), `createKeys` (how long a key was really down), `REACH`, `landed` |
 | `drive-car.js` `angleFor`, `handsAndFeet`; `steering-core.js` `angleFor`, `steerBy` | each game's own way from the hand to an angle of its wheels |
 | `drive-hands.js`, `steering.js` | keys, mouse, touch and gamepad of each game |
 | `race-hud.js` | the line `Steering` in the pause list of these two games: Soft, Normal, Quick; kept in `localStorage` as `kw-arcade-steering`, one choice for both |

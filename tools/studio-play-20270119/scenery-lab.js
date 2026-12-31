@@ -2,25 +2,25 @@
 // scenery-lab.html?course=drive|test|brake|cones&live=1&view=chase|start|side|low|high&s=120&simple=1&car=0
 // Without live=1 it stands still and waits for window.__lab.shot({ view, s, ... }); the same call gives the same picture.
 import * as THREE from 'three';
-import { createTextures } from '../../play/20270203/race-material.js';
-import { createRaceCar, loadCarShade } from '../../play/20270203/race-car-real.js';
-import { createRaceCamera } from '../../play/20270203/race-camera.js';
-import { loadBrakeParts } from '../../play/20270203/race-insets.js';
-import * as scenery from '../../play/20270203/race-scenery.js';
+import { createTextures } from '../../play/20270204/race-material.js';
+import { createRaceCar, loadCarShade } from '../../play/20270204/race-car-real.js';
+import { createRaceCamera } from '../../play/20270204/race-camera.js';
+import { loadBrakeParts } from '../../play/20270204/race-insets.js';
+import * as scenery from '../../play/20270204/race-scenery.js';
 
 const Q = new URLSearchParams(location.search), canvas = document.getElementById('stage'), say = document.getElementById('say'), simple = Q.get('simple') === '1', kind = Q.get('course') || 'drive', on = (k) => Q.get(k) !== '0';
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: Q.get('live') !== '1' }); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = +(Q.get('exposure') || 1.05); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = false;
 
 async function choose() {
-  if (kind === 'drive') try { const track = await import('../../play/20270203/drive-track.js'); return { course: scenery.fromTrack(track) }; } catch (e) { console.info('no drive-track.js, test course instead', e.message); }
-  if (kind === 'brake') { const { line, HALF, furniture } = await import('../../play/20270203/brake-course.js'), { field } = await import('../../play/20270203/brake-core.js'), { roadMap, roadPaint, createBoards } = await import('../../play/20270203/brake-road.js'), f = field(), map = roadMap(f.zones); return { course: scenery.fromLine(line(), { half: HALF, kind: 'brake', cones: f.cones }), extra: roadPaint(map), after: (w) => { const b = createBoards(f, { anisotropy: 8 }); w.group.add(b.root); w.own = b.root; } }; }
-  if (kind === 'cones') { const { groundCourse } = await import('../../play/20270203/steering-look.js'); return { course: groundCourse() }; }
+  if (kind === 'drive') try { const track = await import('../../play/20270204/drive-track.js'); return { course: scenery.fromTrack(track) }; } catch (e) { console.info('no drive-track.js, test course instead', e.message); }
+  if (kind === 'brake') { const { line, HALF, furniture } = await import('../../play/20270204/brake-course.js'), { field } = await import('../../play/20270204/brake-core.js'), { roadMap, roadPaint, createBoards } = await import('../../play/20270204/brake-road.js'), f = field(), map = roadMap(f.zones); return { course: scenery.fromLine(line(), { half: HALF, kind: 'brake', cones: f.cones }), extra: roadPaint(map), after: (w) => { const b = createBoards(f, { anisotropy: 8 }); w.group.add(b.root); w.own = b.root; } }; }
+  if (kind === 'cones') { const { groundCourse } = await import('../../play/20270204/steering-look.js'); return { course: groundCourse() }; }
   return { course: scenery.testCourse() };
 }
 const began = performance.now(), [chosen, pictures, shade, brake] = await Promise.all([choose(), scenery.loadScenery({ simple }), loadCarShade(), loadBrakeParts()]), fetched = performance.now() - began, textures = createTextures(), { course } = chosen;
 const world = scenery.createScenery({ renderer, textures, pictures, course, simple, extra: chosen.extra || null, look: Q.get('look') || 'golden' }), camera = new THREE.PerspectiveCamera(43, 1, 0.08, 9000), eye = createRaceCamera(camera, { calm: Q.get('calm') === '1' }); chosen.after?.(world);
 let night = null; if (Q.get('night') === '1') { // beside race-world.js, as HOT LAP and CONE RUSH would use the two
-  const { createRaceWorld } = await import('../../play/20270203/race-world.js'), { brakeCourse, centreLine } = await import('../../play/20270203/race-look-course.js'), own = Q.get('course') === 'cones' ? { kind: 'slalom', line: centreLine([[0, -20], [0, 60], [0, 140], [0, length0() + 20]]), cones: course.cones, gates: [], half: 5 } : brakeCourse(); night = createRaceWorld({ renderer, textures, simple, scene: new THREE.Scene(), course: { ...own, rubber: false } }); world.group.add(scenery.borrow(night)); }
+  const { createRaceWorld } = await import('../../play/20270204/race-world.js'), { brakeCourse, centreLine } = await import('../../play/20270204/race-look-course.js'), own = Q.get('course') === 'cones' ? { kind: 'slalom', line: centreLine([[0, -20], [0, 60], [0, 140], [0, length0() + 20]]), cones: course.cones, gates: [], half: 5 } : brakeCourse(); night = createRaceWorld({ renderer, textures, simple, scene: new THREE.Scene(), course: { ...own, rubber: false } }); world.group.add(scenery.borrow(night)); }
 function length0() { return course.length; }
 const car = createRaceCar({ textures, simple, shade, sky: { texture: world.environment.texture, strength: 1 } }); if (on('car')) world.scene.add(car.root); car.fitBrakes(brake);
 

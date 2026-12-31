@@ -8,17 +8,17 @@ course and the free play that changes: **speed, course and rules stay as they ar
 
 | file | what |
 |---|---|
-| `play/20270203/steering-course.js` | the course as data (`ROAD`, `GATES`, `LAPS`, `DRAWN`) and the geometry made from it: `course()` |
-| `play/20270203/steering-core.js` | the rules, full core contract; the car; the driver of the pedals; when the free play changes; the simulated players |
-| `play/20270203/race-hand.js` | the hand on the wheel, shared with FULL THROTTLE: keys, mouse, thumb, three settings (race-hand.md) |
-| `play/20270203/steering-look.js` | what the picture is told (`viewOf`, `carOf`, `toPicture`); the narrow road for the landscape (`groundCourse`), what stands beside it (`beside`), the cones (`raceCourse`, `rows`) |
-| `play/20270203/steering-gates.js` | which gate is next: paint on the tarmac and flags at its ends |
-| `play/20270203/steering-side.js` | close beside the road: light frames across it, people behind the barrier, posts at an even step |
-| `play/20270203/steering-eye.js` | the camera: low and close behind, the lens of `race-rush.js`, turned towards the next gate; its blows |
-| `play/20270203/steering-rig.js` | the steering system: five parts that move, the round dial with the free play as a coloured window at its true angle |
-| `play/20270203/steering-sound.js` | the shared electric drive (`race-motor.js`) with this course's top speed, and this game's own few sounds |
-| `play/20270203/steering-words.js` | the words, one colour for each free play, the three angles on the start screen, the flash at a change |
-| `play/20270203/steering.js` | the play: both games, controls, what is shown when |
+| `play/20270204/steering-course.js` | the course as data (`ROAD`, `GATES`, `LAPS`, `DRAWN`) and the geometry made from it: `course()` |
+| `play/20270204/steering-core.js` | the rules, full core contract; the car; the driver of the pedals; when the free play changes; the simulated players |
+| `play/20270204/race-hand.js` | the hand on the wheel, shared with FULL THROTTLE: keys, mouse, thumb, three settings (race-hand.md) |
+| `play/20270204/steering-look.js` | what the picture is told (`viewOf`, `carOf`, `toPicture`); the narrow road for the landscape (`groundCourse`), what stands beside it (`beside`), the cones (`raceCourse`, `rows`) |
+| `play/20270204/steering-gates.js` | which gate is next: paint on the tarmac and flags at its ends |
+| `play/20270204/steering-side.js` | close beside the road: light frames across it, people behind the barrier, posts at an even step |
+| `play/20270204/steering-eye.js` | the camera: low and close behind, the lens of `race-rush.js`, turned towards the next gate; its blows |
+| `play/20270204/steering-rig.js` | the steering system: five parts that move, the round dial with the free play as a coloured window at its true angle |
+| `play/20270204/steering-sound.js` | the shared electric drive (`race-motor.js`) with this course's top speed, and this game's own few sounds |
+| `play/20270204/steering-words.js` | the words, one colour for each free play, the three angles on the start screen, the flash at a change |
+| `play/20270204/steering.js` | the play: both games, controls, what is shown when |
 | `assets/play/20270119/steering/rig.*` | a lighter copy of the published steering package, made by `steering-rig-pack.mjs` (37,757 of 194,038 triangles, 295 kB of 1,369 kB; nothing moved by more than about 0.8 mm on the real part) |
 | `assets/play/20270119/steering/*.webp` | the two pictures of the start screen, made by `steering-tiles.cjs` |
 | `tools/play-tests/steering-core.test.mjs` | the tests without a browser |

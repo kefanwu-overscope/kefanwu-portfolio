@@ -3,9 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
-import { readHall } from '../../play/20270203/walk/walk-hall.js';
-import { namesOf, offersOf, placeOfGame, placeOfProject } from '../../play/20270203/walk/walk-places.js';
-import { PLAYS, findPlay } from '../../play/20270203/shell.js';
+import { readHall } from '../../play/20270204/walk/walk-hall.js';
+import { namesOf, offersOf, placeOfGame, placeOfProject } from '../../play/20270204/walk/walk-places.js';
+import { PLAYS, findPlay } from '../../play/20270204/shell.js';
 
 const text = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8'), window = {}; vm.runInNewContext(text('project-data.js'), { window });
 const projects = window.projectData, layout = JSON.parse(text('tools/studio-play-20270119/hall/layout.json')), hall = readHall(layout, { names: namesOf({ projects }) }), offers = offersOf();
@@ -15,7 +15,7 @@ test('each game has its machine, each machine its game and an existing project p
   for (const place of games) { const play = findPlay(place.game); assert.equal(placeOfGame(hall, place.game), place, place.game); assert.equal(place.name, play.sign); assert.equal(place.key, play.project); assert.ok(Object.hasOwn(projects, place.key), place.key); }
 });
 test('an exhibit without a game opens its project page; the résumé opens the reader', () => {
-  const shown = hall.places.filter((place) => place.kind === 'display'); assert.deepEqual(shown.map((place) => place.key).sort(), ['aura', 'ftc', 'jacket', 'seat']);
+  const shown = hall.places.filter((place) => place.kind === 'display'); assert.deepEqual(shown.map((place) => place.key).sort(), ['jacket']);
   for (const place of shown) { assert.ok(Object.hasOwn(projects, place.key)); assert.ok(place.name && place.line && place.line !== place.name, place.name); assert.deepEqual(offers(place).map((one) => one.what), ['project']); }
   assert.deepEqual(hall.places.filter((place) => place.kind === 'resume').map((place) => offers(place)[0].what), ['resume']);
 });

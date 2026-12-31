@@ -1,4 +1,4 @@
-// The landscape of the racing games (play/20270203/race-scenery*.js): the courses it takes, the ground under the car, what stands beside the road.
+// The landscape of the racing games (play/20270204/race-scenery*.js): the courses it takes, the ground under the car, what stands beside the road.
 // node --test tools/play-tests/race-scenery.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), PLAY = join(ROOT, 'play', '20270203'), ASSETS = join(ROOT, 'assets', 'play', '20270121', 'scenery'), FILES = readdirSync(PLAY).filter((f) => /^race-scenery.*\.js$/.test(f));
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), PLAY = join(ROOT, 'play', '20270204'), ASSETS = join(ROOT, 'assets', 'play', '20270121', 'scenery'), FILES = readdirSync(PLAY).filter((f) => /^race-scenery.*\.js$/.test(f));
 const THREE_AT = pathToFileURL(join(ROOT, 'vendor', 'three', '0.185.0', existsSync(join(ROOT, 'vendor', 'three', '0.185.0', 'build')) ? 'build/three.module.js' : 'three.module.js')).href;
 registerHooks({ resolve: (name, context, next) => name === 'three' ? { url: THREE_AT, shortCircuit: true } : next(name, context) });
 const from = (name) => import(pathToFileURL(join(PLAY, name)).href), C = await from('race-scenery-course.js'), G = await from('race-scenery-ground.js'), P = await from('race-scenery-props.js'), T = await from('race-scenery-plants.js'), S = await from('race-scenery.js');

@@ -988,7 +988,7 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // home-models-20270120: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20270120/', 'assets/exploded/home-models-20270120/', 'assets/editorial/lines-20270120/', 'assets/detail-drawing-home-20270120/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270120.json', 'models/room-current/telecaster.833c1369549f6282.glb.gz'].includes(name) ||
     // Project Arcade: what the games and the hall bring with them (new dated folders; tools/studio-play-20270119/README.md).
-    /^assets\/play\/2027(?:01\d\d|020[123])\//.test(name);
+    /^assets\/play\/2027(?:01\d\d|020[1234])\//.test(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 

@@ -1,10 +1,10 @@
-// The joined walking (play/20270203/walk/walk.js) with three.js' own camera on a page made of stand-ins: what opens when, who holds the visitor, what the map does.
+// The joined walking (play/20270204/walk/walk.js) with three.js' own camera on a page made of stand-ins: what opens when, who holds the visitor, what the map does.
 // This is not a browser: sizes, looks and real fingers are for walk-browser.cjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PerspectiveCamera, Vector3 } from '../../vendor/three/0.185.0/build/three.core.js';
-import { readHall } from '../../play/20270203/walk/walk-hall.js';
+import { readHall } from '../../play/20270204/walk/walk-hall.js';
 
 class Node_ extends EventTarget {
   constructor(tag) { super(); this.tag = tag; this.attributes = new Map(); this.children = []; this.parent = null; this.data = {}; this.style = {}; this.hidden = false; this.text = ''; const node = this; this.dataset = new Proxy({}, { get: (_, k) => node.attributes.get(`data-${String(k)}`), set: (_, k, v) => (node.attributes.set(`data-${String(k)}`, String(v)), true) }); const names = () => new Set((node.attributes.get('class') || '').split(' ').filter(Boolean)), keep = (set) => node.attributes.set('class', [...set].join(' ')); this.classList = { add: (...n) => keep(new Set([...names(), ...n])), remove: (...n) => { const s = names(); n.forEach((x) => s.delete(x)); keep(s); }, contains: (n) => names().has(n), toggle: (n, on = !names().has(n)) => { const s = names(); if (on) s.add(n); else s.delete(n); keep(s); return on; } }; }
@@ -19,7 +19,7 @@ class Node_ extends EventTarget {
 Object.assign(globalThis, { innerWidth: 1440, innerHeight: 900, window: globalThis, getComputedStyle: () => ({ getPropertyValue: () => '132', fontFamily: 'Inter' }), ResizeObserver: class { observe() {} disconnect() {} }, matchMedia: () => ({ matches: false }) });
 const page = new EventTarget(); globalThis.addEventListener = page.addEventListener.bind(page); globalThis.removeEventListener = page.removeEventListener.bind(page);
 globalThis.document = Object.assign(new EventTarget(), { createElement: (t) => new Node_(t), createElementNS: (_, t) => new Node_(t), hidden: false, pointerLockElement: null, activeElement: null }); document.body = new Node_('body'); document.activeElement = document.body;
-const { createWalk } = await import('../../play/20270203/walk/walk.js');
+const { createWalk } = await import('../../play/20270204/walk/walk.js');
 
 const layout = JSON.parse(readFileSync(process.env.WALK_LAYOUT || new URL('../studio-play-20270119/hall/layout.json', import.meta.url), 'utf8')), hall = readHall(layout), soon = () => new Promise((done) => setTimeout(done, 5));
 function hallPage({ still = false, at = null, width = 1440, height = 900, ...more } = {}) {
@@ -72,8 +72,8 @@ test('from the door every machine with a seat is opened by its own screen and si
   } p.walk.dispose();
 });
 test('a far way is blinked over; who points once more, or presses E on the way, is there at once', async () => {
-  const p = hallPage(), s = p.walk.hooks, far = hall.places.find((one) => one.id === 'ftc'), close = hall.places.find((one) => one.id === 'hot-lap'), dark = () => p.part('walk-blink').classList.contains('is-on');
-  void p.walk.visit(far.id); await soon(); assert.ok(dark()); s.step(0.1); assert.ok(s.state.trip); s.step(0.2); assert.equal(s.state.trip, null); assert.equal(s.state.at, far.id); assert.ok(!dark()); assert.deepEqual(p.opened, []);
+  const p = hallPage(), s = p.walk.hooks, far = hall.places.find((one) => one.id === 'jacket'), close = hall.places.find((one) => one.id === 'hot-lap'), dark = () => p.part('walk-blink').classList.contains('is-on');
+  s.put({ x: 0, y: 18.6, yaw: 0 }); void p.walk.visit(far.id); await soon(); assert.ok(dark()); s.step(0.1); assert.ok(s.state.trip); s.step(0.2); assert.equal(s.state.trip, null); assert.equal(s.state.at, far.id); assert.ok(!dark()); assert.deepEqual(p.opened, []);
   void p.walk.go(close.id); await soon(); s.step(0.1); p.key('KeyS'); s.step(0.05); assert.ok(!dark(), 'who takes over sees again'); p.key('KeyS', 'keyup'); s.step(0.5);
   s.put({ x: 0, y: 1.1, yaw: 0 }); void p.walk.visit(close.id); await soon(); assert.ok(!dark()); s.step(0.4); assert.ok(s.state.trip); void p.walk.visit(close.id); await soon(); await soon(); assert.equal(s.state.trip, null); assert.deepEqual(p.opened, [close.id]); p.walk.back(); s.step(0.2);
   s.put({ x: 0, y: 1.1, yaw: 0 }); p.opened.length = 0; void p.walk.visit(close.id); await soon(); s.step(0.4); p.key('KeyE'); await soon(); await soon(); assert.deepEqual(p.opened, [close.id]); p.walk.dispose();

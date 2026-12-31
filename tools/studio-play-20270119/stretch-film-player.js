@@ -1,7 +1,7 @@
 // The hand in the film of STRETCH GOAL (stretch-film.cjs): five samples pulled the way a person would: brisk at first, slower when it begins to tell, one pull too
 // greedy. It only says what the hand wants (turn on to this angle, hold, bank); real mouse, keys and thumbs do it. Only here somebody knows where a sample ends.
-import { PACE, STEP, MATERIALS } from '../../play/20270203/stretch-core.js';
-import { voiceOf } from '../../play/20270203/stretch-sound.js';
+import { PACE, STEP, MATERIALS } from '../../play/20270204/stretch-core.js';
+import { voiceOf } from '../../play/20270204/stretch-sound.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // pace: [share of its life, pace, ...]; bank: at which share of its life it is banked (left out: never); hold: with the button in the middle; rest: s before the first turn

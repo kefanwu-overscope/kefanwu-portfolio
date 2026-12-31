@@ -1,7 +1,7 @@
 # POINT CLOUD NINE: rules, picture, choices
 
-The play of the LiDAR scanner (key `scanner`). In `play/20270203/`: `scan-core.js` (rules), `scan-hall.js` and `scan-rig-file.js` (made by scripts), `scanner.js` (scene, hands, interface),
-`scan-cloud.js` (hall and points), `scan-rig.js` (the scanner), `scan-sound.js`. Files: `assets/play/20270203/scanner/` (the hall, its distances, the nine things; the cards and the scanner's own model
+The play of the LiDAR scanner (key `scanner`). In `play/20270204/`: `scan-core.js` (rules), `scan-hall.js` and `scan-rig-file.js` (made by scripts), `scanner.js` (scene, hands, interface),
+`scan-cloud.js` (hall and points), `scan-rig.js` (the scanner), `scan-sound.js`. Files: `assets/play/20270204/scanner/` (the hall, its distances, the nine things; the cards and the scanner's own model
 stay in `20270119`). Here: `scan-again.cjs` (the hall and the things anew, one command) with `scan-bake.py`, `scan_things.py` and `scan-pack.py`, `scan-rig.mjs`, `scan-film.cjs` with
 `scan-film-plan.cjs`, `scan-speed.cjs`. Tests: `tools/play-tests/scan-core.test.mjs`, `scan-people.mjs` (written players), `scan-hand.cjs` (they play with a real mouse, finger or keys), `scan-browser.cjs`.
 
@@ -15,8 +15,8 @@ The owner: too easy. It was one round in which everything one had seen stayed fo
 | 2 Right size only | two copies of a thing, much larger or smaller: the green ring is as large as the true one, at the distance the cloud has there | 7 | 44 s |
 | 3 You are not alone | a robot drives up in the dark; heard, seen only where the beam meets it, turned away by half a second of beam | 8 | 42 s |
 | 4 Points fade | two thirds of the light go in 6 s | 8 | 43 s |
-| 5 Mirrors lie | three mirrors: a scanner sees a frame, and the room behind the glass as far away as the light had to go, with things in it that are not there | 7 | 31 s |
-| 6 It took one | the robot carries three of the eight things | 8 | 28 s |
+| 5 Mirrors lie | three mirrors: a scanner sees a frame, and the room behind the glass as far away as the light had to go, with things in it that are not there | 7 | 26 s |
+| 6 It took one | the robot carries three of the eight things | 8 | 26 s |
 | 7 One axis stuck | the head turns from end to end by itself; one only tilts, and clicks | 8 | 25 s |
 | 8 Two of them | two robots | 8 | 25 s |
 | 9 Point Cloud Nine | all nine things, copies, mirrors, a robot that has one | 9 | 22 s |
@@ -60,17 +60,20 @@ Written players know only what the picture shows (how much of each thing has poi
 
 | % of 60 goes | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | a round |
 |---|---|---|---|---|---|---|---|---|---|---|
-| newcomer | 98 | 55 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 31 s |
-| second go | 100 | 80 | 80 | 53 | 32 | 20 | 7 | 0 | 0 | 32 s |
-| practised | 100 | 92 | 90 | 82 | 62 | 53 | 50 | 23 | 7 | 27 s |
-| good | 100 | 98 | 98 | 90 | 73 | 68 | 65 | 33 | 20 | 23 s |
-| good, calm | 100 | 92 | 90 | 73 | 50 | 38 | 35 | 20 | 5 | 35 s |
-| good, very calm | 100 | 87 | 82 | 63 | 42 | 23 | 15 | 8 | 0 | 45 s |
-| very good | 100 | 100 | 100 | 100 | 98 | 98 | 97 | 88 | 70 | 18 s |
-| good, on keys | 100 | 97 | 90 | 78 | 53 | 40 | 33 | 15 | 5 | 26 s |
+| newcomer | 100 | 40 | 5 | 2 | 2 | 0 | 0 | 0 | 0 | 31 s |
+| second go | 100 | 83 | 78 | 50 | 23 | 12 | 8 | 3 | 2 | 31 s |
+| practised | 100 | 92 | 92 | 72 | 58 | 43 | 38 | 13 | 0 | 27 s |
+| good | 100 | 98 | 98 | 98 | 78 | 70 | 67 | 47 | 23 | 23 s |
+| good, calm | 100 | 93 | 93 | 75 | 57 | 42 | 37 | 23 | 7 | 36 s |
+| good, very calm | 100 | 80 | 72 | 48 | 32 | 17 | 12 | 5 | 2 | 44 s |
+| very good | 100 | 100 | 100 | 97 | 93 | 93 | 90 | 82 | 78 | 18 s |
+| good, on keys | 100 | 92 | 88 | 73 | 50 | 40 | 33 | 13 | 3 | 25 s |
 
-The two calm ones have the good one's eye at the pace of a first go (8 and 11 s to the first find). They are the measure for the charge: each round by itself they win 47 to 100 % and 12 to 100 % of the time,
-in 22 to 53 s. The very good one has a hand nobody has on a first go. Who does nothing, marks everywhere or knows all places by heart gets through no round.
+The hall of 2026-12-31 has three machines more, which made the rounds 5 to 9 a little easier; rounds 5 and 6 got 5 and 2 s less of charge for it. Of 300 goes the good one gets through round 5 in 74 % and round 8 in
+43 %, in the hall before it was 74 % and 42 %: 60 goes are good to about 6 points.
+
+The two calm ones have the good one's eye at the pace of a first go (8 and 11 s to the first find). They are the measure for the charge: each round by itself they win 37 to 100 % and 10 to 100 % of the time,
+in 23 to 54 s. The very good one has a hand nobody has on a first go. Who does nothing, marks everywhere or knows all places by heart gets through no round.
 
 These are programs, not people. How long a person needs for a round, and whether it is exciting, nobody has measured.
 

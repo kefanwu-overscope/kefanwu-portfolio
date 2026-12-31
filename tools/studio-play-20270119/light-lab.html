@@ -5,13 +5,13 @@
 <body><script type="module">
 // A small bench with everything of light.md on it, to look at and to test (tools/play-tests/light-browser.cjs). ?place=weld&surface=steel-brushed&half=1&lens=1&white=1.2&warm=0.05&contrast=0.1&colour=1
 import * as THREE from 'three';
-import { film, filmed, lookOf, numberOf, shown, UNFILM } from '../../play/20270203/light-film.js';
-import { sparingShadows } from '../../play/20270203/light-shadow.js';
-import { createShades, floorTouch } from '../../play/20270203/light-touch.js';
-import { createLens } from '../../play/20270203/light-lens.js';
-import { loadSurfaces, SURFACES } from '../../play/20270203/light-surface.js';
-import { loadHall, PLACES } from '../../play/20270203/light-hall.js';
-import { CELLS, LOOK as PLANT, SHEET, loadPlants } from '../../play/20270203/light-plants.js';
+import { film, filmed, lookOf, numberOf, shown, UNFILM } from '../../play/20270204/light-film.js';
+import { sparingShadows } from '../../play/20270204/light-shadow.js';
+import { createShades, floorTouch } from '../../play/20270204/light-touch.js';
+import { createLens } from '../../play/20270204/light-lens.js';
+import { loadSurfaces, SURFACES } from '../../play/20270204/light-surface.js';
+import { loadHall, PLACES } from '../../play/20270204/light-hall.js';
+import { CELLS, LOOK as PLANT, SHEET, loadPlants } from '../../play/20270204/light-plants.js';
 const ask = new URLSearchParams(location.search), num = (name, or) => (ask.has(name) ? +ask.get(name) : or), renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth, innerHeight); document.body.append(renderer.domElement);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; const owned = new Set(), ctx = { renderer, own: (one) => (owned.add(one), one), signal: new AbortController().signal, lowTier: ask.get('half') === '1' }, scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.02, 200);
 const look = { white: num('white', 2.6), warm: num('warm', 0), contrast: num('contrast', 0), colour: num('colour', 1) }, place = ask.get('place') || 'weld', names = (ask.get('surface') || 'steel-brushed,rubber-mat,bench-wood').split(',');

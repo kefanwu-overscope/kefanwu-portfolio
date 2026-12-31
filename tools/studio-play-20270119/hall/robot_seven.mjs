@@ -1,0 +1,9 @@
+// node robot_seven.mjs <out.json>: HEAVY DUTY's robot (assets/play/20270204/aura/, cut from the project's own published model) as plain numbers for hall_seven.py: corners in metres (x across, y ahead, z up), one finish for each triangle.
+import '../three-in-node.mjs';
+import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const ROOT = fileURLToPath(new URL('../../../', import.meta.url)), { unpackRobot } = await import('../../../play/20270204/aura-robot.js'), dir = path.join(ROOT, 'assets/play/20270204/aura'), raw = zlib.gunzipSync(fs.readFileSync(path.join(dir, fs.readdirSync(dir).find((f) => f.startsWith('robot.')))));
+const { head, place, color, normal, index } = unpackRobot(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)), n = head.vertices, P = [], finishes = new Map(), M = [];
+for (let i = 0; i < n; i++) P.push([place[4 * i], -place[4 * i + 2], place[4 * i + 1]].map((v) => +(v * head.scale).toFixed(5)));
+for (let t = 0; t < index.length; t += 3) { const i = index[t], key = [0, 1, 2].map((k) => +((color[4 * i + k] / 255) ** 2).toFixed(4)).concat(+(color[4 * i + 3] / 255).toFixed(3), +(Math.max(0, normal[4 * i + 3]) * 2 / 255).toFixed(2)).join(); if (!finishes.has(key)) finishes.set(key, finishes.size); M.push(finishes.get(key)); }
+fs.writeFileSync(process.argv[2], JSON.stringify({ P, T: Array.from({ length: index.length / 3 }, (_, i) => [index[3 * i], index[3 * i + 1], index[3 * i + 2]]), M, finishes: [...finishes.keys()].map((k) => k.split(',').map(Number)) }));
+const count = Array(finishes.size).fill(0); for (const m of M) count[m]++; console.log('triangles', M.length, 'finishes', finishes.size, [...finishes.keys()].map((k, i) => `${k}:${count[i]}`).join('  ')); const box = [0, 1, 2].map((k) => [Math.min(...P.map((p) => p[k])), Math.max(...P.map((p) => p[k]))]); console.log('box', JSON.stringify(box), 'deck', JSON.stringify(head.axles));

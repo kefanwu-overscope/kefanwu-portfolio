@@ -2,7 +2,7 @@
 // Comments, blanks and rgba(11, 17, 24, .8) (made #0b1118cc) stay in the source: what is made is about a quarter shorter.
 // node tools/studio-play-20270119/look/units.cjs [--check]        (--check: says whether the made files are up to date, writes nothing)
 const fs = require('node:fs'), path = require('node:path');
-const FROM = path.join(__dirname, 'src'), TO = path.resolve(__dirname, '../../../play/20270203');
+const FROM = path.join(__dirname, 'src'), TO = path.resolve(__dirname, '../../../play/20270204');
 const made = (text, name) => `/* Made from tools/studio-play-20270119/look/src/${name} by look/units.cjs: change it there. */\n${text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(-?\d*\.?\d+)u(?=[\s;,)}/])/g, 'calc($1*var(--u))').replace(/\[data-layout="(wide|tall|low)"\]/g, '.$1').replace(/\[data-kind="(\w+)"\]/g, '.k-$1')
   .split(/("[^"\n]*")/).map((part, k) => (k % 2 ? part : part.replace(/[ \t]+/g, ' ').replace(/ ?\{ ?/g, '{').replace(/;? ?\}/g, '}').replace(/([:;,]) /g, '$1'))).join('').replace(/\n\s*\n+/g, '\n').replace(/^ /gm, '').replace(/\}\s+(?=[^\s])/g, '}').replace(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/g, (all, ...c) => `#${c.slice(0, 4).map((v, k) => Math.round(k < 3 ? +v : 255 * v).toString(16).padStart(2, '0')).join('')}`).trim()}\n`;
 function run(check = false) {

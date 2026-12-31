@@ -6,7 +6,7 @@ const { bench, AT } = require('./browser.cjs'), { drive, sizes } = require('./ki
 const place = 'kw-arcade-kit', keep = (guitar) => (page) => page.addInitScript(([key, value]) => { try { if (!sessionStorage.getItem(`${key}-put`)) { localStorage.setItem(key, value); sessionStorage.setItem(`${key}-put`, '1'); } } catch { /* closed */ } }, [place, JSON.stringify(guitar)]);
 // a guitar with nothing wrong with it; faults: what to change on it, { cents, screws: { A: [...] }, plugs }
 async function good(change = {}) {
-  const P = await import(pathToFileURL(path.join(__dirname, '../../play/20270203/kit-parts.js')).href), core = await import(pathToFileURL(path.join(__dirname, '../../play/20270203/kit-core.js')).href);
+  const P = await import(pathToFileURL(path.join(__dirname, '../../play/20270204/kit-parts.js')).href), core = await import(pathToFileURL(path.join(__dirname, '../../play/20270204/kit-core.js')).href);
   const g = { v: 1, cents: [0, 0, 0, 0, 0, 0], plugs: Object.fromEntries(P.LEAD_IDS.map((id) => [id, [id, 1]])), screws: Object.fromEntries(P.LETTERS.map((l) => [l, P.PACKETS[l].at.map(() => (P.PACKETS[l].kind === 'spring' ? core.LEVEL : 1))])), seconds: 74, ...change, ...(change.screws ? { screws: { ...Object.fromEntries(P.LETTERS.map((l) => [l, P.PACKETS[l].at.map(() => (P.PACKETS[l].kind === 'spring' ? core.LEVEL : 1))])), ...change.screws } } : {}) };
   const read = core.readGuitar(g); assert.ok(read, 'no such guitar'); return read;
 }

@@ -1,7 +1,7 @@
 // node tools/studio-play-20270119/scan-rig.mjs [error]
 // A light copy of the project page's LiDAR scanner for POINT CLOUD NINE: the same parts in the same finishes, fewer triangles, and few draw calls, but
 // with what moves kept apart (gantry, carriage, tilt, head, lead screws, pulleys, stop cap). Belt and sleeves are left out: the scene draws them from the
-// package's own motion module. Writes assets/play/20270119/scanner/rig.<hash>.bin.gz and its name into play/20270203/scan-rig-file.js.
+// package's own motion module. Writes assets/play/20270119/scanner/rig.<hash>.bin.gz and its name into play/20270204/scan-rig-file.js.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url';
 import { readBufferView } from '../../studio-motion-runtime.js';
 import { MeshoptSimplifier as opt } from '../lod/vendor/meshopt_simplifier.mjs';
@@ -38,5 +38,5 @@ for (const c of chunks.values()) {
 for (const name of ['belt', 'sleeve_motor', 'sleeve_sensor']) { const m = manifest.nodes.find((n) => n.name === name).materialIndices[0]; head.materials[m] = manifest.materials[m]; head[name] = m; }
 const text = Buffer.from(JSON.stringify(head)), start = Buffer.alloc(4); start.writeUInt32LE(text.length); const data = zlib.gzipSync(Buffer.concat([start, text, ...bytes]), { level: 9, mtime: 0 }), name = `rig.${createHash('sha256').update(data).digest('hex').slice(0, 16)}.bin.gz`;
 fs.mkdirSync(OUT, { recursive: true }); for (const f of fs.readdirSync(OUT)) if (/^rig\./.test(f)) fs.rmSync(path.join(OUT, f)); fs.writeFileSync(path.join(OUT, name), data);
-fs.writeFileSync(path.join(SITE, 'play/20270203/scan-rig-file.js'), `// Made by tools/studio-play-20270119/scan-rig.mjs: the light copy of the scanner's page model.\nexport const RIG = 'assets/play/20270119/scanner/${name}';\n`);
+fs.writeFileSync(path.join(SITE, 'play/20270204/scan-rig-file.js'), `// Made by tools/studio-play-20270119/scan-rig.mjs: the light copy of the scanner's page model.\nexport const RIG = 'assets/play/20270119/scanner/${name}';\n`);
 console.log(`${before} -> ${after} triangles, ${chunks.size} chunks, ${data.length} bytes, ${name}`); console.log([...chunks.values()].map((c) => `${c.rides}/${c.own}:${c.index.length / 3}`).join(' '));

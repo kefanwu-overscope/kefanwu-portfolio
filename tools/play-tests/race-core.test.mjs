@@ -1,9 +1,9 @@
-// The shared car, steering, chance and course of the two driving plays: play/20270203/race-core.js, race-course.js.
+// The shared car, steering, chance and course of the two driving plays: play/20270204/race-core.js, race-course.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as R from '../../play/20270203/race-core.js';
-import * as C from '../../play/20270203/race-course.js';
+import * as R from '../../play/20270204/race-core.js';
+import * as C from '../../play/20270204/race-course.js';
 import { LINE } from '../../assets/model-tour/brake-track-20261227/track.js';
 
 const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
@@ -12,7 +12,7 @@ const cores = ['race-core.js', 'race-course.js', 'steering-core.js', 'steering-c
 
 test('the rules use no clock, no chance of their own, no page and no three.js; and no power figure', () => {
   for (const name of cores) {
-    const all = read(`play/20270203/${name}`), code = all.replace(/\/\/.*$/gm, '');
+    const all = read(`play/20270204/${name}`), code = all.replace(/\/\/.*$/gm, '');
     for (const word of [/Math\.random/, /\bDate\b/, /performance/, /setTimeout|requestAnimationFrame/, /\bdocument\b|\bwindow\b/, /three/i, /\bfetch\b/]) assert.doesNotMatch(code, word, `${name} ${word}`);
     assert.doesNotMatch(all, /\bk\s?W\b/, name);
     assert.doesNotMatch(all, /trace\.js['"]/, name); // the project's own simulated run does not drive a game

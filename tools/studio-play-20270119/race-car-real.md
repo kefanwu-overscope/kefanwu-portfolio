@@ -1,6 +1,6 @@
 # The race pair's modelled car
 
-`play/20270203/race-car-real.js` carries the same functions as `race-car.js`. A game changes one line:
+`play/20270204/race-car-real.js` carries the same functions as `race-car.js`. A game changes one line:
 
     import { createRaceCar, loadCarShade } from './race-car-real.js';
 

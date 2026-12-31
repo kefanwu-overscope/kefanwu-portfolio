@@ -11,7 +11,7 @@ const MOMENTS = {
 (async () => {
   const lab = await bench(), page = await lab.open(`play=brakeSim&seed=3&project=none&room=0${process.env.MORE || ''}`, view);
   try {
-    await page.phase(['start', 'failed']); if (await page.evaluate(() => window.__exp.play.phase) === 'failed') { console.log(page.errors, await page.evaluate(() => String(window.__exp.play.error?.stack || window.__exp.play.error))); return; } await page.evaluate(async () => { const core = await import('/play/20270203/brake-core.js'); window.__zones = core.field().zones; }); await page.settled(); const names = only.length ? only : Object.keys(MOMENTS); let who = null, at = 0;
+    await page.phase(['start', 'failed']); if (await page.evaluate(() => window.__exp.play.phase) === 'failed') { console.log(page.errors, await page.evaluate(() => String(window.__exp.play.error?.stack || window.__exp.play.error))); return; } await page.evaluate(async () => { const core = await import('/play/20270204/brake-core.js'); window.__zones = core.field().zones; }); await page.settled(); const names = only.length ? only : Object.keys(MOMENTS); let who = null, at = 0;
     for (const name of names) {
       const plan = MOMENTS[name];
       if (plan) {

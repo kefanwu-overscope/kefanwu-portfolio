@@ -2,7 +2,7 @@
 
 ## Project Arcade in place of the 3D Studio · 2026-12-30
 
-`experience.html` is a hall to walk through with fourteen games built on the projects; every machine leads to its project page. Page: `arcade-20270122.js/.css`; the hall, the walking and the games: `play/20270203/`; assets: `assets/play/`; how it works, what it may weigh and how it is tested: `tools/studio-play-20270119/arcade.md` and the `README.md` beside it. The list of games is `PLAYS` in `play/20270203/shell.js`. The old studio room and its `experience*.js` are gone, except `experience-exhibits.js` (the table of exhibits, used by the hall and the games) and `experience-resume.js` (the résumé reader). Where older entries below speak of the 3D Studio, its room, its loading or its frame budgets, they describe what stood there before.
+`experience.html` is a hall to walk through with seventeen games built on the projects; every machine leads to its project page. Page: `arcade-20270122.js/.css`; the hall, the walking and the games: `play/20270204/`; assets: `assets/play/`; how it works, what it may weigh and how it is tested: `tools/studio-play-20270119/arcade.md` and the `README.md` beside it. The list of games is `PLAYS` in `play/20270204/shell.js`. The old studio room and its `experience*.js` are gone, except `experience-exhibits.js` (the table of exhibits, used by the hall and the games) and `experience-resume.js` (the résumé reader). Where older entries below speak of the 3D Studio, its room, its loading or its frame budgets, they describe what stood there before.
 
 ## The tours' stage; models closer to the photographs · 2026-12-28
 
@@ -607,7 +607,7 @@ The intended feel is closer to a professional engineering product page than a pe
 - `README.md` contains local preview and deployment instructions.
 - `AGENT_HANDOFF.md` contains implementation notes for future agents.
 - white-home-20261011.css and white-case-20261011.css provide the white theme; skills-card-20261012.js (the skill cards) is unreferenced since 2026-12-04; project-3d.html shows the same case content in studio mode, the one Project Arcade opens over its hall.
-- `experience.html`, `arcade-20270122.js/.css` and `play/20270203/` are Project Arcade.
+- `experience.html`, `arcade-20270122.js/.css` and `play/20270204/` are Project Arcade.
 
 ## Key Sections
 

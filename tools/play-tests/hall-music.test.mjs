@@ -1,6 +1,6 @@
 // The hall's music: its score, its files, their sizes. (What it sounds like through the player: tools/studio-play-20270119/music/hall/browser.cjs)
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { read, score, check } from '../studio-play-20270119/music/hall/read.mjs'; import { createClock, wanted } from '../../play/20270203/music.js';
+import { read, score, check } from '../studio-play-20270119/music/hall/read.mjs'; import { createClock, wanted } from '../../play/20270204/music.js';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)), A = path.join(ROOT, 'assets/play/20270129/hall-music'), list = (set) => JSON.parse(fs.readFileSync(path.join(A, `${set}.json`), 'utf8'));
 test('the score: no tone against its chord, no two bars alike, longer than 150 seconds', () => {
   const p = read(), bars = Array.from({ length: p.bars }, () => []); assert.equal(check(read({ ending: true })).clash.length, 0); // (with the end: the last C# leads to the D the loop begins with)

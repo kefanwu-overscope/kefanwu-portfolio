@@ -24,11 +24,11 @@
 <canvas id="view"></canvas>
 <p id="say">D F J K, the arrows or 1 2 3 4. A finger counts in the quarter of the picture it touches. P pauses.</p>
 <script type="module">
-  import * as core from '/play/20270203/solo-core.js';
-  import { SONGS, song } from '/play/20270203/solo-songs.js';
-  import { createBand } from '/play/20270203/solo-band.js';
-  import { createAudio } from '/play/20270203/audio.js';
-  import { GUITARS } from '/play/20270203/guitar-map.js';
+  import * as core from '/play/20270204/solo-core.js';
+  import { SONGS, song } from '/play/20270204/solo-songs.js';
+  import { createBand } from '/play/20270204/solo-band.js';
+  import { createAudio } from '/play/20270204/audio.js';
+  import { GUITARS } from '/play/20270204/guitar-map.js';
 
   const $ = (id) => document.getElementById(id), view = $('view'), pen = view.getContext('2d'), say = $('say'), NAMES = ['E', 'A', 'D', 'G', 'B', 'E'];
   for (const s of SONGS) $('song').add(new Option(`${s.name}, ${s.composer} (${Math.round(s.seconds)} s)`, s.key)); $('song').add(new Option('Endless', 'endless'));

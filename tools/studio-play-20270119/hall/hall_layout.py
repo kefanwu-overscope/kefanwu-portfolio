@@ -1,7 +1,7 @@
 """python hall_layout.py <layout.json> <layout.png>: the game center as data. Metres; x across, y into the hall, z up; the entrance is at y = 0.
 turn: degrees counterclockwise seen from above; at turn 0 a machine's front looks to -y (towards the entrance). Read by the Blender scene and by the walking code."""
 import math, json, sys
-VERSION, NOTE = 6, '2026-12-30: the stands of CFD and SMELLY are gone, nothing else moved. Version 6 against 5: fourteen games. New: FULL THROTTLE (the real car on a motion platform, on the axis of the entrance), STRAIGHT UP, KEEP YOUR COOL with the jA/Cket turntable beside it. CONE RUSH and HOT LAP stand side by side as open cockpits. The room is 1.6 m longer; everything from the pool on has moved back by 1.6 m. Version 6 is frozen'
+VERSION, NOTE = 6, '2026-12-31: seventeen games. The glass cases of AURA, the FTC robot and the Mk.7 seat are gone, their projects have machines: HEAVY DUTY where the case of AURA stood, HOT SEAT on the right wall between BEAT THE CURE and GROWTH SPURT, LAST CONE STANDING on the back wall beside the cue rack; nothing else moved. 2026-12-30: the stands of CFD and SMELLY are gone. Version 6 against 5: fourteen games. New: FULL THROTTLE (the real car on a motion platform, on the axis of the entrance), STRAIGHT UP, KEEP YOUR COOL with the jA/Cket turntable beside it. CONE RUSH and HOT LAP stand side by side as open cockpits. The room is 1.6 m longer; everything from the pool on has moved back by 1.6 m. Version 6 is frozen'
 ROOM = dict(x=(-8.5, 8.5), y=(0., 22.1), height=4.5); EYE, FOV = 1.65, 68
 
 # id, project key, form, at, turn, width (local x), depth from local y0 (front) to y1 (back), height, sign, play, zone. A front that is negative reaches towards the player.
@@ -27,13 +27,13 @@ ITEMS = [
     I('stretch-goal', 'materialTest', 'striker', (7.15, 21.40), 0, 1.90, -.78, .62, 3.95, ['STRETCH', 'GOAL'], 'robots', look=(0, 0, 1.4), scale=1.55, shape='arch', stand=(-.55, -1.16), hands=(-.74, -.64, .93)),
     I('point-cloud-nine', 'scanner', 'scan', (0, 21.20), 0, 3.0, -.95, .70, 3.6, ['POINT', 'CLOUD NINE'], 'robots', look=(0, .4, 1.6), scale=1.6, shape='cloud', stand=(.25, -1.42), hands=(.38, -.75, 1.00), screen=((0, .58, 1.78), 2.70, 1.70)),
     I('jacket', 'jacket', 'turntable', (1.72, 6.85), 0, 1.16, -.58, .58, 1.72, ['jA/Cket'], 'center', False, radius=.58, look=(0, 0, 1.25), scale=1.2, shape='pill'),
-    I('mk7-seat', 'seat', 'display', (-3.66, 8.42), 184, 1.50, -.50, .42, 2.2, ['MK.7 SEAT'], 'racing', False, low=.26, look=(0, 0, 1.3), scale=1.22),
-    I('ftc', 'ftc', 'display', (-2.06, 8.53), 184, 1.50, -.50, .42, 2.2, ['FTC'], 'racing', False, low=.26, look=(0, 0, 1.3), scale=1.25),
-    I('aura', 'aura', 'display', (6.35, 2.75), -48, 1.50, -.50, .42, 2.5, ['AURA'], 'entrance', False, look=(0, 0, 1.3), scale=2.6),
+    I('hot-seat', 'seat', 'works', (7.75, 12.55), -90, 2.20, -.86, .74, 2.94, ['HOT SEAT'], 'workshop', look=(0, .56, 1.42), scale=1.22, shape='notch', stand=(0, -1.50), hands=(0, -.66, .95), screen=((0, .56, 1.86), 1.50, .84)),
+    I('last-cone-standing', 'ftc', 'works', (-4.45, 21.30), 0, 2.30, -.92, .74, 3.02, ['LAST CONE', 'STANDING'], 'pool', look=(0, .56, 1.42), scale=1.00, shape='peg', stand=(0, -1.52), hands=(0, -.72, .95), screen=((0, .56, 1.90), 1.50, .84)),
+    I('heavy-duty', 'aura', 'works', (6.85, 3.15), -48, 2.20, -.88, .74, 2.94, ['HEAVY DUTY'], 'entrance', look=(0, .56, 1.42), scale=1.00, shape='haul', stand=(0, -1.50), hands=(.50, -.68, .95), screen=((0, .56, 1.84), 1.50, .84)),
     I('resume', 'resume', 'counter', (-6.45, 2.36), 52, 2.60, -.42, .42, 2.6, ['RESUME'], 'entrance', False, look=(0, 0, 1.1)),
     I('javelin-air', 'javelin', 'air', (0, 10.6), 0, 2.2, -.55, .55, 3.95, [], 'showpiece', None, scale=4.0),
     I('stage', None, 'platform', (-7.55, 7.8), 90, 5.0, -.92, .92, .10, [], 'music', None),
-    I('bench-left', None, 'bench', (-8.18, 16.95), 90, 3.6, -.30, .30, .80, [], 'pool', None), I('cue-rack', None, 'rack', (-5.6, 21.92), 0, 1.2, -.12, .16, 2.1, [], 'pool', None)]
+    I('bench-left', None, 'bench', (-8.18, 16.95), 90, 3.6, -.30, .30, .80, [], 'pool', None), I('cue-rack', None, 'rack', (-7.2, 21.92), 0, 1.2, -.12, .16, 2.1, [], 'pool', None)]
 ZONES = [dict(id='entrance', name='Entrance and resume', box=(-8.5, 0, 8.5, 4.2)), dict(id='racing', name='Racing pair', box=(-4.6, 4.2, .6, 9.4)), dict(id='center', name='jA/Cket', box=(.6, 4.2, 4.6, 9.4)), dict(id='showpiece', name='FULL THROTTLE', box=(-4.6, 9.4, 4.6, 14.3)), dict(id='music', name='Music and flight', box=(-8.5, 4.2, -4.6, 14.3)), dict(id='workshop', name='Workshop corner', box=(4.6, 4.2, 8.5, 14.3)),
          dict(id='pool', name='Pool lounge', box=(-8.5, 14.3, -2.0, 22.1)), dict(id='robots', name='Robots and test', box=(-2.0, 14.3, 8.5, 22.1))]
 LOOP = [(0, 1.4), (-3.5, 3.45), (-5.16, 4.34), (-5.65, 5.38), (-5.62, 9.8), (-5.2, 12.2), (-3.9, 14.0), (-1.6, 14.9), (-.65, 16.4), (0, 18.8), (5.3, 19.3), (6.22, 17.2), (6.18, 15.6), (5.6, 13.0), (5.66, 9.9), (5.65, 6.27), (4.61, 3.96), (0, 1.4)]

@@ -2,8 +2,8 @@
 //   ?state=aim          one state; without it the rules are really played (pool-core.js, its computer too), only the picture stands still
 //   &still=1  &bare=1   everything where it ends up; no list of states       &safe=47,34,0,0  a phone's insets: top, right, bottom, left
 // The few lines called "the frame" stand in for hud.js and frame.js, by the contract the skin is written to.
-import * as core from '../../../play/20270203/pool-core.js';
-import { createSkin } from '../../../play/20270203/pool-hud.js';
+import * as core from '../../../play/20270204/pool-core.js';
+import { createSkin } from '../../../play/20270204/pool-hud.js';
 import { fill, LINE, MODES, STATES } from './interface-pool.js';
 
 const query = new URLSearchParams(location.search), $ = (q) => document.querySelector(q), root = $('.play-hud'), plate = $('#plate'), still = query.has('still');

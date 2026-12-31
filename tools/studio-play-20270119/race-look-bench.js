@@ -2,12 +2,12 @@
 // race-look.html?course=brake|slalom&view=chase|start|finish|front|wheel|cockpit|tail|cone|ground|top|side&t=12&heat=0.7&insets=1&live=1
 // Without live=1 it stands still and waits for window.__bench.shot({ view, t, ... }), which always starts from 0 (same t, same picture).
 import * as THREE from 'three';
-import { createTextures } from '../../play/20270203/race-material.js';
-import { createRaceCar, loadCarShade } from '../../play/20270203/race-car.js';
-import { createRaceWorld } from '../../play/20270203/race-world.js';
-import { createRaceCamera } from '../../play/20270203/race-camera.js';
-import { brakeCourse, slalomCourse } from '../../play/20270203/race-look-course.js';
-import { createDiscInset, createSteeringInset, loadBrakeParts, loadSteeringParts } from '../../play/20270203/race-insets.js';
+import { createTextures } from '../../play/20270204/race-material.js';
+import { createRaceCar, loadCarShade } from '../../play/20270204/race-car.js';
+import { createRaceWorld } from '../../play/20270204/race-world.js';
+import { createRaceCamera } from '../../play/20270204/race-camera.js';
+import { brakeCourse, slalomCourse } from '../../play/20270204/race-look-course.js';
+import { createDiscInset, createSteeringInset, loadBrakeParts, loadSteeringParts } from '../../play/20270204/race-insets.js';
 
 const Q = new URLSearchParams(location.search), canvas = document.getElementById('stage'), say = document.getElementById('say'), simple = Q.get('simple') === '1', kind = Q.get('course') || 'brake';
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true }); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.3; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = false;

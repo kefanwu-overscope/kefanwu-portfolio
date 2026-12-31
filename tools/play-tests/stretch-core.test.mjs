@@ -2,7 +2,7 @@
 //   node --test tools/play-tests/stretch-core.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../../play/20270203/stretch-core.js';
+import * as S from '../../play/20270204/stretch-core.js';
 import { PEOPLE, cross, habit, hand, mean, median, play, scoreOf, seeds } from './stretch-people.mjs';
 
 const { STEP, PACE, MATERIALS } = S, near = (a, b, by) => assert.ok(Math.abs(a - b) <= by, `${a} is not ${b} (within ${by})`), index = (key) => MATERIALS.findIndex((one) => one.key === key);

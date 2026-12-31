@@ -1,6 +1,6 @@
 // Somebody at a computer keyboard in TIG Master: the players of weld-core.js, who know only what the puddle looks like and that a moment late, with ten fingers in place of a free hand. What such a player
 // wants (the torch there, the current so, a dab now) becomes keys that go down and up: Left and Right, Up and Down, W and S, Space. Used by weld-core.test.mjs, and with real key events by weld-browser.cjs.
-import { player, bot, byKeys, keyHand, KEYS } from '../../play/20270203/weld-core.js';
+import { player, bot, byKeys, keyHand, KEYS } from '../../play/20270204/weld-core.js';
 
 // fingers(profile or skill)(state, hand) gives { left, right, up, down, w, s, space, enter, x, y }: what is held now. hand: where the torch is held and how the dial stands.
 export function fingers(who) {

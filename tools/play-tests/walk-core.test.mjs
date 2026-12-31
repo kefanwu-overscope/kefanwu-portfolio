@@ -1,10 +1,10 @@
-// Walking through the hall: play/20270203/walk/walk-core.js and walk-hall.js. The hall is the designer's own layout file, the one the page reads; nothing in here
+// Walking through the hall: play/20270204/walk/walk-core.js and walk-hall.js. The hall is the designer's own layout file, the one the page reads; nothing in here
 // names a machine or a coordinate, so a new layout needs no change here. WALK_LAYOUT=<path> tests another file.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as W from '../../play/20270203/walk/walk-core.js';
-import { readHall, placeOf } from '../../play/20270203/walk/walk-hall.js';
+import * as W from '../../play/20270204/walk/walk-core.js';
+import { readHall, placeOf } from '../../play/20270204/walk/walk-hall.js';
 
 const layout = JSON.parse(readFileSync(process.env.WALK_LAYOUT || new URL('../studio-play-20270119/hall/layout.json', import.meta.url), 'utf8'));
 const hall = readHall(layout), { STEP, BODY } = W, NONE = {}, AHEAD = { forward: 1 };
@@ -159,6 +159,10 @@ test('pointing: from each spot the middle of the view meets that machine, and th
   const random = chance(9); for (let n = 0; n < 300; n++) { const at = free(hall, random), way = W.lookDirection(at.yaw, 0), hit = W.pick(hall, { ...at, z: 1 }, way); if (!hit) continue; const before = hit.distance - 0.01; for (const t of [0.2, 0.5, 0.9, 1]) assert.ok(hall.solids.every((s) => !s.edges.every((e) => (at.x + way.x * before * t - e.ax) * e.uy - (at.y + way.y * before * t - e.ay) * e.ux < 0))); }
   assert.equal(W.pick(hall, { x: 0, y: 1, z: 1.6 }, { x: 0, y: 0, z: 1 }), null);
 });
+test('pointing: under the lamp of the pool table one meets the machine behind it, on the cloth and on the lamp the table', () => {
+  const from = { x: -4.3, y: 13.4, z: 1.65 }, to = (x, y, z) => { const v = [x - from.x, y - from.y, z - from.z], l = Math.hypot(...v); return { x: v[0] / l, y: v[1] / l, z: v[2] / l }; }, hit = (...at) => W.pick(hall, from, to(...at))?.id;
+  assert.equal(hit(-4.45, 20.6, 1.2), 'last-cone-standing'); assert.equal(hit(-4, 16.95, 0.85), 'pool-sniper'); assert.equal(hit(-4, 16.3, 1.95), 'pool-sniper'); assert.equal(W.pick(hall, from, to(-4.45, 20.6, 1.2), true)?.id, 'pool-sniper');
+});
 test('the lens: 68 degrees across on a computer, no slit on a phone on its side, no fish-eye on an upright one', () => {
   const across = (aspect) => 2 * Math.atan(Math.tan(W.lens(aspect) * Math.PI / 360) * aspect) * 180 / Math.PI; near(across(1440 / 900), 68, 0.01); assert.ok(W.lens(844 / 390) >= 45 && across(844 / 390) < 88); assert.ok(W.lens(390 / 844) <= 74 && across(390 / 844) > 36);
 });
@@ -177,5 +181,5 @@ test('300 made-up halls, crowded, with overlapping machines, wedges, slits and a
   assert.ok(ways > 2000, `${ways}`);
 });
 test('rules only: no page, no clock, no chance, no three.js', () => {
-  for (const name of ['walk-core.js', 'walk-hall.js']) { const text = readFileSync(new URL(`../../play/20270203/walk/${name}`, import.meta.url), 'utf8').replace(/\/\/.*$/gm, ''); assert.doesNotMatch(text, /\bTHREE\b|document|window|Date\b|performance|Math\.random|requestAnimation/); }
+  for (const name of ['walk-core.js', 'walk-hall.js']) { const text = readFileSync(new URL(`../../play/20270204/walk/${name}`, import.meta.url), 'utf8').replace(/\/\/.*$/gm, ''); assert.doesNotMatch(text, /\bTHREE\b|document|window|Date\b|performance|Math\.random|requestAnimation/); }
 });

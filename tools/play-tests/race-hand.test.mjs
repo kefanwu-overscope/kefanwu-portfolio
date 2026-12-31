@@ -1,13 +1,13 @@
-// The hand on the wheel (play/20270203/race-hand.js) and what the two cars make of it: node --test tools/play-tests/race-hand.test.mjs
+// The hand on the wheel (play/20270204/race-hand.js) and what the two cars make of it: node --test tools/play-tests/race-hand.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as H from '../../play/20270203/race-hand.js';
+import * as H from '../../play/20270204/race-hand.js';
 import { CARS, measure, trace } from './steer-feel.mjs';
 import { cone, full, versions } from './steer-hold.mjs';
 
 const STEP = 1 / 120, mean = (l) => l.reduce((a, b) => a + b, 0) / l.length;
-test('rules only: no picture, no clock, no chance, and no help in it', () => { const text = readFileSync(new URL('../../play/20270203/race-hand.js', import.meta.url), 'utf8').replace(/\/\/.*$/gm, ''); assert.ok(!/document|window|performance|Date|Math\.random|localStorage|from 'three'/.test(text)); assert.ok(!/slide|yaw|heading|across|brake|throttle/.test(text), 'it knows nothing of the car'); });
+test('rules only: no picture, no clock, no chance, and no help in it', () => { const text = readFileSync(new URL('../../play/20270204/race-hand.js', import.meta.url), 'utf8').replace(/\/\/.*$/gm, ''); assert.ok(!/document|window|performance|Date|Math\.random|localStorage|from 'three'/.test(text)); assert.ok(!/slide|yaw|heading|across|brake|throttle/.test(text), 'it knows nothing of the car'); });
 test('a key: moves in the step it is pressed, the same press gives the same, held it ends at all of it, let go it comes home, and the other way it is quicker than out', () => {
   for (const name of H.FEELS) {
     const feel = H.FEEL[name], go = (ask, key, seconds) => { for (let t = 0; t < seconds - 1e-9; t += STEP) ask = H.keyed(ask, key, feel, STEP); return ask; }, until = (ask, key, done) => { let t = 0; while (!done(ask) && t < 3) { ask = H.keyed(ask, key, feel, STEP); t += STEP; } return t; };
@@ -28,6 +28,6 @@ test('equal presses turn it equally: 3 % apart at the most; a short one a little
 test('straight again soon and without swinging; over to the other side in less than twice the time of going out', () => { for (const m of seen) { assert.ok(m.straight > 140 && m.straight < 300, `${m.name}: ${m.straight}`); assert.ok(m.swing < 13, `${m.name}: ${m.swing} %`); assert.ok(m.across < 2 * m.most90, `${m.name}: ${m.across}`); } });
 test('one degree is as direct as no free play at all', () => { const of = (play) => measure(() => CARS.cone(70, play)); const [a, b] = [0, 1].map(of); assert.ok(Math.abs(a.most63 - b.most63) < 9 && Math.abs(a.first - b.first) < 9); });
 test('a person with two arrow keys, 0.22 s late, keeps his lane in both games', async () => {
-  const V = await versions(new URL('../../play/20270203/', import.meta.url).pathname.replace(/^\/([A-Z]:)/i, '$1')), seeds = [31, 32, 33, 34, 35, 36], cones = seeds.map((seed) => cone(V, seed, { look: 0.5, tau: 0.1, home: 0.07, exact: 0.2 })), rounds = seeds.map((seed) => full(V, seed, { look: 0.9, tau: 0.27, home: 0.14, exact: 0.1 }));
+  const V = await versions(new URL('../../play/20270204/', import.meta.url).pathname.replace(/^\/([A-Z]:)/i, '$1')), seeds = [31, 32, 33, 34, 35, 36], cones = seeds.map((seed) => cone(V, seed, { look: 0.5, tau: 0.1, home: 0.07, exact: 0.2 })), rounds = seeds.map((seed) => full(V, seed, { look: 0.9, tau: 0.27, home: 0.14, exact: 0.1 }));
   assert.ok(cones.every((r) => r.ok) && mean(cones.map((r) => r.off)) < 0.75 && mean(cones.map((r) => r.missed)) < 0.5, JSON.stringify(cones)); assert.ok(rounds.filter((r) => r.ok).length >= 5 && mean(rounds.map((r) => r.off)) < 1.4, JSON.stringify(rounds)); // (the version before: 1.3 m and 0.7 parts missed; FULL THROTTLE never to the end)
 });

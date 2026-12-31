@@ -4,11 +4,11 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import './three-in-node.mjs';
-import { U } from '../../play/20270203/kit-parts.js';
+import { U } from '../../play/20270204/kit-parts.js';
 const { readBufferView } = await import('../../studio-motion-runtime.js');
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 // (the address stands in models.js, which imports the site's modules with labels and a page: read, not imported)
-export const PACKAGE = /education: '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'play/20270203/models.js'), 'utf8'))[1];
+export const PACKAGE = /education: '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'play/20270204/models.js'), 'utf8'))[1];
 export function readKit() {
   const file = path.join(ROOT, PACKAGE), manifest = JSON.parse(fs.readFileSync(file, 'utf8')); let data = fs.readFileSync(path.join(path.dirname(file), manifest.buffers.geometry.url));
   if (data[0] === 31 && data[1] === 139) data = gunzipSync(data); const buffer = data.buffer.slice(data.byteOffset, data.byteOffset + data.length), parts = new Map();

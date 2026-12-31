@@ -2,9 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { deepEqual as alike } from 'node:assert'; // (that takes 0 and -0 for the same)
-import * as core from '../../play/20270203/snooker-core.js';
-import { dice, inForm, LEVELS, likely, off, think, trueAim, VISITORS } from '../../play/20270203/snooker-bot.js';
-import { ball, BALL, BLACK, BLUE, BROWN, chances, COLOURS, GREEN, opening, PINK, playOut, POCKETS, SPOTS, TABLE, TAKES, YELLOW } from '../../play/20270203/snooker-table-data.js';
+import * as core from '../../play/20270204/snooker-core.js';
+import { dice, inForm, LEVELS, likely, off, think, trueAim, VISITORS } from '../../play/20270204/snooker-bot.js';
+import { ball, BALL, BLACK, BLUE, BROWN, chances, COLOURS, GREEN, opening, PINK, playOut, POCKETS, SPOTS, TABLE, TAKES, YELLOW } from '../../play/20270204/snooker-table-data.js';
 import { frame } from './snooker-visitors.mjs';
 
 const { create, step, STEP } = core, R = BALL.radius, D = 2 * R;

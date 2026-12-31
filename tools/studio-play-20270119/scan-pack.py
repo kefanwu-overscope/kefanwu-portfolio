@@ -1,6 +1,6 @@
 """python -X utf8 scan-pack.py <folder of scan-bake.py's raw files> <checkout>      (needs numpy and Pillow)
-Makes what the website loads for POINT CLOUD NINE out of what Blender made: assets/play/20270203/scanner/* (names carry the first 16 signs of their SHA-256)
-and play/20270203/scan-hall.js, the list of it that the rules, the scene and the tests read. Nothing in an older dated folder is touched: those are online and fixed.
+Makes what the website loads for POINT CLOUD NINE out of what Blender made: assets/play/20270204/scanner/* (names carry the first 16 signs of their SHA-256)
+and play/20270204/scan-hall.js, the list of it that the rules, the scene and the tests read. Nothing in an older dated folder is touched: those are online and fixed.
 
 depth.bin.gz    the hall: rows from the top, one 12-bit number a point, 4095 * ln(metres / near) / ln(far / near), kept as the difference from what the three neighbours let one
                 expect (the median predictor of lossless JPEG), low bytes first, then the high halves, two of them in a byte; gzipped.
@@ -10,7 +10,7 @@ things.webp     the same 27 in the hall's light, nine beside each other, three r
 import sys, os, io, json, gzip, hashlib, re
 import numpy as np
 from PIL import Image
-RAW, SITE = sys.argv[1:3]; FOLDER = 'assets/play/20270203/scanner'; OUT = os.path.join(SITE, FOLDER); os.makedirs(OUT, exist_ok=True)
+RAW, SITE = sys.argv[1:3]; FOLDER = 'assets/play/20270204/scanner'; OUT = os.path.join(SITE, FOLDER); os.makedirs(OUT, exist_ok=True)
 NEAR, FAR = 1.0, 24.0; CELL = .25; SIDE = 96; PIC = 160; MASK = 24; GRID = .25; DEEP = .8      # metres; degrees; points; metres
 info = json.load(open(os.path.join(RAW, 'hall.json'))); deep, yaw, pitch, eye = info['deep'], info['yaw'], info['pitch'], info['eye']; made = []
 
@@ -57,7 +57,7 @@ order = np.random.default_rng(3).permutation(len(bot)); points = np.concatenate(
 files = dict(hall=write('hall', 'webp', webp(Image.open(raw('hall.png')).convert('RGB'), 80)), depth=write('depth', 'bin.gz', gzip.compress(depth, 9, mtime=0)), round=write('round', 'webp', webp(Image.open(raw('round.png')).convert('RGB'), 70)),
              things=write('things', 'webp', webp(sheet, 84, alpha_quality=90)), shapes=write('things', 'bin.gz', gzip.compress(b''.join(blocks), 9, mtime=0)), cards='assets/play/20270119/scanner/cards.fc7d926b7197f632.webp')
 js = lambda q: re.sub(r'"([a-zA-Z]+)": ', r'\1: ', json.dumps(q)).replace('"', "'")
-open(os.path.join(SITE, 'play/20270203/scan-hall.js'), 'w', encoding='utf8', newline='\n').write('''// Made by tools/studio-play-20270119/scan-pack.py from the hall's Blender model (layout version %d, without the stands that are gone). Do not edit: make it again.
+open(os.path.join(SITE, 'play/20270204/scan-hall.js'), 'w', encoding='utf8', newline='\n').write('''// Made by tools/studio-play-20270119/scan-pack.py from the hall's Blender model (layout version %d, without the stands that are gone). Do not edit: make it again.
 // Angles in degrees as the eye in the scanner's booth sees them: yaw 0 looks down the hall to the doors, + to the right; pitch 0 is level, + up.
 // The game's points are calculated from that model. The project's scanner has not measured this hall.
 export const HALL = Object.freeze(%s);

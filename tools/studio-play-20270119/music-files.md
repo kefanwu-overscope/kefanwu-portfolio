@@ -1,6 +1,6 @@
 # The files of a game's music: what the player takes
 
-For the one who writes the pieces. The player is `play/20270203/music.js`, the tool that packs is `music-pack.mjs`; how a game uses it: `README.md`, "Music".
+For the one who writes the pieces. The player is `play/20270204/music.js`, the tool that packs is `music-pack.mjs`; how a game uses it: `README.md`, "Music".
 Hand over WAV files; `node tools/studio-play-20270119/music-pack.mjs <folder>` makes the MP3 files and the list, and refuses what does not fit.
 The pieces of `music/scores/` (rendered by `music/render.mjs`) are taken over with one word: `node tools/studio-play-20270119/music-take.mjs drive`, again after every change of a piece.
 **Before the first release only:** the folder is under an immutable cache rule. Once it has been online, a changed piece goes into a new folder with a new date (`--to=`, the `folder` in `createMusic` of `music.js`, the rule in `vercel.json`).

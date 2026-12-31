@@ -2,7 +2,7 @@
 
 ## Project Arcade in place of the 3D Studio · 2026-12-30
 
-`experience.html` is a hall to walk through with fourteen games built on the projects. Start with
+`experience.html` is a hall to walk through with seventeen games built on the projects. Start with
 [tools/studio-play-20270119/arcade.md](tools/studio-play-20270119/arcade.md); where the sections below speak of the studio room, they describe what stood there before.
 
 ## Seventeen projects · 2026-12-24

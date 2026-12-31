@@ -3,8 +3,8 @@
 // window.__bench.shot({ light, view, level, state, camera, fov, clear }) draws one picture that can be repeated.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { loadRider, createRider, loadParkedBike, createParkedBike, BIKE } from '/play/20270203/ride-rider.js';
-import { noiseTexture } from '/play/20270203/ride-skin.js';
+import { loadRider, createRider, loadParkedBike, createParkedBike, BIKE } from '/play/20270204/ride-rider.js';
+import { noiseTexture } from '/play/20270204/ride-skin.js';
 const q = new URLSearchParams(location.search), canvas = document.getElementById('stage'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, 0.05, 900), sun = new THREE.DirectionalLight(), sky = new THREE.HemisphereLight(); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -2.2, right: 2.2, top: 2.2, bottom: -2.2, near: 1, far: 16 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.010; sun.shadow.radius = 2; scene.add(sun, sun.target, sky);

@@ -6,9 +6,9 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } 
 import { spawnSync } from 'node:child_process'; import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AHEAD, FRAME, LEVEL, PIECE, SEAM, createClock, createMusic, wanted } from '../../play/20270203/music.js';
-import { MUSIC } from '../../play/20270203/names.js';
-import { PLAYS } from '../../play/20270203/shell.js';
+import { AHEAD, FRAME, LEVEL, PIECE, SEAM, createClock, createMusic, wanted } from '../../play/20270204/music.js';
+import { MUSIC } from '../../play/20270204/names.js';
+import { PLAYS } from '../../play/20270204/shell.js';
 
 const at = (path) => fileURLToPath(new URL(`../../${path}`, import.meta.url)), FOLDERS = [...new Set(['20270127/loops', ...Object.values(MUSIC).map((one) => one.folder).filter(Boolean)])], RATES = [48000, 44100, 96000];
 const START = 20 * FRAME + 1105, LISTS = [[128, 40], [120, 40], [93, 24], [174, 64], [110, 32]].map(([bpm, beats]) => ({ rate: 48000, start: START, length: Math.round(beats * 60 / bpm * 48000 / 160) * 160, bpm: beats * 60 * 48000 / (Math.round(beats * 60 / bpm * 300) * 160), beats: 4 }));
@@ -67,7 +67,7 @@ test('a set may lie in a folder of its own: its list and its files are asked for
   const music = createMusic({ audio: { on: true, running: true, context, join() {}, ready: (f) => f() }, folder: 'https://x.test/', load: async (url) => { asked.push(new URL(url).pathname); if (/json$/.test(url)) return { ok: true, json: async () => JSON.parse(readFileSync(at(`assets/play/${mine.folder}/${mine.set}.json`), 'utf8')) }; throw new Error('offline'); }, saves: () => false, may: () => true, awake: () => true, clockwork: false });
   music.use({ set: mine.set, folder: mine.folder }); music.turn('start'); music.pump(); await music.idle(); assert.deepEqual(asked.map((path) => path.slice(path.indexOf('/assets/'))), [`/assets/play/${mine.folder}/${mine.set}.json`, `/assets/play/${mine.folder}/${mine.set}-base.mp3`]);
 });
-test('small and simple: what the frame loads for it, and how loud it may be', () => { assert.ok(statSync(at('play/20270203/music.js')).size < 22 * 1024); assert.ok(LEVEL <= 0.5 && AHEAD >= 2); assert.doesNotMatch(readFileSync(at('play/20270203/music.js'), 'utf8'), /setInterval|new Audio\(/); });
+test('small and simple: what the frame loads for it, and how loud it may be', () => { assert.ok(statSync(at('play/20270204/music.js')).size < 22 * 1024); assert.ok(LEVEL <= 0.5 && AHEAD >= 2); assert.doesNotMatch(readFileSync(at('play/20270204/music.js'), 'utf8'), /setInterval|new Audio\(/); });
 const encoder = spawnSync(process.env.FFMPEG || 'ffmpeg', ['-version']).error ? 'needs ffmpeg: on the path, or its place in FFMPEG' : false;
 test('the packing tool writes such a set (a noise that stands for music)', { skip: encoder }, async () => {
   const folder = mkdtempSync(join(tmpdir(), 'music-pack-')); try { const { tones } = await import('./music-tones.mjs'), { list } = tones(folder, { seconds: 10, score: { set: 'tiny', bpm: 120, beats: 4, kbps: 128, layers: { base: {}, drive: { heat: [0.2, 1], kbps: 96 } }, endings: { won: {} } } }); assert.equal(list.length, 480000); assert.equal(list.start, START); assert.deepEqual(readdirSync(folder).sort(), ['tiny-base.mp3', 'tiny-drive.mp3', 'tiny-won.mp3', 'tiny.json']); assert.deepEqual(list.layers.drive.heat, [0.2, 1]); assert.equal(statSync(join(folder, 'tiny-base.mp3')).size, list.layers.base.bytes); } finally { rmSync(folder, { recursive: true, force: true }); }

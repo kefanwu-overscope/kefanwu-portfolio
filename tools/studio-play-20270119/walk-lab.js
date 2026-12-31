@@ -1,9 +1,9 @@
 // The bench for the walking: the layout's hall in grey boxes, and a card where a play or a project page would open.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { createWalk } from '../../play/20270203/walk/walk.js';
-import { readHall, placeOf } from '../../play/20270203/walk/walk-hall.js';
-import { findPlay } from '../../play/20270203/shell.js';
+import { createWalk } from '../../play/20270204/walk/walk.js';
+import { readHall, placeOf } from '../../play/20270204/walk/walk-hall.js';
+import { findPlay } from '../../play/20270204/shell.js';
 
 const query = new URLSearchParams(location.search), canvas = document.getElementById('lab-canvas'), card = document.getElementById('lab-open'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const layout = await (await fetch(query.get('layout') || './hall/layout.json')).json(), hall = readHall(layout, { names: ({ game }) => ({ name: findPlay(game)?.sign, line: findPlay(game)?.line }) });

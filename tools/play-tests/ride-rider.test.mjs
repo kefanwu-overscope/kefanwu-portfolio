@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-const THREE = await import('three'), { readModel, turnBack, BONES, createSkins } = await import('../../play/20270203/ride-skin.js'), { BIKE, createRider, createParkedBike } = await import('../../play/20270203/ride-rider.js'), { STUFF, NAMES } = await import('../../play/20270203/ride-stuff.js');
+const THREE = await import('three'), { readModel, turnBack, BONES, createSkins } = await import('../../play/20270204/ride-skin.js'), { BIKE, createRider, createParkedBike } = await import('../../play/20270204/ride-rider.js'), { STUFF, NAMES } = await import('../../play/20270204/ride-stuff.js');
 const file = (n) => readFileSync(new URL(`../../assets/play/20270119/ride/${n}`, import.meta.url)), raw = (n) => { const b = gunzipSync(file(`${n}.glb.gz`)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
 const LEVELS = { near: [45000, 66000], middle: [20000, 28000], far: [7000, 11000], parked: [18000, 40000] }, models = {}; for (const n of Object.keys(LEVELS)) models[n] = await readModel(raw(n));
 

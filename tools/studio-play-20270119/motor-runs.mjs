@@ -4,8 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { hearRivals } from '../../play/20270203/race-motor.js';
-const [folder = 'runs', from = ''] = process.argv.slice(2), load = (file) => import(from && file.startsWith('drive') ? pathToFileURL(path.join(path.resolve(from), file)) : new URL(`../../play/20270203/${file}`, import.meta.url)), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), soft = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+import { hearRivals } from '../../play/20270204/race-motor.js';
+const [folder = 'runs', from = ''] = process.argv.slice(2), load = (file) => import(from && file.startsWith('drive') ? pathToFileURL(path.join(path.resolve(from), file)) : new URL(`../../play/20270204/${file}`, import.meta.url)), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), soft = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
 fs.mkdirSync(folder, { recursive: true }); const write = (name, run) => { fs.writeFileSync(path.join(folder, `${name}.json`), JSON.stringify(run)); console.log(name, (run.frames.length / 60).toFixed(1), 's'); }, r3 = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === 'number' ? +v.toFixed(5) : v)));
 const COUNT = 3; // seconds before the lamps go out: the drive is switched on
 const waiting = () => Array.from({ length: COUNT * 60 }, (_, k) => ({ speed: 0, push: 0, ready: soft((k / 60 - 0.45) / 1.4) }));

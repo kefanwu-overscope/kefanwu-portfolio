@@ -1,4 +1,4 @@
-"""Finds the numbers of play/20270203/hall/hall-tone.js: what Blender's view transform AgX with the look "Medium High Contrast" did to
+"""Finds the numbers of play/20270204/hall/hall-tone.js: what Blender's view transform AgX with the look "Medium High Contrast" did to
 the approved pictures, in the steps in which AgX does it: a matrix, the logarithm, the look's change of colour, one curve, the hue drawn
 part of the way back to where it was, a matrix. The reference is Blender's own colour configuration. It is fitted on the hall's own paints
 (the palette of the manifest) in all the light they get, with the drawn pictures' step of 1.16 in colour before it, and on any colour at all.

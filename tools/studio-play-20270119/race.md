@@ -5,11 +5,11 @@ The autocross (`steering`) and the brake lap (`brakeSim`). Rules only, no pictur
 
 | file | what |
 |---|---|
-| `play/20270203/race-core.js` | shared: step, seeded chance, hand wheel, free play, rack, the car |
-| `play/20270203/race-course.js` | the published course as a road, drawn 1.5 times its true size (`LARGER`): middle, normals, driving line, corners |
-| `play/20270203/race-rush.js` | the feeling of speed: race-rush.md |
-| `play/20270203/steering-core.js`, `steering-course.js` | the autocross, full core contract, and its course: steering.md |
-| `play/20270203/brake-core.js` | the brake lap, full core contract |
+| `play/20270204/race-core.js` | shared: step, seeded chance, hand wheel, free play, rack, the car |
+| `play/20270204/race-course.js` | the published course as a road, drawn 1.5 times its true size (`LARGER`): middle, normals, driving line, corners |
+| `play/20270204/race-rush.js` | the feeling of speed: race-rush.md |
+| `play/20270204/steering-core.js`, `steering-course.js` | the autocross, full core contract, and its course: steering.md |
+| `play/20270204/brake-core.js` | the brake lap, full core contract |
 | `tools/play-tests/{race,steering,brake}-core.test.mjs` | `node --test tools/play-tests/*.test.mjs` |
 
 Two cores and not one, so that each has the contract's own names (`STEP`, `create`, `step`, `result`, `bot`) and a play loads only what it needs.

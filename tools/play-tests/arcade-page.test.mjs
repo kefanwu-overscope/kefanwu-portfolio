@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync, existsSync } from 'node:fs';
 import { posix } from 'node:path';
-import { PLAYS } from '../../play/20270203/shell.js';
+import { PLAYS } from '../../play/20270204/shell.js';
 
 const url = (path) => new URL(`../../${path}`, import.meta.url), text = (path) => readFileSync(url(path), 'utf8'), page = text('experience.html'), SCRIPT = 'arcade-20270122.js';
 const THREE = { three: 'vendor/three/0.185.0/build/three.module.js' }, resolve = (from, name) => (name === 'three' ? THREE.three : name.startsWith('three/addons/') ? `vendor/three/0.185.0/examples/jsm/${name.slice(13)}` : posix.normalize(posix.join(posix.dirname(from), name)));

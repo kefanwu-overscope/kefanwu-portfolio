@@ -1,11 +1,11 @@
-// Players for the solo game (play/20270203/solo-core.js): people with a delay of their own, unsteady fingers, a limit to their speed, slips and wrong keys; and habits
+// Players for the solo game (play/20270204/solo-core.js): people with a delay of their own, unsteady fingers, a limit to their speed, slips and wrong keys; and habits
 // that look for a way round playing. The tests use them, and by itself this file prints what they make of every song:
 //   node tools/play-tests/solo-people.mjs [table | habits | delay | endless] [song]
 // The songs are the real ones as soon as solo-songs.js has them, and the stand-ins. A person sees the tiles, never what the rules have worked out about them (the
 // measured delay, the windows). How steady people are is an assumption: tapping to a beat scatters by some 20 to 30 ms without training and by 10 to 15 with much of it; reading tiles adds to that.
 import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import * as core from '../../play/20270203/solo-core.js';
+import * as core from '../../play/20270204/solo-core.js';
 import { STANDINS } from './solo-standins.mjs';
 
 const { STEP } = core;
@@ -63,7 +63,7 @@ export const walker = ({ each = 0.32, sd = 0.05, wrong = 0.01 } = {}) => (state,
 export const WALKERS = Object.freeze({ beginner: walker({ each: 0.55, sd: 0.1, wrong: 0.02 }), casual: walker({ each: 0.38, sd: 0.07, wrong: 0.01 }), good: walker({ each: 0.24, sd: 0.04, wrong: 0.005 }), expert: walker({ each: 0.17, sd: 0.025, wrong: 0.002 }) });
 
 export async function realSongs() {
-  const file = new URL('../../play/20270203/solo-songs.js', import.meta.url); if (!existsSync(file)) return [];
+  const file = new URL('../../play/20270204/solo-songs.js', import.meta.url); if (!existsSync(file)) return [];
   try { const { SONGS, song } = await import(file.href); return SONGS.filter((one) => one.key !== 'canon').map((one) => song(one.key)); } catch (error) { console.log(`(solo-songs.js cannot be read now: ${error.message})`); return []; }
 }
 const LEVEL = ['easy', 'normal', 'hard'], pc = (x) => `${Math.round(100 * x)}`.padStart(3), at = (list, f) => mean(list.map(f));

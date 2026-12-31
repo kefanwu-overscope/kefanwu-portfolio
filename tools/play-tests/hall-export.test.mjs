@@ -1,6 +1,6 @@
 // node --test tools/play-tests/hall-export.test.mjs   the packed files of the hall: complete, within the budgets, nothing out of place
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { fileURLToPath } from 'node:url'; import { read } from '../studio-play-20270119/hall/web/phone.mjs'; import { limitsOf } from '../../play/20270203/hall/hall-quality.js'; import { tooHeavy } from '../../play/20270203/hall/hall-manifest.js';
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), hall = path.join(root, 'assets/play/20270203/hall'), OLD = '../../20270122/hall/', M = JSON.parse(fs.readFileSync(path.join(hall, 'manifest.json'), 'utf8')), layout = JSON.parse(fs.readFileSync(path.join(root, 'tools/studio-play-20270119/hall/layout.json'), 'utf8'));
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { fileURLToPath } from 'node:url'; import { read } from '../studio-play-20270119/hall/web/phone.mjs'; import { limitsOf } from '../../play/20270204/hall/hall-quality.js'; import { tooHeavy } from '../../play/20270204/hall/hall-manifest.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), hall = path.join(root, 'assets/play/20270204/hall'), OLD = '../../20270122/hall/', M = JSON.parse(fs.readFileSync(path.join(hall, 'manifest.json'), 'utf8')), layout = JSON.parse(fs.readFileSync(path.join(root, 'tools/studio-play-20270119/hall/layout.json'), 'utf8'));
 const size = (f) => fs.statSync(path.join(hall, f)).size, ZONE = Object.fromEntries(M.zones.map((z) => [z.id, z])), NEAR = ['racing', 'showpiece', 'center'], SLIM = M.zones.flatMap((z) => [z, z.far, ...(z.loose || [])].filter(Boolean)), LOOSE = M.zones.flatMap((z) => (z.loose || []).map((l) => ({ ...l, zone: z.id }))), bare = (z) => z.bare || { file: z.file, bytes: z.bytes }, light = (z) => z.far.bare || z.far;
 const head = (f) => { const b = zlib.gunzipSync(fs.readFileSync(path.join(hall, f))), n = b.readUInt32LE(12); assert.equal(b.toString('latin1', 0, 4), 'glTF', f); assert.equal(b.readUInt32LE(8), b.length, f); return { json: JSON.parse(b.toString('utf8', 20, 20 + n)), data: b.subarray(28 + n) }; };
 const triangles = (g) => g.nodes.filter((n) => n.mesh !== undefined).reduce((s, n) => s + g.meshes[n.mesh].primitives.reduce((q, p) => q + g.accessors[p.indices].count / 3, 0), 0); // as drawn: a wheel used four times counts four times
@@ -81,11 +81,11 @@ const door = (phone) => { const own = new Set(LOOSE.filter((l) => l.side === 'ne
 
 test('budgets of the first picture: triangles and bytes (the bench, hall-measure.cjs, has the exact ones)', () => {
   const computer = door(false), phone = door(true); console.log(`  computer ${computer.triangles} triangles, ${(computer.bytes / 1e6).toFixed(2)} MB; phone ${phone.triangles}, ${(phone.bytes / 1e6).toFixed(2)} MB; page and three.js ${PAGE / 1e6} MB besides`);
-  assert.ok(computer.triangles < 350000 - 60000, 'the floor mirrors some of it once more'); assert.ok(phone.triangles < 200000); assert.ok(computer.bytes < 3.0e6 - PAGE, 'the bench finds about 0.1 MB less than this sum'); assert.ok(phone.bytes < 2.0e6 - PAGE);
+  assert.ok(computer.triangles < 350000 - 60000, 'the floor mirrors some of it once more'); assert.ok(phone.triangles < 200000); assert.ok(computer.bytes < 3.1e6 - PAGE, 'the page finds 0.2 MB less than this sum (room-browser.cjs holds it to 3.0 MB)'); assert.ok(phone.bytes < 2.0e6 - PAGE);
 });
 
 // README.md, "What each zone may still weigh": thousands of bytes for a zone's own files, computer and phone.
-const MAY = { room: [285, 185], sign: [80, 0], 'sign-phone': [0, 75], entrance: [160, 95], racing: [790, 460], showpiece: [480, 320], center: [590, 355], music: [725, 390], workshop: [580, 290], pool: [340, 225], robots: [1110, 620] };
+const MAY = { room: [285, 185], sign: [80, 0], 'sign-phone': [0, 75], entrance: [460, 265], racing: [660, 375], showpiece: [480, 320], center: [590, 355], music: [725, 390], workshop: [680, 350], pool: [490, 295], robots: [1110, 620] };
 test('the whole hall, every exhibit seen from close by: 9 MB on a computer, 6 MB on a phone', () => {
   const taken = new Set(), whole = [PAGE + 4e4, PAGE + 4e4]; for (const z of M.zones) { // the walk's own scripts and letters: 0.04 MB more than PAGE
     const own = [0, 0], files = [z, z.far, ...(z.loose || [])].filter(Boolean); for (const f of files) { own[0] += f.bytes; own[1] += (f.phone || f).bytes; } own[0] += z.light.bytes + z.light.gainBytes; own[1] += z.light.smallBytes + z.light.gainBytes;
@@ -111,12 +111,12 @@ test('models: published files that exist, light around them, own ones in the zon
   let own = 0; for (const [id, it] of Object.entries(M.items)) { for (const m of it.models || []) { assert.ok(fs.existsSync(path.join(root, m.src)), m.src); assert.equal(m.matrix.length, 16); assert.ok(!/stage1-sources/.test(m.src)); assert.ok(m.ambient?.length === 6 && m.ambient.flat().every((x) => x >= 0 && x < 60), id + ' ambient'); } if (it.own) { own++; assert.ok(it.own.triangles > 3000); } } assert.ok(own >= 3);
 });
 
-test('project models stand inside their display cases, clear of the glass and the wall behind', async () => {
-  const { Matrix4, Vector3, Quaternion } = await import('../../vendor/three/0.185.0/build/three.module.js'); let cases = 0; for (const it of layout.items) { const m = M.items[it.id]?.models?.[0]; if (!m || !['aura', 'ftc', 'mk7-seat'].includes(it.id)) continue; cases++;
+test('the Mk.7 seat and the FTC robot stand on the decks of their machines, clear of the sides and the back', async () => {
+  const { Matrix4, Vector3, Quaternion } = await import('../../vendor/three/0.185.0/build/three.module.js'); let cases = 0; for (const it of layout.items) { const m = M.items[it.id]?.models?.[0]; if (!m || !['hot-seat', 'last-cone-standing'].includes(it.id)) continue; cases++;
     const { g, points } = readModel(m.src), hide = m.hide || [], a = it.turn * Math.PI / 180, [cx, cy] = it.box.center, low = [9, 9], high = [-9, -9], go = (i, above) => { const n = g.nodes[i], own = n.matrix ? new Matrix4().fromArray(n.matrix) : new Matrix4().compose(new Vector3(...(n.translation || [0, 0, 0])), new Quaternion(...(n.rotation || [0, 0, 0, 1])), new Vector3(...(n.scale || [1, 1, 1]))), to = above.clone().multiply(own);
       if (n.mesh !== undefined) for (const p of g.meshes[n.mesh].primitives) { if (hide.includes(g.materials[p.material]?.name)) continue; for (const q of points(p)) { const v = new Vector3(...q).applyMatrix4(to), x = v.x - cx, y = -v.z - cy; [Math.cos(a) * x + Math.sin(a) * y, Math.cos(a) * y - Math.sin(a) * x].forEach((e, k) => { low[k] = Math.min(low[k], e); high[k] = Math.max(high[k], e); }); } } for (const c of n.children || []) go(c, to); };
-    for (const i of g.scenes[g.scene || 0].nodes) go(i, new Matrix4().fromArray(m.matrix)); assert.ok(low[0] > -.744 && high[0] < .744 && low[1] > -.454 && high[1] < .435, `${it.id}: across ${low[0].toFixed(3)} to ${high[0].toFixed(3)}, deep ${low[1].toFixed(3)} to ${high[1].toFixed(3)}`); }
-  assert.equal(cases, 3);
+    for (const i of g.scenes[g.scene || 0].nodes) go(i, new Matrix4().fromArray(m.matrix)); assert.ok(low[0] > -1.04 && high[0] < 1.04 && low[1] > -.36 && high[1] < .73, `${it.id}: across ${low[0].toFixed(3)} to ${high[0].toFixed(3)}, deep ${low[1].toFixed(3)} to ${high[1].toFixed(3)}`); }
+  assert.equal(cases, 2); assert.equal(M.items['heavy-duty'].own.key, 'aurabot', 'AURA\'s robot is part of its machine');
 });
 
 test('ceiling in the floor: two small pictures of its shine, for the wide and the upright sign', () => {

@@ -1,13 +1,13 @@
 // The game's balls beside what was measured, and beside a second reckoning. The reckoning below is written from the papers alone (Newton and Euler for a solid sphere, Coulomb rubbing at each point it touches), not from
-// play/20270203/pool-physics.js, so that a slip in one of the two shows as a difference.
+// play/20270204/pool-physics.js, so that a slip in one of the two shows as a difference.
 //   node tools/play-tests/pool-measured.mjs          prints the tables; pool-measured.test.mjs keeps the limits
 // [A] Mathavan, Jackson, Parkin, Am. J. Phys. 77 (2009) 788: MEASURED on a snooker table with a high-speed camera: drag of a rolling and of a sliding ball, 31 rolling balls square into the cushion, one of them followed to its rolling
 // [B] the same, Proc. IMechE C 224 (2010) 1863: a RECKONING of the cushion, fitted to the balls of [A] under 1.5 m/s (0.98, 0.14). Nothing slanting and nothing with side was measured there; its figures 8 to 10 are the reckoning's
 // [C] the same, Sports Engineering 17 (2014): MEASURED: how fast and which way both balls go after five rolling cut shots; from full hits a bounce of 0.89 and a rubbing of 0.05
 // [D] Alciatore, TP A.14 (after Marlow 1995): rubbing between balls 0.00995 + 0.108 exp(-1.088 v)
 import { pathToFileURL } from 'node:url';
-import { line, makePhysics, POOL } from '../../play/20270203/pool-physics.js';
-import { SNOOKER } from '../../play/20270203/snooker-table-data.js';
+import { line, makePhysics, POOL } from '../../play/20270204/pool-physics.js';
+import { SNOOKER } from '../../play/20270204/snooker-table-data.js';
 
 export const G = 9.81, RAD = Math.PI / 180;
 export const PAPER = Object.freeze({ R: 0.02625, M: 0.1406, slide: 0.212, roll: 0.0128, sin: 0.4, e: 0.98, rub: 0.14 }); // sin: how far over the ball's middle the cushion touches, in radii [B]

@@ -18,7 +18,7 @@ const server = http.createServer((q, r) => {
   try {
     await page.goto(base);
     const loud = await page.evaluate(async () => { // the same strums straight out, and through the frame: how loud, how much of it pressed
-      const { guitarSound } = await import('/play/20270203/guitar-voice.js'), { createAudio } = await import('/play/20270203/audio.js'), { GUITARS } = await import('/play/20270203/guitar-map.js'), pickups = GUITARS.telecaster.pickups, rate = 48000, n = 3 * rate, out = {};
+      const { guitarSound } = await import('/play/20270204/guitar-voice.js'), { createAudio } = await import('/play/20270204/audio.js'), { GUITARS } = await import('/play/20270204/guitar-map.js'), pickups = GUITARS.telecaster.pickups, rate = 48000, n = 3 * rate, out = {};
       const chord = (v, delay) => [0, 2, 2, 1, 0, 0].map((f, s) => ({ t: 'pluck', s, f, v, d: delay + 0.012 * s })), lists = { 'one note': [{ t: 'pluck', s: 3, f: 5, v: 0.72, d: 0.3 }], 'a strum': chord(0.72, 0.3), 'the hardest strum, neck pickup': [{ t: 'control', pickup: 2 }, ...chord(1, 0.3)] };
       const dB = (v) => +(20 * Math.log10(v + 1e-12)).toFixed(1), told = (x) => { let top = 0, sum = 0; for (let i = 0.5 * rate; i < 2 * rate; i++) sum += x[i] * x[i]; for (const v of x) top = Math.max(top, Math.abs(v)); return { peak: dB(top), average: dB(Math.sqrt(sum / (1.5 * rate))) }; };
       for (const [name, list] of Object.entries(lists)) { out[name] = {};
@@ -30,7 +30,7 @@ const server = http.createServer((q, r) => {
       return out;
     });
     const models = await page.evaluate(async () => {
-      const THREE = await import('three'), { createModels } = await import('/play/20270203/models.js'), M = await import('/play/20270203/guitar-map.js'), out = {}, abort = new AbortController(), kept = [];
+      const THREE = await import('three'), { createModels } = await import('/play/20270204/models.js'), M = await import('/play/20270204/guitar-map.js'), out = {}, abort = new AbortController(), kept = [];
       const models = createModels({ own: (x) => { kept.push(x); return x; }, signal: abort.signal, renderer: null });
       for (const key of ['telecaster', 'education']) {
         const model = await models.detail(key), g = M.guitar(key); model.root.scale.setScalar(0.37); model.root.position.set(1.2, 0.8, -0.6); model.root.updateWorldMatrix(true, true); let across = 0, along = 0, hidden = 0;
@@ -47,7 +47,7 @@ const server = http.createServer((q, r) => {
       }
       abort.abort(); return out;
     });
-    const before = await page.evaluate(async () => { const { createAudio } = await import('/play/20270203/audio.js'), { guitarSound } = await import('/play/20270203/guitar-voice.js'), { GUITARS } = await import('/play/20270203/guitar-map.js'); window.audio = createAudio({ on: false }); window.sound = guitarSound({ pickups: GUITARS.telecaster.pickups, audio: window.audio }); window.sound.send([{ t: 'pluck', s: 2, f: 2, v: 0.7 }]); document.querySelector('#b').addEventListener('click', () => window.audio.set(true)); return window.sound.state; });
+    const before = await page.evaluate(async () => { const { createAudio } = await import('/play/20270204/audio.js'), { guitarSound } = await import('/play/20270204/guitar-voice.js'), { GUITARS } = await import('/play/20270204/guitar-map.js'); window.audio = createAudio({ on: false }); window.sound = guitarSound({ pickups: GUITARS.telecaster.pickups, audio: window.audio }); window.sound.send([{ t: 'pluck', s: 2, f: 2, v: 0.7 }]); document.querySelector('#b').addEventListener('click', () => window.audio.set(true)); return window.sound.state; });
     await page.tap('#b'); await page.waitForFunction(() => window.sound.state === 'running' && window.sound.way, null, { timeout: 5000 });
     const after = await page.evaluate(async () => { const s = { state: window.sound.state, way: window.sound.way, running: window.audio.running }; window.sound.dispose(); await new Promise((go) => setTimeout(go, 100)); s.left = window.sound.state; s.context = window.audio.context.state; window.audio.dispose(); await new Promise((go) => setTimeout(go, 200)); s.closed = window.audio.context.state; return s; });
     console.log(JSON.stringify({ loud, models, before, after, errors }, null, 1));

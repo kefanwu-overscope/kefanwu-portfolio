@@ -1,7 +1,7 @@
 // The shared light in numbers: the film curve, what a grade does, and that every picture the lists name is there and small.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'; import { registerHooks } from 'node:module';
 const ROOT = new URL('../../', import.meta.url); registerHooks({ resolve: (name, context, next) => (name === 'three' ? { url: new URL('vendor/three/0.185.0/build/three.module.js', ROOT).href, shortCircuit: true } : name.startsWith('three/addons/') ? { url: new URL(`vendor/three/0.185.0/examples/jsm/${name.slice(13)}`, ROOT).href, shortCircuit: true } : next(name, context)) });
-const { film, filmed, lookOf, numberOf, shown } = await import('../../play/20270203/light-film.js'), { SURFACES } = await import('../../play/20270203/light-surface.js'), { PLACES, ROOM } = await import('../../play/20270203/light-hall.js'), { CELLS, SHEET } = await import('../../play/20270203/light-plants.js'), THREE = await import('three');
+const { film, filmed, lookOf, numberOf, shown } = await import('../../play/20270204/light-film.js'), { SURFACES } = await import('../../play/20270204/light-surface.js'), { PLACES, ROOM } = await import('../../play/20270204/light-hall.js'), { CELLS, SHEET } = await import('../../play/20270204/light-plants.js'), THREE = await import('three');
 const grey = (v, look) => shown(filmed([v, v, v], look))[1];
 
 test('white lands at 243, black stays black, the middle rises evenly', () => {

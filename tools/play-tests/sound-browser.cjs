@@ -8,7 +8,7 @@ const WANTED = { press: [-27, -15], release: [-34, -20], clunk: [-27, -15], tick
   try {
     const page = await lab.open('room=0');
     const found = await page.evaluate(async () => {
-      const { createAudio, CUES, HUM } = await import('/play/20270203/audio.js'), rate = 48000, all = {};
+      const { createAudio, CUES, HUM } = await import('/play/20270204/audio.js'), rate = 48000, all = {};
       const heard = async (seconds, make) => {
         const context = new OfflineAudioContext(1, Math.round(seconds * rate), rate), audio = createAudio({ context, on: true });
         await make(audio, context); const data = (await context.startRendering()).getChannelData(0); let peak = 0, loudest = 0, last = 0; const window = Math.round(rate * 0.05);

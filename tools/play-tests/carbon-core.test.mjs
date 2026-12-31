@@ -1,8 +1,8 @@
-// The rules of the carbon seat's play: play/20270203/carbon-core.js. Run: node --test tools/play-tests/carbon-core.test.mjs
+// The rules of the carbon seat's play: play/20270204/carbon-core.js. Run: node --test tools/play-tests/carbon-core.test.mjs
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import * as C from '../../play/20270203/carbon-core.js';
+import * as C from '../../play/20270204/carbon-core.js';
 import { PEOPLE, round } from './carbon-players.mjs';
 
 const { CELLS, GRID, STEP, CLOTH_TAKES: FULL } = C;
@@ -22,7 +22,7 @@ const sound = (s) => {
 };
 
 test('the core is only rules: its contract, no page, no picture, no clock, no chance of its own', async () => {
-  const source = (await readFile(new URL('../../play/20270203/carbon-core.js', import.meta.url), 'utf8')).replace(/\/\/.*$/gm, '');
+  const source = (await readFile(new URL('../../play/20270204/carbon-core.js', import.meta.url), 'utf8')).replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(source, /\bimport\b|\bdocument\b|\bwindow\b|Math\.random|\bDate\b|performance|setTimeout|requestAnimationFrame|\bfetch\b/);
   for (const name of ['create', 'step', 'result', 'bot']) assert.equal(typeof C[name], 'function', name);
   assert.equal(STEP, 1 / 60);

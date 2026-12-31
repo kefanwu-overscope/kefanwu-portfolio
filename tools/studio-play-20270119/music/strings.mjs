@@ -1,7 +1,7 @@
 // Played strings: the electric guitar and the bass. The strings, the pick, the pickups and the coil are the Telecaster game's own model (guitar-dsp.js, read only);
 // what comes after the coil is ours here: the game's clean amplifier, its room and its limiter are left out, so that our gain stage gets the bare pickup.
-import { GuitarVoice, WIRING } from '../../../play/20270203/guitar-dsp.js';
-import { GUITARS } from '../../../play/20270203/guitar-map.js';
+import { GuitarVoice, WIRING } from '../../../play/20270204/guitar-dsp.js';
+import { GUITARS } from '../../../play/20270204/guitar-map.js';
 import { RATE, TAU, random, hash, shape, filter, eq, up, down, convolve, curveSound, pressed, ride, clamp, stereo, bend } from './dsp.mjs';
 
 const OPEN = [40, 45, 50, 55, 59, 64];

@@ -1,4 +1,4 @@
-// FULL THROTTLE's car a second time, from the textbook and by another way of counting, so that the first one can be checked. It shares the figures (CAR, TYRE) with play/20270203/drive-car.js and nothing else.
+// FULL THROTTLE's car a second time, from the textbook and by another way of counting, so that the first one can be checked. It shares the figures (CAR, TYRE) with play/20270204/drive-car.js and nothing else.
 //   node tools/play-tests/drive-reference.mjs        both cars side by side: bends, brakes, spins, slopes, crests, kerbs, a lap in windows of a second, knocks against sums on paper
 // A game: no figure in here is a measurement or a result of the project.
 //   Where: ON THE ROAD'S SURFACE, in three dimensions: a unit vector that points where the car points and lies in the surface, the surface's own normal, velocity as an arrow in the surface. Weight falls into its parts by itself,
@@ -6,11 +6,11 @@
 //   What: Newton and Euler for a body on four springs (heave, pitch, roll against the road), four hubs, four spinning wheels, first-order lag of the slips, one lagged motor torque: 37 numbers.
 //   How: classical Runge-Kutta of fourth order, 1/6000 s, dry friction (brakes, differential) as a steep smooth curve. The game: semi-implicit, 1/480 s, dry friction by impulses.
 import { pathToFileURL } from 'node:url';
-import { CAR as C, WAKE, moveCar, newCar } from '../../play/20270203/drive-car.js';
-import { GROUND, TYRE as Y } from '../../play/20270203/drive-tyre.js';
-import { TOUCH, fence, touch } from '../../play/20270203/drive-touch.js';
-import { groundOf, read, road } from '../../play/20270203/drive-track.js';
-import { newMind, pilot } from '../../play/20270203/drive-rivals.js';
+import { CAR as C, WAKE, moveCar, newCar } from '../../play/20270204/drive-car.js';
+import { GROUND, TYRE as Y } from '../../play/20270204/drive-tyre.js';
+import { TOUCH, fence, touch } from '../../play/20270204/drive-touch.js';
+import { groundOf, read, road } from '../../play/20270204/drive-track.js';
+import { newMind, pilot } from '../../play/20270204/drive-rivals.js';
 import { flat } from './drive-search.mjs';
 const g = 9.81, lf = C.front, lr = C.wheelbase - C.front, half = C.track / 2, ms = C.mass - 4 * C.hub, px = [lf, lf, -lr, -lr], py = [half, -half, half, -half];
 const lim = (v, a, b) => Math.min(b, Math.max(a, v)), Bs = Math.tan(Math.PI / (2 * Y.shape));

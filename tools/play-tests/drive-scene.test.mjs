@@ -8,7 +8,7 @@ import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), PLAY = join(ROOT, 'play', '20270203'), ASSETS = join(ROOT, 'assets', 'play', '20270122', 'drive'), NOTES = readFileSync(join(ROOT, 'tools', 'studio-play-20270119', 'drive.md'), 'utf8');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), PLAY = join(ROOT, 'play', '20270204'), ASSETS = join(ROOT, 'assets', 'play', '20270122', 'drive'), NOTES = readFileSync(join(ROOT, 'tools', 'studio-play-20270119', 'drive.md'), 'utf8');
 const base = join(ROOT, 'vendor', 'three', '0.185.0'), THREE_AT = pathToFileURL(join(base, existsSync(join(base, 'build')) ? 'build/three.module.js' : 'three.module.js')).href;
 registerHooks({ resolve: (name, context, next) => (name === 'three' ? { url: THREE_AT, shortCircuit: true } : next(name, context)) });
 const FILES = readdirSync(PLAY).filter((f) => /^drive.*\.(js|css)$/.test(f)), read = (f) => readFileSync(join(PLAY, f), 'utf8'), load = (f) => import(pathToFileURL(join(PLAY, f)).href);

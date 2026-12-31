@@ -2,10 +2,10 @@
 
 | file | |
 | --- | --- |
-| `play/20270203/ride-core.js` | the game: `STEP`, `create`, `step`, `result`, `bot`, `pose`, `haze`, `frost`, `advice` |
-| `play/20270203/ride-course.js` | the climates and the road as data, and the sums that turn a seed into a road |
-| `play/20270203/ride-heat.js` | the body, the lever, the cooling module |
-| `play/20270203/ride-bot.js` | a player for tests, films and the start screen |
+| `play/20270204/ride-core.js` | the game: `STEP`, `create`, `step`, `result`, `bot`, `pose`, `haze`, `frost`, `advice` |
+| `play/20270204/ride-course.js` | the climates and the road as data, and the sums that turn a seed into a road |
+| `play/20270204/ride-heat.js` | the body, the lever, the cooling module |
+| `play/20270204/ride-bot.js` | a player for tests, films and the start screen |
 | `tools/play-tests/ride-core.test.mjs` | the tests, 10 to 30 s |
 | `tools/play-tests/ride-search.mjs` | the simulated visitors, and the searches behind the numbers below |
 | `tools/studio-play-20270119/ride-rider.md` | the rider and the motorbike (somebody else's work) |

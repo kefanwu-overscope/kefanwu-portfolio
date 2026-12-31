@@ -14,7 +14,7 @@ const wrong = [], check = (name, ok, what = '') => { if (!ok) { wrong.push(`${na
 
 // ---- in the page: a tape behind the solo's gate, a fit of the two clocks, a player who is sent off with a list of keys ----
 const inside = async () => {
-  const lab = window.__lab, { band, audio, core } = lab, { GuitarVoice } = await import('/play/20270203/guitar-dsp.js'), { soloEvents, LEAD } = await import('/play/20270203/solo-band.js'), { GUITARS } = await import('/play/20270203/guitar-map.js'), pickups = GUITARS.telecaster.pickups;
+  const lab = window.__lab, { band, audio, core } = lab, { GuitarVoice } = await import('/play/20270204/guitar-dsp.js'), { soloEvents, LEAD } = await import('/play/20270204/solo-band.js'), { GUITARS } = await import('/play/20270204/guitar-map.js'), pickups = GUITARS.telecaster.pickups;
   const wait = (n) => new Promise((go) => setTimeout(go, n)); while (!band.nodes || !band.ready) await wait(10); const c = audio.context, rate = c.sampleRate;
   // (on a busy computer Chrome now and then tells two blocks running the same currentFrame, though none is lost: the tape counts for itself)
   await c.audioWorklet.addModule(URL.createObjectURL(new Blob(["registerProcessor('tape', class extends AudioWorkletProcessor { process(i) { this.f = this.f === undefined ? currentFrame : Math.max(this.f + 128, currentFrame); this.port.postMessage([this.f, i[0][0]?.slice() || null, i[1][0]?.slice() || null, i[2][0]?.slice() || null]); return true; } })"], { type: 'text/javascript' })));

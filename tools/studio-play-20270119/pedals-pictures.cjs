@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), { pathToFileURL } = require('node:url'), { chromium } = require(process.env.PLAYWRIGHT_MODULE);
 const OUT = path.resolve(process.argv[2]), W = 1600, H = 900, INK = '#191919', SOFT = '#5f5f5f', GRID = '#e6e6e6', BLUE = '#257de0', ORANGE = '#f47230', AQUA = '#00a080', GREY = '#8a8a8a';
 (async () => {
-  const M = await import(pathToFileURL(path.join(__dirname, 'pedals-measure.mjs'))), { PEDALS, BOARDS, soft, hard } = await import(pathToFileURL(path.resolve(__dirname, '../../play/20270203/guitar-pedals.js'))), { R, LONG, dB } = M, pages = [], numbers = {};
+  const M = await import(pathToFileURL(path.join(__dirname, 'pedals-measure.mjs'))), { PEDALS, BOARDS, soft, hard } = await import(pathToFileURL(path.resolve(__dirname, '../../play/20270204/guitar-pedals.js'))), { R, LONG, dB } = M, pages = [], numbers = {};
   const text = (x, y, s, { size = 18, fill = SOFT, at = 'start', weight = 400 } = {}) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${at}" font-weight="${weight}">${s}</text>`, line = (x1, y1, x2, y2, c = GRID, w = 1, more = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${more}/>`, curve = (pts, c, w = 2, more = '') => `<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${more} points="${pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}"/>`;
   const page = (name, title, sub, body) => pages.push([name, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Segoe UI, Arial, sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${text(60, 64, title, { size: 32, fill: INK, weight: 600 })}${text(60, 98, sub, { size: 19 })}${body}</svg>`]);
 

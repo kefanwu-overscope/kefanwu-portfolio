@@ -5,7 +5,7 @@ const KEYS = { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'Arr
 async function hand(page, how, { who = 'good', seed = 1, step = 1 / 60 } = {}) {
   const { width: W, height: H } = page.viewportSize(), cdp = how === 'touch' ? await page.context().newCDPSession(page) : null;
   await page.evaluate(async ([who, seed, how]) => {
-    const people = await import('/tools/play-tests/scan-people.mjs'), core = await import('/play/20270203/scan-core.js'), { EYE } = await import('/play/20270203/scan-cloud.js'), play = window.__exp.play, D = Math.PI / 180; play.manual(true);
+    const people = await import('/tools/play-tests/scan-people.mjs'), core = await import('/play/20270204/scan-core.js'), { EYE } = await import('/play/20270204/scan-cloud.js'), play = window.__exp.play, D = Math.PI / 180; play.manual(true);
     let act = core.player(people.PEOPLE[who])(seed); if (how === 'keys') act = people.onKeys(act); let mark = null;
     const farAt = (x, y) => play.state.things.find((t) => x > t.box[0] - 1 && x < t.box[2] + 1 && y > t.box[1] - 1 && y < t.box[3] + 1)?.d ?? 8, spot = (x, y) => { const { camera, THREE } = play.context, v = new THREE.Vector3(Math.sin(x * D) * Math.cos(y * D), Math.sin(y * D), -Math.cos(x * D) * Math.cos(y * D)).multiplyScalar(farAt(x, y)).add(EYE).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, v.z]; };
     // (the view stands a little beside the scanner's eye, so a thing is seen where its distance puts it)

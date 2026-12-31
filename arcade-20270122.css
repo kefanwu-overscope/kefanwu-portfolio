@@ -1,5 +1,5 @@
 /* Project Arcade, the page (experience.html): the white picture while the hall comes, the small controls over it, and the page for a browser without WebGL.
-   The interface of walking has its own file (play/20270203/walk/walk.css); the colours named --walk-* stand there. */
+   The interface of walking has its own file (play/20270204/walk/walk.css); the colours named --walk-* stand there. */
 
 /* The files hold every weight, so one of each is enough. The games ask for the same two. Until the first picture stands only Inter Tight is used: 48 KB less to wait for. */
 @font-face { font-family: "Inter"; font-weight: 400 700; font-display: swap; src: url("assets/fonts/Inter-600.woff2") format("woff2"); }
@@ -31,7 +31,7 @@ body { overflow: hidden; color: #0b1118; font: 500 16px/1.4 "Inter Tight", syste
 
 /* white, like the site, until the first picture stands; behind it, soft and pale, the view one is about to get (a picture of the hall itself, 9 KB) */
 .arcade-loader { position: fixed; z-index: 20; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; transition: opacity 0.4s linear; }
-.arcade-loader::before { content: ""; position: absolute; z-index: -1; inset: -24px; background: linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)), url("assets/play/20270203/home/door-wide.webp") center / cover no-repeat; filter: blur(7px); }
+.arcade-loader::before { content: ""; position: absolute; z-index: -1; inset: -24px; background: linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)), url("assets/play/20270204/home/door-wide.webp") center / cover no-repeat; filter: blur(7px); }
 @media (orientation: portrait) { .arcade-loader::before { background-image: linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)), url("assets/play/20270122/door-upright-2.webp"); } }
 .arcade-loader.is-done { opacity: 0; pointer-events: none; }
 .arcade-loader p { margin: 0; }

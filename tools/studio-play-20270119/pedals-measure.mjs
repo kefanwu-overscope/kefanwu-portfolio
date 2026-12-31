@@ -1,12 +1,12 @@
-// Proof without ears for the pedals: plays the guitar's own sound code through the board's own sound code (play/20270203/guitar-pedals.js) in node and measures.
+// Proof without ears for the pedals: plays the guitar's own sound code through the board's own sound code (play/20270204/guitar-pedals.js) in node and measures.
 //   node pedals-measure.mjs              loudness of every board and pedal against Clean, sustain, false tones, what a step of the switch does, processor time
 //   node pedals-measure.mjs even         the table EVEN of guitar-pedals.js, worked out anew
 // The tests (tools/play-tests/guitar-pedals.test.mjs) and the pictures (pedals-pictures.cjs) use the functions.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GuitarVoice, OPEN_HZ } from '../../play/20270203/guitar-dsp.js';
-import { Board, BOARDS, PEDALS, Four, soft, softSum, hard, hardSum } from '../../play/20270203/guitar-pedals.js';
-import { CHORDS } from '../../play/20270203/guitar-core.js';
+import { GuitarVoice, OPEN_HZ } from '../../play/20270204/guitar-dsp.js';
+import { Board, BOARDS, PEDALS, Four, soft, softSum, hard, hardSum } from '../../play/20270204/guitar-pedals.js';
+import { CHORDS } from '../../play/20270204/guitar-core.js';
 import { kind, tone, dB, rms, peak, clicks } from './guitar-analyse.mjs';
 export { tone, dB, rms, peak, clicks };
 

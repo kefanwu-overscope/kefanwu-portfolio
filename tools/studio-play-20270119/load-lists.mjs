@@ -8,8 +8,8 @@ import { createRequire } from 'node:module';
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { PLAYS, RELEASE } from '../../play/20270203/shell.js';
-import { NAMES } from '../../play/20270203/names.js';
+import { PLAYS, RELEASE } from '../../play/20270204/shell.js';
+import { NAMES } from '../../play/20270204/names.js';
 
 const ROOT = new URL('../../', import.meta.url), HERE = `play/${RELEASE}/`, FILE = `${HERE}load-list.js`, text = (path) => readFileSync(new URL(path, ROOT), 'utf8'), bare = (path) => path.split('?')[0];
 const resolve = (from, name) => (name === 'three' ? 'vendor/three/0.185.0/build/three.module.js' : name.startsWith('three/addons/') ? `vendor/three/0.185.0/examples/jsm/${name.slice(13)}` : posix.normalize(posix.join(posix.dirname(bare(from)), name)));

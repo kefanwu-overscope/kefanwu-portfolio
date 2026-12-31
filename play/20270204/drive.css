@@ -1,0 +1,75 @@
+/* FULL THROTTLE (drive): the few things on its screen that race-hud.css does not have. Same letters, same slant, same colours (its variables). */
+.drive-load { position: absolute; inset: 0; z-index: 40; overflow: hidden; background: #16202b; color: #fff; transition: opacity .38s ease; font: 800 16px/1 "Race", "Inter Tight", system-ui, sans-serif; }
+.drive-load[data-gone] { opacity: 0; pointer-events: none; }
+.drive-load .pic, .drive-load .dark { position: absolute; inset: 0; }
+.drive-load .pic { background-position: 62% 60%; background-size: cover; }
+.drive-load .dark { background: linear-gradient(100deg, rgba(9, 15, 24, .66), rgba(9, 15, 24, .30) 46%, rgba(9, 15, 24, .05) 72%); }
+.drive-load .words { position: absolute; left: max(24px, 4vw); bottom: max(34px, 7vh); width: min(620px, calc(100vw - 48px)); }
+.drive-load .name { margin: 0; font-size: clamp(54px, 9.4vw, 132px); line-height: .84; letter-spacing: -.04em; text-transform: uppercase; transform: skewX(-12deg); transform-origin: 0 100%; }
+.drive-load .name span { display: block; }
+.drive-load .bar { margin-top: 26px; height: 8px; background: rgba(255, 255, 255, .28); transform: skewX(-12deg); overflow: hidden; }
+.drive-load .bar i { display: block; height: 100%; background: #ffc51f; transform: scaleX(0); transform-origin: 0 50%; transition: transform .18s linear; }
+
+.rh[data-layout="tall"][data-game="drive"] .choose { right: 28px; }
+
+
+/* on a phone: the camera beside the pause */
+.rh .drive-touch { display: none; }
+.rh[data-touch][data-screen="race"] .drive-touch { display: block; position: absolute; z-index: 3; right: 119px; top: 10px; } /* (in the upper bar: the great words pass below it) */
+.rh[data-layout="low"][data-touch][data-screen="race"] .drive-touch { top: 84px; right: 30px; } @media (max-height: 350px) { .rh[data-layout="low"][data-touch][data-screen="race"] .drive-touch { top: 10px; right: 284px; } } /* (else it lies on the speed) */
+.rh .drive-touch button { width: 48px; height: 48px; display: grid; place-items: center; background: var(--glass); transform: skewX(var(--slant)); }
+.rh .drive-touch svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+/* on the narrowest phones the camera stands under the map */
+@media (max-width: 340px) { .rh[data-layout="tall"][data-touch][data-screen="race"] .drive-touch { top: 146px; right: 16px; } }
+
+/* who drives, when the game shows itself */
+.rh .drive-tag { position: absolute; left: 50%; bottom: calc(56 * var(--u)); transform: translateX(-50%) skewX(var(--slant)); display: flex; align-items: stretch; white-space: nowrap; font-size: max(16px, calc(20 * var(--u))); }
+.rh .drive-tag b, .rh .drive-tag span { padding: 12px 18px; background: var(--glass-deep); font-weight: 700; }
+.rh .drive-tag b { background: var(--accent); color: var(--on-accent); }
+.rh[data-layout="tall"] .drive-tag { font-size: 14.5px; } .rh[data-layout="tall"] .drive-tag :is(b, span) { padding: 12px 13px; }
+.rh[data-layout="tall"][data-home] .map, .rh[data-home] .drive-touch, .rh[data-show] .thumbs, .rh[data-show] .drive-touch, .rh[data-show] .apron { display: none !important; }
+.rh .end .drive-word { position: absolute; margin: 0; right: calc(78 * var(--u)); bottom: calc(318 * var(--u)); text-align: right; font: 700 calc(26 * var(--u))/1.2 var(--display); letter-spacing: -.01em; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
+.rh[data-layout="tall"] .end .drive-word { left: 30px; right: 24px; text-align: left; top: 188px; bottom: auto; font-size: 18px; }
+.rh[data-layout="low"] .end .drive-word { left: auto; right: 34px; bottom: 147px; font-size: 16px; } .rh.rh[data-layout="low"][data-game="drive"] .end .facts { right: 20px; bottom: 84px; } .rh.rh[data-layout="low"][data-game="drive"] .end .facts div { padding: 8px 14px; }
+.rh[data-game="drive"]:not([data-layout="tall"]) .end .facts { gap: 0; right: calc(56 * var(--u)); bottom: calc(202 * var(--u)); } /* (kerbs pass under the small figures) */
+/* fingers and the mouse go through the interface to the picture, except on what can be pressed */
+.play-hud > .rh { pointer-events: none; }
+.play-hud > .rh :is(button, .pad, .lever, section.pause, section.end) { pointer-events: auto; }
+@media (max-width: 380px) { .rh[data-layout="tall"][data-game="drive"] .pad { left: 26px; width: 146px; } }
+
+/* while it stands still nothing of the race shows through; a phone has no P key; and the ring round the large button stays inside the picture */
+.rh[data-game="drive"][data-screen="pause"] > .race { visibility: hidden; }
+.rh[data-layout="tall"][data-game="drive"] .again .yes:focus-visible { outline-color: var(--on-accent); outline-offset: -7px; }
+/* the word on the result keeps clear of the board; on a narrow phone the points stay inside the picture */
+.rh[data-game="drive"]:not([data-layout="tall"]) .end .drive-word { max-width: calc(590 * var(--u)); text-wrap: balance; padding: .2em .55em .28em; background: var(--glass-deep); } .rh[data-layout="low"][data-game="drive"] .end .drive-word { max-width: 350px; } .rh.tight[data-layout="low"][data-game="drive"] .end .drive-word { max-width: calc(100% - 424px); bottom: 88px; }
+@media (max-height: 700px) { .rh[data-layout="tall"][data-game="drive"] .end .drive-word { top: 171px; font-size: 15px; } .rh[data-layout="tall"][data-game="drive"] .end .drive-word.is-time { top: 187px; } } @media (max-width: 340px) { .rh[data-layout="tall"][data-game="drive"] .end .drive-word:not(.is-time) { top: 156px; } }
+
+/* the dial (drive-dial.js): the speed large in the ring, the ring the push of the motor or the bite of the brakes, the tyres' grip in a small circle. The interface's own figure and strip make room */
+.rh[data-game="drive"] .dial .foot, .rh[data-game="drive"] .dial .revline, .rh[data-game="drive"] .dial .gear { display: none !important; }
+.rh[data-game="drive"] .dial .port { position: absolute; inset: 0; width: auto; height: auto; }
+.rh .drive-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rh .drive-ring .seg { fill: rgba(255, 255, 255, .24); } .rh .drive-ring .seg.on { fill: var(--white); } .rh .drive-ring .seg.near.on { fill: var(--accent); } .rh .port[data-brake] .drive-ring .seg.on { fill: var(--limit, #e2200f); }
+.rh .drive-line { display: none; }
+.rh .drive-speed { position: absolute; white-space: nowrap; transform: skewX(var(--slant)); }
+.rh .drive-speed b { display: block; font-weight: 800; letter-spacing: -.05em; line-height: .8; } .rh .drive-speed span { font-size: max(15px, calc(23 * var(--u))); letter-spacing: -.01em; }
+.rh[data-layout="wide"] .drive-speed { left: calc(62 * var(--u)); width: calc(246 * var(--u)); top: calc(95 * var(--u)); text-align: center; } .rh[data-layout="wide"] .drive-speed b { font-size: calc(116 * var(--u)); } .rh[data-layout="wide"] .drive-speed span { display: block; margin-top: calc(14 * var(--u)); opacity: .82; }
+.rh .drive-grip { position: absolute; overflow: visible; }
+.rh .drive-grip .pane { fill: var(--glass-deep); stroke: rgba(255, 255, 255, .92); stroke-width: 3.5; } .rh .drive-grip .half { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1.5; } .rh .drive-grip .cross { fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 2; }
+.rh .drive-grip .arm { fill: none; stroke: currentColor; stroke-width: 4; opacity: .55; } .rh .drive-grip .dot { fill: currentColor; }
+.rh .drive-grip[data-mood="near"] { color: var(--accent); } .rh .drive-grip[data-mood="over"] { color: #ff4a35; } .rh .drive-grip[data-mood="over"] .pane { stroke: #ff4a35; }
+.rh[data-layout="wide"] .drive-grip { right: 0; bottom: calc(-6 * var(--u)); width: calc(104 * var(--u)); height: calc(104 * var(--u)); }
+/* on a phone: a strip in place of the ring */
+.rh:is([data-layout="tall"], [data-layout="low"]) .drive-ring { display: none; }
+.rh:is([data-layout="tall"], [data-layout="low"]) .drive-line { display: flex; gap: 3px; position: absolute; align-items: flex-end; transform: skewX(var(--slant)); }
+.rh .drive-line i { flex: 1; height: calc(26% + 74% * var(--t) * var(--t)); background: rgba(255, 255, 255, .24); } .rh .drive-line i.on { background: var(--white); } .rh .drive-line i.near.on { background: var(--accent); } .rh .port[data-brake] .drive-line i.on { background: var(--limit, #e2200f); }
+.rh[data-layout="tall"] .drive-line { left: 96px; right: 186px; bottom: 12px; height: 34px; } .rh[data-layout="tall"] .drive-speed { right: 22px; bottom: 10px; display: flex; align-items: baseline; gap: 6px; } .rh[data-layout="tall"] .drive-speed b { font-size: 60px; } .rh[data-layout="tall"] .drive-speed span { font-size: 15px; }
+.rh[data-layout="tall"] .drive-grip { left: 22px; bottom: 9px; width: 58px; height: 58px; }
+.rh[data-layout="low"] .drive-line { left: 0; right: 0; bottom: 7px; height: 11px; gap: 2px; } .rh[data-layout="low"] .drive-speed { right: 2px; bottom: 24px; display: flex; align-items: baseline; gap: 5px; } .rh[data-layout="low"] .drive-speed b { font-size: 46px; } .rh[data-layout="low"] .drive-speed span { font-size: 14px; }
+.rh[data-layout="low"] .drive-grip { left: 0; top: 4px; width: 44px; height: 44px; }
+
+/* a word across an upright phone keeps inside it, the longest ("Back on track") too; on a phone on its side it leaves the plates at the left free */
+.rh[data-layout="low"][data-game="drive"] .call:not(:has(.big)) .slab { font-size: 42px; height: 54px; } @media (max-width: 600px) { .rh.rh[data-layout="low"][data-game="drive"] .call .slab { font-size: 38px; height: 52px; padding: 0 14px 0 12px; } .rh.rh[data-layout="low"][data-game="drive"] .call .bars3 { display: none; } }
+.rh[data-layout="tall"][data-game="drive"] .call:not(:has(.big)) .slab { font-size: min(62px, 10.2vw); height: min(78px, 13.4vw); padding: 0 20px 0 16px; gap: 10px; }
+.rh[data-layout="tall"][data-game="drive"] .call .slab small { font-size: clamp(14px, 4.6vw, 21px); }
+/* a phone on its side under the browser's own bars leaves some 340 px: six rows and the three answers below them */
+@media (max-height: 350px) { .rh.rh[data-layout="low"][data-game="drive"] .end .board { top: 106px; } .rh.rh[data-layout="low"][data-game="drive"] .end .row.me { height: 27px; } }

@@ -7,8 +7,8 @@
 //   node tools/play-tests/jet-search.mjs parts [seeds]     where on the course time is won, lost and spent, and where mishaps happen
 //   node tools/play-tests/jet-search.mjs rivals [seeds]    the three others by themselves
 //   node tools/play-tests/jet-search.mjs order [seeds]     a visitor of every skill from 0 to 1: how often the four change places, whom he passes, how long he has company
-import * as core from '../../play/20270203/jet-core.js';
-import { road } from '../../play/20270203/jet-course.js';
+import * as core from '../../play/20270204/jet-core.js';
+import { road } from '../../play/20270204/jet-course.js';
 
 export const mean = (list, of = (x) => x) => list.reduce((sum, one) => sum + of(one), 0) / Math.max(1, list.length);
 export const spread = (list) => { const m = mean(list); return Math.sqrt(mean(list, (x) => (x - m) ** 2)); };

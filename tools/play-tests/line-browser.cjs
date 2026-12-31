@@ -6,7 +6,7 @@ async function check(name, run) { try { const said = await run(); done.push(name
 const wants = (group) => group.includes(ONLY) || !ONLY;
 
 (async () => {
-  const lab = await bench(), started = Date.now(); let page, hooks; const { PLAYS } = await import('../../play/20270203/shell.js'), LINE = PLAYS.find((p) => p.key === 'lineFollower');
+  const lab = await bench(), started = Date.now(); let page, hooks; const { PLAYS } = await import('../../play/20270204/shell.js'), LINE = PLAYS.find((p) => p.key === 'lineFollower');
   const shot = (name) => page.screenshot({ path: `${OUT}/${name}.jpg`, type: 'jpeg', quality: 88 }), wait = (ms) => page.waitForTimeout(ms), phase = () => hooks((p) => p.phase), knobs = () => hooks((p) => p.state.cars[0].knobs), values = () => hooks((p) => ['p', 'i', 'd'].map((k) => p.control(k).value)), use = (one) => { page = one; hooks = page.hooks; };
   // a race driven to its end by the bot, time stepped by hand
   const toTheEnd = (skill) => hooks((p, skill) => { p.manual(true); p.bot(skill); p.start({ countdown: false }); let n = 0; while (p.phase !== 'done' && n++ < 400) p.step(0.5, { draw: false }); p.step(4); return [p.result, p.phase, n / 2]; }, skill);
@@ -58,7 +58,7 @@ const wants = (group) => group.includes(ONLY) || !ONLY;
       use(await lab.open(OPEN, { width, height, touch })); await page.phase('start'); await page.settled();
       for (const mode of ['loop', 'ribbon', 'switchback']) await check(`sight ${width}x${height} ${mode}: in every picture of a race the whole car and the road a metre ahead lie in what the interface leaves free`, async () => {
         const r = await page.evaluate(async (mode) => {
-          const p = window.__exp.play, { placeAt, road, laneAt, wrap } = await import('/play/20270203/line-course.js'); p.manual(false); if (p.playing !== mode) await p.mode(mode); while (p.phase !== 'start') await new Promise((go) => setTimeout(go, 20)); p.manual(true); p.bot(0.55); p.start({ countdown: false }); p.step(2.2); const way = road(p.state.course), c = p.context, V = c.THREE.Vector3, out = { n: 0, car: 0, road: 0, low: 1 };
+          const p = window.__exp.play, { placeAt, road, laneAt, wrap } = await import('/play/20270204/line-course.js'); p.manual(false); if (p.playing !== mode) await p.mode(mode); while (p.phase !== 'start') await new Promise((go) => setTimeout(go, 20)); p.manual(true); p.bot(0.55); p.start({ countdown: false }); p.step(2.2); const way = road(p.state.course), c = p.context, V = c.THREE.Vector3, out = { n: 0, car: 0, road: 0, low: 1 };
           const at = (s, a, up) => { const g = placeAt(way, wrap(way, s), a), v = new V(g.x, g.z + up, -g.y).project(c.stage.camera); return [(v.x + 1) / 2 * c.width, (1 - v.y) / 2 * c.height]; };
           while (p.phase === 'running' && p.state.cars[0].finish === null && out.n < 1500) { p.step(1 / 20, { rate: 60 }); const f = c.hud.free(), me = p.state.cars[0], a = laneAt(1) + me.off, inside = ([x, y]) => x > f.x && x < f.x + f.width && y > f.y && y < f.y + f.height, tail = at(me.s - 0.06, a, 0); out.n++; out.low = Math.min(out.low, (f.y + f.height - tail[1]) / f.height); if (!inside(tail) || !inside(at(me.s + 0.12, a, 0.05))) out.car++; if (!inside(at(me.s + 1, laneAt(1), 0))) out.road++; } return out;
         }, mode); assert.ok(r.n > 800, `${r.n} pictures`); assert.equal(r.car, 0); assert.equal(r.road, 0); return `${r.n} pictures, never nearer to the lower edge than ${Math.round(100 * r.low)} % of the height`;
@@ -88,7 +88,7 @@ const wants = (group) => group.includes(ONLY) || !ONLY;
       });
       for (const mode of ['loop', 'ribbon', 'switchback']) await check(`words: ${mode}: the arrow, the word and the road never say two things; the boards and the map turn with the road`, async () => {
         await hooks(async (p, mode) => { p.manual(false); p.bot(null); if (p.playing === mode) await p.mode(mode === 'loop' ? 'ribbon' : 'loop'); return p.mode(mode); }, mode); await page.phase('start');
-        const r = await page.evaluate(async () => { const p = window.__exp.play, core = await import('/play/20270203/line-core.js'), { road } = await import('/play/20270203/line-course.js'), out = { said: 0, against: [], turned: 0, arrows: 0, wrong: 0 }; let last = ['', '', ''], when = [-9, -9, -9];
+        const r = await page.evaluate(async () => { const p = window.__exp.play, core = await import('/play/20270204/line-core.js'), { road } = await import('/play/20270204/line-course.js'), out = { said: 0, against: [], turned: 0, arrows: 0, wrong: 0 }; let last = ['', '', ''], when = [-9, -9, -9];
           for (const skill of [0.2, 0.5, 0.8]) { p.manual(true); p.bot(null); p.start({ countdown: false }); p.bot(skill); last = ['', '', '']; when = [-9, -9, -9]; const way = road(p.state.course);
             for (let i = 0; i < 400 && p.phase === 'running'; i++) { p.step(0.05, { rate: 60 }); const advice = [...document.querySelectorAll('.fader')].map((f) => f.dataset.advice || ''), tell = document.querySelector('.tell'), word = tell && !tell.hidden ? tell.textContent.trim() : '', t = p.state.time, me = p.state.cars[0]; if (me.finish !== null) break;
               if (/^P /.test(word)) { out.said++; if (/ up$/i.test(word) && advice[0] === 'less' || / down$/i.test(word) && advice[0] === 'more') out.against.push([t.toFixed(1), word, advice[0]]); }

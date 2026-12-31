@@ -1,8 +1,8 @@
 // The brake play's score, words and signals; and that somebody who only sees what is painted and lit can drive the lap.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as B from '../../play/20270203/brake-core.js';
-import { scatter } from '../../play/20270203/race-core.js';
+import * as B from '../../play/20270204/brake-core.js';
+import { scatter } from '../../play/20270204/race-core.js';
 
 const { zones } = B.field(), LENGTH = B.road().length;
 const drive = (player, options) => { const s = B.create({ seed: 1, options }), log = []; let first = null; while (!s.done && s.tick < 40000) { B.step(s, player(s)); for (const e of s.events) { log.push({ ...e, time: s.time }); if (e.type === 'band') first = s.time; } } return { ...B.result(s), first, log, state: s }; };

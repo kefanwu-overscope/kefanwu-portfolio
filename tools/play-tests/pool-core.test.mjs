@@ -2,11 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as core from '../../play/20270203/pool-core.js';
-import { advance, BALL, CUSHIONS, inPlay, playOut, still } from '../../play/20270203/pool-physics.js';
-import { chances, facts, gather, judge, lay, preview, sight } from '../../play/20270203/pool-shots.js';
+import * as core from '../../play/20270204/pool-core.js';
+import { advance, BALL, CUSHIONS, inPlay, playOut, still } from '../../play/20270204/pool-physics.js';
+import { chances, facts, gather, judge, lay, preview, sight } from '../../play/20270204/pool-shots.js';
 
-const { STEP, create, step, result, bot, LESSONS, RULES, RIG, TIMES } = core, HERE = new URL('../../play/20270203/', import.meta.url), deg = Math.PI / 180;
+const { STEP, create, step, result, bot, LESSONS, RULES, RIG, TIMES } = core, HERE = new URL('../../play/20270204/', import.meta.url), deg = Math.PI / 180;
 const DONE = 120 * 1200; // no game may take twenty minutes
 const play = (options, skill, seed) => { const state = create({ seed, options }), hand = bot(skill); let n = 0; while (!result(state) && n < DONE) { step(state, hand(state)); n++; } assert.ok(result(state), `no end: ${JSON.stringify(options)} skill ${skill} seed ${seed}`); return state; };
 const until = (state, phase, input = {}, most = 3000) => { let n = 0; while (state.phase !== phase && n++ < most) step(state, typeof input === 'function' ? input(state) : input); assert.equal(state.phase, phase); return state; };

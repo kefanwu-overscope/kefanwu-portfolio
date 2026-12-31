@@ -1,7 +1,7 @@
 // People at the brake play, made up for the tests and for the table in tools/studio-play-20270119/brakeSim.md: they see the striped bars and the gauge, late, and hold a key or a finger.
 // late: s from seeing to doing, spread: by how much that changes from bend to bend; slack: s they leave in hand before the last moment to brake (null: they go by the bars), judge: how wrong they are about the way it takes; miss: how often they dream for `dream` s more;
 // feel: they let go by the car's speed (share of the bend's, give or take), or else where the bars end; warm: they ride the brake below this many degrees over the band's lower edge, if at all; plan: the same after so many bends, for who knows the course: warmer before the first one, cool before the four that follow each other.
-import { chance, scatter } from '../../play/20270203/race-core.js';
+import { chance, scatter } from '../../play/20270204/race-core.js';
 
 export const PEOPLE = Object.freeze({
   newcomer: { late: 0.30, spread: 0.20, slack: null, judge: 0, miss: 0.14, dream: 0.55, feel: null, warm: -25, room: 40, light: false },

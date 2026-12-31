@@ -4,13 +4,13 @@ The owner asked: the guitar can be played only once it has been put together; ga
 
 | file | what |
 |---|---|
-| `play/20270203/kit-core.js` | the rules, the guitar that comes out of them, the simulated players and the bot. No THREE, no page. 16.5 KB gzip |
-| `play/20270203/kit-parts.js` | which parts of the published package belong together, bench places for both layouts, seats, ways in, holes, pivots, camera boxes. Numbers only. 5.9 KB gzip |
-| `play/20270203/kit-set.js` | the scene drawn from those numbers: pieces, screws, bags, leads, strings, bench, dials, the light at a seat |
-| `play/20270203/kit-bench.js` | the building game in the frame: input, light, camera, words, the end of it |
-| `play/20270203/kit-voice.js` | the sound of every grip, and how the finished guitar tells the guitar's voice what it is like |
-| `play/20270203/kit-keep.js` | the guitar one has built, kept in this browser |
-| `play/20270203/education.js` | joins building and playing: the lock, the three games, the way back |
+| `play/20270204/kit-core.js` | the rules, the guitar that comes out of them, the simulated players and the bot. No THREE, no page. 16.5 KB gzip |
+| `play/20270204/kit-parts.js` | which parts of the published package belong together, bench places for both layouts, seats, ways in, holes, pivots, camera boxes. Numbers only. 5.9 KB gzip |
+| `play/20270204/kit-set.js` | the scene drawn from those numbers: pieces, screws, bags, leads, strings, bench, dials, the light at a seat |
+| `play/20270204/kit-bench.js` | the building game in the frame: input, light, camera, words, the end of it |
+| `play/20270204/kit-voice.js` | the sound of every grip, and how the finished guitar tells the guitar's voice what it is like |
+| `play/20270204/kit-keep.js` | the guitar one has built, kept in this browser |
+| `play/20270204/education.js` | joins building and playing: the lock, the three games, the way back |
 | `tools/play-tests/kit-browser.cjs` | `[lock\|visit\|again\|left\|calm\|dials\|layout\|all]`: the joined game in Chrome, see Tests |
 | `tools/play-tests/kit-voice.test.mjs` | 7 tests of the sound, by measuring |
 | `tools/play-tests/kit-eyes.cjs` | `[mouse\|touch\|side\|small\|all] [seeds]`: from the start screen to the first chord by eye, with real mouse and touch events; `SHOTS=<folder>` keeps pictures |

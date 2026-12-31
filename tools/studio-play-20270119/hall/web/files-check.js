@@ -1,7 +1,7 @@
 // The export side's own look at its files, without the hall page: paint x light, lights, pictures, and nothing else (no mirror, no bloom).
 // ?files=far shows the far copies; ?mode=light|normal|uv|tri shows one thing alone; window.__shot({ position, target, fov }) in the hall's axes.
 import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { unpack, unzip } from './files-read.js';
-const q = new URLSearchParams(location.search), base = new URL(q.get('base') || '../../../../assets/play/20270203/hall/', location.href), mode = q.get('mode') || '', MODES = { '': 0, light: 1, normal: 2, uv: 3, tri: 4, mat: 5 };
+const q = new URLSearchParams(location.search), base = new URL(q.get('base') || '../../../../assets/play/20270204/hall/', location.href), mode = q.get('mode') || '', MODES = { '': 0, light: 1, normal: 2, uv: 3, tri: 4, mat: 5 };
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('stage'), antialias: true, preserveDrawingBuffer: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45.72, 1, .05, 60);
 renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = +(q.get('exposure') || 1.6); scene.background = new THREE.Color(.004, .0045, .005);
 const read = async (f) => unpack(await unzip(await (await fetch(new URL(f, base))).arrayBuffer())), manifest = await (await fetch(new URL('manifest.json', base), { cache: 'no-store' })).json(), pal = manifest.palette, data = new Float32Array(pal.length * 8);

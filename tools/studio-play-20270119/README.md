@@ -3,8 +3,8 @@
 Eleven machines to play with in the studio run in one frame. This page is its whole interface. A play uses only what is
 written here; if something is missing, it is added here for everyone, not worked around in one play.
 
-    play/20270203/shell.js     the list of plays and the door to them (loads with the room, imports nothing)
-    play/20270203/frame.js     fetches a play, walks the camera, leads it from start to result, takes it away again
+    play/20270204/shell.js     the list of plays and the door to them (loads with the room, imports nothing)
+    play/20270204/frame.js     fetches a play, walks the camera, leads it from start to result, takes it away again
                   runner.js    fixed-step rules, interpolated drawing, events     input.js    fingers, mouse, wheel, keys
                   hud.js .css  one call for each state, the words spoken, what is out of reach     audio.js   sound made on the spot, the sound words
                   music.js     the music under a game: loops in layers on the audio clock (files: music-files.md)
@@ -13,8 +13,8 @@ written here; if something is missing, it is added here for everyone, not worked
                   race-hand.js  the hand on the wheel of CONE RUSH and FULL THROTTLE: race-hand.md
                   pool-hud.js .css  POOL SNIPER's own, version B: pool-interface.md               signs.js   the letters of the cabinets
                   models.js    the site's published models in their finishes      stage.js    light, framing, looking round
-    play/20270203/<key>.js     one play: export async function create(ctx)
-    play/20270203/<key>-core.js  its rules: no THREE, DOM, clock or Math.random
+    play/20270204/<key>.js     one play: export async function create(ctx)
+    play/20270204/<key>-core.js  its rules: no THREE, DOM, clock or Math.random
     assets/play/20270119/<key>/  its own files, if any
     tools/play-tests/          node tests; browser.cjs is the shared headless bench; labels.mjs keeps the ?v labels
     tools/studio-play-20270119/  this page, lab.html (the bench), example/ (not shipped), look/ (the look and its mock-up), <key>.md
@@ -36,7 +36,7 @@ and what a screen reader hears. Do not build any of that yourself, and do not as
 
 ## The smallest complete play
 
-`play/20270203/tap-core.js`
+`play/20270204/tap-core.js`
 
     export const STEP = 1 / 120; //                      seconds
     export const create = ({ seed = 1, options = {} } = {}) => ({ x: 0, speed: 0, time: 0, score: 0, events: [] });
@@ -48,7 +48,7 @@ and what a screen reader hears. Do not build any of that yourself, and do not as
     export const result = (state) => (state.x >= 2 ? { ok: true, seconds: state.time, score: Math.round(100 + 10 * (20 - state.time)) } : state.time > 20 ? { ok: false, score: state.score } : null);
     export const bot = (skill = 1) => (state) => ({ push: state.time % 1 < 0.2 + 0.8 * skill });
 
-`play/20270203/tap.js`
+`play/20270204/tap.js`
 
     import * as core from './tap-core.js';
     export async function create(ctx) {
@@ -470,7 +470,7 @@ tablet, a low wide window (a phone on its side, or 200 % on a laptop). Never pla
 - `state.score` (a whole number at the end), `state.events` and `result().score` feed the figure, the sounds and the best. A core without them
   still runs, silently and without a best.
 - Your voices go through the frame's limiter, and above 0.7 through a soft bend: keep a loud voice (a guitar, a motor) under that.
-- A play in the list has a `sign`, at most 16 characters; `names.js` has it in two lines (tested: the same words).
+- A play in the list has a `sign`, at most 18 characters (LAST CONE STANDING; the others 16); `names.js` has it in two lines (tested: the same words).
 
 ## Tests
 
@@ -505,7 +505,7 @@ The hall offers only plays that say `ready: true` in their line of `PLAYS`. Unti
 project, and `?play=<key>` stands one at the machine. The bench opens every play, ready or not. When `<key>.js` and its core are finished and tested, add
 `ready: true` to that one line; `shell.test.mjs` fails if the file is missing. Nothing else has to be changed in the room.
 
-shell.js is asked for with a label (`?v=play-20270203`): once it is live, a change of the list needs a new label in the page's script, in its
+shell.js is asked for with a label (`?v=play-20270204`): once it is live, a change of the list needs a new label in the page's script, in its
 modulepreload line and in names.js. The other files of this folder have no label and are cached for good: a change after the release goes into a new
 dated folder.
 

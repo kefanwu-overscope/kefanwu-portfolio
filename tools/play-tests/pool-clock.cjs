@@ -11,7 +11,7 @@ const STROKES = [
 ];
 const middle = (l) => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)];
 (async () => {
-  const lab = await bench(); let bad = 0; const { POOL } = await import('../../play/20270203/pool-physics.js'), { SNOOKER } = await import('../../play/20270203/snooker-table-data.js');
+  const lab = await bench(); let bad = 0; const { POOL } = await import('../../play/20270204/pool-physics.js'), { SNOOKER } = await import('../../play/20270204/snooker-table-data.js');
   try {
     for (const [name, query, size, slow, stroke] of STROKES.filter(([n]) => n.includes(ONLY))) {
       const page = await lab.open(`play=pool&${query}&seed=7&room=0&project=none`, size); await page.phase('start'); await page.hooks((p) => p.start({ countdown: false })); await page.waitForFunction(() => window.__exp.play.state?.phase === 'aim' && window.__exp.play.phase === 'running');

@@ -2,13 +2,13 @@
 //   node snooker-visitors.mjs LENGTH LEVEL VISITOR FROM TO FILE   plays frames FROM to TO - 1 and adds one line of JSON for each to FILE; frames that are in it already are left out
 //   RIVAL='{"turn":0.0015}' before it tries another hand for the one across the table.
 //   node snooker-visitors.mjs sum FILE ...                        says what is in the files, with the usual error of the share won (Wilson, 95 %)
-// The visitors are the hands in play/20270203/snooker-bot.js (VISITORS); nobody real was measured. Everything here is a try-out of the game, not of the launcher.
+// The visitors are the hands in play/20270204/snooker-bot.js (VISITORS); nobody real was measured. Everything here is a try-out of the game, not of the launcher.
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import * as core from '../../play/20270203/snooker-core.js';
-import { answer, dice, inForm, LEVELS, shake, think, VISITORS } from '../../play/20270203/snooker-bot.js';
-import { ball, playOut } from '../../play/20270203/snooker-table-data.js';
-import { gather } from '../../play/20270203/pool-shots.js';
+import * as core from '../../play/20270204/snooker-core.js';
+import { answer, dice, inForm, LEVELS, shake, think, VISITORS } from '../../play/20270204/snooker-bot.js';
+import { ball, playOut } from '../../play/20270204/snooker-table-data.js';
+import { gather } from '../../play/20270204/pool-shots.js';
 
 const drain = (gen) => { for (;;) { const r = gen.next(); if (r.done) return r.value; } };
 // One frame. hands: whoever sits on either side. Returns the last state and some counts. log: called after each shot.

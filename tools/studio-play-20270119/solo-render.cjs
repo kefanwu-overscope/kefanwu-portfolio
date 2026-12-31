@@ -13,12 +13,12 @@ const server = http.createServer((q, r) => {
   fs.mkdirSync(folder, { recursive: true }); await new Promise((go) => server.listen(0, '127.0.0.1', go));
   const browser = await chromium.launch({ channel: 'chrome', headless: true }), errors = [], fresh = async () => { const page = await browser.newPage(); page.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.text() + m.location().url) && errors.push(m.text())); page.on('pageerror', (e) => errors.push(String(e))); await page.goto(`http://127.0.0.1:${server.address().port}/`); return page; }; let page = await fresh(); // (a page for each render: a minute of sound at a time is enough memory)
   try {
-    const all = await page.evaluate(async () => (await import('/play/20270203/solo-songs.js')).KEYS);
+    const all = await page.evaluate(async () => (await import('/play/20270204/solo-songs.js')).KEYS);
     for (const [i, key] of all.entries()) {
       if (keys.length && !keys.includes(key)) continue;
       for (const stem of process.env.STEMS === 'each' ? ['drum', 'bass', 'chord', 'pad'] : process.env.STEMS ? ['mix', 'solo', 'band'] : ['mix']) {
         await page.close(); page = await fresh(); const told = await page.evaluate(async ({ key, stem, raw, name, board }) => {
-          const { createAudio } = await import('/play/20270203/audio.js'), { createBand, LEVEL } = await import('/play/20270203/solo-band.js'), { song } = await import('/play/20270203/solo-songs.js'), { GUITARS } = await import('/play/20270203/guitar-map.js');
+          const { createAudio } = await import('/play/20270204/audio.js'), { createBand, LEVEL } = await import('/play/20270204/solo-band.js'), { song } = await import('/play/20270204/solo-songs.js'), { GUITARS } = await import('/play/20270204/guitar-map.js');
           const s = song(key), rate = 48000, long = 0.06 + s.lead + s.seconds + 0.2, context = new OfflineAudioContext(2, Math.ceil(long * rate), rate); Object.defineProperty(context, 'state', { get: () => 'running' });
           let audio; if (raw) { const out = context.createGain(); out.connect(context.destination); audio = { out, ready: (build) => build({ context, out }) }; } else audio = createAudio({ context, on: true });
           const level = { ...LEVEL, ...(stem === 'solo' ? { band: 0 } : stem === 'band' ? { lead: 0 } : stem !== 'mix' ? { lead: 0, drum: 0, bass: 0, chord: 0, pad: 0, [stem]: LEVEL[stem] } : {}) }, band = createBand({ audio, pickups: GUITARS.telecaster.pickups, level, every: 0 }); band.pedals?.choose(board);

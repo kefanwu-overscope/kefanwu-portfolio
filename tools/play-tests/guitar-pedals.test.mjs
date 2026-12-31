@@ -1,8 +1,8 @@
 // The pedals, proved by measuring what the browser's own code plays (tools/studio-play-20270119/pedals-measure.mjs). In Chrome: pedals-browser.cjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Board, BOARDS, PEDALS, SONG_BOARD, CHAIN, Four, createRack, soft } from '../../play/20270203/guitar-pedals.js';
-import { GuitarVoice } from '../../play/20270203/guitar-dsp.js';
+import { Board, BOARDS, PEDALS, SONG_BOARD, CHAIN, Four, createRack, soft } from '../../play/20270204/guitar-pedals.js';
+import { GuitarVoice } from '../../play/20270204/guitar-dsp.js';
 import * as M from '../studio-play-20270119/pedals-measure.mjs';
 
 const { R, play, pluck, strum, setOf, boardOf, at1, dB, rms, peak, clicks } = M, part = (x, a, b, rate = R) => x.subarray(Math.round(a * rate), Math.round(b * rate));

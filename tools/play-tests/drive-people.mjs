@@ -1,12 +1,12 @@
-// Drivers for FULL THROTTLE (play/20270203/drive-core.js): people with a reaction time, a rough idea of the corner's speed and fingers that only know on and off.
+// Drivers for FULL THROTTLE (play/20270204/drive-core.js): people with a reaction time, a rough idea of the corner's speed and fingers that only know on and off.
 // They see what the picture shows (where the car is and how fast, the road ahead, cars near by), late; never the state's sums. The tests use them, and by itself
 // this file prints how they do:   node tools/play-tests/drive-people.mjs [race | time | both] [seeds]
 import { pathToFileURL } from 'node:url';
-import * as core from '../../play/20270203/drive-core.js';
-import { chance, clamp, mix, scatter, smooth } from '../../play/20270203/race-core.js';
-import { FEEL, reaching } from '../../play/20270203/race-hand.js';
-import { CAR, goAt, holdsAt, paceOf, pullAt, pushAt, stopAt } from '../../play/20270203/drive-car.js';
-import { HALF, headingAt, placeAt, read, road, thingAt, wrap } from '../../play/20270203/drive-track.js';
+import * as core from '../../play/20270204/drive-core.js';
+import { chance, clamp, mix, scatter, smooth } from '../../play/20270204/race-core.js';
+import { FEEL, reaching } from '../../play/20270204/race-hand.js';
+import { CAR, goAt, holdsAt, paceOf, pullAt, pushAt, stopAt } from '../../play/20270204/drive-car.js';
+import { HALF, headingAt, placeAt, read, road, thingAt, wrap } from '../../play/20270204/drive-track.js';
 
 const { STEP } = core;
 export const mean = (list, of = (x) => x) => list.reduce((sum, one) => sum + of(one), 0) / Math.max(1, list.length);

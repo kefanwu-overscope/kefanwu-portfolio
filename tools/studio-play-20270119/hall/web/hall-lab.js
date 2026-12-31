@@ -1,7 +1,7 @@
 // The bench of the hall's picture: one canvas, the walking, the approved picture beside or over it, and numbers. Addresses: hall-lab.html.
 import * as THREE from 'three';
-import { createHall } from '../../../../play/20270203/hall/hall-scene.js';
-import { standInManifest, toThree } from '../../../../play/20270203/hall/hall-manifest.js';
+import { createHall } from '../../../../play/20270204/hall/hall-scene.js';
+import { standInManifest, toThree } from '../../../../play/20270204/hall/hall-manifest.js';
 
 // at=x,y,turn,height,eye: x across and y into the hall in metres, turn in degrees to the right, height of what one looks at (5 m off), height of the eye.
 function somewhere(x, y, turn = 0, height = 1.5, eye = 1.65) { const a = turn * Math.PI / 180; return { ...layout.cameras[innerWidth < innerHeight ? 'phone' : 'wide'], position: [x, y, eye], target: [x + 5 * Math.sin(a), y + 5 * Math.cos(a), height] }; }
@@ -11,14 +11,14 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false
 const place = () => { if (!view) return; camera.position.set(...toThree(view.position)); camera.up.set(0, 1, 0); camera.lookAt(...toThree(view.target)); camera.updateMatrixWorld(); };
 let walk = null; place();
 
-const options = { renderer, camera, base: '../../../../assets/play/20270203/hall/', level: query.has('level') ? Number(query.get('level')) : null, mirror: flag('mirror', true), models: flag('models', true), still: flag('still', true), ...(query.has('phone') ? { phone: flag('phone', true) } : {}), ...(flag('boxes', false) ? { manifest: standInManifest(layout) } : {}) };
+const options = { renderer, camera, base: '../../../../assets/play/20270204/hall/', level: query.has('level') ? Number(query.get('level')) : null, mirror: flag('mirror', true), models: flag('models', true), still: flag('still', true), ...(query.has('phone') ? { phone: flag('phone', true) } : {}), ...(flag('boxes', false) ? { manifest: standInManifest(layout) } : {}) };
 // The walk begins where the approved picture was taken: another place for an upright window.
 function beginning() { const { position: [x, y, z], target } = layout.cameras[innerWidth < innerHeight ? 'phone' : 'wide'], [dx, dy] = [target[0] - x, target[1] - y]; return { x, y, yaw: Math.atan2(-dx, dy), pitch: Math.atan2(target[2] - z, Math.hypot(dx, dy)) }; }
 async function open() {
   const walks = flag('walk', !view); if (walks && !walk) { const { position, target } = layout.cameras[innerWidth < innerHeight ? 'phone' : 'wide']; camera.position.set(...toThree(position)); camera.lookAt(...toThree(target)); camera.updateMatrixWorld(); }
   size(); const hall = await createHall(options); if (globalThis.__hall) __hall.started = hall; hall.resize(...area()); await hall.first;
   // The walk, its signs and their letters come after the first picture: 75 KB nobody can use before it.
-  if (walks && !walk) { const [{ createWalk }, { readHall }] = await Promise.all([import('../../../../play/20270203/walk/walk.js'), import('../../../../play/20270203/walk/walk-hall.js')]); walk = createWalk({ hall: readHall(layout), camera, surface: canvas, at: beginning(), onOpen: () => walk.back() }); size(); }
+  if (walks && !walk) { const [{ createWalk }, { readHall }] = await Promise.all([import('../../../../play/20270204/walk/walk.js'), import('../../../../play/20270204/walk/walk-hall.js')]); walk = createWalk({ hall: readHall(layout), camera, surface: canvas, at: beginning(), onOpen: () => walk.back() }); size(); }
   return hall;
 }
 // Beside: the canvas takes the left half, the picture the right one, both in the picture's own shape.

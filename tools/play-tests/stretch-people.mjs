@@ -1,8 +1,8 @@
-// Players for STRETCH GOAL (play/20270203/stretch-core.js): people with a reaction time, unsteady hands and wrong guesses, and habits that never look. The
+// Players for STRETCH GOAL (play/20270204/stretch-core.js): people with a reaction time, unsteady hands and wrong guesses, and habits that never look. The
 // tests use them, and by itself this file searches the habits by brute force:   node tools/play-tests/stretch-people.mjs [table | habits | signs | single]
 // People and habits get what the scene shows (tells, the stretch on the curve, the points), never `hidden`.
 import { pathToFileURL } from 'node:url';
-import * as core from '../../play/20270203/stretch-core.js';
+import * as core from '../../play/20270204/stretch-core.js';
 
 const { STEP, PACE, chance, clamp, mix, smooth, tells, reading } = core;
 export function play(player, { seed = 1, options, watch } = {}) {

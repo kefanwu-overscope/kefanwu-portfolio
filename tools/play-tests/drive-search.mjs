@@ -1,12 +1,12 @@
-// FULL THROTTLE's car (play/20270203/drive-car.js) against sums done by hand.
+// FULL THROTTLE's car (play/20270204/drive-car.js) against sums done by hand.
 //   node tools/play-tests/drive-search.mjs          the table: what the car does, what the sum by hand or the usual range says
 // The hand sums below use the car's figures (CAR, TYRE) and textbook formulas, never the car's own functions.
 import { pathToFileURL } from 'node:url';
-import { CAR, HANDS, STEP, WAKE, energy, moveCar, newBooks, newCar, pullAt, rangeAt } from '../../play/20270203/drive-car.js';
-import { TYRE } from '../../play/20270203/drive-tyre.js';
-import { fence, touch } from '../../play/20270203/drive-touch.js';
-import { newMind, pilot } from '../../play/20270203/drive-rivals.js';
-import { HALF, read, road } from '../../play/20270203/drive-track.js';
+import { CAR, HANDS, STEP, WAKE, energy, moveCar, newBooks, newCar, pullAt, rangeAt } from '../../play/20270204/drive-car.js';
+import { TYRE } from '../../play/20270204/drive-tyre.js';
+import { fence, touch } from '../../play/20270204/drive-touch.js';
+import { newMind, pilot } from '../../play/20270204/drive-rivals.js';
+import { HALF, read, road } from '../../play/20270204/drive-track.js';
 import { mean, print } from './drive-people.mjs';
 
 const G = 9.81, n = 1000, zero = () => new Float64Array(n + 1), DEG = Math.PI / 180, kmh = 3.6;

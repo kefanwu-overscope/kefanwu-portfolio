@@ -1,5 +1,9 @@
 # Homepage presentation
 
+## 2026-12-31: seventeen games in the arcade
+
+HEAVY DUTY (AURA), HOT SEAT (Mk.7 seat) and LAST CONE STANDING (FTC robot) are open, so the text of the arcade's section says "Play seventeen games built from these projects." The picture in the tile after project 15 and in that section is taken again from the same place at the door, because HOT SEAT stands at its right edge now: `assets/play/20270204/home/` (1600 and 800 wide, 1200x630 for link previews, and the arcade's own loading picture). Nothing else on the page changed.
+
 ## 2026-12-31: the arcade's picture without two stands
 
 Smelly and Agent-based CFD left the arcade, so the picture in the tile after project 15 and in the section below the projects is taken again from the same place at the door: `assets/play/20270203/home/` (1600 and 800 wide, 1200x630 for link previews, and the arcade's own loading picture). Words, sizes, cards and layout are unchanged. The old addresses of the two projects lead to `index.html#work`.

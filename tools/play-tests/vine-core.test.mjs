@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as V from '../../play/20270203/vine-core.js';
+import * as V from '../../play/20270204/vine-core.js';
 
 const { STEP, BODIES, PLAYERS, SIZE, POINTS } = V, KINDS = Object.keys(BODIES), HAND = Math.ceil(0.8 / STEP) - 2; // steps in 0.8 s, two for rounding
 const copy = (value) => JSON.parse(JSON.stringify(value)), mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
@@ -184,7 +184,7 @@ test('what the scene reads fits together: view(), bodyAt(), cue()', () => {
 });
 
 test('the project page still says what this play is built on, and the play claims nothing about the robot', () => {
-  const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8'), data = read('project-data.js'), study = read('case-study-data.js'), core = read('play/20270203/vine-core.js');
+  const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8'), data = read('project-data.js'), study = read('case-study-data.js'), core = read('play/20270204/vine-core.js');
   assert.ok(data.includes("A black fabric strip ties each body's inner end to the internal spool") || data.includes("A black fabric strip ties each body\\'s inner end to the internal spool")); assert.ok(data.includes('three body types (circular, 3-partition, stick-reinforced)')); assert.ok(study.includes('A vine robot grows by turning itself inside out under air pressure.'));
   assert.ok(!/\bpsi\b|kPa|\bbar\b/i.test(core)); assert.ok(!/[^\x00-\x7F]/.test(core), 'plain ASCII');
 });

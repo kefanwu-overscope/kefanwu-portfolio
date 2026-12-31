@@ -1,4 +1,4 @@
-// The music's player in Chrome (play/20270203/music.js), with noise in place of music (music-tones.mjs).   node tools/play-tests/music-browser.cjs [group] [folder for music.json]
+// The music's player in Chrome (play/20270204/music.js), with noise in place of music (music-tones.mjs).   node tools/play-tests/music-browser.cjs [group] [folder for music.json]
 //   seam    worked out sample by sample, without a loudspeaker: five rounds of one loop are the file and nothing else, at 48000 and at 44100
 //   step    layers called late, moods, the switch, a new go: all still in step after five rounds
 //   soft    nothing clicks: a low tone, and everything a game and its visitor can do with it
@@ -11,7 +11,7 @@ const say = (line) => console.log(line);
 // in the page: the real player on a context that is worked out, not heard. todo: [[second, function(music)], ...]
 const LAB = `
   window.offline = async ({ rate, seconds, todo = {}, tap = 'level', set = 'test', first = null }) => {
-    const { createMusic } = await import('/play/20270203/music.js'), context = new OfflineAudioContext(2, Math.round(seconds * rate), rate);
+    const { createMusic } = await import('/play/20270204/music.js'), context = new OfflineAudioContext(2, Math.round(seconds * rate), rate);
     const audio = { on: true, running: true, context, ready: (f) => f(audio), join: (node) => { if (tap === 'gate') node.connect(context.destination); }, listen() {} };
     const music = createMusic({ audio, folder: new URL('/music-test/', location.href), awake: () => true, may: () => true, saves: () => false, clockwork: false }); music.use({ set, first }); window.offlineMusic = music;
     const calm = async () => { for (let i = 0; i < 6; i++) { await music.idle(); await new Promise((r) => setTimeout(r)); } }, act = async (t) => { for (const what of todo[t] || []) { const [name, ...given] = what; if (name === 'sound') audio.on = given[0]; else music[name](...given); } music.pump(); await calm(); };
@@ -31,7 +31,7 @@ async function open(lab, folder, query = 'room=0', size = {}, before = null) {
 async function frame(lab, folder, list) {
   const told = found.frame = {}, asked = [], note = (name, value) => { told[name] = value; say(`frame ${name}: ${JSON.stringify(value)}`); };
   const opened = (query = '', before = null, gone = false) => { asked.length = 0; return lab.open(`play=example&project=none&seed=7${query}`, {}, async (page) => {
-    await page.route('**/play/20270203/names.js', async (route) => { const answer = await route.fetch(), text = await answer.text(); await route.fulfill({ response: answer, body: text.replace(/export const MUSIC = \{/, "export const MUSIC = { example: 'test',") }); });
+    await page.route('**/play/20270204/names.js', async (route) => { const answer = await route.fetch(), text = await answer.text(); await route.fulfill({ response: answer, body: text.replace(/export const MUSIC = \{/, "export const MUSIC = { example: 'test',") }); });
     await page.route('**/assets/play/20270127/loops/**', (route) => { const name = path.basename(new URL(route.request().url()).pathname), file = path.join(folder, name); asked.push(name); return !gone && fs.existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404 }); }); await page.addInitScript(() => { const { connect } = AudioNode.prototype; AudioNode.prototype.connect = function (to, ...rest) { if (to === this.context.destination) window.__last = this; return connect.call(this, to, ...rest); }; }); await before?.(page); }); };
   const music = (page, fn, value) => page.evaluate(`(${fn})(window.__exp.play.context.music, window.__exp.play, ${JSON.stringify(value ?? null)})`), until = (page, fn, value) => page.waitForFunction(`(${fn})(window.__exp.play.context.music, window.__exp.play, ${JSON.stringify(value ?? null)})`);
   const wait = (page, seconds) => page.waitForTimeout(seconds * 1000), files = [`${list.set}.json`, 'test-base.mp3', 'test-beat.mp3', 'test-cold.mp3', 'test-hot.mp3', 'test-drive.mp3', 'test-won.mp3', 'test-lost.mp3'];
@@ -130,7 +130,7 @@ async function frame(lab, folder, list) {
         const rows = Object.entries(todo).map(([t, what]) => [+t, what.map((w) => w.join(' ')).join(', '), corner(+t, +t + 1)]).sort((x, y) => y[2] - x[2]); let peak = 0; for (const x of a) peak = Math.max(peak, Math.abs(x)); return { peak, all: corner(0, 52), worst: rows.slice(0, 4), calm: corner(19.9, 21) };
       }); found.soft = one; say(`soft: ${JSON.stringify(one)}`); assert.ok(one.all < 0.006 * one.peak, 'no corner in the wave'); assert.deepEqual(page.errors, []); await page.context().close();
     }
-    if (wants('switch')) { const { MUSIC } = await import('../../play/20270203/names.js'), bad = [];
+    if (wants('switch')) { const { MUSIC } = await import('../../play/20270204/names.js'), bad = [];
       for (const key of Object.keys(MUSIC)) for (const [width, height] of [[390, 844], [844, 390]]) { const page = await lab.open(`play=${key}&project=none&room=0&seed=7`, { width, height, touch: true }); await page.phase('start'); await page.evaluate(() => { const p = window.__exp.play; p.start({ countdown: false }); }); await page.phase('running'); await page.waitForTimeout(400); await page.hooks((p) => p.pause()); await page.phase('paused'); await page.waitForTimeout(900);
         const over = await page.layout(), row = page.locator('.play-hud [data-do="music"]:visible'), on = () => page.evaluate(() => window.__exp.play.context.music.on), words = []; if (await row.count() === 1) for (let i = 0; i < 2; i++) { await row.tap(); await page.waitForTimeout(200); words.push(`${(await row.textContent()).replace(/^\s*Music\s*/, '').trim()} ${await on()}`); } if (words.join() !== 'Off false,On true' || page.errors.length || over.length) bad.push(`${key} ${width}x${height}: ${words.join() || 'no switch'} ${page.errors} ${over}`); await page.context().close(); }
       say(`switch: ${Object.keys(MUSIC).length} games`); assert.deepEqual(bad, []); }

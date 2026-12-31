@@ -1,8 +1,8 @@
 // The rules of the build of STRING THEORY: contract, order, screws, leads, strings, keys, the guitar that comes out, and the people it was tuned for.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as core from '../../play/20270203/kit-core.js';
-import * as P from '../../play/20270203/kit-parts.js';
+import * as core from '../../play/20270204/kit-core.js';
+import * as P from '../../play/20270204/kit-parts.js';
 import { DEVICES, SKILLS, many, row, run } from './kit-people.mjs';
 
 const hold = (s, input, seconds) => { const heard = []; for (let n = Math.round(seconds / core.STEP); n > 0; n--) { core.step(s, input); heard.push(...s.events.map((e) => ({ ...e }))); } return heard; };
