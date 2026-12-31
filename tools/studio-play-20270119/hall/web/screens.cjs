@@ -8,7 +8,7 @@
 // picture before it goes into the hall (`--check` also writes them all on one sheet, screens/sheet.jpg).
 const http = require('node:http'), path = require('node:path'), fs = require('node:fs'), { spawn, execFileSync } = require('node:child_process'), { chromium } = require(process.env.PLAYWRIGHT_MODULE);
 const REPO = path.resolve(__dirname, '../../../..'), OUT = path.join(process.env.HALL_WORK || path.join(REPO, '../tmp/hallweb'), 'screens');
-// picture: its name in the hall (`SCREENS` in pictures.mjs); size: the shape of the machine's screen; at: seconds of play by the game's own autopilot; skill: how well it plays
+// picture: its name in the hall (`SCREENS` in pictures.mjs); size: the shape of the machine's screen; at: seconds of play by the game's own autopilot; skill: how well it plays; set: a choice of the start screen, [value, name]; hide: what a machine must not show (TIG MASTER's current: nothing outside the puddle tells it)
 const LIST = {
   steering: { picture: 'screen-cone-9', branch: 'play-light-race', at: 22, size: [1440, 768] },
   brakeSim: { picture: 'screen-lap-9', branch: 'play-light-race', at: 24, size: [1440, 768] },
@@ -17,10 +17,10 @@ const LIST = {
   telecaster: { picture: 'screen-fret-9', branch: 'play-guitar', more: '&mode=solo', at: 14, size: [840, 1501] },
   education: { picture: 'screen-strings-9', branch: 'play-guitar', at: 14, size: [1080, 1200] },
   javelin: { picture: 'screen-jet-9', branch: 'play-jet', at: 14, size: [1440, 1267] },
-  weld: { picture: 'screen-weld-9', branch: 'play-weld', at: 14, size: [1440, 929] },
+  weld: { picture: 'screen-weld-10', branch: 'a-main', set: ['butt', 'piece'], hide: '.dial', at: 20, size: [1440, 929] },
   lineFollower: { picture: 'screen-hold-9', branch: 'play-line', at: 6, size: [1440, 645] },
   vineRobot: { picture: 'screen-duct-9', branch: 'play-vine', at: 12, size: [1440, 413] },
-  scanner: { picture: 'screen-scan-9', branch: 'play-scan', at: 5, size: [1440, 907] },
+  scanner: { picture: 'screen-scan-10', branch: 'a-main', at: 8, size: [1440, 907] },
 };
 const NONE = { pool: 'the table itself is the game', carbonSeat: 'a clock, no screen', materialTest: 'a tower of lamps, no screen' };
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -37,8 +37,8 @@ async function take(browser, key, one, commit) {
     await page.goto(`${files.at}lab.html?play=${key}&seed=4&project=none&room=0${one.more || ''}`);
     await page.waitForFunction(() => ['start', 'failed'].includes(window.__exp?.play?.phase));
     if (await page.evaluate(() => window.__exp.play.phase) === 'failed') throw Object.assign(new Error(/Failed to fetch/.test(said) ? 'the game is not in this commit' : said.slice(0, 200) || 'the game did not start'), { sure: true });
-    await page.waitForTimeout(1500); await page.addStyleTag({ content: '.tools { visibility: hidden !important; }' }); // the buttons Back, Open project, Sound and Pause belong to the page, not to a machine
-    await page.evaluate(({ seconds, skill }) => { const { play } = window.__exp; play.manual(true); play.bot(skill); play.start({ countdown: false }); for (let i = Math.round(seconds * 60); i > 0; i--) play.step(1 / 60); }, { seconds: one.at, skill: one.skill ?? 0.95 });
+    await page.waitForTimeout(1500); await page.addStyleTag({ content: `.tools${one.hide ? ', ' + one.hide : ''} { visibility: hidden !important; }` }); // the buttons Back, Open project, Sound and Pause belong to the page, not to a machine
+    await page.evaluate(({ seconds, skill, set }) => { const { play } = window.__exp; if (set) play.setting(...set); play.manual(true); play.bot(skill); play.start({ countdown: false }); for (let i = Math.round(seconds * 60); i > 0; i--) play.step(1 / 60); }, { seconds: one.at, skill: one.skill ?? 0.95, set: one.set });
     await page.waitForTimeout(900); const phase = await page.evaluate(() => window.__exp.play.phase);
     if (wrong.length) throw new Error(wrong[0]); if (phase !== 'running') throw new Error(`stands at "${phase}" after ${one.at} s`);
     await page.screenshot({ path: path.join(OUT, one.picture + '.png') });

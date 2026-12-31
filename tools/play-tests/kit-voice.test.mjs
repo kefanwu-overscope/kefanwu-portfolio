@@ -3,11 +3,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as A from '../studio-play-20270119/guitar-analyse.mjs';
-import { setupOf, chord, CHORD, PLAIN, WORDS } from '../../play/20270119/kit-voice.js';
-import * as core from '../../play/20270119/kit-core.js';
-import { BOARDS, PEDALS } from '../../play/20270119/guitar-pedals.js';
+import { setupOf, chord, CHORD, PLAIN, WORDS } from '../../play/20270203/kit-voice.js';
+import * as core from '../../play/20270203/kit-core.js';
+import { BOARDS, PEDALS } from '../../play/20270203/guitar-pedals.js';
 import { play as pedals, strum, at1 } from '../studio-play-20270119/pedals-measure.mjs';
-import { PACKETS, LETTERS, LEAD_IDS } from '../../play/20270119/kit-parts.js';
+import { PACKETS, LETTERS, LEAD_IDS } from '../../play/20270203/kit-parts.js';
 
 const R = 48000, key = 'education', near = (x, s, f, from, seconds = 0.4, span = 90) => A.cents(x, R, A.hzOf(s, f), Math.round(from * R), Math.round(seconds * R), span);
 const screws = (change = {}) => ({ ...Object.fromEntries(LETTERS.map((l) => [l, PACKETS[l].at.map(() => (PACKETS[l].kind === 'spring' ? core.LEVEL : 1))])), ...change }), guitar = (change = {}) => core.readGuitar({ v: 1, cents: [0, 0, 0, 0, 0, 0], plugs: Object.fromEntries(LEAD_IDS.map((id) => [id, [id, 1]])), screws: screws(), seconds: 80, ...change });

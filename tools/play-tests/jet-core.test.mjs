@@ -5,10 +5,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import * as core from '../../play/20270119/jet-core.js';
-import * as air from '../../play/20270119/jet-flight.js';
-import * as course from '../../play/20270119/jet-course.js';
-import * as eye from '../../play/20270119/jet-camera.js';
+import * as core from '../../play/20270203/jet-core.js';
+import * as air from '../../play/20270203/jet-flight.js';
+import * as course from '../../play/20270203/jet-course.js';
+import * as eye from '../../play/20270203/jet-camera.js';
 import { HABITS, PEOPLE, many, mean, race, spread } from './jet-search.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url)), { STEP, create, step, result, bot } = core, { BODY, fly, hand, newFlyer } = air, { road, placeAt, gateAt, bendsAt } = course, way = road();
@@ -22,7 +22,7 @@ function go(one, input, seconds, watch) { for (let i = 0; i < Math.round(seconds
 /* ---------- what it is ---------- */
 test('the files are rules only: no screen, no clock, no chance of their own', () => {
   for (const name of ['jet-core.js', 'jet-flight.js', 'jet-course.js', 'jet-camera.js']) {
-    const source = readFileSync(`${root}play/20270119/${name}`, 'utf8'), code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+    const source = readFileSync(`${root}play/20270203/${name}`, 'utf8'), code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
     assert.doesNotMatch(code, /\b(?:document|window|performance|Date|THREE|globalThis|process)\b|Math\.random/, name); for (const [, from] of code.matchAll(/from '([^']+)'/g)) assert.match(from, /^\.\/[a-z-]+\.js$/);
     assert.doesNotMatch(source, /[\u3000-\u9fff]|https?:/, name); assert.doesNotMatch(code, /km\/h|\b300\b|\bmph\b/i, `${name} names a speed`);
   }

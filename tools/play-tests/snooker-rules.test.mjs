@@ -3,8 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { hidden, inTheD, missed, onBalls, onWord, open, price, reds, referee, remaining, RIVAL_NAME, short, snookered, spotting, targets, touching, TOUCHING, whyOf } from '../../play/20270119/snooker-rules.js';
-import { ball, BALL, BLACK, BLUE, BROWN, COLOURS, GREEN, PINK, SPOTS, TABLE, YELLOW } from '../../play/20270119/snooker-table-data.js';
+import { hidden, inTheD, missed, onBalls, onWord, open, price, reds, referee, remaining, RIVAL_NAME, short, snookered, spotting, targets, touching, TOUCHING, whyOf } from '../../play/20270203/snooker-rules.js';
+import { ball, BALL, BLACK, BLUE, BROWN, COLOURS, GREEN, PINK, SPOTS, TABLE, YELLOW } from '../../play/20270203/snooker-table-data.js';
 
 const R = BALL.radius, D = 2 * R, FAR = [[1.2, 0.7], [1.3, 0.7], [1.4, 0.7], [1.5, 0.7], [1.2, -0.7], [1.3, -0.7]];
 const table = (n = 3, cue = [-1.4, 0.5], but = []) => [ball(0, ...cue), ...FAR.slice(0, n).map((p, i) => ball(i + 1, ...p)), ...COLOURS.filter((id) => !but.includes(id)).map((id) => ball(id, ...SPOTS[id]))];
@@ -102,5 +102,5 @@ test('a miss: a part of a ball on lay open and was not hit first, and nobody nee
 });
 test('the words: short, English, and the name of the one across the table stands in one place', () => {
   assert.equal(whyOf({ code: 'wrong', ball: BLUE }), 'Hit the blue first'); assert.equal(whyOf({ code: 'potted', ball: BLACK }), 'Black went in'); assert.equal(whyOf({ code: 'none' }), 'Hit nothing'); assert.deepEqual(['red', 'colour', BROWN].map(onWord), ['Red', 'Any colour', 'Brown']); assert.deepEqual(onBalls(game(GREEN), table(0)), [GREEN]);
-  const dir = new URL('../../play/20270119/', import.meta.url), last = RIVAL_NAME.split(' ').at(-1).split('\'').at(-1); let count = 0; for (const f of fs.readdirSync(dir)) if (/\.(js|css|json|html)$/.test(f)) count += fs.readFileSync(new URL(f, dir), 'utf8').split(last).length - 1; assert.equal(count, 1);
+  const dir = new URL('../../play/20270203/', import.meta.url), last = RIVAL_NAME.split(' ').at(-1).split('\'').at(-1); let count = 0; for (const f of fs.readdirSync(dir)) if (/\.(js|css|json|html)$/.test(f)) count += fs.readFileSync(new URL(f, dir), 'utf8').split(last).length - 1; assert.equal(count, 1);
 });

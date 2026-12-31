@@ -1,8 +1,8 @@
 // The guitar's sound, proved by measuring what the browser's own code plays (tools/studio-play-20270119/guitar-analyse.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GuitarVoice, STRING, OPEN_HZ, dying, share } from '../../play/20270119/guitar-dsp.js';
-import { MIDI, GUITARS, share as mapShare } from '../../play/20270119/guitar-map.js';
+import { GuitarVoice, STRING, OPEN_HZ, dying, share } from '../../play/20270203/guitar-dsp.js';
+import { MIDI, GUITARS, share as mapShare } from '../../play/20270203/guitar-map.js';
 import * as A from '../studio-play-20270119/guitar-analyse.mjs';
 
 const R = 48000, note = (s, f, at = 0.05, more = {}) => ({ t: 'pluck', s, f, v: 0.7, at, ...more });
@@ -111,7 +111,7 @@ test('six ringing strings take a small part of one processor', () => {
 test('on the audio thread a note told by the context\'s clock sounds at its frame, whichever block its message meets', async () => {
   let Made = null; globalThis.sampleRate = R; globalThis.currentFrame = 0; globalThis.AudioWorkletProcessor = class { constructor() { this.port = { onmessage: null }; } }; globalThis.registerProcessor = (name, one) => { Made = one; };
   try {
-    await import('../../play/20270119/guitar-dsp.js?thread'); assert.ok(Made);
+    await import('../../play/20270203/guitar-dsp.js?thread'); assert.ok(Made);
     // blocks of 128 from frame 1280 on; the message comes before block `met`; `stale`: a block that is told the frame of the one before
     const run = (events, met, stale = -1) => { const one = new Made({ processorOptions: {} }), all = new Float32Array(128 * 60); for (let k = 0; k < 60; k++) { globalThis.currentFrame = 1280 + 128 * (k === stale ? k - 1 : k); if (k === met) one.port.onmessage({ data: events }); const out = [new Float32Array(128), new Float32Array(128)]; assert.equal(one.process([], [out]), true); all.set(out[0], 128 * k); } return all; };
     const first = (x) => x.findIndex((v) => Math.abs(v) > 1e-7), at = (1280 + 128 * 30 + 17) / R, told = [{ t: 'pluck', s: 2, f: 3, v: 0.7, at }], right = first(run(told, 1)); assert.ok(right >= 128 * 30 + 17 && right < 128 * 32, `${right}`);

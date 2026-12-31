@@ -4,9 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import * as core from '../../play/20270119/line-core.js';
-import * as cars from '../../play/20270119/line-car.js';
-import * as courses from '../../play/20270119/line-course.js';
+import * as core from '../../play/20270203/line-core.js';
+import * as cars from '../../play/20270203/line-car.js';
+import * as courses from '../../play/20270203/line-course.js';
 import * as real from '../../line-follower-frame-20261227.js';
 import { PEOPLE, against, mean, race, rivals } from './line-search.mjs';
 
@@ -21,7 +21,7 @@ function run(way, knobs, { off = 0, pull = 0, speed = 2.2, watch } = {}) {
 
 /* ---------- what it is ---------- */
 test('the files are rules only: no screen, no clock, no chance of their own', () => {
-  for (const name of ['line-core.js', 'line-car.js', 'line-course.js']) { const source = text(`play/20270119/${name}`), code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''); assert.doesNotMatch(code, /\b(?:document|window|performance|Date|THREE|globalThis|process)\b|Math\.random/, name); assert.doesNotMatch(source, /[^\x20-\x7e\n]/, name); for (const [, from] of code.matchAll(/from\s+'([^']+)'/g)) assert.match(from, /^\.\/(?:race|line)-[a-z]+\.js$/, name); }
+  for (const name of ['line-core.js', 'line-car.js', 'line-course.js']) { const source = text(`play/20270203/${name}`), code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''); assert.doesNotMatch(code, /\b(?:document|window|performance|Date|THREE|globalThis|process)\b|Math\.random/, name); assert.doesNotMatch(source, /[^\x20-\x7e\n]/, name); for (const [, from] of code.matchAll(/from\s+'([^']+)'/g)) assert.match(from, /^\.\/(?:race|line)-[a-z]+\.js$/, name); }
 });
 test('the car has the sizes the site shows', () => {
   near(CAR.track * 1000, real.TRACK, 1e-9); near(CAR.wheel * 1000, real.RADIUS, 1e-9); near(courses.LINE * 1000, real.TAPE, 1e-9); near(CAR.reach * 1000, -real.SENSORS[0][1], 1e-9);

@@ -7,7 +7,7 @@ const MOMENTS = { standing: { speed: 0 }, pulling: { speed: 15, push: 1 }, fast:
   const lab = await bench(); let bad = 0;
   try {
     const page = await lab.open('room=0'), found = await page.evaluate(async (moments) => {
-      const { createAudio } = await import('/play/20270119/audio.js'), { CUES, driving } = await import('/play/20270119/brake-sound.js'), rate = 48000, all = {};
+      const { createAudio } = await import('/play/20270203/audio.js'), { CUES, driving } = await import('/play/20270203/brake-sound.js'), rate = 48000, all = {};
       const heard = async (seconds, make) => { const context = new OfflineAudioContext(1, seconds * rate, rate), audio = createAudio({ context, on: true }); audio.cues(CUES); await make(audio, context); const data = (await context.startRendering()).getChannelData(0); let peak = 0, sum = 0, high = 0, loudest = 0, low = 0; const w = 2400, k = 1 - Math.exp(-2 * Math.PI * 4000 / rate); for (let i = 4800; i < data.length; i++) { peak = Math.max(peak, Math.abs(data[i])); sum += data[i] ** 2; low += (data[i] - low) * k; high += (data[i] - low) ** 2; } for (let i = 0; i + w <= data.length; i += w >> 2) { let s = 0; for (let j = 0; j < w; j++) s += data[i + j] ** 2; loudest = Math.max(loudest, s / w); } const db = (x) => +(10 * Math.log10(Math.max(1e-9, x))).toFixed(1); return { peak: +peak.toFixed(3), loud: db(loudest), shrill: +(high / Math.max(1e-9, sum)).toFixed(3), data: Array.from(data, (x) => Math.round(32767 * x)) }; };
       for (const [name, set] of Object.entries(moments)) all[name] = await heard(2, (audio) => { const v = audio.voice(driving); v.set({ ...set, hold: true }); });
       for (const word of Object.keys(CUES)) all[word] = await heard(2, (audio) => audio.cue(word, { delay: 0.3 })); return all;

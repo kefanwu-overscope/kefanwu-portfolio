@@ -3,10 +3,10 @@
 //   ?game=weld&state=course    the whole course: start, count, play, pause (P), result; the example play below keeps the score
 //   &ground=white              a white (or black) ground instead of the picture;   &safe=47,34,0,0  a phone's insets: top, right, bottom, left;   &best=0  nobody has played yet
 // Without a game: a list. Numbers and names are made up. window.bench: { hud, ready, settle(), states }
-import { createHud, loadLook, loadSheet } from '../../../play/20270119/hud.js';
-import { createInput } from '../../../play/20270119/input.js';
-import { NAMES, nameOf } from '../../../play/20270119/names.js';
-import { PLAYS } from '../../../play/20270119/shell.js';
+import { createHud, loadLook, loadSheet } from '../../../play/20270203/hud.js';
+import { createInput } from '../../../play/20270203/input.js';
+import { NAMES, nameOf } from '../../../play/20270203/names.js';
+import { PLAYS } from '../../../play/20270203/shell.js';
 
 const query = new URLSearchParams(location.search), key = query.get('game'), state = query.get('state') || 'start', plate = document.getElementById('plate'), pic = (name) => new URL(`./stand-in/${name}.webp`, import.meta.url).href;
 const wait = (seconds) => new Promise((done) => { setTimeout(done, seconds * 1000); }), K = (...rows) => rows.map(([list, word]) => [list.split(' '), word]);

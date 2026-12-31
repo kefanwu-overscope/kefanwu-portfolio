@@ -9,7 +9,7 @@ import { posix } from 'node:path';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 // The plays run in the page of the hall, so its names count; a module it does not load itself has the name of the project pages, and one that only the plays load the newest of their own.
 const STUDIO = ['experience.html'], PROJECTS = ['project-3d.html', 'case-study.html'];
-export const PLACES = ['play/20270119', 'play/20270119/hall', 'play/20270119/walk', 'tools/studio-play-20270119', 'tools/studio-play-20270119/example'];
+export const PLACES = ['play/20270203', 'play/20270203/hall', 'play/20270203/walk', 'tools/studio-play-20270119', 'tools/studio-play-20270119/example'];
 const NAMED = /["'`]((?:\.{1,2}\/|\/)?[\w@./-]+\.js(?:\?v=[\w.-]+)?)["'`]/g; // a module's name in a string, whoever loads it (import, import(), a script tag)
 const COMPOSED = /\$\{[^`}]*\}([\w.-]+\.js(?:\?v=[\w.-]+)?)`/g; // (its folder is put together first: `${base}shop-materials.js`)
 const IMPORTED = /\b(?:from|import)\s*\(?\s*["']((?:\.{1,2}\/)[^"']+?\.js(?:\?v=[^"']*)?)["']/g;

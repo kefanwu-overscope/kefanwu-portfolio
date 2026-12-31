@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../../play/20270119/guitar-core.js';
-import * as M from '../../play/20270119/guitar-map.js';
-import { STRING, FINGER_LOSS, DAMP } from '../../play/20270119/guitar-dsp.js';
+import * as C from '../../play/20270203/guitar-core.js';
+import * as M from '../../play/20270203/guitar-map.js';
+import { STRING, FINGER_LOSS, DAMP } from '../../play/20270203/guitar-dsp.js';
 import * as A from '../studio-play-20270119/guitar-analyse.mjs';
 
 const g = M.guitar('telecaster'), at = (string, fret, aside = 0, u = null) => { const v = u ?? (fret ? M.fingerU(fret) : 1.02), p = M.stringPoint(g, string, v); p[2] += aside * M.gapAt(g, v); return M.locate(g, p); };

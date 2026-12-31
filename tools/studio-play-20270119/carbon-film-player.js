@@ -2,7 +2,7 @@
 // finger tip where the real one is. Nothing in the play is changed.
 const ease = (u) => { const t = Math.min(1, Math.max(0, u)); return t * t * (3 - 2 * t); };
 export async function makeFilm(p, { phone = false } = {}) {
-  const { driest } = await import('/play/20270119/carbon-core.js'), { makeSpot } = await import('/tools/studio-play-20270119/carbon-spot.js'), spot = await makeSpot(p), film = { time: 0, heard: [], voices: [], events: [], left: [] }, audio = p.context.audio, born = new Map();
+  const { driest } = await import('/play/20270203/carbon-core.js'), { makeSpot } = await import('/tools/studio-play-20270119/carbon-spot.js'), spot = await makeSpot(p), film = { time: 0, heard: [], voices: [], events: [], left: [] }, audio = p.context.audio, born = new Map();
   const note = (cue) => (name, options = {}) => { const { gain = 1, rate = 1, delay = 0 } = options; film.heard.push([film.time, name, { gain, rate, delay }]); return cue?.(name, options); }; audio.cue = note(audio.cue); audio.machine.cue = note(audio.machine.cue); audio.heard = (name, values) => { film.voices.push([film.time, name, { ...values }]); };
   const make = (html, style) => { const el = document.createElement('div'); el.setAttribute('aria-hidden', 'true'); Object.assign(el.style, { position: 'fixed', left: 0, top: 0, zIndex: 99999, pointerEvents: 'none', ...style }); el.innerHTML = html; document.body.append(el); return el; };
   const el = make(phone ? '<div style="width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,.26) 62%,rgba(255,255,255,.1));box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 2px 10px rgba(0,0,0,.45)"></div>'

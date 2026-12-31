@@ -4,9 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import * as core from '../../play/20270119/ride-core.js';
-import * as course from '../../play/20270119/ride-course.js';
-import * as heat from '../../play/20270119/ride-heat.js';
+import * as core from '../../play/20270203/ride-core.js';
+import * as course from '../../play/20270203/ride-course.js';
+import * as heat from '../../play/20270203/ride-heat.js';
 import { HABITS, PEOPLE, changes, many, mark, mean, quarters, ride } from './ride-search.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url)), text = (path) => readFileSync(root + path, 'utf8');
@@ -22,7 +22,7 @@ function held(name, lever, seconds, { body = 0, hot = CLIMATES[name].air } = {})
 /* ---------- what it is ---------- */
 test('the files are rules only: no screen, no clock, no chance of their own, plain English letters', () => {
   for (const name of ['ride-core.js', 'ride-course.js', 'ride-heat.js', 'ride-bot.js']) {
-    const source = text(`play/20270119/${name}`), code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''); assert.match(source, /^[\x00-\x7f]*$/, name);
+    const source = text(`play/20270203/${name}`), code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''); assert.match(source, /^[\x00-\x7f]*$/, name);
     assert.doesNotMatch(code, /\b(?:document|window|performance|Date|THREE|globalThis|setTimeout|localStorage)\b|Math\.random/, name); for (const [, from] of code.matchAll(/from '([^']+)'/g)) assert.match(from, /^\.\//, name);
     assert.doesNotMatch(source, /\d\s*(?:degC|deg C|degrees C|K\b|W\b|watts?\b|Wh\b|mAh\b|CFM\b)/, `${name}: no figure of the project`);
   }

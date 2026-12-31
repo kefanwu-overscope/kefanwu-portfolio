@@ -1,7 +1,7 @@
 """python hall_layout.py <layout.json> <layout.png>: the game center as data. Metres; x across, y into the hall, z up; the entrance is at y = 0.
 turn: degrees counterclockwise seen from above; at turn 0 a machine's front looks to -y (towards the entrance). Read by the Blender scene and by the walking code."""
 import math, json, sys
-VERSION, NOTE = 6, 'against 5: fourteen games. New: FULL THROTTLE (the real car on a motion platform, on the axis of the entrance), STRAIGHT UP, KEEP YOUR COOL with the jA/Cket turntable beside it. CONE RUSH and HOT LAP stand side by side as open cockpits. The room is 1.6 m longer; everything from the pool on has moved back by 1.6 m. Version 6 is frozen'
+VERSION, NOTE = 6, '2026-12-30: the stands of CFD and SMELLY are gone, nothing else moved. Version 6 against 5: fourteen games. New: FULL THROTTLE (the real car on a motion platform, on the axis of the entrance), STRAIGHT UP, KEEP YOUR COOL with the jA/Cket turntable beside it. CONE RUSH and HOT LAP stand side by side as open cockpits. The room is 1.6 m longer; everything from the pool on has moved back by 1.6 m. Version 6 is frozen'
 ROOM = dict(x=(-8.5, 8.5), y=(0., 22.1), height=4.5); EYE, FOV = 1.65, 68
 
 # id, project key, form, at, turn, width (local x), depth from local y0 (front) to y1 (back), height, sign, play, zone. A front that is negative reaches towards the player.
@@ -30,8 +30,6 @@ ITEMS = [
     I('mk7-seat', 'seat', 'display', (-3.66, 8.42), 184, 1.50, -.50, .42, 2.2, ['MK.7 SEAT'], 'racing', False, low=.26, look=(0, 0, 1.3), scale=1.22),
     I('ftc', 'ftc', 'display', (-2.06, 8.53), 184, 1.50, -.50, .42, 2.2, ['FTC'], 'racing', False, low=.26, look=(0, 0, 1.3), scale=1.25),
     I('aura', 'aura', 'display', (6.35, 2.75), -48, 1.50, -.50, .42, 2.5, ['AURA'], 'entrance', False, look=(0, 0, 1.3), scale=2.6),
-    I('cfd', 'ansysCfd', 'display', (8.0, 12.55), -90, 1.50, -.50, .42, 2.5, ['CFD'], 'workshop', False, look=(0, 0, 1.3), scale=.64),
-    I('smelly', 'formlabs', 'display', (-3.0, 21.6), 0, 1.50, -.50, .42, 2.5, ['SMELLY'], 'pool', False, look=(0, 0, 1.3), scale=2.0),
     I('resume', 'resume', 'counter', (-6.45, 2.36), 52, 2.60, -.42, .42, 2.6, ['RESUME'], 'entrance', False, look=(0, 0, 1.1)),
     I('javelin-air', 'javelin', 'air', (0, 10.6), 0, 2.2, -.55, .55, 3.95, [], 'showpiece', None, scale=4.0),
     I('stage', None, 'platform', (-7.55, 7.8), 90, 5.0, -.92, .92, .10, [], 'music', None),

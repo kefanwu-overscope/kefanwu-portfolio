@@ -1,7 +1,7 @@
-// The hall's sound by its rules (play/20270119/hall/hall-sound.js) and by the page's files. In Chrome: hall-sound-browser.cjs
+// The hall's sound by its rules (play/20270203/hall/hall-sound.js) and by the page's files. In Chrome: hall-sound-browser.cjs
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
-import { createSense, createGlide, NEAR, FAR, LEVEL, BACK, PITCHES } from '../../play/20270119/hall/hall-sound.js'; import { MUSIC } from '../../play/20270119/names.js'; import { createPlayGate, PLAYS } from '../../play/20270119/shell.js';
-import { readHall } from '../../play/20270119/walk/walk-hall.js'; import { room } from '../../play/20270119/walk/walk-core.js';
+import { createSense, createGlide, NEAR, FAR, LEVEL, BACK, PITCHES } from '../../play/20270203/hall/hall-sound.js'; import { MUSIC } from '../../play/20270203/names.js'; import { createPlayGate, PLAYS } from '../../play/20270203/shell.js';
+import { readHall } from '../../play/20270203/walk/walk-hall.js'; import { room } from '../../play/20270203/walk/walk-core.js';
 const ROOT = new URL('../../', import.meta.url), text = (f) => fs.readFileSync(fileURLToPath(new URL(f, ROOT)), 'utf8'), places = [{ middle: { x: 0, y: 0 } }, { middle: { x: 9, y: 0 } }], DT = 1 / 60;
 const walk = (sense, seconds, where) => { let turns = 0, was = sense.near; for (let i = 0; i < seconds * 60; i++) { const now = sense.update(DT, where(i * DT)); if (now !== was) turns++; was = now; } return turns; };
 test('with a machine from 2.5 m, away from it from 3 m', () => {

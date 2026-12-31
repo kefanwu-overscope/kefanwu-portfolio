@@ -1,35 +1,28 @@
-// Somebody new to TIG Master who has only the keys, made of numbers: for the rules alone (weld-core.test.mjs) and for the real page and real keys (weld-browser.cjs, newkeys), so that both say the same.
-//   late     s from seeing to doing, about: each time between 0.65 and 1.35 of it            forgets  share of the taps that do not come
-//   way      'one': does one thing at a time, lets the arrow go to tap or to turn the current; 'two': taps and turns while the arrow is held; 'holds': never lets the arrow go
-//   heeds    whether it does what the word says about the current                              press    s that W or S is held at a time
-// person(s, word): s has t, ring { x, lit, coins }, torch { x, on }; word: 'wait', 'hot', 'cold' or anything else. Returns the keys that are down: { left, space, s, w }. Nothing in it is measured on people.
-export const STEP = 1 / 60;
-export function newcomer({ seed = 1, late = 0.35, way = 'one', heeds = true, forgets = 0.08, press = 0.25 } = {}) {
-  let r = seed * 7919 + 13; const next = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 4; i++) next();
-  const lag = () => late * (0.65 + 0.7 * next()), past = []; let t = 0, wakes = 1 + 0.5 * next(), wait = lag(), left = false, space = 0, turn = 0, by = 0, tapped = -9, blind = 0;
-  const seen = () => { let one = past[0]; for (const p of past) if (p.t <= t - wait) one = p; return one; };
-  return (s, word) => {
-    t += STEP; past.push({ t, word, lit: s.ring.lit, away: s.ring.x - s.torch.x, on: s.torch.on, coins: s.ring.coins }); if (past.length > 60) past.shift(); space = Math.max(0, space - STEP); turn = Math.max(0, turn - STEP);
-    const down = () => ({ left: left && !(way === 'one' && (space > 0 || turn > 0)), space: space > 0, s: turn > 0 && by < 0, w: turn > 0 && by > 0 }); if (t < wakes) return down(); const o = seen();
-    const tap = () => { tapped = t; wait = lag(); if (next() < forgets) { blind = t + 0.5; return; } space = 0.08; blind = t + (way === 'one' ? wait : 0.25); };
-    if (!s.torch.on) { if (t - tapped > 1.2) { tap(); space = 0.08; } return down(); }
-    if (way === 'holds') left = left || (o.on && !o.lit && o.word !== 'wait') || o.coins > 0; else if (t > blind) { if (o.away > 0.55) left = true; else if (o.away < 0.4) left = false; if (o.word === 'wait' && o.away < 1.2) left = false; }
-    if (heeds && turn <= 0 && (way !== 'one' || space <= 0) && (o.word === 'hot' || o.word === 'cold')) { by = o.word === 'hot' ? -1 : 1; turn = press; if (way === 'one') return down(); }
-    if (o.lit && t > blind && space <= 0 && t - tapped > 0.4) { if (way === 'one') left = false; tap(); } return down();
+// Somebody at a computer keyboard in TIG Master: the players of weld-core.js, who know only what the puddle looks like and that a moment late, with ten fingers in place of a free hand. What such a player
+// wants (the torch there, the current so, a dab now) becomes keys that go down and up: Left and Right, Up and Down, W and S, Space. Used by weld-core.test.mjs, and with real key events by weld-browser.cjs.
+import { player, bot, byKeys, keyHand, KEYS } from '../../play/20270203/weld-core.js';
+
+// fingers(profile or skill)(state, hand) gives { left, right, up, down, w, s, space, enter, x, y }: what is held now. hand: where the torch is held and how the dial stands.
+export function fingers(who) {
+  const mind = typeof who === 'number' ? bot(who) : player(who); let held = {}, turn = 0, wait = 0, space = 0, again = 0;
+  return (s, hand) => {
+    const want = mind(s), out = {}, v = (hand.x - (held.x ?? hand.x)) * 60, off = want.x - hand.x - 0.4 * (Math.abs(v) < 20 ? v : 0), side = want.y - hand.y, more = want.current - hand.current;
+    out.left = held.left ? off > -0.15 : off > 0.1; out.right = !out.left && off < -1.5; // (the way on is to the left; it feels how far the torch runs on by itself)
+    out.up = side > (held.up ? 0.05 : 0.35); out.down = side < (held.down ? -0.05 : -0.35);
+    if (turn > 0) turn--; else if (wait > 0) wait--; else if (Math.abs(more) > 0.7 * KEYS.tooth) { turn = Math.abs(more) > 4 * KEYS.tooth ? Math.round(60 * (KEYS.hold + (Math.abs(more) - KEYS.tooth) / KEYS.run)) : 4; wait = 4; held.way = Math.sign(more); }
+    out.w = turn > 0 && held.way > 0; out.s = turn > 0 && held.way < 0;
+    if (space > 0) space--; const dab = want.rod && !held.dab; if (again > 0) again--; held.dab = want.rod;
+    if (dab && s.torch.on) space = 4; else if (want.arc && !s.torch.on && !again && (s.phase === 'ready' || (s.phase === 'done' && s.scrap))) { space = 4; again = 30; held.strikes = true; } if (!space) held.strikes = false; // (strikes, or asks for a new scrap; if nothing comes of it, again after half a second)
+    out.space = space > 0; out.strikes = held.strikes; out.enter = !!want.next; out.arc = want.arc; out.want = want; out.x = hand.x; held = { ...held, ...out }; return out;
   };
 }
-// The word that weld.js shows (advise), for runs without a page.
-export function teacher() {
-  let told = '', stood = 9; return (s, best) => {
-    stood += STEP; const slack = told && told === s.cue ? 0.08 : s.cue === 'hot' ? 0.1 : 0.13, right = (s.cue === 'hot' && s.torch.current <= best + slack) || (s.cue === 'cold' && s.torch.current >= best - slack), g = s.ring;
-    let word = right ? (s.cue === 'hot' && s.pool.sag > 0.2 ? 'slow' : '') : s.cue; if (g.coins < 3 && ((s.cue === 'hot' && g.lit && s.pool.width < 5.7) || ['strike', 'wait', 'go', 'good', 'feed', 'slow'].includes(s.cue))) word = g.lit ? 'tap' : 'wait'; if (word === 'good') word = '';
-    const bad = word && (['hole', 'touch'].includes(word) || s.pool.sag > 0.2); if (word === told || (stood < 0.7 && !bad && !(right && !word))) return told; stood = 0; return (told = word);
-  };
-}
-// One run by the rules alone, with the hand of the page (weld-core.js, byKeys and greenOf).
-export function run(core, person, { seed = 1 } = {}) {
-  const s = core.create({ seed }), says = teacher(), hand = { x: core.RING_FROM, y: 0, current: core.DEFAULT_CURRENT, to: 0, rests: 0 }; let best = core.DEFAULT_CURRENT, arc = false, was = false, eaten = false, keys = false;
-  while (!core.result(s) && s.tick < 200 * 60) { best = core.greenOf(best, s, STEP, keys); const k = person(s, says(s, best)); keys ||= k.left; if (k.space && !was && !arc) arc = eaten = true; if (!k.space) eaten = false; was = k.space;
-    core.byKeys(hand, s, { along: k.left ? 1 : 0, turn: (k.w ? 1 : 0) - (k.s ? 1 : 0), best }); core.step(s, { x: hand.x, y: hand.y, current: Math.max(0.05, hand.current), arc, rod: k.space && !eaten }); }
-  return core.result(s);
+// The same without a browser: the keys move the hand through the game's own rule for keys.
+export function onKeys(core, who, { seed = 1, piece = 'corner', most = 240 } = {}) {
+  const s = core.create({ seed, options: { piece } }), press = fingers(who), hand = { x: 2, y: 0, current: s.torch.current }, k = keyHand(); let run = '', n = 0, was = {};
+  while (!s.end && n++ < most * 60) {
+    const now = `${s.scrap}${s.scraps}`; if (now !== run) { run = now; hand.x = 2; hand.y = 0; Object.assign(k, keyHand()); }
+    const f = press(s, hand); byKeys(hand, k, { along: (f.left ? 1 : 0) - (f.right ? 1 : 0), across: (f.up ? 1 : 0) - (f.down ? 1 : 0), turn: (f.w ? 1 : 0) - (f.s ? 1 : 0) });
+    core.step(s, { x: hand.x, y: hand.y, current: hand.current, arc: f.arc, rod: f.space && !f.strikes && s.torch.on, next: f.enter && !was.enter }); was = f;
+  }
+  return s;
 }

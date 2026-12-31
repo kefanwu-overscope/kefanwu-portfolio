@@ -1,8 +1,8 @@
 // POOL SNIPER's states for a page without 3D: a game somewhere in its middle, made with the real rules (pool-core.js), told to the skin as pool.js tells it.
 //   the frame's bench (interface.html?game=pool&state=...) takes `states` and `play`;  pool-interface.html takes STATES
-import * as core from '../../../play/20270119/pool-core.js';
-import { targets } from '../../../play/20270119/pool-rules.js';
-import { tell } from '../../../play/20270119/pool-hud.js';
+import * as core from '../../../play/20270203/pool-core.js';
+import { targets } from '../../../play/20270203/pool-rules.js';
+import { tell } from '../../../play/20270203/pool-hud.js';
 
 export const MODES = [['eight', '8-Ball', 'Solids or stripes'], ['nine', '9-Ball', 'Lowest ball first'], ['practice', 'Practice', 'Six set shots']].map(([value, label, note]) => ({ value, label, note, best: null })), LINE = 'Aim, pick where the tip meets the ball, shoot.';
 function game({ mode = 'eight', rival = 'computer', turn = 0, own = 'solids', down = [], phase = 'aim', seed = 7, ...more } = {}) {

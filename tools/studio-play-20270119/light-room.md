@@ -1,6 +1,6 @@
 # light-room.js: the light of a place, worked out once and kept
 
-`play/20270119/light-room.js`, one file for every play (2026-12-29). First used by STRAIGHT UP (`javelin.js`, `jet-*.js`) and HOLD THE LINE (`line-*.js`). Nothing is fetched: all of it is drawn on the graphics card when the play opens. The file is the same in both branches; keep it so.
+`play/20270203/light-room.js`, one file for every play (2026-12-29). First used by STRAIGHT UP (`javelin.js`, `jet-*.js`) and HOLD THE LINE (`line-*.js`). Nothing is fetched: all of it is drawn on the graphics card when the play opens. The file is the same in both branches; keep it so.
 
 ## What it gives
 

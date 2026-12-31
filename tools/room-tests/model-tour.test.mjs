@@ -600,7 +600,7 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
     const html = await read(page);
     assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=real-20270118">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
-    assert.match(html, /case-study\.js\?v=arcade-20270202/, page);
+    assert.match(html, /case-study\.js\?v=arcade-20270203/, page);
     assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=real-20270118"/, page);
     assert.match(html, /project-case-3d\.js\?v=guard-20270120/, page);
   }

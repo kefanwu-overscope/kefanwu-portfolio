@@ -1,19 +1,19 @@
-// Drivers for FULL THROTTLE (play/20270119/drive-core.js): people with a reaction time, a rough idea of the corner's speed and fingers that only know on and off.
+// Drivers for FULL THROTTLE (play/20270203/drive-core.js): people with a reaction time, a rough idea of the corner's speed and fingers that only know on and off.
 // They see what the picture shows (where the car is and how fast, the road ahead, cars near by), late; never the state's sums. The tests use them, and by itself
 // this file prints how they do:   node tools/play-tests/drive-people.mjs [race | time | both] [seeds]
 import { pathToFileURL } from 'node:url';
-import * as core from '../../play/20270119/drive-core.js';
-import { chance, clamp, mix, scatter, smooth } from '../../play/20270119/race-core.js';
-import { CAR, HANDS, goAt, paceOf, pullAt, stopAt } from '../../play/20270119/drive-car.js';
-import { HALF, headingAt, placeAt, read, road, thingAt, wrap } from '../../play/20270119/drive-track.js';
+import * as core from '../../play/20270203/drive-core.js';
+import { chance, clamp, mix, scatter, smooth } from '../../play/20270203/race-core.js';
+import { FEEL, reaching } from '../../play/20270203/race-hand.js';
+import { CAR, goAt, holdsAt, paceOf, pullAt, pushAt, stopAt } from '../../play/20270203/drive-car.js';
+import { HALF, headingAt, placeAt, read, road, thingAt, wrap } from '../../play/20270203/drive-track.js';
 
 const { STEP } = core;
 export const mean = (list, of = (x) => x) => list.reduce((sum, one) => sum + of(one), 0) / Math.max(1, list.length);
 export const seeds = (n, from = 1) => Array.from({ length: n }, (_, k) => from + k);
-// What a hand knows about its car: how much side pull an angle of the wheel gives, as shares of the most the wheel is turned at that speed and of the most the tyres hold. It climbs quickly and then flattens, the more so the faster one goes.
-const bow = (v) => 1 + 0.022 * v, pulls = (ask, v) => 1 - (1 - clamp(ask, 0, 1)) ** bow(v), angleFor = (share, v) => 1 - (1 - clamp(share, 0, 1)) ** (1 / bow(v));
+// (What a hand asks for is a share of the side pull the front tyres hold: race-hand.js. So he turns the wheel by as much as he wants to turn.)
 // How far the pedal may go down when the tyres have `left` of their grip beside the turning: he has learned what this motor does to them.
-const bears = (left, v) => 0.03 + 0.80 * left * (goAt(0) * 1.0) / Math.min(CAR.torque / 0.23, CAR.power / v) * CAR.mass;
+const bears = (left, v) => 0.03 + 0.80 * left * 0.85 * holdsAt(0) / pushAt(v) * CAR.mass;
 const slow = (seed, t) => { const k = Math.floor(t), u = smooth(t - k); return mix(scatter(seed, k), scatter(seed, k + 1), u); }; // wandering, not trembling
 
 // react: s until what is seen moves the hand; feel: how well he knows meanwhile what his own hands are doing to the car (0 to 1). line: 0 follows the middle of the road, 1 the driving line.
@@ -23,10 +23,10 @@ const slow = (seed, t) => { const k = Math.floor(t), u = smooth(t - k); return m
 export const person = ({ react = 0.25, feel = 0.7, line = 0.5, ahead = 0.7, bends = 0.1, nerve = 0.8, guess = 0.06, foot = 0.6, wander = 0.6, keys = true, pedals = false, notch = 0.22, holds = 0.07, tremble = 0.05, sees = 12, traffic = true, patient = false, rest = 0.3, dare = 1 } = {}) => (seed = 1) => {
   const way = road(), past = [], late = Math.round(react / STEP), edge = HALF - 0.8; let key = 0, since = 0, hand = 0, braking = false, gas = false, eased = 0, presses = false, tapped = 0, spun = 0, round = false; const starts = 0.12 + rest * chance(seed, 3);
   return (state) => {
-    const car = state.cars[0]; past.push([car.heading, car.speed, car.side, car.s, car.across, car.turn, car.asks, car.lock, car.slide]); if (past.length > late + 1) past.shift(); if (state.time < starts) return {};
+    const car = state.cars[0]; past.push([car.heading, car.speed, car.side, car.s, car.across, car.turn, car.ask, car.lock, car.slide]); if (past.length > late + 1) past.shift(); if (state.time < starts) return {};
     const [heading, speed, side, s, across, turn, asked, lock, slide] = past[0], v = Math.max(3, speed), angle = heading - headingAt(way, s), most = pullAt(v), S = s + v * react, corner = Math.floor(s / way.length + 1) * 100 + thingAt(way, S + v * 0.1).index;
     // ---- where the car will be when his hands move: what he saw, and what his hands have done since. more: how much more it turns than they say (a slide, a foot on the brake), he takes that back
-    const bold = HANDS.bold, gives = (ask) => -Math.sign(ask) * pulls(Math.abs(ask) * bold, v) * most, more = clamp(v * turn - gives(asked), -0.4 * most, 0.4 * most) * feel;
+    const gives = (ask) => -clamp(ask, -1, 1) * most, more = clamp(v * turn - gives(asked), -0.4 * most, 0.4 * most) * feel;
     let ang = angle, there = across, by = s; for (let i = 0; i < past.length - 1; i += 4) { ang += (mix(turn, (gives(past[i][6]) + more) / v, feel) - v * read(way, way.bend, by)) * STEP * 4; there += (v * Math.sin(ang) + side) * STEP * 4; by += v * STEP * 4; } const going = v * Math.sin(ang) + side;
     // ---- where he wants to be, and round whom
     let low = -edge, high = edge, aside = null, held = 99; for (const other of state.cars.slice(1)) {
@@ -35,7 +35,7 @@ export const person = ({ react = 0.25, feel = 0.7, line = 0.5, ahead = 0.7, bend
     }
     const fence = (y) => (low > high ? (low + high) / 2 : clamp(y, low, high)), place = (at) => fence((aside ?? read(way, way.line, at) * line) + slow(seed + 5, state.time / 1.3) * wander), at = S + v * 0.06, goal = place(at), shift = aside === null && low < high ? (place(at + 2) - goal) / 2 * v : 0;
     // ---- the hands: turned as the road (or his line) bends, and so that he is back where he wants to be in `ahead` seconds
-    const bend = mix(read(way, way.bend, at), read(way, way.lineBend, at), line) * (1 + bends * scatter(seed + 77, corner)), pull = v * v * bend - more + 2 * (clamp(goal - there, -0.25 * v * ahead, 0.25 * v * ahead) - (going - shift) * ahead) / ahead / ahead, share = clamp(-pull / most, -1, 1), tail = Math.sign(slide) * Math.max(0, Math.abs(slide) - 0.10), need = clamp(Math.sign(share) * angleFor(Math.min(0.97, Math.abs(share)), v) / bold - (feel > 0.5 ? 3 * feel * tail : 0), -1, 1); // plus: to the right (tail: when it comes round, whoever knows how steers after it)
+    const bend = mix(read(way, way.bend, at), read(way, way.lineBend, at), line) * (1 + bends * scatter(seed + 77, corner)), pull = v * v * bend - more + 2 * (clamp(goal - there, -0.25 * v * ahead, 0.25 * v * ahead) - (going - shift) * ahead) / ahead / ahead, share = clamp(-pull / most, -1, 1), tail = Math.sign(slide) * Math.max(0, Math.abs(slide) - 0.10), need = clamp(share - (feel > 0.5 ? 3 * feel * tail : 0), -1, 1); // plus: to the right (tail: when it comes round, whoever knows how steers after it)
     // ---- how fast: he remembers about how fast the next corner goes, and is a little wrong about it each time
     const pace = paceOf(way, nerve, foot), off = (1 + guess * scatter(seed + 31, corner)) * (1 - 0.07 * smooth((Math.abs(there - read(way, way.line, S)) - 1.2) / 2) * line), // beside the line it goes slower
       soon = Math.max(3, v + (car.throttle * goAt(v) - car.brake * stopAt(v)) * react * feel); let too = -99; for (const d of [0.1, 0.3, 0.6]) too = Math.max(too, soon - read(way, pace, s + v * react + soon * d) * off - (d - 0.1) * 12 * foot); let hard = too; if (traffic) { too = Math.max(too, soon - held); hard = Math.max(hard, soon - held - 2.5); } // (behind a car he lifts, and brakes only when he comes up fast)
@@ -48,8 +48,8 @@ export const person = ({ react = 0.25, feel = 0.7, line = 0.5, ahead = 0.7, bend
     // turned round: he stops first and then drives round gently, with the wheel hard over
     if (Math.cos(angle) < 0.35) { const off = Math.atan2(Math.sin(angle), Math.cos(angle)), rolls = Math.hypot(speed, side) > 4; out.brake = rolls ? 1 : 0; out.throttle = rolls ? 0 : pedals ? 0.3 : state.tick % 30 < 14 ? 1 : 0; since = 9; hand = rolls ? 0 : Math.sign(off); return keys ? { ...out, key: hand, soft: true } : { ...out, steer: hand, soft: !pedals }; }
     // ---- fingers
-    since += STEP; if (keys) { const now = car.asks * Math.sign(need || 1), want = Math.abs(need); const wish = want < 0.035 ? 0 : key === Math.sign(need) ? (now < want + notch * 0.35 ? key : 0) : now < want - notch * 0.5 ? Math.sign(need) : 0; if (wish !== key && since > holds) { key = wish; since = 0; } return { ...out, key, soft: true }; }
-    hand += (Math.sign(need) * Math.abs(need) ** (1 / HANDS.curve) + slow(seed + 9, state.time / 0.18) * tremble - hand) * (1 - Math.exp(-STEP / 0.06)); return { ...out, steer: clamp(hand, -1, 1), soft: !pedals };
+    since += STEP; if (keys) { const now = car.ask * Math.sign(need || 1), want = Math.abs(need); const wish = want < 0.035 ? 0 : key === Math.sign(need) ? (now < want + notch * 0.35 ? key : 0) : now < want - notch * 0.5 ? Math.sign(need) : 0; if (wish !== key && since > holds) { key = wish; since = 0; } return { ...out, key, soft: true }; }
+    hand += (reaching(need, FEEL.normal) + slow(seed + 9, state.time / 0.18) * tremble - hand) * (1 - Math.exp(-STEP / 0.06)); return { ...out, steer: clamp(hand, -1, 1), soft: !pedals };
   };
 };
 const NO = {};

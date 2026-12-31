@@ -1,11 +1,11 @@
-// The hands and the map of the walking, without a browser: play/20270119/walk/walk-input.js on a page made of a few stand-ins, and the names on the map.
+// The hands and the map of the walking, without a browser: play/20270203/walk/walk-input.js on a page made of a few stand-ins, and the names on the map.
 // Real fingers, mouse and keys in Chrome: walk-browser.cjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readHall } from '../../play/20270119/walk/walk-hall.js';
-import { chart, placeNames } from '../../play/20270119/walk/walk-map.js';
-import { FEEL, createWalkInput, isStickSide, stickWish, swipeGain } from '../../play/20270119/walk/walk-input.js';
+import { readHall } from '../../play/20270203/walk/walk-hall.js';
+import { chart, placeNames } from '../../play/20270203/walk/walk-map.js';
+import { FEEL, createWalkInput, isStickSide, stickWish, swipeGain } from '../../play/20270203/walk/walk-input.js';
 
 const hall = readHall(JSON.parse(readFileSync(process.env.WALK_LAYOUT || new URL('../studio-play-20270119/hall/layout.json', import.meta.url), 'utf8')));
 const near = (a, b, most = 1e-9) => assert.ok(Math.abs(a - b) <= most, `${a} is not within ${most} of ${b}`);

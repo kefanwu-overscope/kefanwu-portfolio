@@ -1,101 +1,86 @@
 // The rules of POINT CLOUD NINE: node --test tools/play-tests/scan-core.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as core from '../../play/20270119/scan-core.js';
-import { PEOPLE, HABITS, play, table } from './scan-people.mjs';
+import fs from 'node:fs';
+import * as core from '../../play/20270203/scan-core.js';
+import { PEOPLE, HABITS, each, onKeys, play, table } from './scan-people.mjs';
 
-const { HALL, THINGS, STEP, spotOf, middle, shown, wantedOf } = core;
-const begin = (seed = 1) => { const state = core.create({ seed }); while (state.phase === 'sweep') core.step(state, {}); return state; };
+const { HALL, THINGS, ROUNDS, STEP, middle, shown, wantedOf, roundOf, fits } = core, root = new URL('../../', import.meta.url);
+const begin = (from = 1, seed = 1) => { const state = core.create({ seed, options: { from } }); while (state.phase === 'sweep') core.step(state, {}); return state; };
 const run = (state, seconds, input = {}) => { const events = []; for (let t = 0; t < seconds && !state.done; t += STEP) { core.step(state, typeof input === 'function' ? input(state) : input); events.push(...state.events); } return events; };
-const see = (state) => run(state, 1.2, { aim: middle(wantedOf(state)), scan: true });
-const find = (state) => { see(state); return run(state, 0.5, { mark: { x: middle(wantedOf(state))[0], y: middle(wantedOf(state))[1] } }).find((e) => e.type === 'find'); };
+const see = (state, thing = wantedOf(state)) => run(state, 0.9, () => ({ aim: middle(thing), scan: true })), at = (thing) => ({ mark: { x: middle(thing)[0], y: middle(thing)[1] } });
+const has = (events, type) => events.find((e) => e.type === type);
+const good = core.player(PEOPLE.good);
 
-test('nine things, three places each, all inside the picture and each with an outline', () => {
-  assert.equal(THINGS.length, 9); assert.equal(new Set(THINGS.map((t) => t.id)).size, 9);
-  for (const t of THINGS) {
-    assert.equal(t.spots.length, 3, t.id); assert.match(t.name, /^[A-Z0-9][A-Za-z0-9 -]{2,13}$/);
-    for (const s of t.spots) {
-      const [w, h] = s.cells; let n = 0; for (let i = 0; i < w * h; i += 1) n += (parseInt(s.bits.substr(2 * (i >> 3), 2), 16) >> (i & 7)) & 1; assert.equal(n, s.count, t.id); assert.ok(s.count >= 20, `${t.id}: only ${s.count} cells are seen`);
-      assert.ok(s.box[0] >= HALL.yaw[0] && s.box[2] <= HALL.yaw[1] && s.box[1] >= HALL.pitch[0] && s.box[3] <= HALL.pitch[1]);
-      const [x, y, pw, ph] = s.piece; assert.ok([x, y, pw, ph].every(Number.isInteger) && x >= 0 && y >= 0 && x + pw <= HALL.size[0] && y + ph <= HALL.size[1]);
-      const l = HALL.yaw[0] + x / HALL.deep, top = HALL.pitch[1] - y / HALL.deep; assert.ok(l <= s.box[0] && l + pw / HALL.deep >= s.box[2] && top >= s.box[3] && top - ph / HALL.deep <= s.box[1], `${t.id}: its piece of the picture is too small`);
-    }
+test('nine things and nine rounds, their pictures and shapes are there, and nothing of the two games that are gone', () => {
+  assert.equal(THINGS.length, 9); assert.equal(ROUNDS.length, 9); assert.equal(new Set([...THINGS, ...ROUNDS].map((t) => t.id)).size, 18);
+  for (const file of Object.values(HALL.files)) assert.ok(fs.existsSync(new URL(file, root)), file);
+  for (const t of THINGS) { assert.match(t.name, /^[A-Z0-9][A-Za-z0-9 -]{2,13}$/); assert.equal(t.views.length, 3); }
+  for (const r of ROUNDS) assert.ok(r.name.length <= 18 && r.say.length <= 40, r.id);
+  assert.match(fs.readFileSync(new URL('tools/studio-play-20270119/scan-bake.py', root), 'utf8'), /'cfd', 'smelly'/);
+});
+
+test('two hundred deals of each round: all in the picture, nothing covers what is wanted, copies clearly larger or smaller, reflections inside their glass', () => {
+  for (const [i, r] of ROUNDS.entries()) for (let seed = 1; seed <= 200; seed += 1) {
+    const { things, mirrors, rovers } = core.create({ seed, options: { from: i + 1 } }), say = `round ${i + 1} seed ${seed}`, wanted = things.slice(0, r.finds); assert.equal(rovers.length, r.rovers, say); assert.equal(mirrors.length, r.mirrors, say); assert.equal(new Set(wanted.map((t) => t.id)).size, r.finds, say);
+    for (const t of things) { if (t.rider !== undefined) continue; assert.ok(t.box[0] >= HALL.yaw[0] && t.box[2] <= HALL.yaw[1] && t.box[1] >= HALL.pitch[0] && t.box[3] <= HALL.pitch[1], say); if (t.of !== undefined && t.ghost === undefined) { const q = fits(t) / fits(things[t.of]); assert.ok(Math.max(q, 1 / q) >= 1.3, `${say}: ${q}`); } if (t.ghost !== undefined) { const b = mirrors[t.ghost].box, [x, y] = middle(t); assert.ok(x > b[0] && x < b[2] && y > b[1] && y < b[3], say); } }
+    for (const w of wanted) for (const t of things) { if (t === w || t.rider !== undefined || w.rider !== undefined) continue; const x = Math.min(w.box[2], t.box[2]) - Math.max(w.box[0], t.box[0]), y = Math.min(w.box[3], t.box[3]) - Math.max(w.box[1], t.box[1]); assert.ok(x <= 0 || y <= 0, `${say}: ${w.id} and ${t.id}`); }
   }
 });
 
-test('every round: nine different things, their pieces of the picture never overlap, the first one large and in the middle', () => {
-  const orders = new Set();
-  for (let seed = 1; seed <= 300; seed += 1) {
-    const { things } = core.create({ seed }), p = things.map((t) => spotOf(t).piece); orders.add(things.map((t) => t.id + t.spot).join()); assert.equal(new Set(things.map((t) => t.id)).size, 9);
-    p.forEach((a, i) => p.slice(i + 1).forEach((b) => assert.ok(a[0] + a[2] <= b[0] || b[0] + b[2] <= a[0] || a[1] + a[3] <= b[1] || b[1] + b[3] <= a[1], `seed ${seed}`)));
-    assert.ok(Math.abs(middle(things[0])[0]) <= 22 && spotOf(things[0]).count >= 150, `seed ${seed}`); assert.ok(things.some((t) => t.spot === 2), `seed ${seed}`);
-  }
-  assert.ok(orders.size > 295);
+test('the light of a shot: strongest in the middle, nothing outside its reach', () => {
+  const spot = { x: 20, y: -15, r: 7, power: 1 }; assert.equal(core.lightOf(spot, 20, -15), 1); assert.ok(core.lightOf(spot, 24.5, -15) < 0.9 && core.lightOf(spot, 24.5, -15) > 0.1);
+  for (const shot of [spot, { x: -30, y: 20, from: 4, to: 9, power: 0.5 }]) { const [l, low, r, high] = core.reachOf(shot); for (let x = -56; x <= 56; x += 0.7) for (let y = -46; y <= 38; y += 0.7) { const light = core.lightOf(shot, x, y); assert.ok(light >= 0 && light <= shot.power + 1e-9); if (x < l || x > r || y < low || y > high) assert.equal(light, 0); } }
 });
 
-test('the light of a shot: strongest in the middle, nothing outside its reach, and rings and lines leave no gap', () => {
-  const spot = { x: 20, y: -15, r: 7, power: 1 }; assert.equal(core.lightOf(spot, 20, -15), 1); assert.ok(core.lightOf(spot, 24.5, -15) < 0.9 && core.lightOf(spot, 24.5, -15) > 0.1); let most = 0;
-  for (const shot of [spot, { x: -30, y: 20, from: 4, to: 9, power: 0.5 }]) { const [l, low, r, high] = core.reachOf(shot); for (let x = -56; x <= 56; x += 0.7) for (let y = -46; y <= 38; y += 0.7) { const light = core.lightOf(shot, x, y); assert.ok(light >= 0 && light <= shot.power); most = Math.max(most, light); if (light) assert.ok(x >= l && x <= r && y >= low && y <= high, `${x} ${y}`); } } assert.ok(most > 0.9);
-  const state = core.create({ seed: 3 }); while (state.phase === 'sweep') core.step(state, {}); state.things.forEach((t) => assert.ok(Math.abs(shown(t) - core.SWEEP.light) < 1e-9, 'the free look touches everything once'));
+test('a find: scan it, mark it; a mark in the dark finds nothing and says the same whether something stands there or not', () => {
+  const state = begin(), t = wantedOf(state); for (const one of state.things) one.seen = 0; const here = run(state, 0.1, at(t)), charge = state.battery; run(state, 0.7); const there = run(state, 0.1, { mark: { x: -50, y: 30 } });
+  assert.ok(has(here, 'nothing') && has(there, 'nothing') && !state.found); assert.ok(charge < 1); see(state); run(state, 0.3); const found = has(run(state, 0.2, at(t)), 'find'); assert.ok(found && state.wanted === 1 && t.found); const left = state.battery; run(state, 0.7); assert.ok(!has(run(state, 0.05, at(t)), 'nothing') && left - state.battery < 0.02, 'a second click costs nothing');
 });
 
-test('one easy sweep shows a thing, half a second on it shows all of it', () => {
-  const a = begin(2), [x, y] = middle(wantedOf(a)); run(a, 0.3, { aim: [x - 12, y] }); let at = x - 12; run(a, 24 / 90, () => ({ aim: [at += 90 * STEP, y], scan: true })); run(a, 0.1); assert.ok(shown(wantedOf(a)) > 0.45, String(shown(wantedOf(a)))); see(a); assert.ok(shown(wantedOf(a)) > 0.95);
+test('the wrong size costs charge and says which way it is wrong; so does a reflection', () => {
+  for (const [round, want] of [[2, ['large', 'small']], [5, ['mirror']]]) { let done = 0; for (let seed = 1; seed < 40 && !done; seed += 1) { const state = begin(round, seed), copy = state.things.find((t) => t.of !== undefined && (t.ghost !== undefined) === (round === 5)); if (!copy) continue; state.wanted = copy.of; see(state, copy); run(state, 0.3); if (shown(copy) < core.DARK) continue; const was = state.battery, wrong = has(run(state, 0.05, at(copy)), 'wrong'); if (!wrong) continue; assert.ok(want.includes(wrong.how), wrong.how); assert.ok(was - state.battery > core.WRONG - 0.01); done = 1; } assert.ok(done, `round ${round}`); }
 });
 
-test('a find sends a ring of light round it, wider in a chain', () => {
-  const state = begin(4); find(state); const events = run(state, 1).filter((e) => e.type === 'shot'); const first = Math.max(...events.map((e) => e.to)); assert.ok(first > 14 && first < 18, String(first)); assert.equal(state.rings.length, 0); find(state); assert.ok(Math.max(...run(state, 1).filter((e) => e.type === 'shot').map((e) => e.to)) > first + 3);
+test('points fade in the rounds that say so, and stay in the others', () => {
+  for (const [round, stays] of [[1, true], [4, false]]) { const state = begin(round); see(state); const t = wantedOf(state), was = shown(t); run(state, 6); assert.equal(shown(t) > 0.9 * was, stays, `round ${round}: ${was} ${shown(t)}`); }
 });
 
-test('the same seed and hands give the same run, and a state can be stored and gone on with', () => {
-  const one = play(core.player(PEOPLE.good)(5), 5), two = play(core.player(PEOPLE.good)(5), 5); assert.deepEqual(one.state, two.state);
-  const state = begin(3); run(state, 4, { aim: [10, -12], scan: true }); const copy = JSON.parse(JSON.stringify(state)); run(state, 3, { aim: [-20, -20], scan: true }); run(copy, 3, { aim: [-20, -20], scan: true }); assert.deepEqual(JSON.parse(JSON.stringify(state)), JSON.parse(JSON.stringify(copy)));
+test('the chain grows with finds that cost little beam, and only then', () => {
+  const state = begin(3); state.rovers.length = 0; const next = () => { see(state); run(state, 0.2); return has(run(state, 0.2, at(wantedOf(state))), 'find'); }; assert.equal(next().chain, 1); assert.equal(next().chain, 2); run(state, core.CHAIN.within + 0.5, { aim: [-50, 30], scan: true }); assert.equal(next().chain, 1);
 });
 
-test('the hand has a top speed, and keys go slower while the beam is on', () => {
-  const state = begin(), from = state.aim[0]; core.step(state, { aim: [-50, 0] }); assert.ok(Math.abs(state.aim[0] - from) <= core.HAND.most * STEP + 1e-9);
-  const keys = begin(); run(keys, 0.6, { turn: [1, 0] }); const fast = keys.speed; run(keys, 0.6, { turn: [1, 0], scan: true }); assert.ok(keys.speed < 0.8 * fast && fast > 40); run(keys, 5, { turn: [1, 1] }); assert.deepEqual(keys.aim, [HALL.yaw[1], HALL.pitch[1]]);
+test('a robot left alone runs into the scanner; one that is held in the beam turns away and does not', () => {
+  const alone = begin(3); let hit = null; for (let t = 0; t < 40 && !hit; t += 1) { alone.battery = 1; hit = has(run(alone, 1), 'bump'); } assert.ok(hit && alone.bumps === 1);
+  const held = begin(3); let turned = 0; for (let t = 0; t < 60 / STEP; t += 1) { held.battery = 1; const r = held.rovers[0]; core.step(held, { aim: [r.yaw, r.pitch], scan: r.mood === 'come' }); turned += held.events.filter((e) => e.type === 'turned').length; assert.ok(r.d > 2.2, `it drives into the scanner: ${r.d}`); } assert.ok(turned >= 2 && !held.bumps, `${turned} ${held.bumps}`);
 });
 
-test('scanning empties the battery faster, a find charges it, and the first find is given more time', () => {
-  const a = begin(), b = begin(); run(a, 4); run(b, 4, { scan: true }); assert.ok(1 - b.battery > 2.2 * (1 - a.battery)); const before = b.battery; assert.ok(find(b)); assert.ok(b.battery > before);
-  const early = begin(); run(early, 2); const late = begin(); find(late); const at = late.battery; run(late, 2); assert.ok(at - late.battery > 1.8 * (1 - early.battery));
+test('a robot is never walled in before the scanner: from one hit to the next it takes its time', () => {
+  for (const from of [3, 6, 8, 9]) for (let seed = 1; seed <= 25; seed += 1) { const state = begin(from, seed), last = [-99, -99]; for (let t = 0; t < 30 / STEP; t += 1) { state.battery = 1; core.step(state, {}); for (const e of state.events) if (e.type === 'bump') { assert.ok(state.time - last[e.rover] > 5, `round ${from} seed ${seed}: ${(state.time - last[e.rover]).toFixed(1)} s`); last[e.rover] = state.time; } } }
 });
 
-test('finds in quick succession chain, a slow one and a wrong mark set the chain back', () => {
-  const state = begin(4); find(state); assert.equal(state.chain, 1); find(state); assert.equal(state.chain, 2); find(state); assert.equal(state.chain, 3);
-  run(state, 0.4, { aim: [0, 36] }); run(state, 0.2, { aim: [0, 36], scan: true }); const cost = state.battery, events = run(state, 0.1, { mark: { x: 0, y: 36 } }), wrong = events.find((e) => e.type === 'wrong'); assert.ok(wrong && wrong.other === -1); assert.equal(state.chain, 1); assert.ok(cost - state.battery > core.WRONG);
-  find(state); assert.equal(state.chain, 2); run(state, core.CHAIN.within); find(state); assert.equal(state.chain, 1);
+test('what a robot carries can be had from it, and the head of round seven turns by itself', () => {
+  const state = begin(6), chase = () => { state.battery = 1; const [x, y] = middle(wantedOf(state)); return { aim: [x, y], scan: true, mark: Math.round(state.time / STEP) % 80 === 0 ? { x, y } : false }; }; let first = null, second = null; for (let t = 0; t < 60 && !second; t += 1) for (const e of run(state, 1, chase).map((e) => ({ ...e }))) if (e.type === 'find') { if (e.thing === 0) first = e; if (e.thing === 1) second = e; } assert.ok(first && second); assert.equal(state.things[1].rider, 0);
+  const stuck = begin(7), seen = new Set(); run(stuck, 8, (s) => { seen.add(Math.round(s.aim[0] / 20)); return { aim: [0, -10] }; }); assert.ok(seen.size >= 4, [...seen].join());
 });
 
-test('marking another thing says which one it is; a thing that has not been scanned cannot be marked', () => {
-  const state = begin(6), other = state.things.at(-1), at = middle(other); run(state, 0.8, { aim: at, scan: true }); const wrong = run(state, 0.1, { mark: { x: at[0], y: at[1], reach: 1 } }).find((e) => e.type === 'wrong'); assert.equal(wrong.id, other.id);
-  run(state, 0.4, { aim: [-50, 30] }); assert.equal(run(state, 0.1, { mark: { x: -50, y: 30 } })[0].type, 'dark'); assert.equal(state.wrong, 1); // (where nothing was scanned a mark costs nothing)
-  const blind = begin(6), p = middle(wantedOf(blind)), b = blind.battery, dark = run(blind, 0.1, { mark: { x: p[0], y: p[1] } }); assert.equal(dark[0].type, 'dark'); assert.equal(blind.found, 0); assert.ok(b - blind.battery < 0.01);
+test('the charge is all there is: held down it is gone in the time the round gives, doing nothing it goes slowly', () => {
+  for (const from of [1, 5, 9]) { const state = begin(from); run(state, 200, (s) => { s.rovers.length = 0; return { aim: [0, 30], scan: true }; }); assert.ok(state.done && state.why === 'empty'); const { beam, last } = roundOf(state), goes = (from === 1 ? 2 : 1) / (1 / last + 1 / beam); assert.ok(Math.abs(state.time - core.LOOK - goes) < 1.5, `${from}: ${state.time}, not ${goes}`); assert.equal(core.result(state).ok, false); }
 });
 
-test('one press marks once', () => { const state = begin(); run(state, 0.6, { aim: [0, 36] }); run(state, 0.3, { aim: [0, 36], scan: true }); assert.equal(run(state, 1, { mark: { x: 0, y: 36 } }).filter((e) => e.type === 'wrong').length, 1); });
-
-test('whoever is stuck gets a ring, then a smaller one, and the thing is inside', () => {
-  const early = begin(9), ring = run(early, 0.6).find((e) => e.type === 'hint'); assert.ok(ring, 'the first thing of a round gets its ring at once');
-  for (let seed = 1; seed < 20; seed += 1) {
-    const state = begin(seed), rings = run(state, 16).filter((e) => e.type === 'hint'), [x, y] = middle(wantedOf(state)); assert.equal(rings.length, 2); assert.ok(rings[1].r < rings[0].r); for (const ring of rings) assert.ok(Math.hypot(ring.x - x, ring.y - y) < 0.5 * ring.r);
-  }
+test('from a later round; the same seed and hand give the same go; the state is plain data', () => {
+  const late = core.create({ seed: 4, options: { from: 5 } }); assert.equal(late.round, 5); assert.equal(late.cleared, 4);
+  const a = play(good(3), 3), b = play(good(3), 3); assert.deepEqual(core.result(a.state), core.result(b.state));
+  const one = begin(6, 5); run(one, 3, { aim: [10, -12], scan: true }); const two = JSON.parse(JSON.stringify(one)); for (const s of [one, two]) run(s, 4, { aim: [-14, -9], scan: true }); assert.equal(JSON.stringify(one), JSON.stringify(two));
 });
 
-test('all nine: won, with points for the battery that is left; an empty battery: lost, and it says what was missed', () => {
-  const state = begin(2); while (!state.done) find(state); const won = core.result(state); assert.ok(won.ok && won.found === 9 && won.missed === null && won.score > core.POINTS.all); assert.equal(won.score, state.score); const frozen = JSON.stringify(state); core.step(state, { scan: true }); assert.equal(JSON.stringify({ ...state, events: JSON.parse(frozen).events }), frozen);
-  const lost = begin(2); run(lost, 200, { scan: true, aim: [50, 36] }); const r = core.result(lost); assert.ok(!r.ok && r.finished && r.found === 0 && r.missed === lost.things[0].id && lost.battery === 0);
+test('at the pace of a person every round can be won and takes its time, and a first go ends in the middle', () => {
+  const calm = core.player(PEOPLE['good, calm']), slow = core.player(PEOPLE['good, very calm']), a = table(calm, 40), b = table(slow, 40); assert.ok(a.reach[3] >= 0.5 && a.reach[7] <= 0.5, `calm ${a.reach}`); assert.ok(b.reach[2] >= 0.5 && b.reach[5] <= 0.5, `very calm ${b.reach}`);
+  each(calm, 24).forEach((r, i) => assert.ok(r.won >= 0.35 && r.seconds > 18 && r.seconds < 60, `calm, round ${i + 1}: ${r.won} in ${r.seconds} s`)); each(slow, 24).forEach((r, i) => assert.ok(r.won > 0 && (!i || r.seconds > 28) && r.seconds < 90, `very calm, round ${i + 1}: ${r.won} in ${r.seconds} s`));
 });
 
-test('better players do better, a newcomer finds something, and a round takes about a minute or less', () => {
-  const t = Object.fromEntries(Object.entries(PEOPLE).map(([k, v]) => [k, table(core.player(v), 80)])), list = Object.values(t); list.slice(1).forEach((b, i) => { assert.ok(b.score > list[i].score); assert.ok(b.won >= list[i].won); });
-  assert.ok(t.newcomer.found >= 4 && t.newcomer.won < 0.25, JSON.stringify(t.newcomer)); assert.ok(t.newcomer.first < 7.9 && t['second round'].first < 6, 'with the countdown the first find comes within ten seconds'); assert.ok(t.good.won > 0.6 && t['very good'].won > 0.9); list.forEach((q) => assert.ok(q.seconds > 11 && q.seconds < 60));
-});
-
-test('who does not look gets nowhere, and neither does who knows the places by heart and does not scan', () => { for (const [name, make] of Object.entries(HABITS)) { const t = table(make, 40); assert.ok(t.found <= 2 && t.most <= 5, `${name}: ${t.most}`); assert.equal(t.won, 0); } });
-
-test('the bot plays well, badly if asked to, and nothing is ever not a number', () => {
-  const score = (skill) => { let sum = 0, finds = 0; for (let seed = 1; seed <= 30; seed += 1) { const r = play(core.bot(skill), seed, (s) => { if (![...s.aim, s.battery, s.speed, s.score, ...s.things.map((t) => t.seen)].every(Number.isFinite)) throw new Error('not a number'); }); assert.ok(Number.isInteger(r.score)); sum += r.score / 30; finds += r.found / 30; } if (skill === 1) assert.ok(finds > 8.4, String(finds)); return sum; };
-  const best = score(1), half = score(0.5), none = score(0); assert.ok(best > half && half > none, `${best} ${half} ${none}`);
+test('hard, but fair: people who look come this far the first time, habits come nowhere, and the keys of a computer will do', () => {
+  const who = (name) => table(core.player(PEOPLE[name]), 60).reach, first = who('newcomer'), well = who('good'), best = who('very good'), keys = table((seed) => onKeys(good(seed)), 60).reach, at5 = well[4], at8 = well[7];
+  assert.ok(first[0] >= 0.85 && first[3] <= 0.2, `newcomer ${first}`); assert.ok(well[1] >= 0.7 && at5 <= 0.8 && at5 >= 0.35 && at8 <= 0.35, `good ${well}`); assert.ok(best[8] >= 0.1 && best[8] <= 0.8, `very good ${best}`); /* (a hand nobody has on a first go: less charge would only cost the calm ones their last rounds) */ assert.ok(keys[1] >= 0.6 && keys[4] >= 0.12, `keys ${keys}`);
+  for (const [name, make] of Object.entries(HABITS)) assert.equal(table(make, 12).reach[0], 0, name);
 });

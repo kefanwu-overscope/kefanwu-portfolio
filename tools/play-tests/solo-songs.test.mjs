@@ -1,11 +1,12 @@
-// The five solos and their band, checked as music and as something a hand can play. What is known of the old works stands here once more, written out
-// by itself (pitches as MIDI numbers), so that a slip in solo-songs.js cannot hide.   node --test tools/play-tests/solo-songs.test.mjs
+// The twelve solos and their band, checked as music and as something a hand can play. What is known of the old works stands here once more, written out
+// by itself (for the eight in solo-pieces.js in solo-scores.mjs), so that a slip in the songs cannot hide.   node --test tools/play-tests/solo-songs.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SONGS, KEYS, song, REACH, PATTERNS } from '../../play/20270119/solo-songs.js';
-import { bandEvents, soloEvents, noteEvents, bendAt, barre, drum, DRUMS, bassNote } from '../../play/20270119/solo-band.js';
-import { MIDI, GUITARS } from '../../play/20270119/guitar-map.js';
+import { SONGS, KEYS, song, REACH, PATTERNS } from '../../play/20270203/solo-songs.js';
+import { bandEvents, soloEvents, noteEvents, bendAt, barre, drum, DRUMS, bassNote } from '../../play/20270203/solo-band.js';
+import { SCORES } from './solo-scores.mjs';
+import { MIDI, GUITARS } from '../../play/20270203/guitar-map.js';
 import { dry, mono, readNotes } from '../studio-play-20270119/solo-measure.mjs';
 
 const near = (a, b, by = 1e-6) => Math.abs(a - b) < by, all = KEYS.map((key) => song(key)), pc = (m) => ((m % 12) + 12) % 12;
@@ -14,22 +15,22 @@ const steps = (list) => list.slice(1).map((m, i) => m - list[i]), strings = (n) 
 const inScale = (s, root, scale, a = 1, b = 999) => inBars(s, a, b).every((n) => scale.includes(pc(n.midi - root)));
 const HARMONIC = [0, 2, 3, 5, 7, 8, 11], MINOR = [0, 2, 3, 5, 7, 8, 10], EITHER = [0, 2, 3, 5, 7, 8, 9, 10, 11];
 
-test('five songs, easy to hard, all free of rights', () => {
-  assert.deepEqual(KEYS, ['mountain', 'blues', 'moonlight', 'summer', 'caprice']); assert.deepEqual(SONGS.map((s) => s.level), [1, 2, 3, 4, 5]);
-  assert.deepEqual(SONGS.map((s) => s.composer), ['Edvard Grieg', 'Our own', 'Ludwig van Beethoven', 'Antonio Vivaldi', 'Niccolò Paganini']); // (died 1907, -, 1827, 1741, 1840)
+const PUBLISHED = { stlouis: ['W. C. Handy', 1914], elise: ['Ludwig van Beethoven', 1867], entertainer: ['Scott Joplin', 1902], mountain: ['Edvard Grieg', 1888], fifth: ['Ludwig van Beethoven', 1809], csardas: ['Vittorio Monti', 1904], toccata: ['Johann Sebastian Bach', 1833], march: ['Wolfgang Amadeus Mozart', 1784], moonlight: ['Ludwig van Beethoven', 1802], asturias: ['Isaac Albéniz', 1892], summer: ['Antonio Vivaldi', 1725], caprice: ['Niccolò Paganini', 1820] };
+test('twelve songs, easy to hard, real ones only, each published before 1931', () => {
+  assert.deepEqual(KEYS, Object.keys(PUBLISHED)); assert.deepEqual(SONGS.map((s) => s.level), KEYS.map((key, i) => i + 1)); assert.deepEqual(SONGS.map((s) => s.composer), Object.values(PUBLISHED).map(([who]) => who)); assert.ok(Object.values(PUBLISHED).every(([, year]) => year < 1931));
   for (const s of SONGS) { const full = song(s.key); for (const k of ['name', 'composer', 'words', 'level', 'bpm', 'seconds']) assert.equal(s[k], full[k]); assert.ok(s.words.length < 75); }
-  const text = fs.readFileSync(new URL('../../play/20270119/solo-songs.js', import.meta.url), 'utf8'); assert.ok(text.length < 40 * 1024, `${text.length} bytes`); assert.ok(!/[\u3000-\u9fff\uff00-\uffef]/.test(text)); assert.ok(!/pachelbel|canon in/i.test(text));
+  for (const name of ['solo-songs.js', 'solo-pieces.js']) { const text = fs.readFileSync(new URL(`../../play/20270203/${name}`, import.meta.url), 'utf8'); assert.ok(text.length < 40 * 1024, `${text.length} bytes`); assert.ok(!/[\u3000-\u9fff\uff00-\uffef]/.test(text)); assert.ok(!/pachelbel|canon in|our own'|late shift/i.test(text)); }
 });
-test('each lasts 45 to 70 seconds, leaves two seconds to look, and is plain data', () => {
+test('each lasts 60 to 100 seconds, leaves two seconds to look, and is plain data', () => {
   for (const s of all) {
-    assert.ok(s.seconds >= 45 && s.seconds <= 70, `${s.key} ${s.seconds}`); assert.ok(s.notes[0].at + s.lead >= 2, s.key); assert.ok(s.click.length >= 4 && s.click[0] >= -s.lead - 1e-9 && near(s.click.at(-1), -60 / s.bpm));
+    assert.ok(s.seconds >= 60 && s.seconds <= 100, `${s.key} ${s.seconds}`); assert.ok(s.notes[0].at + s.lead >= 2, s.key); assert.ok(s.click.length >= 4 && s.click[0] >= -s.lead - 1e-9 && near(s.click.at(-1), -60 / s.bpm));
     assert.deepEqual(JSON.parse(JSON.stringify(s)), s); assert.equal(song(s.key), s);
     assert.equal(s.sections.reduce((n, x) => n + x.bars, 0), s.bars.length - 1); s.sections.forEach((x) => assert.equal(x.at, s.bars[x.bar])); s.bars.slice(1).forEach((t, i) => assert.ok(t > s.bars[i]));
     s.notes.forEach((n, i) => { const next = s.notes[i + 1]; assert.equal(n.i, i); if (next) { assert.ok(next.at > n.at); assert.ok(n.beat + n.beats <= next.beat + 1e-6); } for (const k of ['at', 'long', 'beat', 'beats', 'midi', 'strength']) assert.ok(Number.isFinite(n[k])); assert.ok(n.strength > 0.3 && n.strength <= 1); assert.ok([1, 2, 3].includes(n.tile)); });
     assert.ok(s.notes[0].phrase); assert.ok(s.notes.at(-1).at + s.notes.at(-1).long <= s.seconds + 1e-9);
   }
 });
-test('every bar is full and every bar line is met: a note begins, or a rest was written', () => { for (const s of all) for (let b = 1; b < s.bars.length; b++) { const list = inBars(s, b, b); assert.ok(list.length, `${s.key} bar ${b} is empty`); assert.ok(list.at(-1).beat + list.at(-1).beats <= b * s.beatsInBar + 1e-6, `${s.key} bar ${b} runs over`); } });
+test('every bar is full and every bar line is met: a note begins, sounds on, or a rest was written', () => { for (const s of all) for (let b = 1; b < s.bars.length; b++) { const from = (b - 1) * s.beatsInBar, last = s.notes.filter((n) => n.beat < from - 1e-6).at(-1), on = last && last.beat + last.beats > from + 1e-6; assert.ok(inBars(s, b, b).length || on || (s.key === 'fifth' && b === 57), `${s.key} bar ${b} is empty`); if (!SCORES[s.key]) assert.ok(!on, `${s.key} bar ${b} runs over`); } }); // (bar 57 of the symphony is a general rest)
 
 test('every note lies on the neck where it sounds, and no string has two at once', () => {
   for (const s of all) {
@@ -49,14 +50,14 @@ test('a hand gets there: never wider than five frets, no jump faster than a hand
     s.notes.forEach((n, i) => { const p = s.notes[i - 1]; if (!p) return; const dt = n.at - p.at; assert.ok(Math.abs(n.hand - p.hand) <= 1 + REACH * dt + 1e-6, `${s.key} beat ${n.beat}`); if (n.fret) assert.ok(n.fret >= n.hand && n.fret <= n.hand + 4); });
   }
 });
-test('no more than ten notes a second, and the first song is the slowest', () => { const fast = all.map((s) => Math.max(...s.notes.slice(1).map((n, i) => 1 / (n.at - s.notes[i].at)))); fast.forEach((v, i) => assert.ok(v < 10, `${KEYS[i]} ${v}`)); assert.ok(all[0].notes.length < 260 && all[1].notes.length < 260); });
+test('no more than ten notes a second, and the first song is the slowest', () => { const fast = all.map((s) => Math.max(...s.notes.slice(1).map((n, i) => 1 / (n.at - s.notes[i].at)))); fast.forEach((v, i) => assert.ok(v < 10, `${KEYS[i]} ${v}`)); assert.ok(all[0].notes.length < 260); });
 test('slurs, slides, bends and shakes are where a guitarist can do them', () => {
   let bends = 0, shakes = 0, slurs = 0, slides = 0, chords = 0;
   for (const s of all) s.notes.forEach((n, i) => {
     const p = s.notes[i - 1]; if (n.how !== 'pick') { assert.equal(n.string, p.string); assert.ok(near(p.beat + p.beats, n.beat)); if (n.how === 'hammer') assert.ok(n.fret > p.fret && n.fret - p.fret <= 4); if (n.how === 'pull') assert.ok(n.fret < p.fret && p.fret - n.fret <= 4); if (n.how === 'slide') { slides++; assert.ok(n.fret !== p.fret); } else slurs++; } if (n.glide) slides++;
     if (n.bend) { bends++; assert.ok(n.string >= 2 && n.fret >= 5, `${s.key} beat ${n.beat}`); assert.ok(n.bend.at(-1)[1] <= 2); assert.ok(n.long > 0.15); } if (n.vib) { shakes++; assert.ok(n.long > 0.3 && n.fret > 0); } if (n.also) chords++;
   });
-  assert.ok(bends >= 8 && shakes >= 40 && slurs >= 50 && slides >= 8 && chords >= 40, `${[bends, shakes, slurs, slides, chords]}`);
+  assert.ok(bends >= 3 && shakes >= 40 && slurs >= 50 && slides >= 8 && chords >= 40, `${[bends, shakes, slurs, slides, chords]}`);
 });
 
 // The printed notes once more, by name (b# = the c above it, f## = g), as read from public-domain editions; 'x11' = eleven times. Numbers in brackets are bars of the work.
@@ -93,13 +94,16 @@ test('Mountain King: the theme, its answer, higher each time, and faster all the
   const length = s.bars.slice(1).map((t, i) => t - s.bars[i]); length.slice(1).forEach((v, i) => assert.ok(v <= length[i] + 1e-9, 'never slower')); assert.ok(length[0] / length.at(-1) > 1.9);
   assert.ok(inBars(s, 1, 4).every((n) => n.strength < 0.6) && inBars(s, 33, 33).every((n) => n.strength > 0.9)); assert.equal(Math.max(...s.notes.map((n) => n.midi)), 86);
 });
-test('the blues: twelve bars twice, call and answer, a turnaround, bends', () => {
-  const s = song('blues'), names = Array.from({ length: 24 }, (u, b) => s.band.chords.find((c) => near(c.beat, 4 * b)).name); const twelve = ['A7', 'D7', 'A7', 'A7', 'D7', 'D7', 'A7', 'A7', 'E7', 'D7', 'A7', 'E7']; assert.deepEqual(names, [...twelve, ...twelve]);
-  assert.ok(inScale(s, 9, [0, 2, 3, 4, 5, 7, 8, 9, 10, 11])); // the A blues with both thirds, and the thirds of D7 and E7
-  assert.ok(s.notes.filter((n) => n.bend).length >= 8); for (const n of s.notes) assert.ok(near(n.beat * 3, Math.round(n.beat * 3), 1e-5), 'the shuffle\'s three'); // (long and short, 2 to 1)
-  const breaths = s.notes.filter((n) => n.phrase).length; assert.ok(breaths >= 12, `${breaths} phrases`);
-  const down = inBars(s, 11, 11).map((n) => n.midi).filter((m) => m > 64 && m < 69); assert.deepEqual(down, [67, 66, 65]); // the turnaround's inner line G, F sharp, F to E
+// The eight pieces of solo-pieces.js against the lists taken from their scores: every beginning, every length, every pitch, nothing more and nothing less.
+const pitch = (name) => named(name)[0], printedBars = (key) => { const { unit, up, bars } = SCORES[key], out = []; bars.split('\n').forEach((row, b) => { const [label, text] = row.split(' | '); let at = 0; for (const word of text.split(' ')) { const [, what, long] = /^(.+):([\d.]+)$/.exec(word), [print, play] = what.split('>'); out.push({ b, label, at: at * unit, long: long * unit, print: /^[-_]$/.test(print) ? print : print.split('+').map((p) => pitch(p) + up), play: play === undefined ? null : play === '-' ? [] : play.split('+').map(pitch) }); at += +long; } out.at(-1).end = at * unit; }); return out; };
+for (const key of Object.keys(SCORES)) test(`${key}: the notes of the score, bar by bar`, () => {
+  const s = song(key), words = printedBars(key), want = []; for (const w of words) { if (w.end !== undefined) assert.ok(near(w.end, s.beatsInBar, 2e-3), `bar ${w.label} of the list has ${w.end}`); if (w.print === '-') continue; const beat = w.b * s.beatsInBar + w.at; if (w.print === '_' || (w.play && !w.play.length)) { want.at(-1).long = beat + w.long - want.at(-1).beat; continue; } want.push({ ...w, beat, sounds: w.play || w.print }); }
+  assert.equal(words.at(-1).b + 1, s.bars.length - 1); assert.equal(s.notes.length, want.length);
+  want.forEach((w, i) => { const n = s.notes[i], sounds = strings(n).map(([k, f]) => MIDI[k] + f); sounds[0] += n.bend ? n.bend.at(-1)[1] : 0; const where = `bar ${w.label}, note ${i}`; assert.ok(near(n.beat, w.beat, 2e-3), where); assert.ok(near(n.beats, w.long, 3e-3), `${where}: ${n.beats} for ${w.long}`); assert.deepEqual(sounds, w.sounds, where); });
+  // what differs from the print is the same notes an octave or two away, or fewer of them; only the last chord may be fuller
+  want.slice(0, -1).forEach((w) => { const print = w.print.map(pc); assert.ok(w.sounds.every((m) => print.includes(pc(m))), `bar ${w.label}: ${w.sounds} for ${w.print}`); }); const end = want.at(-1); if (words.at(-1).label !== '-') assert.ok(end.print.every((m) => end.sounds.map(pc).includes(pc(m))));
 });
+test('the parts everybody knows stand near the beginning', () => { for (const [key, a, b, text] of [['elise', 1, 3, 'e5 d#5 e5 d#5 e5 b4 d5 c5 a4 c4 e4 a4'], ['fifth', 1, 4, 'g4x3 eb4 f4x3 d4'], ['march', 1, 3, 'b4 a4 g#4 a4 c5 d5 c5 b4 c5 e5 f5 e5 d#5 e5'], ['stlouis', 1, 2, 'a#4 d5 b4 g4 eb4 e4 g4 bb4 a4'], ['entertainer', 4, 6, 'g2 g4 d3 d#3 e3 c4 e3 c4 e3 c4 c5 d5 d#5'], ['asturias', 1, 1, 'e3 b3x3 c4 b3 a3 b3x3 g3 b3'], ['toccata', 1, 1, 'a5 g5 a5 g5 f5 e5 d5 c#5 d5 a4 g4 a4 e4 f4 c#4 d4'], ['csardas', 1, 4, 'a3 bb3 a3 a4 f4 f4 g4 f4 e4 bb4']]) assert.deepEqual(midis(song(key), a, b), named(text), key); });
 test('Summer: Vivaldi\'s violins, bar by bar', () => {
   const s = song('summer'); assert.equal(s.beatsInBar, 3); assert.equal(s.bars.length - 1, 50);
   asPrinted(s, [[1, 4, 'g4 g3x11 f4 g3x11 eb4 g3x11 d4 g3x8'], [5, 8, 'd5 d4x11 c5 d4x11 bb4 d4x11 a4 d4x8'], // (1 to 4, 6 to 9)
@@ -126,9 +130,10 @@ test('Caprice: Paganini\'s theme and three of his variations, bar by bar', () =>
   assert.ok(inBars(s, 57, 60).every((n) => strings(n).every(([k, f]) => [9, 1, 4, 11].includes(pc(MIDI[k] + f)))) && inBars(s, 57, 57).some((n) => pc(n.midi) === 1)); // A major at last
 });
 // (in the Mountain King's theme the tune rubs against a fifth that is held under it, as in Grieg's own first bars: there fewer)
-test('what falls on the beat belongs to the chord, nearly nine times in ten', () => { for (const s of all) { let on = 0, ok = 0; for (const n of s.notes) { if (!near(n.beat, Math.round(n.beat))) continue; const c = s.band.chords.filter((x) => x.beat <= n.beat + 1e-6).at(-1), p = pc(n.midi + (n.bend ? n.bend.at(-1)[1] : 0)); on++; if (p === c.bass || c.tones.some((t) => pc(c.root + t) === p)) ok++; } assert.ok(ok / on > (s.key === 'mountain' ? 0.8 : 0.86), `${s.key} ${ok} of ${on}`); } });
+const FREE = { mountain: 0.8, elise: 0.8, march: 0.78, asturias: 0.6, stlouis: 0.84, fifth: 0.84 }; // (tunes that lean on their neighbours: the march turns round its notes, Asturias has c over E minor in every bar)
+test('what falls on the beat belongs to the chord, nearly nine times in ten', () => { for (const s of all) { let on = 0, ok = 0; for (const n of s.notes) { if (!near(n.beat, Math.round(n.beat))) continue; const c = s.band.chords.filter((x) => x.beat <= n.beat + 1e-6).at(-1), p = pc(n.midi + (n.bend ? n.bend.at(-1)[1] : 0)); on++; if (p === c.bass || c.tones.some((t) => pc(c.root + t) === p)) ok++; } assert.ok(ok / on > (FREE[s.key] || 0.86), `${s.key} ${ok} of ${on}`); } });
 test('a real ending: the home chord struck on all it has, left to ring, with the band', () => {
-  for (const s of all) { const n = s.notes.at(-1), c = s.band.chords.at(-1), home = s.band.chords[0].root, sounds = strings(n).map(([k, f]) => MIDI[k] + f); assert.equal(c.root, home); assert.equal(pc(Math.min(...sounds)), home); assert.ok(n.also.length >= 4 && n.long > 1); const inBar = (n.beat + 1e-6) % s.beatsInBar; assert.ok(near(inBar, 0, 1e-4) || near(inBar, 2, 1e-4), `${s.key}: on a strong beat, not ${inBar}`); const hit = bandEvents(s).filter((e) => near(e.at, n.at, 1e-6)); for (const what of ['drum', 'bass', 'chord', 'pad']) assert.ok(hit.some((e) => e.what === what), `${s.key} ${what}`); }
+  for (const s of all) { const n = s.notes.at(-1), c = s.band.chords.at(-1), home = pc(named(`${s.keyName.split(' ')[0].toLowerCase()}4`)[0]) + (/sharp/.test(s.keyName) ? 1 : 0), sounds = strings(n).map(([k, f]) => MIDI[k] + f); assert.equal(c.root, home); assert.equal(pc(Math.min(...sounds)), home); assert.ok(n.also.length >= 4 && n.long > 1); const inBar = (n.beat + 1e-6) % s.beatsInBar; assert.ok(near(inBar, 0, 1e-4) || near(inBar, 2, 1e-4), `${s.key}: on a strong beat, not ${inBar}`); const hit = bandEvents(s).filter((e) => near(e.at, n.at, 1e-6)); for (const what of ['drum', 'bass', 'chord', 'pad']) assert.ok(hit.some((e) => e.what === what), `${s.key} ${what}`); }
 });
 
 test('the band: every pattern is known, nothing outside the song, the drums mark fills and the click', () => {
@@ -143,7 +148,7 @@ test('the band: every pattern is known, nothing outside the song, the drums mark
 test('the band\'s sounds: full, finite, silent at both ends', () => { for (const lane of Object.keys(DRUMS)) for (const rate of [44100, 48000]) { const x = drum(lane, rate); let top = 0; for (const v of x) { assert.ok(Number.isFinite(v)); top = Math.max(top, Math.abs(v)); } assert.ok(near(top, 1, 0.05), `${lane} ${top}`); assert.ok(Math.abs(x.at(-1)) < 1e-3); } const b = bassNote(33, 48000, GUITARS.telecaster.pickups); assert.ok(b.every(Number.isFinite) && Math.abs(b.at(-1)) < 1e-3); });
 
 test('bends and shakes: up to the tone and round it, never down below the fret', () => {
-  const n = song('blues').notes.find((x) => x.bend && x.vib); assert.equal(bendAt(n, 0), 0); assert.ok(near(bendAt(n, n.bend.at(-1)[0]), n.bend.at(-1)[1], 0.01)); for (let t = 0; t < n.long; t += 0.005) { const c = bendAt(n, t); assert.ok(c >= 0 && c <= 2); } const v = song('moonlight').notes.find((x) => x.vib && !x.bend); let top = 0; for (let t = 0; t < v.long; t += 0.005) top = Math.max(top, bendAt(v, t)); assert.ok(near(top, v.vib.depth, 0.03));
+  const n = song('stlouis').notes.find((x) => x.bend); assert.equal(bendAt(n, 0), 0); assert.ok(near(bendAt(n, n.bend.at(-1)[0]), n.bend.at(-1)[1], 0.01)); for (let t = 0; t < n.long; t += 0.005) { const c = bendAt(n, t); assert.ok(c >= 0 && c <= 2); } const v = song('moonlight').notes.find((x) => x.vib && !x.bend); let top = 0; for (let t = 0; t < v.long; t += 0.005) top = Math.max(top, bendAt(v, t)); assert.ok(near(top, v.vib.depth, 0.03));
 });
 test('the solo\'s events: in order, one stroke for each struck string, every string let go', () => {
   for (const s of all) {

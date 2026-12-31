@@ -3,11 +3,10 @@
     blender -b --factory-startup -t 10 -P scan-bake.py -- <what> <out folder> [name=value ...]
 
 what   look     small pictures of the hall from some eyes (eyes=x,y,z/x,y,z), to choose the place
-       trial    all nine things at their first, second and third place, to look at
-       bake     everything the game needs, raw: the lit hall from the eye (hall.png), its depth (hall.npy), and for every thing at every place a piece
-                of both (cone-0.png, cone-0.npy) with what of it is seen (in things.json); round.png, the hall all round the scanner, for its reflections.
-                scan-pack.py makes the files of the website from it. About four minutes.
-       cards    the nine things alone, for the card that says what is wanted
+       bake     the lit hall from the eye (hall.png), its depth (hall.npy) and round.png, the hall all round the scanner, for its reflections
+things   the nine things alone in the hall's light, seen from three heights (cone-0.png, cone-0.npy), and points of the robot (robot.npy).
+         scan-pack.py makes the files of the website from all this. About four minutes.
+cards    the nine things alone, for the card that says what is wanted
 
 scene=<hall.blend>  takes the hall as it was saved, instead of building it from its scripts: opened, never written. The number in the file's name (hall-v8) is noted as its version.
 scan-again.cjs does all of it in one go.
@@ -24,7 +23,7 @@ os.makedirs(OUT, exist_ok=True)
 
 
 def build():
-    t0 = time.time(); gone = {'point-cloud-nine', 'javelin-air'} # (the scanner itself and the aircraft over the aisle: one looks from the first, the second would be found instead of the one that is asked for)
+    t0 = time.time(); gone = {'point-cloud-nine', 'javelin-air', 'cfd', 'smelly'} # (the scanner itself, for one looks from it; the aircraft over the aisle, or it would be found instead of the one that is asked for; and two stands with their lamps that no longer belong to the hall)
     if 'scene' in OPT:
         bpy.ops.wm.open_mainfile(filepath=os.path.abspath(OPT['scene'])); [bpy.data.objects.remove(o) for id in gone if bpy.data.collections.get(id) for o in list(bpy.data.collections[id].objects)]
         n = re.search(r'v(\d+)', os.path.basename(OPT['scene'])); LY.VERSION = int(n[1]) if n else LY.VERSION
@@ -62,16 +61,6 @@ def things():
         for o in objs: m = o.matrix_world.copy(); o.parent = e; o.matrix_parent_inverse = Matrix(); o.matrix_world = m; o['thing'] = t['id']; o.hide_render = o.hide_viewport = True
         out[t['id']] = (e, objs, t)
     return out
-
-
-def stand(one, spot, on=True):
-    e, objs, _ = one; x, y, z = spot['at']
-    for o in objs: o.hide_render = o.hide_viewport = True
-    if z is None:
-        bpy.context.view_layer.update(); hit, p, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((x, y, spot.get('top', 4.0))), Vector((0, 0, -1))); z = p.z
-    turn = math.degrees(math.atan2(EYE[1] - y, EYE[0] - x)) + 90 + spot.get('turn', 0); e.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(turn), 4, 'Z') @ Matrix.Scale(spot.get('scale', 1.), 4)
-    for o in objs: o.hide_render = o.hide_viewport = not on
-    bpy.context.view_layer.update(); return z
 
 
 def angles(p): d = Vector(p) - Vector(EYE); return math.degrees(math.atan2(-d.x, -d.y)), math.degrees(math.atan2(d.z, math.hypot(d.x, d.y)))
@@ -114,31 +103,48 @@ if WHAT == 'look':
     for n, e in enumerate(OPT['eyes'].split('/')):
         cam.location = [float(q) for q in e.split(',')]; render(os.path.join(OUT, 'look-%d.png' % n))
 
-if WHAT == 'trial':      # all things at one of their places at once: set=0, 1 or 2; to look at, and to see where each lies
-    build(); all_ = things(); device(int(OPT.get('spp', 48))); cam = eye_camera(float(OPT.get('px', 14)))
-    for k in [int(q) for q in OPT.get('sets', '0,1,2').split(',')]:
-        for id, one in all_.items(): z = stand(one, one[2]['spots'][k]); b = spread(one); print('THING %d %-11s yaw %6.1f..%6.1f pitch %6.1f..%6.1f  %.1f x %.1f deg, %.1f m, z %.2f' % (k, id, b[0], b[2], b[1], b[3], b[2] - b[0], b[3] - b[1], math.dist(one[2]['spots'][k]['at'][:2], EYE[:2]), z), flush=True)
-        render(os.path.join(OUT, 'trial-%d.png' % k))
+if WHAT == 'bake':       # the lit hall from the eye and its depth
+    px, deep = int(OPT.get('px', 24)), int(OPT.get('deep', 16)); build(); device(int(OPT.get('spp', 220))); cam = eye_camera(px); sc = bpy.context.scene; r = sc.render
+    home = [spread((None, [o])) for o in bpy.data.objects if o.name.startswith('ex_javelin') and o.users_collection and not o.hide_render]; print('NOTE another aircraft in the hall at', home)
+    render(os.path.join(OUT, 'hall.png')); t0 = time.time(); far, _ = depths(deep, (0, 0, round((YAW[1] - YAW[0]) * deep), round((PITCH[1] - PITCH[0]) * deep))); np.save(os.path.join(OUT, 'hall.npy'), far); print('DEPTH hall %.0f s' % (time.time() - t0), far.min(), far.max(), flush=True)
+    q = cam.data if hasattr(cam.data, 'panorama_type') else cam.data.cycles; q.longitude_min, q.longitude_max, q.latitude_min, q.latitude_max = -math.pi, math.pi, -math.pi / 2, math.pi / 2; r.resolution_x, r.resolution_y = 512, 256; cam.location = (0, EYE[1] - 1.45, 1.35); render(os.path.join(OUT, 'round.png'))
+    json.dump(dict(eye=EYE, yaw=YAW, pitch=PITCH, px=px, deep=deep, layout=LY.VERSION, home=home), open(os.path.join(OUT, 'hall.json'), 'w'), indent=1); print('DONE')
 
-if WHAT == 'bake':
-    px, deep = int(OPT.get('px', 24)), int(OPT.get('deep', 16)); build(); all_ = things(); device(int(OPT.get('spp', 220))); cam = eye_camera(px); sc = bpy.context.scene; r = sc.render; W, H = r.resolution_x, r.resolution_y
-    home = [spread((None, [o])) for o in bpy.data.objects if o.name.startswith('ex_javelin') and not o.get('thing') and o.users_collection and not o.hide_render]; print('NOTE another aircraft in the hall at', home)
-    if 'only' not in OPT:
-        render(os.path.join(OUT, 'hall.png')); t0 = time.time(); far, _ = depths(deep, (0, 0, round((YAW[1] - YAW[0]) * deep), round((PITCH[1] - PITCH[0]) * deep))); np.save(os.path.join(OUT, 'hall.npy'), far); print('DEPTH hall %.0f s' % (time.time() - t0), far.min(), far.max(), flush=True)
-        q = cam.data if hasattr(cam.data, 'panorama_type') else cam.data.cycles; keep = (q.longitude_min, q.longitude_max, q.latitude_min, q.latitude_max); q.longitude_min, q.longitude_max, q.latitude_min, q.latitude_max = -math.pi, math.pi, -math.pi / 2, math.pi / 2
-        r.resolution_x, r.resolution_y = 512, 256; cam.location = (0, EYE[1] - 1.45, 1.35); render(os.path.join(OUT, 'round.png')); q.longitude_min, q.longitude_max, q.latitude_min, q.latitude_max = keep; r.resolution_x, r.resolution_y = W, H; cam.location = EYE
-    out = []      # (a piece begins and ends on half degrees: whole points of both pictures)
-    for id, one in all_.items():
-        spots = []
-        for k, spot in enumerate(one[2]['spots']):
-            stand(one, spot); b = spread(one); b[3] = min(b[3], b[1] + 8.5) if id == 'aircraft' else b[3]      # (its wires are not part of what is looked for)
-            low, high = lambda v: math.floor(v * 2) / 2, lambda v: math.ceil(v * 2) / 2; a0, a1 = max(YAW[0], low(b[0] - 1.1)), min(YAW[1], high(b[2] + 1.1)); p0, p1 = max(PITCH[0], low(b[1] - 2.6)), min(PITCH[1], high(b[3] + (.9 if id != 'aircraft' else 4)))
-            name = '%s-%d' % (id, k); r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x = (a0 - YAW[0]) / (YAW[1] - YAW[0]), (a1 - YAW[0]) / (YAW[1] - YAW[0]); r.border_min_y, r.border_max_y = (p0 - PITCH[0]) / (PITCH[1] - PITCH[0]), (p1 - PITCH[0]) / (PITCH[1] - PITCH[0])
-            render(os.path.join(OUT, name + '.png')); r.use_border = False; rect = [round((a0 - YAW[0]) * deep), round((PITCH[1] - p1) * deep), round((a1 - a0) * deep), round((p1 - p0) * deep)]; far, what = depths(deep, rect); np.savez(os.path.join(OUT, name + '.npz'), far=far, what=what)
-            for o in one[1]: o.hide_render = o.hide_viewport = True
-            spots.append(dict(name=name, box=[round(v, 3) for v in b], picture=[a0, p0, a1, p1], distance=round(math.dist(spot['at'][:2], EYE[:2]), 2), seen=int(what.sum()))); print('THING', name, 'covers %d points of the grid' % what.sum(), flush=True)
-        out.append(dict(id=id, name=one[2]['name'], spots=spots))
-    json.dump(dict(eye=EYE, yaw=YAW, pitch=PITCH, px=px, deep=deep, layout=LY.VERSION, home=home, things=out), open(os.path.join(OUT, 'things.json'), 'w'), indent=1); print('DONE')
+if WHAT == 'things':     # the nine things by themselves, in the hall's light, each from three heights of the eye (as from 5, 8 and 15 m away): its picture and how far each point of it lies before or behind its middle. The game lays them
+    # into the hall at any place and size. And the robot that drives about: points of its surface.
+    AWAY, HIGH = 5., (2.25, 1.35, .75); n = int(OPT.get('px', 192)); m = n // 2; build(); others = list(bpy.data.objects); all_ = things(); device(int(OPT.get('spp', 160))); sc = bpy.context.scene; r = sc.render; r.film_transparent = True; r.use_compositing = False; r.image_settings.color_mode = 'RGBA'; r.resolution_percentage = 100; r.use_border = False
+    for o in others: o.visible_camera = False; o.hide_viewport = True
+    cam = eye_camera(4); q = cam.data if hasattr(cam.data, 'panorama_type') else cam.data.cycles; r.resolution_x = r.resolution_y = n; out = []
+    for id, (e, objs, t) in all_.items():
+        air = id == 'aircraft'; e.matrix_world = Matrix.Translation((0, EYE[1] - AWAY, 0)) @ Matrix.Rotation(math.radians(180 + t.get('turn', 20)), 4, 'Z')
+        for o in objs: o.hide_render = o.hide_viewport = o.name.startswith('t_wires')
+        bpy.context.view_layer.update(); c = [o.matrix_world @ v.co for o in objs if not o.hide_render for v in o.data.vertices]; lo = Vector([min(v[i] for v in c) for i in range(3)]); hi = Vector([max(v[i] for v in c) for i in range(3)]); mid = (lo + hi) / 2; tall = hi.z - lo.z; wide = max(hi.x - lo.x, tall); pad = 1.34 if id == 'cone' else 1.16; views = []      # (the cone's square foot reaches down)
+        for k, h in enumerate((mid.z - AWAY * math.tan(math.radians(a)) for a in (11., 6.5, 4.)) if air else HIGH):
+            cam.location = (0, EYE[1], h); d = mid - cam.location; away = d.length; p = math.degrees(math.asin(d.z / away)); half = math.degrees(pad * wide / 2 / away); q.longitude_min, q.longitude_max = -math.radians(half) / math.cos(math.radians(p)), math.radians(half) / math.cos(math.radians(p)); q.latitude_min, q.latitude_max = math.radians(p - half), math.radians(p + half)
+            render(os.path.join(OUT, '%s-%d.png' % (id, k))); far = np.full((m, m), np.nan, np.float32); dg = bpy.context.evaluated_depsgraph_get(); eye = Vector(cam.location)
+            for j in range(m):
+                for i in range(m):
+                    ya = math.radians(half / math.cos(math.radians(p)) * (2 * (i + .5) / m - 1)); pi = math.radians(p + half * (1 - 2 * (j + .5) / m)); ok, w, *_ = sc.ray_cast(dg, eye, Vector((-math.sin(ya) * math.cos(pi), -math.cos(ya) * math.cos(pi), math.sin(pi))))
+                    if ok: far[j, i] = (w - eye).length - away
+            np.save(os.path.join(OUT, '%s-%d.npy' % (id, k)), far); print('THING', id, k, 'covers %d of %d' % (np.isfinite(far).sum(), m * m), 'from %.2f to %.2f m' % (np.nanmin(far), np.nanmax(far)), flush=True)
+        for o in objs: o.hide_render = o.hide_viewport = True
+        out.append(dict(id=id, name=t['name'], wide=round(hi.x - lo.x, 3), tall=round(tall, 3), side=round(pad * wide, 3)))
+    # the robot: points spread evenly over what of it can be seen from outside, with the way each looks and how light it is
+    from mathutils.bvhtree import BVHTree
+    import random
+    o = bpy.data.objects['ex_ftc_i']; o.hide_viewport = False; bpy.context.view_layer.update(); me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); me.calc_loop_triangles(); tree = BVHTree.FromPolygons([v.co for v in me.vertices], [tuple(t.vertices) for t in me.loop_triangles]); rnd = random.Random(5); tone = []
+    for s in o.material_slots:
+        b = next((n for n in s.material.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None); c = b.inputs['Base Color'].default_value if b else (.5, .5, .5); tone.append((.25 * c[0] + .6 * c[1] + .15 * c[2]) ** .5)
+    ways = [Vector(v).normalized() for v in [(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (0, .5, 1) if (x, y, z) != (0, 0, 0)]]; tris = list(me.loop_triangles); areas = [t.area for t in tris]; pts = []; big = max(o.dimensions) * 3; back = o.matrix_world.to_scale()[0]
+    while len(pts) < 4200:
+        for t in rnd.choices(tris, areas, k=2000):
+            u, v = rnd.random(), rnd.random(); u, v = (1 - u, 1 - v) if u + v > 1 else (u, v); a_, b_, c_ = [me.vertices[i].co for i in t.vertices]; p = a_ + (b_ - a_) * u + (c_ - a_) * v; no = t.normal
+            seen = next((w for w in ways if abs(no.dot(w)) > .15 and tree.ray_cast(p + w * 1e-4 * big, w)[0] is None), None)
+            if seen is None: continue
+            no = no if no.dot(seen) > 0 else -no; pts.append((*p, *no, tone[t.material_index % len(tone)]))
+            if len(pts) == 4200: break
+    q = np.array((Matrix.Rotation(math.radians(-4), 3, 'Z') @ o.matrix_world.to_3x3().normalized())); pts = np.array(pts, np.float64); pts[:, :3] = pts[:, :3] @ q.T; pts[:, 3:6] = pts[:, 3:6] @ q.T; np.save(os.path.join(OUT, 'robot.npy'), pts.astype(np.float32)); # (upright, without the turn it has on its stand)
+    json.dump(out, open(os.path.join(OUT, 'things.json'), 'w'), indent=1); print('ROBOT', len(pts), [round(v, 3) for v in o.dimensions], back); print('DONE')
 
 if WHAT == 'cards':
     n = int(OPT.get('px', 240)); build(); all_ = things(); device(int(OPT.get('spp', 160))); sc = bpy.context.scene; r = sc.render; r.film_transparent = True; r.use_compositing = False; r.image_settings.color_mode = 'RGBA'; r.resolution_x = r.resolution_y = n; r.resolution_percentage = 100; r.use_border = False

@@ -4,23 +4,24 @@ Two games in one machine. **The race**: three laps through cones without a stop;
 during the race between the three settings the site publishes, about 1°, 5° and 10°. **By hand**: the project's steering system large, to turn slowly and feel each of the three.
 
 **Where it stands (2026-12-29).** Rules, scene, screens and tests are of the new game. The owner has seen the film `speed-conerush-before-after.mp4` (commit 75372421) and accepted its speed, the three laps, the narrow
-course and the free play that changes: **speed, course and rules stay as they are**; from now on only faults, light and surfaces. He has not played it yet, and has not said anything about the screens.
+course and the free play that changes: **speed, course and rules stay as they are**. On 2026-12-30 he played it and found the steering so bad that it could hardly be played: the hand on the wheel, the car's answer to it and the camera are new since then (race-hand.md). He has not driven the new one.
 
 | file | what |
 |---|---|
-| `play/20270119/steering-course.js` | the course as data (`ROAD`, `GATES`, `LAPS`, `DRAWN`) and the geometry made from it: `course()` |
-| `play/20270119/steering-core.js` | the rules, full core contract; the car; the driver of the pedals; when the free play changes; the simulated players |
-| `play/20270119/steering-look.js` | what the picture is told (`viewOf`, `carOf`, `toPicture`); the narrow road for the landscape (`groundCourse`), what stands beside it (`beside`), the cones (`raceCourse`, `rows`) |
-| `play/20270119/steering-gates.js` | which gate is next: paint on the tarmac and flags at its ends |
-| `play/20270119/steering-side.js` | close beside the road: light frames across it, people behind the barrier, posts at an even step |
-| `play/20270119/steering-eye.js` | the camera: low and close behind, the lens of `race-rush.js`, turned towards the next gate; its blows |
-| `play/20270119/steering-rig.js` | the steering system: five parts that move, the round dial with the free play as a coloured window at its true angle |
-| `play/20270119/steering-sound.js` | the shared electric drive (`race-motor.js`) with this course's top speed, and this game's own few sounds |
-| `play/20270119/steering-words.js` | the words, one colour for each free play, the three angles on the start screen, the flash at a change |
-| `play/20270119/steering.js` | the play: both games, controls, what is shown when |
+| `play/20270203/steering-course.js` | the course as data (`ROAD`, `GATES`, `LAPS`, `DRAWN`) and the geometry made from it: `course()` |
+| `play/20270203/steering-core.js` | the rules, full core contract; the car; the driver of the pedals; when the free play changes; the simulated players |
+| `play/20270203/race-hand.js` | the hand on the wheel, shared with FULL THROTTLE: keys, mouse, thumb, three settings (race-hand.md) |
+| `play/20270203/steering-look.js` | what the picture is told (`viewOf`, `carOf`, `toPicture`); the narrow road for the landscape (`groundCourse`), what stands beside it (`beside`), the cones (`raceCourse`, `rows`) |
+| `play/20270203/steering-gates.js` | which gate is next: paint on the tarmac and flags at its ends |
+| `play/20270203/steering-side.js` | close beside the road: light frames across it, people behind the barrier, posts at an even step |
+| `play/20270203/steering-eye.js` | the camera: low and close behind, the lens of `race-rush.js`, turned towards the next gate; its blows |
+| `play/20270203/steering-rig.js` | the steering system: five parts that move, the round dial with the free play as a coloured window at its true angle |
+| `play/20270203/steering-sound.js` | the shared electric drive (`race-motor.js`) with this course's top speed, and this game's own few sounds |
+| `play/20270203/steering-words.js` | the words, one colour for each free play, the three angles on the start screen, the flash at a change |
+| `play/20270203/steering.js` | the play: both games, controls, what is shown when |
 | `assets/play/20270119/steering/rig.*` | a lighter copy of the published steering package, made by `steering-rig-pack.mjs` (37,757 of 194,038 triangles, 295 kB of 1,369 kB; nothing moved by more than about 0.8 mm on the real part) |
 | `assets/play/20270119/steering/*.webp` | the two pictures of the start screen, made by `steering-tiles.cjs` |
-| `tools/play-tests/steering-core.test.mjs` | 39 tests without a browser |
+| `tools/play-tests/steering-core.test.mjs` | the tests without a browser |
 | `tools/play-tests/steering-people.mjs` | makes the tables of players below |
 | `tools/play-tests/steering-browser.cjs` | the checks in Chrome: both games, every state at six sizes |
 | `tools/studio-play-20270119/steering-film.cjs` | a film of the start, the count, a race and its result, with sound |
@@ -134,7 +135,7 @@ The rules think in metres as drawn. Divided by `DRAWN` (powers of it where time 
 |---|---|---|---|
 | free play | about 1°, 5°, 10° | the same | published on the site |
 | highest speed | 45.2 m/s | 108 km/h | the owner's word: 110 km/h at most |
-| most side force over load, front and rear | 2.10 and 2.27 | 1.40 and 1.51 | typical for slicks of this class (1.4 to 1.7) |
+| most side force over load, front and rear | 2.10 and 2.45 | 1.40 and 1.63 | typical for slicks of this class (1.4 to 1.7) |
 | wings, share of the weight at 72 km/h | | 0.36 | typical: cars of the class with wings press with about so much |
 | push | 13.9 m/s² at most, 405 m²/s³ over the speed, less the air | 9.3 m/s², 180 m²/s³ | typical for the class |
 | brakes | 20 m/s² | 13.3 m/s² | typical for slicks and wings |
@@ -145,33 +146,33 @@ What comes out at true size: the corners press with 1.1 g half of the time, 1.8 
 ## How hard it is
 
 100 races each, the free play changing as in the game (`steering-people.mjs`). The simulated players see the car and the gates late (0.17 s the best, 0.34 s the newcomer), misjudge the way, have a hand
-that wanders, and make up for the free play only in part and only some time after it changed. **They are bots; nobody has yet told us how it feels.**
+that wanders, and lose exactness with it. **They are bots; nobody has yet told us how it feels.**
 
 | hand | player | at the end | driven, s | cones | parts missed | **total, s** | 10 % / middle / 90 % of the races | clean races | laps, s | cones by lap | average, top as drawn, km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| mouse | newcomer | 100 of 100 | 87.9 | 24.8 | 7.67 | **212.2** | 190.0 / 211.9 / 233.9 | 0 % | 30.3 28.8 28.7 | 5.2 8.7 11.0 | 106, 161 |
-| mouse | middling | 100 of 100 | 82.3 | 8.8 | 1.33 | **111.7** | 95.8 / 112.1 / 125.6 | 0 % | 29.1 27.0 26.3 | 1.0 2.4 5.3 | 113, 162 |
-| mouse | good | 100 of 100 | 79.9 | 2.7 | 0.19 | **86.3** | 80.8 / 84.8 / 95.3 | 5 % | 28.4 26.3 25.2 | 0.2 0.6 1.9 | 116, 162 |
-| mouse | best | 100 of 100 | 78.8 | 0.9 | 0.01 | **80.1** | 77.9 / 80.0 / 82.5 | 35 % | 28.2 26.0 24.7 | 0.1 0.2 0.6 | 118, 162 |
-| arrow keys | newcomer | 100 of 100 | 90.6 | 29.0 | 10.26 | **249.3** | 224.8 / 249.5 / 273.8 | 0 % | 31.0 29.7 29.9 | 8.1 9.9 10.9 | 103, 161 |
-| arrow keys | middling | 100 of 100 | 84.4 | 15.4 | 3.61 | **149.6** | 128.3 / 151.0 / 168.9 | 0 % | 29.5 27.7 27.2 | 2.8 5.1 7.6 | 110, 162 |
-| arrow keys | good | 100 of 100 | 81.2 | 5.6 | 0.45 | **95.7** | 86.9 / 93.7 / 107.0 | 0 % | 28.7 26.6 25.9 | 0.4 1.4 3.8 | 115, 162 |
-| arrow keys | best | 100 of 100 | 79.8 | 2.2 | 0.09 | **84.1** | 79.3 / 82.7 / 89.5 | 11 % | 28.4 26.2 25.2 | 0.1 0.3 1.8 | 116, 162 |
-| thumb | newcomer | 100 of 100 | 90.8 | 27.8 | 10.34 | **247.7** | 218.5 / 248.7 / 272.0 | 0 % | 31.1 29.8 29.9 | 7.5 9.8 10.4 | 102, 160 |
-| thumb | middling | 100 of 100 | 84.1 | 11.9 | 2.22 | **128.5** | 110.1 / 130.2 / 144.9 | 0 % | 29.5 27.6 26.9 | 1.6 3.7 6.7 | 111, 162 |
-| thumb | good | 100 of 100 | 81.2 | 3.7 | 0.33 | **90.8** | 83.2 / 88.7 / 101.0 | 1 % | 28.8 26.7 25.7 | 0.4 0.8 2.5 | 115, 162 |
-| thumb | best | 100 of 100 | 79.7 | 1.1 | 0.00 | **81.1** | 78.7 / 81.1 / 83.4 | 30 % | 28.4 26.2 25.0 | 0.1 0.3 0.7 | 117, 162 |
+| mouse | newcomer | 100 of 100 | 85.5 | 17.3 | 2.72 | **145.0** | 125.4 / 144.1 / 166.6 | 0 % | 29.7 28.1 27.7 | 4.6 6.6 6.1 | 109, 162 |
+| mouse | middling | 100 of 100 | 81.4 | 5.6 | 0.18 | **92.7** | 85.9 / 91.3 / 102.0 | 0 % | 28.8 26.8 25.9 | 1.8 1.2 2.6 | 114, 162 |
+| mouse | good | 100 of 100 | 79.8 | 2.3 | 0.03 | **83.4** | 80.6 / 82.4 / 87.0 | 2 % | 28.4 26.2 25.2 | 1.3 0.5 0.5 | 117, 162 |
+| mouse | best | 100 of 100 | 78.7 | 0.7 | 0.00 | **78.9** | 77.0 / 78.5 / 81.2 | 48 % | 28.1 25.9 24.7 | 0.4 0.3 0.1 | 118, 162 |
+| arrow keys | newcomer | 100 of 100 | 85.5 | 18.5 | 4.84 | **168.0** | 141.8 / 168.5 / 194.7 | 0 % | 29.7 28.0 27.8 | 4.2 6.5 7.8 | 109, 161 |
+| arrow keys | middling | 100 of 100 | 81.1 | 8.2 | 1.55 | **111.3** | 92.6 / 109.3 / 129.4 | 0 % | 28.7 26.7 25.7 | 2.0 2.5 3.7 | 115, 162 |
+| arrow keys | good | 100 of 100 | 79.2 | 2.9 | 0.07 | **84.5** | 80.0 / 84.0 / 90.4 | 3 % | 28.3 26.1 24.8 | 1.0 0.7 1.1 | 117, 162 |
+| arrow keys | best | 100 of 100 | 78.3 | 0.9 | 0.00 | **79.0** | 76.7 / 78.9 / 81.5 | 40 % | 28.0 25.8 24.5 | 0.3 0.3 0.3 | 119, 162 |
+| thumb | newcomer | 100 of 100 | 87.5 | 22.6 | 5.28 | **183.3** | 154.5 / 180.8 / 213.7 | 0 % | 30.2 28.9 28.4 | 6.8 9.3 6.6 | 106, 162 |
+| thumb | middling | 100 of 100 | 83.2 | 11.2 | 0.70 | **110.2** | 97.5 / 109.5 / 124.1 | 0 % | 29.3 27.4 26.5 | 2.9 3.5 4.9 | 112, 162 |
+| thumb | good | 100 of 100 | 81.0 | 4.7 | 0.12 | **89.5** | 82.4 / 88.7 / 97.8 | 0 % | 28.7 26.6 25.7 | 1.9 1.0 1.8 | 115, 162 |
+| thumb | best | 100 of 100 | 79.2 | 2.5 | 0.00 | **82.7** | 79.8 / 82.3 / 85.8 | 2 % | 28.2 26.1 25.0 | 1.5 0.6 0.4 | 117, 162 |
 
-**The three settings**, one of them held for the whole race (mouse, total in seconds, cones in brackets):
+**The three settings**, one of them held for the whole race (arrow keys, total in seconds, cones in brackets):
 
 | player | about 1° | 5° | 10° |
 |---|---|---|---|
-| newcomer | 152.3 (16.3) | 190.7 (24.4) | 279.0 (33.0) |
-| middling | 90.7 (4.0) | 95.4 (5.6) | 131.3 (13.7) |
-| good | 79.7 (0.2) | 80.9 (0.9) | 87.0 (3.5) |
-| best | 78.6 (0.0) | 78.4 (0.1) | 81.1 (1.7) |
+| newcomer | 159.5 (17.4) | 166.3 (18.3) | 185.3 (20.3) |
+| middling | 99.1 (6.1) | 106.9 (7.8) | 126.9 (11.1) |
+| good | 81.2 (1.5) | 83.1 (2.4) | 89.2 (4.4) |
+| best | 77.7 (0.2) | 78.5 (0.7) | 80.6 (1.9) |
 
-What wins is noticing the change and turning the wheel earlier and farther, which is what the game wants to teach.
+What wins is noticing the change and steering earlier and with fewer, calmer corrections, which is what the game wants to teach. (Until 2026-12-30 a player had to turn the wheel farther by himself to make up for the gap; now the hand crosses it with a click, `CROSSES`, and the gap costs calm and exactness instead.)
 
 ## What one sees
 
@@ -194,7 +195,7 @@ Under it what has been added: cones, missed, and what close passes gave back.
 
 **The result**: the whole time, each lap with what fell in it (these three make up the whole; nothing is added to them), the seconds lost at 1°, 5° and 10°, and one sentence about what to do better. A first time is called a first time, then the best counts.
 
-**The camera** (`steering-eye.js`) stands low and close behind the car (1.58 m high on a computer, 2.45 m on an upright phone) and opens its lens with speed, from 52° to 71°; it goes round the car as far as it must to keep the next gate in the picture. A cone, a change and a missed gate jolt it.
+**The camera** (`steering-eye.js`) stands low and close behind the car (1.58 m high on a computer, 2.45 m on an upright phone) and opens its lens with speed, from 52° to 71°; it goes round the car as far as it must to keep the next gate in the picture. It turns with the car almost at once (17 ms behind) and a little into the corner, the horizon stays level, and it moves aside by 0.06 m at most. A cone, a change and a missed gate jolt it.
 At the end it walks round the car to its sunny side.
 
 **The dial** is a second scene, drawn into the corner of the same canvas first and copied out into the interface's round window (`dial`, `hud.parts.port`); then the race is drawn over it. It is first seen after the start button, so `warm()` draws
@@ -210,8 +211,10 @@ it once before, into one pixel.
 
 - Drag the drawn wheel. At its rim it follows the hand round its middle, and a pull straight out to the side steers too. Held at its middle or at its bottom it goes by
   left and right only: a pull to the right at the bottom of a real wheel would turn it left, which nobody means. The first touch decides (`grab.on`, `grab.round`).
-- Drag anywhere else on the road: sideways, 45° of wheel for 36% of the shorter side of the window.
-- Arrow keys or A and D: towards what the tyres can use at this speed (`keyMost`). A tap is a small correction, a held key gathers speed. Let go, and it comes back.
+- Drag anywhere else on the road: sideways; all of it after 13 % of the window's width with a mouse, 58 px with a finger. Zero is where it came down.
+- Arrow keys or A and D: a tap is a small correction, a held key goes to what the tyres can hold at this speed. Let go, and it comes back.
+- `Steering` in the pause list: Soft, Normal, Quick; the same choice as in FULL THROTTLE.
+- What all of these do between the hand and the wheels: race-hand.md.
 - On a phone the pad under the dial, or a thumb anywhere on the picture.
 
 ## Sounds
@@ -221,7 +224,7 @@ climbs), `close`, `line`.
 
 ## Easy to change
 
-`PACE` (how hard each lap is), `HOLDS` (how long a setting lasts), `CONE_COSTS`, `MISS_COSTS`, `CLOSE_GIVES`, `CLOSE_BY`, `QUICK` (more: a livelier steering, and the free play hurts more), `RATTLE`, `LOOSE`, `SWING` and `HOME` (the arrow keys), `LATE`; `ROAD` and
+`PACE` (how hard each lap is), `HOLDS` (how long a setting lasts), `CONE_COSTS`, `MISS_COSTS`, `CLOSE_GIVES`, `CLOSE_BY`, `QUICK` (more: a livelier steering, and the free play hurts more), `RATTLE`, `LOOSE`, `UNEVEN` (what more free play costs), `CROSSES` (how quickly the hand is through the gap), `STIFFS`; the hand itself in `FEEL` (race-hand.js); `ROAD` and
 `GATES` (the tests say whether the lap still closes and the car still fits); `DRAWN` (at the top of today, 45.2 m/s, 1.48 is the least that keeps the dial at 110 km/h); `HALF`, `KERB`, `ROOM`, `STEP` in steering-look.js (the road and its rows of cones; the
 triangles go with them). After any change of the rules run `steering-people.mjs` and the tests: they hold the players apart.
 

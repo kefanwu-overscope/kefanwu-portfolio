@@ -2,30 +2,32 @@
 
 | file | |
 | --- | --- |
-| `play/20270119/drive-core.js` | the game: `STEP`, `create`, `step`, `result`, `bot`, `view`, `pose`, `ghostAt`, `guide`, events, points |
-| `play/20270119/drive-car.js` | the car: hands and feet, springs, four wheels, motor, differential, brakes, wings; and what it can do (`paceOf`, `pullAt`, `stopAt`, `goAt`) |
-| `play/20270119/drive-tyre.js` | the tyre and the ground |
-| `play/20270119/drive-touch.js` | what a car runs into: the barrier, another car |
-| `play/20270119/drive-track.js` | the circuit as data, and the sums that turn it into a road with hills |
-| `play/20270119/drive-rivals.js` | five rivals, and the driver every car without a person has |
-| `play/20270119/drive-skills.js` | the chain of skills |
-| `play/20270119/drive.js` | the scene: joins everything below, tells the frame what it needs |
-| `play/20270119/drive-world.js`, `drive-warm.js` | the landscape of `race-scenery.js` round this circuit, made in steps; shaders built in the background |
-| `play/20270119/drive-field.js` | rivals and ghost from the real car's own triangles; the visitor's car dressed for this light. While the camera flies behind the visitor's car, what of a rival is nearer to it than 1.7 m opens like a screen (`OPEN`), else his wing fills a third of the picture; from the seat and the roadside he is always whole |
-| `play/20270119/drive-boards.js` | three, two, one before the hard corners, and how they fly when a car meets one; tall arrows round the outside of the great corners |
-| `play/20270119/drive-eyes.js` | cameras; how far, how high and how wide the one behind the car stands is in `race-rush.js`, `RUSH.drive` |
-| `play/20270119/drive-dial.js` | the dial: the speed, the ring of push and brake, the circle of grip |
-| `play/20270119/drive-dust.js` | tyre marks, smoke, dust, clods, sparks, streaks, the driving line |
-| `play/20270119/drive-sound.js` | tells the shared voice of the electric drive (`race-motor.js`) what this car's wheels, pedal and tyres do; the race's own short words |
-| `play/20270119/drive-hands.js` | keys, gamepad, thumbs, and the mouse alone: held down it goes, moved aside it steers (full at 13 % of the window's width), pulled down it eases the throttle from 14 px on, is off it at 44 and brakes from 50 to 140; the other button brakes at once |
-| `play/20270119/drive-screens.js`, `drive.css` | everything that speaks to the race interface, and what that lacks |
-| `play/20270119/race-hud.js`, `race-hud.css` | the race interface, version A (chosen by the owner). Other racing games take these two files from here, not from the first study: added are the standing fuse of the chain (`freeze`), moves that the game steps (`tick`), a softer shade behind the map, no rival dots off the drawn road, the word STEER on the handle, and a start screen that hears only what was pressed 0.35 s after the attract picture (the touch that ends that picture is also a click on whatever slides under the finger: it used to choose TIME ATTACK) |
+| `play/20270203/drive-core.js` | the game: `STEP`, `create`, `step`, `result`, `bot`, `view`, `pose`, `ghostAt`, `guide`, events, points |
+| `play/20270203/drive-car.js` | the car: hands and feet, springs, four wheels, motor, differential, brakes, wings; and what it can do (`paceOf`, `pullAt`, `stopAt`, `goAt`) |
+| `play/20270203/race-hand.js` | the hand on the wheel, shared with CONE RUSH: keys, mouse, thumb, stick, three settings (race-hand.md) |
+| `play/20270203/drive-tyre.js` | the tyre and the ground |
+| `play/20270203/drive-touch.js` | what a car runs into: the barrier, another car |
+| `play/20270203/drive-track.js` | the circuit as data, and the sums that turn it into a road with hills |
+| `play/20270203/drive-rivals.js` | five rivals, and the driver every car without a person has |
+| `play/20270203/drive-skills.js` | the chain of skills |
+| `play/20270203/drive.js` | the scene: joins everything below, tells the frame what it needs |
+| `play/20270203/drive-world.js`, `drive-warm.js` | the landscape of `race-scenery.js` round this circuit, made in steps; shaders built in the background |
+| `play/20270203/drive-field.js` | rivals and ghost from the real car's own triangles; the visitor's car dressed for this light. While the camera flies behind the visitor's car, what of a rival is nearer to it than 1.7 m opens like a screen (`OPEN`), else his wing fills a third of the picture; from the seat and the roadside he is always whole |
+| `play/20270203/drive-boards.js` | three, two, one before the hard corners, and how they fly when a car meets one; tall arrows round the outside of the great corners |
+| `play/20270203/drive-eyes.js` | cameras; how far, how high and how wide the one behind the car stands is in `race-rush.js`, `RUSH.drive` |
+| `play/20270203/drive-dial.js` | the dial: the speed, the ring of push and brake, the circle of grip |
+| `play/20270203/drive-dust.js` | tyre marks, smoke, dust, clods, sparks, streaks, the driving line |
+| `play/20270203/drive-sound.js` | tells the shared voice of the electric drive (`race-motor.js`) what this car's wheels, pedal and tyres do; the race's own short words |
+| `play/20270203/drive-hands.js` | keys, gamepad, thumbs, and the mouse alone: held down it goes, moved aside it steers (full at 13 % of the window's width), pulled down it eases the throttle from 14 px on, is off it at 44 and brakes from 50 to 140; the other button brakes at once |
+| `play/20270203/drive-screens.js`, `drive.css` | everything that speaks to the race interface, and what that lacks |
+| `play/20270203/race-hud.js`, `race-hud.css` | the race interface, version A (chosen by the owner). Other racing games take these two files from here, not from the first study: added are the standing fuse of the chain (`freeze`), moves that the game steps (`tick`), a softer shade behind the map, no rival dots off the drawn road, the word STEER on the handle, and a start screen that hears only what was pressed 0.35 s after the attract picture (the touch that ends that picture is also a click on whatever slides under the finger: it used to choose TIME ATTACK) |
 | `assets/play/20270122/drive/` | shorter lists of triangles for the cars (`drive-lists.mjs` makes them), three pictures |
-| `tools/play-tests/drive-core.test.mjs` | 37 tests of the rules, two to three minutes |
+| `tools/play-tests/drive-core.test.mjs` | 39 tests of the rules, three to four minutes |
 | `tools/play-tests/drive-search.mjs` | the car against sums by hand: prints the table "The proof" below; with `hands`, the search for how a key turns the wheel |
 | `tools/play-tests/drive-reference.mjs` | a second car, written from the textbook's equations without the first one's sums, and 21 manoeuvres that both drive; prints how far they come apart |
 | `tools/play-tests/drive-attack.mjs` | random and senseless hands and feet, and knocks in every position: looks for anything a real car could not do |
 | `tools/play-tests/drive-people.mjs` | eleven simulated visitors; by itself it prints the tables below |
+| `tools/play-tests/drive-keys.mjs`, `drive-keys.cjs` | six strangers with four arrow keys that are down or up and nothing between, from one who never lifts to a good one; the first file drives the rules, the second the real page with real key events |
 | `tools/play-tests/drive-scene.test.mjs` | the files of the scene, without a browser |
 | `tools/play-tests/drive-browser.cjs` | the game in Chrome: real keys and touches, three layouts, budget, memory |
 | `tools/studio-play-20270119/drive-film.cjs` | the two films, with sound |
@@ -44,7 +46,7 @@ It is a game. No speed, time or force in it is a result of the project, and no t
 - **Fields of a car**: `loads` x 4 (N), `slips` x 4 (0 to over 1: 1 is where the tyre holds the most), `slipping` x 4 (the part of that along the road: plus spins, minus drags), `smoke` x 4 (0 to 1, from the heat rubbed into that tyre), `circle` [along, across] (-1 to 1: where the car is in its circle of grip, plus forwards and left), `drive`, `lock`, `spin`, `light` (0 to 1: 0.5 is a quarter of the load gone), `dirty` (how much of the wings' air is taken by a car ahead).
 - **The circuit**: 1,477 m long, 7.6 m wide, the barrier 7.2 to 10.4 m from the middle (`way.room`, never `WALL` alone). Nothing stands on fixed metres: every place comes from `way.things`. Gravel lies where `way.beds` says (outside `hairpin` and `last`); `race-scenery-course.js` works it out by the same sum.
 - **The first `create` builds the circuit**: 0.28 s here, on a computer busy with other programs; it is done while loading.
-- A lap 57 to 82 s, a race 175 to 255 s; the race closes 90 s after the winner, 330 s after the start at the latest. TIME ATTACK starts at 90 km/h, 60 m before the line, and its points are thousandths of a second under 100 s.
+- A lap 57 to 95 s, a race 180 to 300 s; the race closes 110 s after the winner (`AFTER`: so that a beginner comes home), 330 s after the start at the latest. TIME ATTACK starts at 90 km/h, 60 m before the line, and its points are thousandths of a second under 100 s.
 
 ## Wiring
 
@@ -60,7 +62,7 @@ view: core.view, angles: core.ANGLES                 // PER = 20 numbers a car
 ```
 
 - `step` is 1/120 s; the car's own sums are done four times within it, 1/480 s. All six cars with everything round them cost 0.03 ms a step in the mean, 0.02 in the middle (0.013 for the six cars' sums alone; computer busy with other programs).
-- `key` is for arrow keys: -1 left, 1 right. The core makes it round; **do not smooth it again**. `steer` is for a thumb or a stick, plus is right; give it the raw share of the way, the core has the curve (exponent 1.35).
+- `key` is for arrow keys: -1 left, 1 right. The core makes it round; **do not smooth it again**. `steer` is for a thumb or a stick, plus is right; give it the raw share of the way, the core has the curve (`curve` in `FEEL`, 1.2).
   `key` wins when both are there. Never turn a key into `steer: 1`, that skips the smoothing.
 - `soft: true` says that throttle and brake come from something without a weight of its own (a key, a mouse button, a place on the glass): then the foot builds its force up (`HANDS.keyGas`, `HANDS.keyBrake`). A trigger leaves it out.
 - `result().ghost` is kept by the scene and in `localStorage` under `arcade.drive.2`, with the camera, the line and whether the mouse's hint is still wanted. Anything else an earlier version kept there (switches for helps) is not read and has no effect; a ghost of the first circuit, under the old name, is not loaded.
@@ -119,19 +121,29 @@ Nothing pushes or turns the car but its tyres, the air, its weight and what it r
 | --- | --- |
 | tyres | Magic Formula form with one arrow for slip along and across, so no force leaves the circle of grip; less grip for each newton more; the peak comes later under more load; each tyre is a string that has to be stretched first (relaxation length), so a standing car stands, also on a slope. It feels the body nod and lean above it; and a tyre that slides takes hold again only as far as friction can stretch it, so a car that brakes to a stop is not thrown back |
 | load on each wheel | from springs, dampers, two anti-roll bars, the wings, and the road under each wheel: crests take it away, dips and banking give it. Friction lies in the road's own plane: where that climbs or leans, a part of it lifts the car or presses it down |
-| motor | full torque from a standstill up to 84 km/h at the wheels, constant power from there on, nothing beyond its highest speed: that is 109.9 km/h, and there it ends, on every straight, downhill and behind another car. When the foot is off it only rolls. |
-| differential | open: both rear wheels get the same torque. With too much throttle in a corner the light inner wheel spins first and the outer one still holds the tail, so there is a warning before the car goes round |
+| motor | full torque from a standstill up to 79 km/h at the wheels, constant power from there on (`twistAt`, `pushAt`), nothing beyond its highest speed: that is 109.9 km/h, and there it ends, on every straight, downhill and behind another car. When the foot is off it only rolls. |
+| differential | open: both rear wheels get the same torque, so in a corner the light inner one decides how much reaches the road |
 | air | drag and wings by the square of the speed, the wings' share on the front axle fixed. Right behind another car 23 % less drag **and** 36 % less from the wings (`WAKE`): a third of the way at five lengths, nothing at ten; half a car's width aside the wings have their air back |
 | ground | asphalt; kerbs: 95 % of the grip and a shake; grass: 50 %; gravel: 58 %, and it ploughs |
 | touch | a push at the place of contact with friction along it, on both the same and opposite: momentum is kept, energy never grows, and a push at a rear corner does turn a car round. Push and rubbing are solved together, so the rubbing never exceeds its share of the push. The barrier the same way, against something that stands still, square to its own face (which slants by up to 17 degrees where it steps back) |
 
-**Hands and feet.** An arrow key knows only on and off; between it and the wheel stands a person: how far he turns at this speed (`rangeAt`: what the front tyres can use, and a tenth more, so one can turn too far), how quickly (`HANDS`), how he lets go. The wheel itself never turns quicker than 620 degrees a second at the hand wheel, 102 degrees to the end.
-A key for a pedal is worked into a foot: throttle 40 % at once and all of it 0.7 s later, brake 55 % at once and all of it 0.4 s later. So a tap is a little and a held key is everything; and with everything on the brake the front wheels stand after half a second (heard, smoking, red in the circle of grip) and the car goes straight on until the foot gives way.
-This is input and not help: how far and how quickly goes by the time a key is held, by the speed and by the road's lean, which is what a person's arms and foot do, and by nothing else. One thing looks at the car: who steers into a slide may turn the wheel further than on a round corner, as far as the front axle goes sideways, because his arms are free to. Nobody does it for him: whoever lets go gets a wheel that comes back to the middle and stays there (tested).
+**Hands and feet.** An arrow key knows only on and off; between it and the wheel stands a person: how far he turns at this speed (`rangeAt`: what the front tyres can use, and a tenth more, so one can turn too far), how quickly, how he lets go (`race-hand.js`, shared with CONE RUSH; what was wrong before, what was measured and where the ideas come from: race-hand.md). The wheel itself never turns quicker than 620 degrees a second at the hand wheel, 102 degrees to the end.
+A key for a pedal is worked into a foot: throttle 35 % at once and all of it 1.3 s later, brake 55 % at once and all of it 0.4 s later. So a tap is a little and a held key is everything; and with everything on the brake the front wheels stand after half a second (heard, smoking, red in the circle of grip) and the car goes straight on until the foot gives way.
+This is input and not help: how far and how quickly goes by the time a key is held, by the speed and by the road's lean, which is what a person's arms and foot do, and by nothing else. One thing looks at the car: who steers into a slide may turn the wheel further than on a round corner, as far as the front axle goes sideways and a little more (`HANDS.into`), because his arms are free to, and with a key as quickly as his hands change over. (Taken out for a trial, 20 races each: average, beginner and the one who never lifts do as well without it. It is there for the one who catches a slide, and carries nobody.) Nobody does it for him: whoever lets go gets a wheel that comes back to the middle and stays there (tested).
 
-**What the driver has to do himself.** Brake before a corner: nothing does it for him. Give the throttle back gently: both keys held down in a corner at 36 km/h throw the tail out by 77 degrees, at 50 km/h by 33, at 72 by 6. Catch it: foot off, which alone ends most slides before the car is round, and steer the way the tail goes, but briefly: a counter key held too long throws it round the other way. Give way when a wheel stands.
+**What the driver has to do himself.** Brake before a corner: nothing does it for him. With both keys held down in a corner the car does not turn round: the front tyres are at their end first, and it runs wide, on to the grass and into the barrier if one does not lift. The tail comes out when it is asked to: who steers into a corner with the brake still down, and holds the wheel over while the foot comes up, has it out by 16 degrees at 40, 55 and 70 km/h (`asks` in `drive-search.mjs`). Catch it: foot off, and steer the way the tail goes, but briefly; a hand that sees it 0.22 s late catches it at all three speeds. Give way when a wheel stands.
 
-**Why it can be driven with keys.** With the helps gone the first set-up was a spinning top on arrow keys: whoever does not dose never got home. What was changed is the car's set-up and the pace of the foot, for the visitor and the rivals alike, and all of it is what a team does with such a car: the motor turned down to what the rear tyres hold on a straight (145 N m of its 230, still 3.6 s to 100 km/h); an open differential instead of one with 30 % lock; a stiffer bar in front and a softer one behind, more of the brake in front, so that the front gives up first; a tyre that loses 15 % and not 24 % far beyond its best slip. Some 25 set-ups were tried, each with simulated people from the beginner to the very good one (`drive-people.mjs`).
+**Why it can be driven with keys.** Somebody with four arrow keys holds the up arrow. The set-up up to 2026-12-31 (145 N m, 80 kW, even bars, wings nearly in the middle) turned that round: 36 times in three laps when he braked only for the corners, and an average player on keys spent more than 40 s on the grass. What was changed is the car's set-up and the pace of the foot, for the visitor and the rivals alike, and every value but one stands in the range of its class: the rear tyres' tenth more grip is chosen for play. Nothing acts by itself on slip.
+
+| | before | now | what it does |
+| --- | --- | --- | --- |
+| motor, battery | 145 N m, 80 kW | 100 N m, 52 kW | the inner rear wheel no longer spins out of every slow corner. Price: 100 km/h after 5.8 s and not 3.6 |
+| anti-roll bars, front and rear | 20, 9.5 kN m/rad | 28, 4.5 | the front axle takes the load a corner throws outwards, and is at its end first |
+| wings: share in front; area x coefficient, down and drag | 45.5 %; 3.0, 1.36 m2 | 41 %; 4.7, 1.67 m2 | the same balance at speed; and the grip that keeps the laps as quick as they were: 2,450 N at 65 mph, the figure of the site's brake page |
+| rear tyres | as the front ones | a tenth more grip (PLAY) | the tail holds when somebody strikes a barrier or a kerb with his foot down |
+| a held throttle key | 40 % at once, all after 0.7 s | 35 %, all after 1.3 s | a tap out of a corner is a little |
+
+Quickest laps before and now: 57.1 and 56.1 s (`best`), 60.4 and 60.9 s (`master`, keys). Some 80 set-ups were tried, each with simulated people from the beginner to the very good one. More torque (110, 120 N m) cost the average player a second or two of grass and the beginner his way home (tried before the wider rear tyres: 14 and 12 of 24 with the race closed 90 s after the winner, 23 with 100 N m).
 
 **Out of trouble.** Hold the brake at a standstill: backwards, 6 m/s at most; half a thumb on it holds the car, and after 0.35 s goes backwards too (`state.held`). Event `back`: after 3 s stuck, 3 s the wrong way, or `input.reset`; two seconds, and then until it stands clear of everybody, nobody can touch it (`car.ghost > 0`: draw it at 60 %).
 
@@ -145,11 +157,11 @@ PUBLISHED: on this site already. TEXTBOOK: a standard form or a usual value. CLA
 | share of the brakes in front | 79 % | CLASS, 65 to 80 (the site's brake page works with 72/28 for the project's car; this one locks in front first, so that it does not turn round over a locked rear axle) |
 | wheelbase, track, outer sizes, wheel radius | 1.54, 1.26, 3.25 x 1.49, 0.23 m | the drawn car's, rounded |
 | height of the middle of mass; moments of inertia | 0.28 m; 125 / 32 / 95 kg m2 | CLASS |
-| springs, dampers, bars, travel | 32 kN/m at the wheel (3.6 Hz), 0.6 of critical, 20 and 9.5 kN m/rad, 25 mm up and down about | CLASS, TEXTBOOK; the bars' balance PLAY |
-| tyre: most force over load | 1.70 at 750 N, 0.13 of it less for each 750 N more | CLASS, its upper end: 2.3 to 2.6 is published for such slicks on a test belt, two thirds to three quarters of that is the usual reading for a road |
+| springs, dampers, bars, travel | 32 kN/m at the wheel (3.6 Hz), 0.6 of critical, 28 and 4.5 kN m/rad, 25 mm up and down about | CLASS, TEXTBOOK; the bars' balance PLAY |
+| tyre: most force over load | 1.70 at 750 N, 0.13 of it less for each 750 N more; the rear ones a tenth more | the tenth is PLAY: an inch more width gives 1 to 2 % by this load rule. The rest CLASS, its upper end: 2.3 to 2.6 is published for such slicks on a test belt, two thirds to three quarters of that is the usual reading for a road |
 | tyre: shape, best slip, relaxation length | 1.35 (85 % left far beyond the best slip); 10.5 % and 8.3 degrees; 0.12 and 0.26 m | TEXTBOOK form, CLASS values |
-| wings: downforce, drag; share in front | 3.0 and 1.36 m2 (area x coefficient); 45.5 % | CLASS: 2 to 5.7 and 1.0 to 2.7 are published by teams with wings |
-| motor: torque, highest speed; power at the battery, share that arrives | 145 N m, 628 rad/s; 80 kW, 87 % | CLASS: one axial flux motor of the usual size gives 140 to 240 N m; turned down to what the tyres hold; 80 kW is the rules' limit for the class |
+| wings: downforce, drag; share in front | 4.7 and 1.67 m2 (area x coefficient); 41 % | CLASS: 2 to 5.7 and 1.0 to 2.7 are published by teams with wings |
+| motor: torque, highest speed; power at the battery, share that arrives | 100 N m, 628 rad/s; 52 kW, 87 % | CLASS: one axial flux motor of the usual size gives 140 to 240 N m and the class allows 80 kW; both turned down, as a team does for a driver who is new to it. How far: PLAY |
 | the one fixed ratio | 4.73 | PLAY within the CLASS (3 to 5): so that the motor's highest speed is 110 km/h |
 | what a car behind loses in the wake | 23 % of its drag, 36 % of its downforce, right behind | PUBLISHED STUDIES of open-wheel cars, rounded, the smaller end |
 | the floor: air under it, how it rubs | 7 cm, 0.35 | CLASS; how stiff it is, PLAY. It touches nothing in ordinary driving |
@@ -163,9 +175,9 @@ PUBLISHED: on this site already. TEXTBOOK: a standard form or a usual value. CLA
 | wheelbase; height of the middle of mass; wheel radius | 1.53; 0.262; 0.231 m | 1.54; 0.28; 0.23 m |
 | mass; moment of inertia about the upright axis | 190 kg; 110 kg m2 | 295 kg; 125 kg m2 |
 | tyre: most force over load; where; left when it slides | 1.60; 8.0 degrees; 83 % | 1.70 at 750 N, 1.49 at 1,650 N; 8.3 degrees; 85 % |
-| wings, N per (m/s)2: down, drag | 1.90, 0.70 | 1.85, 0.83 |
+| wings, N per (m/s)2: down, drag | 1.90, 0.70 | 2.90, 1.02 |
 
-A round of the skid pad would take ours 4.69 s. Public results: the quickest electric car 4.36 s in Austria and 4.39 s in Italy in 2024; the field in Portugal in 2023 5.1 to 6.3 s. So ours holds less than the best and more than the middle.
+A round of the skid pad would take ours 4.70 s. Public results: the quickest electric car 4.36 s in Austria and 4.39 s in Italy in 2024; the field in Portugal in 2023 5.1 to 6.3 s. So ours holds less than the best and more than the middle.
 
 ### The proof
 
@@ -173,68 +185,74 @@ A round of the skid pad would take ours 4.69 s. Public results: the quickest ele
 
 | | the car | by hand | may be |
 | --- | --- | --- | --- |
-| steady circle at 36 km/h, most side pull | 1.51 g | 1.58 | 1.42 to 1.69 |
-| ... wheel for each g more than the corner itself needs | 0.08 deg/g |  | 0.05 to 1.60 |
-| steady circle at 54 km/h, most side pull | 1.63 g | 1.73 | 1.56 to 1.85 |
-| ... wheel for each g more than the corner itself needs | 0.18 deg/g |  | 0.05 to 1.60 |
-| steady circle at 72 km/h, most side pull | 1.74 g | 1.88 | 1.69 to 2.01 |
-| ... wheel for each g more than the corner itself needs | 0.20 deg/g |  | 0.05 to 1.60 |
-| steady circle at 90 km/h, most side pull | 1.88 g | 2.04 | 1.84 to 2.19 |
-| ... wheel for each g more than the corner itself needs | 0.19 deg/g |  | 0.05 to 1.60 |
-| steady circle at 108 km/h, most side pull | 2.04 g | 2.23 | 2.01 to 2.39 |
-| ... wheel for each g more than the corner itself needs | 0.18 deg/g |  | 0.05 to 1.60 |
+| steady circle at 36 km/h, most side pull | 1.51 g | 1.59 | 1.43 to 1.70 |
+| ... wheel for each g more than the corner itself needs | 0.37 deg/g | | 0.05 to 1.60 |
+| steady circle at 54 km/h, most side pull | 1.66 g | 1.78 | 1.60 to 1.90 |
+| ... wheel for each g more than the corner itself needs | 0.45 deg/g | | 0.05 to 1.60 |
+| steady circle at 72 km/h, most side pull | 1.81 g | 1.97 | 1.77 to 2.11 |
+| ... wheel for each g more than the corner itself needs | 0.43 deg/g | | 0.05 to 1.60 |
+| steady circle at 90 km/h, most side pull | 1.99 g | 2.19 | 1.97 to 2.34 |
+| ... wheel for each g more than the corner itself needs | 0.39 deg/g | | 0.05 to 1.60 |
+| steady circle at 108 km/h, most side pull | 2.21 g | 2.43 | 2.19 to 2.61 |
+| ... wheel for each g more than the corner itself needs | 0.33 deg/g | | 0.05 to 1.60 |
 | standing: load on the front left wheel | 711 N | 709 | 679 to 739 |
 | standing: load on the front right wheel | 711 N | 709 | 679 to 739 |
 | standing: load on the rear left wheel | 736 N | 738 | 708 to 768 |
 | standing: load on the rear right wheel | 736 N | 738 | 708 to 768 |
-| braking: load on the front left wheel | 1205 N | 1205 | 1175 to 1235 |
-| braking: load on the front right wheel | 1205 N | 1205 | 1175 to 1235 |
-| braking: load on the rear left wheel | 662 N | 662 | 632 to 692 |
-| braking: load on the rear right wheel | 662 N | 662 | 632 to 692 |
-| corner to the left: load on the front left wheel | 391 N | 372 | 342 to 402 |
-| corner to the left: load on the front right wheel | 1297 N | 1313 | 1283 to 1343 |
-| corner to the left: load on the rear left wheel | 591 N | 609 | 579 to 639 |
-| corner to the left: load on the rear right wheel | 1347 N | 1332 | 1302 to 1362 |
-| both: load on the front left wheel | 408 N | 381 | 351 to 411 |
-| both: load on the front right wheel | 1671 N | 1696 | 1666 to 1726 |
-| both: load on the rear left wheel | 320 N | 342 | 312 to 372 |
-| both: load on the rear right wheel | 1374 N | 1352 | 1322 to 1382 |
-| 0 to 100 km/h, the whole pedal | 3.57 s | 3.52 | 3.00 to 4.00 |
-| ... with a key | 3.72 s |  | 3.00 to 4.00 |
-| 75 m from a standstill | 4.38 s | 4.34 | 4.25 to 4.60 |
-| top speed | 109 km/h | 110 | 104 to 110 |
-| 100 to 0 km/h, the best a steady foot does | 25.0 m | 21.1 | 20.7 to 27.5 |
-| ... foot down, wheels standing in the end | 24.6 m |  | 21.1 to 29.6 |
-| ... the key held | 25.1 m |  | 21.1 to 30.6 |
-| step of the wheel at 72 km/h: side pull in the end | 0.70 g |  | 0.40 to 0.80 |
-| ... from a tenth to nine tenths of the turning | 0.06 s |  | 0.02 to 0.25 |
-| ... turns past it by | 2.37 % |  | 0.00 to 25.0 |
-| foot off in a corner at 72 km/h: how much tighter it goes | 15.9 % |  | 1.00 to 40.0 |
-| both keys held at 50 km/h: the tail comes round by | 32.7 deg |  | 30.0 to 100 |
-| ... the wheel alone | 4.76 deg |  | 0.00 to 9.00 |
-| 5 s on a slope of 10 %, foot on the brake: moved by | 1.35 mm |  | 0.00 to 20.0 |
+| braking: load on the front left wheel | 1276 N | 1277 | 1247 to 1307 |
+| braking: load on the front right wheel | 1276 N | 1277 | 1247 to 1307 |
+| braking: load on the rear left wheel | 811 N | 810 | 780 to 840 |
+| braking: load on the rear right wheel | 811 N | 810 | 780 to 840 |
+| corner to the left: load on the front left wheel | 449 N | 447 | 417 to 477 |
+| corner to the left: load on the front right wheel | 1365 N | 1363 | 1333 to 1393 |
+| corner to the left: load on the rear left wheel | 799 N | 801 | 771 to 831 |
+| corner to the left: load on the rear right wheel | 1415 N | 1417 | 1387 to 1447 |
+| both: load on the front left wheel | 615 N | 605 | 575 to 635 |
+| both: load on the front right wheel | 1635 N | 1645 | 1615 to 1675 |
+| both: load on the rear left wheel | 676 N | 667 | 637 to 697 |
+| both: load on the rear right wheel | 1356 N | 1366 | 1336 to 1396 |
+| 0 to 100 km/h, the whole pedal | 5.84 s | 5.78 | 5.67 to 6.13 |
+| ... with a key | 6.22 s | | 5.00 to 7.00 |
+| 75 m from a standstill | 5.26 s | 5.24 | 5.13 to 5.55 |
+| top speed | 108 km/h | 110 | 104 to 110 |
+| 100 to 0 km/h, the best a steady foot does | 23.9 m | 20.1 | 19.7 to 26.2 |
+| ... foot down, wheels standing in the end | 23.5 m | | 20.1 to 28.2 |
+| ... the key held | 24.3 m | | 20.1 to 29.2 |
+| step of the wheel at 72 km/h: side pull in the end | 0.65 g | | 0.40 to 0.80 |
+| ... from a tenth to nine tenths of the turning | 0.05 s | | 0.02 to 0.25 |
+| ... turns past it by | 4.57 % | | 0.00 to 25.0 |
+| foot off in a corner at 72 km/h: how much tighter it goes | 7.50 % | | 1.00 to 40.0 |
+| steering and throttle keys held at 50 km/h: it runs wide, the tail comes out by | 0.97 deg | | 0.00 to 9.00 |
+| ... the wheel alone | 5.70 deg | | 0.00 to 9.00 |
+| braking into a corner at 40 km/h with the wheel held over: the tail comes out by | 15.9 deg | | 11.0 to 30.0 |
+| ... and a hand 0.22 s late has caught it: left after 4 s | 0.00 deg | | 0.00 to 4.00 |
+| braking into a corner at 55 km/h with the wheel held over: the tail comes out by | 16.2 deg | | 11.0 to 30.0 |
+| ... and a hand 0.22 s late has caught it: left after 4 s | 0.02 deg | | 0.00 to 4.00 |
+| braking into a corner at 70 km/h with the wheel held over: the tail comes out by | 15.9 deg | | 11.0 to 30.0 |
+| ... and a hand 0.22 s late has caught it: left after 4 s | 0.01 deg | | 0.00 to 4.00 |
+| 5 s on a slope of 10 %, foot on the brake: moved by | 1.33 mm | | 0.00 to 20.0 |
 | ... foot off: it rolls back at | -0.72 m/s2 | -0.72 | -0.77 to -0.68 |
-| energy, level: motor less everything lost and stored | -0.48 % of the motor's |  | -1.00 to 1.00 |
-| ... most any tyre gives, of its circle | 1.00  |  | 0.00 to 1.00 |
-| energy, up a slope: motor less everything lost and stored | -0.90 % of the motor's |  | -1.00 to 1.00 |
-| ... most any tyre gives, of its circle | 0.86  |  | 0.00 to 1.00 |
-| a lap with 60 % of the grip, sums twice as fine: other by | 0.01 % |  | -1.00 to 1.00 |
-| a lap with 90 % of the grip, sums twice as fine: other by | -0.02 % |  | -1.00 to 1.00 |
-| left and right: the same but for the sign, off by | 0.00 m |  | 0.00 to 0.00 |
-| right behind another car, a second after 72 km/h: faster by | 0.79 km/h | 0.79 | 0.75 to 0.83 |
-| ... and never more than 110 km/h | 109 km/h |  | 105 to 110 |
-| ... and it holds less in a corner at 108 km/h: less by | 10.6 % |  | 6.00 to 25.0 |
-| 2 s over grass from 108 km/h, foot off: left | 86.5 km/h | 82.8 | 60.0 to 100 |
-| nose into tail with 32 km/h more: momentum of both together, changed by | 0.00 % |  | -0.00 to 0.00 |
-| ... turning about the middle, changed by | -0.00 % |  | -0.00 to 0.00 |
-| ... energy of both, changed by | -2.68 % |  | -30.0 to 0.00 |
-| 75 m, against the public results of its class | 4.38 s |  | 3.45 to 4.80 |
-| a round of the skid pad (8.4 m from its middle), against the public results of its class | 4.69 s |  | 4.35 to 6.30 |
-| 0 to 100 km/h, as asked for | 3.57 s |  | 3.00 to 4.00 |
+| energy, level: motor less everything lost and stored | -1642 J of 166,000 | | -2000 to 2000 |
+| ... most any tyre gives, of its circle | 1.00 | | 0.00 to 1.00 |
+| energy, up a slope: motor less everything lost and stored | -1837 J of 107,000 | | -2000 to 2000 |
+| ... most any tyre gives, of its circle | 0.89 | | 0.00 to 1.00 |
+| a lap with 60 % of the grip, sums twice as fine: other by | 0.01 % | | -1.00 to 1.00 |
+| a lap with 90 % of the grip, sums twice as fine: other by | 0.02 % | | -1.00 to 1.00 |
+| left and right: the same but for the sign, off by | 0.00 m | | 0.00 to 0.00 |
+| right behind another car, a second after 72 km/h: faster by | 0.86 km/h | 0.87 | 0.83 to 0.92 |
+| ... and never more than 110 km/h | 108 km/h | | 105 to 110 |
+| ... and it holds less in a corner at 108 km/h: less by | 13.9 % | | 6.00 to 25.0 |
+| 2 s over grass from 108 km/h, foot off: left | 82.8 km/h | 77.4 | 60.0 to 100 |
+| nose into tail with 32 km/h more: momentum of both together, changed by | 0.00 % | | -0.00 to 0.00 |
+| ... turning about the middle, changed by | -0.00 % | | -0.00 to 0.00 |
+| ... energy of both, changed by | -2.68 % | | -30.0 to 0.00 |
+| 75 m: a little slower than the quickest of its class in public (3.45 to 4.8 s), so that a held key does not spin it | 5.26 s | | 4.80 to 5.50 |
+| a round of the skid pad (8.4 m from its middle), against the public results of its class | 4.70 s | | 4.35 to 6.30 |
 
 - The 75 m of Formula Student in public results: quickest of the electric class in Germany 2012 3.45 s, Formula Student East 2022 to 2024 4.59, 4.51 and 4.14 s, the fifth there up to about 4.8 s; the quickest known there is 3.00 s. Those clocks start 0.3 m after the car, which is worth 0.2 s; ours starts with the car. The skid pad: a circle of 8.4 m round its middle, from the steady circle above.
-- 0 to 100 km/h in 3.57 s: up to 84 km/h the motor gives as much as the rear tyres just hold on a straight (0.9 g), from there on its power is the limit. With a held key 3.7 s: the foot needs 0.7 s to be all the way down.
+- 0 to 100 km/h in 5.8 s: up to 79 km/h the motor gives 473 N m at the axle, two thirds of what the rear tyres hold on a straight; from there on its power is the limit. With a held key 6.2 s: the foot needs 1.3 s to be all the way down. The class does it in 3 to 4 s: this is the price for a car that somebody on keys does not spin.
 - The top speed: no car has gone faster than 109 km/h in 24 whole races, and a test lets no car ever pass 110: flat out, behind another car, down a slope of one in ten, pushed from behind.
+- Energy is written in joules: what is missing is 1.6 and 1.8 kJ, as with the stronger motor before, of the 166 and 107 kJ this one gives.
 - Sums twice as fine change a lap by 0.1 % at most.
 
 ### Checked by a second car
@@ -243,24 +261,24 @@ A round of the skid pad would take ours 4.69 s. Public results: the quickest ele
 
 | after the manoeuvre | the game's car | the second car |
 | --- | --- | --- |
-| step of the wheel at 72 km/h: gone, aside, turning | 42.57 m, 13.48 m, 21.2 deg/s | 42.59, 13.43, 21.2 |
-| slalom, hard, near the limit | 66.49, 10.90 m | 66.46, 10.90 |
-| lane change at 100 km/h: aside | 1.94 m | 1.94 |
-| brake in a corner | 31.74, 32.40 m | 31.82, 32.31 |
-| foot off in a corner | 20.11, 40.06 m | 20.23, 39.99 |
-| half throttle in a corner | 14.17, 34.12 m | 14.28, 34.04 |
-| full throttle in a corner: turning after 3 s | 9.16, 36.25 m, 60 deg/s | 9.28, 36.19, 60 |
-| from a standstill, 4 s | 67.22 m, 108.0 km/h | 67.16, 108.0 |
-| hard on the brake from 100 km/h, 1.5 s; the same with standing wheels | 28.49; 27.95 m | 28.51; 27.97 |
-| over the crest: gone, speed | 89.34 m, 102.3 km/h | 89.20, 101.8 |
-| over a jump | 93.66 m, 105.5 km/h | 93.50, 104.8 |
-| into a bank of 7 degrees and out again: aside | 11.65 m | 11.54 |
-| across a bank of 14 degrees: aside | 2.24 m | 1.94 |
-| two wheels on the kerb, foot down; two on grass | 47.02; 23.35 m | 47.01; 23.37 |
+| step of the wheel at 72 km/h: gone, aside, turning | 42.72 m, 12.67 m, 19.6 deg/s | 42.73, 12.62, 19.6 |
+| slalom, hard, near the limit | 66.30, 9.96 m | 66.27, 9.96 |
+| lane change at 100 km/h: aside | 1.75 m | 1.75 |
+| brake in a corner | 33.44, 31.60 m | 33.50, 31.52 |
+| foot off in a corner | 22.62, 40.18 m | 22.72, 40.10 |
+| half throttle in a corner | 16.26, 32.94 m | 16.36, 32.87 |
+| full throttle in a corner: turning after 3 s | 11.44, 37.71 m, 42 deg/s | 11.55, 37.64, 42 |
+| from a standstill, 4 s | 48.13 m, 81.1 km/h | 48.08, 81.1 |
+| hard on the brake from 100 km/h, 1.5 s; the same with standing wheels | 28.08; 27.18 m | 28.10; 27.21 |
+| over the crest: gone, speed | 83.51 m, 91.1 km/h | 83.41, 90.7 |
+| over a jump | 88.28 m, 95.2 km/h | 88.15, 94.7 |
+| into a bank of 7 degrees and out again: aside | 10.02 m | 9.78 |
+| across a bank of 14 degrees: aside | 1.96 m | 1.54 |
+| two wheels on the kerb, foot down; two on grass | 43.69; 23.12 m | 43.69; 23.13 |
 
-- **A whole lap** with recorded hands and feet, one second at a time from the same place: with 60 % of the grip they come apart by 0.12 m in the mean square and 0.4 m at most, with 90 % by 0.26 m and 1.5 m at most. Speeds: 0.03 and 0.65 m/s. At 90 % there is one slide in which one of the two is caught a moment sooner; there they differ most.
+- **A whole lap** with recorded hands and feet, one second at a time from the same place: with 60 % of the grip they come apart by 0.10 m in the mean square and 0.4 m at most, with 90 % by 0.13 m and 0.5 m at most. Speeds: 0.02 and 0.05 m/s.
 - **Knocks and barriers** at 20, 40 and 60 degrees, and nose or tail at a rear corner, are the same as a sum in closed form to the ninth digit.
-- **The steady circle** by hand is a sum of four tyres with their loads: within 5 % up to 72 km/h and within 9 % at 108 (the sum lets both axles give all they hold at once; this car's front one is at its end first), loads within 27 N.
+- **The steady circle** by hand is a sum of four tyres with their loads: within 8 % up to 72 km/h and within 10 % at 108 (the sum lets both axles give all they hold at once; this car's front one is at its end first), loads within 27 N.
 - **Search for impossible things** (`drive-attack.mjs`): nine kinds of hands and feet, from random to senseless, 120 cars each, 15 s each, from any place, speed and heading. No push beyond tyres, slope and air, no jump of place or speed, nobody behind the barrier, nobody quicker than 109.2 km/h, no spin longer than 2 s, nothing that is not a number. Turning the wheel at a standstill moves the car by 0.03 mm; 20,000 knocks: momentum kept to 1e-14, energy never grows, two cars never longer in each other than 1.6 s (one of them pinned at the barrier). **Energy** has one small leak: at walking pace, in a few steps out of a million, stretched tyres give back up to 21 J more than an elastic string would have held. The step was replayed: the car's own books close to 0.1 J, so it is the tyre's curve, which for slip along and across at once is not exactly a spring. It is not to be felt (21 J is this car at 1.4 km/h) and stands below among what is simpler.
 - **No rival can know which car is the visitor's**: a test watches what they read of the others: only place, speed, heading and whether one may be touched.
 
@@ -278,16 +296,18 @@ What this found, each repaired at its cause and with a test: friction had no upr
 
 The same car, the same tyres, the same function, and nobody has a help. They only turn the wheel, push and brake, as far as a person can (tested: no jump, no push the motor does not have).
 
-| | corner share | lap alone | what one sees |
-| --- | --- | --- | --- |
-| `ACE` "Clean and quick" | 0.63 | 61.2 s | clean; at times an open inside, and wide over the grass once in five races |
-| `LATE` "Brakes last of all" | 0.62 | 61.6 | one corner in five too fast: smoke, wide over the kerb, once a race far over the grass, the inside stands open |
-| `WALL` "Guards the inside" | 0.54 | 65.2 | moves over once before a corner when somebody is behind, then not again for half a lap |
-| `SLIDE` "All show, wide exits" | 0.47 | 68.2 | throttle early, wide on to the kerb, the door open |
-| `ROOKIE` "Careful, lifts early" | 0.34 | 78.7 | late off the line, often wide in the first lap, first to be caught |
+| | corner share | lap alone | home after, in 24 races | what one sees |
+| --- | --- | --- | --- | --- |
+| `ACE` "Clean and quick" | 0.54 | 67 s | 198 to 217 s | clean; at times an open inside |
+| `LATE` "Brakes last of all" | 0.48 | 70 | 205 to 231 | one corner in five too fast: smoke, wide over the kerb, every other race far over the grass, the inside stands open |
+| `WALL` "Guards the inside" | 0.42 | 74 | 219 to 236 | moves over once before a corner when somebody is behind, then not again for half a lap |
+| `SLIDE` "All show, wide exits" | 0.36 | 78 | 225 to 251 | throttle early, wide on to the kerb, the door open |
+| `ROOKIE` "Careful, lifts early" | 0.30 | 84 | 246 to 262 | late off the line, often wide in the first lap, first to be caught |
+
+Their pace was set anew with the calm car (up to 2026-12-31: 0.63 to 0.34), so that an average player on keys is 3rd or 4th.
 
 **Nobody waits.** No rival knows which car is the visitor's: how fast one drives hangs on what it is like, on the day and on the traffic round it, and on nothing else (tested: whether the visitor stands on the grid or creeps along, the others do the same to the last figure). Everybody has better and worse days and laps (`form`: 0.09 and 0.03 of the share, thrown from the seed), so ACE can be beaten on one day and not on the next.
-**They make mistakes**, thrown for every corner from the seed (`errs`, and `ways`: which kind): too late on the brake, wide, and it has to wait for its line; the inside open; late back on the throttle; and once a race at most far off the road (`off`: `sweeper`, `hairpin` or `last`). Counted in 24 races, off the road (its middle 0.75 m beyond the edge) for more than 0.8 s: ACE 5 times, LATE 26, WALL 1, SLIDE 12, ROOKIE 5. All of it goes through steering, throttle and brake like the rest.
+**They make mistakes**, thrown for every corner from the seed (`errs`, and `ways`: which kind): too late on the brake, wide, and it has to wait for its line; the inside open; late back on the throttle; and once a race at most far off the road (`off`: `sweeper`, `hairpin` or `last`). Counted in 24 races, off the road (its middle 0.75 m beyond the edge) for more than 0.8 s: ACE once, LATE 13 times, WALL 5, SLIDE 8, ROOKIE 4. All of it goes through steering, throttle and brake like the rest.
 They give room side by side (2.15 m from middle to middle, also to one that drifts over) and look in the mirror when somebody comes up fast. The places on the grid are drawn by lot; the visitor's is the last.
 
 The driver behind them looks ahead with hands and foot, feels a wheel that spins or stands and a tail that comes round, and catches it. Who stands with his nose at the barrier backs out for two seconds or until his tail meets something, then turns and drives on (tested from 90 positions: driving again within 14 s; a rival that hangs at the barrier with a driven wheel off the ground, where an open differential leaves him no way on, is put back on the road after 6 s, by the rule that puts the visitor back after 3). `paceOf` tells him how fast each place can be taken with a share of the grip: the corner and the banking of the line, the load that a crest takes or a dip gives there, and the time a car needs to lean from one side to the other.
@@ -296,41 +316,56 @@ The driver behind them looks ahead with hands and foot, feels a wheel that spins
 
 RACE, 24 seeds each (`node tools/play-tests/drive-people.mjs race 24`). `places`: how often 1st, 2nd ... 6th. `lap`: laps 2 and 3. `own`: how often the visitor and a rival change places for good, `others`: how often two rivals do (the start left out). `lap 1`: races with an overtake in the first lap.
 
-| | places 1 / 2 / 3 / 4 / 5 / 6 | lap, s | best, s | own | others | overtakes | spins | grass, s | touches | barrier | points |
+| | places 1 / 2 / 3 / 4 / 5 / 6 | lap, s | best, s | own | others | lap 1 | overtakes | grass, s | touches | barrier | points |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| nothing: does not touch it | does not finish | - | - | 0.0 | 2.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 |
-| full throttle, never steers | does not finish | 190.19 | 190.19 | 2.7 | 4.5 | 2.0 | 41.3 | 172.3 | 1.5 | 127.2 | 147 |
-| both keys down, never learns (`clumsy`) | does not finish | 109.58 | 94.01 | 0.8 | 4.4 | 0.4 | 15.0 | 68.8 | 0.5 | 49.4 | 363 |
-| first time, arrow keys (`keysFirst`) | - / - / - / - / 4 / 20 | 80.26 | 76.04 | 3.5 | 4.5 | 1.5 | 2.3 | 20.6 | 1.5 | 31.1 | 2118 |
-| first time, phone (`phoneFirst`) | - / - / - / - / 4 / 19 (home 23) | 83.33 | 74.96 | 2.3 | 4.6 | 1.2 | 5.5 | 19.5 | 1.0 | 25.5 | 2032 |
-| careful, keys (`careful`) | - / - / - / - / 13 / 11 | 75.51 | 74.30 | 2.9 | 4.8 | 1.7 | 1.6 | 6.4 | 1.1 | 4.9 | 2848 |
-| middling, keys (`average`) | - / - / 1 / 13 / 10 / - | 67.51 | 66.10 | 2.7 | 4.5 | 2.0 | 0.0 | 0.8 | 1.1 | 0.7 | 5675 |
-| middling, phone (`phone`) | - / - / 2 / 18 / 4 / - | 66.66 | 65.34 | 2.7 | 4.5 | 2.2 | 0.0 | 0.7 | 1.1 | 0.7 | 6245 |
-| good, keys (`good`) | - / 5 / 12 / 7 / - / - | 63.02 | 60.40 | 7.4 | 4.5 | 4.4 | 0.5 | 1.9 | 3.1 | 1.7 | 11246 |
-| very good, keys (`master`) | 1 / 6 / 15 / 2 / - / - | 62.27 | 59.83 | 6.8 | 4.5 | 4.3 | 0.5 | 1.8 | 2.9 | 1.7 | 14538 |
-| good, gamepad (`pad`) | 3 / 1 / 11 / 7 / 2 / - | 64.40 | 57.60 | 10.9 | 4.2 | 6.4 | 2.5 | 6.2 | 5.4 | 3.5 | 14622 |
-| very good, gamepad (`best`) | 11 / 7 / 4 / 2 / - / - | 60.57 | 57.64 | 9.7 | 4.6 | 6.5 | 1.3 | 3.3 | 5.0 | 4.3 | 26478 |
+| nothing: does not touch it | does not finish | - | - | 0.0 | 3.3 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 |
+| full throttle, never steers | does not finish | - | 149.25 | 3.0 | 4.8 | 23 | 1.6 | 221.0 | 1.0 | 184.7 | 237 |
+| both keys down, never learns (`clumsy`) | - / - / - / - / - / 24 | 99.17 | 93.50 | 3.1 | 5.0 | 20 | 1.4 | 5.7 | 1.5 | 3.3 | 1658 |
+| first time, arrow keys (`keysFirst`) | - / - / 10 / 11 / 3 / - | 74.23 | 71.05 | 7.1 | 5.9 | 24 | 3.9 | 5.1 | 3.0 | 6.8 | 5030 |
+| first time, phone (`phoneFirst`) | - / 1 / 15 / 7 / 1 / - | 73.28 | 70.58 | 5.8 | 5.5 | 24 | 3.9 | 2.3 | 2.3 | 1.0 | 5093 |
+| careful, keys (`careful`) | - / - / 10 / 11 / 3 / - | 74.64 | 72.30 | 5.0 | 5.0 | 24 | 3.0 | 0.3 | 0.9 | 0.1 | 4983 |
+| middling, keys (`average`) | - / 19 / 5 / - / - / - | 67.66 | 66.30 | 5.4 | 5.5 | 24 | 4.3 | 0.2 | 2.0 | 0.1 | 8514 |
+| middling, phone (`phone`) | 7 / 15 / 2 / - / - / - | 66.23 | 64.63 | 6.0 | 5.1 | 24 | 4.9 | 0.5 | 2.9 | 0.3 | 10277 |
+| good, keys (`good`) | 13 / 10 / 1 / - / - / - | 65.01 | 63.10 | 6.2 | 5.3 | 24 | 5.0 | 1.1 | 2.8 | 0.1 | 12761 |
+| very good, keys (`master`) | 22 / 2 / - / - / - / - | 62.18 | 60.47 | 6.0 | 4.8 | 24 | 5.1 | 0.1 | 2.0 | 0.1 | 14445 |
+| good, gamepad (`pad`) | 24 / - / - / - / - / - | 57.30 | 57.08 | 5.5 | 5.0 | 24 | 5.1 | 0.2 | 1.2 | 0.1 | 17486 |
+| very good, gamepad (`best`) | 24 / - / - / - / - / - | 56.12 | 56.04 | 5.3 | 5.6 | 24 | 5.0 | 0.1 | 1.2 | 0.0 | 20235 |
 
-**Whoever gives the throttle back in a corner comes home**: beginners 5th or 6th with two to six spins in a race, a middling driver 4th or 5th without one, a good one 2nd to 4th, and only a really good one wins: 11 of 24 on a gamepad, 1 of 24 on keys. Nobody wins by holding one key: who does nothing is sent home after 20 s, and who keeps both keys down through every corner and never learns from it (`clumsy`) spins fifteen times and is still on his way when the race closes, 90 s after the winner.
+These learn, dose their pedals and look well ahead. **Strangers with four arrow keys** (`drive-keys.mjs`), who press or do not press, see everything 0.22 s late, guess every corner's speed wrong and are early or late at it by chance, 16 seeds each:
 
-How hard that is, said plainly. It is **harder than the versions with helps were**, and that is what was asked for: the car is driven by its player alone. The first race of somebody who has never held such keys is spent among the last, 20 s of it on the grass. What he has to find out is one thing: brake or lift before the corner, throttle after it. **To get from 5th to 3rd** takes braking late and a dosed throttle out of the slow corners. **To win** takes three laps of about 60 s among others. On keys that is at the very edge: a trigger that has a half way is worth 2 s a lap to a very good driver. A careful driver who brakes early is 5th or 6th; for him TIME ATTACK is the better game.
+| | home | places | turned round | grass, s | time, s | best lap, s |
+| --- | --- | --- | --- | --- | --- | --- |
+| never lifts, never brakes, first time (`heldFirst`) | 0/16 | - | 31.9 (21 at the barrier, 8 on the grass, 1 on the road) | 128.0 | closed | 114.2 |
+| never lifts, never brakes (`held`) | 4/16 | 6th 4 | 28.9 (18 at the barrier, 7 on the grass, 1 on the road) | 112.9 | closed | 85.7 |
+| beginner (`first`) | 16/16 | 6th 16 | 0.1 | 36.7 | 274.8 | 84.4 |
+| average, foot down again at once (`some`) | 16/16 | 3rd 7, 4th 8, 5th 1 | 0.1 | 5.6 | 227.8 | 69.4 |
+| average, waits in the corner (`waits`) | 16/16 | 4th 2, 5th 8, 6th 6 | 0.1 | 3.4 | 253.7 | 76.9 |
+| good (`good`) | 16/16 | 1st 4, 2nd 10, 3rd 2 | 0.0 | 0.9 | 206.8 | 65.3 |
+
+The same strangers in the real page with real key events (`drive-keys.cjs`): `some` 4th three times and 3rd once, never turned round, 5.8 s of grass; `first` 6th twice, turned round once in two races, 40 s; `held` not home twice, turned round 23 and 26 times; `good` against the field as it is 1st twice and 2nd three times, never turned round, about 2 s. (The five of `good` and the 3rd place ran against the field as it is. The quickest rival was made 1 s a lap quicker while the others ran, so their places are not certain; the car was the same.)
+
+Tried once more on 2026-12-31 by an examiner who had not built it, real page and real key events, three races each. `held`: home once (6th), turned round 22, 24 and 23 times, 53 of these 69 at the barrier, 5 after another car, 10 on the grass and one on the road, 104 s of grass a race. `first`: 6th three times, never turned round, 36 s. `some`: 5th, 3rd and 4th, never turned round, 4 s. An older player of another examination, who knows how quickly a corner can be taken: who waits in the corner is 3rd, 2nd and 3rd, never turned round, 5 s of grass; with the foot down again at once 3rd, 1st and 1st, turned round 2, 1 and 1 times, 24, 12 and 8 s.
+
+**Who holds the up arrow all the way and brakes only for the corners** is turned round about once in three laps: 0.6 times in the mean of 40 races in the rules, 2.1 when his keys arrive 17 ms later, and 0, 1, 2, 1 and 0 times in five races in the real page, where it was 34 to 38. He comes home, usually among the first three, with 5 to 15 s of grass.
+**Who never lifts and never brakes mostly does not come home**, and no set-up will change that: he reaches the hairpin at 100 km/h where 40 is the most, and ends at the barrier 18 times in three laps. The car under him does what it should, the front runs wide; what turns him round is the barrier and the grass. A barrier that rubs less (0.20 and 0.05 in place of 0.50, 20 races each) did not help either: home 2 and 6 times of 20, with 0.50 7 times, turned round 28 to 29 times each.
+**A beginner comes home last (38 of 40; two were too slow for the 110 s after the winner), an average driver who only presses and lets go is 3rd or 4th, a good one on keys wins about half** (4 of 16 as a stranger, 13 of 24 as one who doses). Who doses gets further than before: a middling driver is 2nd, on a phone he wins every third race, a good one on a gamepad wins always. For them the field is slow now: the price for an average player who is not last. Nobody wins by holding one key, and who does nothing is sent home after 20 s.
 
 TIME ATTACK, 12 seeds, mean lap and best:
 
-| | home | lap, s | best, s | spins | grass, s |
-| --- | --- | --- | --- | --- | --- |
-| nothing: does not touch it | 0/12 | - | - | 0.0 | 22.5 |
-| full throttle, never steers | 12/12, no further lap | - | 227.40 | 41.0 | 194.1 |
-| both keys down, never learns (`clumsy`) | 12/12 | 112.92 | 87.48 | 16.3 | 79.2 |
-| first time, arrow keys (`keysFirst`) | 12/12 | 80.20 | 76.15 | 3.8 | 17.5 |
-| first time, phone (`phoneFirst`) | 12/12 | 85.22 | 76.20 | 5.6 | 20.7 |
-| careful, keys (`careful`) | 12/12 | 75.38 | 73.43 | 1.3 | 5.2 |
-| middling, keys (`average`) | 12/12 | 66.65 | 65.85 | 0.0 | 0.0 |
-| middling, phone (`phone`) | 12/12 | 65.92 | 65.26 | 0.0 | 0.0 |
-| good, keys (`good`) | 12/12 | 60.55 | 60.32 | 0.0 | 0.0 |
-| very good, keys (`master`) | 12/12 | 60.03 | 59.84 | 0.0 | 0.0 |
-| good, gamepad (`pad`) | 12/12 | 61.43 | 58.06 | 1.5 | 3.1 |
-| very good, gamepad (`best`) | 12/12 | 57.74 | 57.37 | 0.0 | 0.0 |
+| | home | lap, s | best, s | grass, s |
+| --- | --- | --- | --- | --- |
+| nothing: does not touch it | 0/12 | - | - | 21.9 |
+| full throttle, never steers | 12/12, no further lap | - | 181.37 | 234.3 |
+| both keys down, never learns (`clumsy`) | 12/12 | 98.78 | 92.21 | 6.4 |
+| first time, arrow keys (`keysFirst`) | 12/12 | 74.19 | 71.77 | 4.3 |
+| first time, phone (`phoneFirst`) | 12/12 | 73.05 | 71.71 | 1.1 |
+| careful, keys (`careful`) | 12/12 | 73.56 | 72.80 | 0.1 |
+| middling, keys (`average`) | 12/12 | 66.61 | 66.06 | 0.0 |
+| middling, phone (`phone`) | 12/12 | 65.06 | 64.59 | 0.0 |
+| good, keys (`good`) | 12/12 | 63.78 | 62.86 | 0.1 |
+| very good, keys (`master`) | 12/12 | 61.11 | 60.55 | 0.0 |
+| good, gamepad (`pad`) | 12/12 | 57.27 | 57.15 | 0.0 |
+| very good, gamepad (`best`) | 12/12 | 56.12 | 56.06 | 0.0 |
 
 What they are: reaction times of 0.17 to 0.42 s, a rough idea of each corner's speed that is a little wrong every time, an aim that drifts, fingers that know only on and off or a thumb that trembles; they see the car and the road, late, never the rules' sums. They are no persons.
 
@@ -402,10 +437,11 @@ Each skill in a chain multiplies it once more: sum of the points x number of the
 Keyboard: left and right or A and D steer, up or W throttle, down or S brake (hold it at a standstill: backwards), C camera, L driving line, R back on track, P pause. Space and Enter stay the frame's. Gamepad: left stick x (dead zone 0.08), right trigger throttle, left trigger brake, Y camera, B back on track, start pause, A and start press the large button.
 Mouse alone: held down it goes, moved aside it steers, pulled down it first eases the throttle and then brakes; the other button brakes at once.
 
-`steer` goes to the rules only while something steers that has a middle (a thumb, the mouse, a stick). With keys, and with the hands off, there is none, and the wheel comes back by itself (`HANDS.back`). A `steer: 0` beside the keys threw the wheel straight each time a key was let go: the good driver came fifth along the barrier instead of second. A test drives his race through the real hands.
+`steer` goes to the rules only while something steers that has a middle (a thumb, the mouse, a stick). With keys, and with the hands off, there is none, and the wheel comes back by itself (`home` in `FEEL`). A `steer: 0` beside the keys threw the wheel straight each time a key was let go: the good driver came fifth along the barrier instead of second. A test drives his race through the real hands.
 
 Phone: on the pad `Steer` the thumb's place is the steering (its middle is straight on, 77 px from it is full lock at 390 px). Anywhere else on the left half it steers from where it comes down; the zero follows it past full lock, so the way back begins at once. The right thumb may slide from throttle to brake without lifting. The higher the thumb on a pedal, the further it goes; the foot builds up as with keys. Both pedals, `BRAKE` and `GO`, are always there; nothing drives by itself.
-Every target at least 48 px, no text under 15 px, safe areas added to every distance. There are no switches, on the start screen or in the pause. Tilt steering is not made.
+`Steering` in the pause list: Soft, Normal, Quick, the same choice as in CONE RUSH, kept for the next visit. Pressed again it goes round the three.
+Every target at least 48 px, no text under 15 px, safe areas added to every distance. There is no other switch, on the start screen or in the pause. Tilt steering is not made.
 
 ## What stands on the screen
 
@@ -426,28 +462,29 @@ Start screen: `Three laps, five rivals.` A race nobody drove ends after 20 s: `N
 
 - **It follows the body, not the slide**: one feels the tail come round. Past `hold` (24 degrees) it stays behind the way the car goes. Whatever the car does, the road ahead (`ahead`, 0.75 s) is kept within the middle 60 % of the picture (`keep`), and after it the car (`mine`): within 56 % at speed, within 32 % below 4 m/s (16 % on an upright phone). A car that stood across the road lay under the dial, on a phone half outside.
 - **When nobody plays** one watches from 15 places beside the road (`WATCH` in `drive-eyes.js`): each was looked for so that no barrier stands between it and the car from its turn until the car is 26 m past, and a test tries every 4 m of the lap again. The posts beside the road are hidden meanwhile, during the flight along the grid, and after the finish: they stood right before the lens.
-- It turns a fifth of the corner to come in beforehand (`early`). Its height counts above the road under the eye, taken up in 0.12 s: over the crest it does not dive and in the drop the ground does not swallow it. `within` keeps it on the road's side of the barrier. It leans with half of the road's lean.
+- It turns a fifth of the corner to come in beforehand (`early`). Its height counts above the road under the eye, taken up in 0.12 s: over the crest it does not dive and in the drop the ground does not swallow it. `within` keeps it on the road's side of the barrier. It leans with a fifth of the road's lean, moves aside by 0.06 m at most and follows a corner 17 ms late: a calm horizon, so that what moves is the car.
 - Kerbs, grass and gravel shake it, a hit throws it, nothing else.
 - `seat` with hand wheel and gloves; `round` on the start screen and the result, never through the barrier: where that stands too near it goes further to the front; `grid` during the lamps; `beside` for the race one watches, from posts all round the circuit.
 - Reduced motion: no shake, no change of field, no soft edges, no lean, no fly-round.
 
 ## The first ten seconds
 
-The frame's 3, 2, 1. The controls answer already, only the car waits; whoever has the foot down at green gets `Good start`. The visitor stands last, five cars in front of him show the way. After about 3 s he passes 100 km/h beside ROOKIE, who sleeps at the start: `Overtake`, or a try at it. Then the sweeper, wide and banked, slow to punish. Then the esses, uphill, with SLIDE and WALL in them.
+The frame's 3, 2, 1. The controls answer already, only the car waits; whoever has the foot down at green gets `Good start`. The visitor stands last, five cars in front of him show the way. After about 3 s he is at 55 km/h beside ROOKIE, who sleeps at the start: `Overtake`, or a try at it. Then the sweeper, wide and banked, slow to punish. Then the esses, uphill, with SLIDE and WALL in them.
 The driving line (`guide`) is on for the first race and off after it unless one asks for it. "Hold the up arrow to go" beside the count (a phone: "Hold GO"); who still stands 1.6 s after Go reads it large.
 
 ## If it feels wrong
 
 | too | change |
 | --- | --- |
-| nervous on straights | `HANDS.keyFast` 2.4 to 1.8 |
-| lazy in the hairpin | `HANDS.keySlow` 3.6 to 5 |
+| nervous, lazy, slow to come straight, swings past | `FEEL` in `race-hand.js`, for both races: `out`, `home`, `ease` (race-hand.md); here alone the last number of `keyed(...)` in `handsAndFeet` |
+| hard to catch, or thrown over to the other side | `HANDS.into`, and `over` in `FEEL` |
 | loose on the throttle | `torque` in `MOTOR` down by 10, or the bars' balance: `barFront` up or `barRear` down by 1,000; for keys alone `HANDS.keyGas` |
+| dull, only ever wide | `downFront` up by 0.01, `tyreRear` down by 0.01, or `torque` up by 10; then look at the strangers (`drive-keys.mjs`) before anything else |
 | easy or hard rivals | `corner` and `brake` in `RIVALS`; all of them by 0.02 is about half a place |
 | strict or kind about contact | `TOUCH` in `drive-touch.js` |
-| slow or quick to 100 km/h | `torque` in `MOTOR` below 84 km/h, `BATTERY` above; never the ratio, it sets the 110 |
+| slow or quick to 100 km/h | `torque` in `MOTOR` below 79 km/h, `BATTERY` above; never the ratio, it sets the 110 |
 
-Then run `node tools/play-tests/drive-search.mjs`, `drive-people.mjs` and the tests, and put the new tables here.
+Then run `node tools/play-tests/drive-search.mjs`, `drive-keys.mjs`, `drive-people.mjs` and the tests, and put the new tables here.
 
 ## The scene
 
@@ -492,7 +529,7 @@ Published on this site already: the mass with driver, from the site's brake page
 **What is simpler than a real car**, all of it:
 
 - *The body on its wheels.* The bodies lean about an axis on the ground; no part of the links takes dive or lean off the springs; both front wheels turn by the same angle; the tyres do not tilt, and give no moment of their own to the hand wheel. Lean and nod are small angles.
-- *The road.* Slopes and leans are small angles in the car's own sums: next to nothing on the slopes, 4 to 7 % aside when a car crosses the bowl's 14 degrees, up to 0.9 m after a second where the bowl ends.
+- *The road.* Slopes and leans are small angles in the car's own sums: next to nothing on the slopes, 4 to 9 % aside when a car crosses the bowl's 14 degrees, up to 0.9 m after a second where the bowl ends.
 - *The tyre.* One curve for all directions; no warmth, no wear, no pressure; the track is dry and the same everywhere. Slower than 1.5 m/s a tyre that begins to roll holds three quarters of its most, and stretched along and across at once it is not exactly a spring (a few joules).
 - *The air.* The wings press at one fixed place whatever the car does; no more or less when it comes nearer to the road, nods or slides; drag is the same in every direction and turns nothing. The wake of a car ahead is a wedge, not a flow.
 - *The drive.* The battery gives the same from the first second to the last, nothing warms up, the ratio loses its share of the power but none of the torque. The brakes do not fade, and braking gives nothing back to the battery.
@@ -504,7 +541,9 @@ Published on this site already: the mass with driver, from the site's brake page
 ## Open
 
 - **No person has driven it**: keys, a real phone, a gamepad and the mouse have all only been tried by simulated people.
-- Newcomers (`clumsy`) spend about 26 s of a race on the grass and brush the barrier 36 times: that is the first thing to watch when somebody drives it. They do not crash out and they do not get stuck.
-- The order of the rivals among themselves hardly changes (ACE before LATE in 23 of 24 races). Their good and bad days move the times, not often the places.
+- A beginner on keys (`first`) spends 35 s of a race on the grass and brushes the barrier 57 times, and who never lifts mostly does not come home: that is the first thing to watch when somebody drives it.
+- 0 to 100 km/h takes 5.8 s and took 3.6 s. If that feels dull, more torque costs grass and spins ("Why it can be driven with keys").
+- A good driver on a gamepad has no rival any more.
+- The order of the rivals among themselves hardly changes (ACE is the first of them in 23 of 24 races). Their good and bad days move the times, not often the places.
 - A car that slides sideways over a kerb feels only the kerb's shake, not its step: the kerb is flat in the rules.
 - Tyres neither warm up nor wear; the track is dry and has the same grip everywhere.

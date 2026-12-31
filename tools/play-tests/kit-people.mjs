@@ -1,7 +1,7 @@
-// Players for the build of STRING THEORY (play/20270119/kit-core.js, person): four skills, three devices, two benches. The tests use this file; by itself it prints
+// Players for the build of STRING THEORY (play/20270203/kit-core.js, person): four skills, three devices, two benches. The tests use this file; by itself it prints
 // the table of kit.md:   node tools/play-tests/kit-people.mjs [runs] [detail]
 import { pathToFileURL } from 'node:url';
-import * as core from '../../play/20270119/kit-core.js';
+import * as core from '../../play/20270203/kit-core.js';
 
 export const SKILLS = Object.freeze({ newcomer: 0, middling: 0.4, good: 0.7, best: 1 }), DEVICES = Object.freeze({ keys: 'wide', mouse: 'wide', thumb: 'tall' });
 export function run({ skill = 0.7, device = 'mouse', layout = DEVICES[device], seed = 1, options = {}, watch = null } = {}) {

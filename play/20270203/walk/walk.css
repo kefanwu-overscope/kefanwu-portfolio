@@ -1,0 +1,88 @@
+/* What lies over the picture while one walks through the hall, in the look of the games (version A, look-a.css): dark glass, slanted plates, white, one accent.
+   All colours stand in this one block. The page's own small controls (arcade-*.css) use the same names. */
+.walk-hud, .arcade-bar {
+  --walk-ink: #fff; --walk-quiet: #dfe6ee; --walk-dark: #0b1118; --walk-plate: rgba(11, 17, 24, 0.82); --walk-edge: rgba(255, 255, 255, 0.26); --walk-sheet: #0f1720;
+  --walk-mark: #ffc51f; --walk-on-mark: #0b1118; --walk-game: #fff; --walk-show: #8f9dab; --walk-floor-ink: #202c38; --walk-slant: -12deg;
+  --walk-face: "Inter", system-ui, sans-serif; --walk-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --walk-side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); --walk-top: max(18px, env(safe-area-inset-top)); --walk-bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+}
+.walk-hud { position: fixed; inset: 0; z-index: 5; pointer-events: none; font: 500 16px/1.35 var(--walk-face); color: var(--walk-ink); -webkit-font-smoothing: antialiased; }
+.walk-hud, .walk-hud * { box-sizing: border-box; }
+.walk-hud > * { pointer-events: auto; }
+.walk-hud.is-away { display: none; }
+.walk-hud [hidden] { display: none !important; }
+.walk-aim, .walk-hint, .walk-stick, .walk-live { pointer-events: none !important; }
+.walk-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.walk-aim { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.55); opacity: 0; }
+.walk-aim.is-on { opacity: 1; }
+.walk-aim.is-over { width: 22px; height: 22px; margin: -11px; border: 2.5px solid #fff; background: none; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.55), inset 0 0 0 1.5px rgba(0, 0, 0, 0.55); }
+.walk-aimed { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); padding: 5px 10px; font: 800 16px/1 var(--walk-display); white-space: nowrap; color: #fff; background: var(--walk-plate); } .walk-aimed:empty { display: none; }
+/* a far way is not run but blinked over: the eyes close for a moment (walk.js) */
+.walk-blink { position: absolute; inset: 0; background: var(--walk-dark); opacity: 0; pointer-events: none !important; transition: opacity 0.3s linear; } .walk-blink.is-on { opacity: 1; transition: opacity 0.17s linear; }
+.walk-hud kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; font: 700 15px/1 var(--walk-display); color: var(--walk-dark); background: #fff; }
+.walk-hud[data-kind="touch"] kbd { display: none; }
+
+/* the machine in reach: its name, one line, Play and Open project */
+.walk-card { position: absolute; left: 50%; bottom: var(--walk-bottom); transform: translateX(-50%); display: flex; align-items: center; gap: 26px; width: max-content; max-width: calc(100vw - 2 * var(--walk-side)); padding: 12px 22px 12px 26px; }
+.walk-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--walk-plate); border-left: 6px solid var(--walk-mark); transform: skewX(var(--walk-slant)); }
+.walk-head { min-width: 0; max-width: 27em; } .walk-sign { display: block; font: 800 27px/1.05 var(--walk-display); letter-spacing: -0.01em; transform: skewX(var(--walk-slant)); transform-origin: 0 100%; } .walk-of { display: block; margin-top: 5px; font: 700 15px/1.3 var(--walk-face); } .walk-line { display: block; margin-top: 5px; font: 500 15px/1.35 var(--walk-face); color: var(--walk-quiet); text-wrap: pretty; }
+.walk-acts { flex: none; display: flex; gap: 8px; } .walk-acts button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 22px; border: 0; font: 800 21px/1 var(--walk-display); letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transform: skewX(var(--walk-slant)); -webkit-tap-highlight-color: transparent; }
+.walk-do { color: var(--walk-on-mark); background: var(--walk-mark); } .walk-do .walk-key { color: #fff; background: var(--walk-dark); }
+.walk-acts .walk-also { font-size: 16px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.16); }
+
+/* how to walk, until the first steps are made. It lies on the floor of the picture, never over a machine's face */
+.walk-hint { position: absolute; left: 50%; bottom: var(--walk-bottom); transform: translateX(-50%); display: flex; align-items: center; gap: 24px; width: max-content; max-width: calc(100vw - 2 * var(--walk-side)); padding: 9px 26px; font: 700 17px/1.2 var(--walk-display); color: #fff; transition: opacity 0.4s linear; }
+.walk-hint::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--walk-plate); transform: skewX(var(--walk-slant)); }
+.walk-hint.is-gone { opacity: 0; } .walk-hud.is-here .walk-hint { bottom: calc(var(--walk-bottom) + 92px); }
+.walk-how { display: flex; align-items: center; gap: 11px; } .walk-art { display: block; font-style: normal; } .walk-art svg { display: block; width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.walk-how.is-keys .walk-art { display: grid; grid-template-columns: repeat(3, 25px); gap: 3px; } .walk-how.is-keys kbd { min-width: 0; width: 25px; height: 23px; padding: 0; } .walk-how.is-keys kbd:first-child { grid-column: 2; } .walk-how.is-keys kbd:nth-child(2) { grid-column: 1; }
+
+.walk-stick { position: absolute; width: 104px; height: 104px; margin: -52px 0 0 -52px; border: 2px solid rgba(255, 255, 255, 0.75); border-radius: 50%; background: rgba(11, 17, 24, 0.34); opacity: 0; }
+.walk-stick.is-on { opacity: 1; transition: opacity 90ms linear 70ms; } /* (a tap is over before it shows) */
+.walk-stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45); }
+.walk-stick.is-fast { border-color: var(--walk-mark); } .walk-stick.is-fast i { background: var(--walk-mark); }
+
+.walk-map { --walk-map-size: 116; position: absolute; right: var(--walk-side); top: var(--walk-top); display: block; padding: 8px 8px 0; color: inherit; font: 700 15px/1.2 var(--walk-display); background: var(--walk-plate); border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.walk-map svg { display: block; pointer-events: none; } .walk-map-word { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 32px; } .walk-map kbd { min-width: 20px; height: 20px; padding: 0 4px; font-size: 14px; }
+.walk-map.is-away { visibility: hidden; }
+.walk-floor { fill: var(--walk-floor-ink); stroke: rgba(255, 255, 255, 0.4); stroke-width: 1; } .walk-door { stroke: #fff; stroke-width: 3; }
+.walk-thing { fill: #5a6876; } .walk-thing.is-game { fill: var(--walk-game); } .walk-thing.is-display, .walk-thing.is-resume { fill: var(--walk-show); } .walk-thing.is-near { fill: var(--walk-mark); }
+.walk-view { fill: var(--walk-mark); fill-opacity: 0.34; } .walk-dot { fill: var(--walk-mark); stroke: var(--walk-dark); stroke-width: 1.5; }
+
+.walk-list { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; padding: var(--walk-top) var(--walk-side) max(16px, env(safe-area-inset-bottom)); background: rgba(8, 12, 17, 0.62); }
+.walk-sheet { display: flex; flex-direction: column; width: min(1060px, 100%); height: min(760px, 100%); padding: 18px 26px 24px; background: var(--walk-sheet); border-left: 6px solid var(--walk-mark); }
+.walk-sheet header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; }
+.walk-sheet h2 { margin: 0; font: 800 34px/1.1 var(--walk-display); letter-spacing: -0.015em; text-transform: uppercase; transform: skewX(var(--walk-slant)); color: inherit; } .walk-sheet h3 { margin: 18px 0 4px 12px; font: 700 15px/1.3 var(--walk-face); color: var(--walk-quiet); letter-spacing: 0; text-transform: none; } .walk-sheet h3:first-child { margin-top: 0; }
+.walk-close { min-width: 48px; min-height: 48px; padding: 0 20px; font: 700 16px/1 var(--walk-display); color: inherit; background: rgba(255, 255, 255, 0.14); border: 0; transform: skewX(var(--walk-slant)); cursor: pointer; }
+.walk-both { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; }
+.walk-names { overflow: auto; overscroll-behavior: contain; padding: 4px 8px 4px 4px; } .walk-names ul { margin: 0; padding: 0; list-style: none; } .walk-names ul + ul { margin-top: 12px; }
+.walk-row { display: block; width: 100%; min-height: 48px; padding: 7px 12px; text-align: left; font: 500 15px/1.35 var(--walk-face); color: inherit; background: none; border: 0; cursor: pointer; }
+.walk-row b { font: 800 18px/1.25 var(--walk-display); letter-spacing: -0.005em; } .walk-row i { margin-left: 6px; font-style: normal; font-weight: 600; } .walk-row span { display: block; color: var(--walk-quiet); }
+.walk-row[aria-current] { background: rgba(255, 255, 255, 0.09); } .walk-row[aria-current] b::after { content: " · here"; font-weight: 600; color: var(--walk-mark); }
+.walk-big { min-height: 0; display: grid; place-items: center; overflow: hidden; } .walk-big svg { display: block; } .walk-big [data-id] { cursor: pointer; }
+.walk-name { font-family: var(--walk-face); font-weight: 600; letter-spacing: 0.3px; text-anchor: middle; fill: #fff; stroke: var(--walk-dark); stroke-width: 4.5px; stroke-linejoin: round; paint-order: stroke; }
+.walk-hud button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 3px var(--walk-dark); }
+@media (hover: hover) { .walk-row:hover { background: rgba(255, 255, 255, 0.12); } .walk-do:hover { background: #ffd45a; } .walk-acts .walk-also:hover, .walk-close:hover { background: rgba(255, 255, 255, 0.28); } .walk-map:hover { background: rgba(11, 17, 24, 0.95); } }
+
+/* the canvas under it */
+.walk-surface { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; outline: none; }
+.walk-surface.is-over { cursor: pointer; } .walk-surface.is-looking { cursor: grabbing; } .walk-surface.is-caught { cursor: none; }
+.walk-surface[data-tabbed]:focus-visible { outline: 3px solid #fff; outline-offset: -3px; } /* (only for who comes to it with Tab: walk-input.js) */
+
+@media (max-width: 900px) { .walk-head { max-width: 17em; } .walk-card { gap: 18px; } }
+@media (max-width: 760px) and (orientation: portrait) {
+  .walk-hud, .arcade-bar { --walk-side: 14px; --walk-top: max(14px, env(safe-area-inset-top)); --walk-bottom: max(18px, calc(env(safe-area-inset-bottom) + 10px)); } .walk-map { --walk-map-size: 84; padding: 6px 6px 0; }
+  .walk-card { display: grid; gap: 12px; width: calc(100vw - 2 * var(--walk-side) - 24px); padding: 14px 16px 14px 20px; } .walk-head { max-width: none; } .walk-acts .walk-do { flex: 1; } .walk-card::before { transform: skewX(-5deg); }
+  .walk-hint { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 6px; width: calc(100vw - 2 * var(--walk-side) - 20px); padding: 12px 10px; font-size: 16px; } .walk-hint::before { transform: skewX(-5deg); } .walk-how { flex-direction: column; gap: 7px; text-align: center; text-wrap: balance; } .walk-art svg { width: 32px; height: 32px; } .walk-hud.is-here .walk-hint { display: none; }
+  .walk-sheet { padding: 12px 12px 14px 14px; } .walk-sheet h2 { font-size: 28px; } .walk-both { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
+  .walk-big { order: -1; aspect-ratio: 17 / 20.5; width: 100%; max-height: 50vh; }
+}
+@media (max-height: 520px) {
+  .walk-hud, .arcade-bar { --walk-top: max(12px, env(safe-area-inset-top)); --walk-bottom: max(12px, env(safe-area-inset-bottom)); } .walk-map { --walk-map-size: 66; padding: 5px; } .walk-map-word { display: none; }
+  .walk-card { padding: 8px 16px 8px 18px; } .walk-sign { font-size: 21px; } .walk-line { margin-top: 3px; line-height: 1.25; } .walk-acts button { min-height: 48px; padding: 0 16px; font-size: 19px; } .walk-acts .walk-also { font-size: 15px; }
+  .walk-hint { gap: 16px; padding: 5px 16px; font-size: 15px; } .walk-how { gap: 7px; } .walk-art svg { width: 24px; height: 24px; } .walk-hud.is-here .walk-hint { display: none; }
+  .walk-sheet { padding: 8px 14px 10px; } .walk-sheet header { padding-bottom: 4px; } .walk-sheet h2 { font-size: 22px; } .walk-both { grid-template-columns: minmax(0, 1fr); } .walk-big { display: none; }
+  .walk-names ul { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .walk-hint, .walk-stick.is-on { transition: none; } }
+@media (forced-colors: active) { .walk-card, .walk-acts button, .walk-map, .walk-sheet, .walk-hint { border: 1px solid; } }

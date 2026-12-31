@@ -8,8 +8,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { PLAYS, createPlayGate, requestedPlay, findPlay } from '../../play/20270119/shell.js';
-import { createModels } from '../../play/20270119/models.js';
+import { PLAYS, createPlayGate, requestedPlay, findPlay } from '../../play/20270203/shell.js';
+import { createModels } from '../../play/20270203/models.js';
 import { ROOM_EXHIBITS } from '../../experience-exhibits.js?v=guard-20270120';
 
 const query = new URLSearchParams(location.search), canvas = document.querySelector('#lab-canvas'), list = document.querySelector('#lab-list');

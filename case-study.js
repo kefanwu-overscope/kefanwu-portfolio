@@ -21,7 +21,9 @@
   const escape = (text) => String(text ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
-  const availableKeys = Object.keys(editorials || {}).filter((name) => has(projects, name));
+  // Taken off the site (2026-12-30): their records stay in the data files, but no page, list or next link shows them (the pages' heads send their addresses to the homepage).
+  const GONE = ['formlabs', 'ansysCfd'];
+  const availableKeys = Object.keys(editorials || {}).filter((name) => has(projects, name) && !GONE.includes(name));
 
   // Deferred listeners (the studio bridge, the frame loader) register after
   // this script runs, so announce the rendered page once they all exist.
@@ -59,7 +61,7 @@
     history.replaceState(history.state, '', url);
   }
 
-  if (!has(editorials, key) || !has(projects, key)) {
+  if (!has(editorials, key) || !has(projects, key) || GONE.includes(key)) {
     configureExits(null);
     document.title = 'Choose a case study — Kefan Wu';
     const ordered = [...availableKeys].sort((a, b) => (editorials[a].number || '99').localeCompare(editorials[b].number || '99'));

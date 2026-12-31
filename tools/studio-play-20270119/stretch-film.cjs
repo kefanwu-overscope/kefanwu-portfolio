@@ -51,7 +51,7 @@ const [size, out, stills] = process.argv.slice(2), PHONE = size === 'phone', FFM
 
     // the sound
     const studio = await lab.open('room=0&project=none', { width: 400, height: 300 }), pcm = await studio.evaluate(async ([cues, voices, seconds]) => {
-      const { createAudio } = await import('/play/20270119/audio.js'), { makeSounds } = await import('/play/20270119/stretch-sound.js'), rate = 48000, context = new OfflineAudioContext(2, Math.ceil(seconds * rate), rate), audio = createAudio({ context, on: true }), voice = makeSounds(audio);
+      const { createAudio } = await import('/play/20270203/audio.js'), { makeSounds } = await import('/play/20270203/stretch-sound.js'), rate = 48000, context = new OfflineAudioContext(2, Math.ceil(seconds * rate), rate), audio = createAudio({ context, on: true }), voice = makeSounds(audio);
       for (const [t, word, options] of cues) audio.cue(word, { ...options, delay: t + (options.delay || 0) }); let was = '', last = 0;
       for (const [t, v] of voices) { const id = Object.values(v).map((x) => (+x).toFixed(2)).join(), at = Math.max(1, Math.round(t * rate / 128)); if (id === was || at <= last) continue; was = id; last = at; context.suspend(at * 128 / rate).then(() => { voice.set(v); context.resume(); }).catch(() => {}); }
       const b = await context.startRendering(), l = b.getChannelData(0), r = b.getChannelData(1), both = new Int16Array(2 * l.length); let peak = 0; for (let i = 0; i < l.length; i++) { peak = Math.max(peak, Math.abs(l[i]), Math.abs(r[i])); both[2 * i] = 32767 * Math.max(-1, Math.min(1, l[i])); both[2 * i + 1] = 32767 * Math.max(-1, Math.min(1, r[i])); }

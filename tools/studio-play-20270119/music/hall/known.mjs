@@ -2,7 +2,7 @@
 // by the steps between its tones, whatever the key, and by the lengths of the tones, whatever the speed. (What it cannot say is written in ../../hall-music.md.)
 //   node known.mjs [more score files ...]
 import path from 'node:path'; import fs from 'node:fs'; import { fileURLToPath, pathToFileURL } from 'node:url';
-import { read as readScore } from '../score.mjs'; import { read } from './read.mjs'; import { SONGS, song } from '../../../../play/20270119/solo-songs.js';
+import { read as readScore } from '../score.mjs'; import { read } from './read.mjs'; import { SONGS, song } from '../../../../play/20270203/solo-songs.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), top = (n) => (Array.isArray(n.midi) ? Math.max(...n.midi) : n.midi), lines = (name, piece) => piece.parts.filter((p) => p.notes.length > 5).map((p) => ({ name: `${name} ${p.name}`, notes: p.notes.map((n) => ({ beat: n.beat, midi: top(n) })) }));
 const others = []; for (const f of [...fs.readdirSync(path.join(HERE, '../scores')).map((f) => path.join(HERE, '../scores', f)), ...process.argv.slice(2)]) { const s = (await import(pathToFileURL(path.resolve(f)))).default; try { others.push(...lines(s.name, readScore(s))); } catch (e) { console.log('not read:', f, String(e).slice(0, 120)); } }
 for (const s of SONGS) others.push({ name: s.name, notes: song(s.key).solo?.notes?.map((n) => ({ beat: n.beat, midi: n.midi })) || song(s.key).notes.map((n) => ({ beat: n.beat, midi: n.midi })) });

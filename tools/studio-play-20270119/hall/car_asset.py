@@ -2,7 +2,7 @@
 The race games' own car (assets/play/20270119/race/car-near.17998ab3f8dc4186.glb.gz, one half, middle, wheel and spokes) put together as race-car-real.js does it, at rest, in true metres:
 ex_car without a driver (it stands on FULL THROTTLE), ex_cardriver with one (for the pictures on the screens), ex_carfar the light level without a driver. Forward is +Y, left is -X."""
 import bpy, sys, os, re, json, gzip, struct, numpy as np
-src, out = sys.argv[sys.argv.index('--') + 1:][:2]; js = open(os.path.join(src, 'play/20270119/race-car-real.js'), encoding='utf8').read(); bpy.ops.wm.read_factory_settings(use_empty=True)
+src, out = sys.argv[sys.argv.index('--') + 1:][:2]; js = open(os.path.join(src, 'play/20270203/race-car-real.js'), encoding='utf8').read(); bpy.ops.wm.read_factory_settings(use_empty=True)
 env = dict(BLUE=[.008, .080, .345], CARBON=[.026, .027, .029], BLACK=[.0105, .0105, .0115], WHITE=[.60, .61, .62], RED=[.40, .012, .014], ALLOY=[.50, .505, .51]); body = re.search(r'const STUFF = \[(.*?)\n\]\.map', js, re.S).group(1)
 STUFF = [(m[0], env.get(m[1]) or json.loads(re.sub(r'(?<![\d.])\.', '0.', m[1])), [float(q) for q in m[2].split(',')[:3]]) for m in re.findall(r"\['(\w+)', (\[[^\]]*\]|[A-Z]+), ([^\]]*)\]", body)]; print(len(STUFF), 'materials')
 WHEEL = dict(front=(.635, .23, .77), rear=(.625, .23, -.77)); PEOPLE = {'helmet', 'visor', 'suit', 'suit2', 'suit3', 'glove', 'glovepalm', 'hans', 'neck', 'headtrim', 'belt', 'buckle'}

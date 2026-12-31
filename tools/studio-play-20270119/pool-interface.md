@@ -1,6 +1,6 @@
 # POOL SNIPER: its own interface (version B)
 
-`play/20270119/pool-hud.js` and `pool-hud.css` draw everything that stands over the table: start, attract, play, pause, result, loading, failed; on a computer (`desk`), a phone upright (`tall`) and a phone on its side (`wide`). They are a **skin** of the frame: `names.js` names the file (`pool: { ..., skin: 'pool-hud.js' }`), `hud.js` calls `createSkin()`, `frame.js` tells it the state. No other game loads them. The game itself is `play/20270119/pool.js` (there is no `pool-play.js`; the plan used that name).
+`play/20270203/pool-hud.js` and `pool-hud.css` draw everything that stands over the table: start, attract, play, pause, result, loading, failed; on a computer (`desk`), a phone upright (`tall`) and a phone on its side (`wide`). They are a **skin** of the frame: `names.js` names the file (`pool: { ..., skin: 'pool-hud.js' }`), `hud.js` calls `createSkin()`, `frame.js` tells it the state. No other game loads them. The game itself is `play/20270203/pool.js` (there is no `pool-play.js`; the plan used that name).
 
 **Done** on branch `play-pool`, all ten steps (29 December): the game plays with it, the old deck's controls are gone, the browser test and the film's player use the new places. What changed on the way stands under each part.
 

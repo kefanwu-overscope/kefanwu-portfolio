@@ -1,9 +1,9 @@
 // The brake play's road: what is drawn, what stands beside it and what the rules call the road are one and the same.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as B from '../../play/20270119/brake-core.js';
-import { CAR_SIZE, CONE_FOOT, CONE_OUT, HALF, KERB, RUNOFF, line, roomBeside } from '../../play/20270119/brake-course.js';
-import { LARGER, ROAD, placeOn, roadAt } from '../../play/20270119/race-course.js';
+import * as B from '../../play/20270203/brake-core.js';
+import { CAR_SIZE, CONE_FOOT, CONE_OUT, HALF, KERB, RUNOFF, line, roomBeside } from '../../play/20270203/brake-course.js';
+import { LARGER, ROAD, placeOn, roadAt } from '../../play/20270203/race-course.js';
 
 const road = line(), field = B.field(), turned = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const around = (s) => { const L = B.road().length; return ((s % L) + L) % L; };
@@ -46,12 +46,12 @@ test('before every bend that needs the pedal: three, two, one stripes, then the 
 });
 test('nothing that stands there is in the way of a car on the road: no board or chevron within reach of its wheels', () => { for (const b of [...field.boards, ...field.chevrons]) { const at = placeOn(b.x, -b.z, around(b.s)); assert.ok(Math.abs(at.across) > HALF + CAR_SIZE.half * 0.5, `${b.s} ${at.across}`); } });
 test('what is heard: tarmac on a clean lap, the kerb under the outer wheels, grass or gravel beside it; the drive\'s highest note belongs to the end of the dial', async () => {
-  const { TOP, ground } = await import('../../play/20270119/brake-sound.js'); assert.ok(Math.abs(B.dial(TOP) - B.DIAL_MOST) < 1e-9); assert.ok(TOP >= B.TOP, 'the car never drives past it');
+  const { TOP, ground } = await import('../../play/20270203/brake-sound.js'); assert.ok(Math.abs(B.dial(TOP) - B.DIAL_MOST) < 1e-9); assert.ok(TOP >= B.TOP, 'the car never drives past it');
   const bot = B.bot(1), s = B.create({ seed: 2 }); let loose = 0, kerbs = 0; while (!s.done && s.tick < 20000) { B.step(s, bot(s)); const { kerb, surface } = ground(field, s.s, s.across); loose = Math.max(loose, surface.grass, surface.gravel); if (kerb > 0) kerbs++; } assert.equal(s.ended, 'finished'); assert.equal(loose, 0);
   const one = field.kerbs[3], at = (one.from + one.to) / 2, on = ground(field, at, one.side * (HALF + 0.1)); assert.ok(on.kerb === 1 && on.surface.grass === 0, JSON.stringify(on)); assert.equal(ground(field, at, one.side * (HALF + 5)).kerb, 0);
   const bed = field.gravel[0], out = ground(field, (bed.from + bed.to) / 2, bed.side * (bed.inner + 1)); assert.ok(out.surface.gravel === 1 && out.surface.grass === 0); assert.ok(ground(field, 150, HALF + 4).surface.grass === 1 || ground(field, 150, -HALF - 4).surface.grass === 1);
 });
 test('the car is electric: no word of an engine, of gears or of its revolutions in this play', async () => {
-  const { readFileSync, readdirSync } = await import('node:fs'), here = new URL('../../play/20270119/', import.meta.url), files = readdirSync(here).filter((f) => /^(brake|race-(core|course|camera|world|rush|ground|scenery))/.test(f) && f.endsWith('.js')).map((f) => new URL(f, here)); files.push(...['brakeSim', 'race', 'race-rush'].map((f) => new URL(`../studio-play-20270119/${f}.md`, import.meta.url)));
+  const { readFileSync, readdirSync } = await import('node:fs'), here = new URL('../../play/20270203/', import.meta.url), files = readdirSync(here).filter((f) => /^(brake|race-(core|course|camera|world|rush|ground|scenery))/.test(f) && f.endsWith('.js')).map((f) => new URL(f, here)); files.push(...['brakeSim', 'race', 'race-rush'].map((f) => new URL(`../studio-play-20270119/${f}.md`, import.meta.url)));
   assert.ok(files.length > 12); for (const f of files) { const found = /\b(engines?|gears?|gearbox|revs|rpm|exhaust|upshift|downshift)\b/i.exec(readFileSync(f, 'utf8')); assert.equal(found?.[0], undefined, `${f.pathname.split('/').at(-1)}: ${found?.[0]}`); }
 });

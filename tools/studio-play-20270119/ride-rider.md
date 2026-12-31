@@ -1,6 +1,6 @@
 # KEEP YOUR COOL: the rider and the motorbike
 
-`play/20270119/ride-rider.js` shows the rider who wears the jacket with the cooling backpack, on a motorbike without a brand.
+`play/20270203/ride-rider.js` shows the rider who wears the jacket with the cooling backpack, on a motorbike without a brand.
 Metres, y up, forward is +z, left is +x (as in the race pair). The origin lies on the road under the middle between the axles, on the
 line the tyres stand on, so a lean turns about that line.
 
@@ -95,7 +95,7 @@ In `tools/studio-play-20270119/ride/`, with Blender 4.5.9 (`B="blender -b --fact
     python picture.py <work> folds.webp
     $B pack.py -- near middle far parked  the four files (about 2 minutes each)
 
-`sizes.py`: every measure of rider and bike. `play/20270119/ride-stuff.js`: colours and finishes; `pack.py` reads the same table.
+`sizes.py`: every measure of rider and bike. `play/20270203/ride-stuff.js`: colours and finishes; `pack.py` reads the same table.
 
 ## Looking at it
 

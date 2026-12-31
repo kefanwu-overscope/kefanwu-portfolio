@@ -2,19 +2,19 @@
 // snooker-bench.html?view=wide|launcher|table|between|…&balls=start|play|few&small=1&low=1&launcher=0&live=1
 // Without live=1 it stands still and waits for window.__bench.shot({ view, t, balls, … }).
 import * as THREE from 'three';
-import * as shape from '../../play/20270119/snooker-table-data.js';
-import { makeSnookerTable } from '../../play/20270119/snooker-table.js';
-import { makeSnookerBalls } from '../../play/20270119/snooker-balls.js';
-import { makeSnookerArena, VIEWS } from '../../play/20270119/snooker-arena.js';
-import { makeView, pose, stand } from '../../play/20270119/pool-view.js';
+import * as shape from '../../play/20270203/snooker-table-data.js';
+import { makeSnookerTable } from '../../play/20270203/snooker-table.js';
+import { makeSnookerBalls } from '../../play/20270203/snooker-balls.js';
+import { makeSnookerArena, VIEWS } from '../../play/20270203/snooker-arena.js';
+import { makeView, pose, stand } from '../../play/20270203/pool-view.js';
 
 const Q = new URLSearchParams(location.search), canvas = document.getElementById('stage'), say = document.getElementById('say'), low = Q.get('low') === '1', small = Q.has('small') ? Q.get('small') === '1' : Math.min(innerWidth, innerHeight) < 600, RAD = Math.PI / 180;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true }); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; // (as play/20270119/frame.js)
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true }); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; // (as play/20270203/frame.js)
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.04, 60), things = [], own = (o) => { things.push(o); return o; }, view = makeView({ camera }), took = {}; let clock = performance.now(); const tick = (name) => { const t = performance.now(); took[name] = Math.round(t - clock); clock = t; };
 const table = makeSnookerTable({ scene, renderer, own, shape, lowTier: low, small }); tick('table');
 const arena = await makeSnookerArena({ scene, renderer, camera, own, shape, table, lowTier: low, small }); tick('arena');
 const balls = makeSnookerBalls({ scene, own, uniforms: table.uniforms, shape, theatre: arena.picture, small }); tick('balls');
-let launcher = null; if (Q.get('launcher') !== '0') { const [{ createModels }, { makeLauncher }] = await Promise.all([import('../../play/20270119/models.js'), import('../../play/20270119/pool-launcher.js')]); launcher = await makeLauncher({ ctx: { models: createModels({ signal: new AbortController().signal, own }), lowTier: low }, scene, own }); tick('launcher'); }
+let launcher = null; if (Q.get('launcher') !== '0') { const [{ createModels }, { makeLauncher }] = await Promise.all([import('../../play/20270203/models.js'), import('../../play/20270203/pool-launcher.js')]); launcher = await makeLauncher({ ctx: { models: createModels({ signal: new AbortController().signal, own }), lowTier: low }, scene, own }); tick('launcher'); }
 
 /* ---------- how the balls lie ---------- */
 const R = shape.BALL.radius, S = shape.SPOTS, LAYS = {

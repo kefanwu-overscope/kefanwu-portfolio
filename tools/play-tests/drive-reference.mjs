@@ -1,4 +1,4 @@
-// FULL THROTTLE's car a second time, from the textbook and by another way of counting, so that the first one can be checked. It shares the figures (CAR, TYRE) with play/20270119/drive-car.js and nothing else.
+// FULL THROTTLE's car a second time, from the textbook and by another way of counting, so that the first one can be checked. It shares the figures (CAR, TYRE) with play/20270203/drive-car.js and nothing else.
 //   node tools/play-tests/drive-reference.mjs        both cars side by side: bends, brakes, spins, slopes, crests, kerbs, a lap in windows of a second, knocks against sums on paper
 // A game: no figure in here is a measurement or a result of the project.
 //   Where: ON THE ROAD'S SURFACE, in three dimensions: a unit vector that points where the car points and lies in the surface, the surface's own normal, velocity as an arrow in the surface. Weight falls into its parts by itself,
@@ -6,14 +6,15 @@
 //   What: Newton and Euler for a body on four springs (heave, pitch, roll against the road), four hubs, four spinning wheels, first-order lag of the slips, one lagged motor torque: 37 numbers.
 //   How: classical Runge-Kutta of fourth order, 1/6000 s, dry friction (brakes, differential) as a steep smooth curve. The game: semi-implicit, 1/480 s, dry friction by impulses.
 import { pathToFileURL } from 'node:url';
-import { CAR as C, WAKE, moveCar, newCar } from '../../play/20270119/drive-car.js';
-import { GROUND, TYRE as Y } from '../../play/20270119/drive-tyre.js';
-import { TOUCH, fence, touch } from '../../play/20270119/drive-touch.js';
-import { groundOf, read, road } from '../../play/20270119/drive-track.js';
-import { newMind, pilot } from '../../play/20270119/drive-rivals.js';
+import { CAR as C, WAKE, moveCar, newCar } from '../../play/20270203/drive-car.js';
+import { GROUND, TYRE as Y } from '../../play/20270203/drive-tyre.js';
+import { TOUCH, fence, touch } from '../../play/20270203/drive-touch.js';
+import { groundOf, read, road } from '../../play/20270203/drive-track.js';
+import { newMind, pilot } from '../../play/20270203/drive-rivals.js';
 import { flat } from './drive-search.mjs';
 const g = 9.81, lf = C.front, lr = C.wheelbase - C.front, half = C.track / 2, ms = C.mass - 4 * C.hub, px = [lf, lf, -lr, -lr], py = [half, -half, half, -half];
 const lim = (v, a, b) => Math.min(b, Math.max(a, v)), Bs = Math.tan(Math.PI / (2 * Y.shape));
+const wide = [C.tyreFront, C.tyreFront, C.tyreRear, C.tyreRear];
 // Magic Formula written with its usual names: D peak, C shape, B so that the peak lies at normalised slip 1.
 export const peak = (Fz, grip = 1) => grip * Y.grip * Fz * (1 + Y.fade) / (1 + Y.fade * Fz / Y.load);
 const mf = (rho) => Math.sin(Y.shape * Math.atan(Bs * rho));
@@ -40,7 +41,7 @@ export function rate(y, d, inp, way, out) {
   for (let i = 0; i < 4; i++) {
     const x = px[i], yy = py[i], patch = way.wheel(s + x * cc - yy * sc, n + x * sc + yy * cc, i), zg = patch.z + hollow * x * x / 2, Fz = Math.max(0, Y.upright * (zg - y[12 + i])), wx = u - r * yy + C.high * thA, wy = v + r * x - C.high * phA, front = i < 2, vl = front ? wx * cd + wy * sd : wx, vt = front ? wy * cd - wx * sd : wy, roll = y[20 + i] * Y.radius, ref = Math.max(Math.hypot(vl, vt), Math.abs(roll), 0.5);
     const kap = (roll - vl) / ref, alp = -vt / ref, broad = 1 + Y.grows * (Fz / Y.load - 1); d[24 + i] = Fz > 0 ? ref * (kap - y[24 + i]) / Y.stretchAlong : -y[24 + i] / 0.001; d[28 + i] = Fz > 0 ? ref * (alp - y[28 + i]) / Y.stretchAcross : -y[28 + i] / 0.001;
-    const a = y[24 + i] / Y.along / broad, b = y[28 + i] / Y.across / broad, rho = Math.hypot(a, b) + 1e-12, F = peak(Fz, patch.grip) * mf(rho);
+    const a = y[24 + i] / Y.along / broad, b = y[28 + i] / Y.across / broad, rho = Math.hypot(a, b) + 1e-12, F = peak(Fz, patch.grip * wide[i]) * mf(rho);
     const fl = F * a / rho, ft = F * b / rho, Fxb = front ? fl * cd - ft * sd : fl, Fyb = front ? fl * sd + ft * cd : ft; tyreX += Fxb; tyreY += Fyb; MZ += x * Fyb - yy * Fxb; if (patch.plough) { const p = Math.hypot(wx, wy), q = patch.plough * Fz / (p + 0.4); softX -= q * wx; softY -= q * wy; MZ += -x * q * wy + yy * q * wx; } fxw[i] = fl; drags[i] = Y.rolling * Fz * Y.radius * Math.tanh(y[20 + i] / 0.5);
     FS += Fs[i]; MP += Fs[i] * x; MR -= Fs[i] * yy; d[12 + i] = y[16 + i]; d[16 + i] = (Fz - Fs[i]) / C.hub - w; if (out) { out.Fz[i] = Fz; out.F[i] = Math.hypot(fl, ft); out.alp[i] = Math.asin(lim(alp, -1, 1)); out.kap[i] = kap; }
   }
@@ -81,13 +82,13 @@ export const TASKS = {
   'braking in a corner': [(t, c) => (t < 1.5 ? { wheels: 0.06, throttle: hold(22)(c) } : { wheels: 0.06, brake: 0.35 }), 2.6, { speed: 22 }, [0.15, 0.15, 0.05, 1]],
   'foot off in a corner': [(t, c) => (t < 1.5 ? { wheels: 0.075, throttle: hold(20)(c) } : { wheels: 0.075 }), 3, { speed: 20 }, [0.15, 0.15, 0.05, 0.5]],
   'half throttle in a corner': [(t, c) => (t < 1.5 ? { wheels: 0.09, throttle: hold(16)(c) } : { wheels: 0.09, throttle: 0.5 }), 2.8, { speed: 16 }, [0.15, 0.15, 0.05, 0.5]],
-  'full throttle in a corner: it spins round': [(t, c) => (t < 1.5 ? { wheels: 0.09, throttle: hold(14)(c) } : { wheels: 0.09, throttle: 1 }), 3.2, { speed: 14 }, [0.2, 0.2, 0.1, 2]],
+  'full throttle in a corner: it runs wide': [(t, c) => (t < 1.5 ? { wheels: 0.09, throttle: hold(14)(c) } : { wheels: 0.09, throttle: 1 }), 3.2, { speed: 14 }, [0.2, 0.2, 0.1, 2]],
   'four seconds of full throttle': [() => ({ throttle: 1 }), 4, { speed: 1 }, [0.2, 0.01, 0.05, 0.1]],
   'braking hard': [(t) => (t < 0.2 ? {} : { brake: 0.75 }), 1.5, { speed: 27.8 }, [0.1, 0.01, 0.05, 0.1]],
   'braking with standing wheels': [(t) => (t < 0.2 ? {} : { brake: 1 }), 1.5, { speed: 27.8 }, [0.1, 0.01, 0.05, 0.1]],
   'braking down a slope of 10 %': [(t) => (t < 1 ? { throttle: 0.2 } : { brake: 0.6 }), 2.2, { speed: 24, way: hill(-0.1), surface: plane(-0.1) }, [0.15, 0.01, 0.1, 0.1]],
   'braking up a slope of 10 %': [(t) => (t < 1 ? { throttle: 0.6 } : { brake: 0.6 }), 2.2, { speed: 24, way: hill(0.1), surface: plane(0.1) }, [0.15, 0.01, 0.1, 0.1]],
-  'two seconds across a lean of 14 degrees': [(t, c) => ({ wheels: -0.01, throttle: hold(18)(c) }), 2, { speed: 18, across: 1.5, way: tilt(14 / D), keep: false, surface: plane(0, 14 / D) }, [0.1, 0.35, 0.1, 1]],
+  'two seconds across a lean of 14 degrees': [(t, c) => ({ wheels: -0.01, throttle: hold(18)(c) }), 2, { speed: 18, across: 1.5, way: tilt(14 / D), keep: false, surface: plane(0, 14 / D) }, [0.1, 0.45, 0.1, 1]], // (the game takes a lean as a small angle, and stands 2.4 % too lightly on this one: a part in twelve of the 4.8 m its weight alone would carry it down)
 };
 
 // ---- roads made for one purpose, and the circuit, as a surface for the second car ----

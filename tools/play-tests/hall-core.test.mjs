@@ -4,7 +4,7 @@ import '../studio-play-20270119/three-in-node.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-const HALL = '../../play/20270119/hall/', HERE = new URL('./', import.meta.url), json = (path) => JSON.parse(readFileSync(new URL(path, HERE), 'utf8'));
+const HALL = '../../play/20270203/hall/', HERE = new URL('./', import.meta.url), json = (path) => JSON.parse(readFileSync(new URL(path, HERE), 'utf8'));
 const { readManifest, standInManifest, zoneOrder, zonesInFull, piecesFor, lampsFor, tooHeavy, toThree } = await import(`${HALL}hall-manifest.js`), { LEVELS, createWatch, firstLevel, limitsOf, pixelRatio } = await import(`${HALL}hall-quality.js`);
 const { TONE, TONE_GLSL, installTone, tone } = await import(`${HALL}hall-tone.js`), THREE = await import('three'), { mirrorCamera } = await import(`${HALL}hall-mirror.js`), { tubesOf, paletteTexture } = await import(`${HALL}hall-materials.js`), { createQueue, unpack } = await import(`${HALL}hall-files.js`);
 const layout = json('../studio-play-20270119/hall/layout.json'), standIn = readManifest(standInManifest(layout)), at = (x, y) => toThree([x, y, 1.65]);
@@ -117,7 +117,7 @@ test('the queue takes the nearest first and lets go when the hall is left', asyn
   const slow = queue.add(() => 0, () => new Promise((yes) => setTimeout(yes, 20))), left = queue.add(() => 1, async () => {}); await Promise.resolve(); await Promise.resolve(); ended.abort(); await assert.rejects(left, { name: 'AbortError' }); await slow;
 });
 
-const folder = new URL('../../assets/play/20270122/hall/', import.meta.url);
+const folder = new URL('../../assets/play/20270203/hall/', import.meta.url);
 test('the export: every file the manifest names is there, every paint and picture it uses is listed', { skip: !existsSync(new URL('manifest.json', folder)) }, async () => {
   const { gunzipSync } = await import('node:zlib'), source = JSON.parse(readFileSync(new URL('manifest.json', folder), 'utf8')), data = readManifest(source, ''), names = new Set();
   for (const zone of data.zones) for (const entry of [zone.near, zone.far]) {

@@ -1,7 +1,7 @@
 # STRETCH GOAL: pull it, bank it before it snaps (rules)
 
-Key `materialTest`. `play/20270119/stretch-core.js`, tests `tools/play-tests/stretch-core.test.mjs`, the simulated players and the search by brute force
-`tools/play-tests/stretch-people.mjs` (`table`, `habits`, `signs`, `duel`, `single`). The scene is `play/20270119/materialTest.js` with `stretch-machine`, `-focus`, `-samples`, `-screen`, `-crank` and `-sound.js`; tests `tools/play-tests/stretch-core.test.mjs` and `stretch-browser.cjs`.
+Key `materialTest`. `play/20270203/stretch-core.js`, tests `tools/play-tests/stretch-core.test.mjs`, the simulated players and the search by brute force
+`tools/play-tests/stretch-people.mjs` (`table`, `habits`, `signs`, `duel`, `single`). The scene is `play/20270203/materialTest.js` with `stretch-machine`, `-focus`, `-samples`, `-screen`, `-crank` and `-sound.js`; tests `tools/play-tests/stretch-core.test.mjs` and `stretch-browser.cjs`.
 
 A game. No number in it is a measurement, a result or a limit of the project's materials, and none may be shown with a unit.
 

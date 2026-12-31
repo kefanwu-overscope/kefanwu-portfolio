@@ -2,10 +2,10 @@
 // brought into the picture and is hit there, four pixels off as well, and that the band of a swinging string has the string's shape.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as M from '../../play/20270119/guitar-map.js';
-import { ROW } from '../../play/20270119/guitar-core.js';
-import { band } from '../../play/20270119/guitar-strings.js';
-import * as V from '../../play/20270119/guitar-view.js';
+import * as M from '../../play/20270203/guitar-map.js';
+import { ROW } from '../../play/20270203/guitar-core.js';
+import { band } from '../../play/20270203/guitar-strings.js';
+import * as V from '../../play/20270203/guitar-view.js';
 
 // The free part of the picture as the frame leaves it (measured in the browser with the play open).
 const SCREENS = {

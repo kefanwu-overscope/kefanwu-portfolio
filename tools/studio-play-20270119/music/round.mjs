@@ -1,9 +1,9 @@
 // A file to listen to: one whole round of a piece as a game would play it, then both endings. The sound comes out of the MP3 files the game loads, the layers come and go by the rules of the player (music.js: wanted(), its time
 // constants, a change of mood on a beat and the old one 0.3 s later), and heat and mood are what the game's own rules told while its own simulated visitor played (without a picture, sixty times a second).
-//   node round.mjs <key> --cores=<folder play/20270119 of the branch that has the game> [--seed=3] [--skill=0.7] [--to=<file.m4a>] [--set=<folder of the set>] [--tell]
+//   node round.mjs <key> --cores=<folder play/20270203 of the branch that has the game> [--seed=3] [--skill=0.7] [--to=<file.m4a>] [--set=<folder of the set>] [--tell]
 // Not in it: the game's own sounds, and the music's step back at the machine's words (there are none to hear here). It is brought to -16 LUFS; in the game it plays at LEVEL 0.36 times the level in names.js.
 import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
-import { RATE, amp, stereo, add, wav, limit } from './dsp.mjs'; import { open, loudness, truePeak, FFMPEG } from './measure.mjs'; import { wanted } from '../../../play/20270119/music.js';
+import { RATE, amp, stereo, add, wav, limit } from './dsp.mjs'; import { open, loudness, truePeak, FFMPEG } from './measure.mjs'; import { wanted } from '../../../play/20270203/music.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), say = (name, other) => process.argv.find((w) => w.startsWith(`--${name}=`))?.slice(name.length + 3) ?? other, clamp = (x) => Math.min(1, Math.max(0, x));
 // what each game tells the music: the same lines as in README.md, "Lines ready for the games"
 export const LINES = {

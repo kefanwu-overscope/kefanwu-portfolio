@@ -1,8 +1,8 @@
 // How the walking feels, in numbers: node tools/studio-play-20270119/walk-measure.mjs [layout.json]
 // The visitors walk by hand through the hall with a pair of human flaws each: they see everything late and aim badly. Nothing here is measured on people.
 import { readFileSync } from 'node:fs';
-import * as W from '../../play/20270119/walk/walk-core.js';
-import { readHall } from '../../play/20270119/walk/walk-hall.js';
+import * as W from '../../play/20270203/walk/walk-core.js';
+import { readHall } from '../../play/20270203/walk/walk-hall.js';
 const hall = readHall(JSON.parse(readFileSync(process.argv[2] || new URL('./hall/layout.json', import.meta.url), 'utf8'))), { STEP } = W;
 let seed = 1; const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647, at = (list, p) => [...list].sort((a, b) => a - b)[Math.floor(p * (list.length - 1))], row = (name, list, unit = '') => console.log(`  ${name.padEnd(34)} least ${at(list, 0).toFixed(2)}  middle ${at(list, 0.5).toFixed(2)}  nine of ten under ${at(list, 0.9).toFixed(2)}  most ${at(list, 1).toFixed(2)} ${unit}`);
 

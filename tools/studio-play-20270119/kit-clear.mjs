@@ -3,7 +3,7 @@
 // Two parts that already touch in the published, finished model (a screw in its thread, a plug in its socket) are named, not counted: that contact is the model's.
 import { pathToFileURL } from 'node:url';
 import { readKit } from './kit-pack.mjs';
-import { BENCH, FIXED, LEADS, PACKETS, PIECES, PUSH, restLift, nodeOf } from '../../play/20270119/kit-parts.js';
+import { BENCH, FIXED, LEADS, PACKETS, PIECES, PUSH, restLift, nodeOf } from '../../play/20270203/kit-parts.js';
 
 // ---- a tree of boxes over the triangles of a part ----
 export function tree(part) {

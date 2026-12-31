@@ -1,4 +1,4 @@
-"""Prints the table ROWS of play/20270119/carbon-core.js: which 12 mm cells of the flat cloth lie on the seat.
+"""Prints the table ROWS of play/20270203/carbon-core.js: which 12 mm cells of the flat cloth lie on the seat.
 
 Source: tools/carbon-seat-20261223/source/seat-surface.npz, the published shell's trimmed outline in the cloth's own flat coordinates
 (u across from the centre line, v along the spine from the front edge, millimetres; see surface.py there). The two window openings are

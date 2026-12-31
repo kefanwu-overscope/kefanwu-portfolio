@@ -1,7 +1,7 @@
-// POOL SNIPER's hits (play/20270119/pool-sound.js) without a browser: the file and its list, the choice of the takes, what a rattle keeps, the hits that are worked out. How they sound in Chrome: pool-browser.cjs, group `sound`.
+// POOL SNIPER's hits (play/20270203/pool-sound.js) without a browser: the file and its list, the choice of the takes, what a rattle keeps, the hits that are worked out. How they sound in Chrome: pool-browser.cjs, group `sound`.
 //   node --test tools/play-tests/pool-sound.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, statSync } from 'node:fs';
-import { cutHits, KINDS, made, makeSounds, ROOMS, walls } from '../../play/20270119/pool-sound.js';
+import { cutHits, KINDS, made, makeSounds, ROOMS, walls } from '../../play/20270203/pool-sound.js';
 const at = (path) => new URL(`../../${path}`, import.meta.url), FOLDER = 'assets/play/20270202/pool-sound/', list = JSON.parse(readFileSync(at(`${FOLDER}pool-hits.json`), 'utf8')), RATE = 48000, energy = (d, a = 0, b = d.length) => { let e = 0; for (let i = Math.max(0, a); i < Math.min(b, d.length); i++) e += d[i] * d[i]; return e; };
 
 // what the file is after decoding, as far as the code looks at it: a hit at each place of the list, all of it later or earlier by so many ms (decoders differ)
@@ -56,5 +56,5 @@ function loudOver(data, edge) { let d = Float64Array.from(data); const keep = 1 
 // how much of the whole lies in its strongest 300 Hz
 function narrow(data, wide = 300) { const step = 25, power = []; for (let f = 300; f < 12000; f += step) { let a = 0, b = 0; for (let i = 0; i < data.length; i++) { a += data[i] * Math.cos(2 * Math.PI * f * i / RATE); b += data[i] * Math.sin(2 * Math.PI * f * i / RATE); } power.push(a * a + b * b); } const all = power.reduce((x, y) => x + y, 0), k = wide / step; let most = 0; for (let i = 0; i + k <= power.length; i++) most = Math.max(most, power.slice(i, i + k).reduce((x, y) => x + y, 0)); return most / all; }
 test('the games: every hit goes through the one way, and snooker neither stops the band nor keeps the hall for itself', () => {
-  for (const file of ['pool.js', 'snooker-game.js']) { const text = readFileSync(at(`play/20270119/${file}`), 'utf8'); for (const word of ["hit('ball'", "hit('cushion'", "hit('tip'", 'inPocket(', 'sounds.tick()']) assert.ok(text.includes(word), `${file}: ${word}`); assert.ok(!/music\??\.stop/.test(text), `${file} stops the band`); } const text = readFileSync(at('play/20270119/snooker-game.js'), 'utf8'); assert.ok(text.includes("sounds.room('theatre')") && text.includes("sounds.room('hall')"));
+  for (const file of ['pool.js', 'snooker-game.js']) { const text = readFileSync(at(`play/20270203/${file}`), 'utf8'); for (const word of ["hit('ball'", "hit('cushion'", "hit('tip'", 'inPocket(', 'sounds.tick()']) assert.ok(text.includes(word), `${file}: ${word}`); assert.ok(!/music\??\.stop/.test(text), `${file} stops the band`); } const text = readFileSync(at('play/20270203/snooker-game.js'), 'utf8'); assert.ok(text.includes("sounds.room('theatre')") && text.includes("sounds.room('hall')"));
 });

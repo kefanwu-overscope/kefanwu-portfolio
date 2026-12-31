@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readKit, apart } from '../studio-play-20270119/kit-pack.mjs';
 import { carry } from '../studio-play-20270119/kit-clear.mjs';
-import * as P from '../../play/20270119/kit-parts.js';
+import * as P from '../../play/20270203/kit-parts.js';
 const { parts } = readKit(), near = (a, b, by, what) => assert.ok(Math.abs(a - b) <= by, `${what}: ${a} for ${b}`);
 const reach = (names) => { const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity]; for (const name of names) for (let k = 0; k < 3; k++) { low[k] = Math.min(low[k], parts.get(name).low[k]); high[k] = Math.max(high[k], parts.get(name).high[k]); } return { low, high }; };
 

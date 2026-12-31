@@ -3,17 +3,18 @@
 Eleven machines to play with in the studio run in one frame. This page is its whole interface. A play uses only what is
 written here; if something is missing, it is added here for everyone, not worked around in one play.
 
-    play/20270119/shell.js     the list of plays and the door to them (loads with the room, imports nothing)
-    play/20270119/frame.js     fetches a play, walks the camera, leads it from start to result, takes it away again
+    play/20270203/shell.js     the list of plays and the door to them (loads with the room, imports nothing)
+    play/20270203/frame.js     fetches a play, walks the camera, leads it from start to result, takes it away again
                   runner.js    fixed-step rules, interpolated drawing, events     input.js    fingers, mouse, wheel, keys
                   hud.js .css  one call for each state, the words spoken, what is out of reach     audio.js   sound made on the spot, the sound words
                   music.js     the music under a game: loops in layers on the audio clock (files: music-files.md)
                   names.js     how each game's name is set, its one colour, what its interface loads (name and sentence: shell.js)
                   look-a.js .css  hud-controls.js  look-a-play.js .css  look-a-map.js  race-hud.js .css    the interface, version A: interface.md
+                  race-hand.js  the hand on the wheel of CONE RUSH and FULL THROTTLE: race-hand.md
                   pool-hud.js .css  POOL SNIPER's own, version B: pool-interface.md               signs.js   the letters of the cabinets
                   models.js    the site's published models in their finishes      stage.js    light, framing, looking round
-    play/20270119/<key>.js     one play: export async function create(ctx)
-    play/20270119/<key>-core.js  its rules: no THREE, DOM, clock or Math.random
+    play/20270203/<key>.js     one play: export async function create(ctx)
+    play/20270203/<key>-core.js  its rules: no THREE, DOM, clock or Math.random
     assets/play/20270119/<key>/  its own files, if any
     tools/play-tests/          node tests; browser.cjs is the shared headless bench; labels.mjs keeps the ?v labels
     tools/studio-play-20270119/  this page, lab.html (the bench), example/ (not shipped), look/ (the look and its mock-up), <key>.md
@@ -35,7 +36,7 @@ and what a screen reader hears. Do not build any of that yourself, and do not as
 
 ## The smallest complete play
 
-`play/20270119/tap-core.js`
+`play/20270203/tap-core.js`
 
     export const STEP = 1 / 120; //                      seconds
     export const create = ({ seed = 1, options = {} } = {}) => ({ x: 0, speed: 0, time: 0, score: 0, events: [] });
@@ -47,7 +48,7 @@ and what a screen reader hears. Do not build any of that yourself, and do not as
     export const result = (state) => (state.x >= 2 ? { ok: true, seconds: state.time, score: Math.round(100 + 10 * (20 - state.time)) } : state.time > 20 ? { ok: false, score: state.score } : null);
     export const bot = (skill = 1) => (state) => ({ push: state.time % 1 < 0.2 + 0.8 * skill });
 
-`play/20270119/tap.js`
+`play/20270203/tap.js`
 
     import * as core from './tap-core.js';
     export async function create(ctx) {
@@ -72,6 +73,13 @@ and what a screen reader hears. Do not build any of that yourself, and do not as
 
 Its line in `PLAYS` (shell.js): `{ key: 'tap', exhibit: 'pool', project: 'pool', kind: 'stage', title: 'Push it', sign: 'PUSH', line: 'Hold Push until the box is there.' }`.
 The eleven lines are there already; a play may improve its own title, sign and line (at most 14 words) and set `approach`.
+
+## Loading
+
+What a game fetches before its first picture stands in a made list, and is asked for at once and before the press: [load.md](load.md). **After any change to a game's imports or files run
+`node tools/studio-play-20270119/load-lists.mjs <key>`**; `load.test.mjs` fails until then. A game with long work before its first picture (a landscape, a shader the driver needs two seconds for)
+may export `early({ renderer, lowTier, width, height, signal, hurry })` beside `create`: the frame calls it when somebody stands at the machine, and `create` finds what it gave as `ctx.early` (or null, and
+then calls `early(ctx)` itself). It returns `{ ..., dispose() }` and works in pieces of a few milliseconds until `hurry()` is true.
 
 ## What a play returns
 
@@ -104,7 +112,7 @@ The eleven lines are there already; a play may improve its own title, sign and l
 | `linger` | seconds from the last step to the result, so that one sees what ended it (0.6), or `(state, result) => seconds` when that depends on how it ended |
 | `film` | the arcade's own film curve instead of the project pages': `{ white, warm, contrast, colour }` or an exposure (`light.md`). Without it the picture is as it always was: ACES, exposure 1.05. A mode may have its own |
 | `shadows` | `'always'`: the lamp's shadow picture is drawn for every frame, as it used to be. Without it only when something that throws a shadow, or the lamp, has moved; `ctx.stage.shadows.moved()` asks for one more |
-| `compile` | false: the frame does not build the shaders of `ctx.stage.scene` (also not when that scene has no children). For a game that draws other scenes in `render` and builds those itself: `compileUntil(renderer, ctx.signal, scene, camera, target)` from `stage.js` stops asking when the game is left |
+| `compile` | false: the frame does not build the shaders of `ctx.stage.scene` (also not when that scene has no children). For a game that draws other scenes in `render` and builds those itself: `compileUntil(renderer, ctx.signal, scene, camera, target)` from `stage.js` stops asking when the game is left `compile()`: a list of `[scene, camera, target]` that the first picture is made of (STRING THEORY's bench is a scene of its own; `target`: a picture drawn into a render target, as a screen or a mirror in the scene, needs shaders of its own); the frame builds those first and the stage's own scene while the start screen stands |
 | `countdown` | false: no 3-2-1 (a shot at pool needs none). Where the count stands: `COUNT` in `names.js`, or `count` in the game's row; look at it in every size, 320 x 568 and 768 x 1024 too |
 | `demo` | `{ skill: 0.85, words: 'Autopilot playing' }`: how well the bot plays behind the start screen, and what the picture says then |
 | `attract` | false: the bot never shows the game |
@@ -497,7 +505,7 @@ The hall offers only plays that say `ready: true` in their line of `PLAYS`. Unti
 project, and `?play=<key>` stands one at the machine. The bench opens every play, ready or not. When `<key>.js` and its core are finished and tested, add
 `ready: true` to that one line; `shell.test.mjs` fails if the file is missing. Nothing else has to be changed in the room.
 
-shell.js is asked for with a label (`?v=play-20270119`): once it is live, a change of the list needs a new label in the page's script, in its
+shell.js is asked for with a label (`?v=play-20270203`): once it is live, a change of the list needs a new label in the page's script, in its
 modulepreload line and in names.js. The other files of this folder have no label and are cached for good: a change after the release goes into a new
 dated folder.
 

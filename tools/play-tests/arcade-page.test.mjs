@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync, existsSync } from 'node:fs';
 import { posix } from 'node:path';
-import { PLAYS } from '../../play/20270119/shell.js';
+import { PLAYS } from '../../play/20270203/shell.js';
 
 const url = (path) => new URL(`../../${path}`, import.meta.url), text = (path) => readFileSync(url(path), 'utf8'), page = text('experience.html'), SCRIPT = 'arcade-20270122.js';
 const THREE = { three: 'vendor/three/0.185.0/build/three.module.js' }, resolve = (from, name) => (name === 'three' ? THREE.three : name.startsWith('three/addons/') ? `vendor/three/0.185.0/examples/jsm/${name.slice(13)}` : posix.normalize(posix.join(posix.dirname(from), name)));
@@ -24,7 +24,8 @@ if (process.argv.includes('--list')) { for (const one of [...graph(SCRIPT)].sort
 
 test('the list of modules fetched ahead is exactly what the script imports, each under the same name', () => {
   const ahead = [...page.matchAll(/<link rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]); assert.equal(new Set(ahead).size, ahead.length);
-  assert.deepEqual([...ahead].sort(), [...graph(SCRIPT)].sort()); for (const one of ahead) assert.ok(existsSync(url(one.split('?')[0])), one);
+  const own = page.match(/<script type="module" src="([^"]+)"/)[1]; assert.equal(own.split('?')[0], SCRIPT); // (the page's own script carries a label; it is fetched ahead under the same one)
+  assert.deepEqual([...ahead].sort(), [...graph(SCRIPT)].map((one) => (one === SCRIPT ? own : one)).sort()); for (const one of ahead) assert.ok(existsSync(url(one.split('?')[0])), one);
 });
 test('the layout and the hall\'s list are fetched ahead under the names the script uses', () => {
   const code = text(SCRIPT), layout = code.match(/LAYOUT = '([^']+)'/)[1], hall = code.match(/HALL = '([^']+)'/)[1];
@@ -43,7 +44,7 @@ test('no file of the old room comes with the page', () => {
 test('without 3D the page names every project with a link, and every game', () => {
   const window = {}; vm.runInNewContext(text('project-data.js'), { window }); const list = page.split('class="arcade-plain"')[1], unescape = (t) => t.replaceAll('&amp;', '&');
   const rows = [...list.matchAll(/<li><a href="case-study\.html\?project=(\w+)">([^<]+)<\/a> <small>([^<]+)<\/small>(?: <span>Games?: ([^<]+)<\/span>)?<\/li>/g)].map(([, key, title, kicker, games]) => ({ key, title: unescape(title), kicker: unescape(kicker), games: games ? games.split(', ') : [] }));
-  assert.deepEqual(rows.map((row) => row.key).sort(), Object.keys(window.projectData).sort());
+  assert.deepEqual(rows.map((row) => row.key).sort(), Object.keys(window.projectData).filter((key) => !['ansysCfd', 'formlabs'].includes(key)).sort(), 'every project but the two that were taken off the site');
   for (const { key, title, kicker, games } of rows) { assert.equal(title, window.projectData[key].title); assert.equal(kicker, window.projectData[key].kicker); assert.deepEqual(games, PLAYS.filter((play) => play.project === key).map((play) => play.title)); }
   assert.match(list, /assets\/kefan-wu-resume\.pdf/); assert.match(page, new RegExp(`its ${PLAYS.length} games`)); assert.match(page, /<noscript>.*arcade-plain \{ display: block/);
 });

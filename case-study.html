@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <script id="kw-vt-filter">addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was aborted/.test(r.message||""))e.preventDefault();});</script>
+  <!-- Two projects were taken off the site on 2026-12-30: their old addresses, query or hash, lead to the homepage's projects. -->
+  <script>if(/^(formlabs|ansysCfd)$/.test(new URLSearchParams(location.search).get("project")||location.hash.slice(1))){document.documentElement.style.visibility="hidden";location.replace("index.html#work");}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Explore fifteen engineering projects by Kefan Wu, with interactive model animations, project photographs, and technical records.">
@@ -52,14 +54,14 @@
   <link rel="stylesheet" href="project-model-tour-20261221.css?v=real-20270118">
   <link rel="stylesheet" href="detail-layout-20261222.css?v=rotor-v3-20270108">
   <!-- The cover is this page's largest paint: fetch it as soon as the stylesheets are in (this script waits for them, so it never competes with first paint), not once case-study.js has arrived and built the stage. The same candidates and sizes as the stage's own <img> (case-study.js: a tour's or a story's), so it is one request. -->
-  <script>(function(){var k=new URLSearchParams(location.search).get("project");if(!/^(steering|vineRobot|brakeSim|jacket|scanner|javelin|materialTest|aura|carbonSeat|seat|lineFollower|pool|telecaster|education|ftc|formlabs|ansysCfd)$/.test(k||""))return;var c=new URLSearchParams(location.search).get("story")==="classic",o=c?"":{steering:"home-models-20270118/",vineRobot:"home-models-20261224/",aura:"aura-20261223/",jacket:"home-models-20270118/",carbonSeat:"carbon-seat-20261223/",seat:"home-models-20270118/",javelin:"javelin-20261223/",scanner:"scanner-20261223/",brakeSim:"home-models-20270118/",materialTest:"home-models-20270118/",lineFollower:"home-models-20270118/",pool:"home-models-20270118/",telecaster:"home-models-20270120/",education:"home-models-20270118/",ftc:"home-models-20270118/"}[k],d="assets/editorial/"+(o?o:k==="aura"?"aura-reframe-20261022/":k==="scanner"?"scanner-color-20261024/":k==="steering"?"steering-assembly-20261223/":k==="jacket"?"jacket-20261223/":"white-20261011/"),l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSizes=(/^(steering|jacket)$/.test(k)||o)&&!c?"(max-aspect-ratio: 4/5) 160vw, min(100vw, 1440px)":"(max-aspect-ratio: 4/5) 150vw, (max-height: 542px) min(100vw, 588px), min(100vw, calc(150vh - 225px))";l.imageSrcset=[480,960,1200,1800].map(function(w){return(w===1200&&k!=="aura"&&k!=="scanner"&&k!=="steering"&&k!=="jacket"&&!o?"assets/editorial/white-20261022/":d)+k+"-wide-"+w+".webp "+w+"w"}).join(", ");document.head.appendChild(l)})()</script>
+  <script>(function(){var k=new URLSearchParams(location.search).get("project");if(!/^(steering|vineRobot|brakeSim|jacket|scanner|javelin|materialTest|aura|carbonSeat|seat|lineFollower|pool|telecaster|education|ftc)$/.test(k||""))return;var c=new URLSearchParams(location.search).get("story")==="classic",o=c?"":{steering:"home-models-20270118/",vineRobot:"home-models-20261224/",aura:"aura-20261223/",jacket:"home-models-20270118/",carbonSeat:"carbon-seat-20261223/",seat:"home-models-20270118/",javelin:"javelin-20261223/",scanner:"scanner-20261223/",brakeSim:"home-models-20270118/",materialTest:"home-models-20270118/",lineFollower:"home-models-20270118/",pool:"home-models-20270118/",telecaster:"home-models-20270120/",education:"home-models-20270118/",ftc:"home-models-20270118/"}[k],d="assets/editorial/"+(o?o:k==="aura"?"aura-reframe-20261022/":k==="scanner"?"scanner-color-20261024/":k==="steering"?"steering-assembly-20261223/":k==="jacket"?"jacket-20261223/":"white-20261011/"),l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.imageSizes=(/^(steering|jacket)$/.test(k)||o)&&!c?"(max-aspect-ratio: 4/5) 160vw, min(100vw, 1440px)":"(max-aspect-ratio: 4/5) 150vw, (max-height: 542px) min(100vw, 588px), min(100vw, calc(150vh - 225px))";l.imageSrcset=[480,960,1200,1800].map(function(w){return(w===1200&&k!=="aura"&&k!=="scanner"&&k!=="steering"&&k!=="jacket"&&!o?"assets/editorial/white-20261022/":d)+k+"-wide-"+w+".webp "+w+"w"}).join(", ");document.head.appendChild(l)})()</script>
   <noscript><style>.case-skeleton { display: none; }</style></noscript>
   <!-- These five build the stage: ahead of the modules, which only wake it. -->
   <script defer fetchpriority="high" src="project-data.js?v=real-20270118"></script>
   <script defer fetchpriority="high" src="case-study-data.js?v=real-20270118"></script>
   <script defer fetchpriority="high" src="case-study-media.js?v=real-20270118"></script>
   <script defer fetchpriority="high" src="case-study-supplements.js?v=real-20270118"></script>
-  <script defer fetchpriority="high" src="case-study.js?v=arcade-20270202"></script>
+  <script defer fetchpriority="high" src="case-study.js?v=arcade-20270203"></script>
   <script defer src="ftc-practice-20270102.js?v=tours-20270102"></script>
   <script defer src="exploded.js?v=motion-20261203" data-manifest="assets/exploded/manifest-detail-white-20261224.json"></script>
   <script id="kw-vt-hold" defer blocking="render" src="data:text/javascript,"></script>
@@ -104,8 +106,6 @@
           <a href="case-study.html?project=telecaster">Telecaster guitar →</a>
           <a href="case-study.html?project=education">Guitar education kit →</a>
           <a href="case-study.html?project=ftc">FTC robot →</a>
-          <a href="case-study.html?project=formlabs">Smelly →</a>
-          <a href="case-study.html?project=ansysCfd">Agent-based CFD →</a>
         </div>
       </noscript>
     </div>

@@ -106,22 +106,17 @@ test("project pages: the homepage's header, and the layout sheet below the model
       });
     }
     await t.test("the story's own row and controls stand on the page's column, also past its 1440px", async () => {
-      for (const [width, height] of [[2000, 1000], [1600, 900], [1486, 750], [1024, 768], [390, 844]]) for (const url of ["case-study.html?project=scanner&story=classic", "project-3d.html?project=ansysCfd"]) {
+      for (const [width, height] of [[2000, 1000], [1600, 900], [1486, 750], [1024, 768], [390, 844]]) for (const url of ["case-study.html?project=scanner&story=classic", "project-3d.html?project=ftc&story=classic"]) {
         const { ctx, page } = await open({ width, height }, url); await page.waitForSelector(".motion-story-footer", { state: "attached" });
         const at = await page.evaluate(() => { const box = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.right]; }; return { page: box(".case-summary"), head: box(".motion-story-heading"), foot: box(".motion-story-footer"), over: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
         for (const part of ["head", "foot"]) assert.ok(at[part].every((x, i) => Math.abs(x - at.page[i]) < 0.6), `${url} ${width}: ${JSON.stringify(at)}`);
         assert.ok(at.over <= 0, `${url} ${width}`); await ctx.close();
       }
     });
-    await t.test("at 1024 the chapter bar shows its last chapter; one picture in a gallery is no small tile", async () => {
+    await t.test("at 1024 the chapter bar shows its last chapter", async () => {
       const { ctx, page } = await open({ width: 1024, height: 768 }, "case-study.html?project=aura");
       const bar = () => page.evaluate(() => { const box = document.querySelector(".chapter-nav-inner"), last = [...box.querySelectorAll("a")].at(-1).getBoundingClientRect(); return box.getBoundingClientRect().right - last.left - last.width; });
       assert.ok(await bar() > -1, `aura: ${await bar()}`);
-      await page.goto(`${server.base}/case-study.html?project=ansysCfd`, { waitUntil: "load" }); await page.waitForSelector(".chapter-nav");
-      assert.ok(await bar() > -48, `ansysCfd, one of the longest: more than half of the last word: ${await bar()}`);
-      await page.setViewportSize({ width: 1440, height: 900 });
-      const one = await page.evaluate(() => ({ count: document.querySelectorAll(".gallery-item").length, width: document.querySelector(".gallery-item").getBoundingClientRect().width, column: document.querySelector(".gallery-grid").getBoundingClientRect().width }));
-      assert.equal(one.count, 1); assert.ok(one.width > one.column * 0.6 && one.width <= one.column, JSON.stringify(one));
       await ctx.close();
     });
     await t.test("a tour's first screen keeps its place and ends at the fold", async () => {
@@ -160,7 +155,7 @@ test("project pages: the homepage's header, and the layout sheet below the model
       });
     }
     await t.test("in the three facts no number leaves its unit, no line starts on a dash and the last word is not alone", async () => {
-      const KEYS = ["steering", "vineRobot", "brakeSim", "jacket", "scanner", "javelin", "materialTest", "aura", "carbonSeat", "seat", "lineFollower", "pool", "telecaster", "education", "ftc", "formlabs", "ansysCfd"];
+      const KEYS = ["steering", "vineRobot", "brakeSim", "jacket", "scanner", "javelin", "materialTest", "aura", "carbonSeat", "seat", "lineFollower", "pool", "telecaster", "education", "ftc"];
       const { ctx, page } = await open({ width: 320, height: 844 }, "index.html");
       for (const key of KEYS) {
         await page.goto(`${server.base}/case-study.html?project=${key}`); await page.waitForSelector(".case-summary");
@@ -198,7 +193,6 @@ test("project pages: the homepage's header, and the layout sheet below the model
       const keys = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href*="case-study.html?project="]')].map((a) => new URL(a.href).searchParams.get("project")))]);
       await ctx.close();
       assert.equal(keys.length, 15);
-      keys.push("formlabs", "ansysCfd"); // their pages have no card since 2026-12-25 and 2026-12-24
       for (const query of [...keys, "steering&story=classic"]) for (const width of [1024, 390]) {
         const opened = await open({ width, height: 844 }, `case-study.html?project=${query}`);
         const found = await opened.page.evaluate((file) => {

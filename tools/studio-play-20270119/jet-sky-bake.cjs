@@ -1,6 +1,6 @@
 // The sky and the far shore of STRAIGHT UP, drawn once by a shader of our own (no photograph): cumulus clouds, green hills in haze, open sea between them.
 // Written as one wide picture: across: the way round (0 to 360 degrees, from +x towards +z), up: elevation = 90 degrees x t^1.6, t from 0 (horizon) to 1.
-// The colours are linear light / GAIN, kept as sRGB. play/20270119/jet-air.js reads it the same way.
+// The colours are linear light / GAIN, kept as sRGB. play/20270203/jet-air.js reads it the same way.
 //   node jet-sky-bake.cjs <out.png> [width] [height]      then: ffmpeg -i out.png -c:v libwebp -quality 86 sky.webp
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright'), fs = require('node:fs');
 const [out, W = '6144', H = '1024'] = process.argv.slice(2);

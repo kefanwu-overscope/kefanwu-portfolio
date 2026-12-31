@@ -2,7 +2,7 @@
 // down; pool-film.cjs sends exactly that to the browser as a mouse or a finger, and the play's own controls do the rest: a drag turns the launcher a little past, the dot is
 // dragged on the ball's face, the needle of the power, the fine aim, a press on Shoot. A white arrow or disc shows the hand. The aim for the last correction is looked up just
 // before it, by playing the shot out from the dials as they really stand (a person sees the same from the lines). Nothing in the simulation is changed; the computer's turn is its own.
-import * as core from '/play/20270119/pool-core.js';
+import * as core from '/play/20270203/pool-core.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (u) => { const t = clamp(u, 0, 1); return t * t * (3 - 2 * t); }, near = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 // Seed 20939, by the number of the shot: what is set and when (seconds after the launcher sets off to the ball); aim: about where the shot is, down: the ball it has to sink.

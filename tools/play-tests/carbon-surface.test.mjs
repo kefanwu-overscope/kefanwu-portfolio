@@ -4,8 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { CELLS, GRID, SETS_AT } from '../../play/20270119/carbon-core.js';
-import { LIES, makeSurface, SHEET } from '../../play/20270119/carbon-surface.js';
+import { CELLS, GRID, SETS_AT } from '../../play/20270203/carbon-core.js';
+import { LIES, makeSurface, SHEET } from '../../play/20270203/carbon-surface.js';
 import { readBufferView } from '../../studio-motion-runtime.js?v=page-integrated-20260930';
 
 const root = new URL('../../', import.meta.url), text = (path) => readFileSync(new URL(path, root), 'utf8'), folder = 'assets/play/20270119/carbonSeat/';
@@ -50,12 +50,12 @@ test('beside the seat the hand goes on over the table, there and back', () => {
 test('the net of the falling cloth covers the seat', () => { for (const [u, v] of cells) assert.ok(Math.abs(u) < SHEET.u && v > SHEET.v0 && v < SHEET.v1, `${u}, ${v}`); });
 
 test('every text the shaders build on is there: in the site\'s carbon finish, in three.js, or written by the game itself', () => {
-  const own = ['cloth', 'table'].map((name) => text(`play/20270119/carbon-${name}.js`)).join('\n'), from = [...own.matchAll(/swap\(\w+, '((?:[^'\\]|\\.)*)'/g)].map((m) => m[1]); assert.ok(from.length > 12, `${from.length} found`);
+  const own = ['cloth', 'table'].map((name) => text(`play/20270203/carbon-${name}.js`)).join('\n'), from = [...own.matchAll(/swap\(\w+, '((?:[^'\\]|\\.)*)'/g)].map((m) => m[1]); assert.ok(from.length > 12, `${from.length} found`);
   const finish = text('studio-finishes-carbon-20261223.js'), three = ['three.module.js', 'three.core.js'].map((name) => text(`vendor/three/0.185.0/build/${name}`)).join('\n');
   for (const piece of new Set(from)) assert.ok(finish.includes(piece) || three.includes(piece), `gone: ${piece}`);
 });
 
 test('nothing on the screen claims what the project does not say', () => {
-  const words = ['carbonSeat', 'carbon-core', 'carbon-table', 'carbon-cloth'].map((name) => text(`play/20270119/${name}.js`)).join('\n').replace(/\/\/.*$/gm, '').match(/'[^'\n]{12,}'/g).filter((t) => / /.test(t) && !/[{}<>;=]|gl_|vec\d/.test(t)).join('\n');
+  const words = ['carbonSeat', 'carbon-core', 'carbon-table', 'carbon-cloth'].map((name) => text(`play/20270203/${name}.js`)).join('\n').replace(/\/\/.*$/gm, '').match(/'[^'\n]{12,}'/g).filter((t) => / /.test(t) && !/[{}<>;=]|gl_|vec\d/.test(t)).join('\n');
   assert.doesNotMatch(words, /epoxy|EL2|EasyComposites|Mk\.? ?\d|FSAE|\d+ (layers|plies|ply)|pot life|°C/i); assert.ok(SETS_AT === 60);
 });

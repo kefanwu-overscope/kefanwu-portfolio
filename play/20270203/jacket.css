@@ -1,0 +1,92 @@
+/* KEEP YOUR COOL (jacket): the few things on its screen that race-hud.css does not have. Same letters, same slant, same colours (its variables). */
+/* while it loads the start screen stands over a still of the start */
+.jacket-pic { position: absolute; inset: 0; background: #2a3440 center / cover no-repeat; transition: opacity .18s linear; } .jacket-pic[data-gone] { opacity: 0; }
+
+/* the large figure is metres; the strip under it says which climate this is, in its own colour */
+.rh[data-game="jacket"] .figure .n::after { content: "m"; font-size: .42em; margin-left: .10em; letter-spacing: 0; }
+.rh[data-game="jacket"] .strip .lap { background: var(--here, var(--accent)); color: var(--ink); } .rh[data-game="jacket"] .strip .lap b { display: none; } .rh[data-game="jacket"] .way i { background: var(--here, var(--accent)); }
+.rh[data-game="jacket"] .way u { display: none; }
+.rh[data-game="jacket"] .chips { flex-wrap: wrap; } .rh[data-game="jacket"] .chips span { white-space: nowrap; font-variant-numeric: tabular-nums; } .rh[data-game="jacket"] .chips span.calm::before { content: ""; display: inline-block; width: .42em; height: .95em; margin-right: .5em; vertical-align: -.12em; background: var(--next, var(--white)); }
+.rh[data-game="jacket"] .chips span.calm { background: var(--glass-deep); }
+.rh[data-game="jacket"][data-ten] .strip .clock { background: var(--limit); }
+
+/* the lever */
+.rh .jacket-lever { position: absolute; right: calc(392 * var(--u)); bottom: calc(44 * var(--u)); width: max(52px, calc(74 * var(--u))); height: calc(300 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: max(8px, calc(9 * var(--u))); transform: skewX(var(--slant)); touch-action: none; cursor: grab; outline: none; --side: var(--white); }
+.rh .jacket-lever[data-side="warm"] { --side: var(--orange); } .rh .jacket-lever[data-side="cold"] { --side: var(--cyan); }
+.rh .jacket-lever .tip { font-size: max(14px, calc(19 * var(--u))); text-shadow: 0 1px 3px rgba(11, 17, 24, .75), 0 1px 10px rgba(11, 17, 24, .7); }
+.rh .jacket-lever .track { position: relative; flex: 1; width: 100%; background: linear-gradient(180deg, rgba(255, 106, 31, .50), rgba(255, 106, 31, .10) 46%, rgba(53, 184, 240, .10) 54%, rgba(53, 184, 240, .50)), var(--glass); box-shadow: inset 0 0 0 calc(2 * var(--u)) rgba(255, 255, 255, .34); }
+.rh .jacket-lever:focus-visible .track { box-shadow: inset 0 0 0 3px #fff; } .rh .jacket-lever[data-held] { cursor: grabbing; }
+.rh .jacket-lever .track > * { position: absolute; left: 0; right: 0; }
+.rh .jacket-lever .fill { top: min(50%, var(--at, 50%)); bottom: min(50%, calc(100% - var(--at, 50%))); background: var(--side); opacity: .85; }
+.rh .jacket-lever .zero { top: 50%; height: 2px; margin-top: -1px; background: rgba(255, 255, 255, .7); }
+.rh .jacket-lever .air { top: calc(var(--air, 50%) * .88 + 6%); height: calc(4 * var(--u)); margin-top: calc(-2 * var(--u)); left: -14%; right: -14%; background: #fff; box-shadow: 0 0 0 1.5px rgba(11, 17, 24, .55); }
+.rh .jacket-lever .grip { top: calc(var(--at, 50%) * .88 + 6%); height: calc(36 * var(--u)); margin-top: calc(-18 * var(--u)); left: calc(-7 * var(--u)); right: calc(-7 * var(--u)); background: var(--white); box-shadow: 0 0 0 calc(3 * var(--u)) var(--ink), 0 6px 16px rgba(11, 17, 24, .4); display: grid; place-items: center; }
+.rh .jacket-lever .grip i { width: 44%; height: 40%; border: solid var(--ink); border-width: calc(3 * var(--u)) 0; }
+
+/* what to do with the lever: a slot on it shows where it should stand, with the key that goes there, or a chevron for a thumb; only while it is not done */
+.rh .jacket-lever .goal, .rh .jacket-lever .push { display: none; }
+.rh .jacket-lever[data-push="warm"] .goal, .rh .jacket-lever[data-push="cold"] .goal { display: block; left: calc(-7 * var(--u)); right: calc(-7 * var(--u)); top: calc(var(--goal, 50%) * .88 + 6%); height: calc(48 * var(--u)); margin-top: calc(-24 * var(--u)); background: rgba(11, 17, 24, .45); outline: calc(3.5 * var(--u)) solid #fff; box-shadow: 0 0 0 calc(6 * var(--u)) var(--ink), 0 0 calc(24 * var(--u)) calc(4 * var(--u)) var(--to); animation: jacket-goal .9s ease-in-out infinite; } @keyframes jacket-goal { 50% { outline-color: var(--to); } }
+.rh .jacket-lever[data-push="warm"] { --to: var(--orange); --turn: 1; } .rh .jacket-lever[data-push="cold"] { --to: var(--cyan); --turn: -1; } .rh .jacket-lever[data-ease] { --to: var(--yellow); }
+.rh .jacket-lever[data-push="warm"] .track, .rh .jacket-lever[data-push="cold"] .track { box-shadow: inset 0 0 0 calc(4 * var(--u)) #fff, 0 0 calc(26 * var(--u)) var(--to); }
+.rh .jacket-lever[data-push="warm"] .track { background: linear-gradient(180deg, rgba(255, 106, 31, .95), rgba(255, 106, 31, .30) 46%, rgba(53, 184, 240, .10) 54%, rgba(53, 184, 240, .30)), var(--glass); } .rh .jacket-lever[data-push="cold"] .track { background: linear-gradient(180deg, rgba(255, 106, 31, .30), rgba(255, 106, 31, .10) 46%, rgba(53, 184, 240, .30) 54%, rgba(53, 184, 240, .95)), var(--glass); }
+.rh .jacket-lever .key { display: none; } .rh .jacket-lever[data-push="warm"] .key.up, .rh .jacket-lever[data-push="cold"] .key.down { position: absolute; z-index: 1; left: 50%; right: auto; top: calc(var(--goal, 50%) * .88 + 6%); width: calc(38 * var(--u)); height: calc(38 * var(--u)); margin: calc(-19 * var(--u)) 0 0 calc(-19 * var(--u)); display: grid; place-items: center; font: 800 calc(26 * var(--u))/1 "Race", "Inter Tight", system-ui, sans-serif; background: var(--white); color: var(--ink); animation: jacket-key .9s ease-in-out infinite; } @keyframes jacket-key { 50% { transform: translateY(calc(-5 * var(--turn) * var(--u))); } }
+.rh .jacket-lever:not(:has(.key))[data-push="warm"] .push, .rh .jacket-lever:not(:has(.key))[data-push="cold"] .push { display: grid; place-items: center; top: calc(var(--goal, 50%) * .88 + 6%); height: calc(40 * var(--u)); margin-top: calc(-20 * var(--u)); color: #fff; pointer-events: none; animation: jacket-key .9s ease-in-out infinite; } .rh .jacket-lever .push svg { width: 34%; height: 60%; overflow: visible; } .rh .jacket-lever:not(:has(.key)) .grip { z-index: 1; } /* (the thumb's piece slides over the chevron) */
+.rh .jacket-lever[data-push="cold"] .push svg { transform: scaleY(-1); }
+
+/* who has fallen lies where the lever stands: it makes room until he is up again */
+.rh .jacket-lever { transition: opacity .16s linear; } .rh:not([data-layout="tall"])[data-down] .jacket-lever { opacity: .16; }
+
+/* the dial: the jacket, its air and its hot side */
+.rh[data-game="jacket"] .dial .port { overflow: hidden; border-radius: 50%; } .rh[data-game="jacket"] .dial .port img { inset: 7% 7% 7% 7%; width: 86%; height: 86%; }
+.rh[data-game="jacket"] .dial .port svg { position: absolute; inset: 7%; width: 86%; height: 86%; overflow: visible; }
+.rh .dial .port .heat { fill: #ff4a10; opacity: calc(var(--hot, 0) * .95); } .rh .dial .port .grille { fill: #ffb25a; opacity: calc(var(--hot, 0) * .62); }
+.rh .dial .port .blow path { stroke: #22aef5; stroke-width: 26; opacity: calc(var(--blow, 0) * .72); } .rh .dial .port svg[data-side="warm"] .blow path { stroke: #ff4a10; opacity: calc(var(--blow, 0) * .78); }
+.rh .dial .port svg.charged { animation: jacket-charged .7s ease-out; } @keyframes jacket-charged { from { filter: drop-shadow(0 0 16px #ffc51f) drop-shadow(0 0 5px #fff); } to { filter: none; } }
+.rh .dial .ring .soon { fill: none; stroke: #fff; stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
+.rh[data-game="jacket"][data-feels="cold"] .dial .word.bad { background: var(--cyan); color: var(--ink); } .rh[data-game="jacket"][data-feels="hot"] .dial .word.bad { background: var(--orange); color: var(--ink); }
+
+/* one word over the road: higher and smaller than elsewhere, so that neither the rider nor the next climate is behind it */
+.rh[data-game="jacket"] .call:not(:has(.big)) { top: 19.5%; } .rh[data-game="jacket"] .call .slab { height: calc(78 * var(--u)); font-size: calc(60 * var(--u)); padding: 0 calc(30 * var(--u)) 0 calc(26 * var(--u)); gap: calc(16 * var(--u)); background: var(--white); color: var(--ink); } .rh[data-game="jacket"] .call .slab small { font-size: calc(24 * var(--u)); }
+
+.rh[data-game="jacket"] .call:is([data-color="warm"], [data-color="volcano"]) .slab { background: var(--orange); } .rh[data-game="jacket"] .call[data-color="cold"] .slab { background: var(--cyan); } .rh[data-game="jacket"] .call[data-color="desert"] .slab, .rh[data-game="jacket"] .call[data-color="good"] .slab { background: var(--yellow); } .rh[data-game="jacket"] .call[data-color="bad"] .slab { background: var(--limit); color: var(--white); }
+
+/* upright, the line stands over the rider, not on his wheel, and the shade leaves him alone */
+.rh[data-layout="tall"][data-game="jacket"] .start:not(:has(.tile)) .about { top: 250px; bottom: auto; } .play-hud[data-state="attract"] .rh[data-layout="tall"][data-game="jacket"] .about { visibility: hidden; }
+.rh[data-layout="tall"][data-game="jacket"] .start::before { background: linear-gradient(180deg, rgba(9, 15, 24, .62), rgba(9, 15, 24, .40) 32%, rgba(9, 15, 24, 0) 46%, rgba(9, 15, 24, 0) 74%, rgba(9, 15, 24, .50) 84%); }
+/* (and at the end) */
+.rh[data-layout="tall"][data-game="jacket"] .end::before { background: linear-gradient(180deg, rgba(9, 15, 24, .34), rgba(9, 15, 24, 0) 20%, rgba(9, 15, 24, 0) 62%, rgba(9, 15, 24, .40) 84%); } /* (hardly any: every word there has a plate of its own, and the picture stays bright) */
+.rh:not([data-layout="tall"])[data-game="jacket"] .end::before { background: linear-gradient(90deg, rgba(9, 15, 24, .62), rgba(9, 15, 24, .46) 34%, rgba(9, 15, 24, 0) 62%); } /* (only behind the words: snow stays white where he stands) */
+/* the pause has no plan, the road is not known in advance */
+.rh[data-game="jacket"] .pause .plan { display: none; }
+.rh[data-game="jacket"] .end .title .n.time { font-size: calc(150 * var(--u)); }
+
+.rh[data-layout="tall"][data-game="jacket"] .apron { --apron: 304px; } .rh[data-layout="tall"][data-game="jacket"] .map::before { content: none; }
+.rh[data-layout="tall"][data-game="jacket"] .dial .word { left: 0; transform: skewX(var(--slant)); }
+.rh:not([data-layout="wide"])[data-view="countdown"] .dial .word { visibility: hidden; } /* (the bike stands there while they wait) */
+/* phones and tablets: the lever under the right thumb, steering anywhere on the left */
+.rh[data-game="jacket"] .thumbs .lever { display: none; } .rh[data-game="jacket"] .pad * { pointer-events: none; } /* (a finger on the pad is handed on to the picture; its word stays, whichever way one steers) */
+.rh[data-layout="tall"] .jacket-lever { --u: 1px; right: 40px; bottom: max(16px, env(safe-area-inset-bottom)); width: 104px; height: 262px; gap: 13px; } .rh[data-layout="tall"] .jacket-lever .grip { height: 46px; margin-top: -23px; } .rh[data-layout="tall"] .jacket-lever .tip { font-size: 15px; }
+.rh[data-layout="tall"][data-game="jacket"] .pad { left: 30px; right: 178px; bottom: max(20px, env(safe-area-inset-bottom)); height: 92px; } .rh[data-layout="tall"][data-game="jacket"] .dial { left: 14px; bottom: 122px; }
+.rh[data-layout="tall"][data-game="jacket"] .call:not(:has(.big)) { top: 31.5%; } .rh[data-layout="tall"][data-game="jacket"] .call .slab { height: 46px; font-size: 36px; padding: 0 16px 0 13px; gap: 8px; } .rh[data-layout="tall"][data-game="jacket"] .call .slab small { font-size: 15px; } .rh[data-layout="tall"][data-game="jacket"] .call .bars3 { display: none; }
+.rh[data-layout="low"] .jacket-lever { --u: 1px; right: 28px; bottom: 14px; width: 88px; height: 226px; gap: 13px; } .rh[data-layout="low"] .jacket-lever .grip { height: 36px; margin-top: -18px; } .rh[data-layout="low"] .jacket-lever .tip { font-size: 14px; }
+.rh[data-layout="low"][data-game="jacket"] .call:not(:has(.big)) { top: 22%; } .rh[data-layout="low"][data-game="jacket"] .call .slab { height: 42px; font-size: 32px; padding: 0 16px 0 13px; gap: 8px; } .rh[data-layout="low"][data-game="jacket"] .call .slab small { font-size: 14px; } .rh[data-layout="low"][data-game="jacket"] .call .bars3 { display: none; }
+.rh[data-layout="low"][data-game="jacket"] .dial { right: 154px; bottom: 12px; } .rh[data-layout="low"][data-game="jacket"] .dial .word { right: auto; left: calc(185 * var(--u)); top: -27px; transform: translateX(-50%) skewX(var(--slant)); }
+
+.rh[data-layout="tall"][data-game="jacket"] .end .title .n.time { font-size: 75px; } .rh[data-layout="low"][data-game="jacket"] .end .title .n.time { font-size: 72px; }
+
+.rh[data-layout="wide"][data-game="jacket"] .end .facts { left: calc(98 * var(--u)); right: auto; bottom: calc(200 * var(--u)); } .rh[data-layout="low"][data-game="jacket"] .end .facts { left: 44px; right: auto; bottom: 84px; }
+.rh:not([data-layout="tall"])[data-game="jacket"] .end .facts div { text-align: left; } .rh[data-layout="wide"][data-game="jacket"] .end .score { align-self: flex-start; margin-top: calc(2 * var(--u)); } /* (beside the helmet, not on his back) */
+/* a window that is hardly wider than high: the right corner takes less room, so that the rider has his */
+@media (max-aspect-ratio: 3/2) { .rh[data-layout="wide"][data-game="jacket"] :is(.dial, .jacket-lever) { --u: calc(var(--base) * .80); } .rh[data-layout="wide"][data-game="jacket"] .call:has(.slab) { left: 54%; } .rh[data-layout="wide"][data-game="jacket"] .call .slab { font-size: calc(48 * var(--u)); height: calc(64 * var(--u)); } .rh[data-layout="wide"][data-game="jacket"] .call .bars3 { display: none; } }
+/* short upright phones */
+@media (max-height: 720px) { .rh[data-layout="tall"][data-game="jacket"] .apron { --apron: 232px; } .rh[data-layout="tall"][data-game="jacket"] .dial { --u: calc(var(--base) * .42); left: 14px; bottom: 90px; } .rh[data-layout="tall"][data-game="jacket"] .pad { height: 62px; bottom: 18px; right: 150px; } .rh[data-layout="tall"][data-game="jacket"] .pad .knob svg { transform: translateY(-9px); } .rh[data-layout="tall"][data-game="jacket"] .pad .tag { bottom: 6px; } .rh[data-layout="tall"] .jacket-lever { width: 84px; height: 190px; right: 32px; bottom: 12px; } .rh[data-layout="tall"] .jacket-lever .grip { height: 38px; margin-top: -19px; } .rh[data-layout="tall"][data-game="jacket"] .end .title .n { height: 74px; } .rh[data-layout="tall"][data-game="jacket"] .end .title { gap: 8px; } .rh[data-layout="tall"][data-game="jacket"] .start:not(:has(.tile)) .about { top: 230px; } .rh[data-layout="tall"][data-game="jacket"] .auto { top: 232px; } .rh[data-layout="tall"][data-game="jacket"] .first { top: 62px; } .rh[data-layout="tall"][data-game="jacket"] .map { top: 58px; } .rh[data-layout="tall"][data-game="jacket"] .figure { font-size: 54px; height: 54px; } .rh[data-layout="tall"][data-game="jacket"] .call:not(:has(.big)) { top: 186px; } .rh[data-layout="tall"][data-game="jacket"]:has(.call .slab) .chips { opacity: 0; } }
+@media (max-width: 375px) { .rh[data-layout="tall"][data-game="jacket"] .call .slab { font-size: 29px; height: 40px; padding: 0 12px 0 10px; } .rh[data-layout="tall"][data-game="jacket"] .end .title .n.time { font-size: 56px; } }
+@media (max-height: 599px) { .rh[data-layout="tall"][data-game="jacket"] .figure { font-size: 48px; height: 46px; } .rh[data-layout="tall"][data-game="jacket"] .call:not(:has(.big)) { top: 177px; } .rh[data-layout="tall"][data-game="jacket"] .call .slab { height: 34px; font-size: 25px; } .rh[data-layout="tall"][data-game="jacket"] .call .slab small { font-size: 14px; } }
+
+.rh[data-layout="wide"][data-game="jacket"] .call:has(small) { left: 56%; }
+/* fingers and the mouse go through the interface to the picture, except on what can be pressed */
+.play-hud > .rh { pointer-events: none; }
+.play-hud > .rh :is(button, .pad, .jacket-lever, section.pause, section.end) { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .rh .dial .port svg.charged, .rh .jacket-lever :is(.goal, .push, .key) { animation: none !important; } }
+/* a phone on its side with the browser's own bars leaves some 340 px: the four figures keep clear of the rows, and go where there is no room */
+@media (max-height: 350px) { .rh.rh[data-layout="low"][data-game="jacket"] .end .board { top: 106px; } .rh[data-layout="low"][data-game="jacket"] .end .facts div { padding: 4px 14px; } } @media (max-height: 335px) { .rh[data-layout="low"][data-game="jacket"] .end .facts { display: none; } }

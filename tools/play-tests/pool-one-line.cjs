@@ -1,7 +1,7 @@
 // The only aiming help in Pool Sniper, in every mode: one straight line from the cue ball to the first ball or cushion (the owner's word of 2026-12-29). For both browser tests.
 // ONE_LINE runs in the page while the visitor aims (time stepped by hand): it looks at every corner of what is drawn on the cloth, at the words on the screen and at the camera, and gives a list of what is too much.
 const ONE_LINE = async (tips) => {
-  const p = window.__exp.play, c = p.context, snooker = p.state.mode === 'snooker', core = await import(`/play/20270119/${snooker ? 'snooker' : 'pool'}-core.js`), house = snooker ? c.skin.parts.games.snooker.house : null, wrong = [], R = core.BALL.radius;
+  const p = window.__exp.play, c = p.context, snooker = p.state.mode === 'snooker', core = await import(`/play/20270203/${snooker ? 'snooker' : 'pool'}-core.js`), house = snooker ? c.skin.parts.games.snooker.house : null, wrong = [], R = core.BALL.radius;
   const FORETOLD = /Rolls on|Stops|Comes back|Goes (left|right)|Kicks|Falls in|Wrong ball|Slips off|Off the rail|Stops short/i, at = () => `${p.state.mode}, aim ${p.state.aim.toFixed(4)}, tip ${p.state.tip.map((v) => v.toFixed(2))}`;
   const mesh = () => (house ? house.scene : c.stage.scene).getObjectByName('lines'), set = (aim, tip, power) => { p.bot(() => ({ aim, tip, power, shoot: false })); for (let i = 0; i < 40; i++) p.step(0.05); };
   const look = () => {

@@ -9,7 +9,7 @@ const WANT = [30000, 26000, 5000, 1500]; // triangles: left half, middle, wheel,
   const lab = await bench();
   const page = await lab.open('', { width: 400, height: 300 }, (p) => p.route('**/car-near*.glb.gz', (r) => r.fulfill({ body: fs.readFileSync(full), contentType: 'application/octet-stream' }))); await page.waitForTimeout(800);
   const { seen, sizes, shots } = await page.evaluate(async () => {
-    const THREE = await import('three'), { createRaceCar } = await import('/play/20270119/race-car-real.js'), { createTextures } = await import('/play/20270119/race-material.js'), SIZE = 2048;
+    const THREE = await import('three'), { createRaceCar } = await import('/play/20270203/race-car-real.js'), { createTextures } = await import('/play/20270203/race-material.js'), SIZE = 2048;
     const renderer = new THREE.WebGLRenderer({ antialias: false }); renderer.setPixelRatio(1); renderer.setSize(64, 64); const scene = new THREE.Scene(); scene.add(new THREE.AmbientLight(0xffffff, 1)); const car = createRaceCar({ textures: createTextures(), fine: true }); await car.ready; await car.close(); scene.add(car.root);
     const body = car.root.getObjectByName('race-car-body'), spokes = car.root.children.concat().flatMap((o) => { const a = []; o.traverse((m) => { if (m.isMesh && m !== body && m.geometry.attributes.aBone) a.push(m); }); return a; })[0], camera = new THREE.PerspectiveCamera(40, 1, 0.1, 40), state = { x: 0, z: 0, heading: 0, speed: 0, wheel: 0, steer: 0, distance: 0 };
     camera.position.set(4, 2, 4); camera.lookAt(0, 0.5, 0); car.update(state, 0.016); renderer.render(scene, camera); const bones = renderer.properties.get(body.material).uniforms.uBones;

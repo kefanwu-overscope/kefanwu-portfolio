@@ -2,9 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { PLAYS, findPlay } from '../../play/20270119/shell.js';
-import { NAMES, nameOf } from '../../play/20270119/names.js';
-import { RACE_GAMES } from '../../play/20270119/race-hud.js';
+import { PLAYS, findPlay } from '../../play/20270203/shell.js';
+import { NAMES, nameOf } from '../../play/20270203/names.js';
+import { RACE_GAMES } from '../../play/20270203/race-hud.js';
 
 const text = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8'), json = (path) => JSON.parse(text(path));
 
@@ -19,7 +19,7 @@ test('a game\'s name and sentence are those of PLAYS (shell.js), whoever asks', 
   const other = nameOf('pool', 'Quite Another Name', 'Play it.'); assert.equal(other.lines.join(' '), 'QUITE ANOTHER NAME'); assert.equal(other.about, 'Play it.'); assert.equal(other.accent, nameOf('pool').accent);
 });
 test('the list is fetched once: names.js asks for it under the name the page uses', () => {
-  const [, asked] = text('play/20270119/names.js').match(/from '\.\/(shell\.js[^']*)'/), page = [...text('experience.html').matchAll(/play\/20270119\/(shell\.js[^"']*)/g)].map((m) => m[1]);
+  const [, asked] = text('play/20270203/names.js').match(/from '\.\/(shell\.js[^']*)'/), page = [...text('experience.html').matchAll(/play\/20270203\/(shell\.js[^"']*)/g)].map((m) => m[1]);
   assert.ok(page.length); for (const one of page) assert.equal(asked, one);
 });
 test('the hall\'s machines carry the names of PLAYS, and each game has one', () => {
@@ -28,6 +28,6 @@ test('the hall\'s machines carry the names of PLAYS, and each game has one', () 
 });
 test('the hall shows the exhibits the site shows now', () => {
   const now = new Set(Object.values(json('models/room-current/index.json').projects).map((one) => JSON.stringify(one).match(/models\/room-current\/[\w.]+|[\w]+\.[0-9a-f]{16}\.glb\.gz/)[0].split('/').pop()));
-  const shown = [...text('assets/play/20270122/hall/manifest.json').matchAll(/models\/room-current\/([\w.]+)/g)].map((m) => m[1]); assert.ok(shown.length > 5);
+  const shown = [...text('assets/play/20270203/hall/manifest.json').matchAll(/models\/room-current\/([\w.]+)/g)].map((m) => m[1]); assert.ok(shown.length > 5);
   for (const file of shown) { assert.ok(existsSync(new URL(`../../models/room-current/${file}`, import.meta.url)), file); assert.ok(now.has(file), `${file} is not the present one`); }
 });

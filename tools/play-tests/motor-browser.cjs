@@ -1,4 +1,4 @@
-// The sound of the electric drive (play/20270119/race-motor.js), worked out by Chrome without a loudspeaker and measured: what it must and must not do.
+// The sound of the electric drive (play/20270203/race-motor.js), worked out by Chrome without a loudspeaker and measured: what it must and must not do.
 //   PLAYWRIGHT_MODULE=... node tools/play-tests/motor-browser.cjs
 const { bench } = require('./browser.cjs'), { sound, RATE } = require('../studio-play-20270119/motor-render.cjs'), assert = require('node:assert/strict');
 const TURNS = 82.26, FPS = 60; // turns a second of the motor at the top (race-motor.test.mjs holds this against the file)
@@ -13,7 +13,7 @@ function beats(x, f) { const step = 60, e = []; for (let i = Math.round(0.4 * RA
   const lab = await bench(); let bad = 0; const said = (name, fine, words) => { if (!fine) bad++; console.log(`${fine ? 'ok  ' : 'FAIL'} ${name.padEnd(34)} ${words}`); };
   try {
     const page = await lab.open('', { path: '404.html' }); page.setDefaultTimeout(0);
-    const hear = async (frames, cues = []) => { const made = await page.evaluate(sound, { run: { top: 1, fps: FPS, frames, cues }, RATE, file: '/play/20270119/race-motor.js' }), b = Buffer.from(made.pcm, 'base64'), x = new Float64Array(b.length / 4); for (let i = 0; i < x.length; i++) x[i] = (b.readInt16LE(4 * i) + b.readInt16LE(4 * i + 2)) / 65536; x.peak = made.peak; return x; }, long = (seconds, of) => Array.from({ length: Math.round(seconds * FPS) }, (_, k) => (typeof of === 'function' ? of(k / FPS) : of));
+    const hear = async (frames, cues = []) => { const made = await page.evaluate(sound, { run: { top: 1, fps: FPS, frames, cues }, RATE, file: '/play/20270203/race-motor.js' }), b = Buffer.from(made.pcm, 'base64'), x = new Float64Array(b.length / 4); for (let i = 0; i < x.length; i++) x[i] = (b.readInt16LE(4 * i) + b.readInt16LE(4 * i + 2)) / 65536; x.peak = made.peak; return x; }, long = (seconds, of) => Array.from({ length: Math.round(seconds * FPS) }, (_, k) => (typeof of === 'function' ? of(k / FPS) : of));
     // ---- how loud, and where
     const still = await hear(long(2, { speed: 0 })), stood = rms(still, RATE); said('at a standstill only a soft hum', dB(stood) < -34 && dB(stood) > -56, `${dB(stood).toFixed(1)} dB`);
     const rest = await hear([...long(1, { speed: 1, push: 1 }), ...long(1.5, { rest: true })]); said('at rest nothing', rms(rest, 2 * RATE) < 1e-4, `${dB(rms(rest, 2 * RATE)).toFixed(0)} dB`);

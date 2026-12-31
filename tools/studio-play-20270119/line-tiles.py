@@ -1,5 +1,5 @@
 # The three pictures that line-tiles.cjs took of HOLD THE LINE's courses -> the tiles of its start screen, under names that change with what is in them.
-#   python -X utf8 tools/studio-play-20270119/line-tiles.py <folder>      the names it prints go into TILES of play/20270119/line-stage.js; delete the old files
+#   python -X utf8 tools/studio-play-20270119/line-tiles.py <folder>      the names it prints go into TILES of play/20270203/line-stage.js; delete the old files
 import hashlib, io, os, sys
 from PIL import Image
 for mode in ('loop', 'ribbon', 'switchback'):

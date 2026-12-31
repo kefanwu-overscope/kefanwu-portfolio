@@ -2,10 +2,10 @@
 // The book: WPA Rules of Play, effective 2025-09-15; the numbers in brackets are its paragraphs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advance as core_advance, ball, OFF, DOWN, TABLE } from '../../play/20270119/pool-physics.js';
-import { facts, gather } from '../../play/20270119/pool-shots.js';
-import { foulOf, left, referee, targets } from '../../play/20270119/pool-rules.js';
-import * as core from '../../play/20270119/pool-core.js';
+import { advance as core_advance, ball, OFF, DOWN, TABLE } from '../../play/20270203/pool-physics.js';
+import { facts, gather } from '../../play/20270203/pool-shots.js';
+import { foulOf, left, referee, targets } from '../../play/20270203/pool-rules.js';
+import * as core from '../../play/20270203/pool-core.js';
 
 const table = (...gone) => Array.from({ length: 16 }, (unused, i) => ({ ...ball(i, 0, i / 10), ...(gone.includes(i) ? { mode: DOWN } : null) }));
 const nineTable = (...gone) => table(10, 11, 12, 13, 14, 15, ...gone);

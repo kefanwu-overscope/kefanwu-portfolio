@@ -9,10 +9,10 @@
 //   node tools/play-tests/ride-search.mjs change [seeds]    each kind of change of climate: what leaving the lever alone and being a second late costs
 //   node tools/play-tests/ride-search.mjs parts [seeds]     what steering, the lever and the batteries are worth by themselves
 //   node tools/play-tests/ride-search.mjs quarters [seeds]  the four quarters of the time, for a good player and a beginner: how much there is to do in each
-import * as core from '../../play/20270119/ride-core.js';
-import { CLIMATES, legAt, road } from '../../play/20270119/ride-course.js';
-import { COMFORT } from '../../play/20270119/ride-heat.js';
-import { clamp } from '../../play/20270119/race-core.js';
+import * as core from '../../play/20270203/ride-core.js';
+import { CLIMATES, legAt, road } from '../../play/20270203/ride-course.js';
+import { COMFORT } from '../../play/20270203/ride-heat.js';
+import { clamp } from '../../play/20270203/race-core.js';
 
 export const mean = (list, of = (x) => x) => list.reduce((sum, one) => sum + of(one), 0) / list.length;
 export const spread = (list, of = (x) => x) => { const m = mean(list, of); return Math.sqrt(mean(list, (one) => (of(one) - m) ** 2)); };

@@ -5,7 +5,7 @@ Try it: `tools/studio-play-20270119/walk-lab.html` (the layout's hall in grey bo
 
 ## What there is
 
-| File (`play/20270119/walk/`) | Does |
+| File (`play/20270203/walk/`) | Does |
 | --- | --- |
 | `walk-hall.js` | The only reader of the layout file. `readHall(layout, { names })` gives outline, walls, solids, places, start. A machine with a seat before its screen is two solids for a click (`parts`: the screen at its full height, the seat 1.2 m), so the seat of one machine does not take the click on the sign of the next; for the plate it stays one. The file changed its form: change this one. |
 | `walk-core.js` | Rules without drawing: movement, collision, view, the way to a machine, what is in reach, what a ray meets. Fixed steps of 1/120 s. |

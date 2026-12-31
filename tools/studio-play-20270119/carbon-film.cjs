@@ -44,7 +44,7 @@ const [,, size = 'desk', out = 'carbonSeat.mp4', most = ''] = process.argv, phon
     await lift(); while (s.phase !== 'done') await frame(); await frame(Math.round(RUN.end * 60)); const phase = s.phase;
     ff?.stdin.end(); await ended; const result = await page.hooks((p) => p.result);
     const sound = await page.evaluate(async () => { // the same words again, at the times they were heard, through the machine's whole chain
-      const { createAudio } = await import('/play/20270119/audio.js'), { makeSounds } = await import('/play/20270119/carbon-sound.js'), film = window.__film, rate = 48000, context = new OfflineAudioContext(2, Math.ceil(film.time * rate), rate), audio = createAudio({ context, on: true }), voices = makeSounds(audio);
+      const { createAudio } = await import('/play/20270203/audio.js'), { makeSounds } = await import('/play/20270203/carbon-sound.js'), film = window.__film, rate = 48000, context = new OfflineAudioContext(2, Math.ceil(film.time * rate), rate), audio = createAudio({ context, on: true }), voices = makeSounds(audio);
       for (const [t, name, o] of film.heard) audio.cue(name, { ...o, delay: t + o.delay }); const at = new Map(); let was = {};
       for (const [t, name, values] of film.voices) { const text = JSON.stringify(Object.values(values).map((v) => +v.toFixed(2))); if (was[name] === text) continue; was[name] = text; const k = Math.max(1, Math.round(t * rate / 128)); if (!at.has(k)) at.set(k, []); at.get(k).push([name, values]); }
       for (const [k, list] of at) if (k * 128 < context.length) context.suspend(k * 128 / rate).then(() => { for (const [name, values] of list) voices[name].set(values); context.resume(); });

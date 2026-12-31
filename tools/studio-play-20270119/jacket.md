@@ -4,17 +4,17 @@ The rules, the road, the climates and the simulated visitors are in `ride.md`, t
 
 | file | |
 | --- | --- |
-| `play/20270119/jacket.js` | joins everything: loading in steps, cameras' choice, light, borders, dust, what the frame needs |
-| `play/20270119/jacket-shade.js` | the three climates as numbers, the air all shaders share (`AIR`), noise as sums and out of a small picture; `ROCK`: sandstone in beds, basalt in columns |
-| `play/20270119/jacket-sky.js` | sky and far land of two climates at once, light for the metal |
-| `play/20270119/jacket-land.js` | road, verge, banks, ice, cracks, lava: eight pieces of ground in one shader, with the shadows of what stands on them; the walls of the gorges |
-| `play/20270119/jacket-things.js` | rocks, cactus, firs, dead trees, posts, ramps, batteries, the mark of the own best ride |
-| `play/20270119/jacket-air.js` | the wall of the next climate, flakes, sand and embers, spray, the glow of the hot side |
-| `play/20270119/jacket-lens.js` | the last picture: ice from the edge, heat shimmer, blur, rush |
-| `play/20270119/jacket-eyes.js` | cameras |
-| `play/20270119/jacket-hands.js` | keys, mouse, thumbs, gamepad |
-| `play/20270119/jacket-screens.js`, `jacket.css` | what speaks to the shared interface (`look: 'race'`), and the lever and the hoses it lacks |
-| `play/20270119/jacket-sound.js` | engine, wind, storm, lava and the module's fans, by Web Audio |
+| `play/20270203/jacket.js` | joins everything: loading in steps, cameras' choice, light, borders, dust, what the frame needs |
+| `play/20270203/jacket-shade.js` | the three climates as numbers, the air all shaders share (`AIR`), noise as sums and out of a small picture; `ROCK`: sandstone in beds, basalt in columns |
+| `play/20270203/jacket-sky.js` | sky and far land of two climates at once, light for the metal |
+| `play/20270203/jacket-land.js` | road, verge, banks, ice, cracks, lava: eight pieces of ground in one shader, with the shadows of what stands on them; the walls of the gorges |
+| `play/20270203/jacket-things.js` | rocks, cactus, firs, dead trees, posts, ramps, batteries, the mark of the own best ride |
+| `play/20270203/jacket-air.js` | the wall of the next climate, flakes, sand and embers, spray, the glow of the hot side |
+| `play/20270203/jacket-lens.js` | the last picture: ice from the edge, heat shimmer, blur, rush |
+| `play/20270203/jacket-eyes.js` | cameras |
+| `play/20270203/jacket-hands.js` | keys, mouse, thumbs, gamepad |
+| `play/20270203/jacket-screens.js`, `jacket.css` | what speaks to the shared interface (`look: 'race'`), and the lever and the hoses it lacks |
+| `play/20270203/jacket-sound.js` | engine, wind, storm, lava and the module's fans, by Web Audio |
 | `assets/play/20270123/jacket/` | the desert's sky ahead, wall, plants, the picture in the dial (`jacket/*.py` here made them) |
 | `assets/play/20270124/jacket/` | the desert's far land behind, at twice the sharpness |
 | `assets/play/20270129/jacket/` | sky and far land of blizzard and volcano, all round, and the still behind the start screen while it loads (`start.webp`, `start-tall.webp`, pictures of the start itself: take them again when the desert's light changes). No picture is in two of these folders |

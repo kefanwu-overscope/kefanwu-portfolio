@@ -2,7 +2,7 @@
 // Axes in here are the hall's own (x across, y into the hall, z up); only writeGlb turns them to three's (x, z, -y).
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { fileURLToPath } from 'node:url';
 export const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HERE, '../../../..'), WORK = process.env.HALL_WORK || path.join(REPO, '../tmp/hallweb');
-export const OUT = process.env.HALL_OUT || path.join(REPO, 'assets/play/20270122/hall'), RAW = path.join(WORK, 'raw');
+export const OUT = process.env.HALL_OUT || path.join(REPO, 'assets/play/20270203/hall'), RAW = path.join(WORK, 'raw');
 export const ZONES = ['room', 'sign', 'entrance', 'racing', 'showpiece', 'center', 'music', 'workshop', 'pool', 'robots', 'sign-phone'];
 export const layout = JSON.parse(fs.readFileSync(path.join(HERE, '../layout.json'), 'utf8'));
 const TYPES = { f4: Float32Array, u4: Uint32Array, u2: Uint16Array, i4: Int32Array };
@@ -51,6 +51,8 @@ export function rowOf(m) {
 const TOUCH = [["cloth()[('col', (0.095, 0.07, 0.045))", 1], ["rubber()[('col', (0.02, 0.019, 0.018))", 2], ["rubber()[('col', (0.012, 0.09, 0.028))", 3], ["rubber()[('rough'", 4], ['rubber()[]', 4]];
 export function makePalette() {
   const rows = [], index = new Map(), key = (r) => JSON.stringify([r.kind, r.color, r.rough, r.metal, r.coat, r.see, r.cast, r.spec]);
+  // HALL_ROWS=<manifest.json>: begin with its rows, so that the files of zones which are not made again keep their numbers
+  if (process.env.HALL_ROWS) for (const row of JSON.parse(fs.readFileSync(process.env.HALL_ROWS, 'utf8')).palette) { index.set(key(row), rows.length); rows.push(row); }
   for (const z of ZONES) if (fs.existsSync(path.join(RAW, z + '.json'))) for (const m of JSON.parse(fs.readFileSync(path.join(RAW, z + '.json'), 'utf8')).materials.map(button)) { const k = KIND(m); if (k === 'print' || k === 'screen' || k === 'glass') continue; const r = rowOf(m), id = key(r); if (!index.has(id)) { index.set(id, rows.length); const touch = TOUCH.find(([name]) => m.name.startsWith(name))?.[1]; rows.push({ name: m.name.replace(/\.\d+$/, '').slice(0, 40), ...r, ...(touch ? { touch } : {}) }); } }
   // bike, jacket and the Javelin over the hall are drawn as the machines are: their finishes are rows too
   const x = JSON.parse(fs.readFileSync(path.join(RAW, 'exhibits.json'), 'utf8')), b = fs.readFileSync(path.join(RAW, 'exhibits.bin')); for (const o of x.objects) if (['bike', 'jacket', 'javelin'].includes(o.key)) { const [at, , n] = o.material, used = new Set(new Uint16Array(b.buffer.slice(b.byteOffset + at, b.byteOffset + at + 2 * n))); for (const i of [...used].sort((p, q) => p - q)) { const m = woven(x.materials[i]), r = rowOf(m), id = key(r); if (!index.has(id)) { index.set(id, rows.length); rows.push({ name: m.name.slice(0, 40), ...r }); } } }

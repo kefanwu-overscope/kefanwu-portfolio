@@ -53,7 +53,7 @@ the page's time, timers and frames moved by hand, real input in between) serves 
 **What the frame took over (29 December 2026).** What thirteen finished games had each put right for themselves is now in the frame: the place of 3-2-1 and GO, "Back to the arcade" on one line, no key named
 to a finger, room for the plates on an upright tablet, a dark strip behind the arrow of a fader, plates under the last sentence and the facts, buttons that can be read while closed, the map under a running chain, the box round the thumbs' pads. The thirteen games' own rules for these were taken out when the games were joined (branch `play-games`); a game's own rule still wins over the frame's, so add one only for what no other game needs.
 
-## 2. One line for each game: `play/20270119/names.js`
+## 2. One line for each game: `play/20270203/names.js`
 
 **The name and the sentence stand in one table, `PLAYS` in `shell.js`** (`title`, `sign`, `line`); `nameOf()` reads them there, and a name that a row does not break is set as large as it fits. Here: where the name breaks and how large each line stands, **the one accent colour**, and what is loaded. Nothing else in the folder names a game's
 colour. `COLORS` has red, orange, yellow, green, cyan, each with the letters that go on it (contrast 4.5 or more, tested). No violet.
@@ -204,7 +204,7 @@ at each state, what lies out of reach behind the game, and 0.45 s after a result
 ## 8. Style and checks
 
 Sources are `look/src/look-a.u.css`, `look-a-play.u.css`, `race-hud.u.css` (`40u` is 40 units). **Never edit the built files**: `node look/units.cjs` writes
-`play/20270119/look-a.css` and the others, `--check` says if one is old (tested). `hud.css` (surface, curtain, spoken words) is written by hand.
+`play/20270203/look-a.css` and the others, `--check` says if one is old (tested). `hud.css` (surface, curtain, spoken words) is written by hand.
 
     node look/interface-check.cjs --out <folder> [--games weld] [--states run,start] [--sizes 390x844] [--grounds picture,white,black] [--jobs 3]
 

@@ -1,6 +1,10 @@
 # The hall for the web
 
-The drawn hall (`hall-vN.blend`, opened read-only) becomes the packed files in `assets/play/20270122/hall/`. This page: how they are made, what a zone still needs, what it may weigh, traps. What the browser does with them is in `hall-web.md`.
+The drawn hall (`hall-vN.blend`, opened read-only) becomes the packed files in `assets/play/20270203/hall/`. Only what changed on 2026-12-30 lies there; its manifest names the rest by the way to `../../20270122/hall/`, which is live and never changes. This page: how they are made, what a zone still needs, what it may weigh, traps. What the browser does with them is in `hall-web.md`.
+
+## A new dated folder with only some zones made again
+
+Begin it with a copy of the live `manifest.json` (and the folders `models`, `loose`, `pic`), then `HALL_OUT=<new folder> HALL_ROWS=<live manifest.json> node make.mjs <zones>` and `node share.mjs <live folder> <new folder> --pictures`. `HALL_ROWS` keeps every row of the palette at its number, so zones that were not made again keep their colours; `share.mjs` drops what is the same and points at it.
 
 ## The whole way, command by command
 
@@ -45,7 +49,7 @@ Zones: `room sign sign-phone entrance racing showpiece center music workshop poo
 | pack | `lib.mjs` | GLB, 16-bit places, 8-bit normals, gzip |
 | published models | `slim.mjs` | Smelly, the FTC robot, the CFD body and the race car in the site's own files weigh 380 to 830 KB. From the same file, same finishes and parts, with fewer triangles and numbers on a net: 63 to 175 KB. The race car goes through without its driver and with an inside of its own (`finish: 'race-car'`). `error` = metres a face may move in the hall; every piece that hangs together is thinned by itself and must keep its box. `SLIM` names them; the others are fetched as the site has them |
 | phones | `phone.mjs` | from the packed files, by the repository's meshoptimizer: `<zone>.p.glb.gz`, `<zone>.far.p.glb.gz`, `loose/<item>.*.p.glb.gz`. `ERROR` = by how many metres a face may move (2 to 7 mm). Where a drawing would lose its outline, the measure is halved until it does not; machines' names in light copies stay as they are |
-| screens | `screens.cjs` | the games with the chosen interface, run by their own autopilot. `node screens.cjs [machine[@seconds],...\|all] [--from <branch>] [--check]`: each from its own branch (`LIST`), or all from one joined branch; a game that does not start keeps the picture it had, and the table at the end says so; `--check` lays all pictures on one sheet. POOL SNIPER (the table is the game), BEAT THE CURE (a clock) and STRETCH GOAL (a tower of lamps) have no screen |
+| screens | `screens.cjs` | the games with the chosen interface, run by their own autopilot. `node screens.cjs [machine[@seconds],...\|all] [--from <branch>] [--check]`: each from its own branch (`LIST`), or all from one joined branch; a game that does not start keeps the picture it had, and the table at the end says so; `node screens-put.mjs <the machine's name for it>` then writes the WebP files and the manifest's rows without the scene (done so for TIG MASTER and POINT CLOUD NINE, `-10`). `--check` lays all pictures on one sheet. POOL SNIPER (the table is the game), BEAT THE CURE (a clock) and STRETCH GOAL (a tower of lamps) have no screen |
 
 Check: `node files-check.cjs <folder> <name:files=center:ride> ...` takes pictures of the files alone, `node encode-check.cjs` proves the light in Chrome, `node --test tools/play-tests/hall-export.test.mjs`.
 

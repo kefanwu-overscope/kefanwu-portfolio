@@ -526,7 +526,7 @@ for (const {path, from, value, add} of kit.edits) {
 }
 const poolCard = (await read('index.html')).split('id="project-pool"')[1].split('</article>')[0];
 assert.equal(poolCard.match(/<p class="project-sub">(.+?)<\/p>/)[1].replace(/<[^>]*>/g, ''), play.card.value);
-const keys = Object.keys(original.caseStudyData);
+const keys = Object.keys(original.caseStudyData); const shown = keys.filter((key) => !['formlabs', 'ansysCfd'].includes(key)); // two projects left the site on 2026-12-30: their records stay, their pages do not
 const homepageOrder = [...(await read('index.html')).matchAll(/<article class="project-card"[^>]*data-project="([^"]+)"/g)].map(match => match[1]);
 let checks = 0;
 async function check(name, run) {
@@ -988,12 +988,12 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     // home-models-20270120: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20270120/', 'assets/exploded/home-models-20270120/', 'assets/editorial/lines-20270120/', 'assets/detail-drawing-home-20270120/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270120.json', 'models/room-current/telecaster.833c1369549f6282.glb.gz'].includes(name) ||
     // Project Arcade: what the games and the hall bring with them (new dated folders; tools/studio-play-20270119/README.md).
-    /^assets\/play\/2027(?:01\d\d|020[12])\//.test(name);
+    /^assets\/play\/2027(?:01\d\d|020[123])\//.test(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');
 });
 
 const rendered = new Map();
-for (const key of keys) {
+for (const key of shown) {
   await check(`${key}: both modes render compact chapters and complete original evidence`, async () => {
     const main = await render(key); const studio = await render(key, { studio: true }); rendered.set(key, { main, studio });
     const editorial = current.caseStudyData[key], project = original.projectData[key], supplement = original.caseStudySupplements[key] || {};
@@ -1061,10 +1061,10 @@ await check('Scientific figures receive wide chapters; photo / CAD pairs and the
   // guides-20261222: every plot and document keeps chapter-wide (phones and tablets stack them all), and the shape adds
   // one more class. Up to 1.5 times as wide as high stands beside its text on desktop; about twice as wide slides on
   // phones; the two 16:9 CFD plots do neither. The list is exact, so a new figure has to be placed on purpose.
-  const beside = ['steering/decisions', 'steering/validation', 'scanner/decisions', 'scanner/validation', 'seat/validation', 'materialTest/constraint', 'materialTest/direction', 'materialTest/bending', 'ansysCfd/constraint', 'ansysCfd/setup', 'jacket/model', 'jacket/build-test'];
-  const slide = ['brakeSim/hardware'], fixed = ['brakeSim/validation', 'ansysCfd/mesh', 'ansysCfd/credibility'];
+  const beside = ['steering/decisions', 'steering/validation', 'scanner/decisions', 'scanner/validation', 'seat/validation', 'materialTest/constraint', 'materialTest/direction', 'materialTest/bending', 'jacket/model', 'jacket/build-test'];
+  const slide = ['brakeSim/hardware'], fixed = ['brakeSim/validation'];
   let pairedCount = 0; const seen = new Set();
-  for (const key of keys) for (const h of Object.values(rendered.get(key))) {
+  for (const key of shown) for (const h of Object.values(rendered.get(key))) {
     const gallery = galleryFor(key); const supplement = current.caseStudySupplements[key] || {};
     for (const chapter of current.caseStudyData[key].chapters) {
       const section = h.document.getElementById(chapter.id); const figure = section.querySelector('.chapter-figure');
@@ -1098,7 +1098,7 @@ await check('Scientific figures receive wide chapters; photo / CAD pairs and the
 
 await check('All original gallery items remain accessible through lightbox navigation in both modes', () => {
   let references = 0;
-  for (const key of keys) {
+  for (const key of shown) {
     const gallery = galleryFor(key); references += gallery.length;
     for (const h of Object.values(rendered.get(key))) {
       const button = h.root.querySelector('[data-image]'); assert(button, key);
@@ -1114,12 +1114,12 @@ await check('All original gallery items remain accessible through lightbox navig
     }
   }
   // 100 until polish-20261222, when one CFD screenshot left (approved-edits-20261222-cfd.json).
-  assert.equal(references, 111); // the Mk.7 seat's sheet on white (2027-01-18); FTC render and three Pool Sniper stills; one worst-case life map instead of two (2026-12-27).
-  for (const key of keys) for (const h of Object.values(rendered.get(key))) assert.doesNotMatch(h.root.innerHTML, /ansys-cfd-(agent-orchestration|smooth-cp-validation)/, `${key}: the replaced chat screenshots stay out`);
+  assert.equal(references, 102); // the Mk.7 seat's sheet on white (2027-01-18); FTC render and three Pool Sniper stills; one worst-case life map instead of two (2026-12-27).
+  for (const key of shown) for (const h of Object.values(rendered.get(key))) assert.doesNotMatch(h.root.innerHTML, /ansys-cfd-(agent-orchestration|smooth-cp-validation)/, `${key}: the replaced chat screenshots stay out`);
 });
 
 await check('Archive links, initial deep links, hash changes, and retained-studio restoration open their records', async () => {
-  for (const key of keys) for (const studio of [false, true]) {
+  for (const key of shown) for (const studio of [false, true]) {
     const h = rendered.get(key)[studio ? 'studio' : 'main'];
     for (const chapter of current.caseStudyData[key].chapters) {
       const hash = `#record-chapter-${chapter.id}`; const target = h.document.getElementById(hash.slice(1));
@@ -1208,4 +1208,4 @@ await check('The page continuity bootstrap is identical on all three pages, filt
   }
 });
 
-console.log(`Passed ${checks} readability groups: 17 projects, 68 verbatim chapter archives, both page modes, 111 gallery references, and native / retained navigation. CSS geometry requires the separate browser checks.`);
+console.log(`Passed ${checks} readability groups: 17 projects, 68 verbatim chapter archives, both page modes, 102 gallery references, and native / retained navigation. CSS geometry requires the separate browser checks.`);

@@ -1,14 +1,14 @@
 # The page of Project Arcade
 
-`experience.html` with `arcade-20270122.js` and `.css` since 2026-12-29. It puts together the hall (`play/20270119/hall/`, [hall/web/README.md](hall/web/README.md)),
+`experience.html` with `arcade-20270122.js` and `.css` since 2026-12-29. It puts together the hall (`play/20270203/hall/`, [hall/web/README.md](hall/web/README.md)),
 the walking (`walk/`, [walk.md](walk.md)), the games (`shell.js`, `frame.js`, [README.md](README.md)), the project pages (`studio-navigation.js`), the résumé
 (`arcade-resume-20270122.js`, which uses `experience-resume.js`) and the sound switch. The old room and its `experience.js` are gone.
 
 ## In which order things come
 
-1. The page itself: white, "Project Arcade", a way back to the portfolio; behind it, soft and pale, a picture of the view one is about to get (`assets/play/20270122/door-wide-2.webp`, `door-upright-2.webp`, 13 and 10 KB: take new ones when the view from the door changes). The bar moves from the first second, by CSS until the script counts the files. Its `modulepreload` lines are exactly what the script imports at once: `node tools/play-tests/arcade-page.test.mjs --list` prints them, the test holds them.
+1. The page itself: white, "Project Arcade", a way back to the portfolio; behind it, soft and pale, a picture of the view one is about to get (`assets/play/20270203/home/door-wide.webp`, `assets/play/20270122/door-upright-2.webp`, 13 and 10 KB: take new ones when the view from the door changes). The bar moves from the first second, by CSS until the script counts the files. Its `modulepreload` lines are exactly what the script imports at once: `node tools/play-tests/arcade-page.test.mjs --list` prints them, the test holds them.
 2. three.js, the hall's first picture, the walking. `hall.first` resolves, the white picture gives way, one stands at the door (`cameras.wide` or `cameras.phone` of the layout).
-3. `rest()`: the project pages and their data, the door to the games, and, when the browser is idle, `frame.js`. The hall fetches its other parts as one comes near.
+3. `rest()`: the project pages and their data, the door to the games, and, when the browser is idle, `frame.js` and `ahead.js` ([load.md](load.md): a game's files come when somebody stands at its machine, walks there, points at it or goes down the list). A game asked for by the address does not wait for the project pages. The hall fetches its other parts as one comes near.
 
 Weights, zipped as the site's host sends them (`room-browser.cjs` measures them on every run): first picture 2.75 MB on a computer (limit 3.0), 1.55 MB on an upright phone and 1.97 MB on a sideways one (limit 2.0: **little room there**; whatever is added to the start has to wait for `rest()`).
 
@@ -47,7 +47,7 @@ The hall is always its own entry in the browser's history, without any of these 
 
 Film of a walk through all of it, page and all, stepped picture by picture: `node arcade-film.cjs desk|phone <out.mp4>`.
 
-`node tools/play-tests/room-browser.cjs [folder] [group]`: everything above in Chrome at 1440x900, 1024x768, 390x844 and 844x390 (about four minutes; groups: `first`, `play`, `all games`, `address`, `ten visits`, `hint race`, `sound`, `slow line`, `no line`, `context`, `still`, `no WebGL`, `gone`).
+`node tools/play-tests/room-browser.cjs [folder] [group]`: everything above in Chrome at 1440x900, 1024x768, 390x844 and 844x390 (about four minutes; groups: `first`, `play`, `all games` (each opened, started, paused and left, 1440x900 and 390x844), `address`, `ten visits`, `hint race`, `sound`, `slow line`, `no line`, `context`, `still`, `no WebGL`, `gone`).
 
 ## A new game
 

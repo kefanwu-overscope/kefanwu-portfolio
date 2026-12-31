@@ -2,18 +2,18 @@
 
 | file | |
 | --- | --- |
-| `play/20270119/jet-core.js` | the race: `STEP`, `create`, `step`, `result`, `bot`, `pose`, `effort`, gates, mishaps, chain, points, rivals, the lamp |
-| `play/20270119/jet-flight.js` | how one aircraft flies, upright and laid over |
-| `play/20270119/jet-course.js` | the course as data (`COURSE`), and the sums that turn it into a line through the air |
-| `play/20270119/jet-camera.js` | the camera as numbers: where it stands, where it looks, how wide |
-| `play/20270119/javelin.js` | the scene: joins all the parts, the hands, the framing, the reactions to the rules' events, the end |
-| `play/20270119/jet-air.js` | sky, sun, haze, water with its mirror |
-| `play/20270119/jet-real.js` | concrete, lawn and trees from pictures: loads them and lays them on |
-| `play/20270119/jet-place.js`, `jet-build.js` | the quay, the arcade's building with the climb, walls, posts, islands, trees; the builder that makes them one mesh for each material, and the shader that lets what stands in the way step aside |
-| `play/20270119/jet-gates.js` | the frames of light, the sliding window, the arrows in the air |
-| `play/20270119/jet-plane.js` | the four aircraft in three levels of detail, their propellers, their trails |
-| `play/20270119/jet-hud.js` | what this play adds to the shared interface (`look: 'race'` in `shell.js`): the aircraft in the dial, the plate that says what to press, the ring to aim at, the stick with two axes and the Stand up key, the red edge and the red calls after a mishap |
-| `play/20270119/jet-voice.js` | the sounds |
+| `play/20270203/jet-core.js` | the race: `STEP`, `create`, `step`, `result`, `bot`, `pose`, `effort`, gates, mishaps, chain, points, rivals, the lamp |
+| `play/20270203/jet-flight.js` | how one aircraft flies, upright and laid over |
+| `play/20270203/jet-course.js` | the course as data (`COURSE`), and the sums that turn it into a line through the air |
+| `play/20270203/jet-camera.js` | the camera as numbers: where it stands, where it looks, how wide |
+| `play/20270203/javelin.js` | the scene: joins all the parts, the hands, the framing, the reactions to the rules' events, the end |
+| `play/20270203/jet-air.js` | sky, sun, haze, water with its mirror |
+| `play/20270203/jet-real.js` | concrete, lawn and trees from pictures: loads them and lays them on |
+| `play/20270203/jet-place.js`, `jet-build.js` | the quay, the arcade's building with the climb, walls, posts, islands, trees; the builder that makes them one mesh for each material, and the shader that lets what stands in the way step aside |
+| `play/20270203/jet-gates.js` | the frames of light, the sliding window, the arrows in the air |
+| `play/20270203/jet-plane.js` | the four aircraft in three levels of detail, their propellers, their trails |
+| `play/20270203/jet-hud.js` | what this play adds to the shared interface (`look: 'race'` in `shell.js`): the aircraft in the dial, the plate that says what to press, the ring to aim at, the stick with two axes and the Stand up key, the red edge and the red calls after a mishap |
+| `play/20270203/jet-voice.js` | the sounds |
 | `tools/play-tests/jet-core.test.mjs` | the tests of the rules and the camera |
 | `tools/play-tests/jet-search.mjs` | the simulated visitors, and the searches behind the numbers below |
 | `tools/play-tests/jet-browser.cjs` | the test in the browser: every state at six sizes with the layout check, First score / New best / the best, keys, mouse, thumbs, autopilot, reduced motion, leaving, English |

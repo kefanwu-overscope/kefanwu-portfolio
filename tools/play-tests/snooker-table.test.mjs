@@ -1,7 +1,7 @@
 // Pool Sniper, snooker: the table, its pockets, cushions and cloth. Run: node --test tools/play-tests/snooker-table.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advance, ball, BALL, BLACK, BLUE, BROWN, CLOTH, COLOURS, CUSHIONS, GREEN, nameOf, PINK, POCKETS, SNOOKER, SPOTS, TABLE, TIPS, worth, YELLOW } from '../../play/20270119/snooker-table-data.js';
+import { advance, ball, BALL, BLACK, BLUE, BROWN, CLOTH, COLOURS, CUSHIONS, GREEN, nameOf, PINK, POCKETS, SNOOKER, SPOTS, TABLE, TIPS, worth, YELLOW } from '../../play/20270203/snooker-table-data.js';
 
 const R = BALL.radius, near = (a, b, most, text) => assert.ok(Math.abs(a - b) <= most, `${text ?? ''} ${a} is not ${b} within ${most}`);
 // a rolling ball on its way to pocket k: `turn` off the straight way in, `off` beside the middle of the mouth; is it down in the end?

@@ -7,16 +7,18 @@ Tiles run to a line in four lanes. A key for each lane plays them, and the Telec
 
 | file | what |
 |---|---|
-| `play/20270119/solo-core.js` | the rules: a solo becomes tiles, a press is judged, points, crowd, delay, pause, Endless, the bot, and helpers for the picture. 36 KB, 13 KB gzip, imports nothing |
-| `play/20270119/solo-play.js` | joins rules, band, lanes and the guitar: presses, the camera on the neck, what the page says, start, pause, result |
-| `play/20270119/solo-way.js` | the lanes: glass, tiles, tails, light, sparks; one drawing of instanced pieces, nothing about rules or music |
-| `play/20270119/solo-list.js` | the songs on the start screen (a `face` of the frame's row) |
-| `play/20270119/solo-songs.js`, `solo-band.js` | the songs and the sound (by the music's author, see their own notes; the shape both sides agreed on stands below) |
+| `play/20270203/solo-core.js` | the rules: a solo becomes tiles, a press is judged, points, crowd, delay, pause, Endless, the bot, and helpers for the picture. 36 KB, 13 KB gzip, imports nothing |
+| `play/20270203/solo-play.js` | joins rules, band, lanes and the guitar: presses, the camera on the neck, what the page says, start, pause, result |
+| `play/20270203/solo-way.js` | the lanes: glass, tiles, tails, light, sparks; one drawing of instanced pieces, nothing about rules or music |
+| `play/20270203/solo-list.js` | the twelve songs on the start screen (a `face` of the frame's row): beside the guitar a list that scrolls and brings the chosen song into sight, on a phone and in small windows one song and two arrows |
+| `play/20270203/solo-songs.js`, `solo-pieces.js`, `solo-band.js` | the songs and the sound (by the music's author, see their own notes; the shape both sides agreed on stands below) |
 | `tools/play-tests/solo-core.test.mjs` | `node --test tools/play-tests/solo-core.test.mjs` |
 | `tools/play-tests/solo-play-browser.cjs` | the game in Chrome: `timing`, `hands`, `course`, `places`, `calm`, `coming`; all of it without a word |
 | `tools/studio-play-20270119/guitar-film.cjs solo ...` | a film of two songs played by real keys or fingers on a clock moved by hand; `film-sync.py` measures its sound against its picture |
 | `tools/play-tests/solo-people.mjs` | simulated players: `node tools/play-tests/solo-people.mjs [table, habits, delay or endless] [song]`. Takes the real songs as soon as they exist |
 | `tools/play-tests/solo-standins.mjs` | four stand-ins for songs, made by rule from scales and broken chords; not music, not shipped |
+
+**30 December:** the song list changed (twelve, `solo-music.md`; the blues is gone), the rules did not. Tiles a second of the new songs: 0.9 to 2.0 on Easy, 1.2 to 3.3 on Normal, 2.0 to 6.6 on Hard.
 
 **State of the numbers:** worked out with the five songs as they stood on 29 December, after Moonlight, Summer and the Caprice were set right against the printed works. The tests and `solo-people.mjs` read the songs themselves: run both again after a song was changed. The stand-ins keep the tests firm while songs move.
 

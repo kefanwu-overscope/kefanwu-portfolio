@@ -1,7 +1,7 @@
 // The balls against known answers. Run: node --test tools/play-tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advance, ball, BALL, CLOTH, collide, copy, CUE, CUSHION, CUSHIONS, energy, G, inPlay, playOut, POCKETS, pullOf, rebound, ROLL, rub, SLIDE, speedOf, still, strike, TABLE, TIPS } from '../../play/20270119/pool-physics.js';
+import { advance, ball, BALL, CLOTH, collide, copy, CUE, CUSHION, CUSHIONS, energy, G, inPlay, playOut, POCKETS, pullOf, rebound, ROLL, rub, SLIDE, speedOf, still, strike, TABLE, TIPS } from '../../play/20270203/pool-physics.js';
 
 const R = BALL.radius, M = BALL.mass, I = 0.4 * M * R * R, STEP = 1 / 120, deg = 180 / Math.PI;
 const near = (a, b, tolerance, what = '') => assert.ok(Math.abs(a - b) <= tolerance, `${what} ${a} is not ${b} within ${tolerance}`);

@@ -1,4 +1,4 @@
-// The feeling of speed the three races share: play/20270119/race-rush.js, and tyres that hold more than weight alone in race-core.js.
+// The feeling of speed the three races share: play/20270203/race-rush.js, and tyres that hold more than weight alone in race-core.js.
 // node --test tools/play-tests/race-rush.test.mjs      (what it is for, and its numbers: tools/studio-play-20270119/race-rush.md)
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), PLAY = join(ROOT, 'play', '20270119'), base = join(ROOT, 'vendor', 'three', '0.185.0'), THREE_AT = pathToFileURL(join(base, existsSync(join(base, 'build')) ? 'build/three.module.js' : 'three.module.js')).href;
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), PLAY = join(ROOT, 'play', '20270203'), base = join(ROOT, 'vendor', 'three', '0.185.0'), THREE_AT = pathToFileURL(join(base, existsSync(join(base, 'build')) ? 'build/three.module.js' : 'three.module.js')).href;
 registerHooks({ resolve: (name, context, next) => (name === 'three' ? { url: THREE_AT, shortCircuit: true } : next(name, context)) });
 const from = (name) => import(pathToFileURL(join(PLAY, name)).href), THREE = await import('three'), { RUSH, createLens, createPosts, createSweep, createWind, paintRoad } = await from('race-rush.js'), R = await from('race-core.js'), text = readFileSync(join(PLAY, 'race-rush.js'), 'utf8');
 const run = (lens, car, seconds, more = {}) => { let o; for (let t = 0; t < seconds; t += 1 / 60) o = lens.step(car, 1 / 60, more); return { ...o }; }, near = (a, b, most, what = '') => assert.ok(Math.abs(a - b) <= most, `${what} ${a} is not within ${most} of ${b}`);

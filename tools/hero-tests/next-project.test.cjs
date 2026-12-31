@@ -46,7 +46,7 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
   };
   const toEnd = (page) => page.evaluate(() => { const box = document.querySelector(".next-section").getBoundingClientRect(); scrollTo({ top: box.top + scrollY - 130, behavior: "instant" }); });
   try {
-    for (const [size, url, next] of [[1486, "case-study.html?project=ftc", "steering"], [390, "project-3d.html?project=ansysCfd", "steering"], [1486, "case-study.html?project=seat", "lineFollower"], [390, "case-study.html?project=lineFollower", "pool"], [1486, "case-study.html?project=materialTest", "aura"], [390, "case-study.html?project=telecaster", "education"], [1486, "case-study.html?project=brakeSim", "jacket"]]) {
+    for (const [size, url, next] of [[1486, "case-study.html?project=ftc", "steering"], [390, "project-3d.html?project=ftc", "steering"], [1486, "case-study.html?project=seat", "lineFollower"], [390, "case-study.html?project=lineFollower", "pool"], [1486, "case-study.html?project=materialTest", "aura"], [390, "case-study.html?project=telecaster", "education"], [1486, "case-study.html?project=brakeSim", "jacket"]]) {
       await t.test(`${url} at ${size}: the ${next} cover arrives late, at its drawn size, and is part of the link`, async () => {
         const { ctx, page, errors, requests } = await open(size, url);
         await page.waitForTimeout(800);
@@ -95,7 +95,7 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
     });
     // The layout sheet (detail-layout-20261222.css) loads after case-study.css and sets these links larger on phones: together they must still hold one line.
     await t.test("the contact links hold one line from 320 px up", async () => {
-      const { ctx, page } = await open(390, "case-study.html?project=ansysCfd");
+      const { ctx, page } = await open(390, "case-study.html?project=ftc");
       for (const width of [320, 344, 360, 390, 430, 700]) {
         await page.setViewportSize({ width, height: 844 });
         const tops = await page.evaluate(() => [...document.querySelectorAll(".next-section .case-contact a")].map((a) => Math.round(a.getBoundingClientRect().top)));
@@ -110,22 +110,13 @@ test("the end of a project page and the start of its story", { skip: chromium ? 
       assert.equal(await page.evaluate(() => document.querySelector(".next-link").innerText.replace(/\s+/g, " ").trim().toLowerCase()), "next case / 12 pool sniper.");
       await ctx.close();
     });
-    // Off the homepage since 2026-12-24 and 2026-12-25 (owner), still open by their addresses: their pages work without a place in the list.
-    await t.test("the CFD page and Smelly have no number, and their links lead to the first project and to the project list", async () => {
-      for (const [size, url] of [[1486, "case-study.html?project=ansysCfd"], [390, "case-study.html?project=ansysCfd"], [1486, "project-3d.html?project=ansysCfd"], [390, "project-3d.html?project=ansysCfd"], [1486, "case-study.html?project=formlabs"], [390, "project-3d.html?project=formlabs"]]) {
-        const smelly = url.endsWith("formlabs"), key = url.split("=")[1];
-        const { ctx, page, errors } = await open(size, url);
-        const s = await page.evaluate(() => {
-          const kicker = document.querySelector(".hero-kicker"), label = kicker.querySelector("span"), box = (e) => e.getBoundingClientRect();
-          return { words: kicker.innerText.replace(/\s+/g, " ").trim().toLowerCase(), indent: box(label).left - box(document.querySelector("h1")).left, title: document.title, chapters: document.querySelectorAll(".chapter").length, body: document.body.innerText,
-            next: document.querySelector(".next-link").innerText.replace(/\s+/g, " ").trim().toLowerCase(), back: document.querySelector(".nav-back").getAttribute("href"), over: document.documentElement.scrollWidth - innerWidth };
-        });
-        assert.equal(s.words, smelly ? "formlabs hackathon / mechanical hardware" : "ansys fluent / pyfluent automation"); assert.ok(Math.abs(s.indent) < 3, `no gap where the number was: ${s.indent}`);
-        assert.doesNotMatch(s.body, /case \d+ \/|undefined/i); assert.match(s.title, smelly ? /^Smelly/ : /^Agent-based CFD/); assert.ok(s.chapters >= 3);
-        assert.equal(s.next, "next case / 01 mk.8 steering system."); assert.equal(s.back, "index.html#work"); assert.ok(s.over <= 0, `${url} ${size}: ${s.over}`);
-        await page.click(".nav-back"); await page.waitForURL("**/index.html#work", { timeout: 15000 });
-        assert.equal(await page.evaluate((k) => document.querySelectorAll(`a[href*="${k}"], #project-${k}`).length, key), 0, "nothing on the homepage leads to it");
-        assert.deepEqual(errors, []); await ctx.close();
+    // Taken off the site on 2026-12-30 (owner): whoever still has an address of theirs lands on the homepage's projects.
+    await t.test("the old addresses of the CFD project and Smelly lead to the homepage's projects, and nothing there leads back", async () => {
+      for (const [size, url] of [[1486, "case-study.html?project=ansysCfd"], [390, "case-study.html?project=formlabs"], [1486, "project-3d.html?project=formlabs"], [390, "project-3d.html?project=ansysCfd"], [1486, "case-study.html#ansysCfd"], [390, "project-3d.html#formlabs"], [1486, "experience.html?project=ansysCfd"], [390, "experience.html#formlabs"]]) {
+        const { ctx, page, errors, requests } = await open(size, url); await page.waitForURL("**/index.html#work", { timeout: 15000 }); await page.waitForLoadState("load");
+        await page.waitForFunction(() => Math.abs(document.querySelector("#work").getBoundingClientRect().top) < innerHeight / 2, null, { timeout: 15000 });
+        const s = await page.evaluate(() => ({ links: [...document.querySelectorAll("a[href]")].filter((a) => /formlabs|ansysCfd/.test(a.href)).length, words: /smelly|agent-based cfd/i.test(document.documentElement.innerHTML), seen: getComputedStyle(document.documentElement).visibility, over: document.documentElement.scrollWidth > innerWidth }));
+        assert.deepEqual(s, { links: 0, words: false, seen: "visible", over: false }, url); assert.ok(!requests.some((p) => /\/(ansysCfd|formlabs)[-/]/.test(p)), "none of their pictures is fetched"); assert.deepEqual(errors, [], url); await ctx.close();
       }
       const { ctx, page } = await open(1486, "case-study.html?project=lineFollower");
       assert.match(await page.evaluate(() => document.querySelector(".hero-kicker").innerText), /case 11 \/ 15/i); await ctx.close();

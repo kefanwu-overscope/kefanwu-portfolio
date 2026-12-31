@@ -1,6 +1,6 @@
-"""The nine things hidden in the dark hall of POINT CLOUD NINE, and where each can stand. Read by scan-bake.py.
+"""The nine things hidden in the dark hall of POINT CLOUD NINE, and how each is turned. Read by scan-bake.py; where they stand is the rules' affair (scan-core.js).
 Four come from the projects' published models (the hall's own assets); the other five are drawn here. Sizes are display sizes, as everywhere in the hall.
-A thing's own front looks to -y; the scanner looks down the hall from its booth at the far end, so a turn near 180 shows it the front. Metres, degrees."""
+A thing's own front looks to -y. Metres, degrees."""
 import math, bpy
 from mathutils import Matrix, Vector, Euler
 import kit
@@ -86,16 +86,8 @@ def aircraft():
     o = _own('javelin', 3.0, (0, 0, 0), 0.); p = Part('t_wires'); m = alu(col=(.6, .61, .62), rough=.3); [p.cyl(.0035, 2., (x, y, .42), m, seg=8) for x, y in ((-.42, 0), (.42, 0))]; return [o, p.place()]      # it hangs on two wires
 
 
-# name: what is asked for. spots: the first is the easiest, the last the hardest. at (x, y, z); z None: on whatever is there, looked for from `top` down.
-# A thing looks at the scanner; `turn` is how far it is turned away from that. scale: larger where it stands far off.
+# name: what is asked for; turn: how far it is turned away from the eye, degrees.
 THINGS = [
-    dict(id='cone', name='Cone', make=cone, spots=[dict(at=(.75, 16.1, 0), turn=20), dict(at=(-3.95, 17.4, None), top=1.6, turn=12), dict(at=(2.95, 9.7, 0), turn=20)]),
-    dict(id='eight', name='8-ball', make=eight, spots=[dict(at=(-1.35, 16.2, 0), turn=-12), dict(at=(-3.95, 16.95, None), top=3.2, turn=8), dict(at=(-2.55, 8.55, None), turn=10, scale=1.15)]),
-    dict(id='tire', name='Tire', make=tire, spots=[dict(at=(-2.35, 14.8, 0), turn=-42), dict(at=(-3.55, 13.0, 0), turn=30), dict(at=(-5.2, 10.4, 0), turn=-25, scale=1.1)]),
-    dict(id='guitar', name='Guitar', make=guitar, spots=[dict(at=(.35, 13.8, 0), turn=-14), dict(at=(-5.2, 12.8, 0), turn=12), dict(at=(6.3, 5.3, 0), turn=8, scale=1.1)]),
-    dict(id='trophy', name='Trophy', make=trophy, spots=[dict(at=(3.4, 16.4, None), top=1.6, turn=-14), dict(at=(-2.75, 11.0, 0), turn=12), dict(at=(-3.7, 8.45, None), turn=-10, scale=1.1)]),
-    dict(id='disc', name='Brake disc', make=disc, spots=[dict(at=(1.45, 14.5, 0), turn=22), dict(at=(2.6, 12.2, 0), turn=-24), dict(at=(6.7, 15.1, 0), turn=20)]),
-    dict(id='headphones', name='Headphones', make=headphones, spots=[dict(at=(-3.75, 16.35, None), top=1.6, turn=24), dict(at=(-3.15, 16.95, None), top=3.2, turn=-20), dict(at=(5.9, 9.0, 0), turn=16, scale=1.45)]),
-    dict(id='duck', name='Rubber duck', make=duck, spots=[dict(at=(-2.65, 16.3, 0), turn=38), dict(at=(4.3, 17.05, None), top=1.6, turn=-35), dict(at=(-6.15, 4.9, 0), turn=30, scale=2.)]),
-    dict(id='aircraft', name='Aircraft', make=aircraft, spots=[dict(at=(-.2, 11.2, 3.55), turn=-62), dict(at=(4.4, 14.2, 3.45), turn=40), dict(at=(-5.6, 11.2, 2.75), turn=-40)]),
+    dict(id='cone', name='Cone', make=cone, turn=20), dict(id='eight', name='8-ball', make=eight, turn=-12), dict(id='tire', name='Tire', make=tire, turn=-38), dict(id='guitar', name='Guitar', make=guitar, turn=-14), dict(id='trophy', name='Trophy', make=trophy, turn=-12),
+    dict(id='disc', name='Brake disc', make=disc, turn=22), dict(id='headphones', name='Headphones', make=headphones, turn=22), dict(id='duck', name='Rubber duck', make=duck, turn=38), dict(id='aircraft', name='Aircraft', make=aircraft, turn=40),
 ]

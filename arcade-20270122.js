@@ -1,15 +1,15 @@
-// Project Arcade, the page (experience.html): the hall one walks through (play/20270119/hall), the walking (play/20270119/walk), the games (play/20270119/shell.js),
+// Project Arcade, the page (experience.html): the hall one walks through (play/20270203/hall), the walking (play/20270203/walk), the games (play/20270203/shell.js),
 // the project pages (studio-navigation.js), the résumé, the sound switch and the way back. How it works: tools/studio-play-20270119/arcade.md.
 //
 // First comes only what the first picture needs. Everything else is fetched while the visitor looks at it (`rest`).
 import * as THREE from 'three';
-import { createHall } from './play/20270119/hall/hall-scene.js';
-import { createWalk } from './play/20270119/walk/walk.js';
-import { readHall } from './play/20270119/walk/walk-hall.js';
-import { namesOf, offersOf, placeOfGame, placeOfProject } from './play/20270119/walk/walk-places.js';
-import { createPlayGate, findPlay, readyPlays } from './play/20270119/shell.js?v=play-20270119';
+import { createHall } from './play/20270203/hall/hall-scene.js';
+import { createWalk } from './play/20270203/walk/walk.js';
+import { readHall } from './play/20270203/walk/walk-hall.js';
+import { namesOf, offersOf, placeOfGame, placeOfProject } from './play/20270203/walk/walk-places.js';
+import { createPlayGate, findPlay, readyPlays } from './play/20270203/shell.js?v=play-20270203';
 
-const LAYOUT = 'tools/studio-play-20270119/hall/layout.json', HALL = 'assets/play/20270122/hall/'; // (experience.html fetches both files ahead under these names)
+const LAYOUT = 'tools/studio-play-20270119/hall/layout.json', HALL = 'assets/play/20270203/hall/'; // (experience.html fetches both files ahead under these names)
 const RETURN = 'kw-studio-project-return', SOUND = 'kw_snd', LOST = 'kw-arcade-lost';
 const $ = (selector) => document.querySelector(selector), html = document.documentElement, canvas = $('#exp-canvas'), loader = $('.arcade-loader'), bar = $('.arcade-bar'), note = $('.arcade-note');
 const stillness = matchMedia('(prefers-reduced-motion: reduce)'), reduced = () => stillness.matches, coarse = matchMedia('(pointer: coarse)').matches;
@@ -26,7 +26,9 @@ const asked = (() => {
 const listed = Object.fromEntries([...document.querySelectorAll('.arcade-plain li')].map((li) => [new URL(li.querySelector('a').href).searchParams.get('project'), { title: li.querySelector('a').textContent, kicker: li.querySelector('small')?.textContent || '' }]));
 function oldLink() {
   if (document.body.classList.contains('studio-project-open')) return false;
-  let key = ''; try { key = decodeURIComponent(location.hash.slice(1)); } catch {} if (!Object.hasOwn(listed, key)) return false;
+  let key = ''; try { key = decodeURIComponent(location.hash.slice(1)); } catch {}
+  if (/^(formlabs|ansysCfd)$/.test(asked.project || key)) { location.replace('index.html#work'); return true; } // two projects that are no longer on the site
+  if (!Object.hasOwn(listed, key)) return false;
   location.replace(`project-3d.html#${encodeURIComponent(key)}`); return true;
 }
 addEventListener('hashchange', oldLink);
@@ -52,12 +54,13 @@ async function start() {
   canvas.addEventListener('webglcontextlost', () => { lost = true; arm(); if (!gate?.active) say('The picture was lost. It is coming back.'); setTimeout(() => lost && again(), 8000); }); canvas.addEventListener('webglcontextrestored', () => { lost = false; again(); });
   const [layout, manifest] = await Promise.all([json(LAYOUT), json(`${HALL}manifest.json`)]), floor = readHall(layout, { names: namesOf({ projects: listed }) });
   const at = stood(), place = at ? null : asked.play ? placeOfGame(floor, asked.play.key) : Object.hasOwn(listed, asked.project || '') ? placeOfProject(floor, asked.project) : null;
-  walk = createWalk({ hall: floor, camera, surface: canvas, at: at || door(layout), reduced, offers: offersOf(), onOpen: open, hints: !at }); walk.resize(innerWidth, innerHeight);
+  walk = createWalk({ hall: floor, camera, surface: canvas, at: at || door(layout), reduced, offers: offersOf(), onOpen: open, onAim: (place, why) => gate?.aim(place?.game && findPlay(place.game)?.ready ? place.game : null, why), hints: !at }); walk.resize(innerWidth, innerHeight);
   if (place) { void walk.go(place.id, { cut: true, view: !asked.play?.ready }); walk.update(0); } walk.hold('loading');
   hall = await createHall({ renderer, camera, base: HALL, manifest, phone: coarse, onLevel: (level) => { html.dataset.level = level; } }); size(); await hall.first;
   if (!performance.getEntriesByName('hall-first').length || !hall.scene.getObjectByName('room')) throw new Error('The hall did not come.');
   done(); if (html.dataset.enter !== undefined) { html.dataset.state = 'entrance'; $('.arcade-word').textContent = ''; void rest(); await entered(); canvas.focus({ preventScroll: true }); } html.dataset.state = 'ready'; loader.classList.add('is-done'); setTimeout(() => loader.remove(), reduced() ? 0 : 500); bar.hidden = false; const direct = asked.play?.ready || (place && asked.project); if (!direct) { walk.free('loading'); tune(); } arm(); performance.mark('arcade-ready');
-  hall.enliven(reduced() ? 0 : 12); await rest(); if (direct) { walk.free('loading'); if (asked.play) void play(asked.play.key, { mode: asked.mode, seed: asked.seed, history: asked.kept ? 'kept' : 'push' }); else openProject(asked.project); }
+  hall.enliven(reduced() ? 0 : 12); gateway(); const rests = rest(); if (!asked.play?.ready) await rests; if (direct) { // (a game asked for by the address does not wait for the project pages)
+     walk.free('loading'); if (asked.play) void play(asked.play.key, { mode: asked.mode, seed: asked.seed, history: asked.kept ? 'kept' : 'push' }); else openProject(asked.project); }
 }
 // The approved view, just inside the door; an upright window has its own.
 function door(layout) { const { position: [x, y, z], target } = layout.cameras[innerWidth < innerHeight ? 'phone' : 'wide'], [dx, dy] = [target[0] - x, target[1] - y]; return { x, y, yaw: Math.atan2(-dx, dy), pitch: Math.atan2(target[2] - z, Math.hypot(dx, dy)) }; }
@@ -156,13 +159,14 @@ const inHall = () => heard && !gone && !document.hidden && html.dataset.state ==
 const ASKED = () => navigator.userActivation?.hasBeenActive ?? true; // (a browser lets sound begin with a press only)
 function tune() {
   if (!inHall()) { if (gate?.active || wished) played = true; ground?.leave(!heard ? 'off' : document.hidden ? 'hidden' : 'game'); return; } if (ground) { ground.enter(); return; } if (!ASKED()) return;
-  asking ||= import('./play/20270119/hall/hall-sound.js').then(({ createHallSound }) => { ground = createHallSound({ context: window.arcadeClock || null, places: walk.hall.places.filter((place) => place.kind === 'game'), phone: coarse, after: played ? 'game' : 'first' }); if (inHall()) ground.enter(); }, (error) => { asking = null; console.warn('[arcade] the hall\'s sound', error); });
+  asking ||= import('./play/20270203/hall/hall-sound.js').then(({ createHallSound }) => { ground = createHallSound({ context: window.arcadeClock || null, places: walk.hall.places.filter((place) => place.kind === 'game'), phone: coarse, after: played ? 'game' : 'first' }); if (inHall()) ground.enter(); }, (error) => { asking = null; console.warn('[arcade] the hall\'s sound', error); });
 }
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (heard) tune(); }, { capture: true, passive: true });
 addEventListener('pagehide', () => { gone = true; ground?.cut(); }); addEventListener('pageshow', () => { if (gone) { gone = false; tune(); } });
 
 /* ---------- what comes after the first picture ---------- */
-let resting = null;
+let resting = null, rested = false;
+function gateway() { host.renderer = renderer; return gate ||= createPlayGate(host); }
 const script = (src) => new Promise((yes, no) => { const node = document.createElement('script'); node.src = src; node.onload = yes; node.onerror = () => no(new Error(src)); document.head.append(node); });
 function rest() {
   return resting ||= (async () => {
@@ -172,15 +176,15 @@ function rest() {
       const [{ createStudioNavigation }] = await Promise.all([import('./studio-navigation.js?v=arcade-20270122'), window.projectData || script('project-data.js?v=real-20270118')]);
       pages = createStudioNavigation({ onActiveChange(active) { if (active) { walk.hold('project'); tune(); } else { covered = false; arm(); hall.touch(); hall.frame(0); walk.free('project'); tune(); } }, onCovered() { covered = true; arm(); } });
     } catch (error) { console.warn('[arcade] project pages open by themselves', error); }
-    void document.fonts?.load('600 16px Inter'); host.renderer = renderer; gate = createPlayGate(host); if (software()) offerPages();
-    (globalThis.requestIdleCallback || setTimeout)(() => { import('./play/20270119/frame.js').catch(() => {}); }); // what every game needs, so that the first one opens sooner
+    void document.fonts?.load('600 16px Inter'); gateway(); rested = true; if (software()) offerPages();
+    (globalThis.requestIdleCallback || setTimeout)(() => { void gate.prepare(); }); // what every game needs, so that the first one opens sooner
   })();
 }
 
 /* ---------- for tests and films ---------- */
 window.__exp = {
   THREE, asked, get renderer() { return renderer; }, get camera() { return camera; }, get scene() { return hall?.scene; }, get hall() { return hall; }, get walk() { return walk?.hooks; }, get play() { return gate?.hooks; }, get gate() { return gate; }, get pages() { return pages?.snapshot() || null; }, get reader() { return reader?.state() || null; },
-  get state() { return failed ? 'failed' : gate?.active ? 'game' : pages?.snapshot().open ? 'project' : reader ? 'resume' : html.dataset.state === 'ready' ? 'hall' : html.dataset.state === 'entrance' ? 'entrance' : 'loading'; }, get rested() { return !!gate; }, get owner() { return owner; }, get sound() { return { on: heard, hums: !!ground?.audio.running }; }, get ground() { return ground; }, plays: () => readyPlays().map((one) => one.key),
+  get state() { return failed ? 'failed' : gate?.active ? 'game' : pages?.snapshot().open ? 'project' : reader ? 'resume' : html.dataset.state === 'ready' ? 'hall' : html.dataset.state === 'entrance' ? 'entrance' : 'loading'; }, get rested() { return rested; }, get owner() { return owner; }, get sound() { return { on: heard, hums: !!ground?.audio.running }; }, get ground() { return ground; }, plays: () => readyPlays().map((one) => one.key),
   counts: () => ({ textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, programs: renderer.info.programs.length, nodes: document.querySelectorAll('*').length }), open: (id, what) => open(walk.hall.places.find((place) => place.id === id), what), lose: () => renderer.forceContextLoss(),
 };
 start().catch(fail);

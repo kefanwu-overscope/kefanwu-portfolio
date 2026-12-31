@@ -2,7 +2,7 @@
 
 How the files are made: `README.md` beside this file (scene to files, one command per zone). This page is about what the browser does with them.
 
-## Files (`play/20270119/hall/`)
+## Files (`play/20270203/hall/`)
 
 | File | What it does |
 |---|---|
@@ -20,7 +20,7 @@ How the files are made: `README.md` beside this file (scene to files, one comman
 | `hall-quality.js` | four levels, which one to begin with, when to step down |
 
 ```js
-const hall = await createHall({ renderer, camera, base: 'assets/play/20270122/hall/' });
+const hall = await createHall({ renderer, camera, base: 'assets/play/20270203/hall/' });
 await hall.first;            // first picture complete: performance mark `hall-first`
 hall.frame(seconds);         // each frame after the camera has moved; true if it drew
 hall.sleep(); hall.wake();   // a game has the screen in between
@@ -193,7 +193,7 @@ The published models of the projects (site files that a visitor may have already
 
 - `createHall()` takes and gives what it did before; nothing in the page needs a change.
 - Take `assets/play/20270122/hall/` whole from this branch, `manifest.json` included. New there: `items[].sign`. Files that nothing names any more are deleted.
-- `play/20270119/hall/` belongs together with these files (new surfaces `film`, `cloth`, `beam`): never one without the other.
+- `play/20270203/hall/` belongs together with these files (new surfaces `film`, `cloth`, `beam`): never one without the other.
 
 - Changed on 29 December for the likeness with the drawings, after the branch had its zones: `hall-materials.js`, `hall-models.js`, `hall-scene.js`, `hall-sky.js`, `hall-tone.js`, `hall-quality.js`, `hall-manifest.js`, `hall-lamps.js` and the files in `assets/play/20270122/hall/`. `createHall()` and everything `hall-scene.js` gives out are the same. Inside: `createModelLoader({ signal, room, onBytes })` now wants the paints' shared values (`room: kit.shared`), without them the projects' models are drawn as three.js does it.
 

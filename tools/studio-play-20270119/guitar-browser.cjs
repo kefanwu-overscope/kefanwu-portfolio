@@ -10,7 +10,7 @@ const server = http.createServer((q, r) => { const url = q.url.split('?')[0]; if
   try {
     await page.goto(base);
     const same = await page.evaluate(async () => { // the worklet, in an offline context, against the same class on the page
-      const { guitarSound } = await import('/play/20270119/guitar-voice.js'), { GuitarVoice } = await import('/play/20270119/guitar-dsp.js'), { GUITARS } = await import('/play/20270119/guitar-map.js'), out = {};
+      const { guitarSound } = await import('/play/20270203/guitar-voice.js'), { GuitarVoice } = await import('/play/20270203/guitar-dsp.js'), { GUITARS } = await import('/play/20270203/guitar-map.js'), out = {};
       const list = [0, 2, 2, 1, 0, 0].map((f, s) => ({ t: 'pluck', s, f, v: 0.7, d: 0.02 * s })), pickups = GUITARS.telecaster.pickups, rate = 48000, n = 48000;
       const voice = new GuitarVoice(rate, { pickups }), want = new Float32Array(n); voice.handle({ t: 'control', pickup: 0, volume: 1, tone: 1, level: 1 }); list.forEach((e) => voice.handle(e)); const right = new Float32Array(n); for (let i = 0; i < n; i += 128) voice.process(want.subarray(i, i + 128), right.subarray(i, i + 128));
       for (const kind of ['worklet', 'page']) {
@@ -21,7 +21,7 @@ const server = http.createServer((q, r) => { const url = q.url.split('?')[0]; if
       }
       return out;
     });
-    const shut = await page.evaluate(async () => { const { guitarSound } = await import('/play/20270119/guitar-voice.js'); window.heard = []; for (const n of ['pointerdown', 'pointerup']) document.addEventListener(n, () => window.heard.push([Math.round(performance.now()), n]), true); window.sound = guitarSound({ pickups: (await import('/play/20270119/guitar-map.js')).GUITARS.telecaster.pickups, onstate: (s) => window.heard.push([Math.round(performance.now()), s]) }); window.sound.guard(document.body); window.sound.send([{ t: 'pluck', s: 5, f: 0, v: 0.7 }]); return window.sound.state; });
+    const shut = await page.evaluate(async () => { const { guitarSound } = await import('/play/20270203/guitar-voice.js'); window.heard = []; for (const n of ['pointerdown', 'pointerup']) document.addEventListener(n, () => window.heard.push([Math.round(performance.now()), n]), true); window.sound = guitarSound({ pickups: (await import('/play/20270203/guitar-map.js')).GUITARS.telecaster.pickups, onstate: (s) => window.heard.push([Math.round(performance.now()), s]) }); window.sound.guard(document.body); window.sound.send([{ t: 'pluck', s: 5, f: 0, v: 0.7 }]); return window.sound.state; });
     const t0 = await page.evaluate(() => Math.round(performance.now())); await page.tap('#b'); await page.waitForFunction(() => window.sound.state === 'running', null, { timeout: 5000 });
     const open = await page.evaluate(() => ({ state: window.sound.state, way: window.sound.way, delay: window.sound.delay, heard: window.heard })); await page.waitForTimeout(400);
     const later = await page.evaluate(() => ({ delay: window.sound.delay })); const files = await page.evaluate(() => performance.getEntriesByType('resource').map((r) => `${r.name.split('/').pop()} ${r.initiatorType} ${r.decodedBodySize}`));

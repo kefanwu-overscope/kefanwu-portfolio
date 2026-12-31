@@ -1,10 +1,10 @@
-// The brake play's rules: play/20270119/brake-core.js.
+// The brake play's rules: play/20270203/brake-core.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as B from '../../play/20270119/brake-core.js';
-import { CAR, G } from '../../play/20270119/race-core.js';
-import { LARGER } from '../../play/20270119/race-course.js';
+import * as B from '../../play/20270203/brake-core.js';
+import { CAR, G } from '../../play/20270203/race-core.js';
+import { LARGER } from '../../play/20270203/race-course.js';
 import { crowd } from './brake-people.mjs';
 
 const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');

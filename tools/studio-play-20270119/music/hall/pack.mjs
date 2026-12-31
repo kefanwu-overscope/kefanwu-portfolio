@@ -1,4 +1,4 @@
-// The hall's two layers as files for the player (play/20270119/music.js): one set for a computer, one for a phone. Same form as ../../music-pack.mjs (every frame 24 ms, stands for itself, kbps * 3 bytes;
+// The hall's two layers as files for the player (play/20270203/music.js): one set for a computer, one for a phone. Same form as ../../music-pack.mjs (every frame 24 ms, stands for itself, kbps * 3 bytes;
 // the loop's end before it, its beginning behind it), but at 24000 samples a second: a frame of that kind is as long and as large as one of 48000, so the player reads it as it is, and at 24 to 64 kbit/s
 // the coder has twice the bits for each tone. What is lost: everything above about 11 kHz (here only the breath of the cymbal and the shaker).
 //   node pack.mjs try            how far each layer is from its original at each rate, band by band (decoded by ffmpeg)

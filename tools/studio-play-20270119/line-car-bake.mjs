@@ -1,7 +1,7 @@
 // HOLD THE LINE's cars, cut from the project's own published model: near (the visitor's), far (the three others) and shade (what throws the shadow).
 //   node tools/studio-play-20270119/line-car-bake.mjs <out folder>
 // Every visible part keeps its place, colour and finish; only triangles too small to be seen on the track go. One file, one drawing per car: what a part is made
-// of travels with its corners. Axes: x forward from the axle, y up from the floor, z to the right; metres. Read by play/20270119/line-model.js.
+// of travels with its corners. Axes: x forward from the axle, y up from the floor, z to the right; metres. Read by play/20270203/line-model.js.
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';

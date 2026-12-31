@@ -16,7 +16,7 @@ const db = (v) => 20 * Math.log10(v + 1e-9), rms = (x, from, n) => { let s = 0; 
 // how many cents from the wanted pitch: the strongest place near the lowest three partials
 const cents = (x, from, n, rate, hz) => { let best = 0, most = -1; for (let c = -60; c <= 60; c += 1) { const f = hz * 2 ** (c / 1200), v = partial(x, from, n, rate, f) + partial(x, from, n, rate, 2 * f) + partial(x, from, n, rate, 3 * f); if (v > most) { most = v; best = c; } } return best; };
 (async () => {
-  const { GuitarVoice } = await import(pathToFileURL(path.join(ROOT, 'play/20270119/guitar-dsp.js'))), { GUITARS, MIDI } = await import(pathToFileURL(path.join(ROOT, 'play/20270119/guitar-map.js'))), lab = await bench(); let got;
+  const { GuitarVoice } = await import(pathToFileURL(path.join(ROOT, 'play/20270203/guitar-dsp.js'))), { GUITARS, MIDI } = await import(pathToFileURL(path.join(ROOT, 'play/20270203/guitar-map.js'))), lab = await bench(); let got;
   try {
     const page = await lab.open(`play=${key}&room=0&project=none&sound=1`, {}, (p) => p.addInitScript(EAR)); await page.phase('start'); await page.settled(); await page.click('.play-red'); await page.phase('running'); await page.waitForTimeout(1700); await page.evaluate(() => { window.__guitar.log(true); window.__ear.presses.length = 0; });
     const place = (s, f) => page.evaluate(([a, b]) => window.__guitar.place(a, b), [s, f]), press = async (s, f, hold = 520, rest = 420) => { const [x, y] = await place(s, f); await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(hold); await page.mouse.up(); await page.waitForTimeout(rest); };

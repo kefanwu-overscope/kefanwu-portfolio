@@ -5,10 +5,10 @@
 //   node tools/play-tests/line-search.mjs habits [seeds]     simple habits of a good driver: P alone, two places only, no I ...
 //   node tools/play-tests/line-search.mjs rule               the rule of the game: from loose to tight, time and knocks, per kind of road
 //   node tools/play-tests/line-search.mjs sets [seconds]     looks for better places for the faders than SETS
-import * as core from '../../play/20270119/line-core.js';
-import { ORDER, road, thingAt } from '../../play/20270119/line-course.js';
-import { STEP, drive, heldBack, newCar } from '../../play/20270119/line-car.js';
-import { chance } from '../../play/20270119/race-core.js';
+import * as core from '../../play/20270203/line-core.js';
+import { ORDER, road, thingAt } from '../../play/20270203/line-course.js';
+import { STEP, drive, heldBack, newCar } from '../../play/20270203/line-car.js';
+import { chance } from '../../play/20270203/race-core.js';
 
 export const mean = (list, of = (x) => x) => list.reduce((sum, one) => sum + of(one), 0) / list.length;
 const { SETS } = core, FLAT = (name) => name === 'straight' || name === 'bridge', each = (of) => Object.fromEntries(Object.entries(SETS).map(([name, places]) => [name, of(name, places)]));

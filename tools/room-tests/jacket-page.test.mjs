@@ -92,7 +92,7 @@ test('Every picture is a render or a drawn chart, is on disk at the size the pag
 
 test('The page stands at place 04 in every list, with one name', () => {
   const home = text('index.html'), order = [...home.matchAll(/<article class="project-card"[^>]*data-project="(\w+)"/g)].map((m) => m[1]);
-  const pages = [...order, 'formlabs', 'ansysCfd']; // (Smelly left the homepage on 2026-12-25, the CFD project the day before: their pages are listed last, without a number)
+  const pages = [...order]; // (Smelly and the CFD project left the homepage in December 2026 and the whole site on 2026-12-30)
   assert.equal(order.length, 15); assert.equal(order[3], 'jacket'); assert.deepEqual([page.number, caseStudyData.brakeSim.next, page.next], ['04', 'jacket', 'scanner']);
   const card = /<article class="project-card" id="project-jacket"[\s\S]*?<\/article>/.exec(home)[0];
   assert.ok(card.includes(`<h3><a class="card-open" href="case-study.html?project=jacket">${project.title}</a></h3>`));
@@ -100,12 +100,12 @@ test('The page stands at place 04 in every list, with one name', () => {
   assert.match(card, /alt="A translucent white jacket worn under a (dark green and )?black backpack, [^"]+"/);
   for (const file of ['case-study.html', 'project-3d.html']) {
     const html = text(file), links = [...html.matchAll(new RegExp(`<a href="${file}\\?project=(\\w+)">([^<]+) →</a>`, 'g'))]; assert.deepEqual(links.map((m) => m[1]), pages, `${file}: links without JavaScript`); assert.equal(links[3][2], project.title);
-    const start = /\^\(([\w|]+)\)\$/.exec(html); if (start) assert.deepEqual(start[1].split('|'), pages, `${file}: covers that start early`);
+    const start = /\^\((steering[\w|]+)\)\$/.exec(html); if (start) assert.deepEqual(start[1].split('|'), pages, `${file}: covers that start early`);
     assert.match(html, /k==="jacket"\?"jacket-20261223\/"/, file); assert.match(html, /fifteen engineering projects/); assert.doesNotMatch(html, /[Ss]ixteen engineering|[Ss]eventeen/);
   }
   assert.deepEqual([...text('sitemap.xml').matchAll(/case-study\.html\?project=(\w+)</g)].map((m) => m[1]), pages);
-  // Project Arcade: its list without 3D has every project in the order of the homepage, and then the two that are not on it.
-  assert.deepEqual([...text('experience.html').matchAll(/<li><a href="case-study\.html\?project=(\w+)">/g)].map((m) => m[1]), [...order, 'ansysCfd', 'formlabs']);
+  // Project Arcade: its list without 3D has every project in the order of the homepage.
+  assert.deepEqual([...text('experience.html').matchAll(/<li><a href="case-study\.html\?project=(\w+)">/g)].map((m) => m[1]), order);
   for (const w of [480, 960, 1200, 1800]) { const file = `assets/editorial/${/home-models-\d{8}/.exec(card)[0]}/jacket-wide-${w}.webp`, hash = createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex').slice(0, 12); assert.ok(card.includes(`${file}?v=${hash} ${w}w`), file); }
 });
 

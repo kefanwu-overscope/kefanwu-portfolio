@@ -4,19 +4,19 @@ The owner asked: press whichever fret and hear that note, just like the real thi
 
 | file | what |
 |---|---|
-| `play/20270119/guitar-map.js` | strings, frets, pickups, switch and knobs of both guitars in the model's own coordinates; point on the neck to string and fret; the drawn shape of a string; how much neck fits a screen |
-| `play/20270119/guitar-dsp.js` | the sound, sample by sample. One file without imports (`guitar-pedals.js` takes three small functions from it): it is the audio thread's worklet, the fallback's code and what the tests run |
-| `play/20270119/guitar-pedals.js` | eight effect pedals and six boards behind the voice, and the rack the page talks to: see "The pedals" |
-| `play/20270119/pedal-board.js` | the pedals before the player: the row of ready sounds, the open pedalboard, the number keys: see "The pedals in the picture" |
-| `play/20270119/pedal-boxes.js` | the eight pedals as objects: steel, knobs, foot switch, lamp, leads |
-| `play/20270119/guitar-voice.js` | starts and stops the sound in the browser, passes events on |
-| `play/20270119/guitar-core.js` | the rules: fingers, keys, chords, strum, bend, the exercise. Also the bot |
-| `play/20270119/telecaster.js`, `education.js` | the two plays: three lines each, which guitar and which body |
-| `play/20270119/solo-*.js` | the third game of FRET NOT, Solo: see `solo.md` and `solo-music.md` |
-| `play/20270119/guitar-play.js` | the play itself: camera, fingers, knobs, keys, strip, row of notes, what the display says |
-| `play/20270119/guitar-view.js` | where the camera stands. Numbers only, tested |
-| `play/20270119/guitar-stage.js` | lamps, the wall behind the guitar, the published model made ready, knobs and lever that turn, the marks of light |
-| `play/20270119/guitar-strings.js` | six strings drawn anew: pressed, bent, swinging |
+| `play/20270203/guitar-map.js` | strings, frets, pickups, switch and knobs of both guitars in the model's own coordinates; point on the neck to string and fret; the drawn shape of a string; how much neck fits a screen |
+| `play/20270203/guitar-dsp.js` | the sound, sample by sample. One file without imports (`guitar-pedals.js` takes three small functions from it): it is the audio thread's worklet, the fallback's code and what the tests run |
+| `play/20270203/guitar-pedals.js` | eight effect pedals and six boards behind the voice, and the rack the page talks to: see "The pedals" |
+| `play/20270203/pedal-board.js` | the pedals before the player: the row of ready sounds, the open pedalboard, the number keys: see "The pedals in the picture" |
+| `play/20270203/pedal-boxes.js` | the eight pedals as objects: steel, knobs, foot switch, lamp, leads |
+| `play/20270203/guitar-voice.js` | starts and stops the sound in the browser, passes events on |
+| `play/20270203/guitar-core.js` | the rules: fingers, keys, chords, strum, bend, the exercise. Also the bot |
+| `play/20270203/telecaster.js`, `education.js` | the two plays: three lines each, which guitar and which body |
+| `play/20270203/solo-*.js` | the third game of FRET NOT, Solo: see `solo.md` and `solo-music.md` |
+| `play/20270203/guitar-play.js` | the play itself: camera, fingers, knobs, keys, strip, row of notes, what the display says |
+| `play/20270203/guitar-view.js` | where the camera stands. Numbers only, tested |
+| `play/20270203/guitar-stage.js` | lamps, the wall behind the guitar, the published model made ready, knobs and lever that turn, the marks of light |
+| `play/20270203/guitar-strings.js` | six strings drawn anew: pressed, bent, swinging |
 | `tools/studio-play-20270119/guitar-measure.mjs` | measures the published models (found through `models/room-current/index.json`) |
 | `tools/studio-play-20270119/guitar-analyse.mjs` | measures the sound; `--wav <folder>` writes listening files |
 | `tools/studio-play-20270119/pedals-measure.mjs`, `pedals-pictures.cjs`, `pedals-film.cjs` | measure the pedals, draw what was measured, make the listening film |
@@ -110,7 +110,7 @@ Described at the top of `guitar-dsp.js`. In short: two travelling-wave loops per
 
 ## The pedals
 
-The owner asked that the player can choose effects: overdrive, distortion and several more sounds. `play/20270119/guitar-pedals.js` (one file, about 15 KB on the wire) holds eight pedals and six boards, for both guitars and all their modes. This is the sound and the calls; the pedals to see and to step on belong to the scene.
+The owner asked that the player can choose effects: overdrive, distortion and several more sounds. `play/20270203/guitar-pedals.js` (one file, about 15 KB on the wire) holds eight pedals and six boards, for both guitars and all their modes. This is the sound and the calls; the pedals to see and to step on belong to the scene.
 
 **Where they stand.** The voice has a second way out, the lead: what leaves the pickups and knobs, before amplifier, loudspeaker and room. Auto-wah, fuzz, overdrive and distortion take the lead and go through their own copy of the amplifier and the small room, as on a real board. Chorus, tremolo, echo and reverb work on the finished sound. With everything off the board copies its input: the same samples as without it.
 
@@ -162,7 +162,7 @@ Remembered in this browser only, `localStorage['kw-arcade-pedals']`: `{ telecast
 - **Silence**: noise at -80 dB on the strings leaves less than -72 dB with everything at ten; a stopped note is under -80 dB after 0.7 s without echo or reverb; then exact zeros. A sound that dies away does not cost more: without the added 1e-15 (`FAINT`) the fuzz took twenty times as long from the tenth second on, because the numbers became too small for the processor.
 - **The frame's limiter** changes its gain by at most 0.6 dB over a hard chord and a note, no more than for Clean; no sample passes 0.8 before it.
 - **Processor**, for one second of sound: in node, after the first seconds, overdrive 4, distortion 6, fuzz 5, auto-wah 3, reverb 2, chorus, echo and tremolo 1 or less, all eight at once 11 to 13 ms, nothing on 0.1. In Chrome over 15 s of sound, its start included: Clean 1.3, Dream 7.6, Metal 12, all eight 18.6 ms on top of the voice's 8.7. The limit set, 6% of a core four times slower, is 15 ms: every board is under it in both, all eight pedals at once only in node. No phone was measured.
-- **Solo**: the song board is the band's own sound as before: two renders of the same song differ in the last bit here and there (Chrome's own nodes), old against new by no more than that, in all five songs. Whole songs on Rock, Metal and Dream peak at 0.83 at most behind the frame's limiter. The first 40 strokes stand on their sample, on every board, with the band running live (`BOARD=rock node tools/play-tests/solo-browser.cjs`). After a miss the guitar is gone at once and the board's echo and room ring on 9 dB softer. The solo is within 1.2 dB of it with Clean, Rock, Metal and Dream (mountain, blues, summer).
+- **Solo**: the song board is the band's own sound as before: two renders of the same song differ in the last bit here and there (Chrome's own nodes), old against new by no more than that, in all five songs of then. Whole songs on Rock, Metal and Dream peak at 0.83 at most behind the frame's limiter. The first 40 strokes stand on their sample, on every board, with the band running live (`BOARD=rock node tools/play-tests/solo-browser.cjs`). After a miss the guitar is gone at once and the board's echo and room ring on 9 dB softer. The solo is within 1.2 dB of it with Clean, Rock, Metal and Dream (mountain, blues, summer).
 
 **The film**: 14 times 4.3 s, one phrase of our own (a riff, an E minor chord, a note bent up a whole tone and held). Its parts lie between -17.9 (Fuzz) and -16.3 LUFS (Surf), Clean at -16.8. `pedals-film.cjs <out.mp4>`, `pedals-pictures.cjs <folder>`.
 
@@ -251,6 +251,27 @@ On the wire the two files are 18 KB (gzip). Film: `guitar-film.cjs pedals <desk|
 - **Leaving and coming back** four times: geometries, textures and programs the same from the second time on; memory 13.1, 13.5, 13.9, 14.1 MB (kit guitar 14.3 to 15.3): it grows by less each time, but it does grow.
 
 The commands: `guitar-live.cjs <key>` with `LATENCY=1`, `guitar-speed.cjs`, `guitar-film.cjs <telecaster|education|solo> <desk|phone> <out.mp4>` (`DRY=1` rehearses), `../play-tests/guitar-browser.cjs all`.
+
+## The songs of the Solo: composer, year, score
+
+The compositions only, all published before 1931. Scores were read, nothing of them was saved here. What was cut or changed: `solo-music.md`.
+
+| song | composer | published | the score the notes come from |
+|---|---|---|---|
+| St. Louis Blues | W. C. Handy | 1914 | first edition, Memphis 1914, scan at archive.org, item `b10377633`; by eye |
+| Für Elise, WoO 59 | Ludwig van Beethoven | 1867 (written 1810) | Breitkopf & Härtel 1888, typeset by Mutopia (`BeethovenLv/WoO59`); by program |
+| The Entertainer | Scott Joplin | 1902 | original edition 1902, typeset by Mutopia (`JoplinS/entertainer`); by program |
+| In the Hall of the Mountain King, op. 46 no. 4 | Edvard Grieg | 1888 | theme as printed on Wikipedia |
+| Symphony No. 5, op. 67, first movement | Ludwig van Beethoven | 1809 | Breitkopf & Härtel 1862, typeset by Mutopia (`BeethovenLv/O67/Symphony5_1`); by program, last 28 bars by hand against it |
+| Csárdás | Vittorio Monti | 1904 | violin part, a newer typeset of the public-domain work, at archive.org, item `imslp-monti-vittorio`, partly beside an accordion print; by eye |
+| Toccata and Fugue, BWV 565 | Johann Sebastian Bach | 1833 | Bach-Gesellschaft 1867, typeset by Mutopia (`BachJS/BWV565`); by program |
+| Rondo alla turca, KV 331 | Wolfgang Amadeus Mozart | 1784 | typeset by Mutopia (`MozartWA/KV331`); by program |
+| Moonlight Sonata, op. 27 no. 2, third movement | Ludwig van Beethoven | 1802 | typeset by Mutopia |
+| Asturias (Prélude, Chants d'Espagne, op. 232 no. 1) | Isaac Albéniz | 1892 | scan at archive.org, item `imslp-de-espaa-op232-albniz-isaac`; by eye |
+| Summer, op. 8 no. 2, third movement | Antonio Vivaldi | 1725 | typeset by Mutopia |
+| Caprice No. 24, op. 1 | Niccolò Paganini | 1820 | typeset by Mutopia |
+
+`curl -s <a .ly file of the Mutopia project> | node solo-score.mjs "<text before the voice>" ...` prints a voice bar by bar; its head tells how.
 
 ## Open
 

@@ -1,10 +1,10 @@
-// Walking through the hall: play/20270119/walk/walk-core.js and walk-hall.js. The hall is the designer's own layout file, the one the page reads; nothing in here
+// Walking through the hall: play/20270203/walk/walk-core.js and walk-hall.js. The hall is the designer's own layout file, the one the page reads; nothing in here
 // names a machine or a coordinate, so a new layout needs no change here. WALK_LAYOUT=<path> tests another file.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as W from '../../play/20270119/walk/walk-core.js';
-import { readHall, placeOf } from '../../play/20270119/walk/walk-hall.js';
+import * as W from '../../play/20270203/walk/walk-core.js';
+import { readHall, placeOf } from '../../play/20270203/walk/walk-hall.js';
 
 const layout = JSON.parse(readFileSync(process.env.WALK_LAYOUT || new URL('../studio-play-20270119/hall/layout.json', import.meta.url), 'utf8'));
 const hall = readHall(layout), { STEP, BODY } = W, NONE = {}, AHEAD = { forward: 1 };
@@ -124,7 +124,7 @@ test('going by itself: from anywhere, with any view, within 3.5 s, smooth, past 
     if (bend > 110) sharp++; // (m/s2: a corner so tight that it cannot be rounded further, on one of the longest ways)
     assert.equal(arrived, 1); assert.equal(state.x, place.stand.x); assert.equal(state.y, place.stand.y); near(state.eye, place.eye + (place.seated ? 0 : W.floorAt(hall, state.x, state.y)), 1e-9); near(W.wrap(state.yaw - W.heading(place.look.x - state.x, place.look.y - state.y)), 0, 1e-9); assert.equal(state.at, place.id); assert.equal(!!state.seat, place.seated);
   }
-  assert.ok(sharp < trips * 0.02, `${sharp} of ${trips} ways have a sharp corner`); assert.ok(trips > 1150); times.sort((a, b) => a - b); assert.ok(times.length > trips * 0.4 && times[times.length >> 1] < 2.8, `${times.length} of ${trips} are walked, ${times[times.length >> 1]} s in the middle`);
+  assert.ok(sharp < trips * 0.02, `${sharp} of ${trips} ways have a sharp corner`); assert.ok(trips > 1150); times.sort((a, b) => a - b); assert.ok(times.length > trips * 0.4 && times[times.length >> 1] < 3.0 /* 2.95 since the CFD and SMELLY stands left (2026-12-30): both were short ways; no way to another machine got longer */, `${times.length} of ${trips} are walked, ${times[times.length >> 1]} s in the middle`);
 });
 test('any walking takes over in the same step, looking after a few pixels; the body is on free floor or on its way there, and nothing jumps', () => {
   const random = chance(8); let seats = 0;
@@ -177,5 +177,5 @@ test('300 made-up halls, crowded, with overlapping machines, wedges, slits and a
   assert.ok(ways > 2000, `${ways}`);
 });
 test('rules only: no page, no clock, no chance, no three.js', () => {
-  for (const name of ['walk-core.js', 'walk-hall.js']) { const text = readFileSync(new URL(`../../play/20270119/walk/${name}`, import.meta.url), 'utf8').replace(/\/\/.*$/gm, ''); assert.doesNotMatch(text, /\bTHREE\b|document|window|Date\b|performance|Math\.random|requestAnimation/); }
+  for (const name of ['walk-core.js', 'walk-hall.js']) { const text = readFileSync(new URL(`../../play/20270203/walk/${name}`, import.meta.url), 'utf8').replace(/\/\/.*$/gm, ''); assert.doesNotMatch(text, /\bTHREE\b|document|window|Date\b|performance|Math\.random|requestAnimation/); }
 });

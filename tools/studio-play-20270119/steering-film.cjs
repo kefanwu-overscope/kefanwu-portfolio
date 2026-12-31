@@ -2,7 +2,7 @@
 // PLAYWRIGHT_MODULE=... FFMPEG=... node steering-film.cjs <out.mp4> desk|phone [every]     every: only each n-th picture, as PNG files beside out (a trial)
 // The start screen, the count, the first lap, the last lap and the result. The driver sees the road late and errs a little, as the core's bot does,
 // but what he wants goes through real arrow keys, or on the phone through a real finger on the steering pad. ['skip', seconds]: left out in the dark.
-const path = require('node:path'), fs = require('node:fs'), { spawn, spawnSync } = require('node:child_process'), { bench, AT } = require('../play-tests/browser.cjs');
+const path = require('node:path'), fs = require('node:fs'), { spawn, spawnSync } = require('node:child_process'), { bench, AT } = require('../play-tests/browser.cjs'), { showKeys } = require('./film-keys.cjs'); // KEYS=1: a small picture of the keys in the film
 const [out, size = 'desk', every = '0'] = process.argv.slice(2), trial = +every, FFMPEG = process.env.FFMPEG || 'ffmpeg', FPS = 60, view = { desk: { width: 1440, height: 900 }, phone: { width: 390, height: 844, touch: true, scale: 2 } }[size];
 // [what, seconds of film] ; skip: seconds of the lap left out, in the dark
 const PLAN = process.env.PLAN ? JSON.parse(process.env.PLAN) : [['start', 3.0], ['count', 2.6], ['run', 26.0], ['skip', 26.5], ['run', 27.5], ['end', 6.0]], DARK = 0.22, RATE = 48000;
@@ -14,20 +14,23 @@ const SEED = process.env.SEED || { desk: 24, phone: 12 }[size], SKILL = +(proces
   }, { seconds, RATE }));
   let ffmpeg = null, silent = out.replace(/\.mp4$/, '.silent.mp4'), wav = out.replace(/\.mp4$/, '.wav');
   try {
-    await page.phase('start'); await page.settled(); await page.evaluate(async ([SKILL, keys]) => {
-      const { bot } = await import('/play/20270119/steering-core.js'), him = bot(SKILL, { keys }); window.__see = () => { const p = window.__exp.play, s = p.state; if (!s?.car) return { phase: p.phase }; return { phase: p.phase, done: s.done, ...(p.phase === 'running' && !s.done ? him(s) : {}) }; };
+    await page.route('**/steer-hold-here.mjs', (r) => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(path.join(__dirname, '../play-tests/steer-hold.mjs'), 'utf8').replace(/^import .*$/gm, '').replace(/^if \(process[\s\S]*$/m, '') })); await page.phase('start'); await page.settled(); await page.evaluate(async ([SKILL, keys, seed, hand]) => {
+      const { bot, course, gripAt } = await import('/play/20270203/steering-core.js'); let him = bot(SKILL, { keys });
+      if (hand) { /* HAND=1: the player of steer-hold.mjs, two keys, everything seen 0.22 s late */ const { fingers } = await import('/steer-hold-here.mjs'), { route } = course(), one = fingers(seed, hand), turned = (d) => Math.atan2(Math.sin(d), Math.cos(d)); let s0 = null; const look = (car) => one(car, (x, y, h, ahead) => { const [s, off] = route.find(x, y, s0, 14); return { off, wrong: turned(h - route.at(s).heading), bend: route.at(s + ahead).bend }; }, (v) => gripAt(v)); him = ({ car }) => { s0 = route.find(car.x, car.y, s0, 14)[0]; look(car); return { key: look(car) }; }; }
+      window.__see = () => { const p = window.__exp.play, s = p.state; if (!s?.car) return { phase: p.phase }; return { phase: p.phase, done: s.done, ...(p.phase === 'running' && !s.done ? him(s) : {}) }; };
       const dark = document.createElement('div'); dark.style.cssText = 'position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9999'; document.body.append(dark); window.__dark = dark;
       // what CSS moves goes by the film's clock
       const clocks = new Map(); window.__css = (ms) => { for (const a of document.getAnimations()) { if (!clocks.has(a)) { clocks.set(a, a.currentTime || 0); a.pause(); } const t = clocks.get(a) + ms, end = a.effect.getComputedTiming().endTime; clocks.set(a, t); if (t >= end && end !== Infinity) a.finish(); else a.currentTime = t; } };
       const p = window.__exp.play; p.manual(true); document.querySelector('.rh .tools [data-do="sound"]').click(); p.context.audio.set(true);
-    }, [SKILL, !view.touch]);
+    }, [SKILL, !view.touch, +SEED, process.env.HAND ? { look: 0.5, tau: 0.1, home: 0.07, exact: 0.1 } : null]);
     const cdp = await page.context().newCDPSession(page), total = Math.round(seconds * FPS), sounding = await page.evaluate(() => !!window.__sound);
+    const paint = process.env.KEYS ? await showKeys(page) : null;
     // ---- real keys, and on the phone one real finger on the glass
     const down = new Set(), key = async (code, on) => { if (on === down.has(code)) return; if (on) { down.add(code); await page.keyboard.down(code); } else { down.delete(code); await page.keyboard.up(code); } }; let at = null, pad = null;
     const glass = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints }), finger = async (to) => { if (!to) { if (at) await glass('touchEnd'); at = null; return; } const p = { x: Math.round(to[0]), y: Math.round(to[1]), id: 1 }; if (!at) await glass('touchStart', p); else if (at.x !== p.x || at.y !== p.y) await glass('touchMove', p); at = p; };
     let waited = 0; const drive = async () => { const s = await page.evaluate(() => window.__see()); if (view.touch && !pad && s.phase === 'countdown' && ++waited > 100) { const b = await page.locator('.pad').first().boundingBox(); if (b && b.y + b.height <= view.height) pad = b; }
       if (s.phase !== 'running' || s.done) { if (at && s.done) await finger(null); for (const k of [...down]) await key(k, false); return; }
-      if (view.touch) { if (pad) await finger([pad.x + pad.width * (0.5 + 0.38 * s.steer), pad.y + pad.height * 0.55]); return; } await key('ArrowLeft', s.key < 0); await key('ArrowRight', s.key > 0); };
+      if (view.touch) { if (pad) await finger([pad.x + pad.width * (0.5 + 0.38 * s.steer), pad.y + pad.height * 0.55]); return; } await key('ArrowLeft', s.key < 0); await key('ArrowRight', s.key > 0); if (paint) await paint(down); };
     if (!trial) { fs.mkdirSync(path.dirname(out), { recursive: true }); ffmpeg = spawn(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '4500k', '-bufsize', '9000k', '-vf', 'scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', silent], { stdio: ['pipe', 'inherit', 'inherit'] }); }
     if (sounding) await page.evaluate(() => { const c = window.__sound; window.__next = (t) => c.suspend(t); window.__at = window.__next(1 / 60); window.__whole = c.startRendering(); return window.__at; });
     let n = 0; const log = [];

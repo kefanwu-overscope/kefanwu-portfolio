@@ -10,9 +10,9 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import * as nowCore from '../../play/20270119/pool-core.js';
-import * as nowShots from '../../play/20270119/pool-shots.js';
-import * as nowPhysics from '../../play/20270119/pool-physics.js';
+import * as nowCore from '../../play/20270203/pool-core.js';
+import * as nowShots from '../../play/20270203/pool-shots.js';
+import * as nowPhysics from '../../play/20270203/pool-physics.js';
 
 const BEFORE = '034f91e9', ENGINE = '24', MARKS = { games: 'd07047f82e24c950', shots: 'ce43b10bb2779266' };
 const now = { core: nowCore, shots: nowShots, physics: nowPhysics }, root = fileURLToPath(new URL('../../', import.meta.url));

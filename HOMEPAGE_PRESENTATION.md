@@ -1,5 +1,9 @@
 # Homepage presentation
 
+## 2026-12-31: the arcade's picture without two stands
+
+Smelly and Agent-based CFD left the arcade, so the picture in the tile after project 15 and in the section below the projects is taken again from the same place at the door: `assets/play/20270203/home/` (1600 and 800 wide, 1200x630 for link previews, and the arcade's own loading picture). Words, sizes, cards and layout are unchanged. The old addresses of the two projects lead to `index.html#work`.
+
 ## 2026-12-29: Project Arcade in place of the 3D Studio
 
 The navigation, the second button of the first screen, the tile after project 15 and the section below the projects say "Project Arcade" and lead to `experience.html`, whose address stays. Heading: "Step inside my arcade." Text: "Walk the hall. Play fourteen games built from these projects. Every machine leads to the engineering behind it." The picture is the hall from its door (`assets/play/20270202/home/`: 1600 and 800 wide, and 1200x630 for link previews), taken from the running page with `tools/studio-play-20270119/hall/web/hall-shoot.cjs`.

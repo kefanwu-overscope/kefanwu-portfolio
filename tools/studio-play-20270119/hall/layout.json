@@ -2,7 +2,7 @@
  "name": "Project Arcade, game center",
  "version": 6,
  "date": "2026-12-28",
- "note": "against 5: fourteen games. New: FULL THROTTLE (the real car on a motion platform, on the axis of the entrance), STRAIGHT UP, KEEP YOUR COOL with the jA/Cket turntable beside it. CONE RUSH and HOT LAP stand side by side as open cockpits. The room is 1.6 m longer; everything from the pool on has moved back by 1.6 m. Version 6 is frozen",
+ "note": "2026-12-30: the stands of CFD and SMELLY are gone, nothing else moved. Version 6 against 5: fourteen games. New: FULL THROTTLE (the real car on a motion platform, on the axis of the entrance), STRAIGHT UP, KEEP YOUR COOL with the jA/Cket turntable beside it. CONE RUSH and HOT LAP stand side by side as open cockpits. The room is 1.6 m longer; everything from the pool on has moved back by 1.6 m. Version 6 is frozen",
  "units": "m",
  "axes": "x across, y into the hall, z up; turn in degrees counterclockwise from above, turn 0 = front looks to -y; for three.js use (x, z, -y)",
  "room": {
@@ -1859,116 +1859,6 @@
     "eye": 1.65
    },
    "walk": 6.0
-  },
-  {
-   "id": "cfd",
-   "project": "ansysCfd",
-   "kind": "display",
-   "form": "display",
-   "sign": "CFD",
-   "zone": "workshop",
-   "position": [
-    8.0,
-    12.55
-   ],
-   "turn": -90,
-   "footprint": [
-    [
-     7.5,
-     13.3
-    ],
-    [
-     7.5,
-     11.8
-    ],
-    [
-     8.42,
-     11.8
-    ],
-    [
-     8.42,
-     13.3
-    ]
-   ],
-   "box": {
-    "center": [
-     7.96,
-     12.55
-    ],
-    "width": 1.5,
-    "depth": 0.92,
-    "turn": -90
-   },
-   "height": 2.5,
-   "solid": true,
-   "look": {
-    "stand": [
-     6.95,
-     12.55
-    ],
-    "look": [
-     8.0,
-     12.55,
-     1.3
-    ],
-    "eye": 1.65
-   },
-   "walk": 14.6
-  },
-  {
-   "id": "smelly",
-   "project": "formlabs",
-   "kind": "display",
-   "form": "display",
-   "sign": "SMELLY",
-   "zone": "pool",
-   "position": [
-    -3.0,
-    21.6
-   ],
-   "turn": 0,
-   "footprint": [
-    [
-     -3.75,
-     21.1
-    ],
-    [
-     -2.25,
-     21.1
-    ],
-    [
-     -2.25,
-     22.02
-    ],
-    [
-     -3.75,
-     22.02
-    ]
-   ],
-   "box": {
-    "center": [
-     -3.0,
-     21.56
-    ],
-    "width": 1.5,
-    "depth": 0.92,
-    "turn": 0
-   },
-   "height": 2.5,
-   "solid": true,
-   "look": {
-    "stand": [
-     -3.0,
-     20.55
-    ],
-    "look": [
-     -3.0,
-     21.6,
-     1.3
-    ],
-    "eye": 1.65
-   },
-   "walk": 22.8
   },
   {
    "id": "resume",

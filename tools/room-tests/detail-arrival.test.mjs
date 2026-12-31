@@ -86,7 +86,7 @@ test('Both pages fetch the cover from the head: the same candidates and sizes as
       Function('location', 'document', 'URLSearchParams', snippet)({ search }, { createElement: () => ({}), head: { appendChild: (link) => links.push(link) } }, URLSearchParams);
       return links;
     };
-    for (const key of projects) {
+    for (const key of projects) { if (/^(formlabs|ansysCfd)$/.test(key)) { assert.equal(run(`?project=${key}`).length, 0, 'taken off the site'); continue; }
       const [link] = run(`?project=${key}`);
       assert.equal(link.rel, 'preload'); assert.equal(link.as, 'image'); assert.equal(link.fetchPriority, 'high');
       assert.equal(link.imageSizes, sizesFor(key), `${page} ${key}`);

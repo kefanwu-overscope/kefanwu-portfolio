@@ -1,4 +1,4 @@
-/* The arcade look of the plays: lit acrylic, satin black sheet metal, lamps. Meant to be laid over play/20270119/hud.css; the variables come first. */
+/* The arcade look of the plays: lit acrylic, satin black sheet metal, lamps. Meant to be laid over play/20270203/hud.css; the variables come first. */
 :root {
   --arcade-acrylic: #fff1d8;  --arcade-acrylic-edge: #f0d2a0;  --arcade-sign: #15120f;
   --arcade-lamp: #ffb64d;     --arcade-lamp-hot: #ffe8be;      --arcade-lamp-off: #3a2d1c;   --arcade-hit: #ff4a2e;

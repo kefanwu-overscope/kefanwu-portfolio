@@ -8,6 +8,18 @@
 
 New against version 5: fourteen games. FULL THROTTLE (the real car), STRAIGHT UP (Javelin) and KEEP YOUR COOL (motorbike) are new. CONE RUSH and HOT LAP are open cockpits. The welding game is called TIG MASTER. No violet in the hall. The room is 1.6 m longer.
 
+## 2026-12-30: CFD and SMELLY have left
+
+The two projects were taken off the site. Their stands, signs, lamps and places are gone; nothing else moved, version 6 stays. Drawn hall: `hall-v9.blend` = v8 through `leave.py`. Where this page still names the two, it tells how the hall was built.
+
+Two walls are free, bare and lit. A stand of a machine's size fits at:
+
+- right wall, x 8.5, from y 10.1 (BEAT THE CURE ends) to y 15.0 (GROWTH SPURT begins): 4.9 m wide
+- back wall, y 22, from x -5.0 (cue rack ends) to x -1.5 (POINT CLOUD NINE begins): 3.5 m wide
+- where AURA (6.35, 2.75), Mk.7 SEAT (-3.66, 8.42) and FTC (-2.06, 8.53) stand now: 1.5 m wide each
+
+Made again without the two: light and shapes of the zones room, workshop, pool and robots (`web/README.md`), the eleven surroundings of the games (`light.md`), the pool lounge (`pool-hall.md`), the blurred hall behind FRET NOT (`assets/play/20270203/guitar/hall.webp`: camera `ride`, 2400 x 1500, 192 samples, lens blur 25 px at 1000 px wide, lift .92, cool .17, saturation 1.2), the homepage's and the social picture and the one behind the entrance on wide screens (`assets/play/20270203/home/`: `hall-shoot.cjs`, `camera=wide&level=3` at 1600x900x2, 1200x630x2 and 1440x900). The dark hall of POINT CLOUD NINE is baked from the drawn hall too: `scan-again.cjs <hall-v9.blend>`.
+
 ## 1. The idea in four lines
 
 - Dark ceiling washed in colour, glossy floor, white machines with strong colours and lines of light. Colour belongs to the hall, neutral light to the project's models.
@@ -22,7 +34,7 @@ New against version 5: fourteen games. FULL THROTTLE (the real car), STRAIGHT UP
 - **One loop**, 49.3 m, a blue line in the floor and a line of light under the ceiling. No dead ends: one connected area of 117 m2 in which a circle 2.2 m wide fits.
 - **The loop is at least 2.0 m wide** (narrowest half width 1.01 m, beside RESUME). CONE RUSH to the guitars' low stage 2.07 m, to FRET NOT itself 2.15 m.
 - Side passages, not the way: HOT LAP to FULL THROTTLE 0.86 m, jA/Cket to FULL THROTTLE 1.57 m, KEEP YOUR COOL to FULL THROTTLE 1.90 m.
-- Longest walks from the entrance: SMELLY 22.8 m (11.4 s at 2 m/s), STRETCH GOAL 22.1 m (11.1 s), POINT CLOUD NINE 20.7 m (10.3 s). All others 10 s or less.
+- Longest walks from the entrance: STRETCH GOAL 22.1 m (11.1 s at 2 m/s), POINT CLOUD NINE 20.7 m (10.3 s). All others 10 s or less.
 
 | sign | id | project | x, y | turn | width x depth x height, m | walk, m |
 |---|---|---|---|---|---|---|
@@ -44,8 +56,6 @@ New against version 5: fourteen games. FULL THROTTLE (the real car), STRAIGHT UP
 | MK.7 SEAT | `mk7-seat` | seat | -3.66, 8.42 | 184 | 1.5 x 0.92 x 2.2 | 11.8 |
 | FTC | `ftc` | ftc | -2.06, 8.53 | 184 | 1.5 x 0.92 x 2.2 | 13.5 |
 | AURA | `aura` | aura | 6.35, 2.75 | -48 | 1.5 x 0.92 x 2.5 | 6.0 |
-| CFD | `cfd` | ansysCfd | 8.0, 12.55 | -90 | 1.5 x 0.92 x 2.5 | 14.6 |
-| SMELLY | `smelly` | formlabs | -3.0, 21.6 | 0 | 1.5 x 0.92 x 2.5 | 22.8 |
 | RESUME | `resume` | resume | -6.45, 2.36 | 52 | 2.6 x 0.84 x 2.6 | 6.1 |
 
 The jA/Cket stand is round: collide with `radius`, not with its square. FULL THROTTLE has two bodies, the platform and the screen wall (`full-throttle-screen`).
@@ -108,7 +118,7 @@ Collections of `hall-v6.blend`:
 | `zone-center` | `keep-your-cool`, `jacket` | 60,050 / 18,744 |
 | `zone-music` | `fret-not`, `string-theory`, `straight-up`, `stage` (the low step under the two guitars) | 23,996 / 32,008 / 39,170 / 692 |
 | `zone-workshop` | `tig-master`, `beat-the-cure`, `cfd` | 57,108 / 29,686 / 7,560 |
-| `zone-pool` | `pool-sniper`, `smelly`, `bench-left`, `cue-rack` | 100,548 / 11,036 / 2,044 / 18,960 |
+| `zone-pool` | `pool-sniper`, `bench-left`, `cue-rack` | 100,548 / 11,036 / 2,044 / 18,960 |
 | `zone-robots` | `hold-the-line`, `growth-spurt`, `stretch-goal`, `point-cloud-nine` | 80,274 / 46,570 / 26,026 / 32,662 |
 
 In an item's collection the objects `ex_*` are the project's models (use the site's own files in their place), the lamps are its lamps, all other meshes are the machine. One object per item and material group, so a zone exports as one file.

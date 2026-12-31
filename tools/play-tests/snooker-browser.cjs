@@ -5,7 +5,7 @@ const HUD = '.pool-hud', GO = `${HUD} .shoot .go`, BEGIN = `${HUD} .go[data-do="
 const PLACE = ['World Championship final', 'The Crucible'], BUDGET = { desk: [160e3, 55], phone: [125e3, 55] };
 // in the page: lays the balls out by hand and asks what the house is told to do
 const TOOLS = async () => {
-  const p = window.__exp.play, core = await import('/play/20270119/snooker-core.js'), parts = () => p.context.skin.parts.games.snooker, D = 0.02625;
+  const p = window.__exp.play, core = await import('/play/20270203/snooker-core.js'), parts = () => p.context.skin.parts.games.snooker, D = 0.02625;
   window.T = { core, house: () => parts().house, SPOTS: core.SPOTS,
     lay(balls, more = {}) { const s = p.state; for (const b of s.balls) { const at = balls[b.id]; if (at) { [b.x, b.y] = at; b.z = D; b.mode = 0; } else b.mode = 7; b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = 0; } Object.assign(s, { ask: false, free: false, last: false, offer: null, note: null, breaking: false, inHand: false, spun: false, turn: 0, phase: 'aim', clock: 0, break: 0, shot: s.shot + 1 }, more); s.may = more.may || (s.on === 'red' ? s.balls.filter((b) => core.isRed(b.id) && b.mode < 5).map((b) => b.id) : s.on === 'colour' ? s.balls.filter((b) => core.isColour(b.id) && b.mode < 5).map((b) => b.id) : [s.on]); s.aim = more.aim ?? core.chances(s.balls, s.may)[0]?.aim ?? core.towards(s) ?? s.aim; },
     // a shot that pots and leaves the cue ball on the table, tried out beforehand on a copy of the state
@@ -22,7 +22,7 @@ async function check(name, run) { try { const said = await run(); done.push(name
 const wants = (group) => group.includes(ONLY) || !ONLY;
 
 (async () => {
-  const lab = await bench(), started = Date.now(), { RIVAL_NAME } = await import('../../play/20270119/snooker-rules.js'); let page, hooks;
+  const lab = await bench(), started = Date.now(), { RIVAL_NAME } = await import('../../play/20270203/snooker-rules.js'); let page, hooks;
   const wait = (ms) => page.waitForTimeout(ms), shot = async (name) => { if (OUT !== '-') await page.screenshot({ path: `${OUT}/${name}.jpg`, type: 'jpeg', quality: 90 }); };
   const open = async (query, size, before) => { page = await lab.open(`project=none&room=0&${query}`, size, before); hooks = page.hooks; await page.phase(['start', 'failed']); assert.equal(await hooks((p) => p.phase), 'start', await hooks((p) => p.error)); };
   const words = () => page.evaluate(() => { const walk = document.createTreeWalker(document.querySelector('.pool-hud'), NodeFilter.SHOW_TEXT), all = []; while (walk.nextNode()) { const e = walk.currentNode.parentElement, t = walk.currentNode.textContent.trim(); if (t && e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) all.push(t); } return all.join(' | '); });

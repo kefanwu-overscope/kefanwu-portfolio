@@ -1,7 +1,7 @@
 // One headless Chrome on the hall's bench page, with a small server of its own: this checkout, and /pictures/ for the approved pictures.
 // Needs PLAYWRIGHT_MODULE; TMP and TEMP decide where Chrome keeps its profile. HALL_OUT: a folder with other files of the hall, as make.mjs writes them there. Used by hall-shoot.cjs, hall-measure.cjs and hall-browser.cjs.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), { chromium } = require(process.env.PLAYWRIGHT_MODULE);
-const ROOT = path.resolve(__dirname, '../../../..'), PICTURES = process.env.HALL_PICTURES || path.join(ROOT, '../pictures'), FILES = '/assets/play/20270122/hall/', TRIAL = process.env.HALL_OUT, PAGE = '/tools/studio-play-20270119/hall/web/hall-lab.html';
+const ROOT = path.resolve(__dirname, '../../../..'), PICTURES = process.env.HALL_PICTURES || path.join(ROOT, '../pictures'), FILES = '/assets/play/20270203/hall/', TRIAL = process.env.HALL_OUT, PAGE = '/tools/studio-play-20270119/hall/web/hall-lab.html';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
 function serve() {

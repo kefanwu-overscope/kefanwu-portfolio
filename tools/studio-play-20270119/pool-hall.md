@@ -1,6 +1,6 @@
 # The hall round the pool table
 
-`assets/play/20270125/pool/` holds three pictures of the arcade's own hall, seen from the table's place. `play/20270119/pool-hall.js` shows them.
+`assets/play/20270203/pool/` holds three pictures of the arcade's own hall, seen from the table's place. `play/20270203/pool-hall.js` shows them.
 
 | file | what | size |
 |---|---|---|

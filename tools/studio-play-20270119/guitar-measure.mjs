@@ -1,5 +1,5 @@
 // Measures the two guitars from the published files: the room's models (models/room-current, found through index.json) and the named packages
-// (assets/studio-motion, found through the same index). Node only. `node guitar-measure.mjs` prints what play/20270119/guitar-map.js holds.
+// (assets/studio-motion, found through the same index). Node only. `node guitar-measure.mjs` prints what play/20270203/guitar-map.js holds.
 import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';

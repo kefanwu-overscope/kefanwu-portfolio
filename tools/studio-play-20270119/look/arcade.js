@@ -1,4 +1,4 @@
-// The screens of the arcade look as markup. Class names are those of the plays' frame (play/20270119/hud.js) where it has them,
+// The screens of the arcade look as markup. Class names are those of the plays' frame (play/20270203/hud.js) where it has them,
 // so arcade.css can be taken over as it is; what the frame does not have yet is listed in SYSTEM.md.
 import { lettering } from './strokes.js';
 

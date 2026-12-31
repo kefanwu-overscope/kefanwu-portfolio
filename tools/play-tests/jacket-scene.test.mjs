@@ -7,9 +7,9 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), PLAY = join(ROOT, 'play', '20270119'), files = readdirSync(PLAY).filter((f) => /^jacket.*\.(js|css)$/.test(f)), read = (f) => readFileSync(join(PLAY, f), 'utf8');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), PLAY = join(ROOT, 'play', '20270203'), files = readdirSync(PLAY).filter((f) => /^jacket.*\.(js|css)$/.test(f)), read = (f) => readFileSync(join(PLAY, f), 'utf8');
 globalThis.innerWidth ??= 1440; globalThis.innerHeight ??= 900; const heard = {}; globalThis.addEventListener ??= (n, f) => { heard[n] = f; }; globalThis.removeEventListener ??= (n) => { delete heard[n]; };
-const { airs, gearAt, levels, wordFor, WORDS, HEARD } = await import('../../play/20270119/jacket-sound.js'), { createHands, SWEEP } = await import('../../play/20270119/jacket-hands.js'), { CLIMATE, NAMES, BURST_COLOR } = await import('../../play/20270119/jacket-shade.js'), core = await import('../../play/20270119/ride-core.js'), { road, climateAt } = await import('../../play/20270119/ride-course.js');
+const { airs, gearAt, levels, wordFor, WORDS, HEARD } = await import('../../play/20270203/jacket-sound.js'), { createHands, SWEEP } = await import('../../play/20270203/jacket-hands.js'), { CLIMATE, NAMES, BURST_COLOR } = await import('../../play/20270203/jacket-shade.js'), core = await import('../../play/20270203/ride-core.js'), { road, climateAt } = await import('../../play/20270203/ride-course.js');
 
 test('every file and picture the scene asks for is there, and together they are light', () => {
   let sum = 0; for (const f of files) { sum += statSync(join(PLAY, f)).size; for (const [, name] of read(f).matchAll(/from '\.\/([\w-]+\.js)'/g)) assert.ok(existsSync(join(PLAY, name)), `${f} -> ${name}`); }

@@ -4,7 +4,7 @@ The published launcher lies on a pool table behind the cue ball. The visitor aim
 motor drives it forward, the hook takes the cue again, and it is lifted off so that the balls have room. Two games against the computer or for two people on one screen, a frame of
 snooker in a theatre of its own, and six set shots to learn on. It is a game: no speed, force, angle or repeatability in it is the real launcher's, and the screen says none.
 
-| file (`play/20270119/`) | what is in it |
+| file (`play/20270203/`) | what is in it |
 |---|---|
 | `pool-physics.js` | balls, cloth, cushions, pockets, cue; `advance(balls, dt, log)` |
 | `pool-rules.js` | the rules of 8-Ball and 9-Ball: `targets` (what may be hit first), `referee` (what a shot means) |
@@ -259,7 +259,7 @@ the wide pockets; the colours on the cloth (`pool-lines.js`).
 
 The third tile of the start screen. The visitor plays one frame with the same launcher on a full-size table, under one lamp, against one opponent, with an audience in the dark. This chapter is about how the parts become a game.
 
-| file (`play/20270119/`) | what is in it |
+| file (`play/20270203/`) | what is in it |
 |---|---|
 | `snooker-game.js` | what one sees, hears and touches: his cue, cameras, aiming, the great moments; `makeSnooker({ ctx, launcher, sounds })` |
 | `snooker-hud.js`, `snooker-hud.css` | the score line and the few controls of its own (`pool-interface.md`) |
@@ -290,7 +290,7 @@ Tests: `node tools/play-tests/snooker-browser.cjs <folder> [part]` (38 checks, a
 
 A frame of snooker with the same launcher, with six reds (the first choice, some five minutes) or fifteen. This chapter is about what moves and what counts; the place round the table is another chapter's.
 
-| file (`play/20270119/`) | what is in it |
+| file (`play/20270203/`) | what is in it |
 |---|---|
 | `snooker-table-data.js` | the table, its pockets, balls, cloth, cushions and cue as settings for `makePhysics` and `makeShots`; the spots; `chances`: what can be potted from here |
 | `snooker-rules.js` | the rules without anything that moves: `referee`, `spotting`, `snookered`, `hidden`, `missed`, `touching`, `remaining`, the referee's words; `RIVAL_NAME` |
@@ -394,7 +394,7 @@ of the speed thinking would take about a second in all, and its rare longest pie
 A small dark theatre with one table in the middle, as a final looks: one long lamp, the green under it, the first faces, then nothing. The hall is our own model after how such places look. No real one is copied, and the files
 hold no name of a player, a hall, a tournament or a maker (tested). This chapter is about what one sees and hears; the rules are elsewhere.
 
-| file (`play/20270119/`) | what is in it |
+| file (`play/20270203/`) | what is in it |
 |---|---|
 | `snooker-light.js` | the lamp, once: its size, place and strength; the light it throws, the balls' shadows, its mirror picture. `lit(material, { ... })` gives a material this light |
 | `snooker-table.js` | `makeSnookerTable({ scene, own, shape, lowTier, small })`: cloth, cushions, wood, legs, pockets, rests, and the lamp over it. `shape` is `snooker-table-data.js`: the cushions are drawn along the very lines the balls bounce off |
