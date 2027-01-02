@@ -1,0 +1,39 @@
+{
+  "project": "pool",
+  "revision": "home-traced-20270207",
+  "what": "One shot: the motor pulls the cue back, the trigger lets it go and it shoots forward; the rack comes forward and catches the cue again.",
+  "renderer": "Blender 4.5.9 Cycles (path traced, 1024 samples the cover, 512 a frame) of the same model, pose and camera; tools/ray-traced-20270207",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/pool/card.mjs",
+  "motionSha256": "8f9518caf8a74a00457b787d31b485da980344716bba94e7f22e2e54a534057f",
+  "sourceManifest": "assets/studio-motion/pool-20270118/manifest.5b1802d361f8ca66.json",
+  "sourceManifestSha256": "5b1802d361f8ca66f3c176dab4c939fe2df1933e5f688bbf3f900ed1780e73e2",
+  "camera": {
+    "position": [
+      -7.8281784790831725,
+      5.2747608164584365,
+      7.647810316066888
+    ],
+    "target": [
+      0.05761680612774982,
+      0.3939210995488361,
+      0.03258632871214989
+    ],
+    "up": [
+      0.29258185562055933,
+      0.9135454576426011,
+      -0.28254301368499807
+    ],
+    "zoom": 1,
+    "frameWidth": 2.72768087021662,
+    "frameAspect": 1.5
+  },
+  "cover": "assets/editorial/home-traced-20270207/pool-wide-1800.webp?v=4d3ebe769f75",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 2345566,
+  "supersedes": "assets/exploded/home-models-20270118/sd/pool/provenance.json",
+  "encoder": "Chrome's WebP encoder, quality .87, .94 for the 1800 px cover"
+}

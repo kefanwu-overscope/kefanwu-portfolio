@@ -68,6 +68,16 @@
    },
    "White nylon": {
     "kind": "plastic"
+   },
+   "Printed carbon-fibre nylon": {
+    "kind": "printed",
+    "axis": [0, 0.39073, 0.9205],
+    "layer": 0.8,
+    "deep": 3,
+    "rough": 0.62,
+    "specular": 0.35,
+    "edge": 0.35,
+    "grit": 1
    }
   },
   "parts": {

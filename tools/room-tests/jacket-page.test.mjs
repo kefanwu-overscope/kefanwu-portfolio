@@ -106,7 +106,7 @@ test('The page stands at place 04 in every list, with one name', () => {
   assert.deepEqual([...text('sitemap.xml').matchAll(/case-study\.html\?project=(\w+)</g)].map((m) => m[1]), pages);
   // Project Arcade: its list without 3D has every project in the order of the homepage.
   assert.deepEqual([...text('experience.html').matchAll(/<li><a href="case-study\.html\?project=(\w+)">/g)].map((m) => m[1]), order);
-  for (const w of [480, 960, 1200, 1800]) { const file = `assets/editorial/${/home-models-\d{8}/.exec(card)[0]}/jacket-wide-${w}.webp`, hash = createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex').slice(0, 12); assert.ok(card.includes(`${file}?v=${hash} ${w}w`), file); }
+  for (const w of [480, 960, 1200, 1800]) { const file = `assets/editorial/${/home-(?:models|traced)-\d{8}/.exec(card)[0]}/jacket-wide-${w}.webp`, hash = createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex').slice(0, 12); assert.ok(card.includes(`${file}?v=${hash} ${w}w`), file); }
 });
 
 test('The card and the page draw this project in with lines and frames of its own, at paths that may be cached for good', () => {

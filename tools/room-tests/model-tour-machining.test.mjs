@@ -177,9 +177,9 @@ test('Chips come only while a tool cuts (and for a chip\'s life after), fall und
 });
 
 test('The matte steel (round 3): the machined and welded parts and their stock, in both chapters, set outright; no highlight channel; the rack mounts\' plate finish (round 4)', async () => {
-  // the splined inserts, the three shafts, the two bearing cages and the two rack mounts; not the bought U-joint yokes
+  // the splined inserts, the three shafts, the upper bearing cage (the lower one is printed and black, cage-20270207) and the two rack mounts; not the bought U-joint yokes
   // (mat_steel_part_3-6) or the quick-release shaft (2), the rack, the pinion or the fasteners
-  assert.deepEqual([...STEEL_PARTS], [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map((k) => `mat_steel_part_${k}`));
+  assert.deepEqual([...STEEL_PARTS], [7, 8, 9, 10, 11, 12, 13, 15, 16, 17].map((k) => `mat_steel_part_${k}`));
   const looks = STEERING_RIG.looks;
   // (stage 2, the weld agent: a fourth look, last, for the shafts on stage in the shaft's weld, WELDED_SHAFTS: the same
   // steel with the weld surface; was 3 looks)

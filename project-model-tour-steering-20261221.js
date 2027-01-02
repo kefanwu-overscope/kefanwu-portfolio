@@ -3117,9 +3117,10 @@ export const TOUR_STOCK = Object.freeze({ bar: Object.freeze({ tone: 0.33, rough
   // by 33 where they lie in shadow, from one frame to the next)
   settle: (c) => smoothM(between(c.cageSet || 0, 4.1, 5)) });
 // The parts read as that steel: the splined inserts (the owner's "splined joint"; the U-joint yokes, bought, are not),
-// the lower, middle and upper shafts, the lower and upper bearing cages, and the two welded rack mounts (one per side).
+// the lower, middle and upper shafts, the upper bearing cage, and the two welded rack mounts (one per side).
+// (cage-20270207: the lower bearing cage, mat_steel_part_14, is printed and black: it keeps the package's own finish)
 export const STEEL_PARTS = Object.freeze(['mat_steel_part_7', 'mat_steel_part_8', 'mat_steel_part_9', 'mat_steel_part_10', 'mat_steel_part_11',
-  'mat_steel_part_12', 'mat_steel_part_13', 'mat_steel_part_14', 'mat_steel_part_15', 'mat_steel_part_16', 'mat_steel_part_17']);
+  'mat_steel_part_12', 'mat_steel_part_13', 'mat_steel_part_15', 'mat_steel_part_16', 'mat_steel_part_17']);
 // Round 4: the rack mounts' plate (cut from 3/16 in plate) is a large flat face, and a flat face of even steel shows one
 // patch of the room around it, so in the TIG beat it read as flat dark paper. Its steel (the same TOUR_STEEL) gets the
 // low, uneven sheen of rolled plate: a broad soft mottling of its tone and roughness (patches about `size` mm across, at
@@ -4619,6 +4620,7 @@ export const MADE_TEXT = Object.freeze([
   Object.freeze({ label: 'Lower steering shaft, milled', value: 'Four flats and two 4.05 mm cross holes, machined on the mill.' }),
   Object.freeze({ label: 'Upper bearing cage, turned', value: 'Turned from 3 in rod, with both bearing seats bored to 1.625 in.' }),
   Object.freeze({ label: 'Upper cage, welded in its jig', value: 'Held on two chassis tubes while its two support tubes are welded.' }),
+  Object.freeze({ label: 'Lower bearing cage, printed', value: 'Printed in PPA-CF and bolted to a square tube on the chassis.' }), // (cage-20270207: in the record only; no beat of the tour shows it being made)
   Object.freeze({ label: 'Splined inserts, TIG-welded', value: 'Welded into both ends of the shaft between the U-joints.' }),
   Object.freeze({ label: 'Rack mounts, TIG-welded', value: 'Cut from 3/16 in plate, then TIG-welded.' }),
 ]);
@@ -4749,7 +4751,7 @@ function fineAt(t, timeline) {
   return null;
 }
 const FINE = Object.freeze({ url: 'assets/model-tour/steering-machines-20261221/steering-parts.glb.gz', module: './project-model-tour-steering-parts-20261221.js', at: fineAt,
-  names: Object.freeze([...S(11, 12, 13, 14, 15, 7, 8, 9, 10, 3, 4, 5, 6, 27, 25, 26, 22, 28, 29, 30, 35, 31, 32, 33, 34, 36, 37, 38, 39, 40, 18, 19)]) }); // (realism-20270118: the plate keeps the package's mesh, whose faces carry the weave's coordinates)
+  names: Object.freeze([...S(11, 12, 13, 15, 7, 8, 9, 10, 3, 4, 5, 6, 27, 25, 26, 22, 28, 29, 31, 32, 33, 34, 36, 37, 38, 39, 40, 18)]) }); // (cage-20270207: the lower cage, its square tube and its two screws, 14, 19, 30 and 35, are the package's: the file has their earlier shape) // (realism-20270118: the plate keeps the package's mesh, whose faces carry the weave's coordinates)
 const FINALE = 'validation', FIRST_MADE = 'made-lathe-shaft';
 // ---- The Mk.7 steering (steering-mk7-20270110; the owner: the free-play beat's Mk.7 readings, and the sheared screws, on the Mk.7 model) ----
 // Two loaded files made from the Mk.7 car's own CAD (assets/model-tour/steering-mk7-20270110/provenance.json; tools/model-tour/README.md, "The two
@@ -5351,7 +5353,7 @@ export const STEERING_TOUR = Object.freeze({
       // under the arc, the teeth of its end on one side of it and the plain tube on the other; then the whole shaft in view for the
       // joint at the right, so it is plain that it is the other end's; the torch and the rod leave below, and the finished shaft stands alone.
       id: 'made-weld-inserts', eyebrow: 'TIG',
-      title: made(4, 'label'), line: made(4, 'value'),
+      title: made(5, 'label'), line: made(5, 'value'),
       // The first bead laid (the lower end of the shaft between the U-joints), on its crest at the side toward the caption,
       // once the torch has gone.
       leader: { phone: 'left', name: 'made-insert-beads', point: insertCrown(0, INSERT_LEADER_PHI) },
@@ -5383,7 +5385,7 @@ export const STEERING_TOUR = Object.freeze({
       // goes round 38 degrees to the same picture of the right one; then the bracket is tipped up as one part into the pose the
       // finale takes over (MOUNT_SHOWN, unchanged). Half way up it is at its tallest: a key of its own there keeps it all in the picture.
       id: 'made-weld-mount', eyebrow: 'TIG',
-      title: made(5, 'label'), line: made(5, 'value'),
+      title: made(6, 'label'), line: made(6, 'value'),
       // The bead nearer the caption, half way along.
       leader: { phone: 'left', name: 'made-mount-beads', point: mountCrown(1, 0.5) },
       // (drawn once both beads are laid and the mount is turning)

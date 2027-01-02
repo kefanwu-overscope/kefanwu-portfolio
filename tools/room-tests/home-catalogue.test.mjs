@@ -163,7 +163,7 @@ test('Leadership opens like the other sections, with one caption line under its 
   assert.deepEqual([...lead.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]), ['https://olinelectricmotorsports.com/'], 'the team link, once');
 });
 
-test('Approach is one picture and three steps: a title, a sentence, the tools and one link each (whole-loop-20270206)', () => {
+test('Approach is one picture and three steps: a title, a sentence, the tools and one link each (whole-loop-20270207)', () => {
   const approach = html.slice(html.indexOf('<section id="approach"'), html.indexOf('<section id="contact"')), section = approach.slice(0, approach.indexOf('</section>'));
   const units = [...section.matchAll(/<article>([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   assert.equal(units.length, 3);
@@ -175,15 +175,15 @@ test('Approach is one picture and three steps: a title, a sentence, the tools an
   // The photograph is what the section is without script; it is the one picture with words for it, and nothing of the section is loaded early.
   const images = [...section.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
   assert.equal(images.length, 2); for (const i of images) assert.match(i, / width="\d+" height="\d+" loading="lazy" decoding="async">$/);
-  assert.match(images[0], /src="assets\/whole-loop-20270206\/photo\.webp" alt="[^"]{40,}"/); assert.match(images[1], /src="assets\/whole-loop-20270206\/first\.webp" alt=""/);
+  assert.match(images[0], /src="assets\/whole-loop-20270207\/photo\.webp" alt="[^"]{40,}"/); assert.match(images[1], /src="assets\/whole-loop-20270207\/first\.webp" alt=""/);
   assert.match(section, /<picture class="loop-first" aria-hidden="true">/); assert.match(section, /<canvas class="loop-canvas" aria-hidden="true"/); assert.doesNotMatch(section, /data-loop/, 'the film is the script\'s doing');
   const boot = approach.match(/<script id="kw-loop">([\s\S]*?)<\/script>/)[1];
-  for (const part of ['saveData', 'effectiveType', 'prefers-reduced-motion: reduce', 'kw-loop', 'rootMargin:"150% 0px"', 'j.src="whole-loop-20270206.js"', 'j.onerror']) assert.ok(boot.includes(part), part);
-  assert.ok(boot.length < 1500); assert.equal(html.split('whole-loop-20270206.js').length, 2, 'asked for in one place only');
+  for (const part of ['saveData', 'effectiveType', 'prefers-reduced-motion: reduce', 'kw-loop', 'rootMargin:"150% 0px"', 'j.src="whole-loop-20270207.js"', 'j.onerror']) assert.ok(boot.includes(part), part);
+  assert.ok(boot.length < 1500); assert.equal(html.split('whole-loop-20270207.js').length, 2, 'asked for in one place only');
 });
 
-test('The film of the Approach section: one file of pictures per size, inside its budget, cached for good (whole-loop-20270206)', () => {
-  const dir = new URL('../../assets/whole-loop-20270206/', import.meta.url), bytes = (f) => readFileSync(new URL(f, dir)), film = JSON.parse(bytes('film.json')), record = JSON.parse(bytes('provenance.json'));
+test('The film of the Approach section: one file of pictures per size, inside its budget, cached for good (whole-loop-20270207)', () => {
+  const dir = new URL('../../assets/whole-loop-20270207/', import.meta.url), bytes = (f) => readFileSync(new URL(f, dir)), film = JSON.parse(bytes('film.json')), record = JSON.parse(bytes('provenance.json'));
   const files = ['film-d.bin', 'film-m.bin', 'film.json', 'first-m.webp', 'first.webp', 'photo-m.webp', 'photo.webp'];
   assert.deepEqual(readdirSync(dir).sort(), [...files, 'provenance.json'].sort(), 'nothing else');
   for (const f of files) { assert.equal(createHash('sha256').update(bytes(f)).digest('hex'), record.files[f].sha256, f); if (f.endsWith('.webp')) assert.doesNotMatch(bytes(f).toString('latin1'), /EXIF|XMP |ICCP/, `${f}: no metadata`); }
@@ -194,10 +194,10 @@ test('The film of the Approach section: one file of pictures per size, inside it
     const all = ['film.json', `film-${set}.bin`, phone ? 'first-m.webp' : 'first.webp', phone ? 'photo-m.webp' : 'photo.webp'].reduce((n, f) => n + bytes(f).length, 0); assert.ok(all < most, `${set}: ${all} bytes`);
   }
   for (const f of ['first.webp', 'first-m.webp']) assert.ok(bytes(f).length < 60e3, `${f} stands there at once`);
-  const js = readFileSync(new URL('../../whole-loop-20270206.js', import.meta.url), 'utf8'), rules = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')).headers;
+  const js = readFileSync(new URL('../../whole-loop-20270207.js', import.meta.url), 'utf8'), rules = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')).headers;
   assert.match(js, /done: 8\.6 \}/, 'about 8 to 9 seconds, once'); assert.doesNotMatch(js, /addEventListener\('(?:wheel|touch|scroll)/, 'the page scrolls as it likes');
   assert.match(js, /if \(state !== 'wait'\) return; state = 'photo'; impatient\(false\); stop\.abort\(\);/, 'once the photograph is chosen, no film starts'); assert.match(js, /else impatient\(false\);/, 'the 8 seconds count only while the picture is looked at');
-  for (const source of ['/assets/whole-loop-20270206/:path*', '/whole-loop-20270206.js']) assert.match(rules.find((r) => r.source === source)?.headers[0].value ?? '', /immutable/, source);
+  for (const source of ['/assets/whole-loop-20270207/:path*', '/whole-loop-20270207.js']) assert.match(rules.find((r) => r.source === source)?.headers[0].value ?? '', /immutable/, source);
 });
 
 for (const folder of ['home-20261222', 'home-20270107']) test(`The homepage pictures in ${folder} are the files their record describes, cached for good (guides-20261222, rotor-v3-20270107)`, () => {
@@ -209,7 +209,7 @@ for (const folder of ['home-20261222', 'home-20270107']) test(`The homepage pict
     const bytes = readFileSync(new URL(`../../${v.src}`, import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), v.sha256, v.src);
     assert.doesNotMatch(bytes.toString('latin1'), /EXIF|XMP |ICCP/, `${v.src}: no metadata`);
-    // (the pictures of the rotor stay published; since whole-loop-20270206 the page shows neither)
+    // (the pictures of the rotor stay published; since whole-loop-20270207 the page shows neither)
     if (!v.src.includes('brake-rotor')) assert.ok(html.includes(`${v.src} ${v.width}w`), `${v.src} is offered at its true width`);
   }
   assert.ok(html.includes('assets/fsae-mk7-shop.webp 1467w'), 'the published photo is one of the steps');
@@ -249,7 +249,7 @@ test('Cache labels: the homepage requests each changed file with its release lab
   // assembly-20261223: steering's line drawing with its bearings and cross screws (card-drawing-20261027.js);
   // jacket-20261224: the seventeenth card, its drawing and the studio's one cell (home-20261120.css, script.js, card-drawing-20261027.js).
   for (const ref of ['site-tokens-20261120.css?v=guides-20261222', 'home-20261120.css?v=loop-20270206', 'page-transitions-20261027.js?v=flight-20270205', 'script.js?v=design-20261231',
-    'card-drawing-20261027.js?v=guard-20270120', 'exploded.js?v=motion-20261203']) {
+    'card-drawing-20261027.js?v=cage-20270207', 'exploded.js?v=motion-20261203']) {
     assert.ok(html.includes(ref), ref);
   }
   // exploded.js is shared with the case page, which must request the same build.
@@ -261,7 +261,7 @@ test('Cache labels: the homepage requests each changed file with its release lab
 });
 
 // A file changed again by a later release asks by that release's label.
-test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224; notes-20261225; tours-20261227; years-20261228; tours-20261229; tours-20261230; and on, to loop-20270206)', () => {
+test('Every page asks for each file a release changed by one label, the newest (guides-20261222; tours-20261224; home-20261224; notes-20261225; tours-20261227; years-20261228; tours-20261229; tours-20261230; and on, to cage-20270207)', () => {
   const pair = ['case-study.html', 'project-3d.html'], guides = {
     'home-20261120.css': ['index.html'], 'site-tokens-20261120.css': ['index.html', '404.html'], 'experience.css': ['experience.html'],
     'page-transitions-20261027.js': ['index.html', 'case-study.html', 'project-3d.html'],
@@ -347,12 +347,14 @@ test('Every page asks for each file a release changed by one label, the newest (
   const flight = { 'page-transitions-20261027.js': ['index.html', ...pair], 'project-case-3d.js': pair, 'project-model-tour-20261221.css': pair };
   // One picture and three steps in the Approach section (loop-20270206).
   const loop = { 'home-20261120.css': ['index.html'] };
-  const newest = (file, label) => (file in loop ? 'loop-20270206' : file in flight ? 'flight-20270205' : file in arcade ? 'arcade-20270203' : file in play ? 'play-20270119' : file in guard ? 'guard-20270120' : file in switched ? 'switch-20270119' : file in real ? 'real-20270118' : file in side ? 'seat-20270117' : file in last ? 'fixes-20270116' : file in order ? 'order-20270115' : file in jacketCard ? 'jacket-card-20270115' : file in resume ? 'resume-20270114' : file in together ? 'whole-20270113' : file in aura ? 'aura-20270113' : file in whole ? 'jacket-20270113' : file in everyPace ? 'pace-20270112' : file in pace ? 'pace-20270111' : file in mk7 ? 'mk7-20270110' : file in copy ? 'copy-20270109' : file in oneFatigue ? 'rotor-v3-20270108' : file in rotorV3 ? 'rotor-v3-20270107' : file in lines ? 'tours-20270106' : file in trials ? 'tours-20270105' : file in robot ? 'tours-20270103' : file in ftc ? 'tours-20270102' : file in poolTests ? 'pool-20270101' : file in design ? 'design-20261231' : file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
+  // The steering's lower bearing cage as it is on the car, printed and black: its line, its package, its pictures and the files that name them (cage-20270207).
+  const cage = { ...Object.fromEntries(['case-study-supplements.js', 'case-study.js', 'project-case-3d.js', 'project-model-tour-steering-20261221.js'].map((f) => [f, pair])), 'studio-inspector.js': ['project-3d.html'], 'card-drawing-20261027.js': ['index.html'] };
+  const newest = (file, label) => (file in cage ? 'cage-20270207' : file in loop ? 'loop-20270206' : file in flight ? 'flight-20270205' : file in arcade ? 'arcade-20270203' : file in play ? 'play-20270119' : file in guard ? 'guard-20270120' : file in switched ? 'switch-20270119' : file in real ? 'real-20270118' : file in side ? 'seat-20270117' : file in last ? 'fixes-20270116' : file in order ? 'order-20270115' : file in jacketCard ? 'jacket-card-20270115' : file in resume ? 'resume-20270114' : file in together ? 'whole-20270113' : file in aura ? 'aura-20270113' : file in whole ? 'jacket-20270113' : file in everyPace ? 'pace-20270112' : file in pace ? 'pace-20270111' : file in mk7 ? 'mk7-20270110' : file in copy ? 'copy-20270109' : file in oneFatigue ? 'rotor-v3-20270108' : file in rotorV3 ? 'rotor-v3-20270107' : file in lines ? 'tours-20270106' : file in trials ? 'tours-20270105' : file in robot ? 'tours-20270103' : file in ftc ? 'tours-20270102' : file in poolTests ? 'pool-20270101' : file in design ? 'design-20261231' : file in fixes ? 'tours-20261230' : file in both ? 'tours-20261229' : file in years ? 'years-20261228' : file in tests ? 'tours-20261227' : file in notes ? 'notes-20261225' : file in home ? 'home-20261224' : file in tours ? 'tours-20261224' : label);
   const text = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8'), pages = Object.fromEntries(['index.html', '404.html', 'case-study.html', 'project-3d.html'].map((f) => [f, text(f)]));
   // Project Arcade (2026-12-29) asks for the site's files from its own script and from the modules that script brings; the old room's own files are gone, and with them their labels.
   pages['experience.html'] = ['experience.html', 'arcade-20270122.js', 'arcade-resume-20270122.js', 'experience-resume.js', 'play/20270204/models.js'].map(text).join('\n');
   for (const list of [guides, tours, home, notes, tests, years, both, design, ftc, robot, rotorV3, resume, real, guard, play, arcade]) for (const f of ['experience.js', 'experience.css', 'experience-entry.js', 'experience-data.js']) delete list[f];
-  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes], ['design-20261231', design], ['pool-20270101', poolTests], ['tours-20270102',ftc], ['tours-20270103', robot], ['tours-20270105', trials], ['tours-20270106', lines], ['rotor-v3-20270107', rotorV3], ['rotor-v3-20270108', oneFatigue], ['copy-20270109', copy], ['mk7-20270110', mk7], ['pace-20270111', pace], ['pace-20270112', everyPace], ['jacket-20270113', whole], ['aura-20270113', aura], ['whole-20270113', together], ['resume-20270114', resume], ['jacket-card-20270115', jacketCard], ['order-20270115', order], ['fixes-20270116', last], ['seat-20270117', side], ['real-20270118', real], ['switch-20270119', switched], ['guard-20270120', guard], ['play-20270119', play], ['flight-20270205', flight], ['loop-20270206', loop]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
+  for (const [label, changed] of [['guides-20261222', guides], ['tours-20261224', tours], ['home-20261224', home], ['notes-20261225', notes], ['tours-20261227', tests], ['years-20261228', years], ['tours-20261229', both], ['tours-20261230', fixes], ['design-20261231', design], ['pool-20270101', poolTests], ['tours-20270102',ftc], ['tours-20270103', robot], ['tours-20270105', trials], ['tours-20270106', lines], ['rotor-v3-20270107', rotorV3], ['rotor-v3-20270108', oneFatigue], ['copy-20270109', copy], ['mk7-20270110', mk7], ['pace-20270111', pace], ['pace-20270112', everyPace], ['jacket-20270113', whole], ['aura-20270113', aura], ['whole-20270113', together], ['resume-20270114', resume], ['jacket-card-20270115', jacketCard], ['order-20270115', order], ['fixes-20270116', last], ['seat-20270117', side], ['real-20270118', real], ['switch-20270119', switched], ['guard-20270120', guard], ['play-20270119', play], ['flight-20270205', flight], ['loop-20270206', loop], ['cage-20270207', cage]]) for (const [file, where] of Object.entries(changed)) for (const [page, source] of Object.entries(pages)) {
     const labels = source.split(/["'/\s]/).filter((part) => part === file || part.startsWith(`${file}?`));
     assert.deepEqual([...new Set(labels.filter((part) => part !== file))], where.includes(page) ? [`${file}?v=${newest(file, label)}`] : [], `${page}: ${file}`);
   }

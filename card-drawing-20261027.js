@@ -106,7 +106,7 @@
   // drawn again on 2026-12-23 with the bearings and the lower shaft's cross screws, and so does the jacket, new on 2026-12-24 and drawn as the whole product on 2026-12-27.
   const DIR = "assets/editorial/lines-20261027/";
   const LINES = {
-    steering: ["5d0899f26a45", "9c75b3e0b560", 0.298, 0.702, 0.386, 0.63, "assets/editorial/lines-20270118/"],
+    steering: ["7398f84a46ce", "d7d8384eccf2", 0.298, 0.702, 0.388, 0.629, "assets/editorial/lines-20270207/"],
     vineRobot: ["da032e26e158", "e87da6fd6f8d", 0.332, 0.668, 0.364, 0.614, "assets/editorial/lines-20261224/"],
     brakeSim: ["5bbd1222f54f", "0762667e5e06", 0.235, 0.82, 0.316, 0.73, "assets/editorial/lines-20270118/"],
     jacket: ["f8aae5f2c323", "05e2c81e865b", 0.273, 0.727, 0.357, 0.648, "assets/editorial/lines-20270118/"],

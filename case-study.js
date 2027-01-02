@@ -227,16 +227,16 @@
 
   // Render at once with the same white initial pose as the live viewer and
   // streamed animation. The catalog may refine the poster afterwards.
-  // AURA, the recoloured scanner, the steering (steering-assembly-20261223) and the jacket's module
+  // AURA, the recoloured scanner, the steering (steering-cage-20270207) and the jacket's module
   // use their own dated derivative sets, which carry all four widths.
   // The page's own cover and the next project's, at the foot of the page, come from the same files.
   // A tour whose model is newer than the pinned story's has covers of its own; ?story=classic keeps the published one.
-  const TOUR_COVERS = { steering: 'assets/editorial/home-models-20270118/', vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', jacket: 'assets/editorial/home-models-20270118/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/home-models-20270118/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20270118/', materialTest: 'assets/editorial/home-models-20270118/', lineFollower: 'assets/editorial/home-models-20270118/', pool: 'assets/editorial/home-models-20270118/', telecaster: 'assets/editorial/home-models-20270120/', education: 'assets/editorial/home-models-20270118/', ftc: 'assets/editorial/home-models-20270118/' };
+  const TOUR_COVERS = { steering: 'assets/editorial/home-models-20270207/', vineRobot: 'assets/editorial/home-models-20261224/', aura: 'assets/editorial/aura-20261223/', jacket: 'assets/editorial/home-models-20270118/', carbonSeat: 'assets/editorial/carbon-seat-20261223/', seat: 'assets/editorial/home-models-20270118/', javelin: 'assets/editorial/javelin-20261223/', scanner: 'assets/editorial/scanner-20261223/', brakeSim: 'assets/editorial/home-models-20270118/', materialTest: 'assets/editorial/home-models-20270118/', lineFollower: 'assets/editorial/home-models-20270118/', pool: 'assets/editorial/home-models-20270118/', telecaster: 'assets/editorial/home-models-20270120/', education: 'assets/editorial/home-models-20270118/', ftc: 'assets/editorial/home-models-20270118/' };
   // Projects whose homepage card shows the tour's model: the next project's picture on the page before them does too.
   const NEW_CARDS = ['steering', 'aura', 'seat', 'vineRobot', 'carbonSeat', 'javelin', 'scanner', 'brakeSim', 'materialTest', 'lineFollower', 'pool', 'telecaster', 'education', 'ftc', 'jacket'];
   const tourCover = (name) => (name === key ? Boolean(tourKey) : NEW_CARDS.includes(name)) && has(TOUR_COVERS, name);
   const coverFiles = (key) => {
-    const coverDirectory = tourCover(key) ? TOUR_COVERS[key] : key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-assembly-20261223/' : key === 'jacket' ? 'assets/editorial/jacket-20261223/' : 'assets/editorial/white-20261011/';
+    const coverDirectory = tourCover(key) ? TOUR_COVERS[key] : key === 'aura' ? 'assets/editorial/aura-reframe-20261022/' : key === 'scanner' ? 'assets/editorial/scanner-color-20261024/' : key === 'steering' ? 'assets/editorial/steering-cage-20270207/' : key === 'jacket' ? 'assets/editorial/jacket-20261223/' : 'assets/editorial/white-20261011/';
     return {
       src: `${coverDirectory}${key}-wide-1800.webp`,
       // The 1200w step was added later under its own dated directory.
@@ -264,7 +264,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3000);
     try {
-      const response = await fetch('assets/editorial/jacket-20261224/animation-covers.json', { signal: controller.signal, cache: 'force-cache' });
+      const response = await fetch('assets/editorial/steering-cage-20270207/animation-covers.json', { signal: controller.signal, cache: 'force-cache' });
       if (!response.ok) throw new Error('Cover catalog unavailable');
       const catalog = await response.json();
       const entry = catalog.version === 1 && catalog.projects?.[key];
@@ -750,7 +750,7 @@
       poster.addEventListener('load', onDecoded, { once: true });
       poster.addEventListener('error', onDecoded, { once: true });
     }
-    import('./project-motion-arrival.js?v=guard-20270120').then(({ frameArrival }) => {
+    import('./project-motion-arrival.js?v=cage-20270207').then(({ frameArrival }) => {
       if (done) return;
       claimed = true;
       stop();

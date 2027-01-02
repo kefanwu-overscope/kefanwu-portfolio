@@ -1,0 +1,77 @@
+{
+ "Orange printed tyre": [
+  1.097,
+  1.553,
+  0.878
+ ],
+ "Black moulded plastic": [
+  3.864,
+  3.258,
+  3.248
+ ],
+ "Black printed mounts": [
+  0.804,
+  0.89,
+  1.002
+ ],
+ "Teal circuit board": [
+  1.51,
+  2.442,
+  2.569
+ ],
+ "White print": [
+  1.184,
+  1.151,
+  1.151
+ ],
+ "White plastic": [
+  1.097,
+  1.065,
+  1.075
+ ],
+ "Green circuit board": [
+  1.437,
+  2.539,
+  2.24
+ ],
+ "Black sensor board": [
+  2.341,
+  2.437,
+  2.352
+ ],
+ "Black printed chassis": [
+  1.079,
+  1.182,
+  1.272
+ ],
+ "Black printed ballast wing": [
+  0.887,
+  0.947,
+  1.006
+ ],
+ "Breadboard holes": [
+  2.073,
+  2.138,
+  2.101
+ ],
+ "Green screw terminal": [
+  1.306,
+  2.256,
+  2.053
+ ],
+ "Yellow connector": [
+  1.285,
+  1.164,
+  0.801
+ ],
+ "Red switch body": [
+  2.348,
+  3.347,
+  3.067
+ ],
+ "Jumper wire": [
+  0.833,
+  0.833,
+  0.833
+ ]
+}

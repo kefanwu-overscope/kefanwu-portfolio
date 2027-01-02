@@ -15,7 +15,7 @@ const index = read('index.html'), manifest = json(/data-manifest="([^"]+)"/.exec
 // On the pages: the homepage's manifest names this set's own frames. Another person's project may be half made, or wait for its tour, beside a joined one.
 const own = ({ key, frames }) => Boolean(frames) && manifest.projects[key]?.poster === frames.entry.poster;
 // 2027-01-02: three cards show ray-traced pictures of the same models (home-traced.test.mjs); their line drawing, arrival and exhibit are still the set's.
-const traced = ({ key }) => Boolean(manifest.projects[key]?.poster.startsWith('assets/exploded/home-traced-20270206/')), shown = (set) => own(set) || traced(set);
+const traced = ({ key }) => Boolean(manifest.projects[key]?.poster.match(/^assets\/exploded\/home-traced-2027020[67]\//)), shown = (set) => own(set) || traced(set);
 const same = (url, what) => { const [name, v] = url.split('?v='); const data = bytes(name); assert.equal(sha(data).slice(0, 12), v, `${what}: ${name}`); return data; };
 
 test('Every set comes from one package, and every file has the bytes its record names', () => {
@@ -57,7 +57,7 @@ test('The pages show the new sets', { skip: joined ? false : 'join.cjs has not b
   assert.ok(sets.some(shown), 'the manifest of this round shows none of its sets');
   for (const { key, cover, frames, lines, arrival, exhibit } of sets.filter(shown)) {
     const from = index.indexOf(`id="project-${key}"`), start = index.indexOf('<img ', from), img = index.slice(start, index.indexOf('>', start));
-    if (traced({ key })) assert.ok(img.includes(`assets/editorial/home-traced-20270206/${key}-wide-`), `${key}: cover`);
+    if (traced({ key })) assert.match(img, new RegExp(`assets/editorial/home-traced-2027020[67]/${key}-wide-`), `${key}: cover`);
     else assert.ok(img.includes(`srcset="${cover.srcset.map(({ url, width }) => `${url} ${width}w`).join(', ')}"`), `${key}: cover`);
     if (!traced({ key })) for (const [name, value] of Object.entries(frames.entry)) assert.deepEqual(manifest.projects[key][name], value, `${key}: ${name}`);
     const [small, big, , , , , folder] = lines.row;
@@ -66,10 +66,10 @@ test('The pages show the new sets', { skip: joined ? false : 'join.cjs has not b
     const [tag, steps, date] = arrival.row;
     assert.ok(read('project-motion-arrival.js').includes(`${key}: ['${tag}', ${steps}, '${date}']`), `${key}: arrival`);
     for (let i = 0; i < steps; i++) for (const width of [900, 1800]) assert.ok(existsSync(new URL(`assets/detail-drawing-${date}/${key}.${tag}/${i}-${width}.webp`, root)));
-    // (a project the room stays as it is for says why)
+    // (a project the room stays as it is for says why; steering since its printed lower cage, steering-cage-20270207, which has no frames of its own here either: the card's are ray traced)
     if (!exhibit) assert.ok(json(`${home}projects/${key}/project.json`).exhibit.keep, `${key}: no exhibit, and no reason`);
     else { assert.deepEqual(room[key], exhibit.entry); assert.ok(catalog.includes(`"url": "${exhibit.entry.url}",\n    "bytes": ${exhibit.entry.bytes},`), `${key}: exhibit`); }
-    for (const name of [cover.srcset[0].url, frames.entry.poster, frames.entry.chunks[0].url, `${folder}${key}.webp`, `assets/detail-drawing-${date}/${key}.${tag}/0-900.webp`, ...(exhibit ? [exhibit.entry.url] : [])]) covered(name.split('?')[0]);
+    for (const name of [cover.srcset[0].url, ...(frames ? [frames.entry.poster, frames.entry.chunks[0].url] : []), `${folder}${key}.webp`, `assets/detail-drawing-${date}/${key}.${tag}/0-900.webp`, ...(exhibit ? [exhibit.entry.url] : [])]) covered(name.split('?')[0]);
   }
   const totals = Object.values(manifest.projects), { chunkTransport: sum } = manifest;
   assert.deepEqual([sum.frameCount, sum.chunkCount, sum.bytes], [totals.reduce((a, p) => a + p.frames.length, 0), totals.reduce((a, p) => a + p.chunks.length, 0), totals.reduce((a, p) => a + p.chunkBytes, 0)]);

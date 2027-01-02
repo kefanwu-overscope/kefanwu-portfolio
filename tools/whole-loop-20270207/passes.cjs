@@ -1,0 +1,2 @@
+const { serve, chrome } = require('./lib.cjs');
+exports.open = async () => { const s = await serve(), c = await chrome({ viewport: { width: 1200, height: 900 } }); await c.page.goto(s.origin + '/__loop/page/passes.html'); await c.page.waitForFunction(() => window.ready, null, { timeout: 20000 }).catch((e) => { console.error(c.trouble); throw e; }); return { ...c, close: async () => { await c.browser.close(); s.close(); } }; };

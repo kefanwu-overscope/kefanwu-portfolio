@@ -55,7 +55,16 @@ const archiveOrder = (site) => {
   return site;
 };
 const published = archiveOrder(data(sources));
-// jA/Cket's picture of the thermometer, drawn again in the tour's yellow and black (jacket-20270118), undone first.
+// The steering's printed lower bearing cage, one line beside the upper cage's (cage-20270207, the owner's fact of 2027-01-02), the newest: taken out first.
+const cageEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270207-cage.json'));
+assert(/^owner fact/.test(cageEdits.status), 'The printed cage cites the owner');
+for (const { path, from, value, add } of cageEdits.edits) {
+  const list = path.slice(0, -1).reduce((node, key) => node?.[key], published), at = path.at(-1);
+  if (!add) { assert(path[1] === 'steering' && at === 'value' && !path.includes('detailParagraphs')); assert.equal(list?.[at], value, `The sentence is on the page: ${path.join('.')}`); list[at] = from; continue; }
+  assert(add && path[1] === 'steering' && path.at(-2) === 'items' && !path.includes('detailParagraphs'), `The cage's line is one more item of the steering's record: ${path.join('.')}`);
+  assert.deepEqual(list?.[at], value, `The line is on the page: ${path.join('.')}`); list.splice(at, 1);
+}
+// jA/Cket's picture of the thermometer, drawn again in the tour's yellow and black (jacket-20270118), undone next.
 const thermometerEdits = JSON.parse(await read('tools/readability-tests/approved-edits-20270118-thermometer.json'));
 assert(/^owner approval/.test(thermometerEdits.status), 'The new picture cites the owner approval');
 for (const { path, from, value } of thermometerEdits.edits) {
@@ -802,6 +811,7 @@ for (const { path, from, value, add } of plainEdits.edits) {
 }
 for (const { path, from, value } of thermometerEdits.edits) { const parent = path.slice(0, -1).reduce((node, key) => node?.[key], original); assert.equal(parent[path.at(-1)], from); parent[path.at(-1)] = value; }
 swapThermometer(original, thermometerEdits.media.from, thermometerEdits.media.value);
+for (const { path, value, add } of cageEdits.edits) { const node = path.slice(0, -1).reduce((node, key) => node?.[key], original); if (add) node.splice(path.at(-1), 0, plain(value)); else node[path.at(-1)] = value; }
 
 await check('17 projects / 68 chapter archives preserve the exact baseline paragraphs and all other data', () => {
   assert.equal(keys.length, 17); let chapterCount = 0; let paragraphCount = 0;
@@ -989,6 +999,9 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     ['assets/editorial/home-models-20270120/', 'assets/exploded/home-models-20270120/', 'assets/editorial/lines-20270120/', 'assets/detail-drawing-home-20270120/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270120.json', 'models/room-current/telecaster.833c1369549f6282.glb.gz'].includes(name) ||
     // 2027-01-02 ray-traced covers and frames of three homepage cards (new dated folders; tools/ray-traced-20270206/README.md).
     ['assets/editorial/home-traced-20270206/', 'assets/exploded/home-traced-20270206/'].some(prefix => name.startsWith(prefix)) || name === 'assets/exploded/manifest-white-20270206.json' ||
+    // 2027-01-02 ray-traced pictures of five more cards are in home-traced-20270207 too (tools/ray-traced-20270207/README.md).
+    // 2027-01-02 the steering's printed lower bearing cage: its package, and every picture, line drawing and film that shows it (new dated folders; tools/steering-cage-20270207/README.md).
+    ['assets/studio-motion/steering-cage-20270207/', 'assets/editorial/home-models-20270207/', 'assets/editorial/lines-20270207/', 'assets/editorial/steering-cage-20270207/', 'assets/exploded/steering-cage-20270207/', 'assets/detail-drawing-20270207/', 'assets/detail-drawing-home-20270207/', 'assets/editorial/home-traced-20270207/', 'assets/exploded/home-traced-20270207/', 'assets/whole-loop-20270207/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-detail-white-20270207.json', 'assets/exploded/manifest-white-20270207.json'].includes(name) ||
     // 2027-01-02 the Approach section's film and its photograph (new dated folder; tools/whole-loop-20270206/README.md).
     name.startsWith('assets/whole-loop-20270206/') ||
     // Project Arcade: what the games and the hall bring with them (new dated folders; tools/studio-play-20270119/README.md).

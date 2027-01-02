@@ -372,7 +372,7 @@ function mount() {
     receiveStatus({ state: 'loading' });
     const current = () => ticket === generation && !disposed && !suspended;
     try {
-      const { createStudioInspector } = await import('./studio-inspector.js?v=real-20270118');
+      const { createStudioInspector } = await import('./studio-inspector.js?v=cage-20270207');
       if (!current() || signal.aborted) return;
       let pixelRatio = null;
       if (tourMode) {
@@ -624,7 +624,7 @@ function mount() {
       covered = true;
       // A link does not go through the import map, which carries the tour files' labels: without them a file is downloaded twice.
       const labels = JSON.parse(document.querySelector('script[type=importmap]')?.textContent || '{}').imports || {};
-      for (const href of ['./vendor/three/0.185.0/build/three.core.js', './vendor/three/0.185.0/build/three.module.js', './studio-inspector.js?v=real-20270118', ...(tourMode ? ['./project-model-tour-render-20261221.js'] : [])]) {
+      for (const href of ['./vendor/three/0.185.0/build/three.core.js', './vendor/three/0.185.0/build/three.module.js', './studio-inspector.js?v=cage-20270207', ...(tourMode ? ['./project-model-tour-render-20261221.js'] : [])]) {
         const ahead = document.createElement('link');
         ahead.rel = 'modulepreload';
         ahead.href = labels[href] || href;

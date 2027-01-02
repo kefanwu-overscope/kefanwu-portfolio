@@ -1,0 +1,31 @@
+{
+ "date": "2027-02-07",
+ "purpose": "Line layers for the \"drawn, then built\" arrival on the project page (project-motion-arrival.js, TOUR_DRAWINGS), made with the homepage card (tools/home-models-20261224/): transparent layers registered on the page's own cover.",
+ "projects": {
+  "steering": {
+   "dir": "assets/detail-drawing-home-20270207/steering.d1beb0b5f5/",
+   "steps": 6,
+   "model": "assets/studio-motion/steering-cage-20270207/manifest.056407f621fcdcb6.json",
+   "cover": "assets/editorial/home-models-20270207/steering-wide-1800.webp",
+   "why": "Torque path: wheel, upper shaft, U-joints, bearing cage, lower shaft, rack.",
+   "bytes": {
+    "900": 15540,
+    "1800": 24598
+   },
+   "files": {
+    "0-1800.webp": "35ce8ee52e3687102093a6b1883aa070394634ec472f843fa70b6caf3464d238",
+    "0-900.webp": "96be07f5f96c9177d557fd9ef24cf0c6a9eebbb7707ddd2f6b35750c40fa48b5",
+    "1-1800.webp": "aa7a4bf1d14fe84fcc3bdb474365f9c33034a09318f1ef7063017e1dfd900022",
+    "1-900.webp": "f67d225e355f6574f82edbcdf9765b10e28cda57d4b4cada208afa13890bfc3a",
+    "2-1800.webp": "7a949400fb02c58c92c11203bb6bd4a3bf625af045b3d05623337161b469e44f",
+    "2-900.webp": "15ef7853b045cf04845fd9a3b533ae902151eb75d65a7403da6260cc3bbb84a4",
+    "3-1800.webp": "e0e963084660a6611ca76b5ce6a0de6561a05990d85499ced42a2dc5f6d599b1",
+    "3-900.webp": "8289f78f14c866e4ceb3c4d370fb05a7ac224c6757abcc3c64067a19d29e053a",
+    "4-1800.webp": "f9d144ded6ba9020f0c6df7880ee4547bafd77c8adba1d00dcf98456837ac285",
+    "4-900.webp": "6069e7c79b14475cce2c671f9820b944d5f707730d362e04fb20308f24b24006",
+    "5-1800.webp": "1d5f5c1baff96fe96567c9d5ab2335787b23c6b4ebda55be1a9f73e7cc42bbf1",
+    "5-900.webp": "a6e446edb026522e71ff078d59e1927e58d1ab92c3af60cc7789ae5df517a6f2"
+   }
+  }
+ }
+}

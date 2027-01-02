@@ -53,7 +53,9 @@ test('Six making beats, each a line of the page\'s Fabrication supplement, in th
   assert.equal(section.title, 'Fabrication', 'the page section and the chapter share one name (navigator-20261215; was How it was made)');
   // (the page's objects come from another realm: compared as JSON)
   assert.equal(JSON.stringify(section.items.map(({ label, value }) => ({ label, value }))), JSON.stringify(MADE_TEXT));
-  MADE.forEach((beat, k) => {
+  // (cage-20270207: the fifth line, the lower cage's, is in the record only; no beat shows it being printed)
+  assert.equal(MADE_TEXT[4].label, 'Lower bearing cage, printed');
+  [0, 1, 2, 3, 5, 6].forEach((k, n) => { const beat = MADE[n];
     assert.deepEqual(beat.title, { text: MADE_TEXT[k].label, source: `caseStudySupplements.steering.sections[4].items[${k}].label` });
     assert.deepEqual(beat.line, { text: MADE_TEXT[k].value, source: `caseStudySupplements.steering.sections[4].items[${k}].value` });
   });

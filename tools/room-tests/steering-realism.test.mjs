@@ -1,19 +1,18 @@
-// realism-20270118: the live steering model is the package before it (steering-assembly-20261223) with the wheel's two grips and their screws, the twill's
+// realism-20270118: the steering model before the printed lower cage (steering-cage.test.mjs has the live one): the package before it (steering-assembly-20261223) with the wheel's two grips and their screws, the twill's
 // coordinates on the plate, the black quick release, the steels without their blue and the middle shaft's two finished welds. Every published part keeps its
 // shape, its place and its motion.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { isDeepStrictEqual } from 'node:util';
 import { build, BASE, STEELS } from '../steering-realism-20270118/build.mjs';
 import { CURRENT, decode, mesh, readPackage } from '../steering-assembly-20261223/check.mjs';
 import { TOUR_STEEL } from '../../project-model-tour-steering-20261221.js';
 
-const entry = JSON.parse(readFileSync(new URL('../../assets/studio-motion/index.json', import.meta.url))).projects.steering;
+const entry = { manifest: 'steering-realism-20270118/manifest.f74fe26697f0b007.json', sha256: 'f74fe26697f0b007b4d0ea74ee514fc126244e3734f1fd90ba0d8daaa59b2297' };
 const before = readPackage(BASE), now = readPackage(entry.manifest), A = before.manifest, B = now.manifest, NEW = ['wheel_grips', 'wheel_grip_screws', 'middle_shaft_welds'];
 const node = (name) => B.nodes.find((n) => n.name === name), slotsOf = (name) => node(name).materialIndices.map((i) => B.materials[i]);
 
-test('The live package is what the tool builds, from the package before it', () => {
+test('The package is what the tool builds, from the package before it', () => {
   assert.equal(BASE, CURRENT.manifest); const made = build(); assert.deepEqual(made.entry, { manifest: entry.manifest, sha256: entry.sha256 }); assert.equal(now.sha256, entry.sha256);
   assert(made.grew < 110000, `${made.grew} bytes more`);
 });

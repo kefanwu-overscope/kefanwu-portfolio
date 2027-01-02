@@ -3,6 +3,8 @@
 The homepage cards of these three projects show path-traced pictures of the site's own models: covers in
 `assets/editorial/home-traced-20270206/`, the hover animation in `assets/exploded/home-traced-20270206/`, and the manifest
 `assets/exploded/manifest-white-20270206.json`. How they behave on the page is in `HOMEPAGE_PRESENTATION.md` (2027-01-02).
+Since `home-traced-20270207` the steering card shows the printed lower bearing cage (`tools/steering-cage-20270207/README.md`, "Printed carbon-fibre nylon" in `models.json`).
+Five more cards, and what their making needs besides this folder: `tools/ray-traced-20270207/README.md`.
 The project pages, the arcade and the link previews keep their real-time pictures. `tools/room-tests/home-traced.test.mjs` checks the files.
 
 The site's code opens a model in headless Chrome, in any state of its motion, and writes it out with its finishes and the exact camera.
@@ -40,7 +42,8 @@ while another program uses the card. On one RTX 5080: brake 12 minutes, scanner 
 Colours are the site's. Roughness, grain and the changes below were set by eye, against photographs of the real parts for the steering and the
 scanner and against the site's own finishes for the brake. None of them is a measurement.
 
-- **Steering.** Matt twill plate with an uneven sanded edge, dark grey suede grips, bright turned steel, satin aluminium rack housing, raw dark brackets.
+- **Steering.** Matt twill plate with an uneven sanded edge, dark grey suede grips, bright turned steel, satin aluminium rack housing, raw dark brackets. The printed lower cage:
+  matt black, its layer lines drawn 0.8 mm apart, coarser than a real layer, so that they can be seen at all.
 - **Brake.** Ground cast iron with softened grinding lines, light cut edges, satin black caliper. The heat colours the iron itself; as on the
   site they are schematic. The pale caliper's shadow fades with it.
 - **Scanner.** Clean copper foil, clear acrylic. Some light is an aid to the eye and not optics: the parts inside the power supply and the plywood shine

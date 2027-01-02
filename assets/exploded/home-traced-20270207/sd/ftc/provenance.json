@@ -1,0 +1,39 @@
+{
+  "project": "ftc",
+  "revision": "home-traced-20270207",
+  "what": "The intake closes, turns over toward the lift, comes back and opens.",
+  "renderer": "Blender 4.5.9 Cycles (path traced, up to 2048 samples the cover, 512 a frame) of the same model, pose and camera; tools/ray-traced-20270207",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/ftc/card.mjs",
+  "motionSha256": "db19b37a1d55e24ddbcb4237a0b97773b8acff94dfeff4a08a353267ef93ad29",
+  "sourceManifest": "assets/studio-motion/ftc-20270118/manifest.2220b71e4cebb036.json",
+  "sourceManifestSha256": "2220b71e4cebb036f0eb78148ea545372643cd3836ad65021de13489a13ef255",
+  "camera": {
+    "position": [
+      8.262803589903818,
+      5.557125436714843,
+      6.73840786445541
+    ],
+    "target": [
+      -0.11200000000000002,
+      0.6640000000000001,
+      -0.3269999999999999
+    ],
+    "up": [
+      -0.3116631136480596,
+      0.9130889403123084,
+      -0.2629347650474211
+    ],
+    "zoom": 1,
+    "frameWidth": 4.8866342554950215,
+    "frameAspect": 1.5
+  },
+  "cover": "assets/editorial/home-traced-20270207/ftc-wide-1800.webp?v=6cd631c7ac44",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 2083774,
+  "supersedes": "assets/exploded/home-models-20270118/sd/ftc/provenance.json",
+  "encoder": "Chrome's WebP encoder, quality .87, .94 for the 1800 px cover"
+}

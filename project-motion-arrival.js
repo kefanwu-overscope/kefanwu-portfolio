@@ -43,12 +43,12 @@
 // in a worker: createImageBitmap on an <img> does both on the main thread (at 390
 // with CPU x4, one task of 72-98 ms per sheet, traced 2026-11-04).
 // [tag, steps, folder date]: steering was drawn again with its bearings and cross screws; jacket came later.
-const FRAME_DRAWINGS = { steering: ['ff8132b861', 6, '20261223'], vineRobot: ['8fd5ac9d15', 7], brakeSim: ['e8fa6f12c9', 1], jacket: ['f928ac9c36', 6, '20261224'], scanner: ['48418729f7', 4], javelin: ['6036787324', 5],
+const FRAME_DRAWINGS = { steering: ['b229b23666', 6, '20270207'], vineRobot: ['8fd5ac9d15', 7], brakeSim: ['e8fa6f12c9', 1], jacket: ['f928ac9c36', 6, '20261224'], scanner: ['48418729f7', 4], javelin: ['6036787324', 5],
   materialTest: ['82efd4a7cd', 5], aura: ['6c1e3e121c', 6], carbonSeat: ['122c1ef380', 1], seat: ['fa1519437f', 1], ansysCfd: ['2cf8fb66af', 2],
   pool: ['064fc7d99e', 5], lineFollower: ['8f886e0df1', 6], formlabs: ['c33039fed1', 4], telecaster: ['36fcebd99a', 5], education: ['f5cf9a51be', 6],
   ftc: ['068383db8a', 4] };
 // A tour whose cover is its own (case-study.js, TOUR_COVERS) has its own drawing.
-const TOUR_DRAWINGS = { steering: ['9e471e0b2e', 6, 'home-20270118'], vineRobot: ['9ed3a7510d', 5, 'home-20261224'], aura: ['83dfb8c97b', 5, '20261224-aura'], jacket: ['1e0cbf9aac', 4, 'home-20270118'], carbonSeat: ['1c1eaef99e', 1, '20261224-carbon-seat'], seat: ['21a124c17a', 1, '20261224-seat'], javelin: ['cf9c568f25', 5, '20261224-javelin'], scanner: ['134778b379', 5, 'scanner-20261224'], brakeSim: ['b6498392f0', 4, 'home-20270118'], materialTest: ['82fddb85f4', 5, 'home-20270118'], lineFollower: ['c93f709aa7', 5, 'home-20270118'], pool: ['3b9c0b5c29', 5, 'home-20270118'], telecaster: ['7bc981af16', 5, 'home-20270120'], education: ['4b697f085d', 6, 'home-20270118'], ftc: ['952b395353', 5, 'home-20270118'] };
+const TOUR_DRAWINGS = { steering: ['d1beb0b5f5', 6, 'home-20270207'], vineRobot: ['9ed3a7510d', 5, 'home-20261224'], aura: ['83dfb8c97b', 5, '20261224-aura'], jacket: ['1e0cbf9aac', 4, 'home-20270118'], carbonSeat: ['1c1eaef99e', 1, '20261224-carbon-seat'], seat: ['21a124c17a', 1, '20261224-seat'], javelin: ['cf9c568f25', 5, '20261224-javelin'], scanner: ['134778b379', 5, 'scanner-20261224'], brakeSim: ['b6498392f0', 4, 'home-20270118'], materialTest: ['82fddb85f4', 5, 'home-20270118'], lineFollower: ['c93f709aa7', 5, 'home-20270118'], pool: ['3b9c0b5c29', 5, 'home-20270118'], telecaster: ['7bc981af16', 5, 'home-20270120'], education: ['4b697f085d', 6, 'home-20270118'], ftc: ['952b395353', 5, 'home-20270118'] };
 
 // The worker that decodes and resizes sheets. No request of its own: its source is
 // here, and its bitmaps come back without a copy.

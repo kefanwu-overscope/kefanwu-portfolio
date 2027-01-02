@@ -95,7 +95,7 @@ def make(name, look, spec, mm):
         if spec.get('pile'): g = n.noise(place, 1 / (1.1 * mm), 3, 0.7); shade(n.math('ADD', 1.0, n.signed(g, 1.6 * spec['pile']))); bump(g, 0.16 * spec['pile'])
         if spec.get('peel'): bump(n.noise(place, 1 / (1.6 * mm), 1, 0.5), 0.03 * spec['peel'])
         if spec.get('layer'):   # a printed part's layers, in the faces that do not lie flat on the bed
-            s = n.new('SeparateXYZ'); n.put(place, s.inputs[0]); z = s.outputs['XYZ'.index(spec.get('axis', 'Z'))]; bump(n.math('ABSOLUTE', n.math('SINE', n.math('MULTIPLY', z, 3.14159 / (spec['layer'] * mm)))), 0.02)
+            way = spec.get('axis', 'Z'); s = n.new('SeparateXYZ'); n.put(place, s.inputs[0]); z = s.outputs['XYZ'.index(way)] if isinstance(way, str) else n.vec('DOT_PRODUCT', place, tuple(way), out=1); bump(n.math('ABSOLUTE', n.math('SINE', n.math('MULTIPLY', z, 3.14159 / (spec['layer'] * mm)))), 0.02 * spec.get('deep', 1))
         if spec['kind'] in ('ground', 'jet'): way, tone, height = plate(n, place, source.get('finish') or {}, spec['kind'], mm); shade(tone); bump(height, 0.003 if way else 0.03)
         if spec.get('lean') and spec['kind'] == 'ground': n.put(n.vec('NORMALIZE', n.vec('CROSS_PRODUCT', normal, n.world(way))), I['Tangent']); I['Anisotropic'].default_value = spec['lean']
         elif spec.get('lean'):

@@ -1,0 +1,39 @@
+{
+  "project": "education",
+  "revision": "home-traced-20270207",
+  "what": "The pickguard and bridge lift away with their pickups. The neck and circuit cover separate from the printed body.",
+  "renderer": "Blender 4.5.9 Cycles (path traced, 1024 samples the cover, 512 a frame) of the same model, pose and camera; tools/ray-traced-20270207",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/education/card.mjs",
+  "motionSha256": "2b21370cebcbb730f157ac5ca8590235516148224e122671d194ec48e686809b",
+  "sourceManifest": "assets/studio-motion/education-20270118/manifest.be55236462f6a567.json",
+  "sourceManifestSha256": "be55236462f6a567a002f2151b8d1f7436d00858455fcd720b64d9bc0e950c9f",
+  "camera": {
+    "position": [
+      -1.8208575484198504,
+      10.55529384483355,
+      4.9182362778498
+    ],
+    "target": [
+      1.0806912106472655,
+      -0.04007726947357317,
+      0.0892482110947912
+    ],
+    "up": [
+      0.4547516284725282,
+      0.469471562785891,
+      -0.7568338048323141
+    ],
+    "zoom": 1,
+    "frameWidth": 3.14,
+    "frameAspect": 1.5
+  },
+  "cover": "assets/editorial/home-traced-20270207/education-wide-1800.webp?v=e55995bb15c8",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 1578262,
+  "supersedes": "assets/exploded/home-models-20270118/sd/education/provenance.json",
+  "encoder": "Chrome's WebP encoder, quality .87, .94 for the 1800 px cover"
+}

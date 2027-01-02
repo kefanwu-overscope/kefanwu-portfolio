@@ -1,0 +1,34 @@
+{
+ "status": "owner fact 2027-01-02 (in translation: \"the lower bearing cage is black, it is printed in PPA-CF\"): one line of the steering's engineering record, and one sentence of it that had both cages welded; the wording is ours, and the owner has not read it yet.",
+ "edits": [
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    4,
+    "items",
+    4
+   ],
+   "add": true,
+   "value": {
+    "id": "steering-made-cage-printed",
+    "label": "Lower bearing cage, printed",
+    "value": "Printed in PPA-CF and bolted to a square tube on the chassis."
+   }
+  },
+  {
+   "path": [
+    "caseStudySupplements",
+    "steering",
+    "sections",
+    6,
+    "items",
+    4,
+    "value"
+   ],
+   "from": "I fabricated every steering part, waterjet-cutting rack mounts, lathe-turning shafts, and TIG-welding the chassis integration. V2 uses an upper cage and a single-bearing lower cage. It retains the sensor mount and tolerance for misalignment and unexpected loads, while reducing mass and lowering the center of mass relative to V1. Because the bearing cages are welded to the chassis, the welding plan called for steel-shielded bearings, skip and short stitch welds, and pauses between welds to limit warping. The built assembly uses M4 fasteners and a NARRco rack: 17.4 inches between heim-joint attachment bolts and 4.0 inches of travel per pinion revolution.",
+   "value": "I fabricated every steering part, waterjet-cutting rack mounts, lathe-turning shafts, and TIG-welding the chassis integration. V2 uses an upper cage and a single-bearing lower cage. It retains the sensor mount and tolerance for misalignment and unexpected loads, while reducing mass and lowering the center of mass relative to V1. Because the upper bearing cage is welded to the chassis, the welding plan called for steel-shielded bearings, skip and short stitch welds, and pauses between welds to limit warping. The built assembly uses M4 fasteners and a NARRco rack: 17.4 inches between heim-joint attachment bolts and 4.0 inches of travel per pinion revolution."
+  }
+ ]
+}

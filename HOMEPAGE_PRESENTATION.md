@@ -1,5 +1,32 @@
 # Homepage presentation
 
+## 2027-01-02: ray-traced pictures on five more cards
+
+The owner: the other cards get this kind of rendering too ("其他也做这种渲染"). Every specific below is an agent decision the owner can change.
+
+- **What changed.** The jA/Cket, LineFollower, Pool Sniper, guitar education kit and FTC cards: cover and hover animation are path traced from the same models, like the steering,
+  brake and scanner cards below. Pose, outline, crop, movement (150 frames at 60), `sizes`, alt text and line drawing are as before. Only on the homepage: the project pages keep their covers and live models.
+- **Files.** Covers `assets/editorial/home-traced-20270207/`, frames and chunks `assets/exploded/home-traced-20270207/`, manifest `assets/exploded/manifest-white-20270207.json`,
+  which holds all entries; brake and scanner stay on `home-traced-20270206`.
+  Bytes of a played card, before and now: jacket 1,948,502 and 2,004,030, LineFollower 4,404,218 and 4,042,248, Pool Sniper 2,516,050 and 2,345,566, education kit 1,606,082 and 1,578,262,
+  FTC 2,171,010 and 2,083,774. Every cover is 0.64 to 0.97 times the old one.
+- **Seven cards keep their pictures.** Tried without a visible gain at the size of a card: Mk.7 seat, material testing, and earlier Telecaster. Not tried: vine robot, Javelin, AURA, carbon seat.
+- **Loading** against `ae6a617b` (one computer, 3 cold loads each, middle value). Desktop 25 Mbit/s: hero starts at 327 and 333 ms, largest paint 360 and 364 ms. Phone 8 Mbit/s, processor 4 times slower:
+  963 and 957, 980 and 988 ms. Bytes before the first scroll 1.39 MB each.
+- **How they are made,** what is set by eye and what is an aid: `tools/ray-traced-20270207/README.md`. Test: `tools/room-tests/home-traced.test.mjs`.
+
+## 2027-01-02: the steering's lower bearing cage, black and printed
+
+The owner: the lower bearing cage is black, printed in PPA-CF ("下轴承座就是黑色的，用ppa-cf打印的"). Every specific below is an agent decision the owner can change.
+
+- **The steering card.** Cover `assets/editorial/home-traced-20270207/`, frames `assets/exploded/home-traced-20270207/`, manifest
+  `assets/exploded/manifest-white-20270207.json`; the brake and the scanner stay on `home-traced-20270206`. Only the cage, its square tube and its two
+  screws differ; every other pixel was the published one before encoding. Same poses, pace and loading. Its stage cover is in `home-models-20270207`, its line drawing in `lines-20270207`.
+- **"Own the whole loop."** `whole-loop-20270207.js` and `assets/whole-loop-20270207/`, same length and loading. The cage is not in the drawing and not there
+  with the stress; it comes in with the steel, slides down the shaft, and lies on the black holder of the photograph. About 3.17 MB on a desktop, 1.15 MB on a
+  phone (3.02 and 1.10 before). Sentences below that name `whole-loop-20270206` or its sizes are of the film before this one.
+- **How it was made, and what is drawn from a photograph.** `tools/steering-cage-20270207/README.md`, `tools/whole-loop-20270207/README.md`.
+
 ## 2027-01-02: ray-traced pictures on three cards
 
 The owner asked for models and renderings that look more real, and left the choice to us ("可以的交给你了，确保加载顺利就行"; `releases/wow-20270101/FINISH.md`).

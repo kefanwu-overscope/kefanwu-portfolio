@@ -93,7 +93,7 @@ const parts = m.nodes.map((n, i) => {
   return { i, name: n.name, group, pos, idx, nT: idx.length / 3, moving: group !== FIXED, wpos: group === FIXED ? pos : new Float64Array(pos.length) };
 });
 const totalTris = parts.reduce((s, p) => s + p.nT, 0);
-if (parts.length !== 70 || totalTris !== 194038) throw new Error(`inventory changed: ${parts.length} nodes, ${totalTris} triangles`);
+if (parts.length !== 70 || totalTris !== 198038) throw new Error(`inventory changed: ${parts.length} nodes, ${totalTris} triangles`);
 const byName = Object.fromEntries(parts.map((p) => [p.name, p]));
 
 // Mesh closedness: weld equal positions, count edges used by exactly one triangle / more than two.

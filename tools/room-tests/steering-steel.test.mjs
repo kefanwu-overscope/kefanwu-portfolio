@@ -55,11 +55,11 @@ test('Every importer of a changed module carries its release label, and the inde
   // 2026-12-23: the index names another steering package (steering-assembly-20261223), so it is asked for by a new label, and so
   // are the inspector that asks and the module that imports it. One specifier each: a second one would be a second download.
   // 2026-12-24: the index has one more project (jacket-20261224), so all of these moved on together once more.
-  assert.match(inspector, /const RELEASE = 'real-20270118';/);
+  assert.match(inspector, /const RELEASE = 'cage-20270207';/);
   const page = read('project-3d.html'), controller = read('project-case-3d.js');
-  assert.match(page, /href="assets\/studio-motion\/index\.json\?v=real-20270118"/);
-  assert.match(page, /<link rel="modulepreload" href="studio-inspector\.js\?v=real-20270118">/);
-  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=real-20270118'\)/);
+  assert.match(page, /href="assets\/studio-motion\/index\.json\?v=cage-20270207"/);
+  assert.match(page, /<link rel="modulepreload" href="studio-inspector\.js\?v=cage-20270207">/);
+  assert.match(controller, /import\('\.\/studio-inspector\.js\?v=cage-20270207'\)/);
   for (const file of ['project-case-3d.js', 'project-motion-story.js']) assert.match(read(file), /from '\.\/project-motion-labels\.js\?v=tours-20261224'/, file);
   assert.match(read('experience-exhibits.js'), /from '\.\/studio-photo-materials\.js\?v=steel-20261216'/);
   // 2026-12-23: the exhibit's catalogue changed (steering-assembly-20261223), so the chain that imports it has a newer label.
@@ -112,7 +112,7 @@ test('The room exhibit keeps every triangle of the matte export and has the bear
 });
 
 // (steering-assembly-20261223: the pages read the covers with the bearings and cross screws; the matte-steel set stays as published)
-for (const [set, before] of [['steering-steel-20261216', 'scanner-color-20261024'], ['steering-assembly-20261223', 'steering-steel-20261216']]) test(`Steering covers, ${set}: one dated set of four widths, the catalog copy changes only steering`, () => {
+for (const [set, before] of [['steering-steel-20261216', 'scanner-color-20261024'], ['steering-assembly-20261223', 'steering-steel-20261216'], ['steering-cage-20270207', 'jacket-20261224']]) test(`Steering covers, ${set}: one dated set of four widths, the catalog copy changes only steering`, () => {
   const next = json(`assets/editorial/${set}/animation-covers.json`), base = json(`assets/editorial/${before}/animation-covers.json`);
   for (const key of Object.keys(base.projects)) if (key !== 'steering') assert.deepEqual(next.projects[key], base.projects[key], key);
   const entry = next.projects.steering;
@@ -124,15 +124,14 @@ for (const [set, before] of [['steering-steel-20261216', 'scanner-color-20261024
   }
   assert.equal(entry.coverProgress, 0); assert.equal(entry.alt, base.projects.steering.alt);
   // the cover is the sequence's frame 0
-  assert.match(entry.sourceFrame, new RegExp(`^assets/exploded/${set}/sd/steering/00\\.webp\\?v=`));
+  assert.match(entry.sourceFrame, new RegExp(`^assets/exploded/${set}/[sh]d/steering/00\\.webp\\?v=`));
   assert.equal(sha(bytes(entry.sourceFrame.split('?')[0])), entry.sourceFrameSha256);
-  if (set !== 'steering-assembly-20261223') return;
-  // 2026-12-24: the page reads a copy of this list with one project more (jacket-20261224); every other entry is this one's.
-  const list = /fetch\('(assets\/editorial\/[^']+\/animation-covers\.json)'/.exec(read('case-study.js'))[1]; assert.equal(list, 'assets/editorial/jacket-20261224/animation-covers.json');
-  const { jacket, ...others } = json(list).projects; assert.ok(jacket); assert.deepEqual(others, next.projects);
+  if (set !== 'steering-cage-20270207') return;
+  // 2027-02-07: the page reads this list, a copy of jacket-20261224's with the printed lower bearing cage in steering's entry; every other entry is that one's.
+  const list = /fetch\('(assets\/editorial\/[^']+\/animation-covers\.json)'/.exec(read('case-study.js'))[1]; assert.equal(list, `assets/editorial/${set}/animation-covers.json`); assert.ok(next.projects.jacket);
   for (const page of ['case-study.html', 'project-3d.html']) assert.ok(read(page).includes(`k==="steering"?"${set}/"`), `${page}: cover preload`);
   const home = read('index.html');
   // 2027-01-18: the homepage card shows the wheel with its grips, since 2027-01-02 ray traced (home-traced.test.mjs); this set stays under the pinned story's page.
-  for (const w of [480, 960, 1200, 1800]) assert.match(home, new RegExp(`assets/editorial/home-traced-20270206/steering-wide-${w}\\.webp\\?v=[0-9a-f]{12} ${w}w`), `homepage card ${w}w`);
+  for (const w of [480, 960, 1200, 1800]) assert.match(home, new RegExp(`assets/editorial/home-traced-20270207/steering-wide-${w}\\.webp\\?v=[0-9a-f]{12} ${w}w`), `homepage card ${w}w`);
   assert.ok(!/editorial\/white-20261011\/steering-wide|(?:white-20261022|steering-steel-20261216)\/steering-wide/.test(home));
 });

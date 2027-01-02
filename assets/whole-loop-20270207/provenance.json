@@ -1,0 +1,38 @@
+{
+ "release": "whole-loop-20270207",
+ "shows": "The steering system: line drawing, saved stress field of the lower shaft, ray-traced steel, the parts closing up, the finished system in the chassis.",
+ "photograph": "photo.webp, photo-m.webp: one photograph, its own pixels, the files of whole-loop-20270206 unchanged; colours converted from Display P3 to sRGB, cropped and scaled down, metadata removed, nothing retouched.",
+ "rendered": "first*.webp and film-*.bin: made from the steering model that the site publishes (steering-cage-20270207), but with the square tube of the lower cage as long as on the car, 29 mm longer than in the published model, through a camera fitted to the photograph. Wheel and column are turned by 1.4 degrees to match it. Left out: the clamp and the sensor stop. The printed lower bearing cage (tools/steering-cage-20270207/README.md) comes in with the steel, slides down its shaft and ends where the photograph has it, 38 mm further up the shaft than in the published model; the drawing and the stress are without it and its bearing. The space between the parts when they stand apart is a presentation choice.",
+ "stress": "The saved von Mises field of the lower shaft with the colours of the steering tour. No value is read from it here.",
+ "tools": "tools/whole-loop-20270207/README.md",
+ "files": {
+  "film-d.bin": {
+   "bytes": 2912952,
+   "sha256": "07fa0a6d8666a46910e8f5beff7cc640fc49654dc926240422ca74ffb2fa78b8"
+  },
+  "film-m.bin": {
+   "bytes": 994826,
+   "sha256": "52b1295325c55c2d9507efde1a25b44c87ccf091411036bf627b931f6dc67848"
+  },
+  "film.json": {
+   "bytes": 34098,
+   "sha256": "5774fdd198273f67b8715a0ec2c28abb9995b3eea09a7939ccbd619a071170e4"
+  },
+  "first-m.webp": {
+   "bytes": 30100,
+   "sha256": "2a130d31303f75da782e6f4157efcd1ad27af2f0697cf5d6d2739bcad33b9f29"
+  },
+  "first.webp": {
+   "bytes": 35412,
+   "sha256": "4a86fbaa12e6312f997b4044dbe4bffb28c7d95f7581687e6db688cc49105b8a"
+  },
+  "photo-m.webp": {
+   "bytes": 94942,
+   "sha256": "3e867dba93e6bdea870b3277a80016c74a883656ef303c0005c259fd876acdf5"
+  },
+  "photo.webp": {
+   "bytes": 184680,
+   "sha256": "b1a7df6a737b702a3ba480ceff1850f0fdf78341e8ced21986feec2514242585"
+  }
+ }
+}
