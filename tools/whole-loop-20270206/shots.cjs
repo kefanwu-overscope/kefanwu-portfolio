@@ -1,0 +1,6 @@
+'use strict';
+// node shots.cjs <name> <width> <height> <dpr> t1,t2,... ["query"]   the production page with the film's clock at those times -> tmp/<name>-<t>.png ("photo": as it rests)
+const P = require('./prod.cjs'); (async () => { const [name, w, h, d, times, query = 'loop=film'] = process.argv.slice(2), s = await P.serve(), { browser, page, trouble } = await P.view(w, h, d);
+  await page.goto(`${s.origin}/?hero=photo&${query}`, { waitUntil: 'load' }); await P.stand(page); if (/film/.test(query)) { await page.waitForFunction(() => window.__loop); await page.evaluate(() => __loop.at(0)); await P.stand(page); }
+  for (const t of times.split(',')) { if (t !== 'photo') await page.evaluate((t) => __loop.at(t), +t); await page.waitForTimeout(80); await page.screenshot({ path: `tmp/${name}-${t}.png` }); }
+  console.log(name, JSON.stringify(await page.evaluate(() => { const q = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x, r.y, r.right, r.bottom].map((v) => Math.round(v)); }; return { header: q('.site-header')[3], section: q('#approach'), h2: q('#approach h2'), frame: q('.loop-frame'), photo: q('.loop-photo'), canvas: q('.loop-canvas'), steps: q('.method-grid'), over: document.documentElement.scrollWidth - innerWidth }; })), trouble); await browser.close(); s.close(); })();

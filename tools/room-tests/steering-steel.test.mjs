@@ -132,7 +132,7 @@ for (const [set, before] of [['steering-steel-20261216', 'scanner-color-20261024
   const { jacket, ...others } = json(list).projects; assert.ok(jacket); assert.deepEqual(others, next.projects);
   for (const page of ['case-study.html', 'project-3d.html']) assert.ok(read(page).includes(`k==="steering"?"${set}/"`), `${page}: cover preload`);
   const home = read('index.html');
-  // 2027-01-18: the homepage card shows the wheel with its grips (home-models-20270118); this set stays under the pinned story's page.
-  for (const v of json('tools/home-models-20261224/sets/steering.json').cover.srcset) assert.ok(v.url.startsWith('assets/editorial/home-models-20270118/steering-wide-') && home.includes(`${v.url} ${v.width}w`), `homepage card ${v.width}w`);
+  // 2027-01-18: the homepage card shows the wheel with its grips, since 2027-01-02 ray traced (home-traced.test.mjs); this set stays under the pinned story's page.
+  for (const w of [480, 960, 1200, 1800]) assert.match(home, new RegExp(`assets/editorial/home-traced-20270206/steering-wide-${w}\\.webp\\?v=[0-9a-f]{12} ${w}w`), `homepage card ${w}w`);
   assert.ok(!/editorial\/white-20261011\/steering-wide|(?:white-20261022|steering-steel-20261216)\/steering-wide/.test(home));
 });

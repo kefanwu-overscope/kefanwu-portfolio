@@ -1,0 +1,6 @@
+{"finish": {
+ "Carbon twill wheel plate": {"colour": [0.0092, 0.0091, 0.0090], "light": 2.3, "tilt": 0.1, "lean": 0.4, "rough": 0.52, "coat": 0, "specular": 0.2},
+ "Carbon wheel plate, cut edge": {"colour": [0.105, 0.104, 0.102], "nap": 0.3, "pile": 0.12, "cloud": 0.15, "rough": 0.62},
+ "Black anodised quick release": {"light": 3.0, "specular": 0.65, "rough": 0.33, "edge": 0.9},
+ "mat_steel_part_22": {"colour": [0.72, 0.715, 0.705]}},
+ "light": {"lights": {"fill": {"turn": 45, "rise": 5, "far": 3, "wide": 2, "tall": 3, "power": 4, "soft": 0.9}}}}

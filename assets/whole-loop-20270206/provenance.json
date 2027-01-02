@@ -1,0 +1,38 @@
+{
+ "release": "whole-loop-20270206",
+ "shows": "The steering system: line drawing, saved stress field of the lower shaft, ray-traced steel, the parts closing up, the finished system in the chassis.",
+ "photograph": "photo.webp, photo-m.webp: one photograph, its own pixels; colours converted from Display P3 to sRGB, cropped and scaled down, metadata removed, nothing retouched.",
+ "rendered": "first*.webp and film-*.bin: made from the steering model that the site already publishes, through a camera fitted to the photograph. Wheel and column are turned by 1.4 degrees to match it. Left out: the lower bearing cage, the clamp and the sensor stop. The space between the parts when they stand apart is a presentation choice.",
+ "stress": "The saved von Mises field of the lower shaft with the colours of the steering tour. No value is read from it here.",
+ "tools": "tools/whole-loop-20270206/README.md",
+ "files": {
+  "film-d.bin": {
+   "bytes": 2767126,
+   "sha256": "e1bf2d78a657ded352d4b84016640d050a897804d476be49e017cad5d80a377e"
+  },
+  "film-m.bin": {
+   "bytes": 942618,
+   "sha256": "f10e48571c717642651efd18ff52683799ee9278867cfc4c0417e83e84c5716c"
+  },
+  "film.json": {
+   "bytes": 35152,
+   "sha256": "76aaa1790147db9777914ec54d7a514388bb51d2f10a8f42fc4bfa5a84a0b669"
+  },
+  "first-m.webp": {
+   "bytes": 30580,
+   "sha256": "554b2942e9f05f9433a16a6ee1c302ddbd0973f7a9ab9ff0932077b9fe0fce9a"
+  },
+  "first.webp": {
+   "bytes": 36032,
+   "sha256": "6a085526df75dfa60dbc3d8774c358547477503cc449ade76640cb78e9a77c6a"
+  },
+  "photo-m.webp": {
+   "bytes": 94942,
+   "sha256": "3e867dba93e6bdea870b3277a80016c74a883656ef303c0005c259fd876acdf5"
+  },
+  "photo.webp": {
+   "bytes": 184680,
+   "sha256": "b1a7df6a737b702a3ba480ceff1850f0fdf78341e8ced21986feec2514242585"
+  }
+ }
+}

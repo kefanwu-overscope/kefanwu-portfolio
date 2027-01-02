@@ -604,12 +604,53 @@ function mount() {
     const begin = () => {
       watch.disconnect();
       clearTimeout(timer);
-      if (!request && !disposed) void loadModel();
+      startModel();
     };
     const watch = new MutationObserver(() => { if (viewport.dataset.arrival !== heldBy || viewport.dataset.arrivalLayers) begin(); });
     const timer = setTimeout(begin, 1200);
     watch.observe(viewport, { attributes: true, attributeFilter: ['data-arrival', 'data-arrival-layers'] });
-  } else void loadModel();
+  } else startModel();
+
+  // While a card's cover is in the air (page-transitions-20261027.js), every frame of it is laid out on this thread,
+  // and building the model takes 50 to 300 ms at a time: its modules are fetched ahead and run once the cover has landed.
+  // The stage's own cover comes before all of them: on a slower line half a megabyte beside it made it 0.3 s later.
+  function startModel() {
+    const load = () => { if (!request && !disposed) void loadModel(); };
+    if (!arrivingByFlight()) { load(); return; }
+    receiveStatus({ state: 'loading' });
+    let covered = false;
+    const fetchAhead = () => {
+      if (covered || request || disposed) return;
+      covered = true;
+      // A link does not go through the import map, which carries the tour files' labels: without them a file is downloaded twice.
+      const labels = JSON.parse(document.querySelector('script[type=importmap]')?.textContent || '{}').imports || {};
+      for (const href of ['./vendor/three/0.185.0/build/three.core.js', './vendor/three/0.185.0/build/three.module.js', './studio-inspector.js?v=real-20270118', ...(tourMode ? ['./project-model-tour-render-20261221.js'] : [])]) {
+        const ahead = document.createElement('link');
+        ahead.rel = 'modulepreload';
+        ahead.href = labels[href] || href;
+        document.head.append(ahead);
+      }
+      look();
+    };
+    const look = () => {
+      if (!covered || arrivingByFlight()) return;
+      watch.disconnect();
+      clearTimeout(timer);
+      load();
+    };
+    const watch = new MutationObserver(look);
+    const timer = setTimeout(() => { watch.disconnect(); load(); }, 6500);   // (a cover that never comes does not keep the model away)
+    Promise.resolve(poster?.decode?.()).then(fetchAhead, fetchAhead);
+    watch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-vt-morph'] });
+    // The flight is decided in pagereveal: an arrival without one starts the model there.
+    listen(window, 'pagereveal', () => setTimeout(look, 0));
+  }
+}
+
+// A card's flight is ahead (this page holds its first frame for it) or under way.
+function arrivingByFlight() {
+  const boot = window.__vtBoot;
+  return document.documentElement?.dataset?.vtMorph === 'to-stage' || Boolean(boot?.hold === 'stage' && !boot.capped && window.__vt?.enabled !== false && !window.__vt?.reveal);
 }
 
 window.addEventListener('project-previews-ready', mount);

@@ -1,5 +1,87 @@
 # Homepage presentation
 
+## 2027-01-02: ray-traced pictures on three cards
+
+The owner asked for models and renderings that look more real, and left the choice to us ("可以的交给你了，确保加载顺利就行"; `releases/wow-20270101/FINISH.md`).
+Every specific below is an agent decision the owner can change.
+
+- **What changed.** The steering, FSAE brake and LiDAR scanner cards: their cover and their hover animation are path traced from the same models.
+  Shadows between parts, reflections, rounded edges, clear acrylic. Pose, outline, crop, movement, pace, alt text and line drawing are as before;
+  the other twelve cards too. No generated pictures, nothing retouched.
+- **Only on the homepage.** The project pages open with the cover they had, because it is the first picture of their live model. So these projects have
+  two covers: `assets/editorial/home-traced-20270206/` for the card, `TOUR_COVERS` in `case-study.js` for the stage (and the head preload of both project pages).
+  The flight between card and page cross-fades one into the other while the object moves. The outlines coincide; only the scanner's clear sheets bend the light
+  differently in the two. If the stage's cover comes late, the card's picture lands first, stays until that cover is there and fades into it in 0.4 s (after 1.5 s of waiting, or when the visitor scrolls meanwhile, it changes without the fade). Link previews and the arcade keep theirs.
+- **Files.** Frames and chunks `assets/exploded/home-traced-20270206/`, manifest `assets/exploded/manifest-white-20270206.json`: steering 121 frames at 40 a second,
+  brake and scanner 150 at 60, 640 x 427, as before. Frames load only when a card is played.
+  Bytes of a played card, before and now: steering 695,298 and 717,726, brake 2,808,564 and 2,616,784, scanner 3,803,016 and 3,399,418; each cover is 0.85 to 1.03 times the old one.
+- **Loading, with the Approach section, against the live site** (one computer, 7 cold loads each, middle value). Desktop 25 Mbit/s: hero starts at 328 and 328 ms, largest
+  paint 360 and 360 ms, load event 372 and 371 ms. Phone 8 Mbit/s, processor 4 times slower: 944 and 945, 964 and 964, 1183 and 1193 ms. Requests up to the load event are
+  the same (23 and 20), bytes 8 KB and 2 KB less.
+- **How they are made.** `tools/ray-traced-20270206/README.md`, with what is an aid to the eye (the scanner's power supply and plywood) and what is not sure.
+  Test: `tools/room-tests/home-traced.test.mjs`.
+
+## 2027-01-02: one steering system in "Own the whole loop."
+
+Item 3 of the owner's approved list ("可以做1，3", then "可以的交给你了，确保加载顺利就行"; `releases/wow-20270101/FINISH.md`).
+Every specific below is an agent decision the owner can change.
+
+- **What it shows.** One steering system instead of three unrelated pictures: a line drawing, the stress in its lower shaft,
+  steel, the parts closing up, and the photograph of the finished system in the chassis. 8.6 seconds, once. Then only the
+  photograph is left. The camera does not move and the background stays white.
+- **Layout.** From 1001 px the title and the three steps stand on the left and the picture on the right, up to 72 px type.
+  From 721 to 1000 px: title, picture, three steps side by side. Phones: title, picture, the steps one under the other.
+  Every sentence, tools line and link is as before; no step needs a tap. The whole rack is visible in every window.
+- **Headings.** The first is black with the drawing and the stress, the second with the steel and the closing, all three with
+  the photograph. While the section is out of sight or the film is not running, all three are black.
+- **Without the film.** The photograph is what the section is: without JavaScript, with reduced motion, data saver, a 2g or 3g
+  line, and when the film cannot be loaded within 8 seconds of being looked at (scrolling away starts the 8 seconds anew): then the
+  first drawing fades out as the photograph comes up, and no film starts any more. Those with a slow line, data saver or reduced
+  motion never ask for the film.
+- **Loading.** Nothing of the section is asked for at the top of the page. The script (`#kw-loop` in `index.html` asks for
+  `whole-loop-20270206.js`) comes 1.5 screens before the picture, or when a link to the section is clicked. The photograph is
+  loaded first, then the film in one file; it starts when all of it is there, until then the light first drawing stands there.
+  About 3.0 MB on a desktop, 1.1 MB on a phone. Only about 15 frames are kept decoded, and none once the section is three
+  screens away.
+- **Plays once.** Seen in this tab, the section rests on the photograph, also after coming back from a project page. A reload
+  plays it again. Scrolling away in the middle pauses it.
+- **From model to photograph.** The photograph comes up evenly under the model, and the model goes within 0.15 seconds.
+- **For screen readers** the photograph has one description; the film is decoration.
+- **Labels.** `home-20261120.css` at `?v=loop-20270206`. How the pictures were made: `tools/whole-loop-20270206/README.md`.
+- **Gone from the page** (still published): the three pictures of `assets/editorial/home-20261222/` and `home-20270107/` in this section.
+- **Not tested.** A real phone, Safari, Firefox. The film has no pause button.
+
+## 2027-01-01: a card's picture flies into its project page in laptop windows
+
+Item 1 of the owner's approved list ("可以做1，3", `releases/wow-20270101/PROPOSALS.md`). Every specific below is an agent
+decision the owner can change.
+
+- **When.** A click or Enter on a card moves its picture into the project page's stage in any landscape window of at least
+  601 x 480 px. The limit was 1040 px of height, so most laptop windows only cross-faded; it dated from 2026-11-04, when
+  the stage opened below the text. All 15 projects now open with the stage on the first screen. At 480 px at least two
+  thirds of it is on screen, from 600 px all of it. Phones (on their side too), portrait windows, reduced motion, slow
+  connections and `?vt=off` behave as before.
+- **One movement.** The picture lands in the framing the live model starts from. Before, it landed smaller and then grew
+  4 to 43 %, in one frame when the tour's files came late.
+- **The title.** The project page's words fade in at 200-360 ms of the 400 ms flight, when the object is clear of their place.
+- **Smooth.** The model is built after the landing (`project-case-3d.js`), not during the flight.
+- **Never an empty stage after the landing.** The stage's cover is loaded before the model's files. Until it is there the card's
+  picture stands in, also when the visitor scrolls. Before 2027-01-02 the stand-in ended after 0.6 s, and on lines of 5 to
+  8 Mbit/s the object could vanish for up to 0.25 s.
+- **Under the header.** A card whose object is partly under the menu only cross-fades, there and back; otherwise the hidden
+  part would jump in front of the menu. The white above the object (6.5 % of the picture's height) may be under it.
+- **Forward.** The browser's Forward to a project whose tour is already on screen only cross-fades.
+- **Slower lines.** The project page's first frame waits for its stage to be built, half a second at most (then the page opens
+  as it does without a flight). So that the wait is short, the project page's style sheets and classic scripts (about 165 KB,
+  the same for every project) are fetched at the lowest priority when the pointer or the focus first reaches the cards. Nothing
+  is fetched before that, in phone or portrait windows, with data saver or on a slow connection.
+- **No line drawing** on a page entered by a flight, as before; a link opened directly still draws.
+- **Limit.** If the mouse is still moving when the new page is not painted yet (from about 30 ms after the click), Chrome
+  drops the transition and the page opens with a cut and its line drawing. That was so before, in tall windows.
+- **Labels.** `page-transitions-20261027.js`, `project-case-3d.js` and `project-model-tour-20261221.css` at
+  `?v=flight-20270205`. Test: `tools/hero-tests/card-flight.test.cjs`.
+- **Not tested.** Real laptops other than one Windows machine, Safari, Firefox.
+
 ## 2026-12-31: seventeen games in the arcade
 
 HEAVY DUTY (AURA), HOT SEAT (Mk.7 seat) and LAST CONE STANDING (FTC robot) are open, so the text of the arcade's section says "Play seventeen games built from these projects." The picture in the tile after project 15 and in that section is taken again from the same place at the door, because HOT SEAT stands at its right edge now: `assets/play/20270204/home/` (1600 and 800 wide, 1200x630 for link previews, and the arcade's own loading picture). Nothing else on the page changed.
@@ -716,7 +798,7 @@ judgement under that approval; the owner has not reviewed them and can change th
 - Leaving through a card: the page crossfades (old out 0–160ms, new in 80–240ms). The
   cover morphs into the detail stage (400ms) only when at least 50% of the stage lands
   on screen in a landscape window, so at common desktop sizes the forward path is a
-  crossfade. Back restores the scroll position and morphs the stage into its card.
+  crossfade (no longer: since 2027-01-01 it plays there too, see the top of this file). Back restores the scroll position and morphs the stage into its card.
   Hard cut on a connection reporting 3g or slower, or a downlink under .7 Mbps.
 - Per-URL QA switches, for viewing one page without the motion: `?draw=off`,
   `?hero=photo`, `?cards=static`, `?vt=off`, `?prefetch=off`.

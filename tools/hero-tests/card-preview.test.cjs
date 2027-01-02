@@ -409,9 +409,9 @@ test("homepage previews play on a rest or a press-and-hold, never on the wheel",
     });
 
     await sub(t, "a click or Enter in the middle of a pass leaves with the card on its cover (the morph starts from frame 0)", async () => {
-      // 1440x1100: tall enough for the card-to-stage morph (page-transitions-20261027.js, STAGE_WINDOW 1040).
+      // An ordinary laptop window: the card-to-stage morph plays from 480 px up (page-transitions-20261027.js, STAGE_WINDOW).
       for (const how of ["click", "enter"]) {
-        const { ctx, page, errors } = await open(browser, base, { viewport: { width: 1440, height: 1100 } });
+        const { ctx, page, errors } = await open(browser, base, { viewport: { width: 1440, height: 900 } });
         const key = how === "click" ? "steering" : "scanner";
         await page.evaluate((k) => addEventListener("pageswap", (e) => {
           const c = document.querySelector(`.project-card[data-project="${k}"]`);

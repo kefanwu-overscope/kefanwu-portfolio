@@ -2,9 +2,23 @@
 
 > Project rules for agents live in ../CLAUDE.md. Entries below are a dated log, newest first; when entries disagree, the newest one wins.
 
+## Homepage: cards fly in laptop windows, one steering system in "Own the whole loop.", ray-traced steering, brake and scanner cards · 2027-01-02
+
+Commit: this release. Parent `22fa3a59`. Labels `flight-20270205` (`page-transitions-20261027.js`, `project-case-3d.js`, `project-model-tour-20261221.css`) and `loop-20270206` (`home-20261120.css`); new manifest `assets/exploded/manifest-white-20270206.json`.
+
+- **Owner.** Approved items 1 and 3 of the proposals, asked for models and renderings that look more real, and left the choice to us as long as loading stays smooth. Every specific is ours and can be changed.
+- **Card flight.** A card's picture moves into its project page in every landscape window of at least 601 x 480 px (the limit was 1040 px of height). The card's picture stands in until the page's own cover has decoded, for up to 1.5 s, and the model's files are fetched only after that cover. `page-transitions-20261027.js`, `project-case-3d.js`. Phones do not fly.
+- **"Own the whole loop."** One steering system: line drawing, simulated stress in the lower shaft, separate steel parts, assembly, then the photograph in the chassis. 8.6 s, once; then the photograph stays. Words and links are as before. Nothing is asked for before one comes near. Reduced motion, data saver, a 2g or 3g line, no JavaScript, or a film not there within 8 s of being looked at: the photograph only. `whole-loop-20270206.js`, `assets/whole-loop-20270206/`, `tools/whole-loop-20270206/README.md`.
+- **Ray-traced cards.** Cover and hover animation of steering, FSAE brake and LiDAR scanner, from the same models, with the same outlines, poses and pace. Only on the homepage: project pages keep their covers and live models, so these three projects have two covers. `assets/editorial/home-traced-20270206/`, `assets/exploded/home-traced-20270206/`, `tools/ray-traced-20270206/README.md`.
+- **Cache.** Four new immutable rules in `vercel.json`, none changed. **A repair of these files gets a new dated name.** The manifest has no immutable rule, like all before it.
+- **Measured** on one Windows PC in headless Chrome, cold, against `22fa3a59`. Desktop 25 Mbit/s: hero starts at 328 and 328 ms, largest paint 360 and 360 ms. Phone profile 8 Mbit/s, processor 4 times slower: 944 and 945, 964 and 964 ms. Bytes up to the load event are 8 KB and 2 KB less. The section, when one comes near: about 3.0 MB on a desktop, 1.1 MB on a phone. A played card: steering 0.72 MB, brake 2.62, scanner 3.40 (before 0.70, 2.81, 3.80).
+- **Tests.** room-tests 802 of 802, readability 21 groups; the homepage, flight and project-page header browser tests passed. The model-tour browser tests were not run again after the cards were joined.
+- **Not tested.** A real phone, Safari, Firefox, a tab that is really hidden.
+- **Known weak points.** The film has no pause button. In low desktop windows (1280x720, 1024x768) the third step is at or below the fold. On a phone held sideways the picture is small, at the left. If the page's cover takes longer than 1.5 s, or the visitor scrolls meanwhile, the card's picture changes to it without a fade; while it stands in, the first click only ends the transition. The scanner's copper is lighter on the card than on its project page. Steering's card has 121 frames at 40 a second, as before.
+
 ## Three new games in Project Arcade: HEAVY DUTY, HOT SEAT, LAST CONE STANDING · 2026-12-31
 
-Commit: this release. Parent `2a9ced82`. Label `arcade-20270204` (`arcade-20270122.js/.css`); `case-study.js` keeps `arcade-20270203`. Code now `play/20270204/`, new assets `assets/play/20270204/`.
+Commit `22fa3a59`. Parent `2a9ced82`. Label `arcade-20270204` (`arcade-20270122.js/.css`); `case-study.js` keeps `arcade-20270203`. Code now `play/20270204/`, new assets `assets/play/20270204/`.
 
 - **Nobody has played them yet.** No person, no real phone; nobody has heard their music. They were played by programs: rules made of numbers, and real key, mouse and touch events in a headless Chrome at 1440x900 and 390x844. How they feel in the hand is unknown.
 - **Owner.** Asked for games for AURA, the Mk.7 seat and the FTC robot. Rules, numbers, scenes, names and places in the hall are ours. Values in the games are play values, never results of the projects.

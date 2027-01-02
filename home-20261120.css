@@ -358,19 +358,39 @@
   .white-home .studio-tile:hover .studio-entry-cta { background: var(--kw-ink); color: #fff; }
 }
 
-/* ============ How I work ============ */
+/* ============ How I work: "Own the whole loop." (whole-loop-20270206) ============ */
+/* One picture and the three steps. The picture's box (.loop-frame) is the film's whole stage, 1600 x 1490 of the photograph's own
+   pixels, and keeps its size from the first paint: the photograph (1600 x 1200) lies 70 below its top, the drawing and the steel
+   stand a little higher and lower than that. [data-loop] is set by the page's small script only where the film may play. */
 .white-home .approach { padding-block: 0 112px; }
-/* Three units of picture, title, sentence, tools and one link; the link's target also covers the picture. They share
-   five rows through subgrid, like the cards, so titles, tools and links line up whatever the sentences' lengths. */
+.loop-stage { margin: 0; }
+.loop-frame { position: relative; aspect-ratio: 1600 / 1490; }
+.loop-frame img, .loop-canvas { display: block; width: 100%; height: 100%; }
+.loop-photo, .loop-first, .loop-canvas { position: absolute; }
+.loop-photo { inset: 4.698% 0 14.765%; }
+.loop-photo img { object-fit: cover; background: var(--kw-tint); }
+.loop-first, .loop-canvas { inset: 0 auto auto 18.125%; width: 72.5%; height: 100%; pointer-events: none; }
+.loop:not([data-loop]) :is(.loop-first, .loop-canvas), .loop[data-loop="wait"] .loop-canvas { display: none; }
+.loop[data-loop] .loop-photo { opacity: 0; }
+.loop[data-loop] .loop-photo img { background: none; }
+.loop[data-loop="play"] .loop-first { visibility: hidden; }
 .white-home .method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; }
-.white-home .method-grid article { display: grid; grid-row: span 5; grid-template-rows: subgrid; justify-items: start; position: relative; padding-top: 0; border-top: 0; opacity: 1; transform: none; }
-.white-home .method-grid figure { width: 100%; margin: 0; }
-.white-home .method-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--kw-tint); }
-.white-home .method-grid h3 { margin: 28px 0 12px; color: var(--kw-ink); font: 600 28px/32px var(--kw-f-display); letter-spacing: -.02em; }
-.white-home .method-grid p { max-width: 36ch; margin: 0; color: var(--kw-text); font: 400 17px/28px var(--kw-f-text); }
-.white-home .method-grid p.method-tools { margin: 16px 0 8px; color: var(--kw-muted); font: 400 14px/20px var(--kw-f-text); letter-spacing: 0; }
+.white-home .method-grid article { display: block; padding-top: 0; border-top: 0; opacity: 1; transform: none; }
+.white-home .method-grid h3 { margin: 0 0 8px; color: var(--kw-ink); font: 600 28px/32px var(--kw-f-display); letter-spacing: -.02em; }
+.white-home .method-grid p { max-width: 36ch; margin: 0; color: var(--kw-text); font: 400 17px/26px var(--kw-f-text); }
+.white-home .method-grid p.method-tools { margin: 8px 0 0; color: var(--kw-muted); font: 400 14px/20px var(--kw-f-text); letter-spacing: 0; }
 .white-home .method-grid .text-link { display: block; margin-top: 0; padding-block: 10px; font-size: 16px; line-height: 24px; text-wrap: balance; }
-.white-home .method-grid .text-link::before { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 4 / 3; }
+/* From 1001 px: title and steps in the left third, the picture beside them; the window's height may make it smaller. */
+@media (min-width: 1001px) {
+  .white-home .loop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: 56px; }
+  .white-home .loop > .section-head { display: contents; }
+  .white-home .loop .kw-opener { grid-area: 1 / 1 / 2 / -1; }
+  .white-home .loop.loop > .section-head h2 { grid-area: 2 / 1; font-size: min(72px, 5vw); line-height: 1; }
+  .loop-stage { grid-area: 1 / 2 / 4 / -1; padding-top: 14px; }
+  .loop-frame { width: min(100%, max(320px, (100svh - 112px) * 1.0738)); margin-left: auto; }
+  .white-home .loop .method-grid { grid-area: 3 / 1; grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 20px; margin-top: 40px; }
+  .white-home .loop .method-grid p { max-width: none; }
+}
 
 /* ============ contact ============ */
 /* The page's last section: the deeper foot lets a #contact link bring its opening near the top of the window. */
@@ -450,7 +470,7 @@
   .white-home .kw-rh .site-nav .nav-experience::before { margin-right: 18px; }
   .white-home .project-body .project-meta { font-size: 14px; line-height: 20px; }
   .white-home .project-body p.project-sub { margin-top: 12px; font-size: 16px; line-height: 24px; }
-  .white-home .method-grid { column-gap: 32px; }
+  .white-home .method-grid, .white-home .loop { column-gap: 32px; }
   .white-home .fig-xl { font-size: 44px; line-height: 44px; }
   .white-home .studio-entry h2 { font-size: 40px; line-height: 44px; }
   .white-home .studio-entry-copy > p:not(.section-kicker) { margin: 16px 0 24px; font-size: 17px; line-height: 28px; }
@@ -469,6 +489,12 @@
   .white-home .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .white-home .kw-section-head h2,
   .white-home .section-head.kw-section-head h2 { font-size: 64px; line-height: 64px; }
+  /* Title, picture, steps, one under the other; the steps still side by side, their tools and links lined up. */
+  .white-home .loop > .section-head { margin-bottom: 20px; }
+  .loop-stage { margin-bottom: 16px; }
+  .loop-frame { width: min(100%, max(320px, (100svh - 232px) * 1.0738)); }
+  .white-home .method-grid { grid-template-rows: repeat(4, auto); }
+  .white-home .method-grid article { display: grid; grid-row: span 4; grid-template-rows: subgrid; justify-items: start; }
 }
 @media (max-width: 900px) {
   .white-home .kw-section-head h2,
@@ -492,8 +518,8 @@
   .white-home .contact-copy,
   .white-home .contact-rows { grid-column: 1 / -1; }
   .white-home .studio-entry-preview { grid-row: 1; }
-  .white-home .method-grid { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
-  .white-home .method-grid article { grid-row: auto; grid-template-rows: none; }
+  .white-home .method-grid { grid-template: none / minmax(0, 1fr); row-gap: 40px; }
+  .white-home .method-grid article { display: block; }
 }
 
 /* ============ phones ============ */
@@ -561,7 +587,10 @@
   .white-home .studio-entry-copy > p:not(.section-kicker) { margin: 16px 0 24px; font-size: 17px; line-height: 28px; }
 
   .white-home .approach { padding-bottom: 72px; }
-  .white-home .method-grid h3 { margin: 20px 0 8px; font-size: 26px; line-height: 32px; }
+  .white-home .method-grid h3 { font-size: 26px; line-height: 32px; }
+  /* A phone shows the photograph's part round the steering: 1160 of its 1600 px, the width of the drawing. */
+  .loop-frame { width: 100%; aspect-ratio: 1160 / 1490; }
+  .loop-first, .loop-canvas { left: 0; width: 100%; }
 
   .white-home .contact { padding-bottom: 72px; }
   .white-home .contact h2 { font-size: 56px; line-height: 56px; }

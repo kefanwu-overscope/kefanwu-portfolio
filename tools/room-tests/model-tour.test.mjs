@@ -598,11 +598,11 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
   }
   for (const page of ['case-study.html', 'project-3d.html']) {
     const html = await read(page);
-    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=real-20270118">/, page);
+    assert.match(html, /<link rel="stylesheet" href="project-model-tour-20261221\.css\?v=flight-20270205">/, page);
     assert.doesNotMatch(html, /project-model-tour-2026120[34]|project-model-tour-20261215/, page);
     assert.match(html, /case-study\.js\?v=arcade-20270203/, page);
     assert.match(html, /"\.\/project-model-tour-steering-20261221\.js":"\.\/project-model-tour-steering-20261221\.js\?v=real-20270118"/, page);
-    assert.match(html, /project-case-3d\.js\?v=guard-20270120/, page);
+    assert.match(html, /project-case-3d\.js\?v=flight-20270205/, page);
   }
   assert.match(await read('project-3d.html'), /<link rel="modulepreload" href="studio-inspector\.js\?v=real-20270118">/);
   assert.match(controller, /import\('\.\/studio-inspector\.js\?v=real-20270118'\)/);
@@ -624,7 +624,12 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
   ];
   const relabelled = (line) => RELABELLED.some((re) => re.test(line.trim()));
   const replaced = (line) => REPLACED.some((re) => re.test(line.trim()));
-  const rules = (sheet) => sheet.split(/\r?\n/).filter((l) => /\{.*\}/.test(l));
+  // flight-20270205: the cover flies and lands in the stage's own framing, so neither end is unscaled any more (card-flight.test.cjs).
+  const FLOWN = [/^\.case-tour \.card-media\[data-tour-poster\] > img \{ .*transform: none !important; \}$/, /^html\[data-vt-morph=to-stage\] \.case-tour \.card-media > img \{ transform: none; \}$/];
+  const flown = (line) => FLOWN.some((re) => re.test(line.trim()));
+  const rules = (sheet) => sheet.split(/\r?\n/).filter((l) => /\{.*\}/.test(l) && !flown(l));
+  assert.equal(css.split(/\r?\n/).filter(flown).length, 0, 'the cover keeps its framing through the flight');
+  assert.match(css, /\.case-tour \.card-media\[data-tour-poster\] > img \{ opacity: 1 !important; transition: none !important; \}/);
   // Every 2026-12-04 rule, and every rule of the published 2026-12-16 sheet, is in the new sheet unchanged but for those.
   // (Except the three facts' rules: since fix2 B2 the facts are their own block after the first screen, tour-facts.test.mjs.)
   // (And since 2026-12-15, T8: the rack-travel label's two lines at 12.5 px, kept inside the stage.)
@@ -644,7 +649,8 @@ test('Tours are opt-in per project (steering, vineRobot, aura, jacket, carbonSea
   // navigator-20261215: the timeline (tour-nav, tour-track, tour-segment(s), tour-section(s), tour-tip; on narrow stages
   // tour-step, tour-current, tour-list), the caption at its fixed top and the near-black focus ring.
   // seven-tours-20261223: tour-reading, a quantity read under the picture, and what is said of it (brakeSim's overlay kind 'reading').
-  for (const line of added.filter((l) => !relabelled(l))) assert(/^\.tour-leader \{ display: none; \}|data-tour-steps="14"|tour-reading-(label|value|note)|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-wedge|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
+  // flight-20270205: the cover for the way home, in the stage's own framing (the old rule without its last declaration, checked above).
+  for (const line of added.filter((l) => !relabelled(l) && !/^\.case-tour \.card-media\[data-tour-poster\] > img \{/.test(l.trim()))) assert(/^\.tour-leader \{ display: none; \}|data-tour-steps="14"|tour-reading-(label|value|note)|tour-figure|data-tour-failure=motion|tour-part-label|tour-load|tour-wait|\.case-tour-first > \.case-tour-facts|tour-chapter|data-tour-chapters|tour-travel-(label|rate)|tour-wedge|tour-(nav|track|segments?|sections?|tip|step|current|list)\b|^\.case-tour \.tour-caption \{ position: absolute; z-index: 3; left: max\(var\(--gutter\), calc\(\(100% - 400px - 1\.4 \* var\(--tour-stage-h\)\) \/ 2\)\); top: max\(76px, calc\(50% - 112px\)\);|^\.case-tour \.tour-controls button:focus-visible \{ outline: 2px solid #15232f;/.test(line.trim()), `an added rule is scoped to another tour, to figures, to a tour in chapters, to the timeline or to a tour without its motion: ${line}`);
   for (const beat of STEERING_TOUR.beats) for (const overlay of beat.overlays || []) assert(!['parts', 'loads', 'support'].includes(overlay.kind), `${beat.id}: steering has no ${overlay.kind} overlay`);
   assert.equal(STEERING_TOUR.motion, undefined, 'steering never waits for a motion (no tour-wait line)');
   assert.equal(STEERING_TOUR.sourceMotion, undefined, 'steering still fetches its source motion as before');

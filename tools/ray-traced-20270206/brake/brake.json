@@ -1,0 +1,146 @@
+{
+ "mm": 0.0146981627,
+ "patterns": {
+  "ground": {
+   "lines": 0.65
+  },
+  "streaks": {
+   "tone": 1.0
+  }
+ },
+ "finishes": {
+  "Ground cast iron, outboard face": {
+   "kind": "ground",
+   "rough": 0.36,
+   "lean": 0.45,
+   "edge": 0.25,
+   "light": 0.92
+  },
+  "Ground cast iron, inboard face": {
+   "kind": "ground",
+   "rough": 0.36,
+   "lean": 0.45,
+   "edge": 0.25,
+   "light": 0.92
+  },
+  "Waterjet-cut edge": {
+   "kind": "jet",
+   "light": 1.75
+  },
+  "Cut hole wall": {
+   "kind": "jet",
+   "light": 1.75
+  },
+  "Hub, black anodised aluminium": {
+   "kind": "turned",
+   "metal": 0.6,
+   "rough": 0.27,
+   "marks": 0.5,
+   "lean": 0.5,
+   "edge": 0.6,
+   "light": 1.9,
+   "tone": 0.02
+  },
+  "Hub, machined aluminium": {
+   "kind": "turned",
+   "rough": 0.24,
+   "marks": 0.7
+  },
+  "Brake pin steel": {
+   "kind": "turned",
+   "rough": 0.2,
+   "marks": 0.4,
+   "edge": 0.3
+  },
+  "Spring steel clip": {
+   "kind": "sheet",
+   "rough": 0.3,
+   "marks": 0.2
+  },
+  "Pad backing plate": {
+   "kind": "sheet",
+   "rough": 0.5,
+   "marks": 0.3,
+   "metal": 0.55,
+   "light": 1.5
+  },
+  "Pad lining": {
+   "kind": "rubber",
+   "rough": 0.85,
+   "grit": 1.5
+  },
+  "Stainless steel": {
+   "kind": "turned",
+   "rough": 0.24,
+   "marks": 0.5
+  },
+  "Caliper, black anodised aluminium": {
+   "kind": "anodised",
+   "rough": 0.17,
+   "edge": 0.7,
+   "grit": 0.15,
+   "metal": 0.15,
+   "light": 0.5,
+   "specular": 0.9
+  },
+  "Caliper screws, black oxide": {
+   "kind": "oxide"
+  }
+ },
+ "heat": {
+  "Ground cast iron, outboard face": {
+   "iron": 0.38,
+   "metal": 0.35,
+   "light": 0.64
+  },
+  "Ground cast iron, inboard face": {
+   "iron": 0.38,
+   "metal": 0.35,
+   "light": 0.64
+  },
+  "Waterjet-cut edge": {
+   "iron": 0.4,
+   "metal": 0.1,
+   "light": 0.85
+  },
+  "Cut hole wall": {
+   "iron": 0.35,
+   "metal": 0.1,
+   "light": 0.85
+  }
+ },
+ "studio": {
+  "lights": {
+   "sweep": {
+    "turn": 32,
+    "rise": 14,
+    "far": 3.0,
+    "wide": 2.6,
+    "tall": 1.8,
+    "power": 2.0,
+    "soft": 1.0
+   },
+   "rim": {
+    "turn": 168,
+    "rise": 30,
+    "far": 3.0,
+    "wide": 3.4,
+    "tall": 1.4,
+    "power": 6.0,
+    "soft": 0.8
+   },
+   "left": {
+    "power": 6.5
+   },
+   "edge": {
+    "turn": -60,
+    "rise": 35,
+    "far": 3.0,
+    "wide": 0.7,
+    "tall": 2.2,
+    "power": 36,
+    "soft": 0.6
+   }
+  }
+ }
+}

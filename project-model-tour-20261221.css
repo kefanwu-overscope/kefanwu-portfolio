@@ -33,16 +33,15 @@
 .case-tour #case-3d-canvas { pointer-events: none; touch-action: pan-y; }
 .case-tour .case-3d-controls, .case-tour #case-3d-annotation, .case-tour #case-3d-legend, .case-tour .cover-caption { display: none !important; }
 .case-tour .case-3d-status { top: auto; bottom: 10px; left: var(--gutter); right: auto; max-width: calc(100% - 2 * var(--gutter)); padding: 0; border: 0; background: none; color: #5c6670; font-size: 12px; }
-/* The card <-> stage morph (page-transitions-20261027.js) registers its two snapshots on the plain
-   3:2 cover, height-fit in the stage. Leaving for the homepage, the stage shows that cover, unscaled,
-   for the snapshot; arriving by a morph, the cover is unscaled until the morph ends, then eases into
-   the stage's own framing (the live model's frame 0). */
-.case-tour .card-media[data-tour-poster] > img { opacity: 1 !important; transition: none !important; transform: none !important; }
+/* The card <-> stage morph (page-transitions-20261027.js) flies this cover, in the stage's own framing
+   (the live model's frame 0), so it lands where the model takes over. Leaving for the homepage, the
+   stage shows that cover for the snapshot. (Until flight-20270205 the cover landed unscaled and then grew
+   into the framing by the tour's ease, or in one frame when the tour's modules came after the landing.) */
+.case-tour .card-media[data-tour-poster] > img { opacity: 1 !important; transition: none !important; }
 .case-tour .card-media[data-tour-poster] > canvas { visibility: hidden; }
 /* opacity, not visibility: the leader group sets its own visibility inline. */
 .case-tour:has(.card-media[data-tour-poster]) :is(.tour-caption, .tour-overlay, .tour-plot) { opacity: 0 !important; transition: none !important; }
-html[data-vt-morph=to-stage] .case-tour .card-media > img { transform: none; }
-/* During that morph and the cover's ease after it (data-tour-settle), only the cover is shown. */
+/* During that morph (and until the tour has seen it end, data-tour-settle), only the cover is shown. */
 html[data-vt-morph=to-stage] .case-tour .card-media > img, .case-tour .card-media[data-tour-settle] > img { opacity: 1 !important; }
 html[data-vt-morph=to-stage] .case-tour .card-media > canvas, .case-tour .card-media[data-tour-settle] > canvas { visibility: hidden; }
 /* Only once the first screen is laid out (data-tour-ease, set by the tour two frames after it mounts):

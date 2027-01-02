@@ -987,6 +987,10 @@ await check('Original cover catalog and tracked model / scientific-image / anima
     ['assets/editorial/home-models-20270118/', 'assets/exploded/home-models-20270118/', 'assets/editorial/lines-20270118/', 'assets/detail-drawing-home-20270118/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270118.json', 'models/room-current/steering.c18e59f203e23fd5.glb.gz', 'models/room-current/brakeSim.54dbcdbeae75b290.glb.gz', 'models/room-current/seat.d7bfdcd35cadccd4.glb.gz', 'models/room-current/materialTest.988db29a9757a7a5.glb.gz', 'models/room-current/pool.a238cfb78a17fdbe.glb.gz', 'models/room-current/lineFollower.58a72fdf296b2c39.glb.gz', 'models/room-current/telecaster.62d6feedfdffe454.glb.gz', 'models/room-current/education.9d2bcde0702ad525.glb.gz', 'models/room-current/ftc.416f0419ff0d6ed3.glb.gz'].includes(name) ||
     // home-models-20270120: new models on the homepage and in the studio.
     ['assets/editorial/home-models-20270120/', 'assets/exploded/home-models-20270120/', 'assets/editorial/lines-20270120/', 'assets/detail-drawing-home-20270120/'].some(prefix => name.startsWith(prefix)) || ['assets/exploded/manifest-white-20270120.json', 'models/room-current/telecaster.833c1369549f6282.glb.gz'].includes(name) ||
+    // 2027-01-02 ray-traced covers and frames of three homepage cards (new dated folders; tools/ray-traced-20270206/README.md).
+    ['assets/editorial/home-traced-20270206/', 'assets/exploded/home-traced-20270206/'].some(prefix => name.startsWith(prefix)) || name === 'assets/exploded/manifest-white-20270206.json' ||
+    // 2027-01-02 the Approach section's film and its photograph (new dated folder; tools/whole-loop-20270206/README.md).
+    name.startsWith('assets/whole-loop-20270206/') ||
     // Project Arcade: what the games and the hall bring with them (new dated folders; tools/studio-play-20270119/README.md).
     /^assets\/play\/2027(?:01\d\d|020[1234])\//.test(name);
   assert.deepEqual(changed.filter(name => !presentationAssets(name)), [], 'Original source geometry, scientific figures and immutable assets remain unchanged');

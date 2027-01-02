@@ -11,9 +11,11 @@ const root = new URL('../../', import.meta.url), home = 'tools/home-models-20261
 const bytes = (name) => readFileSync(new URL(name, root)), read = (name) => bytes(name).toString('utf8').replaceAll('\r\n', '\n'), json = (name) => JSON.parse(read(name));
 const sha = (data) => createHash('sha256').update(data).digest('hex');
 const sets = existsSync(new URL(`${home}sets/`, root)) ? readdirSync(new URL(`${home}sets/`, root)).filter((name) => name.endsWith('.json')).map((name) => json(`${home}sets/${name}`)) : [];
-const index = read('index.html'), manifest = json(/data-manifest="([^"]+)"/.exec(index)[1]), joined = manifest.revision.startsWith('home-models-');
+const index = read('index.html'), manifest = json(/data-manifest="([^"]+)"/.exec(index)[1]), joined = /^home-(models|traced)-/.test(manifest.revision);
 // On the pages: the homepage's manifest names this set's own frames. Another person's project may be half made, or wait for its tour, beside a joined one.
-const shown = ({ key, frames }) => Boolean(frames) && manifest.projects[key]?.poster === frames.entry.poster;
+const own = ({ key, frames }) => Boolean(frames) && manifest.projects[key]?.poster === frames.entry.poster;
+// 2027-01-02: three cards show ray-traced pictures of the same models (home-traced.test.mjs); their line drawing, arrival and exhibit are still the set's.
+const traced = ({ key }) => Boolean(manifest.projects[key]?.poster.startsWith('assets/exploded/home-traced-20270206/')), shown = (set) => own(set) || traced(set);
 const same = (url, what) => { const [name, v] = url.split('?v='); const data = bytes(name); assert.equal(sha(data).slice(0, 12), v, `${what}: ${name}`); return data; };
 
 test('Every set comes from one package, and every file has the bytes its record names', () => {
@@ -55,8 +57,9 @@ test('The pages show the new sets', { skip: joined ? false : 'join.cjs has not b
   assert.ok(sets.some(shown), 'the manifest of this round shows none of its sets');
   for (const { key, cover, frames, lines, arrival, exhibit } of sets.filter(shown)) {
     const from = index.indexOf(`id="project-${key}"`), start = index.indexOf('<img ', from), img = index.slice(start, index.indexOf('>', start));
-    assert.ok(img.includes(`srcset="${cover.srcset.map(({ url, width }) => `${url} ${width}w`).join(', ')}"`), `${key}: cover`);
-    for (const [name, value] of Object.entries(frames.entry)) assert.deepEqual(manifest.projects[key][name], value, `${key}: ${name}`);
+    if (traced({ key })) assert.ok(img.includes(`assets/editorial/home-traced-20270206/${key}-wide-`), `${key}: cover`);
+    else assert.ok(img.includes(`srcset="${cover.srcset.map(({ url, width }) => `${url} ${width}w`).join(', ')}"`), `${key}: cover`);
+    if (!traced({ key })) for (const [name, value] of Object.entries(frames.entry)) assert.deepEqual(manifest.projects[key][name], value, `${key}: ${name}`);
     const [small, big, , , , , folder] = lines.row;
     assert.ok(read('card-drawing-20261027.js').includes(`    ${key}: ["${small}", "${big}", ${lines.row.slice(2, 6).join(', ')}, "${folder}"],`), `${key}: line drawing`);
     same(`${folder}${key}-600.webp?v=${small}`, key); same(`${folder}${key}.webp?v=${big}`, key);

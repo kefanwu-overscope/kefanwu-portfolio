@@ -1,0 +1,39 @@
+{
+  "project": "brakeSim",
+  "revision": "home-traced-20270206",
+  "what": "One braking: the disc turns, the pads squeeze it, it slows and warms in colour; they let go and it cools and comes to rest.",
+  "renderer": "Blender 4.5.9 Cycles (path traced, 1024 samples the cover, 512 a frame) of the same model, pose and camera; tools/ray-traced-20270206",
+  "background": "#ffffff",
+  "motion": "tools/home-models-20261224/projects/brakeSim/card.mjs",
+  "motionSha256": "f3a271d776d9719b521feae6cf444f7c7abb6e2240ed5188b7887f98b96b6736",
+  "sourceManifest": "assets/studio-motion/brake-front-20270118/manifest.5da6a552da115e78.json",
+  "sourceManifestSha256": "5da6a552da115e78841a63d66a7291b832255934351ffa4515619a62c9b526a4",
+  "camera": {
+    "position": [
+      11.020412445068358,
+      4.966976165771486,
+      3.1486892700195317
+    ],
+    "target": [
+      0,
+      1.42500114440918,
+      4.76837158203125e-07
+    ],
+    "up": [
+      -0.2838972587121988,
+      0.9554176782923456,
+      -0.0811135408064681
+    ],
+    "zoom": 1,
+    "frameWidth": 5.14581606423376,
+    "frameAspect": 1.4988290398126465
+  },
+  "cover": "assets/editorial/home-traced-20270206/brakeSim-wide-1800.webp?v=719e3d8ce2f7",
+  "frameCount": 150,
+  "fps": 60,
+  "width": 640,
+  "height": 427,
+  "bytes": 2616784,
+  "supersedes": "assets/exploded/home-models-20270118/sd/brakeSim/provenance.json",
+  "encoder": "Chrome's WebP encoder, quality .87, .94 for the 1800 px cover"
+}

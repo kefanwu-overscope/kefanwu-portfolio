@@ -94,7 +94,9 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
         }));
         const size = [`${px}px`, `${px}px`, true];
         // Leadership's title is two sentences: on phones it is small enough to keep each on a line of its own.
-        assert.deepEqual(width > 720 ? got : [got[0], got[2]], width > 720 ? [size, size, size] : [size, size], `${width} px`);
+        // From 1001 px Approach's title stands in a column a third wide, beside its picture (whole-loop-20270206): 5 % of the window, 72 px at most.
+        const narrow = Math.min(72, width * .05), column = [`${narrow}px`, `${narrow}px`, true].map((v) => (v === true ? v : String(v).replace(/(\.\d\d)\d+/, '$1'))); got[2] = got[2].map((v) => (v === true ? v : String(v).replace(/(\.\d\d)\d+/, '$1')));
+        assert.deepEqual(width > 720 ? got : [got[0], got[2]], width > 1000 ? [size, size, column] : width > 720 ? [size, size, size] : [size, size], `${width} px`);
         assert.ok(got[1][2] && (width > 720 || parseFloat(got[1][0]) <= 36), `${width} px: leadership ${got[1]}`);
       }
       assert.deepEqual(errors, []);
@@ -129,14 +131,10 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
         if (width > 1100) assert.equal(got.keep[1], 1, `${width} px: "19% less" stays together`);
         else assert.equal(got.keep[0], "normal", `${width} px: the card's lines break as before`);
       }
-      // One link a unit, and its target covers the picture too.
+      // One link a step, large enough to touch.
       await page.setViewportSize({ width: 1440, height: 900 });
-      const units = await page.evaluate(() => [...document.querySelectorAll("#approach article")].map((unit) => {
-        unit.scrollIntoView({ block: "center", behavior: "instant" });
-        const p = unit.querySelector("img").getBoundingClientRect(), link = unit.querySelector("a");
-        return [unit.querySelectorAll("a").length, document.elementFromPoint(p.left + p.width / 2, p.top + p.height / 2) === link, link.getBoundingClientRect().height >= 44];
-      }));
-      assert.deepEqual(units, [[1, true, true], [1, true, true], [1, true, true]]);
+      const units = await page.evaluate(() => [...document.querySelectorAll("#approach article")].map((unit) => [unit.querySelectorAll("a").length, unit.querySelector("a").getBoundingClientRect().height]));
+      assert.deepEqual(units.map(([n, h]) => [n, h >= 44]), [[1, true], [1, true], [1, true]]);
       assert.deepEqual(errors, []);
       await page.goto(`${server.base}/404.html`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
@@ -174,7 +172,7 @@ test("the homepage's project list and sections at their widths", { skip: !chromi
         // 18.5 px on tablets before; from 721 to about 745px the row is narrower now, beside the two-line title.
         assert.ok(got.label >= 10, `${width} px: ${got.label} px between a contact label and its link`);
         if (width >= 1280) assert.ok(got.lastLine > .5, `${width} px: the leadership text's last line is ${got.lastLine} of its width`);
-        if (width > 720) {
+        if (width > 720 && width <= 1000) {
           for (const row of ["tools", "link"]) assert.ok(Math.max(...got.units.map((u) => u[row])) - Math.min(...got.units.map((u) => u[row])) < 1, `${width} px: the ${row} line up`);
         } else for (const u of got.units) assert.ok(u.gap < 24 && u.over < 24, `${width} px: a stacked unit has no hole (${u.over}, ${u.gap})`);
       }
